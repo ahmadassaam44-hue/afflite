@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T22:35:18+00:00",
+ "at": "2026-12-04T22:44:08+00:00",
  "files_requested": [
   "affiliate-program.php",
   "affiliate-register.php",
@@ -41,7 +41,6 @@
   "dashboard/vendor.php",
   "dashboard/wishlist.php",
   "debug.php",
-  "diag_top.php",
   "digital.php",
   "error.php",
   "forgot.php",
@@ -366,13 +365,6 @@
    "local_size": 564,
    "remote_size": 564,
    "remote_md5": "f7b9b7490f656d061c6085b0babf96de"
-  },
-  {
-   "file": "diag_top.php",
-   "local_md5": "5add0717cdd62198c5ddb8e0146d697f",
-   "local_size": 3959,
-   "remote_size": 3959,
-   "remote_md5": "5add0717cdd62198c5ddb8e0146d697f"
   },
   {
    "file": "digital.php",
@@ -721,17 +713,17 @@
  },
  "live": {
   "/": {
-   "status": "200|221970|2.891106",
-   "time_s": 2.891106,
+   "status": "200|225659|2.541826",
+   "time_s": 2.541826,
    "title": "وفرنهالك أفلييت | التسويق بالعمولة والربح من الإنترنت",
    "php_error": false,
    "head": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"impact-site-verification\" value=\"fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3\"><link rel=\"manifest\" href=\"manifest.json\"><meta name=\"viewport\" cont",
-   "shopmart_mentions": 36,
-   "shopmart_imgs": 24
+   "shopmart_mentions": 0,
+   "shopmart_imgs": 0
   },
   "/login.php": {
-   "status": "200|10250|0.621911",
-   "time_s": 0.621911,
+   "status": "200|10250|0.496939",
+   "time_s": 0.496939,
    "title": "تسجيل الدخول | وفرنهالك",
    "php_error": false,
    "head": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"impact-site-verification\" value=\"fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><",
@@ -739,8 +731,8 @@
    "shopmart_imgs": 0
   },
   "/dashboard/cart.php": {
-   "status": "200|49508|0.823880",
-   "time_s": 0.82388,
+   "status": "200|49508|0.920551",
+   "time_s": 0.920551,
    "title": "سلة التسوق | وفرنهالك",
    "php_error": false,
    "head": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"impact-site-verification\" value=\"fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><",
@@ -748,8 +740,8 @@
    "shopmart_imgs": 0
   },
   "/dashboard/checkout_cart.php": {
-   "status": "302|0|0.566318",
-   "time_s": 0.566318,
+   "status": "302|0|0.888947",
+   "time_s": 0.888947,
    "title": null,
    "php_error": false,
    "head": "",
@@ -757,8 +749,8 @@
    "shopmart_imgs": 0
   },
   "/landing.php?id=soyt-shyrt-aokland-DcpHNY": {
-   "status": "200|67514|1.091024",
-   "time_s": 1.091024,
+   "status": "200|67514|0.671844",
+   "time_s": 0.671844,
    "title": "سويت شيرت اوكلاند — عرض خاص والدفع عند الاستلام",
    "php_error": false,
    "head": "<!doctype html> <html lang=\"ar\" dir=\"rtl\" style=\"--lp: #059669; --lp-fg: #ffffff; --lp-ink: #059669\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"theme-co",
@@ -766,8 +758,8 @@
    "shopmart_imgs": 0
   },
   "/dashboard/products.php": {
-   "status": "302|0|0.765475",
-   "time_s": 0.765475,
+   "status": "302|0|0.422023",
+   "time_s": 0.422023,
    "title": null,
    "php_error": false,
    "head": "",
@@ -775,5 +767,5 @@
    "shopmart_imgs": 0
   }
  },
- "checked_at": "2026-12-04T22:39:58+00:00"
+ "checked_at": "2026-12-04T22:47:44+00:00"
 }
