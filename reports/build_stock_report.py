@@ -76,6 +76,7 @@ def main():
     avg_dep = round(sum(r['dep'] for r in rows) / len(rows), 1)
     sold_all = sum(r['sold'] for r in rows)
     hot = sum(1 for r in rows if r['dep'] >= 90)
+    warm = sum(1 for r in rows if r['dep'] >= 80)
     cats_html = '\n'.join(
         f'<tr><td>{c}</td><td class="num">{n}</td>'
         f'<td class="num">{round(sum(r["dep"] for r in rows if r["cat"]==c)/n,1)}%</td></tr>'
@@ -185,7 +186,7 @@ footer{{margin-top:32px;color:#64748b;font-size:12.5px;border-top:1px solid #e2e
 <ul>
 <li><b>الأكثر سحبًا فعليًا:</b> دريس اسكوبا (متبقي 2 من 600)، إسكوتر أطفالي (3 من 400)، شورت كارجو (22 من 900)، طقم قطعتين بالحزام (9 من 300)، شوز كاجوال أسود (72 من 2,000).</li>
 <li><b>الفئة الأسرع سحبًا:</b> ملابس رجالي (42 منتج) وأحذية — بمتوسط سحب فوق 55%.</li>
-<li><b>34 منتج</b> سحبهم ≥ 90% — دول اللي المفروض يكونوا أول الصفحة.</li>
+<li><b>{hot} منتج</b> سحبهم ≥ 90% و<b>{warm}</b> ≥ 80% — دول اللي المفروض يكونوا أول الصفحة.</li>
 <li><b>صفقة:</b> 13 منتج خلص خالص — لو لسه فيهم منتج شغال عندك راجعه.</li>
 </ul>
 
