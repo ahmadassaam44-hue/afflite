@@ -73,12 +73,19 @@ def build(days=5, top=30, min_drop=1):
         if len(clean) < 2:
             continue
         last = clean[-1]
+        start = today - datetime.timedelta(days=days)
+        if last[0] < start:
+            continue                      # آخر تغيير أقدم من النافذة → مفيش حركة الأيام دي
         base = None
-        for d, q in clean:
-            if (today - d).days <= days:
+        for d, q in clean:                # آخر قراءة قبل بداية النافذة = خط الأساس
+            if d <= start:
                 base = (d, q)
-                break
-        if base is None:
+        if base is None:                  # أول قراءة جوه النافذة
+            for d, q in clean:
+                if d >= start:
+                    base = (d, q)
+                    break
+        if base is None or base == last:
             continue
         drop = base[1] - last[1]
         span = max((last[0] - base[0]).days, 1)

@@ -127,6 +127,9 @@ def record(plat, items, data_dir, day=None, hist=None):
         points = hist.get(key)
         if not isinstance(points, list):
             points = []
+        # بنسجّل نقطة بس لما الرقم يتغيّر — الملف يفضل صغير والفرق هو اللي يبان
+        if points and isinstance(points[-1], list) and len(points[-1]) >= 2 and points[-1][1] == qty:
+            continue
         if points and isinstance(points[-1], list) and points[-1] and points[-1][0] == day:
             points[-1][1] = qty
         else:
