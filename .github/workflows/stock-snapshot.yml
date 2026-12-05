@@ -1,0 +1,59 @@
+name: ستوك المنتجات الحقيقي
+
+# تشغيل يدوي بس: بيسحب المنتجات من المنصات ويطلّع ستوك كل منتج
+# (مفيش FTP هنا — مفيش أي رفع أو نشر على الاستضافة)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-snapshot
+  cancel-in-progress: false
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تثبيت المكتبات
+        run: pip install --quiet pillow requests
+
+      - name: سحب الستوك من المنصات
+        env:
+          SAFQA_API_KEY: ${{ secrets.SAFQA_API_KEY }}
+          SAFQA_COOKIE: ${{ secrets.SAFQA_COOKIE }}
+          VENDOOR_USER: ${{ secrets.VENDOOR_USER }}
+          VENDOOR_PASS: ${{ secrets.VENDOOR_PASS }}
+          M5ZOON_USER: ${{ secrets.M5ZOON_USER }}
+          M5ZOON_PASS: ${{ secrets.M5ZOON_PASS }}
+          M5ZOON_COOKIE: ${{ secrets.M5ZOON_COOKIE }}
+          ANGAZNY_USER: ${{ secrets.ANGAZNY_USER }}
+          ANGAZNY_PASS: ${{ secrets.ANGAZNY_PASS }}
+          ANGAZNY_COOKIE: ${{ secrets.ANGAZNY_COOKIE }}
+          TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
+          TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
+          TIMEHAND_COOKIE: ${{ secrets.TIMEHAND_COOKIE }}
+          USD_EGP: ${{ vars.USD_EGP || '56' }}
+          VISUAL_FEATURES_BUDGET: '0'
+          VISUAL_CEZMA_BUDGET: '0'
+        run: python tools/stock_snapshot.py --fetch
+
+      - name: حفظ نتيجة الستوك
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/stock_now.json reports/product-stock.md reports/product-stock.csv || true
+          git diff --cached --quiet && echo "لا تغيير في الستوك" || (git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]" && git push)
+
+      - name: ملخص التشغيل
+        if: always()
+        run: head -12 reports/product-stock.md >> "$GITHUB_STEP_SUMMARY" || true
