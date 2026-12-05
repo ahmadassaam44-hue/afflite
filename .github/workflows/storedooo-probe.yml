@@ -1,0 +1,98 @@
+name: storedooo-probe
+
+# پروب تشخيصي مؤقت: يدخل على storedooo بنفس بيانات تايم هاند (من الـSecrets)
+# ويطبع عدد المنتجات وسنة البداية. قراءة فقط — مفيش أي تعديل.
+on:
+  push:
+    paths:
+      - '.github/workflows/storedooo-probe.yml'
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install --quiet requests
+      - run: |
+          python - <<'PY'
+          import os, re, requests, json, html as ihtml
+          BASE = 'https://www.storedooo.com'
+          user = os.environ.get('TIMEHAND_USER', '') or os.environ.get('STOREDOOO_USER', '')
+          pw   = os.environ.get('TIMEHAND_PASS', '') or os.environ.get('STOREDOOO_PASS', '')
+          print(f'::notice::creds user_present={bool(user)} pass_len={len(pw)} user_hint={user[:3] + "***" if user else ""}')
+          if not (user and pw):
+              print('::notice::NO_CREDS'); raise SystemExit(0)
+          s = requests.Session()
+          s.headers.update({'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36',
+                            'Accept-Language': 'ar,en;q=0.8'})
+          r = s.get(BASE + '/login.php', timeout=40)
+          print('LOGIN_PAGE', r.status_code, len(r.text))
+          form = re.search(r'<form[^>]*>.*?</form>', r.text, re.S | re.I)
+          fields = {}
+          if form:
+              block = form.group(0)
+              print('FORM_TAG', re.search(r'<form[^>]*>', block, re.I).group(0)[:220])
+              for inp in re.findall(r'<input[^>]*>', block, re.I):
+                  name = re.search(r'name=["\']([^"\']+)', inp, re.I)
+                  typ  = re.search(r'type=["\']([^"\']+)', inp, re.I)
+                  val  = re.search(r'value=["\']([^"\']*)', inp, re.I)
+                  if not name: continue
+                  n = name.group(1); t = (typ.group(1).lower() if typ else 'text')
+                  fields[n] = val.group(1) if val else ''
+                  print('  FIELD', n, '|', t)
+          action = re.search(r'action=["\']([^"\']+)', form.group(0), re.I).group(1) if form and re.search(r'action=["\']([^"\']+)', form.group(0), re.I) else '/login.php'
+          data = dict(fields)
+          for n in list(data):
+              low = n.lower()
+              if re.search(r'mail|user|login', low) and 'pass' not in low: data[n] = user
+              elif 'pass' in low: data[n] = pw
+              elif re.search(r'submit|button', low): data[n] = '1'
+          url = action if action.startswith('http') else BASE + '/' + action.lstrip('/')
+          print('POST →', url, '| fields:', list(data))
+          p = s.post(url, data=data, timeout=40, allow_redirects=True)
+          print('LOGIN_POST', p.status_code, p.url, len(p.text), '| title:', (re.search(r'<title>(.*?)</title>', p.text, re.S|re.I).group(1).strip()[:80] if re.search(r'<title>(.*?)</title>', p.text, re.S|re.I) else '?'))
+          text_low = p.text.lower()
+          print('LOGGED_IN_HINT', ('logout' in text_low) or ('تسجيل الخروج' in p.text) or ('خروج' in p.text))
+          # صفحات محتملة
+          for path in ('/products.php', '/index.php', '/profile.php', '/account.php', '/dashboard.php', '/my-account.php', '/orders.php'):
+              try:
+                  q = s.get(BASE + path, timeout=40)
+              except Exception as e:
+                  print('GET', path, 'ERR', str(e)[:80]); continue
+              t = re.search(r'<title>(.*?)</title>', q.text, re.S | re.I)
+              title = ihtml.unescape(t.group(1).strip())[:70] if t else '?'
+              is_login = ('login' in q.url.lower()) or ('تسجيل الدخول' in (t.group(1) if t else ''))
+              prod_links = len(set(re.findall(r'(?:product|product-details|details)\.php\?[^"\']*?id=(\d+)', q.text, re.I)))
+              print(f'PAGE {path} → {q.status_code} {len(q.text)}B title="{title}" login_page={is_login} product_ids={prod_links}')
+          # سنة البداية + إجمالي المنتجات
+          pages = {}
+          for path in ('/products.php', '/index.php'):
+              try: pages[path] = s.get(BASE + path, timeout=40).text
+              except Exception: pass
+          for path, body in pages.items():
+              txt = re.sub(r'<script.*?</script>', ' ', body, flags=re.S | re.I)
+              txt = re.sub(r'<[^>]+>', ' ', txt)
+              txt = re.sub(r'\s+', ' ', ihtml.unescape(txt))
+              years = sorted(set(re.findall(r'\b(20[12]\d)\b', txt)))
+              print(f'YEARS {path}:', years[:12])
+              for kw in ('منذ', 'تاريخ', 'عضو', 'الانضمام', 'سنة', 'total', 'الاجمالي', 'الإجمالي'):
+                  for m in re.finditer(kw, txt):
+                      seg = txt[max(0, m.start()-45): m.start()+60].strip()
+                      print('  CTX', seg[:110])
+                      break
+              nums = re.findall(r'(?:عدد المنتجات|اجمالي المنتجات|إجمالي المنتجات|Total Products)[^0-9]{0,12}(\d+)', txt)
+              print(f'PRODUCT_COUNT_HINT {path}:', nums[:5])
+          # عدد المنتجات من الشبكة/البحث
+          for path in ('/products.php?page=1', '/search.php?search='):
+              try:
+                  q = s.get(BASE + path, timeout=40)
+                  ids = set(re.findall(r'id=(\d+)', q.text))
+                  print(f'IDS {path}: {len(ids)} unique ids | status {q.status_code}')
+              except Exception as e:
+                  print('IDS ERR', path, str(e)[:80])
+          PY
+        env:
+          TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
+          TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
+          STOREDOOO_USER: ${{ secrets.STOREDOOO_USER }}
+          STOREDOOO_PASS: ${{ secrets.STOREDOOO_PASS }}
