@@ -225,6 +225,9 @@ jobs:
           print(json.dumps(rep, ensure_ascii=False, indent=1))
           PY
 
+      - name: 📉 ملخص حركة المخزون (آخر 5 أيام)
+        run: python tools/stock_delta.py --days 5 --top 300 --json data/stock_delta.json || true
+
       - name: حفظ التغييرات في الريبو (تاريخ الأسعار)
         run: |
           git config user.name  "catalog-bot"

@@ -2383,6 +2383,17 @@ def purge_unavailable_products():
 def force_open_production():
     open_qty = 999999
     platforms = ['vendoor', 'safqa', 'timehand', 'angazny', 'm5zoon', 'shopmart', 'g2g', 'social', 'mnfean']
+    # سجل المخزون: بنسجّل الكمية الحقيقية قبل ما نمسحها بالمخزون المفتوح
+    _hist = None; _hist_n = 0; _hist_day = ''
+    try:
+        try:
+            import stock_history
+        except ImportError:
+            from updater import stock_history
+        _hist = stock_history.load(DATA)
+    except Exception as _she:
+        stock_history = None
+        log('⚠️ stock_history غير متاح:', str(_she)[:120])
     def open_item(item):
         if not isinstance(item, dict): return
         item['stock'] = open_qty
@@ -2412,8 +2423,21 @@ def force_open_production():
         for name in (plat + '.json', 'lite_' + plat + '.json'):
             rows = jload(name, None)
             if not isinstance(rows, list): continue
+            if stock_history is not None and name == plat + '.json' and rows:
+                try:
+                    _n, _hist_day = stock_history.record(plat, rows, DATA, hist=_hist)
+                    _hist_n += _n
+                except Exception as _re:
+                    log('⚠️ سجل المخزون فشل لـ', plat, str(_re)[:120])
             for item in rows: open_item(item)
             jsave(name, rows)
+    if stock_history is not None and _hist is not None:
+        try:
+            stock_history.save(DATA, _hist)
+            summary['stock_history'] = {'products': len(_hist), 'recorded': _hist_n, 'day': _hist_day}
+            log('📦 سجل المخزون:', summary['stock_history'])
+        except Exception as _se:
+            log('⚠️ حفظ سجل المخزون فشل:', str(_se)[:120])
 
 # ---------------------------------------------------------------- FTP
 def site_deploy_files():
