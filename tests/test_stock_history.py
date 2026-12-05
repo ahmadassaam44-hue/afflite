@@ -23,6 +23,11 @@ class StockHistoryTests(unittest.TestCase):
                 'desc': 'اسود 4 3% 100 اسود 6 3% 0 اسود 8 3% 5'}
         self.assertEqual(stock_history.item_qty(item), 105)
 
+    def test_item_qty_skips_bare_zero_without_table(self):
+        self.assertIsNone(stock_history.item_qty({'id': 'z', 'stock': 0, 'extra': {}}))
+        self.assertEqual(stock_history.item_qty(
+            {'id': 'z2', 'stock': 0, 'extra': {'stock_rows': [{'qty': 0}, {'qty': 0}]}}), 0)
+
     def test_item_qty_reads_stock_table(self):
         item = {'id': 'd', 'stock': 999999,
                 'extra': {'stock_table': {'sizes': ['S', 'M'], 'quantities': [12, 5]}}}

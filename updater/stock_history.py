@@ -100,7 +100,8 @@ def item_qty(item):
         stock = int(float(item.get('stock')))
     except (TypeError, ValueError):
         stock = None
-    if stock is not None and 0 <= stock < OPEN_QTY:
+    # صفر من غير جدول مخزون = «مفيش بيانات» مش «خلص» — بنتجاهله عشان ما يلوّثش خط الأساس
+    if stock is not None and 0 < stock < OPEN_QTY:
         return stock
     return _desc_qty(item.get('desc'))
 
