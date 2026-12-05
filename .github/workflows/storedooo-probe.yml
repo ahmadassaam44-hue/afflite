@@ -61,6 +61,10 @@ jobs:
                   fields[nm.group(1)] = {'type': (ty.group(1).lower() if ty else 'text'),
                                          'value': vl.group(1) if vl else ''}
           out['login_form'] = {'action': action, 'fields': fields}
+          out['login_raw'] = r.text[:9000]
+          out['login_scripts'] = [re.sub(r'\s+', ' ', m)[:1200]
+                                  for m in re.findall(r'<script[^>]*>(.*?)</script>', r.text, re.S | re.I)
+                                  if 'login' in m.lower() or 'ajax' in m.lower() or 'fetch' in m.lower()][:6]
 
           data = {}
           for name, meta in fields.items():
