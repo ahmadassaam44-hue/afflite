@@ -61,10 +61,12 @@ jobs:
                   fields[nm.group(1)] = {'type': (ty.group(1).lower() if ty else 'text'),
                                          'value': vl.group(1) if vl else ''}
           out['login_form'] = {'action': action, 'fields': fields}
-          out['login_raw'] = r.text[:9000]
-          out['login_scripts'] = [re.sub(r'\s+', ' ', m)[:1200]
-                                  for m in re.findall(r'<script[^>]*>(.*?)</script>', r.text, re.S | re.I)
-                                  if 'login' in m.lower() or 'ajax' in m.lower() or 'fetch' in m.lower()][:6]
+          _forms = re.findall(r'<form.*?</form>', r.text, re.S | re.I)
+          out['login_forms'] = [re.sub(r'\s+', ' ', f)[:2500] for f in _forms[:3]]
+          out['login_inputs'] = re.findall(r'<input[^>]*>', r.text, re.I)[:25]
+          out['login_scripts'] = [re.sub(r'\s+', ' ', m)[:1800]
+                                  for m in re.findall(r'<script[^>]*>(.*?)</script>', r.text, re.S | re.I)][:8]
+          out['ajax_urls'] = sorted(set(re.findall(r'["\'](/[a-z0-9_\-]+\.php[^"\']*)["\']', r.text, re.I)))[:40]
 
           data = {}
           for name, meta in fields.items():
