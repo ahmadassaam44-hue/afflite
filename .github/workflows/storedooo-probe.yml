@@ -76,7 +76,21 @@ jobs:
           p = s.post(url, data=data, timeout=40, allow_redirects=True)
           ttl = re.search(r'<title>(.*?)</title>', p.text, re.S | re.I)
           out['login_result'] = {'status': p.status_code, 'url': p.url, 'bytes': len(p.text),
-                                 'title': ihtml.unescape(ttl.group(1).strip()) if ttl else ''}
+                                 'title': ihtml.unescape(ttl.group(1).strip()) if ttl else '',
+                                 'cookies': {c.name: ('set' if c.value else '') for c in s.cookies},
+                                 'errors': [ihtml.unescape(re.sub(r'<[^>]+>', ' ', m)).strip()[:180]
+                                            for m in re.findall(r'<div[^>]*class="[^"]*(?:alert|error|danger)[^"]*"[^>]*>(.*?)</div>', p.text, re.S | re.I)][:6],
+                                 'body_head': re.sub(r'\s+', ' ', ihtml.unescape(re.sub(r'<[^>]+>', ' ', p.text)))[:1500],
+                                 'masked_user': (user[:2] + '***@' + user.split('@')[-1]) if '@' in user else ('len=' + str(len(user)))}
+          # محاولة تانية: بدون www
+          try:
+              alt = requests.Session(); alt.headers.update(s.headers)
+              alt.get('https://storedooo.com/login.php', timeout=40)
+              q2 = alt.post('https://storedooo.com/login.php', data=data, timeout=40, allow_redirects=True)
+              out['login_alt_nowww'] = {'url': q2.url, 'status': q2.status_code,
+                                        'body_head': re.sub(r'\s+', ' ', ihtml.unescape(re.sub(r'<[^>]+>', ' ', q2.text)))[:600]}
+          except Exception as e:
+              out['login_alt_nowww'] = {'error': str(e)[:120]}
 
           def plain(html):
               txt = re.sub(r'<script.*?</script>', ' ', html, flags=re.S | re.I)
