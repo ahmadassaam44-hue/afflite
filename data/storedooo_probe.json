@@ -224,33 +224,55 @@
    "text": "File not found."
   }
  },
- "products_scoped": {
-  "per_page": {
-   "1": {
+ "catalog_detail": {
+  "unique_products": 115,
+  "cards": 258,
+  "cat_links": [
+   "products.php?category=1",
+   "products.php?category=14",
+   "products.php?category=17",
+   "products.php?category=18",
+   "products.php?category=19",
+   "products.php?category=20",
+   "products.php?category=26",
+   "products.php?category=28"
+  ],
+  "cats": {
+   "products.php?category=1": {
     "status": 200,
-    "ids": 115
+    "ids": 43
    },
-   "2": {
+   "products.php?category=14": {
     "status": 200,
-    "ids": 115
+    "ids": 34
    },
-   "3": {
+   "products.php?category=17": {
     "status": 200,
-    "ids": 115
+    "ids": 37
    },
-   "4": {
+   "products.php?category=18": {
     "status": 200,
-    "ids": 115
+    "ids": 30
    },
-   "5": {
+   "products.php?category=19": {
     "status": 200,
-    "ids": 115
+    "ids": 31
+   },
+   "products.php?category=20": {
+    "status": 200,
+    "ids": 38
+   },
+   "products.php?category=26": {
+    "status": 200,
+    "ids": 37
+   },
+   "products.php?category=28": {
+    "status": 200,
+    "ids": 38
    }
   },
-  "unique_all_pages": 115,
-  "page1_links": 115,
-  "count_badges": [],
-  "categories": []
+  "pages_hint": [],
+  "grid_snippet": "product-details.php?id=353\">عرض</a> </div> </div> <div class=\"row\"> <div class=\"col-md-2 col-xs-2 cl1\"> <i class=\"fa fa-bell notify\"></i> </div> <div class=\"col-md-8 col-xs-8 cl2\"> <p>ايربودز ارامو بشاشه ديجتال</p> <a href=\"product-details.php?id=354\">عرض</a> </div> </div> <div class=\"row\"> <div class=\"col-md-2 col-xs-2 cl1\"> <i class=\"fa fa-bell notify\"></i> </div> <div class=\"col-md-8 col-xs-8 cl2\"> <p>ماكينة تقطيع الخضروات اليدوية 3 في 1 الأكثر مبيعًا مع 3 بكرات حادة، الجبن، البطاطس، الثوم، ملحقات الطبخ في المطبخ</p> <a href=\"product-details.php?id=338\">عرض</a> </div> </div> <div class=\"row\"> <div class=\"col-md-2 col-xs-2 cl1\"> <i class=\"fa fa-bell notify\"></i> </div> <div class=\"col-md-8 col-xs-8 cl2\"> <p>مبرد هواء بمروحه وبخاخ رذاذ مع 2 خزان للتلج والمايه</p> <a href=\"product-details.php?id=331\">عرض</a> </div> </div> <div class=\"row\"> <div class=\"col-md-2 col-xs-2 cl1\"> <i class=\"fa fa-bell notify\"></i> </div> <div class=\"col-md-8 col-xs-8 cl2\"> <p>جهاز طارد البعوض الكهربائي الحلزوني الذكي ثنائي الوظائف قابل لإعادة الشحن مع مؤقت ذكي وإضاءة ليلية</p> <a href=\"product-details.php?id=335\">عرض</a> </div> </div> "
  },
  "about_pages": {
   "/about.php": {
@@ -298,7 +320,7 @@
     ],
     [
      "last update of RDAP database",
-     "2026-12-05T14:26:58Z"
+     "2026-12-05T14:28:58Z"
     ]
    ],
    "registered": null
