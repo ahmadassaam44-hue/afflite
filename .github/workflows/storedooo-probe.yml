@@ -125,20 +125,45 @@ jobs:
                   pages[path] = {'error': str(e)[:150]}
           out['pages'] = pages
 
-          # عدّ المنتجات عبر صفحات القائمة
-          total_ids, page_no = set(), 1
-          while page_no <= 30:
+          # حصر المنتجات بدقة: لينكات المنتجات نفسها
+          hrefs = set(); anchors = set(); max_page = 1
+          page_no = 1
+          while page_no <= 25:
               try:
-                  q = s.get(f'{BASE}/products.php?page={page_no}', timeout=40)
+                  q = s.get(f'{BASE}/products.php?page={page_no}', timeout=45)
               except Exception:
                   break
-              ids = set(re.findall(r'id=(\d+)', q.text))
-              if not ids or ids <= total_ids:
+              body = q.text
+              found = set(re.findall(r'href=["\']([^"\']*(?:product|details)[^"\']*?id=\d+[^"\']*)["\']', body, re.I))
+              if not found:
                   break
-              total_ids |= ids
+              hrefs |= found
+              anchors |= set(re.findall(r'product-details\.php\?id=(\d+)', body, re.I))
+              mp = [int(x) for x in re.findall(r'[?&]page=(\d+)', body) if int(x) < 100]
+              if mp:
+                  max_page = max(max_page, max(mp))
               page_no += 1
-          out['products_paging'] = {'pages_scanned': page_no - 1, 'unique_ids': len(total_ids),
-                                    'sample': sorted(total_ids)[:20]}
+          out['products_paging'] = {'pages_scanned': page_no - 1, 'unique_links': len(hrefs),
+                                    'unique_product_ids': len(anchors), 'max_page_seen': max_page,
+                                    'sample_links': sorted(hrefs)[:5], 'sample_ids': sorted(anchors)[:15]}
+          # البروفايل: تاريخ الانضمام / سنة البداية
+          prof = {}
+          for path in ('/profile.php', '/orders.php', '/statistics.php'):
+              try:
+                  q = s.get(BASE + path, timeout=45)
+                  txt = re.sub(r'<script.*?</script>', ' ', q.text, flags=re.S | re.I)
+                  txt = re.sub(r'<[^>]+>', ' ', txt)
+                  txt = re.sub(r'\s+', ' ', ihtml.unescape(txt)).strip()
+                  ctx = []
+                  for kw in ('انضم', 'تاريخ', 'منذ', 'بداية', 'عضو', 'مسجل', 'التسجيل', 'سنة'):
+                      for m in list(re.finditer(kw, txt))[:3]:
+                          ctx.append((kw, txt[max(0, m.start()-70): m.start()+90]))
+                  prof[path] = {'status': q.status_code, 'years': sorted(set(re.findall(r'\b(20[12]\d)\b', txt))),
+                                'dates': sorted(set(re.findall(r'\d{4}[-/]\d{1,2}[-/]\d{1,2}', txt)))[:10],
+                                'contexts': ctx[:10], 'text': txt[:6000]}
+              except Exception as e:
+                  prof[path] = {'error': str(e)[:120]}
+          out['profile'] = prof
 
           os.makedirs('data', exist_ok=True)
           json.dump(out, open('data/storedooo_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
