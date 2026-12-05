@@ -77,6 +77,8 @@ jobs:
                   data[name] = user
               elif meta['type'] in ('hidden', 'submit'):
                   data[name] = meta['value'] or '1'
+          data.setdefault('login', '1')          # زر الإرسال اسمه login — من غيره السيرفر بيتجاهل الطلب
+          data.setdefault('remember', 'on')
           url = action if action.startswith('http') else BASE + '/' + action.lstrip('/')
           out['post'] = {'url': url, 'fields': list(data)}
           p = s.post(url, data=data, timeout=40, allow_redirects=True)
