@@ -54,7 +54,8 @@ jobs:
           VISUAL_CEZMA_BUDGET: '0'
         run: |
           python tools/stock_snapshot.py --fetch
-          python tools/stock_compare.py --backfill-git
+          python tools/stock_compare.py
+          python tools/stock_daily.py --backfill-git
           python tools/stock_compare.py --seed-now
           python tools/stock_compare.py
 
@@ -63,9 +64,13 @@ jobs:
           git config user.name "catalog-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/stock_now.json data/stock_history.json reports/product-stock.md reports/product-stock.csv \
-                  reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv || true
+                  reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
+                  data/stock_daily.jsonl reports/stock-daily.md || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" || (git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]" && git push)
 
       - name: ملخص التشغيل
         if: always()
-        run: head -12 reports/product-stock.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          head -12 reports/product-stock.md >> "$GITHUB_STEP_SUMMARY" || true
+          echo >> "$GITHUB_STEP_SUMMARY"
+          head -20 reports/stock-daily.md >> "$GITHUB_STEP_SUMMARY" || true
