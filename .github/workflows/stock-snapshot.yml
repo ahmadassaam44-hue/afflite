@@ -5,6 +5,9 @@ name: ستوك المنتجات الحقيقي
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/stock-snapshot.yml'
 
 permissions:
   contents: write
