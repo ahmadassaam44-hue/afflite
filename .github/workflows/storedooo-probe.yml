@@ -1,7 +1,7 @@
 name: storedooo-probe
 
 # پروب تشخيصي مؤقت: يدخل على storedooo بنفس بيانات تايم هاند (من الـSecrets)
-# ويطبع عدد المنتجات وسنة البداية. قراءة فقط — مفيش أي تعديل.
+# ويحفظ لقطة من الصفحات على الفرع (data/storedooo_probe.json). قراءة فقط.
 on:
   push:
     paths:
@@ -15,109 +15,123 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - run: pip install --quiet requests
-      - run: |
+
+      - name: بروب استوريدو
+        env:
+          TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
+          TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
+          STOREDOOO_USER: ${{ secrets.STOREDOOO_USER }}
+          STOREDOOO_PASS: ${{ secrets.STOREDOOO_PASS }}
+        run: |
           python - <<'PY'
-          import os, re, requests, json, html as ihtml
+          import os, re, json, requests, html as ihtml
           BASE = 'https://www.storedooo.com'
-          user = os.environ.get('TIMEHAND_USER', '') or os.environ.get('STOREDOOO_USER', '')
-          pw   = os.environ.get('TIMEHAND_PASS', '') or os.environ.get('STOREDOOO_PASS', '')
-          print(f'::notice::creds user_present={bool(user)} pass_len={len(pw)} user_hint={user[:3] + "***" if user else ""}')
+          user = os.environ.get('STOREDOOO_USER') or os.environ.get('TIMEHAND_USER') or ''
+          pw   = os.environ.get('STOREDOOO_PASS') or os.environ.get('TIMEHAND_PASS') or ''
+          out = {'creds': {'user_present': bool(user), 'pass_len': len(pw)}}
+          print('::notice::creds', out['creds'])
           if not (user and pw):
-              print('::notice::NO_CREDS'); raise SystemExit(0)
+              out['error'] = 'no credentials'
+              os.makedirs('data', exist_ok=True)
+              json.dump(out, open('data/storedooo_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+              raise SystemExit(0)
+
           s = requests.Session()
-          s.headers.update({'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36',
-                            'Accept-Language': 'ar,en;q=0.8'})
+          s.headers.update({
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36',
+              'Accept-Language': 'ar,en;q=0.8'})
+
           r = s.get(BASE + '/login.php', timeout=40)
-          print('LOGIN_PAGE', r.status_code, len(r.text))
           form = re.search(r'<form[^>]*>.*?</form>', r.text, re.S | re.I)
-          fields = {}
+          fields, action = {}, '/login.php'
           if form:
               block = form.group(0)
-              print('FORM_TAG', re.search(r'<form[^>]*>', block, re.I).group(0)[:220])
+              m_act = re.search(r'action=["\']([^"\']+)', block, re.I)
+              if m_act:
+                  action = m_act.group(1)
               for inp in re.findall(r'<input[^>]*>', block, re.I):
-                  name = re.search(r'name=["\']([^"\']+)', inp, re.I)
-                  typ  = re.search(r'type=["\']([^"\']+)', inp, re.I)
-                  val  = re.search(r'value=["\']([^"\']*)', inp, re.I)
-                  if not name: continue
-                  n = name.group(1); t = (typ.group(1).lower() if typ else 'text')
-                  fields[n] = val.group(1) if val else ''
-                  print('  FIELD', n, '|', t)
-          action = re.search(r'action=["\']([^"\']+)', form.group(0), re.I).group(1) if form and re.search(r'action=["\']([^"\']+)', form.group(0), re.I) else '/login.php'
-          data = dict(fields)
-          for n in list(data):
-              low = n.lower()
-              if re.search(r'mail|user|login', low) and 'pass' not in low: data[n] = user
-              elif 'pass' in low: data[n] = pw
-              elif re.search(r'submit|button', low): data[n] = '1'
+                  nm = re.search(r'name=["\']([^"\']+)', inp, re.I)
+                  if not nm:
+                      continue
+                  ty = re.search(r'type=["\']([^"\']+)', inp, re.I)
+                  vl = re.search(r'value=["\']([^"\']*)', inp, re.I)
+                  fields[nm.group(1)] = {'type': (ty.group(1).lower() if ty else 'text'),
+                                         'value': vl.group(1) if vl else ''}
+          out['login_form'] = {'action': action, 'fields': fields}
+
+          data = {}
+          for name, meta in fields.items():
+              low = name.lower()
+              if 'pass' in low:
+                  data[name] = pw
+              elif re.search(r'mail|user|login|phone', low):
+                  data[name] = user
+              elif meta['type'] in ('hidden', 'submit'):
+                  data[name] = meta['value'] or '1'
           url = action if action.startswith('http') else BASE + '/' + action.lstrip('/')
-          print('POST →', url, '| fields:', list(data))
+          out['post'] = {'url': url, 'fields': list(data)}
           p = s.post(url, data=data, timeout=40, allow_redirects=True)
-          print('LOGIN_POST', p.status_code, p.url, len(p.text), '| title:', (re.search(r'<title>(.*?)</title>', p.text, re.S|re.I).group(1).strip()[:80] if re.search(r'<title>(.*?)</title>', p.text, re.S|re.I) else '?'))
-          text_low = p.text.lower()
-          print('LOGGED_IN_HINT', ('logout' in text_low) or ('تسجيل الخروج' in p.text) or ('خروج' in p.text))
-          # صفحات محتملة
-          for path in ('/products.php', '/index.php', '/profile.php', '/account.php', '/dashboard.php', '/my-account.php', '/orders.php'):
-              try:
-                  q = s.get(BASE + path, timeout=40)
-              except Exception as e:
-                  print('GET', path, 'ERR', str(e)[:80]); continue
-              t = re.search(r'<title>(.*?)</title>', q.text, re.S | re.I)
-              title = ihtml.unescape(t.group(1).strip())[:70] if t else '?'
-              is_login = ('login' in q.url.lower()) or ('تسجيل الدخول' in (t.group(1) if t else ''))
-              prod_links = len(set(re.findall(r'(?:product|product-details|details)\.php\?[^"\']*?id=(\d+)', q.text, re.I)))
-              print(f'PAGE {path} → {q.status_code} {len(q.text)}B title="{title}" login_page={is_login} product_ids={prod_links}')
-          # سنة البداية + إجمالي المنتجات
-          pages = {}
-          for path in ('/products.php', '/index.php'):
-              try: pages[path] = s.get(BASE + path, timeout=40).text
-              except Exception: pass
-          for path, body in pages.items():
-              txt = re.sub(r'<script.*?</script>', ' ', body, flags=re.S | re.I)
+          ttl = re.search(r'<title>(.*?)</title>', p.text, re.S | re.I)
+          out['login_result'] = {'status': p.status_code, 'url': p.url, 'bytes': len(p.text),
+                                 'title': ihtml.unescape(ttl.group(1).strip()) if ttl else ''}
+
+          def plain(html):
+              txt = re.sub(r'<script.*?</script>', ' ', html, flags=re.S | re.I)
+              txt = re.sub(r'<style.*?</style>', ' ', txt, flags=re.S | re.I)
               txt = re.sub(r'<[^>]+>', ' ', txt)
-              txt = re.sub(r'\s+', ' ', ihtml.unescape(txt))
-              years = sorted(set(re.findall(r'\b(20[12]\d)\b', txt)))
-              print(f'YEARS {path}:', years[:12])
-              for kw in ('منذ', 'تاريخ', 'عضو', 'الانضمام', 'سنة', 'total', 'الاجمالي', 'الإجمالي'):
-                  for m in re.finditer(kw, txt):
-                      seg = txt[max(0, m.start()-45): m.start()+60].strip()
-                      print('  CTX', seg[:110])
-                      break
-              nums = re.findall(r'(?:عدد المنتجات|اجمالي المنتجات|إجمالي المنتجات|Total Products)[^0-9]{0,12}(\d+)', txt)
-              print(f'PRODUCT_COUNT_HINT {path}:', nums[:5])
-          # عدد المنتجات من الشبكة/البحث
-          for path in ('/products.php?page=1', '/search.php?search='):
+              return re.sub(r'\s+', ' ', ihtml.unescape(txt)).strip()
+
+          pages = {}
+          for path in ('/index.php', '/products.php', '/profile.php', '/account.php',
+                       '/dashboard.php', '/my-account.php', '/orders.php', '/settings.php'):
               try:
                   q = s.get(BASE + path, timeout=40)
-                  ids = set(re.findall(r'id=(\d+)', q.text))
-                  print(f'IDS {path}: {len(ids)} unique ids | status {q.status_code}')
+                  body = q.text
+                  ids = sorted(set(re.findall(r'id=(\d+)', body)))
+                  pages[path] = {
+                      'status': q.status_code, 'url': q.url, 'bytes': len(body),
+                      'login_page': 'login.php' in q.url.lower(),
+                      'product_ids_count': len(ids),
+                      'product_ids_sample': ids[:15],
+                      'years': sorted(set(re.findall(r'\b(20[12]\d)\b', plain(body)))),
+                      'text': plain(body)[:4000],
+                  }
               except Exception as e:
-                  print('IDS ERR', path, str(e)[:80])
-          # حفظ لقطة كاملة من الصفحات عشان نحللها بدون لوج
-          import os as _os, json as _json
-          _os.makedirs('data', exist_ok=True)
-          dump = {}
-          for path in ('/index.php', '/products.php', '/profile.php', '/account.php', '/dashboard.php', '/my-account.php', '/orders.php'):
+                  pages[path] = {'error': str(e)[:150]}
+          out['pages'] = pages
+
+          # عدّ المنتجات عبر صفحات القائمة
+          total_ids, page_no = set(), 1
+          while page_no <= 30:
               try:
-                  q = s.get(BASE + path, timeout=40)
-                  strip = re.sub(r'<script.*?</script>', ' ', q.text, flags=re.S | re.I)
-                  strip = re.sub(r'<[^>]+>', ' ', strip)
-                  strip = re.sub(r'\s+', ' ', ihtml.unescape(strip))
-                  dump[path] = {'url': q.url, 'status': q.status_code, 'text': strip[:6000]}
-              except Exception as e:
-                  dump[path] = {'error': str(e)[:120]}
-          _json.dump(dump, open('data/storedooo_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-          print('::notice::probe saved')
+                  q = s.get(f'{BASE}/products.php?page={page_no}', timeout=40)
+              except Exception:
+                  break
+              ids = set(re.findall(r'id=(\d+)', q.text))
+              if not ids or ids <= total_ids:
+                  break
+              total_ids |= ids
+              page_no += 1
+          out['products_paging'] = {'pages_scanned': page_no - 1, 'unique_ids': len(total_ids),
+                                    'sample': sorted(total_ids)[:20]}
+
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/storedooo_probe.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('::notice::probe ok pages=', len(pages), 'ids=', len(total_ids))
           PY
+
       - name: حفظ نتيجة البروب على الفرع
         if: ${{ always() }}
         run: |
           git config user.name "probe-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/storedooo_probe.json || true
-          git diff --cached --quiet && echo "لا نتيجة" || (git commit -m "🔎 نتيجة بروب استوريدو [skip ci]" && git push)
-        env:
-          TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
-          TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
-          STOREDOOO_USER: ${{ secrets.STOREDOOO_USER }}
-          STOREDOOO_PASS: ${{ secrets.STOREDOOO_PASS }}
+          if git diff --cached --quiet; then
+            echo "لا نتيجة للحفظ"
+          else
+            git commit -m "🔎 نتيجة بروب استوريدو [skip ci]"
+            git push
+          fi
