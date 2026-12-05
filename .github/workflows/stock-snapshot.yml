@@ -5,6 +5,8 @@ name: ستوك المنتجات الحقيقي
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 */8 * * *'        # كل 8 ساعات: قراءة جديدة في السجل عشان المقارنة تبان
   push:
     paths:
       - '.github/workflows/stock-snapshot.yml'
@@ -22,6 +24,8 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # محتاجين تاريخ git كامل للـbackfill
 
       - uses: actions/setup-python@v5
         with:
@@ -48,13 +52,18 @@ jobs:
           USD_EGP: ${{ vars.USD_EGP || '56' }}
           VISUAL_FEATURES_BUDGET: '0'
           VISUAL_CEZMA_BUDGET: '0'
-        run: python tools/stock_snapshot.py --fetch
+        run: |
+          python tools/stock_snapshot.py --fetch
+          python tools/stock_compare.py --backfill-git
+          python tools/stock_compare.py --seed-now
+          python tools/stock_compare.py
 
       - name: حفظ نتيجة الستوك
         run: |
           git config user.name "catalog-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/stock_now.json reports/product-stock.md reports/product-stock.csv || true
+          git add data/stock_now.json data/stock_history.json reports/product-stock.md reports/product-stock.csv \
+                  reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" || (git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]" && git push)
 
       - name: ملخص التشغيل
