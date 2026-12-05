@@ -2384,7 +2384,7 @@ def force_open_production():
     open_qty = 999999
     platforms = ['vendoor', 'safqa', 'timehand', 'angazny', 'm5zoon', 'shopmart', 'g2g', 'social', 'mnfean']
     # سجل المخزون: بنسجّل الكمية الحقيقية قبل ما نمسحها بالمخزون المفتوح
-    _hist = None; _hist_n = 0; _hist_day = ''
+    _hist = None; _hist_n = 0; _hist_day = ''; _hist_plat = {}
     try:
         try:
             import stock_history
@@ -2427,6 +2427,7 @@ def force_open_production():
                 try:
                     _n, _hist_day = stock_history.record(plat, rows, DATA, hist=_hist)
                     _hist_n += _n
+                    _hist_plat[plat] = _hist_plat.get(plat, 0) + _n
                 except Exception as _re:
                     log('⚠️ سجل المخزون فشل لـ', plat, str(_re)[:120])
             for item in rows: open_item(item)
@@ -2434,7 +2435,10 @@ def force_open_production():
     if stock_history is not None and _hist is not None:
         try:
             stock_history.save(DATA, _hist)
-            summary['stock_history'] = {'products': len(_hist), 'recorded': _hist_n, 'day': _hist_day}
+            summary['stock_history'] = {'products': len(_hist), 'recorded': _hist_n,
+                                        'day': _hist_day, 'per_platform': _hist_plat}
+            jsave('stock_coverage.json', {'at': NOW, 'day': _hist_day, 'platforms': _hist_plat,
+                                          'products': len(_hist)})
             log('📦 سجل المخزون:', summary['stock_history'])
         except Exception as _se:
             log('⚠️ حفظ سجل المخزون فشل:', str(_se)[:120])

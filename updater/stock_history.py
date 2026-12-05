@@ -22,7 +22,7 @@ MAX_POINTS = 90
 HIST_FILE = 'stock_history.json'
 TRACKED = ('safqa', 'vendoor', 'timehand', 'angazny', 'm5zoon', 'mnfean', 'shopmart')
 
-_ROW_KEYS = ('qty', 'quantity', 'stock', 'available_qty')
+_ROW_KEYS = ('qty', 'quantity', 'stock', 'available_qty', 'available')
 # جدول المخزون اللي بييجي جوه وصف المنتج: «اسود 4 3% 100» → 100 قطعة
 _DESC_QTY = re.compile(r'(\d{1,3})\s*%\s*(\d{1,5})')
 
@@ -63,12 +63,34 @@ def _desc_qty(desc):
     return sum(vals)
 
 
+def _table_qty(table):
+    """جدول المخزون المختصر: {'sizes': [...], 'quantities': [12, 5, 0]}."""
+    if not isinstance(table, dict):
+        return None
+    vals = table.get('quantities')
+    if not isinstance(vals, list) or not vals:
+        return None
+    total = 0
+    for v in vals:
+        try:
+            q = int(float(v))
+        except (TypeError, ValueError):
+            return None
+        if q >= OPEN_QTY:
+            return None
+        total += max(q, 0)
+    return total
+
+
 def item_qty(item):
-    """أدق كمية متاحة للمنتج: صفوف المخزون ← المتغيرات ← حقل stock."""
+    """أدق كمية متاحة للمنتج: صفوف المخزون ← جدول المخزون ← المتغيرات ← حقل stock ← الوصف."""
     if not isinstance(item, dict):
         return None
     ex = item.get('extra') if isinstance(item.get('extra'), dict) else {}
     qty = _sum_rows(ex.get('stock_rows'))
+    if qty is not None:
+        return qty
+    qty = _table_qty(ex.get('stock_table'))
     if qty is not None:
         return qty
     qty = _sum_rows(ex.get('variants_detailed'))

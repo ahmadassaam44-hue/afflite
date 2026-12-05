@@ -114,6 +114,25 @@ def _table(rows):
     return '\n'.join(out)
 
 
+def _plat_table(rows):
+    by = {}
+    for r in rows:
+        by.setdefault(r['plat'], []).append(r)
+    if not by:
+        return ''
+    out = []
+    for plat, items in sorted(by.items(), key=lambda kv: -sum(r['drop'] for r in kv[1])):
+        top = items[0]
+        out.append(
+            f'<tr><td><b>{PLAT_AR.get(plat, plat)}</b></td><td class="num">{len(items)}</td>'
+            f'<td class="num bad">-{sum(r["drop"] for r in items):,}</td>'
+            f'<td>{top["name"]}</td><td class="num">-{top["drop"]:,}</td></tr>')
+    return ('<h2 style="font-size:18px;margin:26px 0 8px">الأرقام لكل منصة</h2>'
+            '<table><thead><tr><th>المنصة</th><th>منتجات بتتحرك</th><th>إجمالي النقص</th>'
+            '<th>أعلى منتج</th><th>نقصه</th></tr></thead><tbody>'
+            + '\n'.join(out) + '</tbody></table>')
+
+
 def to_html(rows, days):
     tr = []
     for i, r in enumerate(rows, 1):
@@ -143,7 +162,9 @@ th{{background:#f1f5f9;font-size:12.5px;color:#334155}}
 <th>دلوقتي</th><th>النقص</th><th>%</th><th>يوميًا</th><th>آخر قراءة</th></tr></thead>
 <tbody>
 {body}
-</tbody></table></div></body></html>"""
+</tbody></table>
+{_plat_table(rows)}
+</div></body></html>"""
 
 
 def main():
@@ -160,6 +181,14 @@ def main():
     print(f'منتجات فيها حركة مخزون: {len(allrows)} | بنعرض {len(top)}')
     if top:
         print(_table(top))
+        by_plat = {}
+        for r in allrows:
+            by_plat.setdefault(r['plat'], []).append(r)
+        print('\n— لكل منصة —')
+        for plat, items in sorted(by_plat.items(), key=lambda kv: -sum(r['drop'] for r in kv[1])):
+            print(f"  {PLAT_AR.get(plat, plat):<10} منتجات بتتحرك: {len(items):>3} | "
+                  f"إجمالي النقص: {sum(r['drop'] for r in items):>5} | "
+                  f"أعلى: {items[0]['name'][:30]} (-{items[0]['drop']})")
     else:
         print('لسه مفيش قراءتين — أول قراءة بتتسجل مع أول تحديث كتالوج بعد النشر.')
 
