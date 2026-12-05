@@ -125,24 +125,27 @@ jobs:
                   pages[path] = {'error': str(e)[:150]}
           out['pages'] = pages
 
-          # إحصاء دقيق لكل صفحة + هل الباجينيشن شغال
-          per_page = {}
-          all_ids = set()
-          for page_no in range(1, 6):
-              try:
-                  q = s.get(f'{BASE}/products.php?page={page_no}', timeout=45)
-                  ids = set(re.findall(r'product-details\.php\?id=(\d+)', q.text, re.I))
-                  per_page[str(page_no)] = {'status': q.status_code, 'ids': len(ids)}
-                  all_ids |= ids
-              except Exception as e:
-                  per_page[str(page_no)] = {'error': str(e)[:100]}
           first = s.get(f'{BASE}/products.php', timeout=45).text
-          out['products_scoped'] = {
-              'per_page': per_page,
-              'unique_all_pages': len(all_ids),
-              'page1_links': len(set(re.findall(r'product-details\.php\?id=(\d+)', first, re.I))),
-              'count_badges': re.findall(r'\\(\s*(\d{2,4})\s*\\)', re.sub(r'<[^>]+>', ' ', first))[:10],
-              'categories': re.findall(r'category[^"\']*?id=(\d+)[^>]*>([^<]{2,40})<', first, re.I)[:15],
+          grid_ids = re.findall(r'product-details\.php\?id=(\d+)', first, re.I)
+          cat_links = sorted(set(re.findall(r'href=["\']([^"\']*(?:categor|cat=|filter)[^"\']*)["\']', first, re.I)))
+          cats = {}
+          for link in cat_links[:12]:
+              try:
+                  u = link if link.startswith('http') else f'{BASE}/' + link.lstrip('/')
+                  q = s.get(u, timeout=40)
+                  cats[link] = {'status': q.status_code,
+                                'ids': len(set(re.findall(r'product-details\.php\?id=(\d+)', q.text, re.I)))}
+              except Exception as e:
+                  cats[link] = {'error': str(e)[:80]}
+          tail = first[first.lower().find('product-details.php'):][:3500]
+          pages_hint = re.findall(r'(?:pagination|page-link|data-page|\$\(").{0,80}', first, re.I)[:10]
+          out['catalog_detail'] = {
+              'unique_products': len(set(grid_ids)),
+              'cards': len(grid_ids),
+              'cat_links': cat_links[:12],
+              'cats': cats,
+              'pages_hint': pages_hint,
+              'grid_snippet': re.sub(r'\s+', ' ', tail)[:2000],
           }
           # صفحات "عن الموقع" المحتملة
           about = {}
