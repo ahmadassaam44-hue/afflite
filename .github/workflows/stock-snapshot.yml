@@ -55,7 +55,8 @@ jobs:
         run: |
           python tools/stock_snapshot.py --fetch
           python tools/stock_compare.py
-          python tools/stock_daily.py --backfill-git
+          python tools/stock_daily.py
+          python tools/stock_drop.py --backfill-git
           python tools/stock_compare.py --seed-now
           python tools/stock_compare.py
 
@@ -65,7 +66,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/stock_now.json data/stock_history.json reports/product-stock.md reports/product-stock.csv \
                   reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
-                  data/stock_daily.jsonl reports/stock-daily.md || true
+                  data/stock_daily.jsonl reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" || (git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]" && git push)
 
       - name: ملخص التشغيل
