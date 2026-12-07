@@ -25,9 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_bind();                          // تثبيت الجلسة على IP/المتصفح
             // «تذكرني»: كوكي دائم 30 يوم — يدخل تلقائيًا من غير ما يطلب الإيميل والباسورد تاني
             if (!empty($_POST['remember'])) remember_issue((string)$found['email']);
-            if ($login_role === 'admin') $login_dest = 'dashboard/admin.php';
-            elseif ($login_role === 'vendor') $login_dest = 'dashboard/vendor.php';
-            else $login_dest = 'dashboard/marketer.php';
+            $login_dest = $login_role === 'admin' ? 'dashboard/admin.php' : 'dashboard/marketer.php';
             header('Location: ' . $login_dest);
             exit;
         }
@@ -35,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="impact-site-verification" value="fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fed701">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fed701">
 <title>تسجيل الدخول | <?php echo BRAND; ?></title>
 
 

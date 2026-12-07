@@ -3,7 +3,18 @@
 # ============================================================================
 
 # ── 1. منع الوصول المباشر لأي ملف بيانات أو إعدادات ──────────────────────────
-<FilesMatch "(?i)^(config|supabase|secrets|amazon_lib|jumia_lib|db|env)\.(php|inc|bak|old|txt)$">
+<FilesMatch "(?i)^(config|supabase|secrets|amazon_lib|jumia_lib|json_store|db|env)\.(php|inc|bak|old|txt)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── 1ب. منع ملفات التشخيص والتجارب حتى لو اترفعت على السيرفر بالخطأ ──────────
+<FilesMatch "(?i)^((debug|test|test2|phpinfo|info|_ui_fixture_login|_ui_fatal)\.php|hello\.html)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -36,7 +47,7 @@ Options +FollowSymLinks
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^assets/uploads/.*\.(php[0-9]?|phtml|pht|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,L,NC]
+    RewriteRule ^assets/(uploads|manual)/.*\.(php[0-9]?|phtml|pht|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,L,NC]
 
     # ── 6. فرض HTTPS ────────────────────────────────────────────────────────
     RewriteCond %{HTTPS} !=on
@@ -44,7 +55,7 @@ Options +FollowSymLinks
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
     # ── 7. حجب محاولات الوصول للملفات الحساسة ──────────────────────────────
-    RewriteRule ^(data|config\.php|supabase\.php|secrets\.php) - [F,L]
+    RewriteRule ^(data|config\.php|supabase\.php|secrets\.php|json_store\.php) - [F,L]
 </IfModule>
 
 # ── 8. Headers أمنية ───────────────────────────────────────────────────────
@@ -101,15 +112,6 @@ DirectoryIndex index.php
     </FilesMatch>
     <FilesMatch "\.(woff2?|ttf|otf)$">
         Header set Cache-Control "public, max-age=2592000"
-    </FilesMatch>
-</IfModule>
-
-# صفحات HTML الديناميكية: ممنوع الكاش نهائيًا — عشان الإغلاق/502 يبان فورًا
-<IfModule mod_headers.c>
-    <FilesMatch "\.php$">
-        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-        Header always set Pragma "no-cache"
-        Header always set Expires "0"
     </FilesMatch>
 </IfModule>
 

@@ -8,7 +8,7 @@ $reg_url = 'register.php?role=marketer' . ($ref_param !== '' ? '&ref=' . urlenco
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="impact-site-verification" value="fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f172a">
 <title>التسويق بالعمولة والربح من الإنترنت | <?php echo esc(BRAND); ?> أفلييت</title>
@@ -80,7 +80,7 @@ $reg_url = 'register.php?role=marketer' . ($ref_param !== '' ? '&ref=' . urlenco
 
   <section class="card" aria-labelledby="affiliate-platforms-title">
     <h2 id="affiliate-platforms-title">منصات وبرامج التسويق بالعمولة المتاحة</h2>
-    <p>لو بتدور على شغل أونلاين أو طريقة للربح من النت، تقدر تبدأ من كتالوج وفرنهالك أفلييت وتروّج لمنتجات مختارة من موردين موثوقين — من غير ما تحتاج تتعامل معاهم مباشرة. اختر المنتج، جهّز رابط متجرك أو صفحة الهبوط، وشاركها مع جمهورك، وإحنا اللي بنتعامل مع المورد والشحن والتحصيل.</p>
+    <p>لو بتدور على شغل أونلاين أو طريقة للربح من النت، تقدر تبدأ من كتالوج وفرنهالك أفلييت وتروّج لمنتجات من شركاء مثل <strong>Time Hand (تيم هاند)</strong> و<strong>Vendoor (فيندور)</strong> و<strong>Safqa (صفقة)</strong>. اختر المنتج، جهّز رابط متجرك أو صفحة الهبوط، وشاركها مع جمهورك.</p>
     <p>وتتوفر أيضاً برامج تسويق بالعمولة مرتبطة بمتاجر معروفة مثل <strong>أمازون</strong> و<strong>نون</strong> و<strong>جوميا</strong>، حسب تفعيل البرنامج ومراجعة الرابط أو الكوبون والموافقة عليه داخل لوحة المسوق. راجع شروط كل برنامج قبل الترويج.</p>
     <p>لو هدفك تكسب فلوس من النت، فالتسويق بالعمولة يتيح لك الحصول على عمولة مقابل المبيعات المؤهلة؛ لكنه ليس ربحاً مضموناً أو سريعاً، والنتائج تعتمد على جودة المحتوى والجمهور والطلبات التي تُستكمل وتُعتمد.</p>
   </section>

@@ -45,7 +45,7 @@ function layout_top($title, $active = 'home') {
     $mk_ctx = ($mk_ctx_ref !== '');
     $GLOBALS['WF_MK_CTX'] = $mk_ctx; // الفوتر بيتنادى من دالة تانية (layout_end) فبنمرر السياق من خلال الجلوبال
 
-    echo '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="impact-site-verification" value="fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="var(--electro-yellow)">';
+    echo '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="var(--electro-yellow)">';
     echo '<title>' . esc(wf_ui_plain($title)) . ' | ' . esc(BRAND) . '</title>';
     echo tracking_pixels_html();
     $og = $GLOBALS['OG'] ?? [];
@@ -131,48 +131,14 @@ function layout_top($title, $active = 'home') {
         echo '<div class="side-brand"><a href="' . $pre . 'index.php">' . wf_svg_icon('store', 24) . '<span class="logo-txt">' . esc(BRAND) . '</span></a><button type="button" class="side-close-btn" data-drawer-close aria-label="إغلاق القائمة">' . wf_svg_icon('close') . '</button></div>';
         echo '<nav aria-label="وجهات لوحة التحكم">';
         if ($role === 'admin') {
-            // 🧭 القائمة مرتبة في مجموعات قصيرة بدل 16 رابط ورا بعض — الأساسي فوق والمتقدم مطوي
+            echo '<p class="side-sec-title">الإدارة والمتابعة</p>';
             $pend_counts = wf_admin_pending_counts();
             $pend_map = ['orders' => 'orders', 'marketers' => 'marketers', 'commissions' => 'commissions', 'requests' => 'requests', 'chats' => 'chats'];
-            $adm_link = function ($k, $pair) use ($active, $cur_admin_tab, $dash_pre, $pend_counts, $pend_map) {
+            foreach (['overview'=>['chart','نظرة عامة'], 'orders'=>['orders','الطلبات'], 'products'=>['box','المنتجات'], 'users'=>['users','المستخدمون'], 'marketers'=>['megaphone','المسوّقون'], 'commissions'=>['wallet','العمولات والسحب'], 'payments'=>['bank','مراجعة المدفوعات'], 'requests'=>['camera','طلبات توفير المنتجات'], 'amazon'=>['cart','أفلييت أمازون'], 'jumia'=>['store','أفلييت جوميا'], 'noon'=>['megaphone','أفلييت نون'], 'chats'=>['chat','المحادثات'], 'notifications'=>['bell','الإشعارات'], 'fraud'=>['shield','تنبيهات المراجعة'], 'audit'=>['file','سجل الإجراءات'], 'settings'=>['settings','الإعدادات']] as $k => $pair) {
                 $is_on = $active === 'admin' && $cur_admin_tab === $k;
                 $pend_n = (int)($pend_counts[$pend_map[$k] ?? ''] ?? 0);
-                return '<a href="' . $dash_pre . 'admin.php?tab=' . esc($k) . '" title="' . esc($pair[1]) . '"' . ($is_on ? ' class="on" aria-current="page"' : '') . '>' . wf_svg_icon($pair[0]) . '<span class="t">' . esc($pair[1]) . '</span>' . ($pend_n > 0 ? '<span class="notification-count side-count" aria-label="' . $pend_n . ' جديد">' . $pend_n . '</span>' : '') . '</a>';
-            };
-            $adm_groups = [
-                'الشغل اليومي' => [
-                    'overview'    => ['chart', 'نظرة عامة'],
-                    'orders'      => ['orders', 'الطلبات'],
-                    'products'    => ['box', 'المنتجات'],
-                    'payments'    => ['bank', 'مراجعة المدفوعات'],
-                ],
-                'الناس والفلوس' => [
-                    'users'       => ['users', 'المستخدمون'],
-                    'marketers'   => ['megaphone', 'المسوّقون'],
-                    'commissions' => ['wallet', 'العمولات والسحب'],
-                    'requests'    => ['camera', 'طلبات توفير المنتجات'],
-                    'chats'       => ['chat', 'المحادثات'],
-                ],
-                'أفلييت المنصات' => [
-                    'amazon'      => ['cart', 'أفلييت أمازون'],
-                    'jumia'       => ['store', 'أفلييت جوميا'],
-                    'noon'        => ['megaphone', 'أفلييت نون'],
-                ],
-            ];
-            $adm_more = [
-                'notifications' => ['bell', 'الإشعارات'],
-                'fraud'         => ['shield', 'تنبيهات المراجعة'],
-                'audit'         => ['file', 'سجل الإجراءات'],
-                'settings'      => ['settings', 'الإعدادات'],
-            ];
-            foreach ($adm_groups as $grp_title => $grp) {
-                echo '<p class="side-sec-title">' . esc($grp_title) . '</p>';
-                foreach ($grp as $k => $pair) echo $adm_link($k, $pair);
+                echo '<a href="' . $dash_pre . 'admin.php?tab=' . esc($k) . '" title="' . esc($pair[1]) . '"' . ($is_on ? ' class="on" aria-current="page"' : '') . '>' . wf_svg_icon($pair[0]) . '<span class="t">' . esc($pair[1]) . '</span>' . ($pend_n > 0 ? '<span class="notification-count side-count" aria-label="' . $pend_n . ' جديد">' . $pend_n . '</span>' : '') . '</a>';
             }
-            $more_on = in_array($cur_admin_tab, array_keys($adm_more), true) && $active === 'admin';
-            echo '<details class="side-more"' . ($more_on ? ' open' : '') . '><summary class="side-sec-title" style="cursor:pointer;list-style:none">الإعدادات وأدوات النظام ' . ($more_on ? '▴' : '▾') . '</summary>';
-            foreach ($adm_more as $k => $pair) echo $adm_link($k, $pair);
-            echo '</details>';
         } elseif ($role === 'marketer') {
             // Store tools follow the marketing/store section, before account tools.
             echo '<p class="side-sec-title">التسويق والمتجر</p>';
@@ -252,7 +218,7 @@ function layout_top($title, $active = 'home') {
             echo wf_impersonation_banner_html(wf_impersonation_banner_state($dash_pre));
         }
         // الشريط العلوي (الهاتف / واتساب / روابط) مش بيظهر للعميل المسجّل في صفحات لوحة الحساب
-        if ($layout_role !== 'customer') echo wf_store_topbar(['phone' => (function_exists('site_setting') ? (string)site_setting('phone', '') : ''), 'wa' => !$pc_mk, 'links' => $pc_links]);
+        if ($layout_role !== 'customer') echo wf_store_topbar(['phone' => (function_exists('site_setting') ? (site_setting('phone', '01202954952') ?: '01202954952') : '01202954952'), 'wa' => !$pc_mk, 'links' => $pc_links]);
         echo wf_store_header([
             'brand' => BRAND,
             'home' => $pc_home,
@@ -312,7 +278,7 @@ function layout_top($title, $active = 'home') {
         $imp_menu = (function_exists('wf_is_impersonating') && wf_is_impersonating())
             ? '<form method="post" action="' . esc($dash_pre . 'admin.php') . '" class="impersonate-form">' . csrf_field() . '<input type="hidden" name="wf_stop_impersonate" value="1"><button type="submit" class="btn sm pri">' . wf_svg_icon('shield') . '<span>الرجوع لحساب الأدمن</span></button></form>'
             : '';
-        echo '<details class="user-dropdown"><summary aria-label="قائمة حساب ' . esc($user['name'] ?? '') . '"><span class="user-avatar">' . esc(mb_substr($user['name'] ?? 'م', 0, 1)) . '</span><span class="user-label">' . esc($user['name'] ?? 'حسابي') . '</span></summary><div class="user-menu"><b>' . esc($user['name'] ?? '') . '</b><span dir="ltr" class="mut">' . esc($user['email'] ?? '') . '</span>' . $imp_menu . '<a href="' . $dash_pre . ($role === 'admin' ? 'admin.php?tab=settings' : ($role === 'vendor' ? 'vendor.php?vtab=settings' : 'marketer.php?mtab=settings')) . '">' . wf_svg_icon('user') . 'بيانات الحساب</a><a href="' . $pre . 'logout.php">' . wf_svg_icon('logout') . 'تسجيل الخروج</a></div></details>';
+        echo '<details class="user-dropdown"><summary aria-label="قائمة حساب ' . esc($user['name'] ?? '') . '"><span class="user-avatar">' . esc(mb_substr($user['name'] ?? 'م', 0, 1)) . '</span><span class="user-label">' . esc($user['name'] ?? 'حسابي') . '</span></summary><div class="user-menu"><b>' . esc($user['name'] ?? '') . '</b><span dir="ltr" class="mut">' . esc($user['email'] ?? '') . '</span>' . $imp_menu . '<a href="' . $dash_pre . ($role === 'admin' ? 'admin.php?tab=settings' : 'marketer.php?mtab=settings') . '">' . wf_svg_icon('user') . 'بيانات الحساب</a><a href="' . $pre . 'logout.php">' . wf_svg_icon('logout') . 'تسجيل الخروج</a></div></details>';
     } else {
         echo '<a class="icon-button" aria-label="المفضلة، ' . (int)$wish_cnt . ' منتجات" title="المفضلة" href="' . $dash_pre . 'wishlist.php" style="position:relative">' . wf_svg_icon('heart') . ($wish_cnt ? '<span class="notification-count">' . (int)$wish_cnt . '</span>' : '') . '</a>';
         echo '<a class="icon-button" aria-label="سلة التسوق، ' . (int)$cart_cnt . ' منتجات" href="' . $dash_pre . 'cart.php">' . wf_svg_icon('cart') . '</a>';
@@ -450,14 +416,8 @@ function pcard($p, $plat = '') {
     if ($cu_w && !wf_is_digital_plat($plat)) {
         // الرقمي والسوشيال ميديا: مافيشش عمولة مضافة — الكارت مايعرضش «عمولتك»
         $u_comm = round((float)$extra_c, 2);
-        // العمولة بعملة المنتج، ومعاها مقابلها بالجنيه لو المنتج مش مصري (رصيد المسوق بالجنيه)
-        $u_cur  = wf_ui_currency($p);
-        $u_comm_egp = function_exists('wf_comm_to_egp') ? wf_comm_to_egp($u_comm, $u_cur) : $u_comm;
-        $u_comm_txt = $u_comm > 0
-            ? '+' . wf_ui_money($u_comm) . ' ' . esc($u_cur) . (wf_is_egp_currency($u_cur) ? '' : ' (≈ ' . wf_ui_money($u_comm_egp) . ' ج.م)')
-            : '0 ' . esc($u_cur) . ' (أضف عمولتك)';
         $lp_href = '../landing.php?id=' . urlencode((string)$p['id']) . ($ref_cur ? '&ref=' . urlencode($ref_cur) : '') . ($u_comm > 0 ? '&comm=' . $u_comm : '');
-        echo '<div data-ui="u-1f8c4581 d6w d6x d15 d6y d1u do dc d6z dh d1o d1p"><span>عمولتك: ' . $u_comm_txt . '</span><a href="' . esc($lp_href) . '" target="_blank" data-ui="u-afc29f7f d1d d70 do">صفحة الهبوط</a></div>';
+        echo '<div data-ui="u-1f8c4581 d6w d6x d15 d6y d1u do dc d6z dh d1o d1p"><span>عمولتك: ' . ($u_comm > 0 ? '+' . wf_ui_money($u_comm) . ' ج.م' : '0 ج.م (أضف عمولتك)') . '</span><a href="' . esc($lp_href) . '" target="_blank" data-ui="u-afc29f7f d1d d70 do">صفحة الهبوط</a></div>';
     }
     echo '<div class="pcard-footer"><div class="pcard-price">' . number_format((float)$price) . ' <small>' . esc(wf_ui_currency($p)) . '</small></div><a href="' . esc($link) . '" class="pcard-cart" aria-label="عرض التفاصيل والطلب">اطلب الآن</a></div>';
     echo '</article>';

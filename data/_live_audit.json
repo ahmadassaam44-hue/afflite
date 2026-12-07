@@ -1,5 +1,5 @@
 {
- "at": "2026-11-11T06:35:06+00:00",
+ "at": "2026-12-07T08:31:35+00:00",
  "root": "/htdocs",
  "listing": [
   ".",
@@ -18,12 +18,26 @@
   "api_events.php",
   "api_image_search.php",
   "assets",
+  "compat_v61.php",
   "config.local.php",
   "config.php",
+  "config_admin.php",
+  "config_affiliate.php",
+  "config_analytics.php",
+  "config_auth.php",
+  "config_catalog.php",
+  "config_checkout.php",
+  "config_geo.php",
+  "config_ledger.php",
+  "config_order_ops.php",
+  "config_orders.php",
+  "config_pricing.php",
+  "config_security.php",
+  "config_storefront.php",
+  "config_users.php",
   "customer_req_lib.php",
   "dashboard",
   "data",
-  "debug.php",
   "digital.php",
   "error.php",
   "forgot.php",
@@ -31,11 +45,11 @@
   "google_callback.php",
   "google_finish.php",
   "google_start.php",
-  "hello.html",
   "hevo_api.php",
   "htaccess.before-fix.bak",
   "index.php",
   "jmi.php",
+  "json_store.php",
   "jumia_check.php",
   "jumia_lib.php",
   "landing.php",
@@ -51,39 +65,42 @@
   "register.php",
   "reset.php",
   "robots.txt",
+  "safka_key.php",
+  "safka_order_lib.php",
   "secrets.php",
   "sections.php",
   "sitemap.php",
   "social.php",
   "store.php",
+  "stores_lib.php",
   "style-guide.php",
   "supabase.php",
   "supabase_docs.php",
   "supabase_schema.sql",
   "supabase_users.php",
-  "test.php",
-  "test2.php",
   "ui-components.php",
   "ui-runtime.php",
-  "updater"
+  "updater",
+  "vendor.php",
+  "vendor_product.php"
  ],
  "files": {
   "index.php": {
-   "remote_size": 52656,
-   "remote_md5": "a55a513f085c2719f07163e25941e8b5",
-   "local_size": 52656,
-   "local_md5": "a55a513f085c2719f07163e25941e8b5",
-   "same_as_git": true
+   "remote_size": 52826,
+   "remote_md5": "262decd3bd1f8af895040aacd965f792",
+   "local_size": 53379,
+   "local_md5": "6ca854b7ae53a655da9e5345c89f67d0",
+   "same_as_git": false
   },
   "index.html": {
    "error": "550 Can't open index.html: No such file or directory"
   },
   "store.php": {
-   "remote_size": 31477,
-   "remote_md5": "d54ea53fbc852aa16890d9e243ef1b09",
+   "remote_size": 31832,
+   "remote_md5": "aa7213f36100b7dfb4b7f4a750a62218",
    "local_size": 31477,
    "local_md5": "d54ea53fbc852aa16890d9e243ef1b09",
-   "same_as_git": true
+   "same_as_git": false
   },
   "digital.php": {
    "remote_size": 120,
@@ -93,25 +110,25 @@
    "same_as_git": true
   },
   "landing.php": {
-   "remote_size": 24956,
-   "remote_md5": "e185db3a28eff700cfcc7bd526bbf633",
-   "local_size": 24956,
-   "local_md5": "e185db3a28eff700cfcc7bd526bbf633",
-   "same_as_git": true
+   "remote_size": 25626,
+   "remote_md5": "29bc332f13d82651a9467b176a447354",
+   "local_size": 25501,
+   "local_md5": "3a86cea58b4fd1e8685054052e7d6c22",
+   "same_as_git": false
   },
   ".htaccess": {
-   "remote_size": 5818,
-   "remote_md5": "a477ae61be7c4e2e9e075a5ecdc09512",
-   "local_size": 5818,
-   "local_md5": "a477ae61be7c4e2e9e075a5ecdc09512",
-   "same_as_git": true
+   "remote_size": 6202,
+   "remote_md5": "7027ade05b0367a3309201ad0a053228",
+   "local_size": 6295,
+   "local_md5": "7bb58039f7d3ea9cae99b81c656b59e3",
+   "same_as_git": false
   },
   "assets/style.css": {
-   "remote_size": 160662,
-   "remote_md5": "231cfa935b723ae232790f8399750715",
-   "local_size": 160662,
-   "local_md5": "231cfa935b723ae232790f8399750715",
-   "same_as_git": true
+   "remote_size": 161171,
+   "remote_md5": "18f988a84b9f1eb6045dafd1a4bf6ff0",
+   "local_size": 160732,
+   "local_md5": "09811906c260ab41e81696c401e2036e",
+   "same_as_git": false
   },
   "assets/icon-512.png": {
    "remote_size": 8286,
@@ -121,17 +138,22 @@
    "same_as_git": false
   },
   "data/catalog_counts.json": {
-   "remote_size": 846,
-   "remote_md5": "56d8388304c73570c8029be35efc6f9e",
-   "local_size": 846,
-   "local_md5": "56d8388304c73570c8029be35efc6f9e",
+   "remote_size": 861,
+   "remote_md5": "bc7f5fe893ef334b9e2b5f69220dcbb4",
+   "local_size": 861,
+   "local_md5": "bc7f5fe893ef334b9e2b5f69220dcbb4",
    "same_as_git": true
   }
  },
  "detail_images": {
   "local_count": 77,
-  "remote_count": 77,
-  "missing_on_server": [],
+  "remote_count": 73,
+  "missing_on_server": [
+   "checoo-love-women.jpg",
+   "cialis-20mg.jpg",
+   "ferrari-chocolate.jpg",
+   "viagra-100mg.jpg"
+  ],
   "extra_on_server": []
  },
  "all_same_as_git": false

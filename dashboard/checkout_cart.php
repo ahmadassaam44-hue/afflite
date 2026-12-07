@@ -34,10 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['name'])) {
         $ref  = active_ref($c['ref'] ?? '');
 
         // 🔴 السعر من السيرفر فقط — سعر السلة (اللي جاي من المتصفح) يُتجاهل تماماً
-        // عمولة المسوق المضافة على السطر (من السلة) بتتحسب هنا كمان عشان تتحول لعمولة معلقة
-        $c_ex = (isset($c['extra_comm']) && is_numeric($c['extra_comm']) && (float)$c['extra_comm'] >= 0) ? (float)$c['extra_comm'] : null;
-        $req  = ($c_ex === null && isset($c['price']) && (float)$c['price'] > 0) ? (float)$c['price'] : null;
-        $line = server_order_line($pid, $pl, $qty, $req, $ref, $c_ex);
+        $req  = (isset($c['price']) && (float)$c['price'] > 0) ? (float)$c['price'] : null;
+        $line = server_order_line($pid, $pl, $qty, $req, $ref);
         if (!$line) continue;                       // منتج غير متاح → يُتخطى
 
         $prod = $line['product'];
@@ -96,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['name'])) {
         $oi = $GLOBALS['_WF_NEW_ORDER_IDX'] ?? null;
 
         $GLOBALS['_WF_ORDER_IDX'] = $oi;
-        $aff    = credit_affiliate_order($ref, $prod, $pl, $qty, $unit, $c_ex);
+        $aff    = credit_affiliate_order($ref, $prod, $pl, $qty, $unit);
         $m_earn = (float)($aff['m_earn'] ?? 0);
 
         jupdate('orders.json', function (&$orders) use ($oi, $m_earn, $aff) {
@@ -107,11 +105,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['name'])) {
             }
             return true;
         }, []);
-
-        // 🔗 سطر منتج صفقة بيتسجل عند صفقة فورًا (كل سطر طلب مستقل عند صفقة)
-        if ($pl === 'safqa' && function_exists('safka_push_order') && safka_can_push()) {
-            try { safka_push_order((string)$new_order['order_no']); } catch (Throwable $e) { }
-        }
 
         if ($ref && ($mk2 = find_marketer_by_code($ref))) {
             notify($mk2['email'], '💰 عملية بيع برابطك: ' . mb_substr($new_order['pname'], 0, 40)

@@ -3,28 +3,28 @@
  "root": "/htdocs",
  "files": {
   "config.php": {
-   "remote_size": 408019,
+   "remote_size": 424309,
    "on_server": true,
-   "local_size": 408019,
-   "match": true
+   "local_size": 3166,
+   "match": false
   },
   "index.php": {
-   "remote_size": 52656,
+   "remote_size": 52826,
    "on_server": true,
-   "local_size": 52656,
-   "match": true
+   "local_size": 53379,
+   "match": false
   },
   "data/catalog_counts.json": {
-   "remote_size": 846,
+   "remote_size": 861,
    "on_server": true,
-   "local_size": 846,
+   "local_size": 861,
    "match": true
   },
   ".htaccess": {
-   "remote_size": 5818,
+   "remote_size": 6202,
    "on_server": true,
-   "local_size": 5818,
-   "match": true
+   "local_size": 6295,
+   "match": false
   },
   "amazon_lib.php": {
    "remote_size": 92144,
@@ -39,10 +39,10 @@
    "match": true
   },
   "amazon_check.php": {
-   "remote_size": 5936,
+   "remote_size": 6019,
    "on_server": true,
    "local_size": 5936,
-   "match": true
+   "match": false
   },
   "jumia_lib.php": {
    "remote_size": 85109,
@@ -57,10 +57,10 @@
    "match": true
   },
   "jumia_check.php": {
-   "remote_size": 5913,
+   "remote_size": 5996,
    "on_server": true,
    "local_size": 5913,
-   "match": true
+   "match": false
   },
   "dashboard/jumia.php": {
    "remote_size": 38736,
@@ -75,28 +75,28 @@
    "match": true
   },
   "dashboard/admin.php": {
-   "remote_size": 343209,
+   "remote_size": 397280,
    "on_server": true,
-   "local_size": 343209,
-   "match": true
+   "local_size": 346995,
+   "match": false
   },
   "dashboard/layout.php": {
-   "remote_size": 38685,
+   "remote_size": 40792,
    "on_server": true,
    "local_size": 38685,
-   "match": true
+   "match": false
   },
   "dashboard/marketer.php": {
-   "remote_size": 123612,
+   "remote_size": 124835,
    "on_server": true,
-   "local_size": 123612,
-   "match": true
+   "local_size": 123973,
+   "match": false
   },
   "assets/style.css": {
-   "remote_size": 160662,
+   "remote_size": 161171,
    "on_server": true,
-   "local_size": 160662,
-   "match": true
+   "local_size": 160732,
+   "match": false
   }
  }
 }

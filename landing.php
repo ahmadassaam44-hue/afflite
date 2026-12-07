@@ -14,14 +14,6 @@ if ($id !== '' && !empty($_GET['plat'])) {
     $_SESSION['lp_last_plat_' . $id] = trim((string)$_GET['plat']);
 }
 $ref = active_ref($_GET['ref'] ?? '');
-// 🔒 إخفاء المنصة: أي رابط فيه &plat= بيتحوّل لرابط نضيف — المنصة بتتحل من السيرفر
-// (id_index + الهينت المحفوظ في السيشن)، فالعميل/المسوق مابيشوفش اسم المنصة في العنوان.
-if (!empty($_GET['plat']) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && !is_admin_user()) {
-    $clean_qs = $_GET; unset($clean_qs['plat']);
-    $clean_qs['id'] = $id;
-    header('Location: landing.php' . ($clean_qs ? ('?' . http_build_query($clean_qs)) : ''), true, 302);
-    exit;
-}
 
 $p = find_product_by_id($id, $plat_hint);
 // بديل محدود جدًا (٦ منتجات كحد أقصى) لو الرابط قديم/المنتج اتشال — من غير ما نحمّل الكتالوج كله.
@@ -48,7 +40,7 @@ if (!$p && $ref !== '') {
 }
 if (!$p) {
     http_response_code(404);
-    echo '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="impact-site-verification" value="fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3"><meta name="viewport" content="width=device-width,initial-scale=1"><title>صفحة الهبوط</title><link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/cairo-basic.woff2" as="font" type="font/woff2" crossorigin>
+    echo '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>صفحة الهبوط</title><link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/cairo-basic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=' . wf_asset_v('style.css') . '"><body data-ui="u-96cfb774 uj6 udd ue1 ue7 uf9 uj7 ufu"><div data-ui="u-24080e41 ueg uj8 uj9 uja udn ujb"><div data-ui="u-74f76427 ujc"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-store></use></svg></div><h2 data-ui="u-f097fe05 ujd">هذا العرض غير متاح حالياً</h2><p data-ui="u-58f762da udy uda">تأكد من رابط صفحة الهبوط أو تواصل مع المسوق.</p></div></body></html>';
     exit;
 }
@@ -144,9 +136,15 @@ $eo_payload = json_encode([
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#059669">
 <title><?php echo esc($clean_name); ?> — عرض خاص والدفع عند الاستلام</title>
+<meta name="description" content="<?php echo esc(mb_substr($clean_desc ?: $clean_name, 0, 160)); ?>">
+<meta property="og:type" content="product">
 <meta property="og:title" content="<?php echo esc($clean_name); ?> — <?php echo wf_ui_money($final_price); ?> <?php echo esc(wf_ui_currency($p)); ?>">
 <meta property="og:description" content="<?php echo esc(mb_substr($clean_desc ?: $clean_name, 0, 160)); ?>">
 <meta property="og:image" content="<?php echo esc(asset_url($imgs[0])); ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?php echo esc($clean_name); ?> — <?php echo wf_ui_money($final_price); ?> <?php echo esc(wf_ui_currency($p)); ?>">
+<meta name="twitter:description" content="<?php echo esc(mb_substr($clean_desc ?: $clean_name, 0, 160)); ?>">
+<meta name="twitter:image" content="<?php echo esc(asset_url($imgs[0])); ?>">
 
 
 

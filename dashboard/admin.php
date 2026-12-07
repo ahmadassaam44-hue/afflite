@@ -29,7 +29,7 @@ if (empty($_SESSION['admin_seen_at']) || (time() - (int)$_SESSION['admin_seen_at
 }
 
 $tab = $_GET['tab'] ?? 'overview';
-if (!is_string($tab) || !in_array($tab, ['overview', 'visitors', 'cart', 'loves', 'views', 'orders', 'products', 'marketers', 'users', 'money', 'reviews', 'notifications', 'requests', 'amazon', 'jumia', 'noon', 'chats', 'commissions', 'payments', 'audit', 'stores', 'settings'], true)) {
+if (!is_string($tab) || !in_array($tab, ['overview', 'visitors', 'cart', 'loves', 'views', 'orders', 'products', 'marketers', 'users', 'money', 'reviews', 'notifications', 'requests', 'amazon', 'jumia', 'noon', 'chats', 'commissions', 'payments', 'audit', 'settings'], true)) {
     $tab = 'overview';
 }
 $msg = '';
@@ -46,33 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['impersonate_email']))
             exit;
         }
         $msg = '⛔ ' . ($imp_res['error'] ?? 'تعذر الدخول بحساب المستخدم');
-    }
-}
-// 🔑 إدارة كلمة سر الحسابات: الباسورد القديم مستحيل يظهر (متشفّر) — بنحط باسورد مؤقت أو نبعت كود استعادة
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wf_pw_act'])) {
-    if (!csrf_ok()) {
-        $msg = '⛔ انتهت صلاحية الجلسة — حدّث الصفحة وحاول مرة أخرى';
-    } else {
-        $pw_email = strtolower(trim((string)($_POST['wf_pw_email'] ?? '')));
-        $pw_act = (string)$_POST['wf_pw_act'];
-        if (!filter_var($pw_email, FILTER_VALIDATE_EMAIL)) {
-            $msg = '⚠️ اكتب بريد إلكتروني صحيح';
-        } elseif ($pw_act === 'send_reset') {
-            $sent = function_exists('usr_recover') && usr_recover($pw_email);
-            $msg = $sent
-                ? '📧 اتبعت كود استعادة كلمة السر على <b dir="ltr">' . esc($pw_email) . '</b>'
-                : '⚠️ مش قدرنا نبعت الكود — جرّب تاني أو راجع إعدادات البريد';
-            if (function_exists('log_audit')) log_audit('user_reset_link', $pw_email, []);
-        } elseif ($pw_act === 'temp_pass') {
-            $tmp = 'Wf' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 6)) . '!' . random_int(10, 99);
-            if (function_exists('usr_set_password') && usr_set_password($pw_email, $tmp)) {
-                $msg = '🔑 باسورد مؤقت لحساب <b dir="ltr">' . esc($pw_email) . '</b>: <code dir="ltr" style="font-size:17px;background:#fef9c3;padding:2px 8px;border-radius:6px">' . esc($tmp) . '</code>'
-                     . '<br><small>سلّمه لصاحب الحساب وخلّيه يغيّره بعد الدخول. الباسورد القديم مستحيل استرجاعه (متشفّر one-way).</small>';
-                if (function_exists('log_audit')) log_audit('user_temp_password', $pw_email, []);
-            } else {
-                $msg = '⚠️ الحساب مش موجود في قاعدة المستخدمين';
-            }
-        }
     }
 }
 // 👤 طلبات العملاء (نون وأمازون): الإدارة بتعلّم «تم» أو «رفض» مع ملاحظة اختيارية للمسوق
@@ -167,23 +140,9 @@ if (isset($_POST['pay_confirm_idx'])) {
 }
 if (isset($_POST['order_idx'], $_POST['new_status'])) {
     $i = (int)$_POST['order_idx'];
-    // بنحدد الطلب برقمه (order_no) لو موجود — عشان لو صف اتشال من الجدول الفهارس بتتزحزح
-    $adm_no_hint = trim((string)($_POST['order_no'] ?? ''));
-    if ($adm_no_hint !== '') {
-        foreach ((array)jload('orders.json', [], false) as $hint_k => $hint_row) {
-            if ((string)($hint_row['order_no'] ?? '') === $adm_no_hint) { $i = (int)$hint_k; break; }
-        }
-    }
     $new_key  = status_key($_POST['new_status']);
     $old_orders = jload('orders.json', []);
     $old_key  = status_key($old_orders[$i]['status'] ?? 'pending');
-    $adm_ajax = !empty($_POST['ajax']);   // زرار «حفظ» في صف الطلب: بيرد JSON من غير إعادة تحميل
-
-    if (!isset($old_orders[$i]) && $adm_ajax) {
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['ok' => false, 'error' => 'الطلب مش موجود — حدّث الصفحة وحاول تاني'], JSON_UNESCAPED_UNICODE);
-        exit;
-    }
 
     if (isset($old_orders[$i])) {
         // ===== دورة حياة العمولة: تحرير عند التسليم / عكس عند الإلغاء أو الإرجاع =====
@@ -194,15 +153,15 @@ if (isset($_POST['order_idx'], $_POST['new_status'])) {
 
         if ($mk_email !== '' && $o_ern > 0) {
             if (status_releases_commission($new_key) && !status_releases_commission($old_key)) {
-                commission_release($mk_email, $o_ern, $i, 'تأكيد تسليم الأوردر');
+                commission_release($mk_email, $o_ern, $i, 'تأكيد تسليم الأوردر', true);
                 team_commission_release_for_order($i, 'تأكيد تسليم الأوردر');
                 $msg_extra = '✅ تم تحرير عمولة ' . number_format($o_ern, 2) . ' ج.م للمسوق';
             } elseif (status_reverses_commission($new_key) && !status_reverses_commission($old_key)) {
-                commission_reverse($mk_email, $o_ern, $i, status_label($new_key));
+                commission_reverse($mk_email, $o_ern, $i, status_label($new_key), status_releases_commission($old_key));
                 team_commission_reverse_for_order($i, status_label($new_key));
                 $msg_extra = '↩️ تم سحب عمولة ' . number_format($o_ern, 2) . ' ج.م من المسوق';
             } elseif (status_releases_commission($old_key) && !status_releases_commission($new_key)) {
-                commission_reverse($mk_email, $o_ern, $i, 'تراجع عن التسليم: ' . status_label($new_key));
+                commission_reverse($mk_email, $o_ern, $i, 'تراجع عن التسليم: ' . status_label($new_key), true);
                 team_commission_reverse_for_order($i, 'تراجع عن التسليم: ' . status_label($new_key));
                 $msg_extra = '↩️ تم سحب العمولة بعد تغيير الحالة';
             }
@@ -238,353 +197,14 @@ if (isset($_POST['order_idx'], $_POST['new_status'])) {
             'order_idx' => $i, 'from' => $old_key, 'to' => $new_key, 'commission' => $o_ern
         ]);
         $msg = 'تم تحديث حالة الطلب بنجاح ✅' . (($st_reason_q !== '' && in_array($new_key, ['cancelled', 'no_answer', 'returned'], true)) ? ' — وحُفظ السبب وهيظهر للمسوق والعميل' : '') . (isset($msg_extra) ? '<br>' . $msg_extra : '');
-
-        // رد للزرار: الحالة الجديدة + السبب + نتيجة العمولة — الصفحة مابتتعملش reload
-        if ($adm_ajax) {
-            $comm_txt = isset($msg_extra) ? trim(preg_replace('/^[^\p{L}\p{N}]+/u', '', strip_tags((string)$msg_extra))) : '';
-            header('Content-Type: application/json; charset=utf-8');
-            echo json_encode([
-                'ok'           => true,
-                'status_key'   => $new_key,
-                'status_label' => status_label($new_key),
-                'comm_txt'     => $comm_txt,
-                'reason'       => ($st_reason_q !== '' && in_array($new_key, ['cancelled', 'no_answer', 'returned'], true)),
-                'reason_txt'   => esc($st_reason_q),
-                'at'           => date('H:i'),
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
     }
 }
-// 💾 حفظ الصفحة كلها مرة واحدة: حالات + أسباب + ملاحظات + حذف — طلب واحد وكتابة واحدة للملف.
-if (isset($_POST['orders_batch'])) {
-    $ob_ajax = !empty($_POST['ajax']);
-    $ob_resp = ['ok' => true, 'changed' => 0, 'notes' => 0, 'deleted' => 0, 'errors' => [], 'msg' => '',
-                'at' => date('H:i'), 'changed_keys' => [], 'note_keys' => [], 'deleted_keys' => []];
-    $ob_payload = json_decode((string)$_POST['orders_batch'], true);
-    if (!csrf_ok()) {
-        $ob_resp['ok'] = false;
-        $ob_resp['errors'][] = 'انتهت صلاحية الجلسة — حدّث الصفحة وحاول تاني';
-    } elseif (!is_array($ob_payload)) {
-        $ob_resp['ok'] = false;
-        $ob_resp['errors'][] = 'بيانات غير صالحة';
-    } else {
-        $ob_all = jload('orders.json', []);
-        if (!is_array($ob_all)) $ob_all = [];
-        $ob_find = function ($key) use ($ob_all) {
-            $key = (string)$key;
-            if ($key === '') return -1;
-            if (strpos($key, 'idx|') === 0) {
-                $pp = explode('|', $key);
-                $ii = (int)($pp[1] ?? -1);
-                return isset($ob_all[$ii]) ? $ii : -1;
-            }
-            foreach ($ob_all as $k => $row) if ((string)($row['order_no'] ?? '') === $key) return (int)$k;
-            return -1;
-        };
-
-        // ===== 1) الحالات والأسباب (نفس منطق دورة حياة العمولة) =====
-        $ob_updates = []; $ob_notifs = []; $ob_rel = 0.0; $ob_rev = 0.0;
-        foreach ((array)($ob_payload['changes'] ?? []) as $ob_ch) {
-            if (!is_array($ob_ch)) continue;
-            $ob_i = $ob_find($ob_ch['key'] ?? '');
-            if ($ob_i < 0) { $ob_resp['errors'][] = 'طلب مش موجود: ' . (string)($ob_ch['key'] ?? ''); continue; }
-            $ob_o    = $ob_all[$ob_i];
-            $ob_new  = status_key((string)($ob_ch['status'] ?? ''));
-            $ob_rsn  = mb_substr(trim((string)($ob_ch['reason'] ?? '')), 0, 300);
-            $ob_old  = status_key($ob_o['status'] ?? 'pending');
-            $ob_move = ($ob_old !== $ob_new);
-            $ob_reason_ok = in_array($ob_new, ['cancelled', 'no_answer', 'returned'], true);
-            if (!$ob_move && !($ob_rsn !== '' && $ob_reason_ok)) continue;
-
-            $ob_ref  = (string)($ob_o['ref'] ?? '');
-            $ob_ern  = (float)($ob_o['m_earn'] ?? 0);
-            $ob_mail = '';
-            if ($ob_ref !== '' && ($ob_mk = find_marketer_by_code($ob_ref))) $ob_mail = (string)($ob_mk['email'] ?? '');
-
-            if ($ob_move && $ob_mail !== '' && $ob_ern > 0) {
-                if (status_releases_commission($ob_new) && !status_releases_commission($ob_old)) {
-                    commission_release($ob_mail, $ob_ern, $ob_i, 'تأكيد تسليم الأوردر');
-                    team_commission_release_for_order($ob_i, 'تأكيد تسليم الأوردر');
-                    $ob_rel += $ob_ern;
-                } elseif (status_reverses_commission($ob_new) && !status_reverses_commission($ob_old)) {
-                    commission_reverse($ob_mail, $ob_ern, $ob_i, status_label($ob_new));
-                    team_commission_reverse_for_order($ob_i, status_label($ob_new));
-                    $ob_rev += $ob_ern;
-                } elseif (status_releases_commission($ob_old) && !status_releases_commission($ob_new)) {
-                    commission_reverse($ob_mail, $ob_ern, $ob_i, 'تراجع عن التسليم: ' . status_label($ob_new));
-                    team_commission_reverse_for_order($ob_i, 'تراجع عن التسليم: ' . status_label($ob_new));
-                    $ob_rev += $ob_ern;
-                }
-            }
-
-            if ($ob_move) {
-                $ob_lbl = status_label($ob_new);
-                $ob_sfx = ($ob_rsn !== '' && in_array($ob_new, ['cancelled', 'no_answer', 'returned'], true)) ? ' — السبب: ' . $ob_rsn : '';
-                if (!empty($ob_o['user']) && strpos((string)$ob_o['user'], 'guest:') !== 0) {
-                    $ob_notifs[] = ['for' => strtolower((string)$ob_o['user']), 'text' => '📦 حالة طلبك أصبحت: ' . $ob_lbl . $ob_sfx, 'link' => 'dashboard/orders.php'];
-                }
-                if ($ob_mail !== '') {
-                    $ob_notifs[] = ['for' => strtolower($ob_mail), 'text' => '📦 حالة أوردر من لينكك: ' . $ob_lbl . $ob_sfx, 'link' => 'dashboard/marketer.php'];
-                }
-            }
-
-            $ob_updates[$ob_i] = ['status' => $ob_new, 'reason' => $ob_rsn, 'moved' => $ob_move];
-            $ob_resp['changed']++;
-            $ob_resp['changed_keys'][] = (string)($ob_ch['key'] ?? '');
-        }
-
-        // ===== 2) ملاحظات الإدارة =====
-        $ob_notes = [];
-        foreach ((array)($ob_payload['notes'] ?? []) as $ob_nt) {
-            if (!is_array($ob_nt)) continue;
-            $ob_txt = mb_substr(trim((string)($ob_nt['text'] ?? '')), 0, 500);
-            if ($ob_txt === '') continue;
-            $ob_i = $ob_find($ob_nt['key'] ?? '');
-            if ($ob_i < 0) { $ob_resp['errors'][] = 'طلب مش موجود للملاحظة: ' . (string)($ob_nt['key'] ?? ''); continue; }
-            $ob_notes[$ob_i] = $ob_txt;
-            $ob_resp['notes']++;
-            $ob_resp['note_keys'][] = (string)($ob_nt['key'] ?? '');
-            // الملاحظة توصل للمسوق صاحب الطلب في الدعم + الإشعار
-            $ob_nref  = (string)($ob_all[$ob_i]['ref'] ?? '');
-            $ob_nono  = (string)($ob_all[$ob_i]['order_no'] ?? '');
-            $ob_nmk   = ($ob_nref !== '') ? find_marketer_by_code($ob_nref) : null;
-            if (!$ob_nmk && $ob_nref !== '' && strpos($ob_nref, '@') !== false && function_exists('find_user')) $ob_nmk = find_user($ob_nref);
-            if ($ob_nmk) {
-                $ob_nmail = strtolower(trim((string)($ob_nmk['email'] ?? '')));
-                if ($ob_nmail !== '') {
-                    $ob_nmsg = '📝 ملاحظة إدارة على الطلب ' . $ob_nono . ': ' . $ob_txt;
-                    if (function_exists('wf_support_admin_message')) wf_support_admin_message($ob_nmail, $ob_nmsg);
-                    $ob_notifs[] = ['for' => $ob_nmail, 'text' => $ob_nmsg, 'link' => 'dashboard/support.php?ctx=marketer'];
-                }
-            }
-        }
-
-        // ===== كتابة واحدة لكل التغييرات =====
-        if ($ob_updates || $ob_notes) {
-            jupdate('orders.json', function (&$os) use ($ob_updates, $ob_notes) {
-                $n = 0;
-                foreach ($ob_updates as $ui => $u) {
-                    if (!isset($os[$ui])) continue;
-                    if ($u['moved']) {
-                        $os[$ui]['status']     = $u['status'];
-                        $os[$ui]['status_at']  = date('c');
-                        $os[$ui]['comm_state'] = status_releases_commission($u['status']) ? 'confirmed'
-                                               : (status_reverses_commission($u['status']) ? 'reversed' : 'pending');
-                        $os[$ui]['status_updated_by'] = 'admin';
-                    }
-                    if ($u['reason'] !== '' && in_array($u['status'], ['cancelled', 'no_answer'], true)) $os[$ui]['cancel_reason'] = 'الإدارة: ' . $u['reason'];
-                    if ($u['reason'] !== '' && $u['status'] === 'returned') $os[$ui]['return_reason'] = 'الإدارة: ' . $u['reason'];
-                    $n++;
-                }
-                foreach ($ob_notes as $ni => $ntxt) {
-                    if (!isset($os[$ni])) continue;
-                    if (!isset($os[$ni]['admin_notes']) || !is_array($os[$ni]['admin_notes'])) $os[$ni]['admin_notes'] = [];
-                    $os[$ni]['admin_notes'][] = ['note' => $ntxt, 'by' => admin_actor(), 'at' => date('c')];
-                    $os[$ni]['admin_note'] = $ntxt;
-                    $n++;
-                }
-                return $n > 0;
-            }, []);
-        }
-
-        // إشعارات مجمّعة في كتابة واحدة
-        if ($ob_notifs) {
-            foreach ($ob_notifs as &$ob_n) { $ob_n['at'] = date('c'); $ob_n['read'] = false; }
-            unset($ob_n);
-            jupdate('notifications.json', function (&$nn) use ($ob_notifs) {
-                if (!is_array($nn)) $nn = [];
-                foreach ($ob_notifs as $row) $nn[] = $row;
-                if (count($nn) > 500) $nn = array_slice($nn, -500);
-                return true;
-            }, []);
-        }
-
-        // ===== 3) الحذف النهائي (في الآخر عشان الفهارس تفضل صحيحة) =====
-        $ob_dels = array_values(array_filter(array_map('strval', (array)($ob_payload['deletes'] ?? []))));
-        if ($ob_dels) {
-            $ob_dr = wf_admin_delete_orders($ob_dels, '');
-            if (!empty($ob_dr['ok'])) {
-                $ob_resp['deleted'] = count($ob_dels);
-                $ob_resp['deleted_keys'] = $ob_dels;
-            } else {
-                $ob_resp['errors'][] = trim(strip_tags((string)($ob_dr['msg'] ?? 'تعذر الحذف')));
-            }
-        }
-
-        if ($ob_resp['changed'] || $ob_resp['notes'] || $ob_resp['deleted']) {
-            log_audit('orders_batch_save', '-', ['changed' => $ob_resp['changed'], 'notes' => $ob_resp['notes'],
-                'deleted' => $ob_resp['deleted'], 'released' => $ob_rel, 'reversed' => $ob_rev]);
-            $ob_bits = [];
-            if ($ob_resp['changed']) $ob_bits[] = $ob_resp['changed'] . ' حالة اتحدثت';
-            if ($ob_resp['notes'])   $ob_bits[] = $ob_resp['notes'] . ' ملاحظة اتحفظت';
-            if ($ob_resp['deleted']) $ob_bits[] = $ob_resp['deleted'] . ' طلب اتحذف نهائيًا';
-            $ob_resp['msg'] = '✅ ' . implode(' · ', $ob_bits)
-                . ($ob_rel > 0 ? ' · اتحررت عمولة ' . number_format($ob_rel, 2) . ' ج.م' : '')
-                . ($ob_rev > 0 ? ' · اتسحبت عمولة ' . number_format($ob_rev, 2) . ' ج.م' : '');
-            if ($ob_resp['errors']) $ob_resp['msg'] .= ' — ⚠️ ' . count($ob_resp['errors']) . ' مشكلة';
-        } else {
-            $ob_resp['msg'] = 'مفيش تغييرات تتحفظ';
-        }
-    }
-    if ($ob_ajax) {
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($ob_resp, JSON_UNESCAPED_UNICODE);
-        exit;
-    }
-    $msg = (string)$ob_resp['msg'];
-    $orders = jload('orders.json', [], false);
-}
-
-// 🔁 تغيير حالة عدة طلبات مرة واحدة + سبب واحد للكل (بكتابة واحدة للملف بدل طلب طلب)
-// نفس منطق العمولات بتاع الطلب الواحد: تحرير عند التسليم، سحب عند الإلغاء/الإرجاع/عدم الرد.
-if (isset($_POST['bulk_status']) && isset($_POST['bulk_order_nos']) && is_array($_POST['bulk_order_nos'])) {
-    if (!csrf_ok()) {
-        $msg = '⛔ انتهت صلاحية النموذج — حدّث الصفحة وحاول تاني';
-    } else {
-        $bk_new    = status_key((string)$_POST['bulk_status']);
-        $bk_reason = mb_substr(trim((string)($_POST['bulk_status_reason'] ?? '')), 0, 300);
-        $bk_all    = jload('orders.json', []);
-        if (!is_array($bk_all)) $bk_all = [];
-
-        // تحويل القيم المحددة (رقم الطلب أو idx|الفهرس|التاريخ) لفهارس
-        $bk_targets = [];
-        foreach ((array)$_POST['bulk_order_nos'] as $bk_pv) {
-            $bk_pv = (string)$bk_pv;
-            if (strpos($bk_pv, 'idx|') === 0) {
-                $bk_pp = explode('|', $bk_pv);
-                $bk_i  = (int)($bk_pp[1] ?? -1);
-                if (isset($bk_all[$bk_i])) $bk_targets[$bk_i] = $bk_all[$bk_i];
-                continue;
-            }
-            foreach ($bk_all as $bk_k => $bk_o) {
-                if ((string)($bk_o['order_no'] ?? '') === $bk_pv) { $bk_targets[$bk_k] = $bk_o; break; }
-            }
-        }
-
-        if (!$bk_targets) {
-            $msg = '⚠️ مفيش طلبات محددة — علّم على الطلبات الأول.';
-        } else {
-            $bk_changed = 0; $bk_same = 0; $bk_rel = 0.0; $bk_rev = 0.0;
-            $bk_notifs = []; $bk_rels = [];
-            foreach ($bk_targets as $bk_i => $bk_o) {
-                $bk_old = status_key($bk_o['status'] ?? 'pending');
-                if ($bk_old === $bk_new) { $bk_same++; continue; }
-                $bk_ref  = (string)($bk_o['ref'] ?? '');
-                $bk_ern  = (float)($bk_o['m_earn'] ?? 0);
-                $bk_mail = '';
-                if ($bk_ref !== '' && ($bk_mk = find_marketer_by_code($bk_ref))) $bk_mail = (string)($bk_mk['email'] ?? '');
-
-                if ($bk_mail !== '' && $bk_ern > 0) {
-                    if (status_releases_commission($bk_new) && !status_releases_commission($bk_old)) {
-                        commission_release($bk_mail, $bk_ern, $bk_i, 'تأكيد تسليم الأوردر (دفعة واحدة)');
-                        team_commission_release_for_order($bk_i, 'تأكيد تسليم الأوردر (دفعة واحدة)');
-                        $bk_rel += $bk_ern;
-                    } elseif (status_reverses_commission($bk_new) && !status_reverses_commission($bk_old)) {
-                        commission_reverse($bk_mail, $bk_ern, $bk_i, status_label($bk_new));
-                        team_commission_reverse_for_order($bk_i, status_label($bk_new));
-                        $bk_rev += $bk_ern;
-                    } elseif (status_releases_commission($bk_old) && !status_releases_commission($bk_new)) {
-                        commission_reverse($bk_mail, $bk_ern, $bk_i, 'تراجع عن التسليم: ' . status_label($bk_new));
-                        team_commission_reverse_for_order($bk_i, 'تراجع عن التسليم: ' . status_label($bk_new));
-                        $bk_rev += $bk_ern;
-                    }
-                }
-
-                // إشعارات العميل والمسوق — بتتجمّع وتتكتب مرة واحدة في الآخر
-                $bk_lbl = status_label($bk_new);
-                $bk_sfx = ($bk_reason !== '' && in_array($bk_new, ['cancelled', 'no_answer', 'returned'], true)) ? ' — السبب: ' . $bk_reason : '';
-                if (!empty($bk_o['user']) && strpos((string)$bk_o['user'], 'guest:') !== 0) {
-                    $bk_notifs[] = ['for' => strtolower((string)$bk_o['user']), 'text' => '📦 حالة طلبك أصبحت: ' . $bk_lbl . $bk_sfx, 'link' => 'dashboard/orders.php'];
-                }
-                if ($bk_mail !== '') {
-                    $bk_notifs[] = ['for' => strtolower($bk_mail), 'text' => '📦 حالة أوردر من لينكك: ' . $bk_lbl . $bk_sfx, 'link' => 'dashboard/marketer.php'];
-                }
-                $bk_rels[(string)($bk_o['order_no'] ?? ('#' . $bk_i))] = $bk_lbl;
-                $bk_changed++;
-            }
-
-            if ($bk_changed > 0) {
-                // كتابة واحدة لكل الحالات + حفظ السبب على كل طلب
-                jupdate('orders.json', function (&$os) use ($bk_targets, $bk_new, $bk_reason) {
-                    $n = 0;
-                    foreach ($bk_targets as $ti => $_) {
-                        if (!isset($os[$ti])) continue;
-                        if (status_key($os[$ti]['status'] ?? 'pending') === $bk_new) continue;
-                        $os[$ti]['status']     = $bk_new;
-                        $os[$ti]['status_at']  = date('c');
-                        $os[$ti]['comm_state'] = status_releases_commission($bk_new) ? 'confirmed'
-                                               : (status_reverses_commission($bk_new) ? 'reversed' : 'pending');
-                        if ($bk_reason !== '' && in_array($bk_new, ['cancelled', 'no_answer'], true)) $os[$ti]['cancel_reason'] = 'الإدارة: ' . $bk_reason;
-                        if ($bk_reason !== '' && $bk_new === 'returned') $os[$ti]['return_reason'] = 'الإدارة: ' . $bk_reason;
-                        $os[$ti]['status_updated_by'] = 'admin_bulk';
-                        $n++;
-                    }
-                    return $n > 0;
-                }, []);
-
-                if ($bk_notifs) {
-                    foreach ($bk_notifs as &$bk_n) { $bk_n['at'] = date('c'); $bk_n['read'] = false; }
-                    unset($bk_n);
-                    jupdate('notifications.json', function (&$nn) use ($bk_notifs) {
-                        if (!is_array($nn)) $nn = [];
-                        foreach ($bk_notifs as $row) $nn[] = $row;
-                        if (count($nn) > 500) $nn = array_slice($nn, -500);
-                        return true;
-                    }, []);
-                }
-
-                log_audit('order_status_bulk', '-', ['to' => $bk_new, 'count' => $bk_changed,
-                    'reason' => $bk_reason, 'released' => $bk_rel, 'reversed' => $bk_rev]);
-            }
-
-            if (!empty($_POST['ajax'])) {
-                header('Content-Type: application/json; charset=utf-8');
-                echo json_encode([
-                    'ok'           => true,
-                    'changed'      => $bk_changed,
-                    'same'         => $bk_same,
-                    'status_key'   => $bk_new,
-                    'status_label' => status_label($bk_new),
-                    'reason_txt'   => esc($bk_reason),
-                    'reason'       => ($bk_reason !== '' && in_array($bk_new, ['cancelled', 'no_answer', 'returned'], true)),
-                    'comm_txt'     => trim(($bk_rel > 0 ? 'اتحررت عمولة ' . number_format($bk_rel, 2) . ' ج.م ' : '')
-                                        . ($bk_rev > 0 ? 'واتسحبت عمولة ' . number_format($bk_rev, 2) . ' ج.م' : '')),
-                    'picked'       => array_values(array_map('strval', (array)$_POST['bulk_order_nos'])),
-                    'at'           => date('H:i'),
-                ], JSON_UNESCAPED_UNICODE);
-                exit;
-            }
-            $msg = '✅ اتحدثت حالة <b>' . $bk_changed . '</b> طلب لـ «' . esc(status_label($bk_new)) . '» في عملية واحدة'
-                 . ($bk_same > 0 ? ' — <span class="mut">' . $bk_same . ' كانوا بنفس الحالة واتخطوا</span>' : '')
-                 . ($bk_reason !== '' ? ' — السبب اتحفظ: «' . esc($bk_reason) . '» (بيظهر للمسوق والعميل)' : '')
-                 . ($bk_rel > 0 ? '<br>✅ اتحررت عمولة ' . number_format($bk_rel, 2) . ' ج.م' : '')
-                 . ($bk_rev > 0 ? '<br>↩️ اتسحبت عمولة ' . number_format($bk_rev, 2) . ' ج.م' : '');
-        }
-        $orders = jload('orders.json', [], false);
-    }
-}
-
 // ملاحظة الإدارة على الطلب (سجل ملاحظات بتتراكم على الطلب نفسه)
 if (isset($_POST['order_note_idx'])) {
     $ni = (int)$_POST['order_note_idx'];
-    $note_no_hint = trim((string)($_POST['order_note_no'] ?? ''));
-    if ($note_no_hint !== '') {
-        foreach ((array)jload('orders.json', [], false) as $nh_k => $nh_row) {
-            if ((string)($nh_row['order_no'] ?? '') === $note_no_hint) { $ni = (int)$nh_k; break; }
-        }
-    }
     $ntext = mb_substr(trim((string)($_POST['order_note_text'] ?? '')), 0, 500);
-    $note_ajax = !empty($_POST['ajax']);
-    $note_json = function ($arr) use ($note_ajax) {
-        if (!$note_ajax) return false;
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($arr, JSON_UNESCAPED_UNICODE);
-        exit;
-    };
     if ($ntext === '') {
         $msg = 'اكتب نص الملاحظة الأول.';
-        $note_json(['ok' => false, 'error' => 'اكتب نص الملاحظة الأول.']);
     } else {
         $saved_note = false;
         $saved_ref = '';
@@ -601,7 +221,6 @@ if (isset($_POST['order_note_idx'])) {
         }, []);
         if ($saved_note) {
             $msg = 'تم حفظ ملاحظة الإدارة ✅';
-            $note_json(['ok' => true, 'at' => date('H:i'), 'note' => esc($ntext)]);
             log_audit('order_note', '#' . $ni, ['len' => mb_strlen($ntext)]);
             // الملاحظة توصل للمسوق صاحب الطلب في شات الدعم بتاعه + إشعار — مش بس تتخزن على الطلب
             $mk_note = ($saved_ref !== '') ? find_marketer_by_code($saved_ref) : null;
@@ -616,7 +235,6 @@ if (isset($_POST['order_note_idx'])) {
             }
         } else {
             $msg = '⚠️ تعذر حفظ الملاحظة (الطلب غير موجود).';
-            $note_json(['ok' => false, 'error' => 'الطلب مش موجود — حدّث الصفحة']);
         }
     }
     $orders = jload('orders.json', []);
@@ -634,16 +252,6 @@ if (isset($_POST['adm_order_action'], $_POST['adm_order_no']) && (string)$_POST[
     } else {
         $adm_del_res = wf_admin_delete_orders([(string)$_POST['adm_order_no']], (string)($_POST['delete_reason'] ?? ''));
         $msg = !empty($adm_del_res['ok']) ? (string)$adm_del_res['msg'] : ('⚠️ ' . (string)($adm_del_res['msg'] ?? 'تعذر حذف الطلب'));
-        // زرار الحذف في الصف: بيرد JSON عشان الصف يتشال من الجدول من غير إعادة تحميل
-        if (!empty($_POST['ajax'])) {
-            header('Content-Type: application/json; charset=utf-8');
-            echo json_encode([
-                'ok'      => !empty($adm_del_res['ok']),
-                'message' => trim(strip_tags((string)$msg)),
-                'error'   => empty($adm_del_res['ok']) ? trim(strip_tags((string)$msg)) : '',
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
     }
     $orders = jload('orders.json', []);
 }
@@ -656,16 +264,6 @@ if (isset($_POST['bulk_delete_orders'])) {
     } else {
         $adm_bulk_del_res = wf_admin_delete_orders($bulk_order_nos, (string)($_POST['delete_reason'] ?? ''));
         $msg = !empty($adm_bulk_del_res['ok']) ? (string)$adm_bulk_del_res['msg'] : ('⚠️ ' . (string)($adm_bulk_del_res['msg'] ?? 'تعذر حذف الطلبات'));
-        if (!empty($_POST['ajax'])) {
-            header('Content-Type: application/json; charset=utf-8');
-            echo json_encode([
-                'ok'      => !empty($adm_bulk_del_res['ok']),
-                'message' => trim(strip_tags((string)$msg)),
-                'error'   => empty($adm_bulk_del_res['ok']) ? trim(strip_tags((string)$msg)) : '',
-                'picked'  => array_values(array_map('strval', $bulk_order_nos)),
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
     }
     $orders = jload('orders.json', []);
 }
@@ -718,83 +316,6 @@ if (isset($_POST['retry_order'])) {
     }
     $orders = jload('orders.json', []);
 }
-// 🔗 إعادة إرسال طلب لمنصة صفقة (بعد ما صفقة تقع أو المفتاح يتظبط) — من لوحة الطلبات.
-if (isset($_POST['safka_retry'])) {
-    $saf_no = is_scalar($_POST['safka_retry']) ? trim((string)$_POST['safka_retry']) : '';
-    if (!csrf_ok()) {
-        $msg = 'انتهت صلاحية النموذج. حدّث الصفحة وحاول مرة أخرى.';
-    } elseif ($saf_no === '') {
-        $msg = '⚠️ رقم الطلب غير صالح.';
-    } else {
-        $sr = function_exists('safka_push_order') ? safka_push_order($saf_no, null, true) : ['ok' => false, 'error' => 'مكتبة صفقة غير محمّلة'];
-        if (!empty($sr['ok'])) {
-            $msg = !empty($sr['serial'])
-                ? '✅ اتسجل الطلب ' . $saf_no . ' عند صفقة — رقم صفقة: ' . $sr['serial']
-                : '✅ اتسجل الطلب ' . $saf_no . ' عند صفقة.';
-        } else {
-            $msg = '⚠️ صفقة: ' . (string)($sr['error'] ?? 'فشل غير معروف');
-        }
-        log_audit('safka_retry', $saf_no, ['ok' => !empty($sr['ok']), 'error' => $sr['error'] ?? '']);
-    }
-    $orders = jload('orders.json', [], false);
-}
-// 🚧 قفل/فتح الموقع للزوار (ضغطة واحدة) — الأدمن بيكمل شغل عادي في الحالتين.
-if (isset($_POST['site_toggle_closed'])) {
-    if (!csrf_ok()) {
-        $msg = '⛔ انتهت صلاحية الجلسة — حدّث الصفحة وحاول تاني';
-    } else {
-        $want_closed = ((string)$_POST['site_toggle_closed'] === '1') ? '1' : '0';
-        jupdate('settings.json', function (&$st) use ($want_closed) {
-            if (!is_array($st)) $st = [];
-            $st['site_closed'] = $want_closed;
-            return true;
-        }, []);
-        log_audit('site_toggle_closed', $want_closed, ['by' => admin_actor()]);
-        $msg = $want_closed === '1'
-            ? '🚧 الموقع اتقفل للزوار — أي حد يدخل هيشوف صفحة الإغلاق، وإنت بتكمل عادي.'
-            : '✅ الموقع رجع مفتوح للزوار.';
-    }
-}
-
-// 🔄 تحديث جماعي لكل طلبات صفقة اللي لسه مش متسجلة — عملية واحدة + كتابة واحدة للملف (بدل طلب طلب).
-if (isset($_POST['safka_bulk'])) {
-    if (!csrf_ok()) {
-        $msg = 'انتهت صلاحية النموذج. حدّث الصفحة وحاول مرة أخرى.';
-    } elseif (!function_exists('safka_bulk_push')) {
-        $msg = '⚠️ مكتبة صفقة غير محمّلة.';
-    } else {
-        $bulk_limit = max(1, min(40, (int)($_POST['bulk_limit'] ?? 15)));
-        $bk = safka_bulk_push(['limit' => $bulk_limit, 'budget' => 22]);
-        if (empty($bk['ok'])) {
-            $msg = '⚠️ ' . (string)($bk['error'] ?? 'تعذر التحديث الجماعي');
-        } else {
-            $msg = '🔄 ' . (string)($bk['message'] ?? 'تم') . ($bk['remaining'] > 0 ? ' — دوس تاني لحد ما يخلص' : '');
-        }
-        $GLOBALS['_ADM_SAFKA_BULK'] = $bk;
-        if (!empty($_POST['ajax'])) {
-            header('Content-Type: application/json; charset=utf-8');
-            echo json_encode([
-                'ok'        => !empty($bk['ok']),
-                'message'   => (string)($bk['message'] ?? 'تم'),
-                'error'     => (string)($bk['error'] ?? ''),
-                'sent'      => (int)($bk['sent'] ?? 0),
-                'duplicate' => (int)($bk['duplicate'] ?? 0),
-                'failed'    => (int)($bk['failed'] ?? 0),
-                'remaining' => (int)($bk['remaining'] ?? 0),
-                'pending'   => (int)($bk['pending'] ?? 0),
-                'rows'      => array_map(function ($r) {
-                    return ['order_no' => (string)($r['order_no'] ?? ''), 'state' => (string)($r['state'] ?? ''),
-                            'serial' => (string)($r['serial'] ?? ''), 'reason' => (string)($r['reason'] ?? '')];
-                }, (array)($bk['rows'] ?? [])),
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-        log_audit('safka_bulk_push', 'orders', ['done' => $bk['done'] ?? 0, 'sent' => $bk['sent'] ?? 0,
-            'duplicate' => $bk['duplicate'] ?? 0, 'failed' => $bk['failed'] ?? 0, 'remaining' => $bk['remaining'] ?? 0]);
-    }
-    $orders = jload('orders.json', [], false);
-}
-
 // حفظ تعديلات المنتج كـ overrides مستقلة عن ملفات المصدر حتى لا يمحوها تحديث الكتالوج.
 if (isset($_POST['ov_plat'], $_POST['ov_id'], $_POST['ov_action'])) {
     $raw_plat = is_scalar($_POST['ov_plat']) ? (string)$_POST['ov_plat'] : '';
@@ -1054,6 +575,17 @@ if (isset($_POST['comm_email'], $_POST['comm_new_status'])) {
     log_audit('change_commission_status', $_POST['comm_email'], ['status' => $new_cs]);
     $msg = 'تم تحديث حالة عمولة المسوق ✅';
 }
+// ===== تسوية الأرصدة لمرة واحدة (بقرار صاحب الموقع) =====
+if (isset($_POST['wf_recon_apply'])) {
+    if (!csrf_ok()) $msg = '⛔ انتهت صلاحية الجلسة — حدّث الصفحة وحاول مرة أخرى';
+    else {
+        $rr = wf_recon_run(true);
+        $summ = [];
+        foreach ($rr as $x) $summ[] = $x['name'] . ':' . $x['status'];
+        log_audit('wf_recon_apply', 'wf-2026-11-25', ['rows' => $summ]);
+        $msg = 'تمت التسوية: ' . implode(' | ', $summ);
+    }
+}
 // ===== رفض طلب سحب (مع إرجاع المبلغ لرصيد المسوق) =====
 if (isset($_POST['payout_reject'])) {
     $ri = (int)$_POST['payout_reject'];
@@ -1224,7 +756,7 @@ $love_total_count = max($active_wish_total, count(array_filter($love_log, functi
 $orders = jload('orders.json', []);
 if (!is_array($orders)) $orders = [];
 $rev = array_sum(array_map(function ($o) { return (float)($o['total'] ?? 0); }, $orders));
-$mout = array_sum(array_map(function ($o) { return (float)($o['m_earn'] ?? 0); }, $orders));
+$mout = array_sum(array_map(function ($o) { return wf_order_commission($o); }, $orders));
 $delivered = count(array_filter($orders, function ($o) { return ($o['status'] ?? '') === 'تم التوصيل'; }));
 $pending = count(array_filter($orders, function ($o) { return status_key($o['status'] ?? '') === 'pending'; }));
 $all_users = users();
@@ -1360,7 +892,6 @@ $tabs = [
     'payments'      => [' مراجعة المدفوعات', count(array_filter($orders, function ($o) { return ($o['payment_status'] ?? '') === 'proof_uploaded'; }))],
     'audit'         => [' سجل النشاط', count($audit_logs)],
     'notifications' => [' الإشعارات', ''],
-    'stores'        => ['🏬 المتاجر', (function_exists('wfv_stores_all') ? count(wfv_stores_all()) : 0)],
     'settings'      => [' الإعدادات', ''],
 ];
 echo '<details class="admin-extra-nav"><summary>أقسام متابعة إضافية</summary><nav class="adm-tabs" aria-label="أقسام الإدارة الإضافية">';
@@ -1376,11 +907,7 @@ echo '</nav></details>';
 // 1. TAB: OVERVIEW (نظرة عامة شاملة)
 // =========================================================================
 if ($tab === 'overview') {
-    $ov_saf_pend = 0;
-    foreach ($orders as $__o) { if ((string)($__o['plat'] ?? '') === 'safqa' && !in_array((string)($__o['safka']['state'] ?? ''), ['sent', 'duplicate'], true) && trim((string)($__o['order_no'] ?? '')) !== '') $ov_saf_pend++; }
-    echo '<section class="card"><h2>تحتاج مراجعتك</h2><div class="action-queue">'
-        . ($ov_saf_pend > 0 ? '<a class="btn outline" href="?tab=orders" style="border-color:var(--amber-400);color:var(--amber-700)">🔄 طلبات لسه مش متسجلة في صفقة (' . $ov_saf_pend . ')</a>' : '')
-        . '<a class="btn outline" href="?tab=orders&status=pending">' . wf_svg_icon('orders') . 'طلبات جديدة (' . (int)$pending . ')</a>' . '<a class="btn outline" href="?tab=commissions">' . wf_svg_icon('wallet') . 'مراجعة السحوبات</a><a class="btn outline" href="?tab=requests">' . wf_svg_icon('camera') . 'طلبات توفير منتج (' . count($open_prod_reqs) . ')</a></div></section>';
+    echo '<section class="card"><h2>تحتاج مراجعتك</h2><div class="action-queue"><a class="btn outline" href="?tab=orders&status=pending">' . wf_svg_icon('orders') . 'طلبات جديدة (' . (int)$pending . ')</a>' . '<a class="btn outline" href="?tab=commissions">' . wf_svg_icon('wallet') . 'مراجعة السحوبات</a><a class="btn outline" href="?tab=requests">' . wf_svg_icon('camera') . 'طلبات توفير منتج (' . count($open_prod_reqs) . ')</a></div></section>';
     // آخر الأخطاء الفادحة المسجّلة تلقائيًا (تساعد في معرفة سبب «تعذر تحميل الصفحة مؤقتًا»)
     $wf_err_rows = jload('wf_errors.json', []);
     if (is_array($wf_err_rows) && $wf_err_rows) {
@@ -1887,45 +1414,6 @@ elseif ($tab === 'orders') {
     }
     echo '</div>';
 
-    // 🔗 صفقة: التحديث الجماعي — عملية واحدة وكتابة واحدة بدل ما نحدّث كل طلب لوحده
-    $saf_pending_nos = [];
-    foreach ($orders as $o) {
-        if ((string)($o['plat'] ?? '') !== 'safqa') continue;
-        if (trim((string)($o['order_no'] ?? '')) === '') continue;
-        if (in_array((string)($o['safka']['state'] ?? ''), ['sent', 'duplicate'], true)) continue;
-        $saf_pending_nos[] = (string)$o['order_no'];
-    }
-    $bk_last = $GLOBALS['_ADM_SAFKA_BULK'] ?? null;
-    if ($saf_pending_nos || $bk_last) {
-        $bk_map = ['sent' => ['✅ اتسجل', '#dcfce7', 'var(--tone-15803d)'], 'duplicate' => ['♻️ موجود بالفعل', '#dcfce7', 'var(--tone-15803d)'], 'dry' => ['🧪 تجربة', '#e0e7ff', 'var(--electro-blue)'], 'off' => ['⏸ متوقف', '#f1f5f9', 'var(--slate-500)'], 'failed' => ['⚠️ فشل', '#fee2e2', 'var(--red-700)']];
-        echo '<details class="card" style="margin-bottom:14px"' . ($bk_last ? ' open' : '') . '><summary style="cursor:pointer;font-weight:900;font-size:15px">🔗 صفقة: تسجيل الطلبات دفعة واحدة' . (count($saf_pending_nos) > 0 ? ' <span class="adm-badge-cnt">' . count($saf_pending_nos) . '</span>' : ' ✅') . '</summary>';
-        echo '<p class="mut" id="safBulkSummary" data-pending="' . count($saf_pending_nos) . '" style="margin:6px 0 10px">' . (count($saf_pending_nos) > 0
-                ? 'فيه <b>' . count($saf_pending_nos) . '</b> طلب لسه مش متسجل عند صفقة. الزرار بيبعتهم <b>في عملية واحدة</b> وبيحفظ ملف الطلبات <b>مرة واحدة</b> في الآخر — أسرع بكتير من تحديث كل طلب لوحده.'
-                : 'كل طلبات صفقة متسجلة ✅ — مفيش حاجة محتاجة تحديث.') . '</p>';
-        if (count($saf_pending_nos) > 0) {
-            echo '<form class="saf-bulk-form" method="post" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' . csrf_field()
-               . '<input type="hidden" name="safka_bulk" value="1">'
-               . '<label style="font-size:13px;font-weight:800">عدد الطلبات في المرة: '
-               . '<select name="bulk_limit" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line)">'
-               . '<option value="10">10</option><option value="15" selected>15</option><option value="25">25</option><option value="40">40</option></select></label>'
-               . '<button class="btn pri" type="submit">🔄 تحديث الكل الآن</button>'
-               . '<span class="mut" style="font-size:12px">مابيتكررش: اللي متسجل بالفعل بيتخطى تلقائيًا.</span></form>';
-        }
-        echo '<div id="safBulkResults"></div>';
-        if ($bk_last && !empty($bk_last['rows'])) {
-            echo '<details style="margin-top:10px" open><summary style="cursor:pointer;font-weight:800;font-size:13px">📋 نتائج وأسباب آخر تحديث (' . count($bk_last['rows']) . ' طلب)</summary>';
-            echo '<table class="data-table" style="margin-top:8px"><tr><th>الطلب</th><th>النتيجة</th><th>السبب / رقم صفقة</th></tr>';
-            foreach ($bk_last['rows'] as $brow) {
-                $bb = $bk_map[(string)$brow['state']] ?? ['—', '#f1f5f9', 'var(--slate-500)'];
-                echo '<tr><td dir="ltr"><b>' . esc((string)$brow['order_no']) . '</b></td>'
-                   . '<td><span style="padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:' . $bb[1] . ';color:' . $bb[2] . '">' . $bb[0] . '</span></td>'
-                   . '<td>' . esc((string)$brow['reason']) . (!empty($brow['serial']) ? ' <span class="mut" dir="ltr">(صفقة #' . esc((string)$brow['serial']) . ')</span>' : '') . '</td></tr>';
-            }
-            echo '</table></details>';
-        }
-        echo '</details>';
-    }
-
     // ===== تعديل كامل لطلب محدد (?tab=orders&edit=ORD-...) — كل التفاصيل بما فيها العمولة =====
     $adm_edit_no = trim((string)($_GET['edit'] ?? ''));
     $adm_edit_o = null;
@@ -1974,26 +1462,19 @@ elseif ($tab === 'orders') {
            . '<button class="btn sm" style="background:#b91c1c;border-color:#b91c1c;color:#fff">🗑 حذف الطلب نهائيًا</button>'
            . '</form></div>';
     }
-    // 💾 حفظ واحد للصفحة كلها: أي تغيير في الحالة أو السبب أو ملاحظة + أي تحديد للحذف
-    // بيتجمّع كله في طلب واحد وكتابة واحدة لملف الطلبات لما تدوس «حفظ التغييرات».
-    echo '<div id="ordSaveBar" style="position:sticky;top:8px;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eef6ff;border:1px solid #bfdbfe;border-radius:14px;padding:10px 12px;margin:8px 0 10px">'
-       . '<b style="font-size:14px">💾 حفظ الصفحة</b>'
-       . '<span id="ordDirty" class="mut" style="font-size:12px">مفيش تغييرات لسه</span>'
-       . '<button type="button" id="ordSaveAll" class="btn pri sm" disabled>حفظ التغييرات</button>'
-       . '<button type="button" id="ordReset" class="btn outline sm" disabled>تراجع</button>'
-       . '<label style="display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;margin:0">'
-       . '<input type="checkbox" id="ordPickAll"> تحديد كل المعروض للحذف</label>'
-       . '<span class="mut" style="font-size:12px">غيّر الحالة أو اكتب سبب/ملاحظة أو علّم على حذف — كله بيتحفظ بالزرار ده مرة واحدة.</span>'
-       . '<span id="ordSaveMsg" style="font-size:12px;font-weight:800"></span>'
-       . '</div>';
-
-    echo '<div data-ui="u-1ae67359 d13"><table class="data-table rtable" id="ordersTable" data-ui-table="pending" aria-busy="true" data-ui="u-5d985ec3 do"><tr><th>حذف</th><th>#</th><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الإجمالي</th><th>المسوق</th><th>الحالة / السبب / ملاحظة</th></tr>';
+    echo '<form id="ordBulkForm" method="post" data-confirm="حذف كل الطلبات المحددة نهائيًا من النظام؟ الحذف النهائي مابيرجعش، وأي عمولة لسه مفعّلة هتتسحب من مسوقها (زي الإلغاء). للإلغاء العادي استخدم تغيير الحالة بدل الحذف." style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0">' . csrf_field()
+        . '<input type="hidden" name="bulk_delete_orders" value="1">'
+        . '<label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" onchange="document.querySelectorAll(\'.ord-pick\').forEach(function(c){c.checked=this.checked;},this)"> تحديد كل المعروض</label>'
+        . '<button type="submit" class="btn sm" style="color:#b91c1c">🗑 حذف المحدد نهائيًا</button>'
+        . '<span class="mut" style="font-size:12px">الحذف النهائي للطلبات التست/المكررة/الغلط بس — الطلب بيتمسح من الإدارة والمسوق والعميل وعمولته المفعّلة بتتسحب، ونسخة أمان بتتأرشف عند الإدارة.</span>'
+        . '</form>';
+    echo '<div data-ui="u-1ae67359 d13"><table class="data-table rtable" data-ui-table="pending" aria-busy="true" data-ui="u-5d985ec3 do"><tr><th>تحديد</th><th>#</th><th>التاريخ</th><th>المنتج</th><th>العميل</th><th>الإجمالي</th><th>المسوق</th><th>الحالة</th><th>ملاحظة الإدارة</th><th>حالة الإرسال للمصدر</th></tr>';
     foreach ($rev_orders as $idx => $o) {
         // قيمة الحذف: رقم الطلب، وللصفوف القديمة اللي من غير رقم طلب بنستخدم الفهرس + تاريخ الطلب كهوية آمنة
         $del_val = trim((string)($o['order_no'] ?? '')) !== '' ? (string)$o['order_no'] : ('idx|' . (int)$idx . '|' . (string)($o['at'] ?? ''));
         $del_lbl = trim((string)($o['order_no'] ?? '')) !== '' ? (string)$o['order_no'] : ('#' . ((int)$idx + 1));
-        echo '<tr id="ordRow' . (int)$idx . '" data-key="' . esc($del_val) . '" data-order-no="' . esc((string)($o['order_no'] ?? '')) . '" data-idx="' . (int)$idx . '" data-orig="' . esc(status_key($o['status'] ?? '')) . '">';
-        echo '<td><input type="checkbox" class="ord-pick" value="' . esc($del_val) . '" aria-label="تحديد الطلب للحذف"></td>';
+        echo '<tr>';
+        echo '<td><input type="checkbox" class="ord-pick" form="ordBulkForm" name="bulk_order_nos[]" value="' . esc($del_val) . '" aria-label="تحديد الطلب للحذف الجماعي"></td>';
         echo '<td><b>#' . ($idx + 1) . '</b><br><span class="mut" dir="ltr">' . esc($o['order_no'] ?? '') . '</span></td>';
         echo '<td dir="ltr">' . esc(substr($o['at'] ?? '', 0, 16)) . '</td>';
         // كل التفاصيل (العميل والهاتف والعنوان والكمية والسعر والشحن والعمولة والملاحظات) في الديالوج الكبير — الجدول فضل بسيط
@@ -2002,188 +1483,28 @@ elseif ($tab === 'orders') {
         echo '<td><b data-ui="u-8bf4bd79 d2k">' . number_format((float)($o['total'] ?? 0),2) . ' ' . esc(wf_ui_currency($o)) . '</b></td>';
         $mk_row = ((string)($o['ref'] ?? '') !== '') ? find_marketer_by_code((string)$o['ref']) : null;
         echo '<td>' . ($mk_row ? '<b>' . esc((string)($mk_row['name'] ?? '')) . '</b><br>' : '') . '<span dir="ltr" class="mut">' . esc($o['ref'] ?: '—') . '</span></td>';
-        echo '<td>'
-           . '<select class="ord-status" name="status" data-ui="u-3173ae86 d39 d1u dt d1v do dm">';
+        echo '<td><form data-confirm="تغيير حالة الطلب قد يؤكد أو يعكس عمولاته بحسب منطق النظام الحالي. هل تريد حفظ الحالة المختارة؟" method="post" data-ui="u-67647882 d19"><input type="hidden" name="order_idx" value="' . (int)$idx . '"><input name="status_reason" maxlength="300" placeholder="سبب الإلغاء/الإرجاع (يظهر للمسوق)" style="margin-bottom:6px"><select name="new_status" onchange="wfRequestConfirmSubmit(this.form)" data-ui="u-3173ae86 d39 d1u dt d1v do dm">';
         foreach ($statuses as $sk) echo '<option value="' . esc($sk) . '"' . (status_key($o['status'] ?? '') === $sk ? ' selected' : '') . '>' . esc(status_label($sk)) . '</option>';
-        echo '</select>'
-           . '<input class="ord-reason" maxlength="300" data-orig="" placeholder="سبب الإلغاء/الإرجاع (يظهر للمسوق)" style="margin-top:6px;width:170px">'
-           . '<div id="ordReason' . (int)$idx . '" style="margin-top:6px;font-size:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:5px 8px;color:#9a3412' . (trim((string)($o['cancel_reason'] ?? $o['return_reason'] ?? '')) !== '' ? '' : ';display:none') . '">' . (trim((string)($o['cancel_reason'] ?? $o['return_reason'] ?? '')) !== '' ? '<b>سبب:</b> ' . esc(mb_substr((string)($o['cancel_reason'] ?? $o['return_reason']), 0, 80)) : '') . '</div>'
-           . '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--slate-500)">📝 ملاحظة الإدارة</summary>'
-           . '<input class="ord-note" maxlength="500" placeholder="اكتب ملاحظة..." data-ui="u-a2e2dc8d d3l d3m do dt d2w" style="width:150px;margin-top:6px"></details>'
-           . '<div style="margin-top:6px"><a class="btn sm outline" href="?tab=orders&edit=' . urlencode((string)($o['order_no'] ?? '')) . '" title="تعديل كل تفاصيل الطلب بما فيها العمولة">تعديل كامل</a>'
-           . '<span class="ord-saved" id="ordSaved' . (int)$idx . '" style="display:none;font-size:12px;font-weight:800;color:var(--tone-15803d);margin-inline-start:6px"></span></div>'
-           . '<div class="ord-delflag" id="ordDelFlag' . (int)$idx . '" style="display:none;margin-top:6px;font-size:12px;font-weight:800;color:#b91c1c">🗑 هيتحذف نهائيًا لما تدوس «حفظ التغييرات»</div>';
-        // 🔗 طلبات منصة صفقة: نعرض حالة التسجيل عند صفقة (أول ما العميل يبعت الطلب بيتسجل تلقائيًا)
-        $saf = (($o['plat'] ?? '') === 'safqa' && is_array($o['safka'] ?? null)) ? $o['safka'] : null;
-        if ($saf) {
-            $saf_st = (string)($saf['state'] ?? '');
-            $saf_map = [
-                'sent'   => ['✅ متسجل في صفقة', '#dcfce7', 'var(--tone-15803d)'],
-                'failed' => ['⚠️ محلي فقط — لم يُرسل', '#fee2e2', 'var(--red-700)'],
-                'duplicate' => ['✅ موجود بالفعل في صفقة', '#dcfce7', 'var(--tone-15803d)'],
-                'dry'    => ['🧪 تجربة — لم يُرسل', '#e0e7ff', 'var(--electro-blue)'],
-                'off'    => ['⏸ الربط متوقف', '#f1f5f9', 'var(--slate-500)'],
-            ];
-            $sfb = $saf_map[$saf_st] ?? ['⏳ لم يُرسل بعد', 'var(--amber-100)', 'var(--amber-600)'];
-            echo '<div id="safWrap' . (int)$idx . '" style="margin-top:6px"><span class="saf-badge" style="padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:' . $sfb[1] . ';color:' . $sfb[2] . '">' . $sfb[0] . '</span>';
-            if (!empty($saf['serial'])) echo '<br><span class="mut" dir="ltr">صفقة #' . esc((string)$saf['serial']) . '</span>';
-            if (!in_array($saf_st, ['sent', 'duplicate'], true)) {
-                echo '<br><form class="saf-retry-form" method="post" data-ui="u-dd31d1d6 d3a d19">' . csrf_field()
-                   . '<input type="hidden" name="safka_retry" value="' . esc((string)($o['order_no'] ?? '')) . '">'
-                   . '<button class="btn sm outline" data-ui="u-45cb4c14 d3b do" title="يجرّب يسجّل الطلب عند صفقة تاني">إعادة الإرسال لصفقة</button></form>';
-                if (!empty($saf['reason'])) echo '<br><span class="mut" style="font-size:12px">' . esc((string)$saf['reason']) . '</span>';
-                elseif (!empty($saf['error'])) echo '<br>' . wf_det_text((string)$saf['error'], 40, 'سبب عدم التسجيل في صفقة — طلب ' . ($o['order_no'] ?? ''), 'تفاصيل الخطأ');
-            }
-            echo '</div>';
-        }
+        echo '</select><button class="btn sm outline" style="margin-top:6px" title="يحفظ السبب المكتوب مع الحالة الحالية — حتى من غير ما تغيّر الحالة">💾 حفظ السبب</button></form>'
+           . '<a class="btn sm outline" style="margin-top:6px" href="?tab=orders&edit=' . urlencode((string)($o['order_no'] ?? '')) . '" title="تعديل كل تفاصيل الطلب بما فيها العمولة">تعديل كامل</a>'
+           . '<form method="post" data-confirm="حذف الطلب ' . esc($del_lbl) . ' نهائيًا من النظام؟ هيتمسح من قوائم الإدارة والمسوق والعميل ومش هيرجع، وأي عمولة لسه مفعّلة هتتسحب من المسوق (زي الإلغاء). للإلغاء العادي غيّر الحالة بدل الحذف." style="margin-top:6px">' . csrf_field()
+           . '<input type="hidden" name="adm_order_action" value="delete"><input type="hidden" name="adm_order_no" value="' . esc($del_val) . '">'
+           . '<button class="btn sm" style="color:#b91c1c;border-color:#fecaca" title="حذف الطلب نهائيًا من النظام">🗑 حذف نهائي</button></form></td>';
+        // الملاحظات المكتوبة بتظهر في ديالوج «تفاصيل إضافية» — الخلية فيها فورم الإضافة فقط
+        echo '<td data-ui="u-5d985ec3 do">';
+        echo '<form method="post" data-ui="u-67647882 d19"><input type="hidden" name="order_note_idx" value="' . (int)$idx . '"><input name="order_note_text" maxlength="500" placeholder="اكتب ملاحظة..." data-ui="u-a2e2dc8d d3l d3m do dt d2w" style="width:150px"> <button class="btn sm" data-ui="u-03ebc769 do d3h">حفظ</button></form></td>';
         $sync_st = $o['source_sync_status'] ?? 'pending';
         $sync_badges = ['pending' => ['⏳ لم يُرسل', 'var(--amber-100)', 'var(--amber-600)'], 'processing' => [' جارٍ الإرسال', '#dbeafe', 'var(--electro-blue)'], 'sent' => [' أُرسل للمصدر', '#dcfce7', 'var(--tone-15803d)'], 'failed' => [' فشل الإرسال', '#fee2e2', 'var(--red-700)']];
         $snb = $sync_badges[$sync_st] ?? $sync_badges['pending'];
-        if (!$saf) {
-        echo '<div style="margin-top:6px"><span style="padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:' . $snb[1] . ';color:' . $snb[2] . '">' . wf_svg_icon('clock',16) . esc(wf_ui_plain($snb[0])) . '</span>';
+        echo '<td><span style="padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:' . $snb[1] . ';color:' . $snb[2] . '">' . wf_svg_icon('clock',16) . esc(wf_ui_plain($snb[0])) . '</span>';
         if ($sync_st === 'failed') {
             echo ' <form data-confirm="إعادة إرسال الطلب للمصدر قد تبدأ تنفيذه. تحقق من عدم إرساله بالفعل ثم أكد المحاولة." method="post" data-ui="u-dd31d1d6 d3a d19"><input type="hidden" name="retry_order" value="' . (int)$idx . '"><button class="btn sm outline" data-ui="u-45cb4c14 d3b do"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-refresh></use></svg> إعادة المحاولة</button></form>';
             if (!empty($o['source_last_error'])) echo '<br>' . wf_det_text($o['source_last_error'], 40, 'خطأ الإرسال للمصدر — طلب ' . ($o['order_no'] ?? ''), 'تفاصيل الخطأ');
         }
-        echo '</div>';
-        }
         echo '</td>';
-
         echo '</tr>';
     }
     echo '</table></div></div>';
-
-    // 💾 زرار واحد للصفحة: بيجمع كل اللي اتغيّر (حالة/سبب/ملاحظة/تحديد حذف) ويحفظه في طلب واحد.
-    echo '<script>(function(){'
-        . 'var saveBtn=document.getElementById("ordSaveAll"),resetBtn=document.getElementById("ordReset"),'
-        . 'dirtyEl=document.getElementById("ordDirty"),msgEl=document.getElementById("ordSaveMsg"),pickAll=document.getElementById("ordPickAll");'
-        . 'if(!saveBtn)return;'
-        . 'function rows(){return Array.prototype.slice.call(document.querySelectorAll("#ordersTable tr[data-key]"))}'
-        . 'function collect(){'
-        . 'var changes=[],notes=[],deletes=[];'
-        . 'rows().forEach(function(tr){'
-        . 'var key=tr.getAttribute("data-key"),orig=tr.getAttribute("data-orig")||"";'
-        . 'var sel=tr.querySelector(".ord-status"),rsn=tr.querySelector(".ord-reason"),nt=tr.querySelector(".ord-note"),pk=tr.querySelector(".ord-pick");'
-        . 'var sVal=sel?sel.value:orig,rVal=rsn?rsn.value.trim():"",nVal=nt?nt.value.trim():"";'
-        . 'var dfl=document.getElementById("ordDelFlag"+tr.getAttribute("data-idx"));'
-        . 'var picked=!!(pk&&pk.checked);'
-        . 'if(dfl)dfl.style.display=picked?"block":"none";'
-        . 'var rOk=["cancelled","no_answer","returned"].indexOf(sVal)>=0;'
-        . 'if(sVal!==orig||(rVal!==""&&rOk))changes.push({key:key,status:sVal,reason:rVal});'
-        . 'if(nVal!=="")notes.push({key:key,text:nVal});'
-        . 'if(picked)deletes.push(key);'
-        . '});'
-        . 'return {changes:changes,notes:notes,deletes:deletes};'
-        . '}'
-        . 'function refresh(){'
-        . 'var c=collect(),n=c.changes.length+c.notes.length+c.deletes.length;'
-        . 'if(dirtyEl)dirtyEl.textContent=n?("فيه "+n+" تغيير لسه ماتحفظش"):"مفيش تغييرات لسه";'
-        . 'saveBtn.disabled=!n;if(resetBtn)resetBtn.disabled=!n;'
-        . 'if(dirtyEl)dirtyEl.style.color=n?"#b45309":"";'
-        . '}'
-        . 'document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#ordersTable"))refresh()},true);'
-        . 'document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest("#ordersTable"))refresh()},true);'
-        . 'if(pickAll)pickAll.addEventListener("change",function(){'
-        . 'document.querySelectorAll("#ordersTable .ord-pick").forEach(function(c){c.checked=pickAll.checked});refresh();'
-        . '});'
-        . 'if(resetBtn)resetBtn.addEventListener("click",function(){'
-        . 'var q="ترجع كل التغييرات اللي عملتها من غير حفظ؟";'
-        . 'if(window.wfConfirm){window.wfConfirm(q,function(){location.reload()})}else if(window.confirm(q)){location.reload()}'
-        . '});'
-        . 'function toast(t,k){if(window.wfToast){window.wfToast(t,k||"ok")}else if(msgEl){msgEl.textContent=t}}'
-        . 'saveBtn.addEventListener("click",function(){'
-        . 'var payload=collect();'
-        . 'if(!payload.changes.length&&!payload.notes.length&&!payload.deletes.length){toast("مفيش تغييرات تتحفظ","error");return}'
-        . 'var q=[];'
-        . 'if(payload.changes.length)q.push(payload.changes.length+" تغيير حالة");'
-        . 'if(payload.notes.length)q.push(payload.notes.length+" ملاحظة");'
-        . 'if(payload.deletes.length)q.push("حذف "+payload.deletes.length+" طلب نهائيًا");'
-        . 'var go=function(){'
-        . 'saveBtn.disabled=true;var old=saveBtn.innerHTML;saveBtn.innerHTML="⏳ بيحفظ...";'
-        . 'var body=new FormData();body.set("orders_batch",JSON.stringify(payload));body.set("ajax","1");'
-        . 'var bs=document.getElementById("wfSessionBootstrap");'
-        . 'var tok=window.WF_CSRF||(bs&&bs.getAttribute("data-csrf"))||"";if(tok)body.set("csrf_token",tok);'
-        . 'fetch(window.location.pathname+"?tab=orders",{method:"POST",body:body,credentials:"same-origin"})'
-        . '.then(function(r){return r.text()})'
-        . '.then(function(txt){var res=null,i0=txt.indexOf("{"),i1=txt.lastIndexOf("}");'
-        . 'if(i0>=0&&i1>i0){try{res=JSON.parse(txt.slice(i0,i1+1))}catch(e){res=null}}'
-        . 'if(!res)throw new Error("bad");return res})'
-        . '.then(function(res){'
-        . 'saveBtn.disabled=false;saveBtn.innerHTML=old;'
-        . 'if(!res.ok){toast((res.errors&&res.errors[0])||"تعذر الحفظ","error");refresh();return}'
-        . '(res.changed_keys||[]).forEach(function(k){'
-        . 'var tr=document.querySelector("tr[data-key=\\""+k+"\\"]");if(!tr)return;'
-        . 'var sel=tr.querySelector(".ord-status"),rsn=tr.querySelector(".ord-reason"),idx=tr.getAttribute("data-idx");'
-        . 'if(sel)tr.setAttribute("data-orig",sel.value);'
-        . 'if(rsn)rsn.value="";'
-        . 'var saved=document.getElementById("ordSaved"+idx);'
-        . 'if(saved){saved.style.display="inline-block";saved.textContent="✅ اتحفظ "+res.at;}'
-        . 'var rd=document.getElementById("ordReason"+idx);'
-        . 'var s2=sel?sel.value:"";'
-        . 'if(rd&&["cancelled","no_answer","returned"].indexOf(s2)>=0){rd.style.display="block";}'
-        . '});'
-        . '(res.note_keys||[]).forEach(function(k){'
-        . 'var tr=document.querySelector("tr[data-key=\\""+k+"\\"]");if(!tr)return;'
-        . 'var nt=tr.querySelector(".ord-note"),idx=tr.getAttribute("data-idx");if(nt)nt.value="";'
-        . 'var saved=document.getElementById("ordSaved"+idx);'
-        . 'if(saved){saved.style.display="inline-block";saved.textContent="✅ اتحفظ "+res.at;}'
-        . '});'
-        . '(res.deleted_keys||[]).forEach(function(k){'
-        . 'var tr=document.querySelector("tr[data-key=\\""+k+"\\"]");if(!tr)return;'
-        . 'tr.style.transition="opacity .25s";tr.style.opacity="0";'
-        . 'setTimeout(function(){tr.parentNode&&tr.parentNode.removeChild(tr)},260);'
-        . '});'
-        . 'if(pickAll)pickAll.checked=false;'
-        . 'toast(res.msg||"اتحفظ",(res.errors&&res.errors.length)?"error":"ok");'
-        . 'refresh();'
-        . '})'
-        . '.catch(function(){saveBtn.disabled=false;saveBtn.innerHTML=old;toast("تعذر الاتصال — ماتحفظش حاجة","error")});'
-        . '};'
-        . 'if(window.wfConfirm){window.wfConfirm("حفظ التغييرات: "+q.join(" + ")+"؟",go)}else{go()}'
-        . '});'
-        . 'refresh();'
-        . '})();</script>';
-
-    // 🔗 صندوق صفقة: نفس الفكرة — دفعة واحدة من غير إعادة تحميل
-    echo '<script>(function(){'
-        . 'var sb=document.querySelector("form.saf-bulk-form");if(!sb)return;'
-        . 'function toast(t,k){if(window.wfToast){window.wfToast(t,k||"ok")}}'
-        . 'sb.addEventListener("submit",function(ev){'
-        . 'ev.preventDefault();ev.stopPropagation();'
-        . 'var btn=sb.querySelector("button[type=submit]");if(!btn||btn.disabled)return;'
-        . 'var oldHtml=btn.innerHTML;btn.disabled=true;btn.innerHTML="⏳ بيبعت...";'
-        . 'var body=new FormData(sb);body.set("ajax","1");'
-        . 'fetch(window.location.pathname+"?tab=orders",{method:"POST",body:body,credentials:"same-origin"})'
-        . '.then(function(r){return r.text()})'
-        . '.then(function(txt){var res=null,i0=txt.indexOf("{"),i1=txt.lastIndexOf("}");'
-        . 'if(i0>=0&&i1>i0){try{res=JSON.parse(txt.slice(i0,i1+1))}catch(e){res=null}}'
-        . 'if(!res)throw new Error("bad");return res})'
-        . '.then(function(res){'
-        . 'btn.disabled=false;btn.innerHTML=oldHtml;'
-        . 'var sm=document.getElementById("safBulkSummary");if(sm&&res.message)sm.innerHTML=res.message;'
-        . 'var bm={sent:["✅ متسجل في صفقة","#dcfce7","var(--tone-15803d)"],duplicate:["✅ موجود بالفعل في صفقة","#dcfce7","var(--tone-15803d)"],dry:["🧪 تجربة — لم يُرسل","#e0e7ff","var(--electro-blue)"],off:["⏸ الربط متوقف","#f1f5f9","var(--slate-500)"],failed:["⚠️ محلي فقط — لم يُرسل","#fee2e2","var(--red-700)"]};'
-        . '(res.rows||[]).forEach(function(r){'
-        . 'var tr=document.querySelector("tr[data-order-no=\""+r.order_no+"\"]");if(!tr)return;'
-        . 'var wrap=tr.querySelector("[id^=safWrap]");if(!wrap)return;'
-        . 'var b=bm[r.state]||["⏳ لم يُرسل","var(--amber-100)","var(--amber-600)"];'
-        . 'var h="<span class=\'saf-badge\' style=\'padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:"+b[1]+";color:"+b[2]+"\'>"+b[0]+"</span>";'
-        . 'if(r.serial)h+="<br><span class=\'mut\' dir=\'ltr\'>صفقة #"+r.serial+"</span>";'
-        . 'if(r.reason)h+="<br><span class=\'mut\' style=\'font-size:12px\'>"+r.reason+"</span>";'
-        . 'wrap.innerHTML=h;'
-        . '});'
-        . 'var box=document.getElementById("safBulkResults");'
-        . 'if(box&&(res.rows||[]).length){'
-        . 'var h="<details open style=\'margin-top:10px\'><summary style=\'cursor:pointer;font-weight:800;font-size:13px\'>📋 نتائج وأسباب آخر تحديث ("+res.rows.length+" طلب)</summary><table class=\'data-table\' style=\'margin-top:8px\'><tr><th>الطلب</th><th>النتيجة</th><th>السبب / رقم صفقة</th></tr>";'
-        . 'res.rows.forEach(function(r){var b=bm[r.state]||["—","#f1f5f9","var(--slate-500)"];'
-        . 'h+="<tr><td dir=\'ltr\'><b>"+r.order_no+"</b></td><td><span style=\'padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800;background:"+b[1]+";color:"+b[2]+"\'>"+b[0]+"</span></td><td>"+r.reason+(r.serial?" <span class=\'mut\' dir=\'ltr\'>(صفقة #"+r.serial+")</span>":"")+"</td></tr>"});'
-        . 'box.innerHTML=h+"</table></details>";'
-        . '}'
-        . 'toast(res.message||res.error||"تم",(res.ok?"ok":"error"));'
-        . '})'
-        . '.catch(function(){btn.disabled=false;btn.innerHTML=oldHtml;toast("تعذر الاتصال بالسيرفر","error")});'
-        . '},true);'
-        . '})();</script>';
-
 }
 
 // =========================================================================
@@ -2203,7 +1524,7 @@ elseif ($tab === 'products') {
     echo '<input type="hidden" name="tab" value="products">';
     echo '<input name="q" value="' . esc($q) . '" placeholder="ابحث باسم المنتج أو الكود..." data-ui="u-b05aa79a d2i d3c d3d dt d24 d1v">';
     echo '<select name="plat" data-ui="u-747828c1 d3d dt d24 d1v">';
-    foreach (['all' => 'كل المنتجات', 'manual' => 'منتجات يدوية', 'vendoor' => 'قسم 1 (Vendoor)', 'safqa' => 'قسم 2 (Safqa)', 'timehand' => 'قسم 3 (Timehand)', 'angazny' => 'قسم 4 (Angazny)', 'm5zoon' => 'الخليج (M5zoon)', 'cezma' => 'Cezma (سيزما)', 'g2g' => 'المنتجات الرقمية', 'social' => 'خدمات السوشيال'] as $pk => $plbl) {
+    foreach (['all' => 'كل المنتجات', 'manual' => 'منتجات يدوية', 'vendoor' => 'قسم 1 (Vendoor)', 'safqa' => 'قسم 2 (Safqa)', 'timehand' => 'قسم 3 (Timehand)', 'angazny' => 'قسم 4 (Angazny)', 'm5zoon' => 'الخليج (M5zoon)', 'shopmart' => 'Shopmart', 'cezma' => 'Cezma (سيزما)', 'g2g' => 'المنتجات الرقمية', 'social' => 'خدمات السوشيال'] as $pk => $plbl) {
         echo '<option value="' . esc($pk) . '"' . ($plat_f === $pk ? ' selected' : '') . '>' . esc($plbl) . '</option>';
     }
     echo '</select><button class="btn"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-search></use></svg> بحث</button></form>';
@@ -2299,34 +1620,24 @@ elseif ($tab === 'marketers') {
 
     // ===== صفحة تفاصيل مسوق محدد =====
     $mk_view = trim((string)($_GET['mk'] ?? ''));
-    if ($mk_view === '') {
-        echo '<div class="adm-box" style="margin-bottom:14px">'
-           . '<h3 style="margin:0 0 6px">🔑 كلمة سر أي حساب</h3>'
-           . '<p class="mut" style="margin:0 0 10px;font-size:13px">الباسوردات متشفّرة ومستحيل تظهر — من هنا تقدر تحط <b>باسورد مؤقت</b> تسلّمه لصاحب الحساب (يتغيّر بعد الدخول)، أو تبعتله <b>كود استعادة</b> على بريده.</p>'
-           . '<form method="post" action="admin.php?tab=marketers" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">'
-           . '<input type="hidden" name="csrf_token" value="' . esc(csrf_token()) . '">'
-           . '<label style="flex:1;min-width:240px">بريد الحساب<input class="input" type="email" name="wf_pw_email" dir="ltr" required placeholder="user@mail.com"></label>'
-           . '<button class="btn sm" type="submit" name="wf_pw_act" value="send_reset">📧 إرسال كود استعادة</button>'
-           . '<button class="btn sm pri" type="submit" name="wf_pw_act" value="temp_pass" onclick="return confirm(\'هتحط باسورد مؤقت جديد للحساب ده. متأكد؟\')">🔑 باسورد مؤقت جديد</button>'
-           . '</form></div>';
-    }
     if ($mk_view !== '') {
         $mu = null;
         foreach ($marketers as $x) { if (($x['email'] ?? '') === $mk_view) { $mu = $x; break; } }
         if ($mu) {
             $mref = $mu['ref_code'] ?? '';
             $mo = function_exists('wf_orders_by_ref') ? wf_orders_by_ref($orders, $mref) : array_values(array_filter($orders, function ($o) use ($mref) { return ($o['ref'] ?? '') === $mref; }));
-            $mo_rev = array_reverse($mo, true);
+            $mo_rev = array_reverse(array_filter($mo, function ($o) { return !status_reverses_commission($o['status'] ?? ''); }), true); // الملغي/المرتجع مش بيظهر في قائمة العمولات (التاريخ كامل في تبويب الطلبات)
             $mrev = array_sum(array_map(function ($o) { return (float)($o['total'] ?? 0); }, $mo));
-            $mcomm = array_sum(array_map(function ($o) { return (float)($o['m_earn'] ?? 0); }, $mo));
+            $mcomm = array_sum(array_map(function ($o) { return wf_order_earned($o); }, $mo));
             $mclicks = (int)($mk_clicks[$mref]['total_clicks'] ?? 0);
             $muv = is_array($mk_clicks[$mref]['unique_visitors'] ?? null) ? count($mk_clicks[$mref]['unique_visitors']) : 0;
             $mconv = $mclicks > 0 ? round(count($mo) / $mclicks * 100, 2) : 0;
             $mteam = array_filter($all_users, function ($x) use ($mref) { return ($x['referred_by'] ?? '') === $mref; });
-            $mstatus = $mu['comm_status'] ?? 'pending';
-            $mpending = $mstatus === 'pending' ? $mcomm : 0;
-            $mconfirmed = $mstatus === 'confirmed' ? $mcomm : 0;
-            $mpaid = $mstatus === 'paid' ? $mcomm : 0;
+            // الحساب من الطلبات الفعلية (الملغي/المرتجع مش محسوب) والسحوبات المعتمدة — مش من حالة الحساب العامة
+            $mtot = wf_marketer_comm_totals($mo, (string)($mu['email'] ?? ''));
+            $mpending = $mtot['pending'];
+            $mconfirmed = $mtot['remaining'];
+            $mpaid = $mtot['withdrawn'];
 
             // أفضل منتجاته مبيعاً
             $mprods = [];
@@ -2336,7 +1647,7 @@ elseif ($tab === 'marketers') {
                 if (!isset($mprods[$k])) $mprods[$k] = ['name' => $oo['pname'] ?? '', 'qty' => 0, 'total' => 0, 'comm' => 0];
                 $mprods[$k]['qty'] += (int)($oo['qty'] ?? 1);
                 $mprods[$k]['total'] += (float)($oo['total'] ?? 0);
-                $mprods[$k]['comm'] += (float)($oo['m_earn'] ?? 0);
+                $mprods[$k]['comm'] += wf_order_commission($oo);
             }
             uasort($mprods, function ($a, $b) { return $b['comm'] <=> $a['comm']; });
 
@@ -2353,7 +1664,7 @@ elseif ($tab === 'marketers') {
             echo '<div class="kpis" data-ui="u-f2235598 d1r">';
             echo '<div class="kpi" data-ui="u-bc691366 d6"><b>' . number_format($mclicks) . '</b><span> نقرات على رابطه</span></div>';
             echo '<div class="kpi" data-ui="u-85fe13fb d2q"><b>' . number_format($muv) . '</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-user></use></svg> زوار فريدين</span></div>';
-            echo '<div class="kpi" data-ui="u-97b96627 d5"><b>' . count($mo) . '</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-orders></use></svg> الطلبات</span></div>';
+            echo '<div class="kpi" data-ui="u-97b96627 d5"><b>' . count($mo) . '</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-orders></use></svg> كل الطلبات (بما فيها الملغي/المرتجع)</span></div>';
             echo '<div class="kpi" data-ui="u-3824e45f d4"><b>' . $mconv . '%</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-chart></use></svg> نسبة التحويل</span></div>';
             echo '<div class="kpi" data-ui="u-3824e45f d4"><b>' . number_format($mcomm, 2) . ' ج.م</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-wallet></use></svg> إجمالي العمولة</span></div>';
             echo '<div class="kpi" data-ui="u-61cbd4d0 d3o"><b>' . count($mteam) . '</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-users></use></svg> فريقه</span></div>';
@@ -2378,7 +1689,7 @@ elseif ($tab === 'marketers') {
             echo '</div>';
             echo '</div>';
 
-            echo '<div data-ui="u-aec60660 dl du d1 d2d"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-orders></use></svg> كل طلبات المسوق بكل تفاصيلها (' . count($mo_rev) . ')</div>';
+            echo '<div data-ui="u-aec60660 dl du d1 d2d"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-orders></use></svg> الطلبات المحسوبة في العمولة (' . count($mo_rev) . ' من ' . count($mo) . ' — الملغي/المرتجع مخفي)</div>';
             if ($mo_rev) {
                 echo '<div data-ui="u-1ae67359 d13"><table class="data-table rtable" data-ui-table="pending" aria-busy="true" data-ui="u-5d985ec3 do"><tr><th>رقم الطلب/التاريخ</th><th>المنتج</th><th>العميل</th><th>المنطقة والعنوان</th><th>الإجمالي</th><th>عمولته</th><th>الحالة</th><th>التفاصيل</th></tr>';
                 foreach ($mo_rev as $oo) {
@@ -2391,7 +1702,7 @@ elseif ($tab === 'marketers') {
                     echo '<td>' . esc($oo['cname'] ?? '') . '<br><span dir="ltr">' . esc($oo['cphone'] ?? '') . '</span>' . (trim((string)($oo['cphone2'] ?? '')) !== '' ? '<br><span dir="ltr" class="mut">' . esc($oo['cphone2']) . '</span>' : '') . '</td>';
                     echo '<td>' . esc($oo['city'] ?? '') . ' — ' . esc($oo['district'] ?? '') . '<br><span class="mut">' . esc(mb_substr((string)($oo['address'] ?? ''), 0, 40)) . '</span></td>';
                     echo '<td><b>' . number_format((float)($oo['total'] ?? 0), 2) . ' ' . esc(function_exists('wf_ui_currency') ? wf_ui_currency($oo) : 'ج.م') . '</b>' . ((float)($oo['discount'] ?? 0) > 0 ? '<br><span class="mut" style="color:var(--success)">خصم ' . number_format((float)($oo['discount'] ?? 0), 2) . ' ج.م</span>' : '') . '</td>';
-                    echo '<td data-ui="u-8b877a44 d1x dc">+' . number_format((float)($oo['m_earn'] ?? 0), 2) . ' ج.م<br><span class="mut">' . esc($cs_lbl19) . '</span></td>';
+                    echo '<td data-ui="u-8b877a44 d1x dc">+' . number_format(wf_order_commission($oo), 2) . ' ج.م<br><span class="mut">' . esc($cs_lbl19) . '</span></td>';
                     echo '<td>' . wf_order_badge($oo['status'] ?? '') . '</td>';
                     echo '<td>' . wf_details_btn('كل تفاصيل الطلب ' . $oo_no, wf_order_details_rows($oo, true), 'تفاصيل إضافية') . ' <a class="btn sm outline" href="?tab=orders&edit=' . urlencode($oo_no) . '">تعديل كامل</a></td>';
                     echo '</tr>';
@@ -2406,7 +1717,7 @@ elseif ($tab === 'marketers') {
     $lb = [];
     foreach ($marketers as $u) {
         $mo = array_filter($orders, function ($o) use ($u) { return ($o['ref'] ?? '') === ($u['ref_code'] ?? ''); });
-        $mc = array_sum(array_map(function ($o) { return (float)($o['m_earn'] ?? 0); }, $mo));
+        $mc = array_sum(array_map(function ($o) { return wf_order_earned($o); }, $mo));
         if ($mc > 0) $lb[] = ['name' => $u['name'] ?? '', 'ref' => $u['ref_code'] ?? '', 'earn' => $mc, 'orders' => count($mo)];
     }
     usort($lb, function ($a, $b) { return $b['earn'] <=> $a['earn']; });
@@ -2431,7 +1742,7 @@ elseif ($tab === 'marketers') {
     foreach ($marketers as $u) {
         $mo = array_filter($orders, function ($o) use ($u) { return ($o['ref'] ?? '') === ($u['ref_code'] ?? ''); });
         $ms = array_sum(array_map(function ($o) { return (float)($o['total'] ?? 0); }, $mo));
-        $mc = array_sum(array_map(function ($o) { return (float)($o['m_earn'] ?? 0); }, $mo));
+        $mc = array_sum(array_map(function ($o) { return wf_order_earned($o); }, $mo));
         $tm = count(array_filter($all_users, function ($x) use ($u) { return ($x['referred_by'] ?? '') === ($u['ref_code'] ?? ''); }));
         $mkst = $u['status'] ?? 'approved';
         $st_badge = $mkst === 'approved' ? '<span class="badge green"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-check></use></svg> مفعل</span>' : ($mkst === 'suspended' ? '<span class="badge neutral"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-close></use></svg> موقوف</span>' : '<span class="badge amber"><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-clock></use></svg> قيد المراجعة</span>');
@@ -2728,35 +2039,51 @@ elseif ($tab === 'chats') {
 // 16. TAB: COMMISSIONS (العمولات والمدفوعات: pending → confirmed → paid)
 // =========================================================================
 elseif ($tab === 'commissions') {
+    $wf_rc = wf_recon_run(false);
+    $wf_rc_ready = 0; foreach ($wf_rc as $x) if ($x['status'] === 'ready') $wf_rc_ready++;
+    echo '<div class="card" style="margin-bottom:14px"><h2>تسوية الأرصدة لاستحقاق الطلبات المسلّمة</h2><table><tr><th>المسوق</th><th>الرصيد المتاح الحالي</th><th>التعديل</th><th>الحالة</th></tr>';
+    $wf_lbl = ['ready' => 'جاهز', 'done' => 'تمت', 'applied' => 'تمت', 'mismatch' => 'القيمة اتغيرت — متخطّى', 'pending_payout' => 'فيه سحب معلق — متخطّى', 'missing' => 'غير موجود'];
+    foreach ($wf_rc as $x) echo '<tr><td>' . esc($x['name']) . '</td><td>' . number_format((float)$x['balance'], 2) . '</td><td dir="ltr">' . ($x['delta'] > 0 ? '+' : '') . number_format($x['delta'], 2) . '</td><td>' . esc($wf_lbl[$x['status']] ?? $x['status']) . '</td></tr>';
+    echo '</table>';
+    if ($wf_rc_ready > 0) echo '<form method="post" style="margin-top:10px">' . csrf_field() . '<button class="btn" name="wf_recon_apply" value="1" type="submit">تنفيذ التسوية (مرة واحدة)</button></form>';
+    echo '</div>';
     $comm_rows = [];
     foreach ($marketers as $u) {
         $mo = array_filter($orders, function ($o) use ($u) { return ($o['ref'] ?? '') === ($u['ref_code'] ?? ''); });
-        $mc = array_sum(array_map(function ($o) { return (float)($o['m_earn'] ?? 0); }, $mo));
-        if ($mc <= 0 && (float)($u['balance'] ?? 0) <= 0) continue;
-        $st_comm = $u['comm_status'] ?? 'pending';
+        $mc = array_sum(array_map(function ($o) { return wf_order_earned($o); }, $mo));
+        $tt_row = wf_marketer_comm_totals($mo, (string)($u['email'] ?? ''));
+        if ($mc <= 0 && (float)($u['balance'] ?? 0) <= 0 && $tt_row['pending'] <= 0 && $tt_row['withdrawn'] <= 0) continue;
+        // الحالة المعروضة مشتقة من الطلبات الفعلية والسحوبات مش من علامة الحساب القديمة
+        $st_comm = $tt_row['pending'] > 0 ? 'pending' : ($tt_row['remaining'] > 0 ? 'confirmed' : ($tt_row['withdrawn'] > 0 ? 'paid' : ($u['comm_status'] ?? 'pending')));
         $comm_rows[] = [
             'name' => $u['name'] ?? '', 'email' => $u['email'] ?? '', 'ref' => $u['ref_code'] ?? '',
-            'orders' => count($mo), 'total' => $mc, 'balance' => (float)($u['balance'] ?? 0),
-            'pending_bal' => (float)($u['pending_balance'] ?? 0), 'status' => $st_comm,
+            'orders' => count(array_filter($mo, function ($o) { return !status_reverses_commission($o['status'] ?? ''); })), 'total' => $mc, 'balance' => (float)($u['balance'] ?? 0),
+            'pending_bal' => (float)($u['pending_balance'] ?? 0), 'status' => $st_comm, 'tot' => $tt_row,
             'custom_pct' => (float)($u['custom_comm_pct'] ?? 0),
         ];
     }
     usort($comm_rows, function ($a, $b) { return $b['total'] <=> $a['total']; });
 
-    $tot_pending = array_sum(array_map(function ($r) { return $r['status'] === 'pending' ? $r['total'] : 0; }, $comm_rows));
-    $tot_conf = array_sum(array_map(function ($r) { return $r['status'] === 'confirmed' ? $r['total'] : 0; }, $comm_rows));
-    $tot_paid = array_sum(array_map(function ($r) { return $r['status'] === 'paid' ? $r['total'] : 0; }, $comm_rows));
+    // الإجماليات من الطلبات الفعلية: معلقة = لسه ماتسلمتش، مؤكدة = اتسلمت وماتسحبتش، مدفوعة = سحوبات معتمدة (الملغي/المرتجع خارج الحساب)
+    $tot_pending = array_sum(array_map(function ($r) { return $r['tot']['pending']; }, $comm_rows));
+    $tot_conf = array_sum(array_map(function ($r) { return $r['tot']['remaining']; }, $comm_rows));
+    $tot_paid = array_sum(array_map(function ($r) { return $r['tot']['withdrawn']; }, $comm_rows));
+    $tot_delivered = array_sum(array_map(function ($r) { return $r['tot']['delivered']; }, $comm_rows));
+    $tot_over = array_sum(array_map(function ($r) { return $r['tot']['overdrawn']; }, $comm_rows));
+    $tot_waived = array_sum(array_map(function ($r) { return $r['tot']['waived']; }, $comm_rows));
 
     echo '<div class="kpis" data-ui="u-25724057 d0">';
-    echo '<div class="kpi" data-ui="u-97b96627 d5"><b>' . number_format($tot_pending, 2) . ' ج.م</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-clock></use></svg> عمولات معلقة (Pending)</span></div>';
+    echo '<div class="kpi" data-ui="u-97b96627 d5"><b>' . number_format($tot_pending, 2) . ' ج.م</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-clock></use></svg> عمولات قيد التسليم (غير مستحقة، خارج الإجمالي)</span></div>';
     echo '<div class="kpi" data-ui="u-bc691366 d6"><b>' . number_format($tot_conf, 2) . ' ج.م</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-check></use></svg> عمولات مؤكدة (Confirmed)</span></div>';
     echo '<div class="kpi" data-ui="u-3824e45f d4"><b>' . number_format($tot_paid, 2) . ' ج.م</b><span><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-wallet></use></svg> عمولات مدفوعة (Paid)</span></div>';
-    echo '<div class="kpi" data-ui="u-85fe13fb d2q"><b>' . number_format($tot_pending + $tot_conf + $tot_paid, 2) . ' ج.م</b><span>إجمالي العمولات</span></div>';
+    echo '<div class="kpi" data-ui="u-85fe13fb d2q"><b>' . number_format($tot_delivered, 2) . ' ج.م</b><span>إجمالي العمولات المستحقة (المسلّمة فقط)</span></div>';
+    echo '<div class="kpi"><b>' . number_format($tot_over, 2) . ' ج.م</b><span>سحوبات معتمدة زيادة عن المستحق (تنبيه، بدون تعديل أرصدة)</span></div>';
+    if ($tot_waived > 0) echo '<div class="kpi"><b>' . number_format($tot_waived, 2) . ' ج.م</b><span>زيادة سحب متنازل عنها بقرار صاحب الموقع (ليست دين)</span></div>';
     echo '</div>';
 
     echo '<div class="adm-box"><h2><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-wallet></use></svg> إدارة عمولات المسوقين (الحالة والدفع)</h2>';
     if ($comm_rows) {
-        echo '<table class="data-table rtable" data-ui-table="pending" aria-busy="true" data-ui="u-5d985ec3 do"><tr><th>المسوق</th><th>كود الإحالة</th><th>الطلبات</th><th>إجمالي العمولة</th><th>الرصيد المتاح</th><th>حالة العمولة</th><th>تغيير الحالة</th></tr>';
+        echo '<table class="data-table rtable" data-ui-table="pending" aria-busy="true" data-ui="u-5d985ec3 do"><tr><th>المسوق</th><th>كود الإحالة</th><th>الطلبات المحسوبة (غير الملغي/المرتجع)</th><th>إجمالي العمولة المستحقة</th><th>الرصيد المتاح</th><th>حالة العمولة</th><th>تغيير الحالة</th></tr>';
         foreach ($comm_rows as $cr) {
             echo '<tr>';
             echo '<td><b>' . esc($cr['name']) . '</b><br><span dir="ltr" class="mut">' . esc($cr['email']) . '</span></td>';
@@ -4666,27 +3993,6 @@ elseif ($tab === 'jumia' && function_exists('jmi_stats')) {
     }
 }
 
-elseif ($tab === 'stores') {
-    $all_stores = function_exists('wfv_stores_all') ? wfv_stores_all() : [];
-    echo '<div class="adm-box"><h2>🏬 المتاجر</h2><p class="mut">كل متجر له تصميم الموقع نفسه، ومنتجات وطلبات ورابط خاص.</p>';
-    echo '<p><a class="btn pri" href="stores_admin.php">إدارة المتاجر / إنشاء متجر جديد</a></p>';
-    if ($all_stores) {
-        echo '<table class="data-table rtable"><tr><th>المتجر</th><th>صاحب المتجر</th><th>منتجات</th><th>طلبات</th><th>مبيعات</th><th></th></tr>';
-        foreach ($all_stores as $sl => $row) {
-            $stt = wfv_store_stats((string)$sl);
-            echo '<tr><td><b>' . esc((string)($row['name'] ?? $sl)) . '</b></td>'
-                . '<td>' . esc((string)($row['owner_email'] ?? '—')) . '</td>'
-                . '<td>' . (int)$stt['items'] . '</td><td>' . (int)$stt['orders'] . '</td>'
-                . '<td>' . number_format($stt['revenue'], 0) . ' ج.م</td>'
-                . '<td><a class="btn sm" href="vendor.php?store=' . urlencode((string)$sl) . '">إدارة</a> '
-                . '<a class="btn sm" href="../vendor.php?store=' . urlencode((string)$sl) . '" target="_blank" rel="noopener">المتجر</a></td></tr>';
-        }
-        echo '</table>';
-    } else {
-        echo '<p class="mut">مفيش متاجر لسه.</p>';
-    }
-    echo '</div>';
-}
 elseif ($tab === 'settings') {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
         $allowed = []; foreach (site_settings_schema() as $grp) foreach ($grp as $k => $d) $allowed[$k] = 1;
@@ -4700,18 +4006,6 @@ elseif ($tab === 'settings') {
         $GLOBALS['_st_cache'] = null;
     }
     $st = jload('settings.json', []); if (!is_array($st)) $st = [];
-    // 🚧 حالة الموقع + زرار قفل/فتح واحد
-    // نقراها من الملف مباشرة (مش من الكاش) عشان تظهر صح بعد الضغط على الزرار
-    $wf_closed_now = in_array(strtolower(trim((string)($st['site_closed'] ?? '0'))), ['1', 'on', 'yes', 'true', 'closed', 'مقفول'], true);
-    echo '<div class="adm-box" style="border:1px solid ' . ($wf_closed_now ? '#fecaca' : '#bbf7d0') . ';background:' . ($wf_closed_now ? '#fef2f2' : '#f0fdf4') . '">'
-       . '<h2 style="font-size:16px">' . ($wf_closed_now ? '🚧 الموقع مقفول للزوار' : '✅ الموقع مفتوح للزوار') . '</h2>'
-       . '<p class="mut" style="margin:6px 0 10px">' . ($wf_closed_now
-            ? 'أي زائر بيدخل دلوقتي بيشوف صفحة إغلاق برقم التواصل. إنت كأدمن شغال عادي (اللوحة والطلبات والمنتجات كلها متاحة).'
-            : 'اضغط الزرار لو عايز تقفل المتجر مؤقتًا (مثلًا وقت مشكلة في الشبكة) — الأدمن بيكمل شغل عادي.') . '</p>'
-       . '<form method="post" style="display:inline">' . csrf_field()
-       . '<input type="hidden" name="site_toggle_closed" value="' . ($wf_closed_now ? '0' : '1') . '">'
-       . '<button class="btn ' . ($wf_closed_now ? 'pri' : '') . ' sm" type="submit">' . ($wf_closed_now ? '✅ افتح الموقع للزوار' : '🚧 اقفل الموقع مؤقتًا') . '</button>'
-       . '</form></div>';
     echo '<div class="adm-box"><h2><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-settings></use></svg> إعدادات المتجر والنظام</h2><table class="data-table rtable" data-ui-table="pending" aria-busy="true">';
     echo '<tr><td data-ui="u-6f21dd9e dc d5c">اسم المتجر</td><td>' . esc(BRAND) . '</td></tr>';
     echo '<tr><td data-ui="u-00703584 dc">إصدار النظام</td><td>' . esc(SITE_VER) . '</td></tr>';
@@ -4733,33 +4027,6 @@ elseif ($tab === 'settings') {
         echo '</div></details>';
     }
     echo '<div class="settings-save"><button class="btn pri">حفظ كل الإعدادات</button></div></form>';
-    // 🔗 حالة ربط صفقة: مفتاح + وضع التشغيل + كاش قائمة الشحن + آخر العمليات — واختبار سريع
-    $saf_key  = function_exists('safka_api_key') ? safka_api_key() : '';
-    $saf_mode = function_exists('safka_mode') ? safka_mode() : 'off';
-    $saf_pl   = function_exists('safka_price_list') ? jload('safka_price_list.json', [], false) : [];
-    $saf_logs = jload('safka_log.json', [], false);
-    $saf_last = is_array($saf_logs) ? array_slice(array_values($saf_logs), -4) : [];
-    $saf_test = null;
-    if (isset($_GET['safka_test']) && function_exists('safka_selftest')) $saf_test = safka_selftest();
-    $mode_lbl = ['live' => '🟢 شغّال — كل طلب بيتسجل عند صفقة فورًا', 'dry' => '🧪 وضع تجربة — بيتجهّز الطلب ومابيتسجلش', 'off' => '⏸ متوقف'];
-    echo '<div class="adm-box" data-ui="u-3529f42b dq du d5g"><h2><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-refresh></use></svg> ربط الطلبات بمنصة صفقة</h2><ul data-ui="u-e88fa5d6 d5h">';
-    echo '<li><b>المفتاح:</b> ' . ($saf_key !== '' ? '<span class="badge green">مضبوط ✓</span> <span class="mut" dir="ltr">…' . esc(substr($saf_key, -4)) . '</span>' : '<span class="badge amber">مش مضبوط</span> — حِط المفتاح (spk_…) في إعدادات المجموعة اللي فوق واحفظ') . '</li>';
-    echo '<li><b>الوضع الحالي:</b> ' . esc($mode_lbl[$saf_mode] ?? $saf_mode) . '</li>';
-    $saf_cache_at = (int)($saf_pl['at'] ?? 0);
-    echo '<li><b>قائمة شحن صفقة:</b> ' . (is_array($saf_pl['rows'] ?? null) ? count($saf_pl['rows']) . ' محافظة' : '<span class="mut">لسه مفيش كاش</span>') . ($saf_cache_at ? ' · آخر تحديث ' . esc(date('Y-m-d H:i', $saf_cache_at)) : '') . '</li>';
-    if ($saf_test !== null) {
-        echo '<li>' . (!empty($saf_test['ok'])
-            ? '✅ الاتصال بصفقة شغّال — قائمة الشحن فيها <b>' . (int)($saf_test['governorates'] ?? 0) . '</b> محافظة.'
-            : '⚠️ فشل الاختبار: ' . esc((string)($saf_test['error'] ?? 'خطأ غير معروف'))) . '</li>';
-    }
-    foreach ($saf_last as $lg) {
-        if (!is_array($lg)) continue;
-        $what = (string)($lg['what'] ?? '');
-        $line = ['order_sent' => '✅ اتسجل طلب', 'order_failed' => '⚠️ فشل تسجيل طلب', 'dry_run' => '🧪 تجربة', 'price_list_error' => '⚠️ قائمة الشحن', 'product_error' => '⚠️ بيانات منتج'][$what] ?? $what;
-        echo '<li class="mut" dir="rtl">' . esc($line) . ' — ' . esc(substr((string)($lg['at'] ?? ''), 0, 16)) . (($lg['order_no'] ?? '') !== '' ? ' · <span dir="ltr">' . esc((string)$lg['order_no']) . '</span>' : '') . (($lg['error'] ?? '') !== '' ? ' · ' . esc(mb_substr((string)$lg['error'], 0, 120)) : '') . '</li>';
-    }
-    echo '<li><a class="btn sm outline" href="?tab=settings&safka_test=1#safka">اختبار الاتصال بصفقة الآن</a> <span class="mut">(بيقرأ قائمة الشحن بس — مابيعملش ولا طلب)</span></li>';
-    echo '</ul><p class="mut" data-ui="u-3529f42b">طريقة الشغل: العميل يبعت الطلب على الموقع → الطلب بيتحفظ عندنا فورًا → بيتسجل عند صفقة في نفس الثانية بالبيانات الأساسية بس (الاسم، الموبايل، البديل لو موجود، العنوان، الملاحظات) + الحد الأدنى اللي صفقة بترفض الطلب من غيره (المنتج واللون، المحافظة، الإجمالي) — بدون صفحات أو عمولة أو أي تفاصيل إضافية → رقم صفقة بيظهر جنب الطلب في تاب «الطلبات». لو صفقة وقعت أو المفتاح باظ، الطلب بيفضل عندنا معلّم «محلي فقط» وزر «إعادة الإرسال لصفقة» بيظبطه.</p></div>';
     echo '<div class="adm-box" data-ui="u-3529f42b dq du d5g"><h2><svg class=wf-ico aria-hidden=true focusable=false><use href=#icon-file></use></svg> منين أجيب الأكواد دي؟</h2><ul data-ui="u-e88fa5d6 d5h">'
        . '<li><b>Google Analytics 4:</b> analytics.google.com → Admin → Data Streams → Web → انسخ <b>Measurement ID</b> (يبدأ بـ G-).</li>'
        . '<li><b>Meta Pixel:</b> business.facebook.com → Events Manager → Connect Data Sources → Web → Pixel → انسخ <b>Pixel ID</b> (15-16 رقم).</li>'

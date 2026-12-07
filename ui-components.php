@@ -110,11 +110,10 @@ function wf_ui_sprite() {
 
 /** رقم واتساب الدعم (من إعدادات الموقع ← رقم الموبايل كبديل) — أرقام فقط، وفااضي لو مفيش. */
 function wf_support_wa_number() {
-    if (defined('WF_HIDE_SUPPORT_CONTACT') && WF_HIDE_SUPPORT_CONTACT) return ''; // الرقم/الواتساب مخفيين من الموقع
     $n = '';
     if (function_exists('site_setting')) {
         $n = trim((string)site_setting('whatsapp'));
-        if ($n === '') $n = trim((string)site_setting('phone', ''));
+        if ($n === '') $n = trim((string)site_setting('phone', '01202954952'));
     }
     $n = preg_replace('/\D+/', '', (string)$n);
     return strlen($n) >= 10 ? $n : '';
@@ -198,10 +197,6 @@ function wf_impersonation_banner_html($state = null) {
 
 /** الشريط العلوي الصغير (تواصل + روابط سريعة) — موحّد في كل الصفحات العامة. */
 function wf_store_topbar($args = []) {
-    if (defined('WF_HIDE_SUPPORT_CONTACT') && WF_HIDE_SUPPORT_CONTACT) {
-        $args['phone'] = '';
-        $args['wa'] = false;
-    }
     $phone = trim((string)($args['phone'] ?? ''));
     $note  = trim((string)($args['note'] ?? 'الدفع عند الاستلام وتوصيل سريع لجميع المحافظات'));
     $html  = wf_impersonation_banner_html();
@@ -260,7 +255,7 @@ function wf_site_topbar_links($args = []) {
 function wf_site_topbar($args = []) {
     if (!array_key_exists('wa', $args)) $args['wa'] = true; // الموقع الأساسي: زر واتساب خدمة العملاء في الشريط العلوي
     if (!isset($args['phone'])) {
-        $args['phone'] = function_exists('site_setting') ? (string)site_setting('phone', '') : '';
+        $args['phone'] = function_exists('site_setting') ? (site_setting('phone', '01202954952') ?: '01202954952') : '01202954952';
     }
     if (!isset($args['links'])) $args['links'] = wf_site_topbar_links($args);
     return wf_store_topbar($args);
@@ -750,11 +745,6 @@ if (!function_exists('wf_order_details_rows')) {
     /** صفوف التفاصيل الكاملة للطلب (تُستخدم في ديالوج «تفاصيل الطلب» بالأدمن ولوحة المسوق وصفحة العميل). */
     function wf_order_details_rows($o, $with_money = false) {
         $o = is_array($o) ? $o : [];
-        // 🔒 ربط صفقة: بيانات صفقة (رقم صفقة/حالة التسجيل/سبب الخطأ) للإدارة بس —
-        // الديالوج ده بيظهر للمسوق وللعميل كمان، فبنشيل أي مفتاح بيبدأ بـ safka قبل الرندر.
-        foreach (array_keys($o) as $wf_k) {
-            if (stripos((string)$wf_k, 'safka') === 0) unset($o[$wf_k]);
-        }
         $rows = [];
         $push = function ($l, $v) use (&$rows) { $v = trim((string)$v); if ($v !== '') $rows[] = [$l, $v]; };
         $push('رقم الطلب', (string)($o['order_no'] ?? ''));

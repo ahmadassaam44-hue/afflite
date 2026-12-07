@@ -68,12 +68,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $is_owner && $store_code !== '') {
                     'added_at'   => $prods[$pkey]['added_at'] ?? date('c'),
                 ];
                 $_SESSION['aff_custom_comm'][$store_code . '#' . $pkey] = $new_comm;
-                $save_row = find_product_by_id($ppid, $ppl);
-                $save_cur = $save_row ? wf_ui_currency($save_row) : 'ج.م';
                 $save_msg = wf_is_digital_plat($ppl)
                     ? '✅ تم حفظ المنتج — سعر ثابت من غير عمولة مضافة.'
-                    : '✅ تم تحديث عمولتك للمنتج إلى +' . number_format($new_comm, 0) . ' ' . $save_cur
-                        . (!wf_is_egp_currency($save_cur) ? ' (≈ ' . number_format(wf_comm_to_egp($new_comm, $save_cur), 2) . ' ج.م في رصيدك)' : '');
+                    : '✅ تم تحديث عمولتك للمنتج إلى +' . number_format($new_comm, 0) . ' ج.م';
             }
             marketer_store_save($store_code, ['products' => $prods]);
         }
@@ -272,7 +269,7 @@ function wf_store_card_html($p, $store_code) {
 <!doctype html>
 <html lang="ar" dir="rtl" class="<?php echo $store_dark ? 'store-dark' : ''; ?>" style="--shop: <?php echo esc($theme_color); ?>; --shop-fg: <?php echo esc($theme_fg); ?>; --shop-ink: <?php echo esc($theme_ink); ?>; --shop-ann: <?php echo esc($store_cfg['announcement_color']); ?>; --eo-primary: var(--shop); --eo-primary-fg: <?php echo esc($theme_fg); ?>">
 <head>
-<meta charset="utf-8"><meta name="impact-site-verification" value="fe2ca6e6-4ebc-4149-9bde-ea5075ddf2e3">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="<?php echo esc($theme_color); ?>">
 <title><?php echo esc($store_cfg['title'] ?: BRAND); ?> | تسوق الآن والدفع عند الاستلام</title>
@@ -329,7 +326,7 @@ if ($cu) {
     $top_links[] = ['href' => 'affiliate-register.php', 'label' => 'برنامج المسوقين', 'class' => 'hidden sm:inline'];
 }
 // متجر المسوق: بدون رقم الموقع في الشريط العلوي (العميل بيتعامل مع المسوق نفسه)
-echo wf_store_topbar(['phone' => $is_mk_store ? '' : (function_exists('site_setting') ? (string)site_setting('phone', '') : ''), 'links' => $top_links]);
+echo wf_store_topbar(['phone' => $is_mk_store ? '' : (function_exists('site_setting') ? (site_setting('phone', '01202954952') ?: '01202954952') : '01202954952'), 'links' => $top_links]);
 
 $store_header_extra = '';
 if ($is_owner) {
