@@ -67,6 +67,7 @@ jobs:
           python tools/stock_drop.py
           python tools/stock_movement.py
           python tools/stock_zeroed.py
+          python tools/stock_month.py
 
       - name: حفظ نتيجة الستوك
         run: |
@@ -79,7 +80,8 @@ jobs:
                   reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
                   reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv \
                   reports/stock-movement-*.md reports/stock-movement-*.csv \
-                  reports/stock-zeroed-*.md reports/stock-zeroed-*.csv || true
+                  reports/stock-zeroed-*.md reports/stock-zeroed-*.csv \
+                  reports/stock-month-*.md reports/stock-month-*.csv || true
           git status --short data/ reports/ || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
           git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]"
