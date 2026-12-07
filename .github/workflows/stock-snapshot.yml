@@ -35,6 +35,10 @@ jobs:
       - name: تثبيت المكتبات
         run: pip install --quiet pillow requests fpdf2 arabic-reshaper
 
+      - name: نسخة من قراءة الران السابق
+        run: |
+          if [ -f data/stock_now.json ]; then cp data/stock_now.json data/.stock_prev.json; fi
+
       - name: سحب الستوك من المنصات
         env:
           SAFQA_API_KEY: ${{ secrets.SAFQA_API_KEY }}
@@ -60,6 +64,7 @@ jobs:
         run: |
           python tools/stock_snapshot.py --fetch
           cat data/stock_fetch_status.json || true
+          python tools/stock_readings.py || true
           python tools/stock_compare.py --backfill-git
           python tools/stock_compare.py --seed-now
           python tools/stock_compare.py
@@ -75,7 +80,8 @@ jobs:
         run: |
           git config user.name "catalog-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/storedooo.json data/lite_storedooo.json \
+          git add -A data/stock_readings.jsonl data/stock_moves.jsonl \
+                     data/storedooo.json data/lite_storedooo.json \
                      data/shopmart.json data/lite_shopmart.json \
                      data/stock_fetch_status.json data/stock_now.json data/stock_history.json || true
           git add data/stock_daily.jsonl reports/product-stock.md reports/product-stock.csv \
@@ -85,7 +91,8 @@ jobs:
                   reports/stock-zeroed-*.md reports/stock-zeroed-*.csv \
                   reports/stock-month-*.md reports/stock-month-*.csv \
                   reports/stock-month-detail-*.md reports/stock-month-detail-*.csv \
-                  reports/stock-sales-daily-*.md reports/stock-sales-daily-*.csv || true
+                  reports/stock-sales-daily-*.md reports/stock-sales-daily-*.csv \
+                  reports/stock-readings.md || true
           git status --short data/ reports/ || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
           git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]"
