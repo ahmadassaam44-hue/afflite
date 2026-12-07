@@ -1,6 +1,6 @@
 # سجل الستوك والمنتجات — يوم بيوم
 
-> المصدر: `data/stock_daily.jsonl` — سطر لكل منتج لكل يوم. عدد الأيام المسجلة: 3 · عدد السطور: 12002.
+> المصدر: `data/stock_daily.jsonl` — سطر لكل منتج لكل يوم. عدد الأيام المسجلة: 3 · عدد السطور: 12115.
 
 ## إجمالي المنصات كل يوم
 
@@ -8,23 +8,24 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | 3959 | 3140 | 81 | 19 | 719 | 0 | 2471542 |
 | 2026-12-06 | 3964 | 3137 | 81 | 22 | 723 | 1 | 2473537 |
-| 2026-12-07 | 4079 | 3233 | 88 | 22 | 735 | 1 | 2498170 |
+| 2026-12-07 | 4192 | 3346 | 88 | 22 | 735 | 1 | 2570313 |
 
 ## آخر يوم — تفصيل بالمنصة
 
 | المنصة | منتجات | متاح | آخر 5 قطع | خلص | ستوك مفتوح | اتشال | إجمالي القطع |
 |---|---|---|---|---|---|---|---|
-| Safqa | 548 | 516 | 5 | 22 | 4 | 1 | 256462 |
-| Vendoor | 1090 | 1019 | 25 | 0 | 46 | 0 | 821380 |
-| Time Hand | 352 | 277 | 41 | 0 | 34 | 0 | 79215 |
-| Angazny | 220 | 160 | 10 | 0 | 50 | 0 | 151695 |
+| Safqa | 548 | 516 | 5 | 22 | 4 | 1 | 256459 |
+| Vendoor | 1090 | 1019 | 25 | 0 | 46 | 0 | 821367 |
+| Time Hand | 352 | 277 | 41 | 0 | 34 | 0 | 79202 |
+| Angazny | 220 | 160 | 10 | 0 | 50 | 0 | 151694 |
 | M5zoon | 1713 | 1165 | 0 | 0 | 548 | 0 | 1163835 |
 | Mnfean | 41 | 0 | 0 | 0 | 41 | 0 | 0 |
+| Shopmart | 113 | 113 | 0 | 0 | 0 | 0 | 72173 |
 | Storedooo | 115 | 96 | 7 | 0 | 12 | 0 | 25583 |
 
 ## تحركات 2026-12-06 ← 2026-12-07
 
-- منتجات جديدة ظهرت: **115**
+- منتجات جديدة ظهرت: **228**
 - منتجات اتشالت من المنصة: **1**
 - منتجات خلص ستوكها: **22**
 
@@ -32,21 +33,21 @@
 
 | المنصة | المنتج |
 |---|---|
-| Storedooo | كوتشي أطفال جلد طبي |
-| Storedooo | كوتشي حريمي اسكتشر طبي |
-| Storedooo | كوتشي حريمي سهل الارتداء طبي |
-| Storedooo | كوتشي شبابي رانينج موديل 2 نعل ايفا |
-| Storedooo | ترنج بولو شبابي نص سوسته |
-| Storedooo | غسول فوم حجم 200 مل |
-| Storedooo | كريم مقشر خفيف ع البشره حجم 50جم |
-| Storedooo | كريم حبوب موضعي حجم 50جم |
-| Storedooo | زيت زيتون (1 لتر) |
-| Storedooo | زيت زيتون (500 مللي) |
-| Storedooo | زيت زيتون (250 مللي) |
-| Storedooo | زيت زيتون (150 مللي) |
-| Storedooo | خل تفاح (500 مللي) |
-| Storedooo | خل تفاح (250 مللي) |
-| Storedooo | عسل نحل اسكويز (90 جرام) |
+| Shopmart | 4-Piece Thermal Bento Lunch Box Set |
+| Shopmart | German V3 Vegetable Slicer |
+| Shopmart | 12-piece silicone kitchen utensil set with wooden handles an |
+| Shopmart | 3-in-1 Cordless Vacuum Cleaner |
+| Shopmart | MG008 Retro Vintage Gramophone Radio |
+| Shopmart | Integrated mobile phone holder with a Bluetooth speaker and  |
+| Shopmart | Women’s striped knit pullover |
+| Shopmart | Medical splint for correcting big toe misalignment |
+| Shopmart | Imported Oversized Knit Sweater |
+| Shopmart | knee brace with compression bandage |
+| Shopmart | Set of 12 LED bulbs for vanity and makeup mirror lighting |
+| Shopmart | GT31 Gaming Radiator Mobile Phone Cooler |
+| Shopmart | Automatic cordless electric fruit and vegetable peeler |
+| Shopmart | 3-piece transparent makeup travel bag set – waterproof cosme |
+| Shopmart | Digital wrist blood pressure monitor with a display screen |
 
 ### اللي اتشال
 
