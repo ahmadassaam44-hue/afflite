@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT_PATH = os.path.join(ROOT, 'assets', 'Amiri-Regular.ttf')
+FONT_PATH = os.path.join(ROOT, 'tools', 'assets', 'Amiri-Regular.ttf')
 FONT_REMOTE = 'ofl/amiri/Amiri-Regular.ttf'
 
 from fpdf import FPDF  # noqa: E402
