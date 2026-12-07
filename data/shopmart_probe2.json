@@ -13,5 +13,162 @@
  ],
  "token": true,
  "products_status": 200,
- "products_head": "{\"success\":true,\"message\":\"Data retrieved successfully\",\"data\":{\"items\":[{\"id\":\"76a53f5b-6c73-46bd-9584-b95741d213d0\",\"title\":\"Pair of elastic, buckle-free belts (2 pieces)\",\"productCode\":\"CAMC002\",\"categoryId\":\"ef2dfa77-e761-488b-8131-803d9a2064de\",\"categoryName\":\"clothess\",\"basePriceMinorUnits\":25400,\"soldCount\":0,\"viewCount\":0,\"defaultCommissionMinorUnits\":10000,\"maxCommissionMinorUnits\":null,\"maxSellingPriceMinorUnits\":null,\"driverAssetsLink\":\"https://drive.google.com/drive/folders/10h_MKESRdUY_3L_OS-wZ5ED4s8wKz-nQ?usp=drive_link\",\"imageSize\":\"SMALL\",\"status\":\"ACTIVE\",\"mainImage\":\"https://api.aff-shopmart.com/uploads/products/product-media-b4f2d0cd-ac17-4c84-a937-e7f56e09de5e.webp\",\"stock\":1073,\"createdBy\":\"\",\"storeCount\":12,\"pendingOrderCount\":0,\"deliveredOrderCount\":4,\"returnedOrderC"
+ "products_head": "{\"success\":true,\"message\":\"Data retrieved successfully\",\"data\":{\"items\":[{\"id\":\"76a53f5b-6c73-46bd-9584-b95741d213d0\",\"title\":\"Pair of elastic, buckle-free belts (2 pieces)\",\"productCode\":\"CAMC002\",\"categoryId\":\"ef2dfa77-e761-488b-8131-803d9a2064de\",\"categoryName\":\"clothess\",\"basePriceMinorUnits\":25400,\"soldCount\":0,\"viewCount\":0,\"defaultCommissionMinorUnits\":10000,\"maxCommissionMinorUnits\":null,\"maxSellingPriceMinorUnits\":null,\"driverAssetsLink\":\"https://drive.google.com/drive/folders/10h_MKESRdUY_3L_OS-wZ5ED4s8wKz-nQ?usp=drive_link\",\"imageSize\":\"SMALL\",\"status\":\"ACTIVE\",\"mainImage\":\"https://api.aff-shopmart.com/uploads/products/product-media-b4f2d0cd-ac17-4c84-a937-e7f56e09de5e.webp\",\"stock\":1073,\"createdBy\":\"\",\"storeCount\":12,\"pendingOrderCount\":0,\"deliveredOrderCount\":4,\"returnedOrderC",
+ "meta": {
+  "meta": {
+   "total": 113,
+   "page": 1,
+   "limit": 3,
+   "totalPages": 38,
+   "hasNext": true,
+   "hasPrev": false
+  },
+  "statusCounts": {
+   "DRAFT": 0,
+   "ACTIVE": 113,
+   "INACTIVE": 0
+  }
+ },
+ "item_keys": [
+  "basePriceMinorUnits",
+  "cancelledOrderCount",
+  "categoryId",
+  "categoryName",
+  "commissionMinorUnits",
+  "createdBy",
+  "defaultCommissionMinorUnits",
+  "deliveredOrderCount",
+  "driverAssetsLink",
+  "finalPriceMinorUnits",
+  "id",
+  "imageSize",
+  "isFavorite",
+  "isSubscribed",
+  "mainImage",
+  "maxCommissionMinorUnits",
+  "maxSellingPriceMinorUnits",
+  "pendingOrderCount",
+  "productCode",
+  "returnedDueToMoistureCount",
+  "returnedOrderCount",
+  "soldCount",
+  "status",
+  "stock",
+  "storeCount",
+  "title",
+  "variants",
+  "viewCount"
+ ],
+ "item_sample": {
+  "id": "76a53f5b-6c73-46bd-9584-b95741d213d0",
+  "title": "Pair of elastic, buckle-free belts (2 pieces)",
+  "productCode": "CAMC002",
+  "categoryId": "ef2dfa77-e761-488b-8131-803d9a2064de",
+  "categoryName": "clothess",
+  "basePriceMinorUnits": 25400,
+  "soldCount": 0,
+  "viewCount": 0,
+  "defaultCommissionMinorUnits": 10000,
+  "maxCommissionMinorUnits": null,
+  "maxSellingPriceMinorUnits": null,
+  "driverAssetsLink": "https://drive.google.com/drive/folders/10h_MKESRdUY_3L_OS-wZ5ED4s8wKz-nQ?usp=drive_link",
+  "imageSize": "SMALL",
+  "status": "ACTIVE",
+  "mainImage": "https://api.aff-shopmart.com/uploads/products/product-media-b4f2d0cd-ac17-4c84-a937-e7f56e09de5e.webp",
+  "stock": 1073,
+  "createdBy": "",
+  "storeCount": 12,
+  "pendingOrderCount": 0,
+  "deliveredOrderCount": 4,
+  "returnedOrderCount": 1,
+  "cancelledOrderCount": 1,
+  "returnedDueToMoistureCount": 1,
+  "variants": [
+   {
+    "id": "1645203d-e3fd-44ad-853b-a8fc50368488",
+    "productId": "76a53f5b-6c73-46bd-9584-b95741d213d0",
+    "sku": "CAMC002-6104E7FB67",
+    "priceDeltaMinorUnits": 0,
+    "stockQuantity": 339,
+    "reservedQuantity": 0,
+    "lowStockThreshold": 20,
+    "isDefault": false,
+    "isActive": true,
+    "options": [
+     {
+      "id": "cf1e4b5a-eb07-4ba8-80d0-188c136aa404",
+      "optionId": "42cde502-92d1-4fc1-8670-a7e9d4b9404e",
+      "optionName": "Colors",
+      "optionType": "COLOR",
+      "label": "WHITE",
+      "value": "#ffffff",
+      "sortOrder": 1
+     }
+    ]
+   },
+   {
+    "id": "f68746ca-60a5-4fa1-84fc-d2ebd6ab3ba9",
+    "productId": "76a53f5b-6c73-46bd-9584-b95741d213d0",
+    "sku": "CAMC002-EC5EEF386E",
+    "priceDeltaMinorUnits": 0,
+    "stockQuantity": 427,
+    "reservedQuantity": 0,
+    "lowStockThreshold": 20,
+    "isDefault": true,
+    "isActive": true,
+    "options": [
+     {
+      "id": "f9bb882c-f466-4cf2-8684-cd5a76a3dbcb",
+      "optionId": "42cde502-92d1-4fc1-8670-a7e9d4b9404e",
+      "optionName": "Colors",
+      "optionType": "COLOR",
+      "label": "Brown",
+      "value": "#bd6614",
+      "sortOrder": 0
+     }
+    ]
+   },
+   {
+    "id": "0cb37cdd-06ab-467a-a793-e861f67b0f2c",
+    "productId": "76a53f5b-6c73-46bd-9584-b95741d213d0",
+    "sku": "CAMC002-7E1252984A",
+    "priceDeltaMinorUnits": 0,
+    "stockQuantity": 307,
+    "reservedQuantity": 0,
+    "lowStockThreshold": 20,
+    "isDefault": false,
+    "isActive": true,
+    "options": [
+     {
+      "id": "7d47faaf-311a-4977-8784-9c0814f1974a",
+      "optionId": "42cde502-92d1-4fc1-8670-a7e9d4b9404e",
+      "optionName": "Colors",
+      "optionType": "COLOR",
+      "label": "Black",
+      "value": "#000000",
+      "sortOrder": 0
+     }
+    ]
+   }
+  ],
+  "isSubscribed": false,
+  "isFavorite": false,
+  "commissionMinorUnits": 10000,
+  "finalPriceMinorUnits": 35400
+ },
+ "meta_limit1": {
+  "meta": {
+   "total": 113,
+   "page": 1,
+   "limit": 1,
+   "totalPages": 113,
+   "hasNext": true,
+   "hasPrev": false
+  },
+  "statusCounts": {
+   "DRAFT": 0,
+   "ACTIVE": 113,
+   "INACTIVE": 0
+  }
+ }
 }
