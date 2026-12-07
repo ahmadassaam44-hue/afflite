@@ -25,7 +25,8 @@ sys.path.insert(0, os.path.join(ROOT, 'updater'))
 import stock_history as sh  # noqa: E402
 
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
-             ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean')]
+             ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
+             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
 OPEN_QTY = sh.OPEN_QTY
 
 
@@ -39,7 +40,7 @@ def fetch_from_sources():
 
     steps = [('safqa', uc.update_safqa), ('vendoor', uc.update_vendoor),
              ('angazny', uc.update_angazny), ('timehand', uc.update_timehand),
-             ('m5zoon', uc.update_m5zoon)]
+             ('m5zoon', uc.update_m5zoon), ('shopmart', uc.update_shopmart)]
     done = {}
     for name, fn in steps:
         try:
@@ -49,6 +50,25 @@ def fetch_from_sources():
         except Exception as exc:                     # المصدر يسقط؟ نكمل بالباقي
             done[name] = f'error: {str(exc)[:160]}'
             log(f'❌ {name}: {str(exc)[:160]}')
+    # ستوريدو: importer لوحده (صفحة المنتج فيها الكمية المتاحة)
+    try:
+        import storedooo
+        prods = storedooo.fetch_all()
+        if prods:
+            for fname in ('storedooo.json', 'lite_storedooo.json'):
+                out = prods if fname == 'storedooo.json' else [
+                    {k: p[k] for k in ('id', 'name', 'price', 'commission', 'stock',
+                                       'images', 'category', 'url', 'currency') if k in p}
+                    for p in prods]
+                with open(os.path.join(DATA, fname), 'w', encoding='utf-8') as fh:
+                    json.dump(out, fh, ensure_ascii=False)
+            done['storedooo'] = 'ok'
+            log(f'✅ storedooo: {len(prods)} منتج')
+        else:
+            done['storedooo'] = 'empty'
+    except Exception as exc:
+        done['storedooo'] = f'error: {str(exc)[:160]}'
+        log(f'❌ storedooo: {str(exc)[:160]}')
     return done
 
 

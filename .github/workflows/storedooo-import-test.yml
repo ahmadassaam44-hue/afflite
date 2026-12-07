@@ -30,7 +30,9 @@ jobs:
         run: |
           git config user.name "catalog-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/storedooo.json data/lite_storedooo.json || true
+          ls -la data/storedooo*.json || true
+          git add -f data/storedooo.json data/lite_storedooo.json || true
+          git status --short data/ || true
           python - <<'PY' || true
           import json
           rows = json.load(open('data/storedooo.json', encoding='utf-8'))

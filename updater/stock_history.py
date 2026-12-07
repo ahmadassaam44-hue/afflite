@@ -20,7 +20,7 @@ import datetime
 OPEN_QTY = 999999
 MAX_POINTS = 90
 HIST_FILE = 'stock_history.json'
-TRACKED = ('safqa', 'vendoor', 'timehand', 'angazny', 'm5zoon', 'mnfean', 'shopmart')
+TRACKED = ('safqa', 'vendoor', 'timehand', 'angazny', 'm5zoon', 'mnfean', 'shopmart', 'storedooo')
 
 _ROW_KEYS = ('qty', 'quantity', 'stock', 'available_qty', 'available')
 # جدول المخزون اللي بييجي جوه وصف المنتج: «اسود 4 3% 100» → 100 قطعة

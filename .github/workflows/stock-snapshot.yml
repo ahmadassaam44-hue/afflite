@@ -77,3 +77,5 @@ jobs:
           head -20 reports/stock-daily.md >> "$GITHUB_STEP_SUMMARY" || true
 
 # قراءة يومية: 2026-12-06
+
+# تشغيل: إضافة شوب مارت وستوريدو للسجل اليومي
