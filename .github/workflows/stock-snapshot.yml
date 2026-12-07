@@ -1,12 +1,13 @@
 name: ستوك المنتجات الحقيقي
 
-# تشغيل يدوي بس: بيسحب المنتجات من المنصات ويطلّع ستوك كل منتج
-# (مفيش FTP هنا — مفيش أي رفع أو نشر على الاستضافة)
+# سحب الستوك الحقيقي لكل منتج من كل المنصات (سفقة، فيندور، تايم هاند، انجزني،
+# مخزون، شوب مارت، ستوريدو) + تسجيل يومي + تقارير النقص.
+# مفيش FTP هنا — مفيش أي رفع أو نشر على الاستضافة.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 */8 * * *'        # كل 8 ساعات: قراءة جديدة في السجل عشان المقارنة تبان
+    - cron: '23 */8 * * *'        # كل 8 ساعات: قراءة جديدة في السجل
   push:
     paths:
       - '.github/workflows/stock-snapshot.yml'
@@ -49,24 +50,33 @@ jobs:
           TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
           TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
           TIMEHAND_COOKIE: ${{ secrets.TIMEHAND_COOKIE }}
+          STOREDOOO_USER: ${{ secrets.STOREDOOO_USER }}
+          STOREDOOO_PASS: ${{ secrets.STOREDOOO_PASS }}
+          SHOPMART_USER: ${{ secrets.SHOPMART_USER }}
+          SHOPMART_PASS: ${{ secrets.SHOPMART_PASS }}
           USD_EGP: ${{ vars.USD_EGP || '56' }}
           VISUAL_FEATURES_BUDGET: '0'
           VISUAL_CEZMA_BUDGET: '0'
         run: |
           python tools/stock_snapshot.py --fetch
-          python tools/stock_compare.py
-          python tools/stock_daily.py
-          python tools/stock_drop.py --backfill-git
+          cat data/stock_fetch_status.json || true
+          python tools/stock_compare.py --backfill-git
           python tools/stock_compare.py --seed-now
           python tools/stock_compare.py
+          python tools/stock_daily.py
+          python tools/stock_drop.py
 
       - name: حفظ نتيجة الستوك
         run: |
           git config user.name "catalog-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/stock_now.json data/stock_history.json reports/product-stock.md reports/product-stock.csv \
+          git add -A data/storedooo.json data/lite_storedooo.json \
+                     data/shopmart.json data/lite_shopmart.json \
+                     data/stock_fetch_status.json data/stock_now.json data/stock_history.json || true
+          git add data/stock_daily.jsonl reports/product-stock.md reports/product-stock.csv \
                   reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
-                  data/stock_daily.jsonl reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv || true
+                  reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv || true
+          git status --short data/ reports/ || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
           git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]"
           for i in 1 2 3; do
@@ -78,16 +88,6 @@ jobs:
       - name: ملخص التشغيل
         if: always()
         run: |
-          head -12 reports/product-stock.md >> "$GITHUB_STEP_SUMMARY" || true
+          head -20 reports/product-stock.md >> "$GITHUB_STEP_SUMMARY" || true
           echo >> "$GITHUB_STEP_SUMMARY"
-          head -20 reports/stock-daily.md >> "$GITHUB_STEP_SUMMARY" || true
-
-# قراءة يومية: 2026-12-06
-
-# تشغيل: إضافة شوب مارت وستوريدو للسجل اليومي
-
-# تشغيل بعد إصلاح الدفع والتزامن
-
-# تشغيل: شوب مارت وستوريدو داخل السجل
-
-# تشغيل تشخيصي: حالة السحب لكل مصدر
+          head -25 reports/stock-daily.md >> "$GITHUB_STEP_SUMMARY" || true
