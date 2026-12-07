@@ -1,0 +1,59 @@
+name: بروب شوب مارت
+on:
+  push:
+    paths:
+      - '.github/workflows/shopmart-login-probe.yml'
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet requests
+      - name: بروب
+        env:
+          SHOPMART_USER: ${{ secrets.SHOPMART_USER }}
+          SHOPMART_PASS: ${{ secrets.SHOPMART_PASS }}
+        run: |
+          python - <<'PY'
+          import json, os, re, urllib.request
+          UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124',
+                'Accept': 'application/json', 'Content-Type': 'application/json'}
+          API='https://api.aff-shopmart.com'
+          user=os.environ.get('SHOPMART_USER') or ''; pw=os.environ.get('SHOPMART_PASS') or ''
+          out={'creds':{'user_present':bool(user),'pass_len':len(pw)}}
+          token=None
+          tries=[]
+          for path,body in (('/api/auth/login',{'email':user,'password':pw}),
+                            ('/api/auth/login',{'emailOrPhone':user,'password':pw}),
+                            ('/api/auth/signin',{'email':user,'password':pw})):
+              try:
+                  req=urllib.request.Request(API+path, data=json.dumps(body).encode(), headers=UA)
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      txt=r.read().decode('utf-8','replace'); st=r.status
+              except Exception as e:
+                  txt=str(getattr(e,'read',lambda: b'')() or e)[:300]; st=getattr(e,'code',0)
+              tries.append({'path':path,'body':list(body)[0],'status':st,'head':txt[:300]})
+              m=re.search(r'"(?:token|access_token|accessToken)"\s*:\s*"([^"]+)"', txt)
+              if m: token=m.group(1); break
+          out['login_tries']=tries; out['token']=bool(token)
+          if token:
+              req=urllib.request.Request(API+'/api/products?page=1&limit=3', headers={**UA,'Authorization':'Bearer '+token})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      txt=r.read().decode('utf-8','replace'); out['products_status']=r.status
+              except Exception as e:
+                  txt=str(getattr(e,'read',lambda: b'')() or e)[:300]; out['products_status']=getattr(e,'code',0)
+              out['products_head']=txt[:800]
+          open('data/shopmart_probe2.json','w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=1))
+          print(json.dumps(out,ensure_ascii=False)[:1200])
+          PY
+      - name: حفظ
+        run: |
+          git config user.name "catalog-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/shopmart_probe2.json || true
+          git diff --cached --quiet && echo nochange || (git commit -m "🔎 بروب شوب مارت [skip ci]" && git push)

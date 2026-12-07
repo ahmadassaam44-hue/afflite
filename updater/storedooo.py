@@ -121,6 +121,21 @@ def list_ids(op):
     return list(dict.fromkeys(re.findall(r'product-details\.php\?id=(\d+)', page, re.I)))
 
 
+def _category_from_text(txt, name):
+    """اسم التصنيف بيظهر في نص الصفحة قبل اسم المنتج مباشرة: «...جهازك الكترونيات واجهزة موبايل نوكيا 105»."""
+    idx = txt.find('جهازك')
+    if idx < 0 or not name:
+        return ''
+    rest = txt[idx + len('جهازك'):].strip()
+    pos = rest.find(name[:25])
+    if pos <= 0:
+        return ''
+    cand = rest[:pos].strip(' :-،')
+    if not cand or len(cand) > 40 or re.search(r'\d', cand):
+        return ''
+    return cand
+
+
 def categories(op):
     """كل تصنيف في الموقع: [(id, اسم)] من قائمة الفئات."""
     page = _get(op, BASE + '/products.php')
@@ -154,20 +169,19 @@ def fetch_all(limit=0, dialogs=True):
     ids = list_ids(op)
     if limit:
         ids = ids[:limit]
-    try:
-        cats = category_map(op)
-    except Exception:
-        cats = {}
+    cats = {}
     out = []
     for pid in ids:
         try:
             raw = _get(op, f'{BASE}/product-details.php?id={pid}')
             item = parse_detail(pid, raw)
+            if not item.get('category'):
+                item['category'] = _category_from_text(_text(raw), item.get('name') or '')
         except Exception:
             continue
         if not item['name']:
             continue
-        if not item.get('category'):
+        if not item.get('category') and cats:
             item['category'] = cats.get(str(pid), '')
         out.append(item)
     return out
