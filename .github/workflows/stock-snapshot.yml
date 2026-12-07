@@ -67,7 +67,13 @@ jobs:
           git add data/stock_now.json data/stock_history.json reports/product-stock.md reports/product-stock.csv \
                   reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
                   data/stock_daily.jsonl reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv || true
-          git diff --cached --quiet && echo "لا تغيير في الستوك" || (git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]" && git push)
+          git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
+          git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]"
+          for i in 1 2 3; do
+            git fetch origin
+            git rebase --autostash origin/${GITHUB_REF_NAME} && git push && break
+            sleep 10
+          done
 
       - name: ملخص التشغيل
         if: always()
@@ -79,3 +85,5 @@ jobs:
 # قراءة يومية: 2026-12-06
 
 # تشغيل: إضافة شوب مارت وستوريدو للسجل اليومي
+
+# تشغيل بعد إصلاح الدفع والتزامن
