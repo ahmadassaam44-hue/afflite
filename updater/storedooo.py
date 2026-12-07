@@ -121,6 +121,31 @@ def list_ids(op):
     return list(dict.fromkeys(re.findall(r'product-details\.php\?id=(\d+)', page, re.I)))
 
 
+def categories(op):
+    """كل تصنيف في الموقع: [(id, اسم)] من قائمة الفئات."""
+    page = _get(op, BASE + '/products.php')
+    out = []
+    for cid, label in re.findall(r'href="[^"]*products\.php\?category=(\d+)[^"]*"[^>]*>(.*?)</a>',
+                                 page, re.S | re.I):
+        name = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', label))).strip()
+        if name and (cid, name) not in out:
+            out.append((cid, name))
+    return out
+
+
+def category_map(op):
+    """{product_id: اسم التصنيف} — بيسحب صفحة كل تصنيف مرة واحدة."""
+    mapping = {}
+    for cid, name in categories(op):
+        try:
+            page = _get(op, f'{BASE}/products.php?category={cid}')
+        except Exception:
+            continue
+        for pid in set(re.findall(r'product-details\.php\?id=(\d+)', page, re.I)):
+            mapping.setdefault(pid, name)
+    return mapping
+
+
 def fetch_all(limit=0, dialogs=True):
     """يرجّع كل منتجات الحساب مع الكمية المتاحة والسعر والربح."""
     op = login()
@@ -129,6 +154,10 @@ def fetch_all(limit=0, dialogs=True):
     ids = list_ids(op)
     if limit:
         ids = ids[:limit]
+    try:
+        cats = category_map(op)
+    except Exception:
+        cats = {}
     out = []
     for pid in ids:
         try:
@@ -138,6 +167,8 @@ def fetch_all(limit=0, dialogs=True):
             continue
         if not item['name']:
             continue
+        if not item.get('category'):
+            item['category'] = cats.get(str(pid), '')
         out.append(item)
     return out
 
