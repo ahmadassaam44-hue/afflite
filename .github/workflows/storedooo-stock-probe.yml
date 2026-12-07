@@ -63,9 +63,13 @@ jobs:
                   for kw in ('الكمية', 'الكميه', 'المخزون', 'مخزون', 'متوفر', 'متاح', 'stock', 'quantity'):
                       for m in list(re.finditer(kw, txt))[:2]:
                           ctx.append((kw, txt[max(0, m.start() - 60): m.start() + 90]))
-                  details[pid] = {'status': d.status_code, 'text': txt[:2500],
-                                  'contexts': ctx[:10],
-                                  'inputs': re.findall(r'<input[^>]*>', raw, re.I)[:12]}
+                  i2 = txt.find('حالة المنتج')
+                  around = txt[max(0, i2 - 1400): i2 + 900] if i2 > 0 else txt[-2200:]
+                  details[pid] = {'status': d.status_code, 'text': txt[:1200],
+                                  'around_stock': around, 'contexts': ctx[:6],
+                                  'prices': re.findall(r'[^>]{0,40}جنيه[^<]{0,40}', raw)[:8],
+                                  'imgs': re.findall(r'<img[^>]+src="([^"]+)"', raw, re.I)[:5],
+                                  'inputs': re.findall(r'<input[^>]*>', raw, re.I)[:10]}
               except Exception as e:
                   details[pid] = {'error': str(e)[:120]}
           out['details'] = details
