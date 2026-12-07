@@ -1,0 +1,112 @@
+name: ستوك المنتجات الحقيقي
+
+# سحب الستوك الحقيقي لكل منتج من كل المنصات (سفقة، فيندور، تايم هاند، انجزني،
+# مخزون، شوب مارت، ستوريدو) + تسجيل يومي + تقارير النقص.
+# مفيش FTP هنا — مفيش أي رفع أو نشر على الاستضافة.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */8 * * *'        # كل 8 ساعات: قراءة جديدة في السجل
+  push:
+    paths:
+      - '.github/workflows/stock-snapshot.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-snapshot
+  cancel-in-progress: false
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # محتاجين تاريخ git كامل للـbackfill
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تثبيت المكتبات
+        run: pip install --quiet pillow requests fpdf2 arabic-reshaper
+
+      - name: نسخة من قراءة الران السابق
+        run: |
+          if [ -f data/stock_now.json ]; then cp data/stock_now.json data/.stock_prev.json; fi
+
+      - name: سحب الستوك من المنصات
+        env:
+          SAFQA_API_KEY: ${{ secrets.SAFQA_API_KEY }}
+          SAFQA_COOKIE: ${{ secrets.SAFQA_COOKIE }}
+          VENDOOR_USER: ${{ secrets.VENDOOR_USER }}
+          VENDOOR_PASS: ${{ secrets.VENDOOR_PASS }}
+          M5ZOON_USER: ${{ secrets.M5ZOON_USER }}
+          M5ZOON_PASS: ${{ secrets.M5ZOON_PASS }}
+          M5ZOON_COOKIE: ${{ secrets.M5ZOON_COOKIE }}
+          ANGAZNY_USER: ${{ secrets.ANGAZNY_USER }}
+          ANGAZNY_PASS: ${{ secrets.ANGAZNY_PASS }}
+          ANGAZNY_COOKIE: ${{ secrets.ANGAZNY_COOKIE }}
+          TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
+          TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
+          TIMEHAND_COOKIE: ${{ secrets.TIMEHAND_COOKIE }}
+          STOREDOOO_USER: ${{ secrets.STOREDOOO_USER }}
+          STOREDOOO_PASS: ${{ secrets.STOREDOOO_PASS }}
+          SHOPMART_USER: ${{ secrets.SHOPMART_USER }}
+          SHOPMART_PASS: ${{ secrets.SHOPMART_PASS }}
+          USD_EGP: ${{ vars.USD_EGP || '56' }}
+          VISUAL_FEATURES_BUDGET: '0'
+          VISUAL_CEZMA_BUDGET: '0'
+        run: |
+          python tools/stock_snapshot.py --fetch
+          cat data/stock_fetch_status.json || true
+          python tools/stock_readings.py || true
+          python tools/stock_compare.py --backfill-git
+          python tools/stock_compare.py --seed-now
+          python tools/stock_compare.py
+          python tools/stock_daily.py
+          python tools/stock_drop.py
+          python tools/stock_movement.py
+          python tools/stock_zeroed.py
+          python tools/stock_month.py
+          python tools/stock_month_detail.py
+          python tools/stock_sales_daily.py
+
+      - name: حفظ نتيجة الستوك
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data/stock_readings.jsonl data/stock_moves.jsonl \
+                     data/storedooo.json data/lite_storedooo.json \
+                     data/shopmart.json data/lite_shopmart.json \
+                     data/stock_fetch_status.json data/stock_now.json data/stock_history.json || true
+          git add data/stock_daily.jsonl reports/product-stock.md reports/product-stock.csv \
+                  reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
+                  reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv \
+                  reports/stock-movement-*.md reports/stock-movement-*.csv \
+                  reports/stock-zeroed-*.md reports/stock-zeroed-*.csv \
+                  reports/stock-month-*.md reports/stock-month-*.csv \
+                  reports/stock-month-detail-*.md reports/stock-month-detail-*.csv \
+                  reports/stock-sales-daily-*.md reports/stock-sales-daily-*.csv \
+                  reports/stock-readings.md || true
+          git status --short data/ reports/ || true
+          git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
+          git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]"
+          for i in 1 2 3; do
+            git fetch origin
+            git rebase --autostash origin/${GITHUB_REF_NAME} && git push && break
+            sleep 10
+          done
+
+      - name: ملخص التشغيل
+        if: always()
+        run: |
+          head -20 reports/product-stock.md >> "$GITHUB_STEP_SUMMARY" || true
+          echo >> "$GITHUB_STEP_SUMMARY"
+          head -25 reports/stock-daily.md >> "$GITHUB_STEP_SUMMARY" || true
+
+# قراءة يدوية 2026-12-07T16:04:09Z

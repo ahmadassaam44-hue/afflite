@@ -1,0 +1,100 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحليل السحب والطلب — منصات الدروبشيبنج</title>
+<style>
+body{margin:0;background:#f6f8fb;color:#0f172a;font:15px/1.7 "Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 10px}
+.sub{color:#64748b;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}
+.card b{display:block;font-size:24px;line-height:1.2}.card span{color:#64748b;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:middle}
+th{background:#f1f5f9;font-size:13px;color:#334155}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fafc}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:ui-monospace,monospace;font-size:12.5px;color:#334155;white-space:nowrap}
+.nm{max-width:290px}
+.ok{color:#047857;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-safqa{background:#ecfdf5;color:#047857}.p-vendoor{background:#eff6ff;color:#1d4ed8}
+.p-timehand{background:#fef3c7;color:#92400e}.p-angazny{background:#fce7f3;color:#9d174d}
+.p-m5zoon{background:#ede9fe;color:#5b21b6}.p-mnfean{background:#e0f2fe;color:#075985}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px}
+.scroll{overflow-x:auto;border-radius:14px}
+ul{margin:8px 0 0;padding-inline-start:20px}li{margin:4px 0}
+footer{margin-top:30px;color:#64748b;font-size:12.5px}
+</style></head><body><div class="wrap">
+<h1>📊 تحليل السحب والطلب — منصات الدروبشيبنج</h1>
+<p class="sub">البيانات: <code>orders.json</code> الحقيقي على السيرفر + كتالوج المنصات الحالي + سجل الاستيراد/الأسعار (سبتمبر → نوفمبر 2026)</p>
+
+<div class="cards">
+  <div class="card"><b>127</b><span>طلب دروبشيبنج مسجّل</span></div>
+  <div class="card"><b>14</b><span>منتج عليه طلبات (من 4,236 منتج)</span></div>
+  <div class="card"><b>155,600</b><span>قيمة الطلبات (ج.م)</span></div>
+  <div class="card"><b class="bad">68%</b><span>نسبة الإلغاء الإجمالية</span></div>
+</div>
+
+<div class="note">⚠️ <b>مفيش 100 منتج عليهم طلبات:</b> إجمالي اللي اتطلب منه <b>14 منتج بس</b>،
+والطلب متجمّع جدًا في منتج واحد (97 طلب = 76% من كل طلبات الدروبشيبنج).
+الجدول تحت فيه <b>كل</b> المنتجات اللي عليها سحب فعلي مرتبة بمعدل الطلب.</div>
+
+<h2>١) مقارنة المنصات: أول استيراد (سبتمبر) ← دلوقتي</h2>
+<div class="scroll"><table><thead><tr>
+<th>المنصة</th><th>منتجات عند أول استيراد</th><th>منتجات دلوقتي</th><th>النمو</th>
+<th>اتشالت (غير متوفر)</th><th>طلبات</th><th>منتجات عليها طلبات</th><th>قيمة الطلبات (ج.م)</th>
+</tr></thead><tbody>
+<tr><td><b>Safqa</b></td><td class="num">447</td><td class="num">547</td><td class="num ok">+22%</td><td class="num bad">22</td><td class="num">113</td><td class="num">6</td><td class="num">148,545</td></tr>
+<tr><td><b>Vendoor</b></td><td class="num">916</td><td class="num">1,296</td><td class="num ok">+41%</td><td class="num bad">225</td><td class="num">2</td><td class="num">2</td><td class="num">780</td></tr>
+<tr><td><b>Time Hand</b></td><td class="num">330</td><td class="num">420</td><td class="num ok">+27%</td><td class="num bad">93</td><td class="num">5</td><td class="num">4</td><td class="num">2,395</td></tr>
+<tr><td><b>Angazny</b></td><td class="num">131</td><td class="num">219</td><td class="num ok">+67%</td><td class="num bad">9</td><td class="num">7</td><td class="num">2</td><td class="num">3,880</td></tr>
+<tr><td><b>M5zoon</b></td><td class="num">1,018</td><td class="num">1,713</td><td class="num ok">+68%</td><td class="num bad">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td><b>Mnfean</b></td><td class="num">0</td><td class="num">41</td><td class="num ok">—</td><td class="num bad">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr style="background:#f8fafc;font-weight:700"><td>الإجمالي</td><td class="num">2,842</td><td class="num">4,236</td>
+<td class="num ok">+49%</td><td class="num bad">349</td><td class="num">127</td>
+<td class="num">14</td><td class="num">155,600</td></tr>
+</tbody></table></div>
+
+<h2>٢) المنتجات اللي عليها سحب — مرتبة بمعدل الطلب</h2>
+<div class="scroll"><table><thead><tr>
+<th>#</th><th>المنصة</th><th>المنتج</th><th>طلبات</th><th>كمية</th><th>الإيراد</th>
+<th>مسلّم</th><th>ملغي</th><th>نسبة الإلغاء</th><th>طلب/أسبوع</th><th>آخر طلب</th><th>السعر الآن</th>
+</tr></thead><tbody>
+<tr><td>1</td><td><span class="tag p-safqa">Safqa</span></td><td class="nm">flip | nokia 2720 موبايل</td><td class="num">97</td><td class="num">99</td><td class="num">142,475</td><td class="num ok">26</td><td class="num bad">65</td><td class="num bad">67%</td><td class="num">22.05</td><td class="mono">2026-11-18</td><td class="num">1,050</td></tr>
+<tr><td>2</td><td><span class="tag p-safqa">Safqa</span></td><td class="nm">مجموعة أربطة المقاومة الرياضية</td><td class="num">12</td><td class="num">12</td><td class="num">4,245</td><td class="num ok">3</td><td class="num bad">9</td><td class="num bad">75%</td><td class="num">3.24</td><td class="mono">2026-11-22</td><td class="num">220</td></tr>
+<tr><td>3</td><td><span class="tag p-angazny">Angazny</span></td><td class="nm">كرسي السجود</td><td class="num">6</td><td class="num">8</td><td class="num">3,000</td><td class="num ok">1</td><td class="num bad">5</td><td class="num bad">83%</td><td class="num">1.50</td><td class="mono">2026-11-08</td><td class="num">245</td></tr>
+<tr><td>4</td><td><span class="tag p-timehand">Time Hand</span></td><td class="nm">تيشيرت نص سوسته شتوي</td><td class="num">2</td><td class="num">2</td><td class="num">900</td><td class="num ok">0</td><td class="num bad">2</td><td class="num bad">100%</td><td class="num">0.65</td><td class="mono">2026-11-14</td><td class="num">320</td></tr>
+<tr><td>5</td><td><span class="tag p-safqa">Safqa</span></td><td class="nm">كرسي الصلاة الشرعي</td><td class="num">1</td><td class="num">2</td><td class="num">625</td><td class="num ok">1</td><td class="num bad">0</td><td class="num ">0%</td><td class="num">0.26</td><td class="mono">2026-11-08</td><td class="num">225</td></tr>
+<tr><td>6</td><td><span class="tag p-timehand">Time Hand</span></td><td class="nm">ترتان الأصيل</td><td class="num">1</td><td class="num">1</td><td class="num">510</td><td class="num ok">1</td><td class="num bad">0</td><td class="num ">0%</td><td class="num">0.14</td><td class="mono">2026-10-17</td><td class="num">380</td></tr>
+<tr><td>7</td><td><span class="tag p-timehand">Time Hand</span></td><td class="nm">جاكت adidas ووتربروف</td><td class="num">1</td><td class="num">1</td><td class="num">350</td><td class="num ok">0</td><td class="num bad">1</td><td class="num bad">100%</td><td class="num">0.16</td><td class="mono">2026-10-22</td><td class="num">280</td></tr>
+<tr><td>8</td><td><span class="tag p-timehand">Time Hand</span></td><td class="nm">ترنج Limited edition</td><td class="num">1</td><td class="num">1</td><td class="num">635</td><td class="num ok">0</td><td class="num bad">1</td><td class="num bad">100%</td><td class="num">0.23</td><td class="mono">2026-11-04</td><td class="num">490</td></tr>
+<tr><td>9</td><td><span class="tag p-safqa">Safqa</span></td><td class="nm">حزام الحمل الطبي</td><td class="num">1</td><td class="num">1</td><td class="num">370</td><td class="num ok">0</td><td class="num bad">1</td><td class="num bad">100%</td><td class="num">0.25</td><td class="mono">2026-11-07</td><td class="num">210</td></tr>
+<tr><td>10</td><td><span class="tag p-safqa">Safqa</span></td><td class="nm">شنطة crossbody ضد السرقة</td><td class="num">1</td><td class="num">1</td><td class="num">400</td><td class="num ok">0</td><td class="num bad">1</td><td class="num bad">100%</td><td class="num">0.31</td><td class="mono">2026-11-12</td><td class="num">260</td></tr>
+<tr><td>11</td><td><span class="tag p-angazny">Angazny</span></td><td class="nm">كاميرا لمبة</td><td class="num">1</td><td class="num">1</td><td class="num">880</td><td class="num ok">0</td><td class="num bad">0</td><td class="num ">0%</td><td class="num">0.31</td><td class="mono">2026-11-12</td><td class="num">650</td></tr>
+<tr><td>12</td><td><span class="tag p-safqa">Safqa</span></td><td class="nm">شفاط ومضخة لبن يدوي</td><td class="num">1</td><td class="num">1</td><td class="num">430</td><td class="num ok">0</td><td class="num bad">1</td><td class="num bad">100%</td><td class="num">0.42</td><td class="mono">2026-11-18</td><td class="num">260</td></tr>
+<tr><td>13</td><td><span class="tag p-vendoor">Vendoor</span></td><td class="nm">women lace pajama set</td><td class="num">1</td><td class="num">1</td><td class="num">280</td><td class="num ok">0</td><td class="num bad">0</td><td class="num ">0%</td><td class="num">1.00</td><td class="mono">2026-11-28</td><td class="num">140</td></tr>
+<tr><td>14</td><td><span class="tag p-vendoor">Vendoor</span></td><td class="nm">بيجامة حريمي ستان مستورد</td><td class="num">1</td><td class="num">1</td><td class="num">500</td><td class="num ok">0</td><td class="num bad">0</td><td class="num ">0%</td><td class="num">1.00</td><td class="mono">2026-11-28</td><td class="num">459</td></tr>
+</tbody></table></div>
+
+<h2>٣) اللي الأرقام بتقوله</h2>
+<ul>
+<li><b>منتج واحد شايل الموقع:</b> «flip | nokia 2720» من Safqa = <b>97 طلب</b> و99 قطعة و142,475 ج.م — يعني 76% من طلبات الدروبشيبنج كلها، بمعدل <b>22 طلب في الأسبوع</b>.</li>
+<li><b>الإلغاء هو المشكلة الحقيقية:</b> نفس المنتج <b>65 ملغي من 97</b> (67%) و26 مسلّم بس — يعني 27% فقط بيوصل فعلاً.</li>
+<li><b>Safqa بتجيب الطلبات:</b> 113 من 127 طلب، بـ6 منتجات بس.</li>
+<li><b>M5zoon و Mnfean:</b> صفر طلبات رغم 1,713 و41 منتج — محتاجين عرض/تسعير مختلف أو استبعاد.</li>
+<li><b>الكتالوج كبر 49%</b> (2,842 → 4,236) واتشال منه <b>349 منتج</b> لعدم التوفر (Vendoor لوحده 225).</li>
+<li><b>مفيش snapshot تاريخي للمخزون</b> — فمقارنة «الكمية وقت ما نزل» غير مسجّلة؛ المتاح هو عدد المنتجات وقت أول استيراد + سجل الأسعار.</li>
+</ul>
+
+<h2>٤) توصيات عملية</h2>
+<ul>
+<li>كرّر نمط المنتج الشغّال: <b>موبايلات/إكسسوارات 800–1,200 ج.م</b> بدل 4,236 منتج مبعثرين.</li>
+<li>اضرب على الإلغاء: <b>تأكيد تليفوني/واتساب قبل الشحن</b> + رسالة تأكيد فورية + شحن مجاني فوق حد معيّن.</li>
+<li>شيل أي منتج <b>0 طلب بعد 30 يوم</b> من أول الصفحة، وسيب المساحة للمنتجات اللي بتتحرك.</li>
+<li>سجّل شهريًا عدد المنتجات والمخزون لكل منصة، عشان تقدر تقارن «وقت النزول» بـ«دلوقتي» بعد كده.</li>
+</ul>
+
+<footer>التقرير مبني على بيانات الموقع الحقيقية — 4,236 منتج في الكتالوج، 127 طلب دروبشيبنج من إجمالي 199 طلب بكل المنصات.</footer>
+</div></body></html>
