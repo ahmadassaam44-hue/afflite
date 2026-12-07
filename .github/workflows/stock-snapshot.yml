@@ -33,7 +33,7 @@ jobs:
           python-version: '3.12'
 
       - name: تثبيت المكتبات
-        run: pip install --quiet pillow requests
+        run: pip install --quiet pillow requests fpdf2 arabic-reshaper
 
       - name: سحب الستوك من المنصات
         env:
@@ -65,6 +65,7 @@ jobs:
           python tools/stock_compare.py
           python tools/stock_daily.py
           python tools/stock_drop.py
+          python tools/stock_movement.py
 
       - name: حفظ نتيجة الستوك
         run: |
@@ -75,7 +76,8 @@ jobs:
                      data/stock_fetch_status.json data/stock_now.json data/stock_history.json || true
           git add data/stock_daily.jsonl reports/product-stock.md reports/product-stock.csv \
                   reports/stock-initial-vs-now.md reports/stock-initial-vs-now.csv \
-                  reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv || true
+                  reports/stock-daily.md reports/stock-drop-*.md reports/stock-drop-*.csv \
+                  reports/stock-movement-*.md reports/stock-movement-*.csv || true
           git status --short data/ reports/ || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
           git commit -m "📦 ستوك المنتجات الحقيقي [skip ci]"
