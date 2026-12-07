@@ -123,6 +123,8 @@ def analyse(hist):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--top', type=int, default=100)
+    ap.add_argument('--sellers-file', action='store_true',
+                    help='ملف مستقل بأعلى N منتج مبيعًا بس (PDF/CSV/MD)')
     args = ap.parse_args()
 
     hist = load_history()
@@ -267,10 +269,31 @@ def main():
         pdf.set_y(y + 6)
 
     table(f'الأكثر مبيعًا — أعلى {len(sellers)} منتج', sellers)
-    table(f'منتجات خلصت خالص ({len(zeroed)})', zeroed)
+    if not args.sellers_file:
+        table(f'منتجات خلصت خالص ({len(zeroed)})', zeroed)
 
 
     pdf_path = os.path.join(REPORTS, f'stock-movement-{day0}_{day1}.pdf')
+    if args.sellers_file:
+        pdf_path = os.path.join(REPORTS, f'stock-top{len(sellers)}-{day0}_{day1}.pdf')
+        csv_path = os.path.join(REPORTS, f'stock-top{len(sellers)}-{day0}_{day1}.csv')
+        md_path = os.path.join(REPORTS, f'stock-top{len(sellers)}-{day0}_{day1}.md')
+        with open(csv_path, 'w', encoding='utf-8-sig', newline='') as fh:
+            w = csv.writer(fh)
+            w.writerow(['#', 'المنصة', 'المنتج', 'الكود', 'أول كمية', 'آخر كمية', 'نقص',
+                        'السعر', 'التصنيف', 'أول يوم', 'آخر يوم'])
+            for i, p_ in enumerate(sellers, 1):
+                w.writerow([i, LABEL.get(p_['plat'], p_['plat']), p_['name'][:90], p_['id'],
+                            p_['first_q'], p_['last_q'], p_['sold'], p_['price'] or '',
+                            p_['cat'], p_['first_d'], p_['last_d']])
+        lines = [f'# أعلى {len(sellers)} منتج مبيعًا ({day0} - {day1})', '',
+                 '> المبيعات = مجموع نقص الستوك بين كل قراءتين متتاليتين.', '',
+                 '| # | المنتج | المنصة | أول كمية | آخر كمية | نقص |', '|---|---|---|---|---|---|']
+        for i, p_ in enumerate(sellers, 1):
+            lines.append(f"| {i} | {p_['name'][:70]} | {LABEL.get(p_['plat'], p_['plat'])} | "
+                         f"{p_['first_q']} | {p_['last_q']} | **{p_['sold']}** |")
+        with open(md_path, 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(lines) + '\n')
     pdf.output(pdf_path)
     print(f'📄 {pdf_path}')
     print(f'📄 {csv_path}')
