@@ -91,6 +91,8 @@ def build(month):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--month', default=dt.date.today().strftime('%Y-%m'))
+    ap.add_argument('--top', type=int, default=0,
+                    help='اقصر التقرير على أعلى N منتج مبيعًا (0 = الكل)')
     args = ap.parse_args()
     month = args.month
 
@@ -122,19 +124,25 @@ def main():
     os.makedirs(REPORTS, exist_ok=True)
 
     # CSV: كل المنتجات، عمود لكل يوم
-    csv_path = os.path.join(REPORTS, f'stock-month-detail-{month}.csv')
+    csv_path = os.path.join(REPORTS,
+                            f"stock-month-detail-{month}{f'-top{args.top}' if args.top else ''}.csv")
     with open(csv_path, 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['المنصة', 'المنتج', 'الكود', 'السعر', 'التصنيف'] +
                    [f'ستوك {d}' for d in daycols] +
                    ['اتصرف (نقص)', 'إعادة تخزين', 'صافي الفرق'])
-        for p in sorted(products, key=lambda p: (-p['sold'], p['plat'], p['name'])):
+        cvs_rows = sorted(products, key=lambda p: (-p['sold'], p['plat'], p['name']))
+        if args.top:
+            cvs_rows = cvs_rows[:args.top]
+        for p in cvs_rows:
             w.writerow([LABEL.get(p['plat'], p['plat']), p['name'][:90], p['id'],
                         p['price'] or '', p['cat']] +
                        [p['q'].get(d, '') for d in daycols] +
                        [p['sold'], p['restock'], p['net']])
 
     movers = sorted([p for p in products if p['sold'] > 0], key=lambda p: -p['sold'])
+    if args.top:
+        movers = movers[:args.top]
     restocked = sorted([p for p in products if p['restock'] > 0], key=lambda p: -p['restock'])
     totals = collections.defaultdict(lambda: {'n': 0, 'sold': 0, 'restock': 0, 'moved': 0})
     for p in products:
@@ -271,7 +279,8 @@ def main():
                              align=('R' if h == 'المنتج' else 'C'), fill=fill)
             y += 5.4
 
-    pdf_path = os.path.join(REPORTS, f'stock-month-detail-{month}.pdf')
+    suffix = f'-top{len(movers)}' if args.top else ''
+    pdf_path = os.path.join(REPORTS, f'stock-month-detail-{month}{suffix}.pdf')
     pdf.output(pdf_path)
     print(f'📄 {pdf_path}')
     print(f'منتجات {len(products):,} · اتصرف من {len(movers)} · '
