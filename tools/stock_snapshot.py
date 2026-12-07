@@ -40,7 +40,7 @@ def fetch_from_sources():
 
     steps = [('safqa', uc.update_safqa), ('vendoor', uc.update_vendoor),
              ('angazny', uc.update_angazny), ('timehand', uc.update_timehand),
-             ('m5zoon', uc.update_m5zoon), ('shopmart', uc.update_shopmart)]
+             ('m5zoon', uc.update_m5zoon)]
     done = {}
     for name, fn in steps:
         try:
@@ -50,6 +50,24 @@ def fetch_from_sources():
         except Exception as exc:                     # المصدر يسقط؟ نكمل بالباقي
             done[name] = f'error: {str(exc)[:160]}'
             log(f'❌ {name}: {str(exc)[:160]}')
+    # شوب مارت: API رسمي مع ستوك لكل منتج
+    try:
+        import shopmart
+        prods = shopmart.fetch_all()
+        if prods:
+            keys = ('id', 'name', 'sku', 'price', 'commission', 'stock', 'images',
+                    'category', 'sizes', 'url', 'currency')
+            with open(os.path.join(DATA, 'shopmart.json'), 'w', encoding='utf-8') as fh:
+                json.dump(prods, fh, ensure_ascii=False)
+            with open(os.path.join(DATA, 'lite_shopmart.json'), 'w', encoding='utf-8') as fh:
+                json.dump([{k: p[k] for k in keys if k in p} for p in prods], fh, ensure_ascii=False)
+            done['shopmart'] = 'ok'
+            log(f'✅ shopmart: {len(prods)} منتج')
+        else:
+            done['shopmart'] = 'empty'
+    except Exception as exc:
+        done['shopmart'] = f'error: {str(exc)[:160]}'
+        log(f'❌ shopmart: {str(exc)[:160]}')
     # ستوريدو: importer لوحده (صفحة المنتج فيها الكمية المتاحة)
     try:
         import storedooo
