@@ -110,3 +110,5 @@ jobs:
           head -25 reports/stock-daily.md >> "$GITHUB_STEP_SUMMARY" || true
 
 # قراءة يدوية 2026-12-07T16:04:09Z
+
+# فحص بعد الدمج 19:38:45Z
