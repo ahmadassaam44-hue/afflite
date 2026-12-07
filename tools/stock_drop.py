@@ -73,6 +73,13 @@ def main():
             return
         day_from, day_to = days[-2], days[-1]
 
+    top_n = 50
+    if '--top' in args:
+        try:
+            top_n = max(1, int(args[args.index('--top') + 1]))
+        except Exception:
+            top_n = 50
+
     nm = names()
     drops, rises, gone, new, same = [], [], [], [], 0
     for key, pts in hist.items():
@@ -118,10 +125,10 @@ def main():
         s = per.get(plat)
         if s:
             lines.append(f"| {label} | {s['n']} | {s['units']} | {s['zero']} |")
-    lines += ['', f'## أكبر {min(50, len(drops))} انخفاض', '',
+    lines += ['', f'## أكبر {min(top_n, len(drops))} انخفاض', '',
               f'| المصدر | المنتج | {day_from} | {day_to} | الفرق | نقص % |',
               '|---|---|---|---|---|---|']
-    for r in drops[:50]:
+    for r in drops[:top_n]:
         pct = round(-r['delta'] / r['from'] * 100, 1) if r['from'] else 0
         lines.append(f"| {LABEL.get(r['plat'], r['plat'])} | {r['name'][:55]} | {r['from']} | "
                      f"{r['to']} | {r['delta']} | {pct}% |")
