@@ -1,0 +1,17 @@
+{
+ "creds": {
+  "user_present": true,
+  "pass_len": 10
+ },
+ "login_tries": [
+  {
+   "path": "/api/auth/login",
+   "body": "email",
+   "status": 200,
+   "head": "{\"success\":true,\"message\":\"Authentication successful\",\"data\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTFjMTAyNi0yOWRlLTQ0MjgtODc3NC0wNTA4YmFiODBiMjUiLCJlbWFpbCI6ImFlNzgyMjM2QGdtYWlsLmNvbSIsInVzZXJUeXBlIjoiTUFSS0VURVIiLCJwZXJtaXNzaW9uQ29kZXMiOlsiTUFOQUdFX1VTRVJTIiwiVklFV19PV0"
+  }
+ ],
+ "token": true,
+ "products_status": 200,
+ "products_head": "{\"success\":true,\"message\":\"Data retrieved successfully\",\"data\":{\"items\":[{\"id\":\"76a53f5b-6c73-46bd-9584-b95741d213d0\",\"title\":\"Pair of elastic, buckle-free belts (2 pieces)\",\"productCode\":\"CAMC002\",\"categoryId\":\"ef2dfa77-e761-488b-8131-803d9a2064de\",\"categoryName\":\"clothess\",\"basePriceMinorUnits\":25400,\"soldCount\":0,\"viewCount\":0,\"defaultCommissionMinorUnits\":10000,\"maxCommissionMinorUnits\":null,\"maxSellingPriceMinorUnits\":null,\"driverAssetsLink\":\"https://drive.google.com/drive/folders/10h_MKESRdUY_3L_OS-wZ5ED4s8wKz-nQ?usp=drive_link\",\"imageSize\":\"SMALL\",\"status\":\"ACTIVE\",\"mainImage\":\"https://api.aff-shopmart.com/uploads/products/product-media-b4f2d0cd-ac17-4c84-a937-e7f56e09de5e.webp\",\"stock\":1073,\"createdBy\":\"\",\"storeCount\":12,\"pendingOrderCount\":0,\"deliveredOrderCount\":4,\"returnedOrderC"
+}
