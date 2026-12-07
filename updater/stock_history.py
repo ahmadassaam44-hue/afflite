@@ -23,6 +23,8 @@ HIST_FILE = 'stock_history.json'
 TRACKED = ('safqa', 'vendoor', 'timehand', 'angazny', 'm5zoon', 'mnfean', 'shopmart', 'storedooo')
 
 _ROW_KEYS = ('qty', 'quantity', 'stock', 'available_qty', 'available')
+# بعض المنصات بتحط رقم ثابت معناه «مفتوح» — مش كمية حقيقية
+OPEN_PLACEHOLDERS = {'m5zoon': {999, 9999, 99999}}
 # جدول المخزون اللي بييجي جوه وصف المنتج: «اسود 4 3% 100» → 100 قطعة
 _DESC_QTY = re.compile(r'(\d{1,3})\s*%\s*(\d{1,5})')
 
@@ -82,8 +84,15 @@ def _table_qty(table):
     return total
 
 
-def item_qty(item):
+def item_qty(item, plat=None):
     """أدق كمية متاحة للمنتج: صفوف المخزون ← جدول المخزون ← المتغيرات ← حقل stock ← الوصف."""
+    qty = _item_qty_raw(item)
+    if qty is not None and plat and qty in OPEN_PLACEHOLDERS.get(plat, ()):
+        return None
+    return qty
+
+
+def _item_qty_raw(item):
     if not isinstance(item, dict):
         return None
     ex = item.get('extra') if isinstance(item.get('extra'), dict) else {}
@@ -143,7 +152,7 @@ def record(plat, items, data_dir, day=None, hist=None):
         pid = str(item.get('id') or '')
         if not pid:
             continue
-        qty = item_qty(item)
+        qty = item_qty(item, plat)
         if qty is None:
             continue
         key = f'{plat}#{pid}'

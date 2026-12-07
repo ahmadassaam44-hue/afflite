@@ -104,7 +104,7 @@ def collect():
         for item in items:
             if not isinstance(item, dict):
                 continue
-            qty = sh.item_qty(item)
+            qty = sh.item_qty(item, plat)
             if qty is None:
                 kind = 'open'          # مخزون مفتوح / مفيش رقم حقيقي
             elif qty <= 0:
