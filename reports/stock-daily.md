@@ -1,6 +1,6 @@
 # سجل الستوك والمنتجات — يوم بيوم
 
-> المصدر: `data/stock_daily.jsonl` — سطر لكل منتج لكل يوم. عدد الأيام المسجلة: 3 · عدد السطور: 12116.
+> المصدر: `data/stock_daily.jsonl` — سطر لكل منتج لكل يوم. عدد الأيام المسجلة: 3 · عدد السطور: 12407.
 
 ## إجمالي المنصات كل يوم
 
@@ -8,52 +8,46 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | 3959 | 3140 | 81 | 19 | 719 | 0 | 2471542 |
 | 2026-12-06 | 3964 | 3137 | 81 | 22 | 723 | 1 | 2473537 |
-| 2026-12-07 | 4193 | 2179 | 90 | 16 | 1907 | 1 | 1407441 |
+| 2026-12-07 | 4484 | 2181 | 88 | 16 | 2199 | 0 | 1406384 |
 
 ## آخر يوم — تفصيل بالمنصة
 
 | المنصة | منتجات | متاح | آخر 5 قطع | خلص | ستوك مفتوح | اتشال | إجمالي القطع |
 |---|---|---|---|---|---|---|---|
-| Safqa | 549 | 519 | 8 | 16 | 5 | 1 | 255828 |
-| Vendoor | 1090 | 1015 | 25 | 0 | 50 | 0 | 821209 |
-| Time Hand | 352 | 275 | 40 | 0 | 37 | 0 | 80565 |
-| Angazny | 220 | 160 | 11 | 0 | 49 | 0 | 151373 |
+| Safqa | 557 | 520 | 7 | 16 | 14 | 0 | 256170 |
+| Vendoor | 1304 | 1016 | 25 | 0 | 263 | 0 | 820940 |
+| Time Hand | 420 | 275 | 40 | 0 | 105 | 0 | 80253 |
+| Angazny | 221 | 160 | 10 | 0 | 51 | 0 | 151311 |
 | M5zoon | 1713 | 0 | 0 | 0 | 1713 | 0 | 0 |
 | Mnfean | 41 | 0 | 0 | 0 | 41 | 0 | 0 |
-| Shopmart | 113 | 113 | 0 | 0 | 0 | 0 | 72720 |
-| Storedooo | 115 | 97 | 6 | 0 | 12 | 0 | 25746 |
+| Shopmart | 113 | 113 | 0 | 0 | 0 | 0 | 71975 |
+| Storedooo | 115 | 97 | 6 | 0 | 12 | 0 | 25735 |
 
 ## تحركات 2026-12-06 ← 2026-12-07
 
-- منتجات جديدة ظهرت: **229**
-- منتجات اتشالت من المنصة: **1**
+- منتجات جديدة ظهرت: **520**
+- منتجات اتشالت من المنصة: **0**
 - منتجات خلص ستوكها: **16**
 
 ### أحدث المنتجات
 
 | المنصة | المنتج |
 |---|---|
+| Angazny | pull and bear - ترنج |
+| Safqa | مكنة مكرونة ورقاق يدوية |
+| Safqa | حلة قلي بصفاية زيت |
+| Safqa | جهاز تدليك لفروة الراس والجسم |
+| Safqa | محفظة جلد طبيعي لون أسود |
 | Safqa | شريط ليد 5 متر بريموت |
+| Safqa | بروجكتور رائد الفضاء |
+| Safqa | غلاية وكاتيل للسيارة 2 كوب |
+| Safqa | وسادة دعم رأس البيبي |
+| Safqa | مفتاح صيانة الأحواض والسباكة |
 | Shopmart | 4-Piece Thermal Bento Lunch Box Set |
 | Shopmart | German V3 Vegetable Slicer |
 | Shopmart | 12-piece silicone kitchen utensil set with wooden handles an |
 | Shopmart | 3-in-1 Cordless Vacuum Cleaner |
 | Shopmart | MG008 Retro Vintage Gramophone Radio |
-| Shopmart | Integrated mobile phone holder with a Bluetooth speaker and  |
-| Shopmart | Women’s striped knit pullover |
-| Shopmart | Medical splint for correcting big toe misalignment |
-| Shopmart | Imported Oversized Knit Sweater |
-| Shopmart | knee brace with compression bandage |
-| Shopmart | Set of 12 LED bulbs for vanity and makeup mirror lighting |
-| Shopmart | GT31 Gaming Radiator Mobile Phone Cooler |
-| Shopmart | Automatic cordless electric fruit and vegetable peeler |
-| Shopmart | 3-piece transparent makeup travel bag set – waterproof cosme |
-
-### اللي اتشال
-
-| المنصة | المنتج |
-|---|---|
-| Safqa | طقم بطاريات قابله للشحن |
 
 ### اللي خلص
 
