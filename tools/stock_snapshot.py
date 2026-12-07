@@ -140,7 +140,14 @@ def summarize(rows):
 
 def main():
     if '--fetch' in sys.argv:
-        fetch_from_sources()
+        done = fetch_from_sources()
+        try:
+            with open(os.path.join(DATA, 'stock_fetch_status.json'), 'w', encoding='utf-8') as fh:
+                json.dump({'at': __import__('datetime').datetime.now().astimezone().isoformat(timespec='seconds'),
+                           'sources': done}, fh, ensure_ascii=False, indent=1)
+            log('حالة السحب: ' + json.dumps(done, ensure_ascii=False))
+        except Exception as _e:
+            log('تعذّر حفظ حالة السحب: ' + str(_e)[:120])
     rows = collect()
     summ = summarize(rows)
     known = [r for r in rows if r['qty'] is not None]
