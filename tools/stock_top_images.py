@@ -83,8 +83,24 @@ def live_now(month):
     return out
 
 
-def movement(month):
-    """{plat#id: {'sold':n, 'q':{day:qty}}} من السجل اليومي."""
+def window_days(month, days=None):
+    """أيام النافذة (آخر N يوم من السجل، أو الشهر كله لو days=None)."""
+    seen = set()
+    with open(os.path.join(DATA, 'stock_daily.jsonl'), encoding='utf-8') as fh:
+        for line in fh:
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if r['d'].startswith(month):
+                seen.add(r['d'])
+    days_sorted = sorted(seen)
+    return set(days_sorted[-days:]) if days and days > 0 else seen
+
+
+def movement(month, days=None):
+    """{plat#id: {'sold':n,'restock':r,'last':q,'days':k}} من السجل اليومي."""
+    window = window_days(month, days)
     series = collections.defaultdict(dict)
     with open(os.path.join(DATA, 'stock_daily.jsonl'), encoding='utf-8') as fh:
         for line in fh:
@@ -92,7 +108,7 @@ def movement(month):
                 r = json.loads(line)
             except Exception:
                 continue
-            if not r['d'].startswith(month):
+            if r['d'] not in window:
                 continue
             q = real(r.get('q'), r['p'])
             if q is None:
@@ -107,7 +123,9 @@ def movement(month):
     for key, pts in series.items():
         qs = sorted(pts.items())
         sold = sum(a[1] - b[1] for a, b in zip(qs, qs[1:]) if b[1] < a[1])
-        out[key] = {'sold': sold, 'last': qs[-1][1], 'days': len(qs)}
+        restock = sum(b[1] - a[1] for a, b in zip(qs, qs[1:]) if b[1] > a[1])
+        out[key] = {'sold': sold, 'restock': restock, 'last': qs[-1][1],
+                    'days': len(qs), 'first': qs[0][1]}
     return out
 
 
@@ -132,9 +150,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--per-platform', type=int, default=100)
     ap.add_argument('--month', default=dt.date.today().strftime('%Y-%m'))
+    ap.add_argument('--days', type=int, default=0,
+                    help='نافذة آخر N يوم (0 = الشهر كله)')
     args = ap.parse_args()
 
-    mv = movement(args.month)
+    mv = movement(args.month, args.days or None)
     records, jobs = [], []
     for plat, label in PLATFORMS:
         cat = load_catalog(plat)
@@ -160,7 +180,7 @@ def main():
                    'name': (item.get('name') or '').strip(),
                    'price': item.get('price'), 'commission': item.get('commission'),
                    'category': item.get('category') or '', 'stock': d['last'],
-                   'sold': d['sold'], 'image_url': url,
+                   'sold': d['sold'], 'restock': d['restock'], 'image_url': url,
                    'image': f'img/{plat}/{safe(pid)}.jpg' if url else '',
                    'url': item.get('url') or ''}
             records.append(rec)
@@ -178,8 +198,10 @@ def main():
     for rec in records:
         rec['has_image'] = bool(rec['image']) and os.path.isfile(os.path.join(REPORTS, rec['image']))
 
+    win = sorted(window_days(args.month, args.days or None))
     out = {'at': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),
            'month': args.month, 'per_platform': args.per_platform,
+           'window_days': args.days or 0, 'window': [win[0], win[-1]] if win else [],
            'products': records}
     path = os.path.join(REPORTS, f'stock-top-images-{args.month}.json')
     with open(path, 'w', encoding='utf-8') as fh:

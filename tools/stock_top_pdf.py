@@ -2,6 +2,9 @@
 # -*- coding: utf-8 -*-
 """PDF كروت: أكثر 100 منتج مبيعًا في كل منصة بالصورة والسعر والتفاصيل.
 
+    python tools/stock_top_pdf.py --month 2026-12                 # الشهر كله
+    python tools/stock_top_pdf.py --month 2026-12 --days 3        # آخر 3 أيام + التوريدات
+
 بيقرأ `reports/stock-top-images-<YYYY-MM>.json` (اللي بيعمله `tools/stock_top_images.py`
 جوه GitHub Actions مع الصور) ويطلع:
     reports/stock-top100-per-platform-<YYYY-MM>.pdf
@@ -43,10 +46,75 @@ def money(v):
     return f'{v:,.0f}' if abs(v - round(v)) < 0.01 else f'{v:,.2f}'
 
 
+def _fit(pdf, text, width, size):
+    """يقصّر النص لعرض العمود بالقياس الحقيقي للخط."""
+    pdf.set_font('Amiri', size=size)
+    text = clean(text)
+    if pdf.get_string_width(visual(text)) <= width:
+        return text
+    while text and pdf.get_string_width(visual(text + '…')) > width:
+        text = text[:-1]
+    return text + '…'
+
+
+def detail_table(pdf, label, items, W, H, margin):
+    """صفحات جدول التفاصيل (سعر/فئة/مبيعات/توريد/متاح) بعد كروت المنصة."""
+    cols = [('#', 8, 'C'), ('المنتج', 74, 'R'), ('السعر', 20, 'C'), ('الفئة', 30, 'C'),
+            ('اتصرف', 20, 'C'), ('توريد', 20, 'C'), ('متاح', 20, 'C')]
+    row_h = 4.8
+    pdf.add_page()
+    pdf.set_fill_color(*NAVY)
+    pdf.rect(0, 0, W, 15, 'F')
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font('Amiri', size=12)
+    pdf.set_xy(0, 3.5)
+    pdf.cell(W, 8, visual(f'{label} — تفاصيل المنتجات'), align='C')
+
+    def head(y):
+        x = W - margin
+        for text, w, al in cols:
+            x -= w
+            pdf.rtl_cell(x, y, w, 6.4, text, size=8, align='C',
+                         color=(255, 255, 255), fill=NAVY)
+        return y + 6.4
+
+    y = head(19)
+    for i, p in enumerate(items, 1):
+        if y + row_h > H - 14:
+            pdf.add_page()
+            pdf.set_fill_color(*NAVY)
+            pdf.rect(0, 0, W, 15, 'F')
+            pdf.set_text_color(255, 255, 255)
+            pdf.set_font('Amiri', size=11)
+            pdf.set_xy(0, 3.5)
+            pdf.cell(W, 8, visual(f'{label} — تفاصيل المنتجات (تابع)'), align='C')
+            y = head(19)
+        fill = SOFT if i % 2 == 0 else (255, 255, 255)
+        restock = int(p.get('restock') or 0)
+        vals = [(str(i), NAVY, 'C'),
+                (_fit(pdf, p.get('name') or p['id'], 72, 7.2), NAVY, 'R'),
+                (money(p.get('price')), GREEN, 'C'),
+                (_fit(pdf, p.get('category') or '—', 28, 6.6), GREY, 'C'),
+                (str(p['sold']), RED, 'C'),
+                (f'+{restock:,}' if restock else '—', GREEN if restock else GREY, 'C'),
+                (f'{p["stock"]:,}', NAVY, 'C')]
+        x = W - margin
+        for (text, color, al), (_t, w, _a) in zip(vals, cols):
+            x -= w
+            pdf.rtl_cell(x, y, w, row_h, text, size=7.2, align=al, color=color, fill=fill)
+        y += row_h
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--month', default=dt.date.today().strftime('%Y-%m'))
     ap.add_argument('--per-platform', type=int, default=100)
+    ap.add_argument('--days', type=int, default=0,
+                    help='نافذة آخر N يوم (0 = الشهر كله)')
+    ap.add_argument('--tables', dest='tables', action='store_true', default=True,
+                    help='صفحات جدول تفاصيل بعد كروت كل منصة')
+    ap.add_argument('--no-tables', dest='tables', action='store_false')
+    ap.add_argument('--out')
     args = ap.parse_args()
 
     src = os.path.join(REPORTS, f'stock-top-images-{args.month}.json')
@@ -67,19 +135,25 @@ def main():
     gap = 3.5
     cols = 4
     card_w = (W - 2 * margin - gap * (cols - 1)) / cols
-    img_h = 27
-    card_h = img_h + 20.5
+    img_h = 26
+    card_h = img_h + 23
 
     # ---------- غلاف ----------
     pdf.set_fill_color(*NAVY)
     pdf.rect(0, 0, W, 46, 'F')
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font('Amiri', size=21)
+    win = data.get('window') or []
+    windowed = bool(args.days)
+    head = (f'أكثر {args.per_platform} منتج مبيعًا في كل منصة — آخر {args.days} أيام'
+            if windowed else f'أكثر {args.per_platform} منتج مبيعًا في كل منصة')
+    pdf.set_font('Amiri', size=19 if windowed else 21)
     pdf.set_xy(0, 12)
-    pdf.cell(W, 12, visual('أكثر 100 منتج مبيعًا في كل منصة'), align='C')
+    pdf.cell(W, 12, visual(head), align='C')
     pdf.set_font('Amiri', size=11)
     pdf.set_xy(0, 25)
-    pdf.cell(W, 7, visual('بالصورة والسعر والكمية والتفاصيل — من أول الشهر لآخر قراءة'), align='C')
+    span = (f'من {win[0]} لـ {win[1]} — مبيعات وتوريدات' if len(win) == 2 else
+            'من أول الشهر لآخر قراءة')
+    pdf.cell(W, 7, visual(f'بالصورة والسعر والكمية والتفاصيل — {span}'), align='C')
     pdf.set_font('Amiri', size=9)
     pdf.set_xy(0, 32)
     at = str(data.get('at') or '')[:16].replace('T', ' ')
@@ -89,11 +163,11 @@ def main():
     for code, label in PLATFORMS:
         items = by_plat.get(code, [])[:args.per_platform]
         totals.append((label, len(items), sum(p['sold'] for p in items),
-                       sum(1 for p in items if p.get('has_image'))))
+                       sum(int(p.get('restock') or 0) for p in items)))
 
     pdf.set_text_color(*NAVY)
     col_w = (W - 2 * margin - gap * 2) / 2
-    for i, (label, n, sold, imgs) in enumerate(totals):
+    for i, (label, n, sold, restock) in enumerate(totals):
         col = i // 4
         row = i % 4
         x = margin + col * (col_w + gap * 2)
@@ -107,16 +181,18 @@ def main():
         pdf.set_font('Amiri', size=8.4)
         pdf.set_text_color(*GREY)
         pdf.set_xy(x + 2, y + 1.8)
-        pdf.cell(col_w - 38, 5.4, visual(f'{n} منتج · {sold:,} قطعة'), align='L')
+        pdf.cell(col_w - 38, 5.4,
+                 visual(f'{n} منتج · اتصرف {sold:,} · توريد {restock:,}'), align='L')
 
     pdf.set_text_color(*NAVY)
     pdf.set_font('Amiri', size=9)
     pdf.set_xy(margin, 106)
     pdf.multi_cell(W - 2 * margin, 4.6,
-                   visual('الترتيب = مجموع الانخفاضات اليومية (اللي خرج من المخزون) من أول الشهر لآخر قراءة. '
-                          'أي زيادة في الكمية بتتسجّل «توريد» ومش بتلغي المبيعات. «متاح» = الكمية في آخر '
-                          'قراءة، فلو المنتج اترجع للمخزون الرقم بيتحدّث. M5zoon و Mnfean مخزونهم مفتوح '
-                          'من غير كمية رقمية فمش ممكن ترتيبهم.'), align='R')
+                   visual(('الترتيب = مجموع الانخفاضات اليومية (اللي خرج من المخزون) '
+                           + (f'خلال آخر {args.days} أيام. ' if windowed else 'من أول الشهر لآخر قراءة. ')
+                           + 'أي زيادة في الكمية بتتسجّل «توريد» وبتظهر جنب كل منتج. «متاح» = الكمية في '
+                           'آخر قراءة، فلو المنتج اترجع للمخزون الرقم بيتحدّث. M5zoon و Mnfean مخزونهم '
+                           'مفتوح من غير كمية رقمية فمش ممكن ترتيبهم.')), align='R')
 
     for code, label in PLATFORMS:
         items = by_plat.get(code, [])[:args.per_platform]
@@ -188,21 +264,32 @@ def main():
                 pdf.set_xy(x + 1.5, ty)
                 pdf.cell(card_w - 3, 3.1, visual(ln[:46]), align='C')
                 ty += 3.1
-            # السعر والمبيعات
+            # السعر والمبيعات والتوريد
             pdf.set_font('Amiri', size=7.2)
             pdf.set_text_color(*GREEN)
-            pdf.set_xy(x + 1.5, y + card_h - 8.4)
+            pdf.set_xy(x + 1.5, y + card_h - 12.4)
             pdf.cell(card_w - 3, 3.4, visual(f'{money(p.get("price"))} ج.م'), align='C')
             pdf.set_font('Amiri', size=6.4)
             pdf.set_text_color(*RED)
-            pdf.set_xy(x + 1.5, y + card_h - 5)
+            pdf.set_xy(x + 1.5, y + card_h - 9)
             pdf.cell(card_w / 2, 3.2, visual(f'اتصرف {p["sold"]}'), align='R')
             pdf.set_text_color(*GREY)
-            pdf.set_xy(x + card_w / 2, y + card_h - 5)
+            pdf.set_xy(x + card_w / 2, y + card_h - 9)
             pdf.cell(card_w / 2 - 1.5, 3.2, visual(f'متاح {p["stock"]}'), align='L')
+            if int(p.get('restock') or 0) > 0:
+                pdf.set_text_color(*GREEN)
+                pdf.set_xy(x + 1.5, y + card_h - 5.6)
+                pdf.cell(card_w - 3, 3, visual(f'توريد +{int(p["restock"]):,}'),
+                         align='C')
             x += card_w + gap
 
-    out = os.path.join(REPORTS, f'stock-top100-per-platform-{args.month}.pdf')
+        if args.tables:
+            detail_table(pdf, label, items, W, H, margin)
+
+    out = args.out or os.path.join(
+        REPORTS,
+        f'stock-top100-per-platform-{args.month}.pdf' if not windowed else
+        f'affiliate-top{args.per_platform}-{args.days}days-{args.month}.pdf')
     pdf.output(out)
     print(f'📄 {out}')
     print('منصات:', ', '.join(f'{label} {len(by_plat.get(code, []))}' for code, label in PLATFORMS))
