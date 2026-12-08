@@ -113,9 +113,10 @@ def main():
     pdf.set_font('Amiri', size=9)
     pdf.set_xy(margin, 106)
     pdf.multi_cell(W - 2 * margin, 4.6,
-                   visual('الترتيب مبني على نقص الستوك (اللي خرج من المخزون) من أول الشهر لحد آخر قراءة. '
-                          'الصور والأسعار من كتالوج كل منصة. M5zoon و Mnfean مخزونهم «مفتوح» من غير كمية '
-                          'رقمية فمش ممكن ترتيبهم بالمبيعات.'), align='R')
+                   visual('الترتيب = مجموع الانخفاضات اليومية (اللي خرج من المخزون) من أول الشهر لآخر قراءة. '
+                          'أي زيادة في الكمية بتتسجّل «توريد» ومش بتلغي المبيعات. «متاح» = الكمية في آخر '
+                          'قراءة، فلو المنتج اترجع للمخزون الرقم بيتحدّث. M5zoon و Mnfean مخزونهم مفتوح '
+                          'من غير كمية رقمية فمش ممكن ترتيبهم.'), align='R')
 
     for code, label in PLATFORMS:
         items = by_plat.get(code, [])[:args.per_platform]
@@ -198,7 +199,7 @@ def main():
             pdf.cell(card_w / 2, 3.2, visual(f'اتصرف {p["sold"]}'), align='R')
             pdf.set_text_color(*GREY)
             pdf.set_xy(x + card_w / 2, y + card_h - 5)
-            pdf.cell(card_w / 2 - 1.5, 3.2, visual(f'متبقي {p["stock"]}'), align='L')
+            pdf.cell(card_w / 2 - 1.5, 3.2, visual(f'متاح {p["stock"]}'), align='L')
             x += card_w + gap
 
     out = os.path.join(REPORTS, f'stock-top100-per-platform-{args.month}.pdf')

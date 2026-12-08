@@ -62,6 +62,27 @@ def load_catalog(plat):
     return {}
 
 
+def live_now(month):
+    """القراءة الحالية من stock_now.json {(plat#id): (day, qty)} — عشان «المتاح» ما يبقاش قديم."""
+    path = os.path.join(DATA, 'stock_now.json')
+    if not os.path.isfile(path):
+        return {}
+    try:
+        now = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return {}
+    day = str(now.get('at') or '')[:10]
+    if not day or not day.startswith(month):
+        return {}
+    out = {}
+    for row in now.get('rows') or []:
+        q = real(row.get('qty'), row.get('plat'))
+        if q is None:
+            continue
+        out[f"{row.get('plat')}#{row.get('id')}"] = (day, q)
+    return out
+
+
 def movement(month):
     """{plat#id: {'sold':n, 'q':{day:qty}}} من السجل اليومي."""
     series = collections.defaultdict(dict)
@@ -77,6 +98,11 @@ def movement(month):
             if q is None:
                 continue
             series[f"{r['p']}#{r['id']}"][r['d']] = q
+    # القراءة الحالية بتغطّي قراءة نفس اليوم في السجل (السجل بيتكتب في آخر الران،
+    # ساعات بيفضل فيه رقم أقدم من نفس اليوم وده بيخلي «المتاح» غلط).
+    live = live_now(month)
+    for key, (day, qty) in live.items():
+        series[key][day] = qty
     out = {}
     for key, pts in series.items():
         qs = sorted(pts.items())
