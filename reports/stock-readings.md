@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-08T16:04:40+00:00** · منتجات: **2,289** · اتصرف في القراءة دي: **1,021** قطعة
+> آخر قراءة: **2026-12-08T16:45:16+00:00** · منتجات: **2,164** · اتصرف في القراءة دي: **203** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-08T16:45:16+00:00 | 2,164 | 203 | 740 | 1,375,402 |
 | 2026-12-08T16:04:40+00:00 | 2,289 | 1,021 | 1,320 | 1,403,620 |
 | 2026-12-08T15:45:35+00:00 | 2,289 | 234 | 1,029 | 1,403,321 |
 | 2026-12-08T15:08:01+00:00 | 2,289 | 2,842 | 5,854 | 1,402,526 |
@@ -14,23 +15,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 114 |
-| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 75 |
-| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 66 |
-| Shopmart | 8b7c4173-806e-450f-9685-faf0163df252 | 52 |
-| Shopmart | 6e1846a8-a701-42ba-bea2-e456a5c48da7 | 32 |
-| Shopmart | c0426b4e-a464-4784-b709-c33a5dc38062 | 27 |
-| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 23 |
-| Shopmart | bb58cac4-005a-49e4-ad33-5906d34083f4 | 22 |
-| Shopmart | 219ab099-3397-4cf3-ab7d-61b3a72862a1 | 21 |
-| Shopmart | ddf83762-3f36-4fb1-b66a-dca7f9e39c8f | 21 |
-| Shopmart | 4ebb412d-cf27-4543-8e12-0a6c99da2cf7 | 18 |
-| Shopmart | c8db380c-efcc-45b3-b7c6-0808d5e82b8b | 17 |
-| Shopmart | 55ea2cc2-c149-465e-b71b-21fdb83fa74c | 17 |
-| Shopmart | 226ab4ec-4063-43b2-b341-e2f84c8fc632 | 16 |
-| Shopmart | 80e869b6-c85d-4f06-a5a1-f6f072d541c8 | 15 |
-| Safqa | 6710650afa54540680a50684 | 14 |
-| Shopmart | 4b2eca80-73a6-4433-acf9-9905ceaa2438 | 14 |
-| Shopmart | 10731446-b150-4b1e-85b1-3ccf78816d03 | 14 |
-| Shopmart | e2dee4fe-206e-4f7a-ad45-e65b74e4f63b | 14 |
-| Angazny | 2977 | 13 |
+| Angazny | 2904 | 24 |
+| Angazny | 3066 | 24 |
+| Angazny | 2977 | 16 |
+| Vendoor | 5941 | 8 |
+| Vendoor | 6139 | 8 |
+| Angazny | 3018 | 5 |
+| Vendoor | 5191 | 4 |
+| Vendoor | 6171 | 4 |
+| Safqa | 6b10048f7dfcc4203a7a0ff3 | 3 |
+| Vendoor | 5114 | 3 |
+| Vendoor | 6216 | 3 |
+| Vendoor | 5376 | 3 |
+| Time Hand | soyt-shyrt-m10-Ydmcf7 | 3 |
+| Time Hand | gakt-gld-astndr-MU0eL9 | 3 |
+| Time Hand | trng-bolo-zrayr-83zKlB | 3 |
+| Angazny | 2820 | 3 |
+| Angazny | 3086 | 3 |
+| Safqa | 68abb979189d18298dbd298c | 2 |
+| Safqa | 69fe4f8037a37898c23c724c | 2 |
+| Safqa | 6710650afa54540680a50684 | 2 |
