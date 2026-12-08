@@ -156,6 +156,27 @@ def restock_pages(pdf, products, W, H, margin, top=80):
         y += row_h
 
 
+def day_span(month):
+    """أول/آخر يوم مسجّل فعليًا لكل منصة في الشهر (عشان ما نقولش «أول الشهر» غلط)."""
+    span = {}
+    path = os.path.join(os.path.dirname(REPORTS), 'data', 'stock_daily.jsonl')
+    if not os.path.isfile(path):
+        return span
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            d = str(r.get('d') or '')
+            if not d.startswith(month):
+                continue
+            p = r.get('p')
+            f, l = span.get(p, (d, d))
+            span[p] = (min(f, d), max(l, d))
+    return span
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--month', default=dt.date.today().strftime('%Y-%m'))
@@ -168,7 +189,8 @@ def main():
     ap.add_argument('--out')
     args = ap.parse_args()
 
-    src = os.path.join(REPORTS, f'stock-top-images-{args.month}.json')
+    suffix = f'-{args.days}d' if args.days else ''
+    src = os.path.join(REPORTS, f'stock-top-images-{args.month}{suffix}.json')
     if not os.path.isfile(src):
         print('مفيش ملف صور:', src)
         return
@@ -202,8 +224,15 @@ def main():
     pdf.cell(W, 12, visual(head), align='C')
     pdf.set_font('Amiri', size=11)
     pdf.set_xy(0, 25)
-    span = (f'من {win[0]} لـ {win[1]} — مبيعات وتوريدات' if len(win) == 2 else
-            'من أول الشهر لآخر قراءة')
+    spans = day_span(args.month)
+    first_day = min((v[0] for v in spans.values()), default='')
+    last_day = max((v[1] for v in spans.values()), default='')
+    if len(win) == 2:
+        span = f'قراءات {win[0]} ← {win[1]} — مبيعات وتوريدات'
+    elif first_day:
+        span = f'قراءات {first_day} ← {last_day} — مبيعات وتوريدات'
+    else:
+        span = 'مبيعات وتوريدات'
     pdf.cell(W, 7, visual(f'بالصورة والسعر والكمية والتفاصيل — {span}'), align='C')
     pdf.set_font('Amiri', size=9)
     pdf.set_xy(0, 32)
@@ -240,7 +269,8 @@ def main():
     pdf.set_xy(margin, 106)
     pdf.multi_cell(W - 2 * margin, 4.6,
                    visual(('الترتيب = مجموع الانخفاضات اليومية (اللي خرج من المخزون) '
-                           + (f'خلال آخر {args.days} أيام. ' if windowed else 'من أول الشهر لآخر قراءة. ')
+                           + (f'خلال آخر {args.days} أيام. ' if windowed
+                              else f'من أول قراءة مسجّلة ({first_day or "—"}) لآخر قراءة. ')
                            + 'أي زيادة في الكمية بتتسجّل «توريد» وبتظهر جنب كل منتج. «متاح» = الكمية في '
                            'آخر قراءة، فلو المنتج اترجع للمخزون الرقم بيتحدّث. M5zoon و Mnfean مخزونهم '
                            'مفتوح من غير كمية رقمية فمش ممكن ترتيبهم.')), align='R')
@@ -254,8 +284,15 @@ def main():
         pdf.rect(0, 0, W, 15, 'F')
         pdf.set_text_color(255, 255, 255)
         pdf.set_font('Amiri', size=14)
-        pdf.set_xy(0, 3.5)
+        pdf.set_xy(0, 3)
         pdf.cell(W, 8, visual(f'{label} — أعلى {len(items)} منتج مبيعًا'), align='C')
+        sp = spans.get(code)
+        if sp:
+            pdf.set_font('Amiri', size=7.4)
+            pdf.set_text_color(235, 238, 245)
+            pdf.set_xy(0, 9.6)
+            pdf.cell(W, 4.4, visual(f'قراءات من {sp[0]} لـ {sp[1]}'), align='C')
+            pdf.set_text_color(255, 255, 255)
 
         x0, y0 = margin, 19
         x, y = x0, y0

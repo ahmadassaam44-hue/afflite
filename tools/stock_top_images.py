@@ -152,6 +152,8 @@ def main():
     ap.add_argument('--month', default=dt.date.today().strftime('%Y-%m'))
     ap.add_argument('--days', type=int, default=0,
                     help='نافذة آخر N يوم (0 = الشهر كله)')
+    ap.add_argument('--no-download', action='store_true',
+                    help='ما ينزّلش صور (للبيانات المحلية من غير نت)')
     args = ap.parse_args()
 
     mv = movement(args.month, args.days or None)
@@ -184,7 +186,7 @@ def main():
                    'image': f'img/{plat}/{safe(pid)}.jpg' if url else '',
                    'url': item.get('url') or ''}
             records.append(rec)
-            if url:
+            if url and not args.no_download:
                 dest = os.path.join(REPORTS, 'img', plat, f'{safe(pid)}.jpg')
                 if not os.path.isfile(dest):
                     jobs.append((url, dest))
@@ -203,7 +205,8 @@ def main():
            'month': args.month, 'per_platform': args.per_platform,
            'window_days': args.days or 0, 'window': [win[0], win[-1]] if win else [],
            'products': records}
-    path = os.path.join(REPORTS, f'stock-top-images-{args.month}.json')
+    suffix = f'-{args.days}d' if args.days else ''
+    path = os.path.join(REPORTS, f'stock-top-images-{args.month}{suffix}.json')
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False)
     print(f'📄 {path}')

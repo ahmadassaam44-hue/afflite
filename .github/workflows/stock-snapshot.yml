@@ -70,6 +70,7 @@ jobs:
           python tools/stock_compare.py
           python tools/stock_daily.py
           python tools/stock_top_images.py --per-platform 100 --days 3 || true
+          python tools/stock_top_images.py --per-platform 100 || true
           python tools/stock_drop.py
           python tools/stock_movement.py
           python tools/stock_zeroed.py
