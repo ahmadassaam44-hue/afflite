@@ -20,7 +20,7 @@ import datetime
 OPEN_QTY = 999999
 MAX_POINTS = 90
 HIST_FILE = 'stock_history.json'
-TRACKED = ('safqa', 'vendoor', 'timehand', 'angazny', 'm5zoon', 'mnfean', 'shopmart', 'storedooo')
+TRACKED = ('safqa', 'vendoor', 'timehand', 'angazny', 'm5zoon', 'mnfean', 'shopmart')
 
 _ROW_KEYS = ('qty', 'quantity', 'stock', 'available_qty', 'available')
 # بعض المنصات بتحط رقم ثابت معناه «مفتوح» — مش كمية حقيقية

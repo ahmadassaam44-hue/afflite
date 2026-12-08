@@ -13,10 +13,6 @@ try:
     import mnfean
     HAS_MNFEAN=True
 except: HAS_MNFEAN=False
-try:
-    import storedooo
-    HAS_STOREDOOO=False
-except: HAS_STOREDOOO=False
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -2208,7 +2204,7 @@ def _catalog_row_has_image(row, plat, local_detail_ids):
 
 
 def build_catalog_counts(cezma_index_signature='', cezma_rows=None):
-    """Build physical catalog counts — now with mnfean + storedooo (no cezma shards)."""
+    """Build physical catalog counts — mnfean + shopmart (no cezma shards)."""
     physical = ('timehand', 'safqa', 'vendoor', 'angazny', 'shopmart', 'mnfean')
     local_details = jload('detail_index.json', {})
     local_detail_ids = set()
@@ -2234,24 +2230,18 @@ def build_catalog_counts(cezma_index_signature='', cezma_rows=None):
             if category:
                 physical_categories[category] = physical_categories.get(category, 0) + 1
         platform_counts[plat] = count
-    # mnfean / storedooo breakdowns for frontend
+    # mnfean breakdowns for frontend
     mnfean_categories = {}
     for row in jload('lite_mnfean.json', []) or jload('mnfean.json', []):
         cat = str(row.get('category') or '').strip()
         if cat:
             mnfean_categories[cat] = mnfean_categories.get(cat, 0) + 1
-    storedooo_categories = {}
-    for row in jload('lite_storedooo.json', []) or jload('storedooo.json', []):
-        cat = str(row.get('category') or '').strip()
-        if cat:
-            storedooo_categories[cat] = storedooo_categories.get(cat, 0) + 1
     return {
         'version': 2,
         'physical_with_images': sum(platform_counts.values()),
         'physical_platforms': platform_counts,
         'physical_categories': dict(sorted(physical_categories.items())),
         'mnfean_categories': dict(sorted(mnfean_categories.items())),
-        'storedooo_categories': dict(sorted(storedooo_categories.items())),
         'mnfean_index_signature': str(cezma_index_signature or ''),
     }
 
@@ -3786,34 +3776,7 @@ if __name__ == '__main__':
                 log("Mnfean fetch returned 0 — keeping existing files")
         except Exception as e:
             log("Mnfean fetch failed:", str(e)[:200])
-    # Storedooo: fetch fresh catalog (uses STOREDOOO_USER/PASS or MNFEAN fallback)
-    if HAS_STOREDOOO:
-        try:
-            st_prods = storedooo.fetch_all()
-            if st_prods:
-                jdump('storedooo.json', st_prods)
-                jdump('lite_storedooo.json', [{k: p[k] for k in LITE_KEYS if k in p} for p in st_prods])
-                summary['storedooo'] = len(st_prods)
-                log(f"Storedooo updated {len(st_prods)} products")
-            else:
-                log("Storedooo fetch returned 0 — keeping existing files")
-        except Exception as e:
-            log("Storedooo fetch failed:", str(e)[:200])
-    try:
-        _catalog_counts = build_catalog_counts(_cezma_index_signature, _cezma_index_rows)
-        jsave('catalog_counts.json', _catalog_counts)
-        summary['catalog_counts'] = {
-            'physical_with_images': _catalog_counts['physical_with_images'],
-            'physical_platforms': _catalog_counts.get('physical_platforms', {}),
-            'mnfean': len(_catalog_counts.get('mnfean_categories', {})),
-            'storedooo': len(_catalog_counts.get('storedooo_categories', {})),
-        }
-        log('catalog counts', summary['catalog_counts'])
-    except Exception as _count_error:
-        log('❌ catalog count summary failed:', str(_count_error)[:200])
-        summary['catalog_counts'] = {'error': str(_count_error)[:200]}
-    finally:
-        _cezma_index_rows = None
+
     # فهرس البحث بالصورة (لون + شكل لكل صورة منتج): تدريجي وبميزانية زمنية؛ فشله ما يوقفش الكتالوج
     try:
         import visual_features
