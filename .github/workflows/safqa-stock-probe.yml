@@ -1,0 +1,80 @@
+name: بروب ستوك سفقة
+
+# بروب تشخيصي: بيسحب المنتج من API سفقة زي ما هو ويحفظ الحقول الخام
+# (properties / value / note / stock) عشان نعرف الرقم الحقيقي جاي منين.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/safqa-stock-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: سحب بيانات المنتج الخام
+        env:
+          SAFQA_API_KEY: ${{ secrets.SAFQA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          key = os.environ.get('SAFQA_API_KEY', '')
+          if not key:
+              raise SystemExit('no SAFQA_API_KEY')
+          hdr = {'api-safka-key': key, 'Accept': 'application/json',
+                 'User-Agent': 'Mozilla/5.0'}
+          items, page = [], 1
+          while True:
+              req = urllib.request.Request(
+                  f'https://api.safka-eg.com/api/v1/public/products?page={page}&limit=100', headers=hdr)
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  d = json.loads(r.read().decode('utf-8', 'ignore'))
+              items += d.get('data') or []
+              if page >= int(d.get('pages') or 1):
+                  break
+              page += 1
+          print('products', len(items))
+          out = []
+          for f in items:
+              name = str(f.get('name') or '')
+              props = f.get('properties') or []
+              vals = [p.get('value') for p in props]
+              out.append({'id': str(f.get('_id') or ''), 'name': name,
+                          'sale_price': f.get('sale_price'),
+                          'is_active': f.get('is_active'),
+                          'props': [{'key': p.get('key'), 'value': p.get('value'),
+                                     'min': p.get('min'), 'is_available': p.get('is_available'),
+                                     'sale_price': p.get('sale_price')} for p in props],
+                          'sum_values': sum(int(p.get('value') or 0) for p in props),
+                          'note': str(f.get('note') or '')[:300],
+                          'keys': sorted(f.keys())})
+          json.dump(out, open('data/_safqa_probe.json', 'w', encoding='utf-8'),
+                    ensure_ascii=False, indent=1)
+          hit = [x for x in out if 'المنشر' in x['name']]
+          for x in hit:
+              print('===', x['name'], x['id'])
+              print('  sum_values:', x['sum_values'], '| props:', x['props'])
+              print('  note:', x['note'][:120])
+          print('empty props:', sum(1 for x in out if not x['props']))
+          print('sum<=5:', sum(1 for x in out if x['sum_values'] <= 5))
+          print('sum 0:', sum(1 for x in out if x['sum_values'] == 0))
+          PY
+
+      - name: حفظ النتيجة
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_safqa_probe.json
+          git commit -m "🔎 بروب ستوك سفقة الخام [skip ci]" || exit 0
+          for i in 1 2 3; do
+            git fetch origin
+            git rebase --autostash origin/${GITHUB_REF_NAME} && git push && break
+            sleep 8
+          done
