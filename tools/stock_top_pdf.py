@@ -105,6 +105,57 @@ def detail_table(pdf, label, items, W, H, margin):
         y += row_h
 
 
+def restock_pages(pdf, products, W, H, margin, top=80):
+    """صفحة «التوريدات» — المنتجات اللي رجع لها مخزون في النافذة."""
+    items = [p for p in products if int(p.get('restock') or 0) > 0]
+    if not items:
+        return
+    items.sort(key=lambda p: -int(p['restock']))
+    items = items[:top]
+    cols = [('#', 8, 'C'), ('المنتج', 66, 'R'), ('المنصة', 24, 'C'),
+            ('توريد', 20, 'C'), ('اتصرف', 20, 'C'), ('متاح', 20, 'C')]
+    row_h = 5
+    pdf.add_page()
+    pdf.set_fill_color(*(22, 110, 60))
+    pdf.rect(0, 0, W, 15, 'F')
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font('Amiri', size=13)
+    pdf.set_xy(0, 3.5)
+    pdf.cell(W, 8, visual('التوريدات — منتجات رجع لها مخزون في الفترة'), align='C')
+
+    def head(y):
+        x = W - margin
+        for text, w, al in cols:
+            x -= w
+            pdf.rtl_cell(x, y, w, 6.6, text, size=8.2, align='C',
+                         color=(255, 255, 255), fill=(22, 110, 60))
+        return y + 6.6
+
+    y = head(19)
+    for i, p in enumerate(items, 1):
+        if y + row_h > H - 14:
+            pdf.add_page()
+            pdf.set_fill_color(*(22, 110, 60))
+            pdf.rect(0, 0, W, 15, 'F')
+            pdf.set_text_color(255, 255, 255)
+            pdf.set_font('Amiri', size=11)
+            pdf.set_xy(0, 3.5)
+            pdf.cell(W, 8, visual('التوريدات (تابع)'), align='C')
+            y = head(19)
+        fill = (240, 248, 242) if i % 2 == 0 else (255, 255, 255)
+        vals = [(str(i), NAVY, 'C'),
+                (_fit(pdf, p.get('name') or p['id'], 64, 7.4), NAVY, 'R'),
+                (p.get('label') or p['plat'], GREY, 'C'),
+                (f'+{int(p["restock"]):,}', GREEN, 'C'),
+                (str(p['sold']), RED, 'C'),
+                (f'{p["stock"]:,}', NAVY, 'C')]
+        x = W - margin
+        for (text, color, al), (_t, w, _a) in zip(vals, cols):
+            x -= w
+            pdf.rtl_cell(x, y, w, row_h, text, size=7.4, align=al, color=color, fill=fill)
+        y += row_h
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--month', default=dt.date.today().strftime('%Y-%m'))
@@ -285,6 +336,9 @@ def main():
 
         if args.tables:
             detail_table(pdf, label, items, W, H, margin)
+
+    if args.tables:
+        restock_pages(pdf, products, W, H, margin)
 
     out = args.out or os.path.join(
         REPORTS,
