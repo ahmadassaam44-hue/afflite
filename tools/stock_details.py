@@ -26,7 +26,7 @@ from stock_pdf import Report, ensure_font, visual  # noqa: E402
 
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
              ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
-             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
+             ('shopmart', 'Shopmart')]
 LABEL = dict(PLATFORMS)
 STATE = {'in': 'متاح', 'low': 'آخر كمية', 'zero': 'خلص', 'open': 'مفتوح', 'gone': 'اتشال'}
 NAVY = (31, 42, 68)

@@ -54,8 +54,6 @@ jobs:
           TIMEHAND_USER: ${{ secrets.TIMEHAND_USER }}
           TIMEHAND_PASS: ${{ secrets.TIMEHAND_PASS }}
           TIMEHAND_COOKIE: ${{ secrets.TIMEHAND_COOKIE }}
-          STOREDOOO_USER: ${{ secrets.STOREDOOO_USER }}
-          STOREDOOO_PASS: ${{ secrets.STOREDOOO_PASS }}
           SHOPMART_USER: ${{ secrets.SHOPMART_USER }}
           SHOPMART_PASS: ${{ secrets.SHOPMART_PASS }}
           USD_EGP: ${{ vars.USD_EGP || '56' }}
@@ -83,7 +81,6 @@ jobs:
           git config user.name "catalog-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A data/stock_readings.jsonl data/stock_moves.jsonl \
-                     data/storedooo.json data/lite_storedooo.json \
                      data/shopmart.json data/lite_shopmart.json \
                      data/stock_fetch_status.json data/stock_now.json data/stock_history.json || true
           git add data/stock_daily.jsonl reports/product-stock.md reports/product-stock.csv \

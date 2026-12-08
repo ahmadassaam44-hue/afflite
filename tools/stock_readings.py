@@ -28,7 +28,7 @@ READINGS = os.path.join(DATA, 'stock_readings.jsonl')
 MOVES = os.path.join(DATA, 'stock_moves.jsonl')
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
              ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
-             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
+             ('shopmart', 'Shopmart')]
 LABEL = dict(PLATFORMS)
 
 

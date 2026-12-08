@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
              ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
-             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
+             ('shopmart', 'Shopmart')]
 LABEL = dict(PLATFORMS)
 NAVY = (31, 42, 68)
 

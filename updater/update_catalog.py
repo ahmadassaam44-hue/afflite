@@ -15,7 +15,7 @@ try:
 except: HAS_MNFEAN=False
 try:
     import storedooo
-    HAS_STOREDOOO=True
+    HAS_STOREDOOO=False
 except: HAS_STOREDOOO=False
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

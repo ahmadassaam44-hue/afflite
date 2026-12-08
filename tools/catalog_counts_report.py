@@ -30,7 +30,6 @@ PLATFORMS = [
     ('m5zoon', 'M5zoon'),
     ('mnfean', 'Mnfean'),
     ('shopmart', 'Shopmart'),
-    ('storedooo', 'Storedooo'),
 ]
 
 

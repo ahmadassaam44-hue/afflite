@@ -32,7 +32,7 @@ DAILY = os.path.join(DATA, 'stock_daily.jsonl')
 KEEP_DAYS = 60
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
              ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
-             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
+             ('shopmart', 'Shopmart')]
 LABEL = dict(PLATFORMS)
 
 

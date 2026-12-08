@@ -32,7 +32,7 @@ RED = (150, 30, 30)
 SOFT = (244, 246, 250)
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
              ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
-             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
+             ('shopmart', 'Shopmart')]
 
 
 def clean(text):

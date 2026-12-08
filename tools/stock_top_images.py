@@ -28,7 +28,7 @@ REPORTS = os.path.join(ROOT, 'reports')
 IMGDIR = os.path.join(REPORTS, 'img')
 PLATFORMS = [('safqa', 'Safqa'), ('vendoor', 'Vendoor'), ('timehand', 'Time Hand'),
              ('angazny', 'Angazny'), ('m5zoon', 'M5zoon'), ('mnfean', 'Mnfean'),
-             ('shopmart', 'Shopmart'), ('storedooo', 'Storedooo')]
+             ('shopmart', 'Shopmart')]
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; catalog-bot/1.0)'}
 SIZE = 160
 
@@ -176,8 +176,6 @@ def main():
             if isinstance(imgs, str):
                 imgs = [imgs]
             url = (imgs[0] if imgs else item.get('image') or '').strip()
-            if url.startswith('images/'):
-                url = 'https://www.storedooo.com/' + url
             rec = {'plat': plat, 'label': label, 'id': str(pid),
                    'name': (item.get('name') or '').strip(),
                    'price': item.get('price'), 'commission': item.get('commission'),
