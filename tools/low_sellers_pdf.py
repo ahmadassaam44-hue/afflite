@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 from fpdf import FPDF  # noqa: E402
 from stock_pdf import ensure_font, visual  # noqa: E402
+from stock_exclusions import load as load_excluded  # noqa: E402
 
 NAVY = (31, 42, 68)
 GREY = (120, 126, 136)
@@ -246,6 +247,94 @@ def cards(pdf, rows, days, cap):
         idx += 1
 
 
+def safe(x):
+    return ''.join(c if (c.isalnum() or c in '-_.') else '_' for c in str(x))[:60]
+
+
+def prices(plats):
+    """سعر كل منتج من كتالوجات data/<plat>.json (للملحق بس)."""
+    out = {}
+    for plat in plats:
+        path = os.path.join(ROOT, 'data', f'{plat}.json')
+        if not os.path.isfile(path):
+            continue
+        try:
+            items = json.load(open(path, encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(items, dict):
+            items = items.get('products') or []
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            pid = str(it.get('id') or '')
+            if pid and pid not in out:
+                out[f'{plat}#{pid}'] = it.get('price')
+    return out
+
+
+def appendix(pdf, cap):
+    """الملحق: المنتجات المستبعدة (تصفية مخزن) — في آخر الملف."""
+    excl = load_excluded()
+    if not excl:
+        return 0
+    W, H = pdf.w, pdf.h
+    m, gap = 8, 3
+    card_w = (W - 2 * m - gap * (COLS - 1)) / COLS
+    img_h = 26
+    card_h = img_h + 19
+    price = prices({v['plat'] for v in excl.values()})
+    rows = sorted(excl.items(), key=lambda kv: -kv[1].get('drop', 0))
+    title = f'ملحق: المنتجات المستبعدة ({len(rows)}) — مشكوك إنها تصفية مخزن'
+    sub = 'مش داخلة في أي حساب فوق — دي حركات تحويل/تصفير مخزن مش مبيعات'
+    for i, (key, v) in enumerate(rows):
+        col = i % COLS
+        row = (i % (COLS * ROWS)) // COLS
+        if i == 0 or (col == 0 and row == 0):
+            pdf.add_page()
+            banner(pdf, title, sub)
+            y = 18
+        x = m + (W - 2 * m) - card_w - col * (card_w + gap)
+        cy = y + row * (card_h + gap)
+        img = os.path.join(REPORTS, 'img', v['plat'], safe(key.split('#', 1)[1]) + '.jpg')
+        pdf.set_draw_color(214, 190, 190)
+        pdf.rect(x, cy, card_w, card_h, 'D')
+        if os.path.isfile(img):
+            pdf.image(img, x=x + (card_w - img_h) / 2, y=cy + 1.2, w=img_h, h=img_h)
+        else:
+            pdf.set_fill_color(*SOFT)
+            pdf.rect(x + (card_w - img_h) / 2, cy + 1.2, img_h, img_h, 'F')
+            pdf.set_text_color(*GREY)
+            pdf.set_font('Amiri', size=6)
+            pdf.set_xy(x + (card_w - img_h) / 2, cy + 12)
+            pdf.cell(img_h, 3.4, visual('لا صورة'), align='C')
+        pdf.set_text_color(*RED)
+        pdf.set_font('Amiri', size=5.6)
+        pdf.set_xy(x + 1.2, cy + img_h + 1.2)
+        pdf.cell(card_w - 2.4, 2.8, visual(f"مستبعد · {LABEL.get(v['plat'], v['plat'])}"),
+                 align='C')
+        name = pdf.fit(v.get('name') or key, card_w - 3, 6.2)
+        pdf.set_text_color(*NAVY)
+        pdf.set_font('Amiri', size=6.2)
+        pdf.set_xy(x + 1.2, cy + img_h + 4)
+        pdf.cell(card_w - 2.4, 3.2, visual(name), align='C')
+        pdf.set_text_color(*RED)
+        pdf.set_font('Amiri', size=7.4)
+        pdf.set_xy(x + 1.2, cy + img_h + 7.4)
+        pdf.cell(card_w - 2.4, 3.6, visual(f"من {v.get('prev'):,} لـ {v.get('qty'):,}"), align='C')
+        pdf.set_text_color(*GREY)
+        pdf.set_font('Amiri', size=6)
+        pdf.set_xy(x + 1.2, cy + img_h + 11.2)
+        pdf.cell(card_w - 2.4, 3, visual(f"−{v.get('drop', 0):,} قطعة في {v.get('day', '')}"),
+                 align='C')
+        pr = price.get(key)
+        pdf.set_text_color(*GREEN)
+        pdf.set_font('Amiri', size=6)
+        pdf.set_xy(x + 1.2, cy + img_h + 14.4)
+        pdf.cell(card_w - 2.4, 3, visual(f'{money(pr)} ج.م' if pr else '—'), align='C')
+    return len(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--max-sold', type=int, default=300)
@@ -265,10 +354,12 @@ def main():
     cover(pdf, days, rows, args.max_sold)
     pdf.add_page()
     cards(pdf, rows, days, args.max_sold)
+    n_ex = appendix(pdf, args.max_sold)
     out = os.path.join(REPORTS, f'low-sellers-{days[0]}_{days[-1]}.pdf')
     pdf.output(out)
     print(f'📄 {out}')
-    print(f'منتجات: {len(rows):,} · قطع: {sum(r["total"] for r in rows):,} · صفحات: {pdf.page_no()}')
+    print(f'منتجات: {len(rows):,} · قطع: {sum(r["total"] for r in rows):,} · '
+          f'ملحق المستبعدين: {n_ex} · صفحات: {pdf.page_no()}')
 
 
 if __name__ == '__main__':
