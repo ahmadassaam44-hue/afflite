@@ -69,6 +69,7 @@ jobs:
           python tools/stock_daily.py
           python tools/stock_top_images.py --per-platform 100 --days 3 || true
           python tools/stock_top_images.py --per-platform 100 || true
+          python tools/stock_flow_images.py --days 5 || true
           python tools/stock_drop.py
           python tools/stock_movement.py
           python tools/stock_zeroed.py
@@ -91,7 +92,8 @@ jobs:
                   reports/stock-month-*.md reports/stock-month-*.csv \
                   reports/stock-month-detail-*.md reports/stock-month-detail-*.csv \
                   reports/stock-sales-daily-*.md reports/stock-sales-daily-*.csv \
-                  reports/stock-readings.md reports/stock-top-images-*.json || true
+                  reports/stock-readings.md reports/stock-top-images-*.json \
+                  reports/stock-flow-images.json || true
           git add -A reports/img || true
           git status --short data/ reports/ || true
           git diff --cached --quiet && echo "لا تغيير في الستوك" && exit 0
