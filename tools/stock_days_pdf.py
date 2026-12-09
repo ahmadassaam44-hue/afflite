@@ -104,7 +104,9 @@ def day_moves(products, day, prev_days):
         restock = max(q - prev, 0)
         if not sold and not restock:
             continue
-        out.append({'p': p, 'qty': q, 'prev': prev, 'sold': sold, 'restock': restock})
+        susp = sold >= 100 and prev and sold >= 0.7 * prev
+        out.append({'p': p, 'qty': q, 'prev': prev, 'sold': sold, 'restock': restock,
+                    'susp': susp})
     return out
 
 
@@ -172,6 +174,17 @@ def summary(pdf, day, moves):
         x -= w
         pdf.cell_rtl(x, y, w, 6.8, text, size=8.2, align='C', color=(255, 255, 255),
                      fill=(70, 84, 116))
+    susp = [mv for mv in moves if mv.get('susp')]
+    s_units = sum(mv['sold'] for mv in susp)
+    if susp:
+        pdf.set_text_color(*AMBER)
+        pdf.set_font('Amiri', size=7.6)
+        pdf.set_xy(m, y + 8)
+        pdf.multi_cell(W - 2 * m, 4.2,
+                       visual(f'تنبيه: {len(susp)} منتج نزلوا 70% أو أكتر في يوم واحد '
+                              f'(إجمالي {s_units:,} قطعة) — دي غالبًا تحويل/تصفير مخزن عند المنصة '
+                              f'مش مبيعات حقيقية، ومعلّمين بـ * في الجدول. الصافي بعد استبعادهم: '
+                              f'{tot["sold"] - s_units:,} قطعة.'), align='R')
     return tot
 
 
@@ -193,13 +206,10 @@ def cards(pdf, day, moves, start_y):
 
     for i, mv in enumerate(moves, 1):
         p = mv['p']
-        if i > cols:
+        if (i - 1) % cols == 0 and i > 1:
             x = m + (W - 2 * m) - card_w
             y += card_h + gap
-            i_col = 1
-        else:
-            i_col = i
-        if y + card_h > H - 10:
+        if (i - 1) % cols == 0 and y + card_h > H - 10:
             pdf.add_page()
             banner(pdf, f'{day} — أعلى المنتجات حركة (تابع)')
             y = 20
@@ -226,9 +236,10 @@ def cards(pdf, day, moves, start_y):
         pdf.set_text_color(*GREEN)
         pdf.set_font('Amiri', size=6.6)
         pdf.set_xy(x + 1.2, y + img_h + 5)
-        pdf.cell(card_w - 2.4, 3.2,
-                 visual(f'{money(p.get("price"))} ج.م · عمولة {money(p.get("commission"))}'),
-                 align='C')
+        comm = p.get('commission') or 0
+        label = (f'{money(p.get("price"))} ج.م · عمولة {money(comm)}'
+                 if comm else f'{money(p.get("price"))} ج.م')
+        pdf.cell(card_w - 2.4, 3.2, visual(label), align='C')
         # اتصرف / متاح
         pdf.set_text_color(*RED)
         pdf.set_font('Amiri', size=6.4)
@@ -282,7 +293,8 @@ def table(pdf, day, moves, start_y):
                 (money(p.get('price')), GREEN, 'C'),
                 (money(p.get('commission')), GREEN, 'C'),
                 (f"{mv['prev']:,}", NAVY, 'C'),
-                (str(mv['sold']) if mv['sold'] else '—', RED if mv['sold'] else GREY, 'C'),
+                ((str(mv['sold']) + (' *' if mv.get('susp') else '')) if mv['sold'] else '—',
+                 RED if mv['sold'] else GREY, 'C'),
                 (f"+{mv['restock']:,}" if mv['restock'] else '—',
                  GREEN if mv['restock'] else GREY, 'C'),
                 (f"{mv['qty']:,}", NAVY, 'C'),
@@ -349,7 +361,7 @@ def main():
                                   '«رجع» = الفرق اللي زاد')
         tot = summary(pdf, day, moves)
         top = [m for m in moves if m['sold'] > 0][:CARDS_PER_PLATFORM * len(ORDER)]
-        y = cards(pdf, day, top, 76)
+        y = cards(pdf, day, top, 84)
         table(pdf, day, moves, max(y, 60))
         print(f'{day}: {len(moves)} منتج · اتسحب {tot["sold"]:,} · رجع {tot["res"]:,} · '
               f'قيمة {tot["value"]:,.0f} · ربح {tot["profit"]:,.0f}')
