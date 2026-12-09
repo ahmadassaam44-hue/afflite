@@ -273,6 +273,61 @@ def prices(plats):
     return out
 
 
+def excerpt_table(pdf):
+    """فهرس الـ26 المستبعدين في أول الملف (جدول) — التفاصيل بالصور في الملحق."""
+    excl = load_excluded()
+    if not excl:
+        return 0
+    price = prices({v['plat'] for v in excl.values()})
+    rows = sorted(excl.items(), key=lambda kv: -kv[1].get('drop', 0))
+    W = pdf.w
+    m = 8
+    banner(pdf, f'المستبعدون ({len(rows)} منتج) — فهرس في أول الملف',
+           'مشكوك إنهم تصفية/تحويل مخزن — مش داخلين في أي حساب · الصور في الملحق آخر الملف')
+    head = ['رقم', 'المنتج', 'المنصة', 'اليوم', 'من', 'لـ', 'النزول', 'السعر']
+    widths = [13, 102, 24, 24, 20, 20, 22, 24]
+    total_w = sum(widths)
+    x0 = m + (W - 2 * m) - total_w
+    y = 20
+
+    def draw_head(y):
+        x = x0
+        for i, h in enumerate(head):
+            pdf.set_fill_color(*NAVY)
+            pdf.set_text_color(255, 255, 255)
+            pdf.set_font('Amiri', size=7.6)
+            pdf.set_xy(x, y)
+            pdf.cell(widths[i], 6, visual(h), border=1, align='C', fill=True)
+            x += widths[i]
+        return y + 6
+
+    y = draw_head(y)
+    for n, (key, v) in enumerate(rows, 1):
+        if y > pdf.h - 14:
+            pdf.add_page()
+            y = draw_head(10)
+        vals = [str(n), pdf.fit(v.get('name') or key, widths[1] - 3, 6.8),
+                LABEL.get(v['plat'], v['plat']), v.get('day', ''), f"{v.get('prev'):,}",
+                f"{v.get('qty'):,}", f"−{v.get('drop', 0):,}",
+                (f"{money(price.get(key))} ج.م" if price.get(key) else '—')]
+        x = x0
+        for i, val in enumerate(vals):
+            pdf.set_fill_color(*(SOFT if n % 2 else (255, 255, 255)))
+            pdf.set_text_color(*(RED if i == 6 else (0, 0, 0)))
+            pdf.set_font('Amiri', size=6.8)
+            pdf.set_xy(x, y)
+            pdf.cell(widths[i], 5.6, visual(val), border=1,
+                     align='R' if i == 1 else 'C', fill=True)
+            x += widths[i]
+        y += 5.6
+    pdf.set_text_color(*GREY)
+    pdf.set_font('Amiri', size=7)
+    pdf.set_xy(m, y + 2)
+    pdf.cell(W - 2 * m, 4, visual('«من / لـ» = كمية المخزون قبل وبعد الحركة · '
+                                  '«النزول» = القطع اللي نزلت في يوم واحد'), align='R')
+    return len(rows)
+
+
 def appendix(pdf, cap):
     """الملحق: المنتجات المستبعدة (تصفية مخزن) — في آخر الملف."""
     excl = load_excluded()
@@ -352,6 +407,8 @@ def main():
     pdf = Doc()
     pdf.add_page()
     cover(pdf, days, rows, args.max_sold)
+    pdf.add_page()
+    excerpt_table(pdf)
     pdf.add_page()
     cards(pdf, rows, days, args.max_sold)
     n_ex = appendix(pdf, args.max_sold)
