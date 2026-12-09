@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 from fpdf import FPDF  # noqa: E402
 from stock_pdf import ensure_font, visual  # noqa: E402
+from stock_exclusions import keys as excluded_keys  # noqa: E402
 
 NAVY = (31, 42, 68)
 GREY = (120, 126, 136)
@@ -327,6 +328,8 @@ def main():
     day_to = args.day_to or all_days[-1]
 
     days, rows = build_rows(day_from, day_to)
+    skip = excluded_keys()
+    rows = [r for r in rows if f"{r['plat']}#{r['id']}" not in skip]
     rows = [r for r in rows if max(r['sold'], r['restock']) >= args.min_move]
     if not rows:
         print('مفيش حركة في الفترة دي.')

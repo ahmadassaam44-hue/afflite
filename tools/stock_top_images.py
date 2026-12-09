@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from PIL import Image
+from stock_exclusions import keys as excluded_keys  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -157,6 +158,10 @@ def main():
     args = ap.parse_args()
 
     mv = movement(args.month, args.days or None)
+    for key in list(mv):
+        if key in excluded_keys():      # تصفية/تحويل مخزن → مش مبيعات
+            mv.pop(key)
+
     records, jobs = [], []
     for plat, label in PLATFORMS:
         cat = load_catalog(plat)

@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from PIL import Image
+from stock_exclusions import keys as excluded_keys  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -79,6 +80,8 @@ def thumb(url, dest):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', type=int, default=5)
+    ap.add_argument('--no-download', action='store_true',
+                    help='ما ينزّلش صور (للشغل المحلي من غير نت)')
     args = ap.parse_args()
 
     series = collections.defaultdict(dict)
@@ -97,8 +100,11 @@ def main():
     window = set(days)
 
     catalogs = {code: load_catalog(code) for code, _l in PLATFORMS}
+    skip = excluded_keys()          # منتجات مشكوك في حركتها (تصفية مخزن)
     products, jobs = [], []
     for key, pts in series.items():
+        if key in skip:
+            continue
         sub = {d: q for d, q in pts.items() if d in window}
         if len(sub) < 2:
             continue
@@ -125,7 +131,7 @@ def main():
                'first': qs[0][1], 'last': qs[-1][1],
                'sold': sold, 'restock': restock}
         products.append(rec)
-        if url:
+        if url and not args.no_download:
             dest = os.path.join(REPORTS, 'img', plat, f'{safe(pid)}.jpg')
             if not os.path.isfile(dest):
                 jobs.append((url, dest))

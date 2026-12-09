@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 from fpdf import FPDF  # noqa: E402
 from stock_pdf import ensure_font, visual  # noqa: E402
+from stock_exclusions import keys as excluded_keys  # noqa: E402
 
 NAVY = (31, 42, 68)
 GREY = (120, 126, 136)
@@ -238,12 +239,15 @@ def main():
     now = json.load(open(os.path.join(DATA, 'stock_now.json'), encoding='utf-8'))
     at = now.get('at')
     hist = prev_reading()
+    skip = excluded_keys()
     rows = []
     for r in now.get('rows') or []:
         plat = r.get('plat')
         if plat not in LABEL:
             continue
         key = f"{plat}#{r.get('id')}"
+        if key in skip:
+            continue
         qty = r.get('qty')
         item = {'plat': plat, 'id': str(r.get('id')), 'name': str(r.get('name') or ''),
                 'price': r.get('price'), 'qty': qty, 'kind': str(r.get('kind') or 'open')}

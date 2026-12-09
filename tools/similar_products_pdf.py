@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 from fpdf import FPDF  # noqa: E402
 from stock_pdf import ensure_font, visual  # noqa: E402
+from stock_exclusions import keys as excluded_keys  # noqa: E402
 
 NAVY = (31, 42, 68)
 GREY = (120, 126, 136)
@@ -385,7 +386,9 @@ def main():
     args = ap.parse_args()
 
     pool, now, series, now_at = load_pool()
-    items = [it for it in pool.values() if len(norm(it['name'])) >= 2]
+    skip = excluded_keys()
+    items = [it for it in pool.values() if len(norm(it['name'])) >= 2
+             and f"{it['plat']}#{it['id']}" not in skip]
     for it in items:
         it['toks'] = norm(it['name'])
     clusters = build_clusters(items, args.min_jaccard)
