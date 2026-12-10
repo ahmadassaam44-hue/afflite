@@ -1,0 +1,102 @@
+name: سحب الموقع من الاستضافة
+
+# بينزّل ملفات الموقع الحالية من الاستضافة إلى مجلد site/ في الريبو (نسخة احتياطية + نقطة بداية للتعديل).
+# صور data.js المدمجة (base64) بتتشال عشان حجم الريبو يفضل معقول.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/site-pull.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'site-pull')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تنزيل الملفات
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, ftplib, posixpath
+
+          ftp = ftplib.FTP(os.environ['FTP_HOST'], timeout=120)
+          ftp.login(os.environ['FTP_USER'], os.environ['FTP_PASS'])
+          root = '/htdocs'
+          try:
+              ftp.cwd(root)
+          except Exception:
+              ds = []
+              ftp.retrlines('LIST', lambda l: ds.append(l.split()[-1]) if l.startswith('d') else None)
+              for d in ds:
+                  if d in ('.', '..'):
+                      continue
+                  try:
+                      ftp.cwd('/%s/htdocs' % d); root = '/%s/htdocs' % d; break
+                  except Exception:
+                      continue
+
+          def walk(path, rel=''):
+              lines = []
+              ftp.retrlines('LIST ' + path, lines.append)
+              for l in lines:
+                  if not l or l.startswith('total'):
+                      continue
+                  parts = l.split()
+                  if len(parts) < 9:
+                      continue
+                  name = ' '.join(parts[8:])
+                  if name in ('.', '..'):
+                      continue
+                  full = posixpath.join(path, name)
+                  relpath = posixpath.join(rel, name) if rel else name
+                  if l.startswith('d'):
+                      walk(full, relpath)
+                  else:
+                      buf = bytearray()
+                      ftp.retrbinary('RETR ' + full, buf.extend)
+                      data = bytes(buf)
+                      if relpath.endswith('.js') and b'data:image' in data:
+                          txt = data.decode('utf-8', 'replace')
+                          n_before = len(data)
+                          txt = re.sub(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', '', txt)
+                          data = txt.encode('utf-8')
+                          print('  (شال صور base64 من %s: %.1f -> %.1f ميجا)'
+                                % (relpath, n_before / 1048576, len(data) / 1048576))
+                      out = os.path.join('site', relpath)
+                      os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
+                      with open(out, 'wb') as fh:
+                          fh.write(data)
+
+          walk(root)
+          try:
+              ftp.quit()
+          except Exception:
+              pass
+          PY
+          echo "--- الملفات اللي اتسحبت ---"
+          find site -type f | sort | head -70
+          du -sh site
+
+      - name: حفظ النسخة في الريبو
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add site || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "نسخة الموقع الحالية من الاستضافة [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
