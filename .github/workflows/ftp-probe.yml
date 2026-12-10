@@ -58,14 +58,31 @@ jobs:
                   print('❌ فشل الاتصال:', out['error'])
 
           if out.get('ok'):
+              # اكتشاف جذر الموقع تلقائيًا: /htdocs أو /<domain>/htdocs
+              candidates = [root]
               try:
-                  ftp.cwd(root)
-                  out['root_ok'] = True
-                  print('📂 %s مفتوح' % root)
+                  top = []
+                  ftp.retrlines('LIST', lambda l: top.append(l))
+                  dirs = [l.split()[-1] for l in top
+                          if l.startswith('d') and l.split()[-1] not in ('.', '..')]
+                  out['top_dirs'] = dirs
+                  for dname in dirs:
+                      candidates.append('/%s/htdocs' % dname)
+                  print('📂 مجلدات الحساب:', dirs)
               except Exception as e:
-                  out['root_ok'] = False
-                  out['root_error'] = str(e)
-                  print('⚠️ ماقدرتش أفتح %s: %s' % (root, e))
+                  print('⚠️ مش قادر أعمل LIST للجذر:', e)
+
+              for cand in candidates:
+                  try:
+                      ftp.cwd(cand)
+                      out['root'] = cand
+                      out['root_ok'] = True
+                      print('📂 جذر الموقع: %s' % cand)
+                      break
+                  except Exception as e:
+                      print('   ✗ %s: %s' % (cand, e))
+              if not out.get('root_ok'):
+                  out['root_error'] = 'مفيش مجلد htdocs متاح'
 
               # جذر الموقع: أول 60 اسم + عددهم
               try:
