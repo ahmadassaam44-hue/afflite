@@ -385,22 +385,24 @@
       btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
       var code = window.SB.uid().toUpperCase();
       window.SB.createOrder({
-        code: code,
-        name: data.name,
+        key: key || '',
+        plat: '',
+        name: data.service,
+        qty: data.qty,
+        price: data.price,
+        total: data.price * data.qty,
+        customer_name: data.name,
         phone: data.phone,
         gov: data.gov,
-        address: data.address,
-        note: data.note,
-        items: [{ key: key || '', name: data.service, price: data.price, qty: data.qty }],
-        subtotal: data.price * data.qty,
-        total: data.price * data.qty,
+        address: data.address + (data.note ? ' — ملاحظات: ' + data.note : ''),
         ref: refCode()
       }).then(function (res) {
         form.hidden = true;
         var box = $('#oDone');
         box.hidden = false;
         box.className = 'ok-box';
-        box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>رقم الطلب: <span class="code-pill">' + esc(res.row.code || code) + '</span><br>' +
+        var shown = res.row.order_no ? ('DS-' + res.row.order_no) : (res.row.code || code);
+        box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>رقم الطلب: <span class="code-pill">' + esc(shown) + '</span><br>' +
           'هنتواصل معاك على <b>' + esc(data.phone) + '</b> خلال 24 ساعة لتأكيد الخدمة والسعر النهائي.<br>' +
           '<small style="font-weight:600">خلي رقم الطلب معاك للمتابعة.</small><br><br>' +
           '<a class="btn btn-soft btn-sm" href="services.html">اطلب خدمة تانية</a> ' +
@@ -414,8 +416,10 @@
   }
 
   /* ---------------- لوحة المسوّق ---------------- */
-  var STATUS_AR = { new: 'جديد', confirmed: 'مؤكد', shipped: 'تم الشحن', delivered: 'تم التسليم', cancelled: 'ملغي' };
-  var STATUS_TAG = { new: 'warn', confirmed: '', shipped: '', delivered: 'ok', cancelled: 'bad' };
+  var STATUS_TAG = {
+    'جديد': 'warn', 'مؤكد': '', 'تم الشحن': '', 'تم التسليم': 'ok', 'ملغي': 'bad', 'مرتجع': 'bad',
+    new: 'warn', confirmed: '', shipped: '', delivered: 'ok', cancelled: 'bad'
+  };
 
   function pageMarketer() {
     var u = window.SB.user();
@@ -427,11 +431,26 @@
 
     var base = (location.origin && location.origin !== 'null' ? location.origin : '') +
       location.pathname.replace(/[^/]*$/, 'index.html');
-    var refLink = base + '?ref=' + encodeURIComponent(u.id ? String(u.id).slice(0, 8) : 'demo');
-    if ($('#refLink')) $('#refLink').value = refLink;
+    if ($('#refLink')) $('#refLink').value = '…';
+
+    /* كود الإحالة الحقيقي من جدول marketers القديم */
+    window.SB.myProfile().then(function (prof) {
+      if (prof && prof.name && $('#mkName')) $('#mkName').textContent = prof.name;
+      var code = prof && prof.ref_code;
+      if ($('#refLink')) {
+        $('#refLink').value = code ? base + '?ref=' + encodeURIComponent(code) : '';
+        $('#refLink').placeholder = code ? '' : 'مفيش كود إحالة على حسابك — كلّم الدعم';
+      }
+      if (prof && prof.status && $('#mkStatus')) {
+        $('#mkStatus').textContent = prof.status === 'approved' ? 'حسابك معتمد' :
+          prof.status === 'pending' ? 'حسابك قيد المراجعة' : 'حسابك موقوف — كلّم الدعم';
+      }
+    });
+
     var copy = $('#refCopy');
     if (copy) copy.onclick = function () {
       var inp = $('#refLink');
+      if (!inp.value) { toast('مفيش كود إحالة على حسابك'); return; }
       inp.select();
       try {
         navigator.clipboard.writeText(inp.value).then(function () { toast('اتنسخ رابط الإحالة'); });
@@ -444,7 +463,9 @@
         ['طلباتي', (s.orders_count || 0).toLocaleString('ar-EG'), 'accent'],
         ['قيمة الطلبات', window.SB.money(s.orders_total || 0), ''],
         ['اتسلّم', (s.delivered_count || 0).toLocaleString('ar-EG'), 'ok'],
-        ['العمولة المستحقة', window.SB.money(s.earned || 0), 'gold']
+        ['عمولة مؤكدة', window.SB.money(s.earned || 0), 'gold'],
+        ['عمولة معلّقة', window.SB.money(s.pending || 0), ''],
+        ['زيارات اللينك', (s.clicks || 0).toLocaleString('ar-EG'), '']
       ];
       var box = $('#mkKpis');
       if (box) box.innerHTML = kp.map(function (k) {
@@ -466,7 +487,7 @@
         return '<tr><td>' + esc(o.code || '—') + '</td><td>' + esc(o.customer_name || '—') + '</td>' +
           '<td title="' + esc(item) + '">' + esc(item.length > 34 ? item.slice(0, 34) + '…' : item) + '</td>' +
           '<td>' + window.SB.money(o.total) + '</td>' +
-          '<td><span class="tag ' + (STATUS_TAG[o.status] || '') + '">' + (STATUS_AR[o.status] || o.status) + '</span></td>' +
+          '<td><span class="tag ' + (STATUS_TAG[o.status] || '') + '">' + esc(o.status || '—') + '</span></td>' +
           '<td>' + date + '</td></tr>';
       }).join('');
     });
@@ -477,8 +498,8 @@
       tb.innerHTML = rows.length
         ? rows.map(function (c) {
             return '<tr><td>' + esc(c.order_id || '—') + '</td><td>' + window.SB.money(c.amount) + '</td>' +
-              '<td><span class="tag ' + (c.status === 'paid' ? 'ok' : c.status === 'approved' ? '' : 'warn') + '">' +
-              (c.status === 'paid' ? 'مدفوعة' : c.status === 'approved' ? 'معتمدة' : 'قيد المراجعة') + '</span></td></tr>';
+              '<td><span class="tag ' + (c.status === 'paid' ? 'ok' : c.status === 'confirmed' ? '' : c.status === 'cancelled' ? 'bad' : 'warn') + '">' +
+              esc(c.status_ar || c.status) + '</span></td></tr>';
           }).join('')
         : '<tr><td colspan="3"><div class="empty">العمولات بتظهر هنا بعد اعتماد أول طلب مسلّم.</div></td></tr>';
     });
@@ -490,7 +511,7 @@
         ? rows.map(function (n) {
             return '<div class="notif-item"><b>' + esc(n.title) + '</b><div class="hint">' + esc(n.body || '') + '</div></div>';
           }).join('')
-        : '<div class="empty">مفيش إشعارات جديدة.</div>';
+        : '<div class="empty">الإشعارات هتتفعّل لما نضيف جدولها على السكيما (مش موجود في القديمة).</div>';
     });
 
     var lo = $('#mkLogout');

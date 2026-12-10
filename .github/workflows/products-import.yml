@@ -87,12 +87,13 @@ jobs:
 
           # ---------- 2) مطابقة أسماء الأعمدة (عربي أو إنجليزي) ----------
           ALIASES = {
-              'key': ['كود المنتج', 'الكود', 'كود', 'source_key', 'key', 'sku'],
+              'key': ['كود المنتج', 'الكود', 'كود', 'sku', 'key'],
               'name': ['اسم المنتج', 'الاسم', 'اسم', 'name', 'product', 'product name'],
               'cat': ['القسم', 'التصنيف', 'قسم', 'category', 'cat'],
               'price': ['سعر البيع', 'السعر', 'سعر', 'price', 'sale price'],
               'old_price': ['السعر قبل الخصم', 'السعر القديم', 'سعر قبل الخصم', 'old_price', 'old price', 'compare price'],
               'stock': ['المخزون', 'الكمية', 'كمية', 'stock', 'qty', 'quantity'],
+              'commission': ['العمولة', 'عمولة', 'commission'],
               'description': ['الوصف', 'وصف', 'description', 'desc'],
               'image_url': ['رابط الصورة', 'الصورة', 'صورة', 'image', 'image_url', 'img'],
               'hot': ['مميز', 'مميز؟', 'hot', 'featured'],
@@ -167,13 +168,17 @@ jobs:
               def s(v, n):
                   return "'" + str(v).replace("'", "''")[:n] + "'"
 
-              vals.append((key, "(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)" % (
-                  s(key, 80), s(name, 180), s(cat, 10), '%.2f' % price,
-                  ('%.2f' % old_price) if old_price else 'null',
+              comm = num(get(row, 'commission')) or 0
+              vals.append(('manual#' + key, "(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,true,now())" % (
+                  s('manual#' + key, 90), s('manual', 20), s(key, 80), s(name, 180), s(cat, 10),
+                  '%.2f' % price,
+                  ('%.2f' % old_price) if old_price else '0',
                   str(int(stock)) if stock is not None else '0',
+                  '%.2f' % comm,
                   s(get(row, 'description'), 900) if get(row, 'description') else 'null',
                   s(get(row, 'image_url'), 400) if get(row, 'image_url') else 'null',
-                  'true' if hot else 'false', 'true' if active else 'false')))
+                  'true' if hot else 'false',
+                  s('active' if active else 'inactive', 12))))
 
           if not vals:
               out['error'] = 'مفيش صفوف صالحة — راجع التقرير'
@@ -206,7 +211,7 @@ jobs:
           for i in range(0, len(keys), 300):
               part = keys[i:i + 300]
               ok, body = run_sql(
-                  'select count(*)::int as n from public.products where source_key in (%s);'
+                  'select count(*)::int as n from public.products where uid in (%s);'
                   % ','.join("'" + k.replace("'", "''") + "'" for k in part), 'lookup_%d' % i)
               if not ok:
                   out['error'] = 'قراءة المنتجات الموجودة فشلت: ' + body
@@ -221,11 +226,14 @@ jobs:
               finish(0)
 
           SQL_HEAD = ("insert into public.products "
-                      "(source_key,name,cat,price,old_price,stock,description,image_url,hot,active) values ")
-          SQL_TAIL = (" on conflict (source_key) do update set name=excluded.name, cat=excluded.cat, "
-                      "price=excluded.price, old_price=excluded.old_price, stock=excluded.stock, "
+                      "(uid,plat,id,name,category,price_num,orig_suggested,stock,commission,"
+                      "description,image_url,hot,source_status,manual,updated_at) values ")
+          SQL_TAIL = (" on conflict (uid) do update set name=excluded.name, category=excluded.category, "
+                      "price_num=excluded.price_num, orig_suggested=excluded.orig_suggested, "
+                      "stock=excluded.stock, commission=excluded.commission, "
                       "description=excluded.description, image_url=excluded.image_url, "
-                      "hot=excluded.hot, active=excluded.active;")
+                      "hot=excluded.hot, source_status=excluded.source_status, manual=true, "
+                      "updated_at=now();")
 
           done, failed = 0, []
           for i in range(0, len(vals), 200):

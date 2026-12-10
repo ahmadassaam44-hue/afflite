@@ -1,7 +1,9 @@
 /* ============================================================================
-   sb.js — طبقة الاتصال بـ Supabase لمتجر Daily Store
-   بتشتغل بـ fetch بس (مفيش مكتبات خارجية)، ولو Supabase مش متاح بترجع
-   لوضع المعاينة (DEMO) ببيانات حقيقية مستخرجة من نفس المتجر.
+   sb.js — طبقة الاتصال بـ Supabase للمتجر (على السكيما القديمة)
+   الجداول القديمة: products (uid, plat, id, name, category, price_num…) / orders
+   (product_id, pname, customer_name, marketer_ref…) / marketers (ref_code…) /
+   commissions (marketer_ref…) / payouts. والخدمات في جدول services الجديد.
+   لو Supabase مش متاح بترجع لوضع المعاينة (DEMO).
    ========================================================================== */
 (function (w) {
   'use strict';
@@ -14,7 +16,7 @@
   var SESSION_KEY = 'ds_sb_session';
   var state = { mode: 'unknown', error: null };
 
-  /* ---------------- أدوات صغيرة ---------------- */
+  /* ---------------- أدوات ---------------- */
   function jget(k, d) {
     try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
   }
@@ -28,10 +30,20 @@
   function uid() {
     return 'ds-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
   }
+  function visitorId() {
+    var v = null;
+    try { v = localStorage.getItem('ds_visitor'); } catch (e) {}
+    if (!v) {
+      v = uid();
+      try { localStorage.setItem('ds_visitor', v); } catch (e) {}
+    }
+    return v;
+  }
 
   /* ---------------- الجلسة ---------------- */
   function getSession() { return jget(SESSION_KEY, null); }
   function setSession(s) { jset(SESSION_KEY, s); }
+  function user() { var s = getSession(); return (s && s.user) || null; }
   function signOut() {
     var s = getSession();
     if (s && s.access_token && state.mode === 'online') {
@@ -41,14 +53,10 @@
       }).catch(function () {});
     }
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-  }
-  function user() {
-    var s = getSession();
-    if (!s) return null;
-    return s.user || null;
+    profileCache = null;
   }
 
-  /* ---------------- نداء REST ---------------- */
+  /* ---------------- REST ---------------- */
   function headers(extra) {
     var s = getSession();
     var h = { apikey: CONFIG.anon, Authorization: 'Bearer ' + ((s && s.access_token) || CONFIG.anon) };
@@ -58,8 +66,7 @@
 
   function rest(path, opts) {
     opts = opts || {};
-    var url = CONFIG.url + '/rest/v1/' + path;
-    return fetch(url, {
+    return fetch(CONFIG.url + '/rest/v1/' + path, {
       method: opts.method || 'GET',
       headers: headers(opts.headers),
       body: opts.body ? JSON.stringify(opts.body) : undefined
@@ -68,12 +75,17 @@
         var data = null;
         try { data = t ? JSON.parse(t) : null; } catch (e) { data = t; }
         if (!r.ok) {
-          var msg = (data && (data.message || data.hint || data.error_description)) || ('HTTP ' + r.status);
+          var msg = (data && (data.message || data.hint || data.error_description || data.details)) || ('HTTP ' + r.status);
           var err = new Error(msg); err.status = r.status; err.data = data; throw err;
         }
         return data;
       });
     });
+  }
+
+  function totalFrom(r) {
+    var cr = r.headers.get('content-range') || '';
+    return parseInt((cr.split('/')[1] || '0'), 10) || 0;
   }
 
   /* ---------------- فحص الاتصال ---------------- */
@@ -92,28 +104,18 @@
       });
   }
 
-  /* ---------------- الخدمات ---------------- */
+  /* ---------------- خدمات ---------------- */
   var platCache = null;
-
-  function demoFilter(o) {
-    var list = (w.DEMO && w.DEMO.services) || [];
-    var q = (o.q || '').trim();
-    if (o.plat) list = list.filter(function (s) { return s.plat === o.plat; });
-    if (q) {
-      list = list.filter(function (s) {
-        return (s.name + ' ' + s.plat).toLowerCase().indexOf(q.toLowerCase()) >= 0;
-      });
-    }
-    return list;
-  }
 
   function listServices(o) {
     o = o || {};
-    var limit = o.limit || 24;
-    var offset = o.offset || 0;
+    var limit = o.limit || 24, offset = o.offset || 0;
     return ping().then(function (mode) {
       if (mode === 'demo') {
-        var all = demoFilter(o);
+        var all = (w.DEMO && w.DEMO.services) || [];
+        var q = (o.q || '').trim().toLowerCase();
+        if (o.plat) all = all.filter(function (s) { return s.plat === o.plat; });
+        if (q) all = all.filter(function (s) { return (s.name + ' ' + s.plat).toLowerCase().indexOf(q) >= 0; });
         return { rows: all.slice(offset, offset + limit), total: all.length, demo: true };
       }
       var qs = ['select=source_key,name,plat,type,price', 'active=eq.true', 'order=price.asc'];
@@ -123,11 +125,8 @@
         headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        var cr = r.headers.get('content-range') || '';
-        var total = parseInt((cr.split('/')[1] || '0'), 10) || 0;
-        return r.json().then(function (rows) {
-          return { rows: rows, total: total, demo: false };
-        });
+        var total = totalFrom(r);
+        return r.json().then(function (rows) { return { rows: rows, total: total, demo: false }; });
       });
     });
   }
@@ -153,18 +152,30 @@
     });
   }
 
-  /* ---------------- المنتجات (بتتضاف يدوي أو من شيت إكسل) ---------------- */
+  /* ---------------- منتجات (السكيما القديمة) ---------------- */
   var CAT_AR = { home: 'المنزل والمطبخ', elec: 'إلكترونيات', health: 'الصحة والجمال', tools: 'أدوات' };
+
+  function mapProduct(p) {
+    return {
+      key: p.uid,
+      name: p.name,
+      cat: p.category || '',
+      price: p.price_num,
+      old_price: p.orig_suggested,
+      stock: p.stock,
+      image_url: p.image_url || '',
+      description: p.description || '',
+      hot: !!p.hot,
+      plat: p.plat || ''
+    };
+  }
 
   function countProducts() {
     return ping().then(function (mode) {
       if (mode === 'demo') return 0;
-      return fetch(CONFIG.url + '/rest/v1/products?select=id&active=eq.true&limit=1', {
+      return fetch(CONFIG.url + '/rest/v1/products?select=uid&source_status=eq.active', {
         headers: headers({ Prefer: 'count=exact', Range: '0-0' })
-      }).then(function (r) {
-        var cr = r.headers.get('content-range') || '';
-        return parseInt((cr.split('/')[1] || '0'), 10) || 0;
-      }).catch(function () { return 0; });
+      }).then(totalFrom).catch(function () { return 0; });
     });
   }
 
@@ -173,103 +184,175 @@
     var limit = o.limit || 24, offset = o.offset || 0;
     return ping().then(function (mode) {
       if (mode === 'demo') return { rows: [], total: 0, demo: true };
-      var qs = ['select=id,source_key,name,cat,price,old_price,stock,image_url,description,hot',
-        'active=eq.true', 'order=hot.desc,id.desc'];
-      if (o.cat) qs.push('cat=eq.' + encodeURIComponent(o.cat));
+      var qs = ['select=uid,plat,id,name,category,price_num,orig_suggested,stock,image_url,description,hot',
+        'source_status=eq.active', 'order=hot.desc,updated_at.desc'];
+      if (o.cat) qs.push('category=eq.' + encodeURIComponent(o.cat));
       if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
       return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
         headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        var cr = r.headers.get('content-range') || '';
-        var total = parseInt((cr.split('/')[1] || '0'), 10) || 0;
-        return r.json().then(function (rows) { return { rows: rows, total: total, demo: false }; });
+        var total = totalFrom(r);
+        return r.json().then(function (rows) {
+          return { rows: rows.map(mapProduct), total: total, demo: false };
+        });
       });
     });
   }
 
-  /* ---------------- الأوردرات ---------------- */
+  /* ---------------- البروفايل (صف المسوّق القديم) ---------------- */
+  var profileCache = null;
+
+  function myProfile() {
+    var u = user();
+    if (!u || !u.email) return Promise.resolve(null);
+    if (profileCache) return Promise.resolve(profileCache);
+    return ping().then(function (mode) {
+      if (mode === 'demo') {
+        profileCache = { ref_code: 'demo-' + String(u.email).split('@')[0], email: u.email, name: (u.user_metadata || {}).full_name || '', status: 'approved', orders_count: 0, clicks_count: 0, pending_commission: 0, confirmed_commission: 0, paid_commission: 0 };
+        return profileCache;
+      }
+      return rest('marketers?select=*&email=eq.' + encodeURIComponent(u.email)).then(function (rows) {
+        profileCache = (rows && rows[0]) || null;
+        return profileCache;
+      }).catch(function () { return null; });
+    });
+  }
+
+  function refCode() {
+    var p = profileCache;
+    if (p && p.ref_code) return p.ref_code;
+    try { return localStorage.getItem('ds_ref') || ''; } catch (e) { return ''; }
+  }
+
+  /* ---------------- الأوردرات (أعمدة السكيما القديمة) ---------------- */
   function createOrder(o) {
-    var s = getSession();
     var row = {
-      code: o.code || uid(),
-      customer_name: o.name,
-      phone: o.phone,
-      address: o.address || '',
-      gov: o.gov || '',
-      items: o.items || [],
-      subtotal: o.subtotal || 0,
-      shipping: o.shipping || 0,
+      product_id: o.key || o.product_id || '',
+      pname: o.name,
+      plat: o.plat || '',
+      variant: '',
+      qty: o.qty || 1,
+      unit_price: o.price || 0,
+      ship_fee: o.shipping || 0,
       total: o.total || 0,
-      status: 'new',
-      marketer_uid: (s && s.user && s.user.id) || null,
-      ref_code: o.ref || (s && s.ref) || null,
-      note: o.note || ''
+      customer_name: o.name_customer || o.customer_name || '',
+      customer_phone: o.phone || '',
+      city: o.gov || '',
+      address: o.address || '',
+      marketer_ref: o.ref || refCode() || null,
+      visitor_id: visitorId(),
+      status: 'جديد'
     };
     return ping().then(function (mode) {
       if (mode === 'demo') {
         var db = jget('ds_demo_orders', []);
-        row.id = Date.now();
+        row.id = 'demo-' + Date.now();
+        row.order_no = db.length + 1001;
         row.created_at = new Date().toISOString();
         db.unshift(row);
         jset('ds_demo_orders', db);
         return { row: row, demo: true };
       }
       return rest('orders?select=*', { method: 'POST', body: row, headers: { Prefer: 'return=representation' } })
-        .then(function (res) { return { row: (res && res[0]) || row, demo: false }; });
+        .then(function (res) {
+          var saved = (res && res[0]) || row;
+          // تسجيل الحدث في نظام التحليلات القديم (اختياري — لو فشل مش بيوقف الطلب)
+          fetch(CONFIG.url + '/rest/v1/rpc/track_event_rpc', {
+            method: 'POST',
+            headers: headers({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              p_type: 'order', p_visitor_id: visitorId(), p_product_id: row.product_id || null,
+              p_marketer_id: row.marketer_ref || null, p_referrer: location.href
+            })
+          }).catch(function () {});
+          return { row: saved, demo: false };
+        });
     });
   }
 
+  function mapOrder(o) {
+    return {
+      code: o.order_no ? 'DS-' + o.order_no : (o.id || ''),
+      customer_name: o.customer_name,
+      total: o.total,
+      status: o.status,
+      created_at: o.created_at,
+      items: [{ name: o.pname, qty: o.qty, price: o.unit_price }]
+    };
+  }
+
   function myOrders() {
-    var s = getSession();
-    if (!s || !s.user) return Promise.resolve([]);
+    var u = user();
+    if (!u) return Promise.resolve([]);
     return ping().then(function (mode) {
-      if (mode === 'demo') return jget('ds_demo_orders', []);
-      return rest('orders?select=*&marketer_uid=eq.' + s.user.id + '&order=created_at.desc&limit=200')
-        .catch(function () { return []; });
+      if (mode === 'demo') return (jget('ds_demo_orders', [])).map(mapOrder);
+      return myProfile().then(function (p) {
+        if (!p || !p.ref_code) return [];
+        return rest('orders?select=*&marketer_ref=eq.' + encodeURIComponent(p.ref_code) +
+          '&order=created_at.desc&limit=200').then(function (rows) {
+          return (rows || []).map(mapOrder);
+        });
+      }).catch(function () { return []; });
     });
   }
 
   function myStats() {
-    var s = getSession();
-    if (!s || !s.user) return Promise.resolve(null);
+    var u = user();
+    if (!u) return Promise.resolve(null);
+    var empty = { orders_count: 0, orders_total: 0, delivered_count: 0, earned: 0, pending: 0, clicks: 0 };
     return ping().then(function (mode) {
       if (mode === 'demo') {
         var os = jget('ds_demo_orders', []);
         return {
           orders_count: os.length,
           orders_total: os.reduce(function (a, o) { return a + (Number(o.total) || 0); }, 0),
-          delivered_count: os.filter(function (o) { return o.status === 'delivered'; }).length,
-          earned: 0
+          delivered_count: 0, earned: 0, pending: 0, clicks: 0
         };
       }
-      return rest('marketer_stats?select=*&uid=eq.' + s.user.id).then(function (r) {
-        return (r && r[0]) || { orders_count: 0, orders_total: 0, delivered_count: 0, earned: 0 };
-      }).catch(function () { return { orders_count: 0, orders_total: 0, delivered_count: 0, earned: 0 }; });
+      return Promise.all([myProfile(), myOrders()]).then(function (r) {
+        var p = r[0] || {}, os = r[1] || [];
+        return {
+          orders_count: p.orders_count != null ? Number(p.orders_count) : os.length,
+          orders_total: os.reduce(function (a, o) { return a + (Number(o.total) || 0); }, 0),
+          delivered_count: os.filter(function (o) { return o.status === 'تم التسليم' || o.status === 'delivered'; }).length,
+          earned: (Number(p.confirmed_commission) || 0) + (Number(p.paid_commission) || 0),
+          pending: Number(p.pending_commission) || 0,
+          clicks: Number(p.clicks_count) || 0
+        };
+      }).catch(function () { return empty; });
     });
   }
 
+  var COMM_STATUS = {
+    pending: 'قيد المراجعة', confirmed: 'معتمدة', paid: 'مدفوعة', cancelled: 'ملغية'
+  };
+
   function myCommissions() {
-    var s = getSession();
-    if (!s || !s.user) return Promise.resolve([]);
+    var u = user();
+    if (!u) return Promise.resolve([]);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      return rest('commissions?select=*&marketer_uid=eq.' + s.user.id + '&order=created_at.desc&limit=100')
-        .catch(function () { return []; });
+      return myProfile().then(function (p) {
+        if (!p || !p.ref_code) return [];
+        return rest('commissions?select=id,order_id,amount,status,type,created_at&marketer_ref=eq.' +
+          encodeURIComponent(p.ref_code) + '&order=created_at.desc&limit=100')
+          .then(function (rows) {
+            return (rows || []).map(function (c) {
+              return { order_id: c.order_id, amount: c.amount, status: c.status,
+                       status_ar: COMM_STATUS[c.status] || c.status, type: c.type };
+            });
+          });
+      }).catch(function () { return []; });
     });
   }
 
   function myNotifs() {
-    var s = getSession();
-    if (!s || !s.user) return Promise.resolve([]);
-    return ping().then(function (mode) {
-      if (mode === 'demo') return [];
-      return rest('notifications?select=*&user_uid=eq.' + s.user.id + '&order=created_at.desc&limit=50')
-        .catch(function () { return []; });
-    });
+    // السكيما القديمة مفيهاش جدول إشعارات — بترجع فاضية لحد ما نضيفه
+    return Promise.resolve([]);
   }
 
-  /* ---------------- دخول / تسجيل ---------------- */
+  /* ---------------- Auth ---------------- */
   function authCall(path, body) {
     return fetch(CONFIG.url + '/auth/v1/' + path, {
       method: 'POST',
@@ -320,7 +403,7 @@
     });
   }
 
-  /* ---------------- واجهة الحالة ---------------- */
+  /* ---------------- بانر الحالة ---------------- */
   function banner() {
     var el = document.getElementById('sbBanner');
     if (!el) return;
@@ -346,15 +429,18 @@
     signUp: signUp,
     signOut: signOut,
     listServices: listServices,
+    plats: plats,
     listProducts: listProducts,
     countProducts: countProducts,
-    CAT_AR: CAT_AR,
-    plats: plats,
+    myProfile: myProfile,
+    refCode: refCode,
     createOrder: createOrder,
     myOrders: myOrders,
     myStats: myStats,
     myCommissions: myCommissions,
     myNotifs: myNotifs,
+    visitorId: visitorId,
+    CAT_AR: CAT_AR,
     money: money,
     uid: uid
   };

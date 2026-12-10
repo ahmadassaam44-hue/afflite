@@ -1,6 +1,6 @@
-name: تهيئة Supabase (جداول + خدمات)
+name: تهيئة Supabase (السكيما القديمة + خدمات)
 
-# بيشغّل ملف الترحيل على مشروع Supabase ويملا جدول الخدمات من data.js.
+# بيشغّل supabase_schema.sql القديمة + الإضافة عليها، وبعدين يملأ جدول الخدمات من data.js.
 # المنتجات مش بتتملا تلقائيًا — بتتضاف يدوي أو من شيت إكسل (workflow: products-import).
 on:
   workflow_dispatch:
@@ -71,8 +71,10 @@ jobs:
               out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود في الأسرار'
               print(out['error'])
           else:
-              sql = open('supabase/migrations/20261210_storefront.sql', encoding='utf-8').read()
-              ok = run_sql(sql, 'migration')
+              # 1) السكيما القديمة (supabase_schema.sql)  2) الإضافة عليها
+              base_sql = open('supabase_schema.sql', encoding='utf-8').read()
+              ext_sql = open('supabase/migrations/20261211_old_schema_extension.sql', encoding='utf-8').read()
+              ok = run_sql(base_sql, 'schema_base') and run_sql(ext_sql, 'schema_extension')
               if ok:
                   # ---- الخدمات الرقمية من data.js ----
                   svc_path = 'data/_services.json'
