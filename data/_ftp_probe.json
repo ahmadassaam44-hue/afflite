@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-10T21:55:10Z",
+ "host": "ftpupload.net",
+ "user_masked": "if***68",
+ "root": "/htdocs",
+ "ok": true,
+ "welcome": "220---------- Welcome to Pure-FTPd [privsep] [TLS] ----------\n220-You are user number 1831 of 6900 allowed.\n220-Local ti",
+ "root_ok": false,
+ "root_error": "550 Can't change directory to /htdocs: No such file or directory",
+ "root_files": 3,
+ "root_sample": [
+  ".",
+  "..",
+  "egytvpro.ct.ws"
+ ],
+ "data_files": 0,
+ "data_top": [],
+ "writable": false,
+ "write_error": "550 Could not delete _ftp_write_test.txt: No such file or directory",
+ "orders_error": "550 Can't open data/orders.json: No such file or directory"
+}
