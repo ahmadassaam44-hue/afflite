@@ -253,7 +253,7 @@ jobs:
                     ensure_ascii=False, indent=1)
           PY
 
-      - name: تحليل دقيق للمنتجات في data.js
+      - name: تحليل بيانات الموقع بـ Node
         continue-on-error: true
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
@@ -261,92 +261,79 @@ jobs:
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
           python3 - <<'PY'
-          import os, json, re, time, hashlib, ftplib, traceback
-          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          import os, ftplib
+          ftp = ftplib.FTP(os.environ['FTP_HOST'], timeout=120)
+          ftp.login(os.environ['FTP_USER'], os.environ['FTP_PASS'])
+          root = '/htdocs'
           try:
-              ftp = ftplib.FTP(os.environ['FTP_HOST'], timeout=120)
-              ftp.login(os.environ['FTP_USER'], os.environ['FTP_PASS'])
-              root = '/htdocs'
-              try:
-                  ftp.cwd(root)
-              except Exception:
-                  ds = []
-                  ftp.retrlines('LIST', lambda l: ds.append(l.split()[-1]) if l.startswith('d') else None)
-                  for d in ds:
-                      if d in ('.', '..'):
-                          continue
-                      try:
-                          ftp.cwd('/%s/htdocs' % d); root = '/%s/htdocs' % d; break
-                      except Exception:
-                          continue
-              res = {}
-              for fn in ('assets/data.js', 'assets/app.js'):
-                  buf = bytearray()
-                  try:
-                      ftp.retrbinary('RETR ' + root + '/' + fn, buf.extend)
-                  except Exception as e:
-                      res[fn] = {'error': str(e)[:80]}
-                      continue
-                  raw = bytes(buf).decode('utf-8', 'replace')
-                  img_bytes = sum(len(m.group(0)) for m in re.finditer(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', raw))
-                  clean = re.sub(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', 'IMG', raw)
-                  parts = re.split(r'\bvar\s+', clean)
-                  varlist = {}
-                  prod_items = []
-                  for seg in parts[1:]:
-                      nm = re.match(r'(\w+)', seg)
-                      if not nm:
-                          continue
-                      name = nm.group(1)
-                      body = seg[nm.end():]
-                      objs = re.findall(r'\{[^{}]*\}', body)
-                      with_price = [o for o in objs if re.search(r'\bprice\s*:', o)]
-                      varlist[name] = {'objects': len(objs), 'with_price': len(with_price)}
-                      if with_price and len(with_price) >= 3:
-                          for o in with_price:
-                              def g(k, pat=r'\b%s\s*:\s*"([^"]*)"'):
-                                  m = re.search(pat % k, o)
-                                  if m:
-                                      return m.group(1)
-                                  m = re.search(r'\b%s\s*:\s*([\d.]+)' % k, o)
-                                  return m.group(1) if m else None
-                              prod_items.append({'var': name, 'id': g('id'), 'name': g('name'),
-                                                 'price': g('price'), 'cat': g('cat'),
-                                                 'stock': g('stock'), 'sold': g('sold')})
-                  prices = [float(i['price']) for i in prod_items if i['price']]
-                  stocks = [float(i['stock']) for i in prod_items if i['stock']]
-                  solds = [float(i['sold']) for i in prod_items if i['sold']]
-                  cats = {}
-                  for i in prod_items:
-                      k = i['cat'] or '؟'
-                      cats[k] = cats.get(k, 0) + 1
-                  res[fn] = {
-                      'size': len(buf), 'base64_img_bytes': img_bytes,
-                      'vars': varlist, 'products': len(prod_items),
-                      'price_min': min(prices) if prices else None,
-                      'price_max': max(prices) if prices else None,
-                      'price_avg': round(sum(prices) / len(prices), 1) if prices else None,
-                      'stock_sum': round(sum(stocks)) if stocks else None,
-                      'sold_sum': round(sum(solds)) if solds else None,
-                      'cats': cats,
-                      'names_hash': hashlib.sha256(','.join(sorted(i['name'] or '' for i in prod_items)).encode()).hexdigest()[:16],
-                      'sample': prod_items[:6],
-                  }
-              try:
-                  ftp.quit()
-              except Exception:
-                  pass
-              out['files'] = res
-              for k, v in res.items():
-                  if 'error' not in v:
-                      print(k, '| منتجات:', v['products'], '| vars:', list(v['vars'])[:8])
+              ftp.cwd(root)
           except Exception:
-              out['error'] = traceback.format_exc()[-800:]
-              print(out['error'])
-          os.makedirs('data', exist_ok=True)
-          json.dump(out, open('data/_site_data_summary2.json', 'w', encoding='utf-8'),
-                    ensure_ascii=False, indent=1)
+              ds = []
+              ftp.retrlines('LIST', lambda l: ds.append(l.split()[-1]) if l.startswith('d') else None)
+              for d in ds:
+                  if d in ('.', '..'):
+                      continue
+                  try:
+                      ftp.cwd('/%s/htdocs' % d); root = '/%s/htdocs' % d; break
+                  except Exception:
+                      continue
+          for fn in ('data.js', 'app.js'):
+              with open('/tmp/' + fn, 'wb') as fh:
+                  ftp.retrbinary('RETR ' + root + '/assets/' + fn, fh.write)
+          try:
+              ftp.quit()
+          except Exception:
+              pass
           PY
+          cat > /tmp/an.js <<'JS'
+          const fs = require('fs');
+          const out = {};
+          for (const fn of ['data.js', 'app.js']) {
+            const code = fs.readFileSync('/tmp/' + fn, 'utf8');
+            const names = [...code.matchAll(/\bvar\s+([A-Za-z_$][\w$]*)\s*=/g)].map(m => m[1]);
+            let scope = {};
+            try {
+              const f = new Function(code + '\n;return {' + names.map(n => JSON.stringify(n) + ': typeof ' + n + '!==\'undefined\'? ' + n + ' : null').join(',') + '};');
+              scope = f();
+            } catch (e) {
+              out[fn] = { error: String(e).slice(0, 200) };
+              continue;
+            }
+            const info = { size: code.length, vars: {} };
+            for (const [k, v] of Object.entries(scope)) {
+              if (Array.isArray(v)) info.vars[k] = { type: 'array', len: v.length };
+              else if (v && typeof v === 'object') info.vars[k] = { type: 'object', keys: Object.keys(v).length };
+            }
+            const P = scope.PRODUCTS;
+            if (Array.isArray(P)) {
+              const prices = P.map(p => Number(p.price)).filter(n => !isNaN(n));
+              const stocks = P.map(p => Number(p.stock)).filter(n => !isNaN(n));
+              const solds = P.map(p => Number(p.sold)).filter(n => !isNaN(n));
+              const cats = {};
+              P.forEach(p => { const c = p.cat || '؟'; cats[c] = (cats[c] || 0) + 1; });
+              info.products = {
+                count: P.length,
+                keys: P[0] ? Object.keys(P[0]) : [],
+                price_min: prices.length ? Math.min(...prices) : null,
+                price_max: prices.length ? Math.max(...prices) : null,
+                price_avg: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : null,
+                stock_sum: stocks.reduce((a, b) => a + b, 0),
+                sold_sum: solds.reduce((a, b) => a + b, 0),
+                cats,
+                sample: P.slice(0, 8).map(p => ({ id: p.id, name: String(p.name || '').slice(0, 70), price: p.price, cat: p.cat, stock: p.stock, sold: p.sold })),
+                ids: P.map(p => p.id).slice(0, 4000),
+                names_hash: require('crypto').createHash('sha256').update(P.map(p => String(p.name || '')).sort().join(',')).digest('hex').slice(0, 16),
+              };
+            }
+            for (const key of ['ORDERS', 'MARKETERS', 'SERVICES', 'NOTIFS']) {
+              if (Array.isArray(scope[key])) info[key.toLowerCase()] = scope[key].length;
+            }
+            out[fn] = info;
+          }
+          fs.writeFileSync('data/_site_data_summary2.json', JSON.stringify({ at: new Date().toISOString(), files: out }, null, 1));
+          console.log(JSON.stringify(out).slice(0, 1200));
+          JS
+          node /tmp/an.js
 
       - name: حفظ البصمة في الريبو
         if: always()
