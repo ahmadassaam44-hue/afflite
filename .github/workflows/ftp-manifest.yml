@@ -137,12 +137,128 @@ jobs:
           print('اتكتب data/_ftp_manifest.json · ok =', out.get('ok'))
           PY
 
+      - name: تحليل ملف بيانات الموقع (assets/data.js)
+        continue-on-error: true
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, io, json, re, time, hashlib, ftplib, traceback
+
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          try:
+              ftp = ftplib.FTP(os.environ['FTP_HOST'], timeout=120)
+              ftp.login(os.environ['FTP_USER'], os.environ['FTP_PASS'])
+              root = '/htdocs'
+              try:
+                  ftp.cwd(root)
+              except Exception:
+                  dirs = []
+                  ftp.retrlines('LIST', lambda l: dirs.append(l.split()[-1]) if l.startswith('d') else None)
+                  for d in dirs:
+                      if d in ('.', '..'):
+                          continue
+                      try:
+                          ftp.cwd('/%s/htdocs' % d); root = '/%s/htdocs' % d; break
+                      except Exception:
+                          continue
+              buf = bytearray()
+              ftp.retrbinary('RETR ' + root + '/assets/data.js', buf.extend)
+              try:
+                  ftp.quit()
+              except Exception:
+                  pass
+              raw = bytes(buf).decode('utf-8', 'replace')
+              out['size'] = len(buf)
+              out['head'] = raw[:1500]
+              out['tail'] = raw[-400:]
+
+              # حاول تفك الملف كـ JSON بعد شيل أي بادئة زي window.DATA =
+              body = raw
+              i = min([x for x in (body.find('{'), body.find('[')) if x >= 0] or [0])
+              body = body[i:]
+              j = max(body.rfind('}'), body.rfind(']'))
+              if j > 0:
+                  body = body[:j + 1]
+              data = None
+              try:
+                  data = json.loads(body)
+                  out['json_ok'] = True
+              except Exception as e:
+                  out['json_ok'] = False
+                  out['json_error'] = str(e)[:200]
+
+              def shape(o):
+                  if isinstance(o, dict):
+                      return {str(k): (len(v) if isinstance(v, list) else
+                                       ('dict:' + str(len(v)) if isinstance(v, dict) else type(v).__name__))
+                              for k, v in list(o.items())[:15]}
+                  if isinstance(o, list):
+                      return {'list_len': len(o),
+                              'first_keys': sorted(o[0].keys())[:15] if o and isinstance(o[0], dict) else None}
+                  return type(o).__name__
+
+              if data is not None:
+                  out['shape'] = shape(data)
+                  buckets = {}
+                  if isinstance(data, dict):
+                      for k, v in data.items():
+                          if isinstance(v, list) and v and isinstance(v[0], dict):
+                              buckets[k] = v
+                  elif isinstance(data, list):
+                      buckets['all'] = data
+                  if buckets:
+                      per = {}
+                      sample = []
+                      for k, arr in buckets.items():
+                          ids = [str(x.get('id') or x.get('sku') or '') for x in arr if isinstance(x, dict)]
+                          prices = [x.get('price') for x in arr if isinstance(x, dict)]
+                          prices = [p for p in prices if isinstance(p, (int, float))]
+                          per[k] = {'count': len(arr),
+                                    'id_hash': hashlib.sha256(','.join(sorted(i for i in ids if i)).encode()).hexdigest()[:16],
+                                    'no_id': sum(1 for i in ids if not i),
+                                    'price_sum': round(sum(prices), 2) if prices else None}
+                          for x in arr[:3]:
+                              sample.append({'bucket': k, 'id': x.get('id'), 'name': str(x.get('name'))[:60],
+                                             'price': x.get('price'), 'keys': sorted(x.keys())[:14]})
+                      out['buckets'] = per
+                      out['sample'] = sample[:15]
+                      # خزّن id + price لمقارنة دقيقة (حد أقصى 6000 منتج)
+                      store = {}
+                      total = 0
+                      for k, arr in buckets.items():
+                          lst = []
+                          for x in arr:
+                              if not isinstance(x, dict):
+                                  continue
+                              pid = str(x.get('id') or '')
+                              if not pid:
+                                  continue
+                              pr = x.get('price')
+                              lst.append([pid, pr if isinstance(pr, (int, float)) else None])
+                              total += 1
+                              if total >= 6000:
+                                  break
+                          store[k] = lst
+                      out['items'] = store
+              print('data.js:', out.get('size'), 'بايت · json_ok =', out.get('json_ok'))
+          except Exception:
+              out['error'] = traceback.format_exc()[-1000:]
+              print(out['error'])
+
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/_site_data_summary.json', 'w', encoding='utf-8'),
+                    ensure_ascii=False, indent=1)
+          PY
+
       - name: حفظ البصمة في الريبو
         if: always()
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/_ftp_manifest.json || true
+          git add data/_ftp_manifest.json data/_site_data_summary.json || true
           git diff --cached --quiet && echo "مفيش تغيير" && exit 0
           git commit -m "بصمة ملفات الاستضافة [skip ci]"
           for i in 1 2 3; do
