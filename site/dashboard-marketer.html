@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#052e22" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Daily Store" />
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2YzZjZmNCIsImRlc2NyaXB0aW9uIjoi2YXYqtis2LEgRGFpbHkgU3RvcmUg4oCUINij2YHYttmEINmF2YbYqtis2KfYqiDYr9mK2LPZhdio2LHYjCDYr9mB2Lkg2LnZhtivINin2YTYp9iz2KrZhNin2YXYjCDZiNmE2YjYrdipINmF2LPZiNmR2YIg2YPYp9mF2YTYqS4iLCJkaXIiOiJydGwiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImxhbmciOiJhciIsIm5hbWUiOiJEYWlseSBTdG9yZSDigJQg2K/ZitmE2Yog2LPYqtmI2LEiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoiRGFpbHkgU3RvcmUiLCJzdGFydF91cmwiOiIuLi9pbmRleC5odG1sIiwidGhlbWVfY29sb3IiOiIjMDc0MDJlIn0=" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAM20lEQVR4nO3deVRTVx7A8ZsFSUIISwQURCAg+6JWKIpKWqtnitZq26l1pu2xdboN0x67jD1TO231zOhot2lntIu21S5npsu0KrSjxSpWZVFEESirbAJVIBBISMg+f9ChVL15L3lrkt/nv5abx/W9Lzcvjxci8FdnIgCuR8j1BAB/QRwAC+IAWBAHwII4ABbEAbAgDoAFcQAsiANgQRwAC+IAWBAHwII4AJaY6wn8gjgzjuspcMx6oZ3rKfyM+zggiMkm7w3OQ+EsDmiC0MQu4qoStuOAJtzAVSXsxQFZUDe+D1lLhKVXK1AGjVjbmYyvHJAFE9hZQphdOaAMRjG9e5laOSALdjC6hDCyckAZLGNoh9MfB5TBCSZ2O81xQBkcon3n0xkHlME5eg8BbXFAGTxB44GgJw4og1foOhw0xAFl8BAtBwVu9gFYVOOAZYO3qB8aSnFAGTxH8QDB0wrAcj8OWDY8ApXD5GYcUIYHcftgwdMKwHInDlg2PI57hwxWDoAFcQAsl+OA5xQP5caBg5UDYEEcAMu1OOA5xaO5evhg5QBYEAfAgjgAlgtxwAmHF3DpIMLKAbAgDoAFcQAsiANgQRwAC+IAWBAHwII4ABbEAbAgDoAFcQAsiANgQRwAC+IAWBAHwII4ABb3H8bj6QL8JXOi4+dGJ8yJTlCFTQuSBCikMoVEJhaJjGaTwWwyWMz9Om2PdqB7aKBbO9Da11vX29Gj1XA9cWJ8iSMmNLz+xXfJjLQ7HDa73WKzmq2WMatFP2YcGTMMGnQa/ciPw4OXhgYu9vc2Xem+NNTP9JwXJqStm79sVdZ8id+U6w4IlMgCJTKEUJwyAqGkyV8aMujrezvPdrWcbK0ra2sYNo4yPVs3CPzVmSSHMnqbIPk4SBoc1VW0Nx5pPPfV+VP9umEat4wQypqh2rX2D1kzVLRsze5w1Pd2bvjsrcqOJlo26Bz5P5TOl5WDdqEBgQXp2QXp2TvuWH+sqeafpQe/azxPfbMiofC5X93z9NI7xUIR9a2NEwoEGVGx0aHh7MRBntfGMUEsFC1Nmbs0ZW5lR9PzB/aWtzW4vSk/kWjfuj+uzMylcXp85kOvVm6MTTr8xNbtq9dLMacIhF696xHfKQP5VBwIIaFAUKi+7eiTOyKDlK4+dkXGjQ8uWMbErHjLt+IYlxEVW/r0jtTpM8k/RCwUbVv9IHNT4idfjAMhFBmkLC7copo6neT427PmxykjGJ0SD3n/CSlOeGDwwd+/tPCVp7UGPeHgNfPyyWzzZGv9oR+qqjqbLw32Dxr0RrNJLBIpJDKFVDZVHpQUHpU8LTopIjo7NjFEJqf8L2CcJ8XRp9Oqnl838Z9+IlGwTB4slYcGBGbNUOXGJefGpcwMDSO/wVhlxDu/fWLN7q3Oh4mEwsWz0p2P6dBceWDfq2c6m6/6/1a7bcxi7tNpW/t6K/7/QkkgEKRHxiyelZE/K3NJ8mx/sR/5ObPJk+K4isVm69cNj1/gqmxvfPfENwihm5KyHlffvjRljkAgILOR5ek59+fe8mHFESdjZoVHyf2lTgaYbdZVb29u7eslOXOHw1Hb01Hb07GztChQIluZmXvnnIVmm5Xkw1njwXFc17GmmmNNNTfGJe9b98yM4KlkHrJ5xX37a8pGjAbcAMKzjUN1Z8iXcRXdmOGT00c/OX3UvYczyjtPSCvbG+dv30DykmhYYFBh/m1OBoTIAp1voaXfzTJ4zjvjQAgNGfRr39tW091GZvDDCwucPPFPEROsr1PlQa5NzkN4bRwIIYPZtGb31gH9COHIsMCggvQc3FeH8c8441Zm5ioDFC7Pj/e8OQ6EULd24JWSL8iMvD0Le11cM0qQV4hMXly4xaWrah7By+NACL1fdpjM4rEs5QYh5gXORRKnFBlRsZXPvnHgsZfWzV8aHeLCy2k+87ZXK9cymE0fVhx56pY7nA9TSGVJEdENl7uu/VKPVnOxvzc+LNL5FgQCwZLk2UuSZyOEeoc1VZ0t57paz3a1Vl9qJXOdjYe8Pw6E0PcttYRxIITmzky4bhwIoUP1ZwvVBHFMFhmkXJmpnPgVbrvmSlVHc0V74/cttbhvwUM+EUd5W4PVbiO8PScWfz1j5/GDDy8q8BO5eYNPnDIiThnx6xsWIYR6tJqDNeWfV584zbNbe67l/eccCKFR81hb/4+Ew2KU4bgvdQ327y3/lpbJRAUrH8tfcfTJ7ZXPvrFmXr5IyN9DwN+Z0WuIxLN+qNOLXX/a/8G5SxfpmxFKi4x5774nTz7zWnZMIo2bpZGvxKEZ1RGOkU3xd/LVMYv5nj1bGy9fom9SCCGUERVbsmFbodrZJVqu+EocepORcAzhb0d7tBr1axu/qTtD06R+IhaKtq9e/1j+Cno3S52vxKGQyAjHjFnMhGP0JuPdu//6m/e3tw0Qn8S4ZNuqB/Li0+jdJkW+EkdoAMEvzxBCBhJxjDtYUz5v6+PrP3r9RGudw+GgNrWfiIWiv9/9CMk7DdjhEy9lEUJKEnFoSFxInWC2WT+tOv5p1fG4qdMK0rPViVmLEtKc3/ZBKGXazBXpOUW1lVQ2QiOfiEMhlcWRuF20a6jPjY23D1zeWVq0s7RILBRlzVDlxCXlxCTlxCXFhGJfGDtxb+4SiINVeapU3O9NJmsfuEzlu1jttrNdLWe7Wt5CxQihCEXIooT0/MSM5ek54YHBLk3VTtNTFUU+cc6Rn0jq/cDVXa00ftMrI0NfVJ94/N+7Ev78wOq3t5Rd/IHMo4Jl8qSIaBqnQYX3xyH3l96bczPhsGHjaHNfDxMTsDscJQ3Vy958bnPxx2TGTwsKYWIabvD+OB5dvDyYxPsAvv2hmq7XHTgvl3xR0lBNOMz5hVo2eXkcscqIDTevIjNyf00Zw3NBCKF/nSklHBMoofSSh0beHEeAv+SzhzaRWTb6dNpD9VUsTInMOS+Za3Hs8No4psoVnz+0ieSte++e+MZktTgZUFy4ZV7MLOqzkpNYFUbGCG5ZZY13xpEXn1a28fXFszLIDO7XDe/6vtj5GHViZulTL3/+8PO5qhQqEyMzJRb+YBVJ3nadY0ny7CduWjV+rx5JLxR96OQdTZPdmjbv1rR5Zzqb95w89OW5k0YX1/9YZcQjCwucj7HZ7W39lC630MiD4/ATiYKkAcEyuVIWmDlDNV+VsiA+leS73CZ8XXf6o8rvXHpIdkxidkziy3f87uu601+dP3W8uXbUPEb4qLz4tPfvf0ohJfj9X/2PnWS2xg5PiiM8MFj/xn4aN9g52PfoJ2+691iFVLY2W702W222Was6mqu6Wi50t7UNXO4eGhgeGzWaTVPEfgqJTBU2/YaZCSszc0n+xpWd82KSPCkOevXptLftfJHMHWLOTRGJF8SnLohPpT4lh8PxadVx6tuhi3eekBLq0WpW7HyB9nsyKPpvfVXTlW6uZ/EzX1w5LvS03/XOX3qH+fU3hE1Wy3MHPuB6Fr/gW3HYHY5dx4s2F3/s6gsNFmz8co/bf8eBIT4UR3lbw6YDe/n5bpG/Hf7svVOHuZ7F1bw/Dqvd9l3j+X8cO1DafMHtjZQ0VKsTs9x+U5MTRot543/2fEDTm2Lo5bVxaEZHKtobSxqqvzpXRvg2eUKr394SIpOvzMxdPSdPnZhJ19+2Lqqt3LR/L9/Oiyd4XhwOh8PucFhsVrPVarSYRs1jw0bD4KhuQD/M6KcmDBn0+yqO7Ks4opDKFqhS8+LT8uJT50QnuLGcjL8jcs+pQ7x6bXItvnxqgoeSTfFPnT4zPiwyISwyISwyRhkeJA2Q+0vl/pIAf4kACUxWi95kHNCP9A5rWvt663s7y9sbmq50M33viBPwqQksMZhNVZ0tVZ0tXE+EET56EQyQAXEALIgDYEEcAAviAFgQB8CCOAAWxAGwIA6ABXEALIgDYEEcAAviAFgQB8CCOAAWxAGwIA6ABXEALIgDYLkQB/kbUwFvuXQQYeUAWBAHwII4AJZrccBph0dz9fDBygGwIA6A5XIc8Mziodw4cLByACyIA2C5Ewc8s3gc9w4ZrBwAy804YPHwIG4fLPdXDujDI1A5TPC0ArAoxQGLB89RPEBUVw7og7eoHxp4WgFYNMQBiwcP0XJQ6Fk5oA9eoetw0Pa0An3wBI0Hgs5zDuiDc/QeAppPSKEPDtG+8+l/tQJ9cIKJ3c7IS1nog2UM7XCm/jD++HThgxaYxujPIbMXwWAJYRTTu5fxj9SAJYQJ7PzUsXT5HJYQGrG2M9n7MB5YQqhj+WeM7U9qmvjnQSXkcbXucvYxXlAJIc6fi7n/jLfJuwBC4TyIybiPYzJe7RoAN/sALIgDYEEcAAviAFgQB8CCOAAWxAGwIA6ABXEALIgDYEEcAAviAFgQB8D6H2tkPrpWWNR3AAAAAElFTkSuQmCC" />
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+<title>لوحة المسوّق | Daily Store — ديلي ستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+
+<link rel="stylesheet" href="assets/style.css?v=20261211a" />
+</head>
+<body data-page="dashboard">
+<div class="topbar">شحن لكل المحافظات — <b>الدفع عند الاستلام</b> — الأسعار والتوفر من أفضل مبيعات ديسمبر 2026</div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html" aria-label="Daily Store — الرئيسية">
+      <span class="logo-mark">DS</span>
+      <span><span class="logo-name">Daily <span>Store</span></span><br /><span class="logo-sub">ديلي ستور — daily-store.net</span></span>
+    </a>
+    <div class="search" role="search">
+      <input id="searchInput" type="search" placeholder="دوّر على منتج… فوط، منشر، بروجكتور" aria-label="بحث عن منتج" />
+      <button class="btn-img-search" id="imgSearchBtn" type="button">بحث بالصورة</button>
+      <input type="file" id="imgSearchFile" accept="image/*" hidden />
+    </div>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+  <nav class="mainnav" aria-label="أقسام الموقع">
+    <div class="mainnav-in" id="mainNav"></div>
+  </nav>
+</header>
+<div class="ref-banner" id="refBanner" role="status"></div>
+<main>
+<div class="backbar"><button class="btn btn-ghost2 btn-sm" type="button" onclick="history.back()">‹ رجوع</button> <a class="btn btn-soft btn-sm" href="index.html">الرئيسية</a></div><div class="view active" id="view-dashboard">
+    <div class="wrap">
+      <div class="dash-head">
+        <div><h2 id="dashTitle">لوحة المسوّق</h2><p id="dashSub"></p></div>
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap">
+          <button class="btn btn-soft btn-sm" data-nav="landing">صفحة هبوط جديدة</button>
+          <a class="btn btn-accent btn-sm" href="storefront.html">🛍️ داشبورد السوق</a>
+          <a class="btn btn-soft btn-sm" href="index.html">عرض المتجر</a>
+          <button class="btn btn-ghost2 btn-sm" id="logoutBtn1">خروج</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="dashKpis"></div>
+      <div class="dash-layout">
+      <aside class="dash-side">
+        <div class="dash-side-title">لوحة المسوّق</div>
+        <div class="tabs dash-tabs" id="dashTabs">
+        <button class="tab active" data-dtab="products">المنتجات والعمولات</button>
+        <button class="tab" data-dtab="addproduct">إضافة منتج جديد</button>
+        <button class="tab" data-dtab="orders">طلباتي</button>
+        <button class="tab" data-dtab="customers">سجل العملاء</button>
+        <button class="tab" data-dtab="bonus">المكافأة اليومية والإحالة</button>
+        <button class="tab" data-dtab="notify">إشعارات الطلبات</button>
+        <button class="tab" data-dtab="calc">حاسبة الأرباح</button>
+        <button class="tab" data-dtab="ads">مكتبة الإعلانات</button>
+        <button class="tab" data-dtab="group">شات المسوّقين</button>
+        <button class="tab" data-dtab="support">الدعم الفني</button>
+        <button class="tab" data-dtab="aitools">أدوات تسويق ذكية</button>
+        <button class="tab" data-dtab="withdraw">سحب العمولات</button>
+        <button class="tab" data-dtab="leaderboard">ترتيب المسوقين</button>
+        <button class="tab" data-dtab="tracking">البكسل والتحليلات</button>
+        <button class="tab" data-dtab="imgreq">طلبات بالصورة</button>
+      </div>
+      </aside>
+      <div class="dash-main">
+      <div class="tabpane active" id="dtab-products">
+        <div id="stockAlertBox" style="margin-bottom:1rem"></div>
+        <p class="sec-sub">عمولة كل منتج ظاهرة هنا بس. عدّل أي عمولة وسعر البيع بيتحدّث فوراً.</p>
+        <div class="panel" style="margin-bottom:1rem"><h3>أداءك في لمحة — رسم بياني</h3><p class="sec-sub">أعلى منتجاتك مبيعاً وحالات طلباتك.</p><div id="mkChart"></div></div>
+        <div class="panel" style="margin-bottom:1rem"><h3>متابعة منتجاتي</h3><p class="sec-sub">كل منتجات المتجر قدامك: سعر البيع وعمولتك ومبيعاته ونسبة استلام عملائه — عدّل عمولة أي منتج وسعر البيع بيتحدّث فوراً.</p><div class="tbl-wrap"><table class="tbl" id="mkProductsTbl"></table></div></div>
+        <div class="grid" id="dashGrid"></div>
+      </div>
+
+      <div class="tabpane" id="dtab-addproduct">
+        <div class="panel">
+          <h3>إضافة منتج جديد للمتجر</h3>
+          <p style="margin-bottom:.9rem">المنتج بيظهر فوراً في المتجر. اختار القسم بتاعه وأقسام الرئيسية اللي يظهر فيها.</p>
+          <form class="form" id="mkAddForm" novalidate style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+            <label>اسم المنتج<input id="mkName" type="text" placeholder="اسم واضح للمنتج" /></label>
+            <label>القسم<select id="mkCat"></select></label>
+            <label>سعر البيع (ج)<input id="mkPrice" type="number" min="1" /></label>
+            <label>السعر قبل الخصم (ج)<input id="mkOld" type="number" min="0" placeholder="اختياري" /></label>
+            <label>المخزون (قطعة)<input id="mkStock" type="number" min="0" value="50" /></label>
+            <label>صورة المنتج<select id="mkImg"></select></label>
+            <fieldset class="placement-box" style="grid-column:1/-1; border:1.5px dashed var(--line); border-radius:12px; padding:.7rem .9rem"><legend style="font-weight:800; padding:0 .4rem">أقسام الرئيسية — المنتج يظهر فين؟</legend>
+              <label style="display:flex; gap:.4rem; align-items:center"><input type="checkbox" name="mkSec" value="new" /> أحدث المنتجات</label>
+              <label style="display:flex; gap:.4rem; align-items:center"><input type="checkbox" name="mkSec" value="top" /> الأكثر مبيعاً</label>
+              <label style="display:flex; gap:.4rem; align-items:center"><input type="checkbox" name="mkSec" value="best" /> أفضل المنتجات</label>
+            </fieldset>
+            <label style="grid-column:1/-1">وصف المنتج<textarea id="mkDesc" placeholder="وصف تسويقي للمنتج…"></textarea></label>
+            <div class="err" id="mkErr" style="grid-column:1/-1"></div>
+            <div style="grid-column:1/-1"><button type="submit" class="btn btn-brand">إضافة المنتج للمتجر</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-orders">
+        <div id="confirmCallsBox"></div>
+        <div class="panel" style="margin-bottom:1rem">
+          <h3>طلباتي — تفاصيل طلباتك أنت بس</h3>
+          <p style="margin:.3rem 0 .7rem; color:var(--muted)">دي طلباتك اللي جت من لينكك أو سجلتها لعميلك بنفسك. دوس «التفاصيل» لأي طلب.</p>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.7rem">
+            <select id="mkOrderStatus" aria-label="فلترة طلباتي حسب الحالة" style="border:1.5px solid var(--line); border-radius:9px; padding:.45rem .6rem; background:var(--bg); color:var(--ink); font-weight:700; min-height:40px">
+              <option value="all">كل الحالات</option>
+              <option value="معلق">معلق</option>
+              <option value="اتأكد">اتأكد</option>
+              <option value="تحت التجهيز">تحت التجهيز</option>
+              <option value="اتجهز">اتجهز</option>
+              <option value="طلع في شركة الشحن">طلع في شركة الشحن</option>
+              <option value="وصل">وصل</option>
+              <option value="مرتجع">مرتجع</option>
+            </select>
+            <input id="mkOrderSearch" type="search" placeholder="ابحث برقم الطلب أو موبايل العميل…" aria-label="بحث في طلباتي" style="flex:1 1 220px; border:1.5px solid var(--line); border-radius:9px; padding:.45rem .6rem; background:var(--bg); color:var(--ink); min-height:40px" />
+            <span id="mkOrderCount" style="align-self:center; color:var(--muted); font-weight:700"></span>
+          </div>
+          <div id="ordersPipe"></div>
+          <div class="tbl-wrap"><table class="tbl" id="ordersTbl"></table></div>
+        </div>
+        <div class="panels">
+          <div class="panel">
+            <h3>اطلب لعميلك بنفسك</h3>
+            <p style="margin-bottom:.8rem">سجّل طلب باسم العميل من لوحتك — الطلب بيظهر بحالة «معلق» لحد ما يتأكد.</p>
+            <form class="form" id="moForm" novalidate>
+              <label>المنتج<select id="moProduct"></select></label>
+              <label>الكمية<input id="moQty" type="number" min="1" value="1" /></label>
+              <label>اسم العميل<input id="moName" type="text" placeholder="اسم العميل بالكامل" /></label>
+              <label>موبايل العميل<input id="moMobile" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" /></label>
+              <label>المحافظة<select id="moGov"><option value="">اختر المحافظة…</option></select></label>
+              <label>العنوان بالتفصيل<textarea id="moAddress" placeholder="الشارع، رقم العمارة، علامة مميزة…"></textarea></label>
+              <label>كاش باك الطلب ده يروح فين؟ (اختيارك كمسوّق)
+                <select id="moCbDest">
+                  <option value="customer">يروح للعميل — يتحوّل لمحفظة كاش باك العميل بعد الاستلام</option>
+                  <option value="commission">يُضاف على عمولتي — يتحوّل لعمولاتي المستحقة بعد الاستلام</option>
+                  <option value="discount">خصم على المنتج — يتخصم من إجمالي الطلب على طول</option>
+                </select>
+              </label>
+              <span class="hint" id="moCbHint">قيمة كاش باك المنتج المختار هتظهر هنا وتتطبق حسب اختيارك.</span>
+              <div class="err" id="moErr"></div>
+              <button type="submit" class="btn btn-brand">تسجيل الطلب للعميل</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>أو ابعت لينك الطلب للعميل</h3>
+            <p style="margin-bottom:.8rem">اختار منتج وابعت لينكه للعميل — اللينك فيه كودك، وأي طلب خلال 30 يوم بيتحسب ليك.</p>
+            <form class="form">
+              <label>المنتج<select id="lkProduct"></select></label>
+              <label>لينكك الخاص<input id="lkLink" type="text" readonly dir="ltr" style="text-align:left" /></label>
+            </form>
+            <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem">
+              <button class="btn btn-brand btn-sm" id="lkCopy" type="button">انسخ اللينك</button>
+              <button class="btn btn-soft btn-sm" id="lkTest" type="button">جرّب اللينك كعميل (تفعيل التتبع)</button>
+            </div>
+            <p style="margin-top:.7rem">بعد تفعيل التتبع هتظهر شارة باسمك فوق الموقع.</p>
+            <form class="form" style="margin-top:1rem">
+              <label>وجهة كاش باك طلبات لينكك (اختيارك الافتراضي)
+                <select id="lkCbDest">
+                  <option value="customer">يروح للعميل في محفظته</option>
+                  <option value="commission">يُضاف على عمولتي</option>
+                  <option value="discount">خصم على سعر المنتج للعميل</option>
+                </select>
+              </label>
+            </form>
+            <div style="margin-top:.6rem"><button class="btn btn-soft btn-sm" id="lkCbSave" type="button">حفظ وجهة كاش باك اللينك</button></div>
+            <p style="margin-top:.5rem">الاختيار ده بيتحفظ لكودك وبيتطبق على أي طلب ييجي من لينكك.</p>
+            <div class="qr-wrap" style="margin-top:.9rem">
+              <div class="qr-code" id="lkQr"></div>
+              <p style="margin:0">امسح الـ QR بكاميرا الموبايل عشان تفتح لينكك على طول.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-customers">
+        <div class="panel" style="margin-bottom:1rem">
+          <h3>سجل العملاء ونسبة الاستلام</h3>
+          <p>كل عميل له سجل بطلباته ونسبة استلامه.</p>
+          <div class="tbl-wrap" style="margin-top:.7rem"><table class="tbl" id="customersTbl"></table></div>
+        </div>
+        <div class="panels">
+          <div class="rule"><b>قاعدة العربون:</b> لو عميل عمل 5 طلبات أو أكتر من غير ما يستلم ولا طلب، المسوّق يطلب منه <b>50 جنيه عربون جدية</b> قبل أي طلب جديد.</div>
+          <div class="rule"><b>قاعدة الشحن:</b> لو طلب مؤكد العميل ما استلموش، <b>تكلفة الشحن تتخصم من المسوّق</b> — عشان كده تأكيد الطلب مع العميل قبل الشحن مسؤولية أساسية.</div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-bonus">
+        <div class="panels">
+          <div class="panel">
+            <h3>المكافأة اليومية — جدول الشرائح</h3>
+            <p style="margin-bottom:.8rem">المكافأة 50 جنيه على كل 10 طلبات متسلّمة في اليوم. أقل من 10 = مفيش مكافأة.</p>
+            <div class="tbl-wrap" style="margin-bottom:.9rem"><table class="tbl">
+              <tr><th>طلبات متسلّمة في اليوم</th><th>المكافأة اليومية</th></tr>
+              <tr><td>أقل من 10</td><td>0 ج</td></tr>
+              <tr><td>10 طلبات</td><td><b>50 ج</b></td></tr>
+              <tr><td>من 11 لـ 19 طلب</td><td><b>50 ج</b></td></tr>
+              <tr><td>20 طلب</td><td><b>100 ج</b></td></tr>
+              <tr><td>من 21 لـ 29 طلب</td><td><b>100 ج</b></td></tr>
+              <tr><td>30 طلب</td><td><b>150 ج</b></td></tr>
+              <tr><td>وهكذا — كل 10 مكتملة بعدها</td><td><b>+50 ج</b></td></tr>
+            </table></div>
+            <div class="bonus-calc">
+              <label style="font-weight:800; font-size:.9rem">طلبات متسلّمة النهاردة<br /><input type="number" id="bonusInput" min="0" value="12" /></label>
+              <button class="btn btn-brand" id="bonusCalcBtn" type="button">احسب</button>
+              <b id="bonusResult" style="font-size:1.05rem"></b>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>الإحالة</h3>
+            <p>كود الإحالة بتاعك: DS-AHMED — أي مسوّق أو تاجر يسجّل بكودك بيتحسب ليك نصيب من أرباحه.</p>
+            <div class="tbl-wrap" style="margin-top:.7rem"><table class="tbl">
+              <tr><th>المُحال</th><th>النوع</th><th>أرباحه</th><th>نصيبك</th></tr>
+              <tr><td>سارة م.</td><td>مسوّق</td><td>4,200 ج</td><td>630 ج</td></tr>
+              <tr><td>محل النور</td><td>تاجر</td><td>18,000 ج</td><td>900 ج</td></tr>
+              <tr><td>كريم ع.</td><td>مسوّق</td><td>1,150 ج</td><td>172 ج</td></tr>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-notify">
+        <div class="panel">
+          <h3>إشعارات الطلبات الجديدة</h3>
+          <p style="margin-bottom:.9rem">اختار الطريقة اللي توصلك بيها إشعارات أي طلب جديد على منتجاتك:</p>
+          <div class="radio-row" id="notifyChoices">
+            <label class="radio-pill"><input type="radio" name="notify" value="push" checked /> إشعارات الموبايل (Push)</label>
+            <label class="radio-pill"><input type="radio" name="notify" value="whatsapp" /> واتساب</label>
+            <label class="radio-pill"><input type="radio" name="notify" value="messenger" /> ماسنجر</label>
+            <label class="radio-pill"><input type="radio" name="notify" value="telegram" /> تيليجرام</label>
+          </div>
+          <div style="margin-top:1rem"><button class="btn btn-brand" id="notifySave" type="button">حفظ الاختيار</button></div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-calc">
+        <div class="panel">
+          <h3>حاسبة أرباح المسوّق</h3>
+          <p style="margin-bottom:.9rem">احسب صافي ربحك قبل ما تبدأ: بعت بكام تكسب كام.</p>
+          <form class="form" id="calcForm" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))" novalidate>
+            <label>المنتج<select id="calcProduct"></select></label>
+            <label>سعر البيع (ج)<input id="calcPrice" type="number" min="0" /></label>
+            <label>عمولتك على الطلب (ج)<input id="calcComm" type="number" min="0" /></label>
+            <label>عدد الطلبات اللي هتجيبها<input id="calcOrders" type="number" min="0" value="100" /></label>
+            <label>نسبة التسليم المتوقعة %<input id="calcRate" type="number" min="0" max="100" value="85" /></label>
+            <label>شحن المرتجع الواحد (ج)<input id="calcShip" type="number" min="0" value="60" /></label>
+            <label>تكلفة الإعلان لكل طلب (ج)<input id="calcAd" type="number" min="0" value="0" /></label>
+            <label>دي أرقام يوم واحد؟ (للمكافأة اليومية)<select id="calcBonusSel"><option value="0">لا — فترة كاملة</option><option value="1">نعم — يوم واحد</option></select></label>
+          </form>
+          <div style="margin-top:.9rem"><button class="btn btn-brand" id="calcBtn" type="button">احسب صافي الربح</button></div>
+          <div class="calc-out" id="calcOut" style="margin-top:1rem"></div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-ads">
+        <p class="sec-sub">ماتريال إعلانات جاهز لكل منتج: الصورة ونصوص إعلانية ومكان فيديو الإعلان.</p>
+        <div class="panels" id="adsGrid"></div>
+      </div>
+
+      <div class="tabpane" id="dtab-group">
+        <div class="panel">
+          <h3>شات المسوّقين الجماعي</h3>
+          <p style="margin-bottom:.8rem">كل المسوّقين في مكان واحد: اسأل وشارك واتعلم.</p>
+          <div class="chat-box" id="groupBox"></div>
+          <form class="chat-form" id="groupForm">
+            <input type="text" id="groupInput" placeholder="اكتب رسالتك لكل المسوّقين…" aria-label="رسالة الشات الجماعي" />
+            <button class="btn btn-brand" type="submit">إرسال</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-support">
+        <div class="panels" style="grid-template-columns:1fr; gap:1rem">
+          <div class="panel">
+            <h3>الدعم الفني — كلّم الإدارة أو المشرفين</h3>
+            <p style="margin-bottom:.8rem">اختار تبعت لمين واكتب مشكلتك — وفريق الدعم هيرد عليك هنا.</p>
+            <div class="chat-box" id="supportBox"></div>
+            <form class="chat-form" id="supportForm">
+              <select id="supTo" aria-label="إرسال إلى"><option value="الإدارة">إلى: الإدارة</option><option value="المشرفين">إلى: المشرفين</option></select>
+              <input type="text" id="supportInput" placeholder="اكتب رسالتك للدعم…" aria-label="رسالة الدعم الفني" />
+              <button class="btn btn-brand" type="submit">إرسال للدعم</button>
+              <button class="btn btn-accent" type="button" id="aiAsk">اسأل المساعد الذكي</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>المساعد الذكي — OpenRouter (موديلات مجانية)</h3>
+            <p style="margin-bottom:.8rem">المساعد الذكي بيشتغل من OpenRouter بموديلات مجانية. حط مفتاحك هنا.</p>
+            <form class="form" style="max-width:480px">
+              <label>مفتاح OpenRouter (API Key)<input id="aiKeyM" type="password" placeholder="sk-or-…" dir="ltr" style="text-align:left" /></label>
+              <label>الموديل المجاني<select id="aiModelM"></select></label>
+            </form>
+            <div style="margin-top:.8rem"><button class="btn btn-brand btn-sm" id="aiSaveM" type="button">حفظ إعدادات الذكاء الاصطناعي</button></div>
+            <p style="margin-top:.7rem">من غير مفتاح، المساعد بيرد من قواعد المتجر الجاهزة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-aitools">
+        <div class="panel" style="margin-bottom:1rem">
+          <h3>مدرب التسويق الذكي</h3>
+          <p style="margin-bottom:.9rem">اختار هدفك والمنتج، والمدرب الذكي هيعملّك خطة أو فكرة أو نص بوست أو سكربت فيديو.</p>
+          <form class="form" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" novalidate>
+            <label>هدفك<select id="atGoal"><option value="market">إزاي أسوّق المنتج؟</option><option value="creative">إزاي أعمل كرييتف يبيع؟</option><option value="post">نص بوست جاهز للنشر</option><option value="video">سكربت فيديو قصير</option></select></label>
+            <label>المنتج<select id="atProduct"></select></label>
+            <label style="grid-column:1/-1">طلب إضافي (اختياري)<input id="atPrompt" type="text" placeholder="مثال: الجمهور ستات بيوت في القاهرة، أو عايز نبرة كوميدية" /></label>
+          </form>
+          <div style="margin-top:.9rem"><button class="btn btn-brand" id="atGo" type="button">جهّز لي الرد</button></div>
+          <div id="atOut" style="margin-top:1rem; line-height:1.9"></div>
+        </div>
+        <div class="panels" style="margin-bottom:1rem">
+          <div class="panel"><h3>إزاي تسوّق منتج</h3><p>اختار منتج نسبة استلامه عالية، وابدأ بميزانية اختبار صغيرة.</p></div>
+          <div class="panel"><h3>إزاي تعمل كرييتف</h3><p>أول 3 ثواني للمشكلة أو النتيجة، وسعر وخصم واضحين.</p></div>
+          <div class="panel"><h3>إزاي تنزّل بوستات</h3><p>انشر في ذروة 8–11 مساءً، وثبّت تعليق بلينك الطلب.</p></div>
+          <div class="panel"><h3>إزاي تعمل فيديو</h3><p>فيديو 15–30 ثانية: هوك، تجربة فعلية، السعر، ودعوة للطلب.</p></div>
+        </div>
+        <div class="panel" style="margin-bottom:1rem">
+          <h3>فيديوهات مقترحة تتعلم منها</h3>
+          <p style="margin-bottom:.8rem">دي عناوين بحث مقترحة — دوّر بيها بنفسك على كل منصة.</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <tr><th>المنصة</th><th>دوّر على</th><th>هتتعلم إيه</th></tr>
+            <tr><td><span class="tag">يوتيوب</span></td><td>شرح إعلانات فيسبوك للمبتدئين</td><td>إطلاق أول حملة خطوة بخطوة</td></tr>
+            <tr><td><span class="tag">يوتيوب</span></td><td>تصوير فيديو منتج بالموبايل</td><td>إضاءة وزوايا تخلي المنتج يبيع</td></tr>
+            <tr><td><span class="tag">تيك توك</span></td><td>أفكار فيديوهات منتجات تبيع</td><td>صيغ فيديوهات قصيرة مجرّبة للمنتجات</td></tr>
+            <tr><td><span class="tag">تيك توك</span></td><td>هوك أول 3 ثواني</td><td>جمل افتتاحية توقف السكرول</td></tr>
+            <tr><td><span class="tag">فيسبوك</span></td><td>مجموعات مسوّقين بالعمولة في مصر</td><td>تجارب مسوّقين ومنتجات رائجة</td></tr>
+            <tr><td><span class="tag">فيسبوك</span></td><td>أفكار بوستات بيع للمنتجات</td><td>صيغ بوستات وتعليقات بتحول لطلبات</td></tr>
+          </table></div>
+        </div>
+        <div class="panel">
+          <h3>بنك صور للمحتوى</h3>
+          <p style="margin-bottom:.8rem">صور منتجات حقيقية — نزّل أي صورة واستخدمها في بوستاتك.</p>
+          <div class="panels" id="atImages"></div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-withdraw">
+        <div class="panels">
+          <div class="panel">
+            <h3>اطلب سحب عمولاتك</h3>
+            <p style="margin-bottom:.8rem">رصيد عمولاتك المستحق — اختار وسيلة السحب واكتب الرقم والمبلغ.</p>
+            <form class="form" id="wdForm" novalidate>
+              <label>وسيلة السحب<select id="wdMethod"><option value="فودافون كاش">فودافون كاش</option><option value="إنستاباي">إنستاباي</option></select></label>
+              <label>رقم المحفظة / حساب إنستاباي<input id="wdNumber" type="text" placeholder="01xxxxxxxxx أو عنوان إنستاباي" /></label>
+              <label>المبلغ (ج)<input id="wdAmount" type="number" min="1" placeholder="مثال: 500" /></label>
+              <div class="err" id="wdErr"></div>
+              <button type="submit" class="btn btn-brand">ابعت طلب السحب للإدارة</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>طلبات السحب بتاعتك</h3>
+            <div id="wdMine"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-leaderboard">
+        <div class="panel">
+          <h3>ترتيب المسوقين — أفضل مسوق في الشهر</h3>
+          <p style="margin-bottom:.8rem">الترتيب حسب مبيعات الشهر. صاحب المركز الأول بياخد «أفضل مسوق في الشهر» ومكافأة 500 ج.</p>
+          <div id="lbBox"></div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-tracking">
+        <div class="panels">
+          <div class="panel">
+            <h3>البكسل والتحليلات بتوعك — على صفحات الهبوط بتاعتك ومتجرك</h3>
+            <p style="margin-bottom:.8rem">حط معرّفات التتبع بتاعتك هنا — هتشتغل على صفحات هبوطك ومتجرك.</p>
+            <div class="rule" style="margin-bottom:.9rem"><b>إنستجرام وواتساب بيشتغلوا ببيكسل ميتا نفسه:</b><br />• <b>بيكسل ميتا (فيسبوك) هو نفسه اللي بيغطي إعلانات إنستجرام</b> — مفيش بيكسل منفصل لإنستجرام، فحط الـ Pixel ID بتاع ميتا مرة واحدة بس هنا وهو هيتتبع زيارات وتحويلات فيسبوك وإنستجرام مع بعض.<br />• <b>واتساب نفسه مفيهوش بيكسل يتحط في الموقع</b> — مفيش Pixel ID خاص بواتساب تضيفه هنا.<br />• <b>ضغطات أزرار الواتساب بتتسجل كحدث تحويل (Conversion) في بيكسل ميتا</b> باسم <span dir="ltr" style="unicode-bidi:embed; font-weight:800">WhatsAppClick</span>: زرار «اطلب واتساب» في صفحة المنتج، وزرار «تأكيد واتساب» قبل الشحن — كل ضغطة بتتبعت للبيكسل بتاعك (أو بتاع الأدمن لو سايب خاناتك فاضية) وبتتسجل في السجل اللي تحت.<br />• <b>إعلانات «اضغط للواتساب» (Click-to-WhatsApp) بتتتبع ببيكسل ميتا برضه</b> — نفس البيكسل اللي هنا، مش بيكسل تاني من واتساب.</div>
+            <form class="form" id="trkForm" novalidate>
+              <label>Meta (Facebook) Pixel ID — بيغطي فيسبوك وإنستجرام مع بعض<input id="trkFb" type="text" placeholder="مثال: 123456789012345" dir="ltr" style="text-align:left" /></label>
+              <label>Google Analytics — Measurement ID<input id="trkGa" type="text" placeholder="مثال: G-XXXXXXXXXX" dir="ltr" style="text-align:left" /></label>
+              <label>TikTok Pixel ID<input id="trkTt" type="text" placeholder="مثال: CXXXXXXXXXXXXXXXXX" dir="ltr" style="text-align:left" /></label>
+              <button type="submit" class="btn btn-brand">حفظ معرّفات التتبع بتاعتي</button>
+            </form>
+            <div id="trkStatus" style="margin-top:.8rem"></div>
+            <div style="margin-top:1rem; border-top:1px dashed var(--line); padding-top:.8rem">
+              <h3 style="font-size:1rem">تحويلات الواتساب في بيكسل ميتا — <span dir="ltr" style="unicode-bidi:embed">WhatsAppClick</span></h3>
+              <p style="margin:.4rem 0 .6rem">كل ضغطة واتساب بتتسجل هنا كحدث WhatsAppClick.</p>
+              <div class="kpi-grid" style="grid-template-columns:1fr 1fr; margin-bottom:.6rem">
+                <div class="kpi"><b class="wa-conv-total">0</b><small>ضغطة واتساب اتسجلت كتحويل في الجلسة دي</small></div>
+                <div class="kpi"><b class="wa-conv-pixel">—</b><small>بيكسل ميتا اللي راحت له التحويلات</small></div>
+              </div>
+              <div class="wa-conv-list" style="display:grid; gap:.5rem"><p style="color:var(--muted)">لسه مفيش ضغطات واتساب في الجلسة دي.</p></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>زيارات لينكاتك — زائر فريد لكل IP</h3>
+            <p style="margin-bottom:.8rem">زائر فريد لكل IP — أرقام تجريبية.</p>
+            <div id="trkVisits"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="dtab-imgreq">
+        <div class="panel">
+          <h3>طلبات العملاء بالصورة — رد بمنتج مشابه</h3>
+          <p style="margin-bottom:.8rem">العملاء بيرفعوا صور منتجات عايزينها — لو عندك منتج مشابه، اختاره ورد عليهم.</p>
+          <div id="irList" style="display:grid; gap:.6rem"></div>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</main>
+<!-- ===== Footer ثابت ===== -->
+<footer class="site-footer">
+  <div class="footer-in">
+    <div>
+      <b>Daily Store — ديلي ستور</b><br />
+      <span class="ltr">daily-store.net</span><br />
+      متجر منتجاتنا الخاصة. دفع عند الاستلام وشحن لكل المحافظات.
+      <button class="pwa-install" type="button" style="margin-top:.5rem; color:var(--brand); font-weight:800">ثبّت Daily Store كتطبيق على موبايلك أو كمبيوترك</button>
+    </div>
+    <div>
+      <b>المتجر</b>
+      <a href="shop.html">كل المنتجات</a>
+      <a href="services.html">منتجات رقمية وسوشيال ميديا</a>
+      <a href="tracking.html">تتبع طلبك</a>
+      <a href="wallet.html">محفظة الكاش باك</a>
+      <a href="imgorder.html">اطلب بالصورة</a>
+    </div>
+    <div>
+      <b>للمسوّقين</b>
+      <a href="register.html">تسجيل مسوّق جديد</a>
+      <a href="login.html">تسجيل الدخول</a>
+      <a href="shop.html">تصفح بأسعار البيع</a>
+    </div>
+    <div>
+      <b>الدفع والشحن</b><br />
+      الدفع كاش عند الاستلام. الشحن يُحسب حسب المحافظة ويظهر قبل تأكيد الطلب. حالة التوفر المعروضة من بيانات ديسمبر 2026.
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Cart drawer ===== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+  <div class="drawer-head"><h3>سلة التسوق</h3><button class="x-btn" id="closeCart" aria-label="إغلاق السلة">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+</aside>
+
+<aside class="drawer" id="notifDrawer" aria-label="الإشعارات">
+  <div class="drawer-head"><h3>إشعاراتك</h3><button class="x-btn" id="closeNotif" aria-label="إغلاق الإشعارات">✕</button></div>
+  <div class="drawer-body" id="notifBody"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/data.js?v=20261211a"></script>
+<script src="assets/app.js?v=20261211a"></script>
+</body>
+</html>

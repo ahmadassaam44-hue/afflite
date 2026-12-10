@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8" /><title>تحويل | Daily Store</title></head><body><p>جارٍ تحويلك للمتجر…</p><script>
+var q=new URLSearchParams(location.search); var ref=q.get("ref")||q.get("code")||"";
+if(ref){ try { document.cookie="aff_ref="+encodeURIComponent(ref)+"; max-age=86400; path=/"; } catch(e){} }
+location.replace("index.html"+(ref?("?ref="+encodeURIComponent(ref)):""));
+</script></body></html>
