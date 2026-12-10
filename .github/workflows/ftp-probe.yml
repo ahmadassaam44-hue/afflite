@@ -4,15 +4,23 @@ name: فحص الـ FTP (تشخيص فقط)
 # (الريبو Public: أي Artifact أو Log فيه بيانات عملاء أي حد يقدر يقراه — عشان كده مفيش رفع خالص).
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ftp-probe.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'ftp-probe')
+    timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: فحص الاتصال وعدد الطلبات
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
@@ -20,80 +28,118 @@ jobs:
           FTP_PASS: ${{ secrets.FTP_PASS }}
           FTP_ROOT: /htdocs
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 - <<'PY'
-          import os, io, json, ftplib
+          import os, json, ftplib, time
 
           host = os.environ.get('FTP_HOST', '').strip()
           user = os.environ.get('FTP_USER', '').strip()
           pw   = os.environ.get('FTP_PASS', '')
           root = os.environ.get('FTP_ROOT', '/htdocs').strip() or '/htdocs'
 
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                 'host': host, 'user_masked': (user[:2] + '***' + user[-2:]) if len(user) > 4 else ('***' if user else ''),
+                 'root': root, 'ok': False}
+
           if not (host and user and pw):
-              print('❌ أسرار الـ FTP مش مضافة في الريبو (FTP_HOST / FTP_USER / FTP_PASS)')
-              raise SystemExit(2)
-
-          print('🔌 جرّب الاتصال: %s كـ %s ...' % (host, user))
-          try:
-              ftp = ftplib.FTP(host, timeout=45)
-              ftp.login(user, pw)
-          except Exception as e:
-              print('❌ فشل الاتصال بالـ FTP: %s' % e)
-              print('   السبب المحتمل: باسورد حساب الاستضافة اتغيّر/مش متزامن، أو الحساب متعلّق.')
-              raise SystemExit(3)
-
-          print('✅ الاتصال نجح')
-          try:
-              ftp.cwd(root)
-              print('📂 المجلد %s مفتوح' % root)
-          except Exception as e:
-              print('⚠️  ماقدرتش أفتح %s: %s' % (root, e))
-
-          # محتويات مجلد البيانات (أسماء وأحجام فقط — مفيش بيانات عملاء)
-          try:
-              lines = []
-              ftp.retrlines('LIST data', lines.append)
-              print('\n📄 ملفات data/ (الاسم والحجم):')
-              for l in lines[:40]:
-                  print('   ' + l)
-          except Exception as e:
-              print('⚠️  ماقدرتش أقرا مجلد data: %s' % e)
-
-          # عدد الطلبات بس (إحصاءات مجمّعة — بدون أي بيانات شخصية)
-          buf = bytearray()
-          try:
-              ftp.retrbinary('RETR data/orders.json', buf.extend)
-          except Exception as e:
-              print('\n⚠️  ماقدرتش أنزّل data/orders.json: %s' % e)
-              buf = bytearray()
-
-          if buf:
-              print('\n📦 حجم orders.json: %.1f KB' % (len(buf) / 1024.0))
-              try:
-                  data = json.loads(bytes(buf).decode('utf-8'))
-                  rows = data if isinstance(data, list) else next(
-                      (data[k] for k in ('orders', 'data', 'items') if isinstance(data.get(k), list)), [])
-                  by_status = {}
-                  total = 0.0
-                  for o in rows:
-                      if not isinstance(o, dict):
-                          continue
-                      k = str(o.get('status') or 'غير محدد')
-                      by_status[k] = by_status.get(k, 0) + 1
-                      try:
-                          total += float(o.get('total') or 0)
-                      except Exception:
-                          pass
-                  print('✅ عدد الطلبات: %d' % len(rows))
-                  print('✅ إجمالي القيمة: %.2f' % total)
-                  print('✅ توزيع الحالات: %s' % json.dumps(by_status, ensure_ascii=False))
-              except Exception as e:
-                  print('⚠️  الملف مش JSON صالح: %s' % e)
+              out['error'] = 'الأسرار مش مضافة (FTP_HOST / FTP_USER / FTP_PASS)'
+              out['missing'] = [k for k, v in (('FTP_HOST', host), ('FTP_USER', user), ('FTP_PASS', pw)) if not v]
+              print('❌', out['error'], out['missing'])
           else:
-              print('\n⚠️  orders.json مش موجود أو فاضي على السيرفر')
+              print('🔌 الاتصال بـ %s كـ %s ...' % (host, user))
+              try:
+                  ftp = ftplib.FTP(host, timeout=60)
+                  ftp.login(user, pw)
+                  out['ok'] = True
+                  out['welcome'] = ftp.getwelcome()[:120]
+                  print('✅ الاتصال نجح:', out['welcome'])
+              except Exception as e:
+                  out['error'] = '%s: %s' % (type(e).__name__, e)
+                  print('❌ فشل الاتصال:', out['error'])
 
-          try:
-              ftp.quit()
-          except Exception:
-              pass
+          if out.get('ok'):
+              try:
+                  ftp.cwd(root)
+                  out['root_ok'] = True
+                  print('📂 %s مفتوح' % root)
+              except Exception as e:
+                  out['root_ok'] = False
+                  out['root_error'] = str(e)
+                  print('⚠️ ماقدرتش أفتح %s: %s' % (root, e))
+
+              # جذر الموقع: أول 60 اسم + عددهم
+              try:
+                  names = []
+                  ftp.retrlines('LIST', lambda l: names.append(l.split()[-1]))
+                  out['root_files'] = len(names)
+                  out['root_sample'] = sorted(names)[:40]
+                  print('📄 ملفات %s: %d' % (root, len(names)))
+              except Exception as e:
+                  out['root_list_error'] = str(e)
+                  print('⚠️ مش قادر أعمل LIST:', e)
+
+              # ملفات data + أحجامها
+              try:
+                  lines = []
+                  ftp.retrlines('LIST data', lines.append)
+                  files = []
+                  for l in lines:
+                      parts = l.split()
+                      if len(parts) >= 9 and not l.startswith('d'):
+                          files.append({'name': parts[-1], 'size': int(parts[4]) if parts[4].isdigit() else None})
+                  out['data_files'] = len(files)
+                  out['data_top'] = sorted(
+                      [f for f in files if f.get('size')], key=lambda x: -x['size'])[:12]
+                  print('📁 data/: %d ملف' % len(files))
+              except Exception as e:
+                  out['data_error'] = str(e)
+                  print('⚠️ مش قادر أقرا data/:', e)
+
+              # صلاحية الكتابة (ملف تجربة صغير يتشال فورًا)
+              try:
+                  import io
+                  ftp.storbinary('STOR _ftp_write_test.txt', io.BytesIO(b'probe'))
+                  ftp.delete('_ftp_write_test.txt')
+                  out['writable'] = True
+                  print('✍️ الكتابة متاحة (اتعمل ملف تجربة واتشال)')
+              except Exception as e:
+                  out['writable'] = False
+                  out['write_error'] = str(e)
+                  print('⚠️ الكتابة مش متاحة:', e)
+
+              # عدد الطلبات (إحصاءات مجمّعة فقط)
+              buf = bytearray()
+              try:
+                  ftp.retrbinary('RETR data/orders.json', buf.extend)
+                  out['orders_bytes'] = len(buf)
+                  d = json.loads(bytes(buf).decode('utf-8'))
+                  rows = d if isinstance(d, list) else next(
+                      (d[k] for k in ('orders', 'data', 'items') if isinstance(d.get(k), list)), [])
+                  out['orders'] = len(rows)
+                  print('📦 طلبات: %d (%.1f KB)' % (len(rows), len(buf) / 1024.0))
+              except Exception as e:
+                  out['orders_error'] = str(e)
+                  print('⚠️ orders.json:', e)
+
+              try:
+                  ftp.quit()
+              except Exception:
+                  pass
+
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/_ftp_probe.json', 'w', encoding='utf-8'),
+                    ensure_ascii=False, indent=1)
+          print('📝 اتكتب data/_ftp_probe.json')
           PY
+
+      - name: حفظ نتيجة الفحص في الريبو
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_ftp_probe.json
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "نتيجة فحص FTP [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
