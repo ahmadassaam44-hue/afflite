@@ -320,7 +320,7 @@ jobs:
                 stock_sum: stocks.reduce((a, b) => a + b, 0),
                 sold_sum: solds.reduce((a, b) => a + b, 0),
                 cats,
-                sample: P.slice(0, 8).map(p => ({ id: p.id, name: String(p.name || '').slice(0, 70), price: p.price, cat: p.cat, stock: p.stock, sold: p.sold })),
+                sample: P.slice(0, 40).map(p => ({ id: p.id, name: String(p.name || '').slice(0, 90), price: p.price, old: p.old, cat: p.cat, stock: p.stock, sold: p.sold, rating: p.rating, reviews: p.reviews })),
                 ids: P.map(p => p.id).slice(0, 4000),
                 names_hash: require('crypto').createHash('sha256').update(P.map(p => String(p.name || '')).sort().join(',')).digest('hex').slice(0, 16),
               };
