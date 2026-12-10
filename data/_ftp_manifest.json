@@ -1,0 +1,357 @@
+{
+ "at": "2026-12-10T22:01:24Z",
+ "root": "/egytvpro.ct.ws/htdocs",
+ "files_total": 57,
+ "dirs": [
+  "/assets"
+ ],
+ "text_files": [
+  {
+   "path": "/account.html",
+   "size": 15080,
+   "mtime": "Dec 10 17:24",
+   "sha256": "8f2bd46c991a0a8bb0a1f493809f7b5d42ea804d9f64c306407d8649ce757510"
+  },
+  {
+   "path": "/admin-shipping.html",
+   "size": 15112,
+   "mtime": "Dec 10 17:24",
+   "sha256": "7e1a7e897c0b9c24aa5216b3460c7bd751ca96cb850cc17f665ea69875694c70"
+  },
+  {
+   "path": "/affiliate-register.html",
+   "size": 15105,
+   "mtime": "Dec 10 17:24",
+   "sha256": "d65cdc7aaf24e6f146ae6769c6a0e7fc06419e5aaae0ceb2fb1ec030b53ba1aa"
+  },
+  {
+   "path": "/assets/app.js",
+   "size": 339138,
+   "mtime": "Dec 10 17:24",
+   "sha256": "117e8a99ba4b7248faca216a452ddfa148e91e020c6732753166843196ddd634"
+  },
+  {
+   "path": "/assets/data.js",
+   "size": 8130650,
+   "mtime": "Dec 10 17:24",
+   "skipped": "أكبر من 4 ميجا"
+  },
+  {
+   "path": "/assets/style.css",
+   "size": 39882,
+   "mtime": "Dec 10 17:24",
+   "sha256": "610ccceab22680600045f2f812d7d49712657ea41f2dadd556873786bbebe6b6"
+  },
+  {
+   "path": "/cart.html",
+   "size": 15347,
+   "mtime": "Dec 10 17:24",
+   "sha256": "b28f01d09440d7802903ae924295dc462745662f3b037319dd85113d46ed545a"
+  },
+  {
+   "path": "/category-elec.html",
+   "size": 16270,
+   "mtime": "Dec 10 17:24",
+   "sha256": "b89a6891b874e41f9885a3535cb278cc8b0686d3376e062f6cc28130a606ded7"
+  },
+  {
+   "path": "/category-health.html",
+   "size": 16282,
+   "mtime": "Dec 10 17:24",
+   "sha256": "3403550d945f69f20f5737b07519d06f7101e664bdd9ea69fa261875e82d0a13"
+  },
+  {
+   "path": "/category-home.html",
+   "size": 16284,
+   "mtime": "Dec 10 17:24",
+   "sha256": "058e7659fae182ccb3b8a690377f546dc772fd30f9e3a5d5c5858284e3a5012e"
+  },
+  {
+   "path": "/category-tools.html",
+   "size": 16251,
+   "mtime": "Dec 10 17:24",
+   "sha256": "aac39068b182da3ab478bc566a4617159a8ff9740df56c987afa3444f04f39e4"
+  },
+  {
+   "path": "/commissions.html",
+   "size": 15579,
+   "mtime": "Dec 10 17:24",
+   "sha256": "7868d6e2e8e071a3435cfa1287aab83114ee2bf5e7dbf97e0c502217944a8e6f"
+  },
+  {
+   "path": "/dashboard-admin.html",
+   "size": 15657,
+   "mtime": "Dec 10 17:24",
+   "sha256": "6ea5d64b976339bdd4163ba96bbf0202ab4231c9486240728a7b65b6c88599ed"
+  },
+  {
+   "path": "/dashboard-marketer.html",
+   "size": 45563,
+   "mtime": "Dec 10 17:24",
+   "sha256": "3bde2abb850d3883ee46140efc677ccf680a1417bdb3da9140c8f13004a9876a"
+  },
+  {
+   "path": "/digital.html",
+   "size": 367,
+   "mtime": "Dec 10 17:24",
+   "sha256": "6821434c2dc86a8235d8178adf38597295af31caba64852affe22ed9c36d3d3f"
+  },
+  {
+   "path": "/go.html",
+   "size": 469,
+   "mtime": "Dec 10 17:24",
+   "sha256": "9ed3f734e259b9128ce0380428936b3dd9dd716bc3599f0c653cc127266bb472"
+  },
+  {
+   "path": "/imgorder.html",
+   "size": 17305,
+   "mtime": "Dec 10 17:24",
+   "sha256": "fde084c8e2196e560f795bf8494681a7b663aeb18354c18af94980b911e1488f"
+  },
+  {
+   "path": "/index.html",
+   "size": 18994,
+   "mtime": "Dec 10 17:24",
+   "sha256": "41dba66ded12b38238f9c7df44fd5b08f4b4bffa4e1dc56af97907beb1444243"
+  },
+  {
+   "path": "/landing.html",
+   "size": 16338,
+   "mtime": "Dec 10 17:24",
+   "sha256": "671267393edab0c6454a77feabd780d06646a9ba3f20035efb53c81607683911"
+  },
+  {
+   "path": "/login.html",
+   "size": 17123,
+   "mtime": "Dec 10 17:24",
+   "sha256": "79c237087a8d46c978b6cf0df3889d3aa3cdbc9b64f0e35b5496b65d809bd945"
+  },
+  {
+   "path": "/manual-products.html",
+   "size": 15115,
+   "mtime": "Dec 10 17:24",
+   "sha256": "9d6b369225fe82e3ca92d5d6d408e55f851bceed4068065ad1d036dcb24c65b7"
+  },
+  {
+   "path": "/notifications.html",
+   "size": 15100,
+   "mtime": "Dec 10 17:24",
+   "sha256": "c72c6e06b5b419846b09376203a919fb7f4518d18aca1bea95fae157b17c39e5"
+  },
+  {
+   "path": "/order.html",
+   "size": 15387,
+   "mtime": "Dec 10 17:24",
+   "sha256": "e44769d182adeb9482b84f0ef33a0a4491a118d1265d5763528d6ccaa110d854"
+  },
+  {
+   "path": "/orders.html",
+   "size": 15567,
+   "mtime": "Dec 10 17:24",
+   "sha256": "4bb191df9a4de264c08bcaff37201bdb9f46aece51028dba699c0fbee30eda36"
+  },
+  {
+   "path": "/pages.html",
+   "size": 15099,
+   "mtime": "Dec 10 17:24",
+   "sha256": "7e31e8c3ee1f82974d1d44e1f40446f6f4a00cd875b244628b7ff7d46b4c0afc"
+  },
+  {
+   "path": "/pay.html",
+   "size": 15083,
+   "mtime": "Dec 10 17:24",
+   "sha256": "f39f408abacdd8751c5a0901534d0fe22c768850fbc39ab0cd83fddc0e92f883"
+  },
+  {
+   "path": "/product-1.html",
+   "size": 15210,
+   "mtime": "Dec 10 17:24",
+   "sha256": "9aa360682a2a493c8f9277a212b4a260b4dc084ed1153397843ef7a4d0ff549b"
+  },
+  {
+   "path": "/product-10.html",
+   "size": 15202,
+   "mtime": "Dec 10 17:24",
+   "sha256": "e1b822ea94c174c4e162c28b85293b1125cf5e938266ab1d278bb4678aebc628"
+  },
+  {
+   "path": "/product-11.html",
+   "size": 15201,
+   "mtime": "Dec 10 17:24",
+   "sha256": "7ed5b8204cc3a83635636855321b8750966914d767134e46b153cb68c7930fa2"
+  },
+  {
+   "path": "/product-12.html",
+   "size": 15198,
+   "mtime": "Dec 10 17:24",
+   "sha256": "66d4d82a32fc8c79d8e42c9b75d54d5cfa36ef5b6e2651a09a788aa35d62b4fc"
+  },
+  {
+   "path": "/product-13.html",
+   "size": 15216,
+   "mtime": "Dec 10 17:24",
+   "sha256": "7fa9b53733e0d7698c1e640cfb7b9ce96ac2c2533c463d6278e75d03b62ad11e"
+  },
+  {
+   "path": "/product-14.html",
+   "size": 15194,
+   "mtime": "Dec 10 17:24",
+   "sha256": "825260a280b622247a63baf3b078993850a9f503f9cad4f2445f5f5076efb5e9"
+  },
+  {
+   "path": "/product-15.html",
+   "size": 15202,
+   "mtime": "Dec 10 17:24",
+   "sha256": "97009fc0f4139f5fdf35d3206e86606d7686bca19210cb8d39199eb6784f7ecb"
+  },
+  {
+   "path": "/product-16.html",
+   "size": 15220,
+   "mtime": "Dec 10 17:24",
+   "sha256": "104e204870f41527eb2f81db76cd1cf632fc42fd33e7a06ff586fd90b3a35488"
+  },
+  {
+   "path": "/product-17.html",
+   "size": 15213,
+   "mtime": "Dec 10 17:24",
+   "sha256": "f382f9c16931edc10fd47f3d07f6f9f897e9d541b175cf54d3ff24309998ba9b"
+  },
+  {
+   "path": "/product-2.html",
+   "size": 15215,
+   "mtime": "Dec 10 17:24",
+   "sha256": "0782c61bc7f8e8ab87a0f231b97aedb0dc9732722460a3965219b64ce3bea5ad"
+  },
+  {
+   "path": "/product-3.html",
+   "size": 15213,
+   "mtime": "Dec 10 17:24",
+   "sha256": "5cf669caa70904b15085da5e128c71d272fd79287034b70a4ca10df4f7819a7c"
+  },
+  {
+   "path": "/product-4.html",
+   "size": 15213,
+   "mtime": "Dec 10 17:24",
+   "sha256": "f34ee45dd0eec9afee318a0b91db24f4cb1ccb0d8632c0b3ff9d98305183eb6b"
+  },
+  {
+   "path": "/product-5.html",
+   "size": 15201,
+   "mtime": "Dec 10 17:24",
+   "sha256": "281f875ddb3f11a8d823a86be142ec433a2658bff575f772f801b6c02253a590"
+  },
+  {
+   "path": "/product-6.html",
+   "size": 15196,
+   "mtime": "Dec 10 17:24",
+   "sha256": "e87851307091b85000442e35bed5bba21f56871c0935dee44e28822165649666"
+  },
+  {
+   "path": "/product-7.html",
+   "size": 15193,
+   "mtime": "Dec 10 17:24",
+   "sha256": "61ff2b3ee0f016329ece38787a4394cb927b63de814e2317f955088e4027c98d"
+  },
+  {
+   "path": "/product-8.html",
+   "size": 15198,
+   "mtime": "Dec 10 17:24",
+   "sha256": "cdab8842b01ce912adc181f5543bd59ce15045dcdd6c22f04211deaa44e32f37"
+  },
+  {
+   "path": "/product-9.html",
+   "size": 15192,
+   "mtime": "Dec 10 17:24",
+   "sha256": "0c16a3611544ee4208c4f2d8156106128c28f6de47f2ecd83b5fdffedfef683e"
+  },
+  {
+   "path": "/quick-order.html",
+   "size": 15120,
+   "mtime": "Dec 10 17:24",
+   "sha256": "d1c1c47f24b9a97ec29df07512b20b17147b26ed244c0ad4c92b0578d23fcc92"
+  },
+  {
+   "path": "/register.html",
+   "size": 17180,
+   "mtime": "Dec 10 17:24",
+   "sha256": "0cc8f26ead54eeb3184b6633a717932cc8d473b87e59931e1adecf8eec39fc1f"
+  },
+  {
+   "path": "/roles.html",
+   "size": 15586,
+   "mtime": "Dec 10 17:24",
+   "sha256": "8969b9d77ec527b59ed93f0cc2d68eed6936ee75a3d592e79bf8ab07b998c139"
+  },
+  {
+   "path": "/search.html",
+   "size": 16254,
+   "mtime": "Dec 10 17:24",
+   "sha256": "5778048eecf1120b4bf05e4918d759618877b8bb4b1dec7f0606e2fad071a71e"
+  },
+  {
+   "path": "/sections.html",
+   "size": 15095,
+   "mtime": "Dec 10 17:24",
+   "sha256": "85d155fd831538a2d846491aad6edfc37b5c8aa32a41c039a5acce8bacef513c"
+  },
+  {
+   "path": "/services.html",
+   "size": 16862,
+   "mtime": "Dec 10 17:24",
+   "sha256": "1563b834e3db122acfa27c9352f55aebf3c0b58cd208522ab47b31ac9c87098f"
+  },
+  {
+   "path": "/shipping.html",
+   "size": 15093,
+   "mtime": "Dec 10 17:24",
+   "sha256": "8e39aad40f4fda4c634655556c7d2da41560bcb86d8d5f1d4cabbacc0e0fdc2d"
+  },
+  {
+   "path": "/shop.html",
+   "size": 16290,
+   "mtime": "Dec 10 17:24",
+   "sha256": "70a8869d7b9ea32e77c3d8c5297bdf39c5af21c7196518b062a79cdd98a066fd"
+  },
+  {
+   "path": "/social.html",
+   "size": 383,
+   "mtime": "Dec 10 17:24",
+   "sha256": "c380a0a8bbd91b660d1eaf37a739e0500ed329b03b2a022b918abafc3be4965a"
+  },
+  {
+   "path": "/store.html",
+   "size": 15089,
+   "mtime": "Dec 10 17:24",
+   "sha256": "ca6b6387c43053eca15ee00e72407c98b339dd76b19ea97779c4e64f428e8a5a"
+  },
+  {
+   "path": "/storefront.html",
+   "size": 15944,
+   "mtime": "Dec 10 17:24",
+   "sha256": "8125a6e2baa7f68abc0378980b6f3f003b61319952a79375f5978db87c978465"
+  },
+  {
+   "path": "/support.html",
+   "size": 15095,
+   "mtime": "Dec 10 17:24",
+   "sha256": "bb228b7b261f8fc39c03360bb3dfff36a51fe30645a93abbd6f77f93e5f90902"
+  },
+  {
+   "path": "/tracking.html",
+   "size": 15816,
+   "mtime": "Dec 10 17:24",
+   "sha256": "6a21bb9faa4ad3b7b6f3180ea853fa7ac55667147eb88bb1d33884838809122b"
+  },
+  {
+   "path": "/wallet.html",
+   "size": 16943,
+   "mtime": "Dec 10 17:24",
+   "sha256": "3003626cdbb305c49f61a9bc7ce90347933e54dc992038f1ec29d57aafc1119b"
+  }
+ ],
+ "media_count": 0,
+ "media_bytes": 0,
+ "media_top": [],
+ "bytes_hashed": 1208724,
+ "ok": true
+}
