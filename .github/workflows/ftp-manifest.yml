@@ -1,0 +1,134 @@
+name: مقارنة الاستضافة بجيت هاب
+
+# بياخد بصمة (SHA-256) لكل ملف على الاستضافة من غير ما ينزّل أي حاجة للريبو،
+# ويحفظها في data/_ftp_manifest.json عشان نقارنها بملفات الريبو.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ftp-manifest.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'ftp-manifest')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: بصمة ملفات الاستضافة
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          set -uo pipefail
+          python3 - <<'PY'
+          import os, io, json, time, hashlib, ftplib, posixpath
+
+          host = os.environ.get('FTP_HOST', '').strip()
+          user = os.environ.get('FTP_USER', '').strip()
+          pw   = os.environ.get('FTP_PASS', '')
+
+          ftp = ftplib.FTP(host, timeout=90)
+          ftp.login(user, pw)
+
+          # اكتشاف جذر الموقع
+          root = '/htdocs'
+          try:
+              ftp.cwd(root)
+          except Exception:
+              dirs = []
+              ftp.retrlines('LIST', lambda l: dirs.append(l.split()[-1]) if l.startswith('d') else None)
+              for dname in dirs:
+                  if dname in ('.', '..'):
+                      continue
+                  try:
+                      ftp.cwd('/%s/htdocs' % dname)
+                      root = '/%s/htdocs' % dname
+                      break
+                  except Exception:
+                      continue
+
+          entries = []
+          MAX_FILE = 4 * 1024 * 1024
+          total_bytes = 0
+
+          def walk(path, depth=0):
+              nonlocal total_bytes
+              lines = []
+              try:
+                  ftp.retrlines('LIST ' + path, lines.append)
+              except Exception as e:
+                  entries.append({'path': path, 'error': str(e)[:100]})
+                  return
+              for l in lines:
+                  if not l.strip() or l.startswith('total'):
+                      continue
+                  parts = l.split()
+                  if len(parts) < 9:
+                      continue
+                  name = ' '.join(parts[8:])
+                  if name in ('.', '..'):
+                      continue
+                  is_dir = l.startswith('d')
+                  size = int(parts[4]) if parts[4].isdigit() else 0
+                  mtime_raw = ' '.join(parts[5:8])
+                  full = posixpath.join(path, name)
+                  if is_dir:
+                      if depth < 4:
+                          walk(full, depth + 1)
+                      continue
+                  rec = {'path': full.replace(root, ''), 'size': size,
+                         'mtime': mtime_raw}
+                  if size <= MAX_FILE:
+                      buf = bytearray()
+                      try:
+                          ftp.retrbinary('RETR ' + full, buf.extend)
+                          rec['sha256'] = hashlib.sha256(bytes(buf)).hexdigest()
+                          total_bytes += size
+                      except Exception as e:
+                          rec['error'] = str(e)[:80]
+                  else:
+                      rec['skipped'] = 'أكبر من الحد'
+                  entries.append(rec)
+
+          walk(root)
+          ftp.quit()
+
+          files = [e for e in entries if e.get('path', '').endswith(('.html', '.php', '.css', '.js', '.json', '.htaccess', '.txt', '.svg', '.woff2', '.ico'))
+                   or e.get('error')]
+          media = [e for e in entries if e not in files]
+          out = {
+              'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'root': root,
+              'files_total': len([e for e in entries if 'size' in e]),
+              'media_total': len(media),
+              'media_bytes': sum(e.get('size', 0) for e in media),
+              'bytes_hashed': total_bytes,
+              'files': files,
+              'media_sample': sorted(media, key=lambda x: -x.get('size', 0))[:15],
+          }
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/_ftp_manifest.json', 'w', encoding='utf-8'),
+                    ensure_ascii=False, indent=1)
+          print('📄 ملفات نصية:', len(files), '| وسائط:', len(media),
+                '| اتحسب:', round(total_bytes / 1048576, 1), 'ميجا')
+          PY
+
+      - name: حفظ البصمة في الريبو
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_ftp_manifest.json
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "بصمة ملفات الاستضافة [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
