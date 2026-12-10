@@ -153,7 +153,8 @@ create policy notifs_own_update on public.notifications
   for update using (user_uid = auth.uid());
 
 -- ---------- 8) ملخص للمسوق (عدد الأوردرات + العمولة) ----------
-create or replace view public.marketer_stats as
+-- مهم: security_invoker عشان الـ view يحترم RLS وميبقاش بيوري أرقام كل المسوقين
+create or replace view public.marketer_stats with (security_invoker = true) as
 select
   o.marketer_uid as uid,
   count(*)                                          as orders_count,

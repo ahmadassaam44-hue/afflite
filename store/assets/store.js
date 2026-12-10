@@ -20,6 +20,13 @@
   }
   function qs(k) { return new URLSearchParams(location.search).get(k) || ''; }
 
+  /* كود الإحالة: بيتحفظ أول ما حد ييجي من رابط مسوّق، وبيفضل معاه في كل طلب */
+  function refCode() {
+    var r = qs('ref');
+    if (r) { try { localStorage.setItem('ds_ref', r); } catch (e) {} return r; }
+    try { return localStorage.getItem('ds_ref') || ''; } catch (e) { return ''; }
+  }
+
   function toast(msg) {
     var t = $('#toast2');
     if (!t) { t = document.createElement('div'); t.id = 'toast2'; t.className = 'toast2'; document.body.appendChild(t); }
@@ -293,7 +300,7 @@
         items: [{ key: key || '', name: data.service, price: data.price, qty: data.qty }],
         subtotal: data.price * data.qty,
         total: data.price * data.qty,
-        ref: qs('ref')
+        ref: refCode()
       }).then(function (res) {
         form.hidden = true;
         var box = $('#oDone');
