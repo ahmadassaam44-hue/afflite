@@ -261,7 +261,7 @@ jobs:
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
           python3 - <<'PY'
-          import os, io, json, re, time, ftplib, traceback
+          import os, json, re, time, hashlib, ftplib, traceback
           out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
           try:
               ftp = ftplib.FTP(os.environ['FTP_HOST'], timeout=120)
@@ -270,62 +270,76 @@ jobs:
               try:
                   ftp.cwd(root)
               except Exception:
-                  dirs = []
-                  ftp.retrlines('LIST', lambda l: dirs.append(l.split()[-1]) if l.startswith('d') else None)
-                  for d in dirs:
+                  ds = []
+                  ftp.retrlines('LIST', lambda l: ds.append(l.split()[-1]) if l.startswith('d') else None)
+                  for d in ds:
                       if d in ('.', '..'):
                           continue
                       try:
                           ftp.cwd('/%s/htdocs' % d); root = '/%s/htdocs' % d; break
                       except Exception:
                           continue
+              res = {}
               for fn in ('assets/data.js', 'assets/app.js'):
                   buf = bytearray()
                   try:
                       ftp.retrbinary('RETR ' + root + '/' + fn, buf.extend)
                   except Exception as e:
-                      out[fn] = {'error': str(e)[:80]}
+                      res[fn] = {'error': str(e)[:80]}
                       continue
                   raw = bytes(buf).decode('utf-8', 'replace')
-                  img_bytes = sum(len(m) for m in re.findall(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', raw))
+                  img_bytes = sum(len(m.group(0)) for m in re.finditer(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', raw))
                   clean = re.sub(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', 'IMG', raw)
-                  objs = re.findall(r'\{[^{}]*\bid:\s*\d+[^{}]*\}', clean)
-                  items = []
-                  for o in objs[:5000]:
-                      def g(k):
-                          m = re.search(r'\b%s:\s*"([^"]*)"' % k, o) or re.search(r'\b%s:\s*([\d.]+)' % k, o)
-                          return m.group(1) if m else None
-                      items.append({'id': g('id'), 'name': g('name'), 'price': g('price'),
-                                    'cat': g('cat'), 'stock': g('stock'), 'sold': g('sold')})
-                  prices = [float(i['price']) for i in items if i['price']]
-                  stocks = [float(i['stock']) for i in items if i['stock']]
-                  sosld = [float(i['sold']) for i in items if i['sold']]
+                  parts = re.split(r'\bvar\s+', clean)
+                  varlist = {}
+                  prod_items = []
+                  for seg in parts[1:]:
+                      nm = re.match(r'(\w+)', seg)
+                      if not nm:
+                          continue
+                      name = nm.group(1)
+                      body = seg[nm.end():]
+                      objs = re.findall(r'\{[^{}]*\}', body)
+                      with_price = [o for o in objs if re.search(r'\bprice\s*:', o)]
+                      varlist[name] = {'objects': len(objs), 'with_price': len(with_price)}
+                      if with_price and len(with_price) >= 3:
+                          for o in with_price:
+                              def g(k, pat=r'\b%s\s*:\s*"([^"]*)"'):
+                                  m = re.search(pat % k, o)
+                                  if m:
+                                      return m.group(1)
+                                  m = re.search(r'\b%s\s*:\s*([\d.]+)' % k, o)
+                                  return m.group(1) if m else None
+                              prod_items.append({'var': name, 'id': g('id'), 'name': g('name'),
+                                                 'price': g('price'), 'cat': g('cat'),
+                                                 'stock': g('stock'), 'sold': g('sold')})
+                  prices = [float(i['price']) for i in prod_items if i['price']]
+                  stocks = [float(i['stock']) for i in prod_items if i['stock']]
+                  solds = [float(i['sold']) for i in prod_items if i['sold']]
                   cats = {}
-                  for i in items:
-                      cats[i['cat'] or '؟'] = cats.get(i['cat'] or '؟', 0) + 1
-                  out[fn] = {
-                      'size': len(buf),
-                      'base64_img_bytes': img_bytes,
-                      'products': len(items),
-                      'ids_min': min([int(i['id']) for i in items], default=None),
-                      'ids_max': max([int(i['id']) for i in items], default=None),
+                  for i in prod_items:
+                      k = i['cat'] or '؟'
+                      cats[k] = cats.get(k, 0) + 1
+                  res[fn] = {
+                      'size': len(buf), 'base64_img_bytes': img_bytes,
+                      'vars': varlist, 'products': len(prod_items),
                       'price_min': min(prices) if prices else None,
                       'price_max': max(prices) if prices else None,
-                      'price_sum': round(sum(prices), 2) if prices else None,
-                      'stock_sum': round(sum(stocks), 0) if stocks else None,
-                      'sold_sum': round(sum(sosld), 0) if sosld else None,
+                      'price_avg': round(sum(prices) / len(prices), 1) if prices else None,
+                      'stock_sum': round(sum(stocks)) if stocks else None,
+                      'sold_sum': round(sum(solds)) if solds else None,
                       'cats': cats,
-                      'sample': items[:6],
-                      'names_hash': __import__('hashlib').sha256(
-                          ','.join(sorted(i['name'] or '' for i in items)).encode()).hexdigest()[:16],
+                      'names_hash': hashlib.sha256(','.join(sorted(i['name'] or '' for i in prod_items)).encode()).hexdigest()[:16],
+                      'sample': prod_items[:6],
                   }
               try:
                   ftp.quit()
               except Exception:
                   pass
-              print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != 'sample'}
-                                for k, v in out.items() if isinstance(v, dict)},
-                               ensure_ascii=False)[:1500])
+              out['files'] = res
+              for k, v in res.items():
+                  if 'error' not in v:
+                      print(k, '| منتجات:', v['products'], '| vars:', list(v['vars'])[:8])
           except Exception:
               out['error'] = traceback.format_exc()[-800:]
               print(out['error'])
