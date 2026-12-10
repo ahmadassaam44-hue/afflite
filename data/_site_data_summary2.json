@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:09:01.431Z",
+ "at": "2026-12-10T22:10:51.086Z",
  "files": {
   "data.js": {
    "size": 8074159,
@@ -172,65 +172,188 @@
       "id": 1,
       "name": "بوكس فوط مايكروفايبر — 20 قطعة قابلة للفصل",
       "price": 100,
+      "old": 150,
       "cat": "home",
       "stock": 120,
-      "sold": 578
+      "sold": 578,
+      "rating": 4.6,
+      "reviews": 328
      },
      {
       "id": 2,
       "name": "المنشر العامودي العملاق — استانلس قابل للطي",
       "price": 520,
+      "old": 650,
       "cat": "home",
       "stock": 3,
-      "sold": 482
+      "sold": 482,
+      "rating": 4.8,
+      "reviews": 194
      },
      {
       "id": 3,
       "name": "بروجكتور الفضاء المصغر — إضاءة نجوم ومجرات",
       "price": 200,
+      "old": 320,
       "cat": "elec",
       "stock": 60,
-      "sold": 210
+      "sold": 210,
+      "rating": 4.5,
+      "reviews": 141
      },
      {
       "id": 4,
       "name": "كاميرا A9 ميني — واي فاي ومراقبة من الموبايل",
       "price": 450,
+      "old": 600,
       "cat": "elec",
       "stock": 45,
-      "sold": 150
+      "sold": 150,
+      "rating": 4.3,
+      "reviews": 96
      },
      {
       "id": 5,
       "name": "كرسي الصلاة المبطن بمسند — قابل للطي",
       "price": 385,
+      "old": 500,
       "cat": "home",
       "stock": 2,
-      "sold": 30
+      "sold": 30,
+      "rating": 4.5,
+      "reviews": 8
      },
      {
       "id": 6,
       "name": "موقد فحم استانلس — للشوي والتدفئة",
       "price": 290,
+      "old": 380,
       "cat": "home",
       "stock": 38,
-      "sold": 96
+      "sold": 96,
+      "rating": 4.4,
+      "reviews": 77
      },
      {
       "id": 7,
       "name": "جهاز قياس ضغط الدم الرقمي — ذراع",
       "price": 650,
+      "old": 850,
       "cat": "health",
       "stock": 25,
-      "sold": 42
+      "sold": 42,
+      "rating": 4.7,
+      "reviews": 112
      },
      {
       "id": 8,
       "name": "مكبس الممبار والسجق — استانلس يدوي",
       "price": 120,
+      "old": 160,
       "cat": "home",
       "stock": 80,
-      "sold": 210
+      "sold": 210,
+      "rating": 4.2,
+      "reviews": 64
+     },
+     {
+      "id": 9,
+      "name": "مشط فرد الشعر الحراري — سيراميك",
+      "price": 180,
+      "old": 250,
+      "cat": "health",
+      "stock": 52,
+      "sold": 140,
+      "rating": 4.1,
+      "reviews": 88
+     },
+     {
+      "id": 10,
+      "name": "كشاف شمسي خارجي — إضاءة حدائق وممرات",
+      "price": 275,
+      "old": 350,
+      "cat": "home",
+      "stock": 70,
+      "sold": 85,
+      "rating": 4.4,
+      "reviews": 53
+     },
+     {
+      "id": 11,
+      "name": "موبايل فليب — شريحتين وكاميرا وكشاف",
+      "price": 1150,
+      "old": 1400,
+      "cat": "elec",
+      "stock": 14,
+      "sold": 80,
+      "rating": 4,
+      "reviews": 37
+     },
+     {
+      "id": 12,
+      "name": "طقم المفكات الذكية — 64 في 1 للصيانة",
+      "price": 399,
+      "old": 499,
+      "cat": "tools",
+      "stock": 0,
+      "sold": 177,
+      "rating": 4.9,
+      "reviews": 203
+     },
+     {
+      "id": 13,
+      "name": "خاتم التسبيح الذكي — عدّاد ذكر رقمي بشاشة OLED",
+      "price": 350,
+      "old": 450,
+      "cat": "elec",
+      "stock": 85,
+      "sold": 240,
+      "rating": 4.7,
+      "reviews": 156
+     },
+     {
+      "id": 14,
+      "name": "كشاف ليد بحساس حركة — Body Induction Lamp",
+      "price": 0,
+      "old": 0,
+      "cat": "elec",
+      "stock": 50,
+      "sold": 0,
+      "rating": 0,
+      "reviews": 0
+     },
+     {
+      "id": 15,
+      "name": "قبعة أرنب قطيفة مضيئة LED — أذن متحركة",
+      "price": 0,
+      "old": 0,
+      "cat": "health",
+      "stock": 50,
+      "sold": 0,
+      "rating": 0,
+      "reviews": 0
+     },
+     {
+      "id": 16,
+      "name": "فرشاة شعر بمرآة خلفية — تنظيف ذاتي بضغطة واحدة",
+      "price": 0,
+      "old": 0,
+      "cat": "health",
+      "stock": 50,
+      "sold": 0,
+      "rating": 0,
+      "reviews": 0
+     },
+     {
+      "id": 17,
+      "name": "كاب علاج الشعر بالضوء الأحمر — Red Light Therapy Cap",
+      "price": 0,
+      "old": 0,
+      "cat": "health",
+      "stock": 50,
+      "sold": 0,
+      "rating": 0,
+      "reviews": 0
      }
     ],
     "ids": [
