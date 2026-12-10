@@ -1,84 +1,2091 @@
 {
- "at": "2026-12-10T22:05:22Z",
- "assets/data.js": {
-  "size": 8130650,
-  "base64_img_bytes": 7949673,
-  "products": 9,
-  "ids_min": 1,
-  "ids_max": 4,
-  "price_min": null,
-  "price_max": null,
-  "price_sum": null,
-  "stock_sum": null,
-  "sold_sum": null,
-  "cats": {
-   "؟": 9
+ "at": "2026-12-10T22:06:57Z",
+ "files": {
+  "assets/data.js": {
+   "size": 8130650,
+   "base64_img_bytes": 7949673,
+   "vars": {
+    "CATS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "PRODUCTS": {
+     "objects": 17,
+     "with_price": 0
+    },
+    "CASHBACK_DEFAULTS": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "SVC_D": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SVC_S": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SERVICES": {
+     "objects": 2,
+     "with_price": 2
+    },
+    "GOV_CITIES": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "MARKETERS": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "ADMIN_LOG": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ORDERS": {
+     "objects": 8,
+     "with_price": 0
+    },
+    "REF_CODES": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "NOTIFS": {
+     "objects": 7,
+     "with_price": 0
+    },
+    "GROUP_MSGS": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "SUPPORT_MSGS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "AI": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "AI_MODELS": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "REF": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "CUSTOMERS": {
+     "objects": 5,
+     "with_price": 0
+    },
+    "STORE_WA": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "t": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "pr": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "CB_DESTS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "marketerCbPref": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "refCbPrefs": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "appliedCashback": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "appliedCashbackPhone": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "found": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "shortName": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "p": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "i": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "amt": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "w": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "h": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "h2": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "w2": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "h3": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "CASHBACK_WALLETS": {
+     "objects": 10,
+     "with_price": 0
+    },
+    "WITHDRAWALS": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "REVIEWS": {
+     "objects": 7,
+     "with_price": 0
+    },
+    "TRACKING": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "marketerTracking": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "WA_CONVERSIONS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "pid": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "ev": {
+     "objects": 6,
+     "with_price": 0
+    },
+    "total": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "hh": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ts": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "VISIT_STATS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "LINK_VISITS": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "IMG_REQUESTS": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "currentUser": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "state": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cart": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "lastOrder": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sfPicks": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "adminSection": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "PRODUCT_IMAGES": {
+     "objects": 0,
+     "with_price": 0
+    }
+   },
+   "products": 0,
+   "price_min": null,
+   "price_max": null,
+   "price_avg": null,
+   "stock_sum": null,
+   "sold_sum": null,
+   "cats": {},
+   "names_hash": "e3b0c44298fc1c14",
+   "sample": []
   },
-  "sample": [
-   {
-    "id": "1",
-    "name": "أحمد محمد",
-    "price": null,
-    "cat": null,
-    "stock": null,
-    "sold": null
+  "assets/app.js": {
+   "size": 339138,
+   "base64_img_bytes": 0,
+   "vars": {
+    "_getEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_dummies": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "el": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "DS_LS": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "v": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "SITE_DEFAULTS": {
+     "objects": 12,
+     "with_price": 0
+    },
+    "out": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "goodSlides": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "u": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "t": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "s": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "SITE": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "p": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "pr": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sliderIdx": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "len": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "box": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "hero": {
+     "objects": 9,
+     "with_price": 0
+    },
+    "bySold": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "byRate": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "byNew": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "q": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cs": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "n": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_c": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sec": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "nl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "list": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "bl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "blist": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cb": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "plist": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "url": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "r": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "c": {
+     "objects": 5,
+     "with_price": 0
+    },
+    "mt": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ln": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ls": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "tb": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "h1": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "hp": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "si": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sb": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ib": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ft": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cols": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "b": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "dm": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "hb": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "a": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "rows": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "name": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "key": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "k": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "inp": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "err": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "nm": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "d": {
+     "objects": 6,
+     "with_price": 0
+    },
+    "colorRow": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "slideOpts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "slidesHtml": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "linkRows": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "dom": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "badColor": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "i": {
+     "objects": 6,
+     "with_price": 0
+    },
+    "f": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mkAddBound": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "form": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "catSel": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "imgSel": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "price": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "comm": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "secs": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "data": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "stCopy": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "sp": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "m": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "o": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "w": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "wd": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "lo": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "st": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_sc": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_ss": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "rv": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "VIEW_URLS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "PAGE_VIEWS": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "ADMIN_SECTION_URLS": {
+     "objects": 5,
+     "with_price": 0
+    },
+    "pane": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "h": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "found": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "unit": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "phones": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "mkOrderStatus": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mkOrderQuery": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mkOrderFiltersBound": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "tbl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cnt": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "head": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "tag": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cbState": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "note": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "qs": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ref": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "VIEWS": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "cur": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "links": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "na": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "installBtnHtml": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "nb": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "wb": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_id": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_added": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "id": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_q": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_inName": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_inCat": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_inDesc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_scope": {
+     "objects": 7,
+     "with_price": 0
+    },
+    "home": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "viewed": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "catHtml": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_chips": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_rc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "shop": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "dg": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "SVC_PER": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "svcState": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "seen": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "edit": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "teaser": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "g": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cats": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "pages": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "start": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "pageItems": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "pg": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "nums": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "svcSearchEl": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "svcCatEl": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "svcSortEl": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "svcPagerEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sv": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "adminMainEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "specs": {
+     "objects": 5,
+     "with_price": 1
+    },
+    "gallery": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "thumbsHtml": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "optsHtml": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "defSize": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "full": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "_qty": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_qv": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_qm": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_qp": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "add": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "pdWaBtn": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cpBtn": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "rvForm": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "tx": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_laKey": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "_la": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_e2": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_r": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "save": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_pg": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "SHIPPING": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "DEMO_SHIPPING_FEE": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "shipGov": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "region": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "feeRaw": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "fee": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "raw": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "gov": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "DEPOSIT_AMOUNT": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cartDeposit": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cartDepositMethod": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "rest": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "msg": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "pre": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "av": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "wa": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "waRef": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "waOrder": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cr": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cartCbDestChoice": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "wDisc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "destSelEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "dest": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "dDisc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "shipFee": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "base": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ratePct": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "depDisc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "fin": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "info": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "body": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "ids": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "html": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "total": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cartCb": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "effDest": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "destDisc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "payable": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "depRatePct": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "finalPayable": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "restDue": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "destSelectHtml": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "depositHtml": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cbApply": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ph": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cbRemove": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "destSel": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "db": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "depMethodSel": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "shipGovSel": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "orderGovSel": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "goodsTotal": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cashback": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cbDest": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "walletUsed": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "lines": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "summary": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "itemNames": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "prodLabel": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "viaName": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "tracking": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ww": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "newOrder": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cw": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "overlay": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "toastTimer": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_pg2": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "file": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "matches": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "nxt": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "DS_REMEMBER": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "email": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_remEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_la0": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "_la1": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "mk": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_la2": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_pwdTgl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "er": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "regGov": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cities": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "mobile": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_nm": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "_tab": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "_rec": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_mine": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_delivered": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_deliveredToday": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_myCust": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_custOrders": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_custDelivered": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_custRate": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_mkTbl": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "pp": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ccb": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_mc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "rate": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "missed": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "action": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sab": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mine": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "delivered": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "pending": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "returned": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "top": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "max": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "bars": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "blocks": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sel": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "names": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "title": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "text": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cta": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "link": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sft": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "picker": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "grid": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "chosen": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "ADMIN_SECTIONS": {
+     "objects": 17,
+     "with_price": 0
+    },
+    "fullAdmin": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sub": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sections": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "_s": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "main": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_mo": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_md": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_co": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_rate": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "act": {
+     "objects": 5,
+     "with_price": 0
+    },
+    "trkSaveBtn": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "depSaveBtn": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "titles": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "descs": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "adminProdEditId": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "catOpts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "imgOpts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "fallback": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "cancel": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "importDrafts": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ch": {
+     "objects": 9,
+     "with_price": 0
+    },
+    "aliases": {
+     "objects": 1,
+     "with_price": 1
+    },
+    "map": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "keys": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "first": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "hasHeader": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "dataRows": {
+     "objects": 2,
+     "with_price": 1
+    },
+    "btn": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ok": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "ws": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "r2": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "ex1": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ex2": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "csv": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "blob": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "added": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "adminOrderEditRef": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ORDER_STATUSES": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "PAYMENT_METHODS": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "stOpts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "govOpts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "payOpts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "customer": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "phone": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "address": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "product": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "qty": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "shipping": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "oldStatus": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "newCbAmt": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "newCbDestEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "newCbDest": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "newStatus": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "newConfirmState": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "csEl0": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "csv0": {
+     "objects": 5,
+     "with_price": 0
+    },
+    "ow": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "depPaidEl": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "rw": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "rh": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "nw": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "nh": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "temp": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "ra": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "days": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "src": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "code": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cm": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "opts": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "mpEl": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "lkDest": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "lkSave": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "hint": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "qtyEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "destEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "qq": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "amt": {
+     "objects": 5,
+     "with_price": 0
+    },
+    "moCashback": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "moDestEl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "moDest": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "moDisc": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mw": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "sales": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "bonus": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "net": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "off": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "groupReplied": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "me": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "to": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "lastQ": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "AT_GUIDES": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "extra": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "prompt": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "txt": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "waShare": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "fbShare": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "items": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "low": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "sorted": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_isMe": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "bal": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "method": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "number": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "amount": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_wd": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "idx": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "oo": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "fb": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "lv": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "sessionVisitCounted": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "ioImgName": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "desc": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "pv": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "rp": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "deferredInstallPrompt": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "ua": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "SB_DEFAULT_URL": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SB_DEFAULT_REPO": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SB_DEFAULT_BRANCH": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SB_TABLES": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SB_CFG": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "_sbSaved": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "SB_LIVE_NOTE": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sbLiveApplied": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "DEMO_PRODUCTS": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "DEMO_SHIPPING": {
+     "objects": 6,
+     "with_price": 0
+    },
+    "label": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "newUrl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "anonInp": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "repo": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "branch": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "rawUrl": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "okCount": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "old": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "cat": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mapped": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "SB_SYNC_NOTE": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ps": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "WF_GOVS": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "wish": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "tab": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "type": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "plats": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "term": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "os": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "pays": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "ctx": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "msgs": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "sm": {
+     "objects": 7,
+     "with_price": 0
+    },
+    "un": {
+     "objects": 4,
+     "with_price": 0
+    },
+    "rd": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "isHead": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "prev": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "maxId": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "inDel": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "unread": {
+     "objects": 2,
+     "with_price": 0
+    },
+    "revs": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "RV": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "color": {
+     "objects": 3,
+     "with_price": 0
+    },
+    "_cq": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "_sq": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ty": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "sq": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "pid": {
+     "objects": 11,
+     "with_price": 0
+    },
+    "rq": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "ti": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "sels": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "wrap": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "next": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "over": {
+     "objects": 1,
+     "with_price": 0
+    },
+    "fr": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "rtl": {
+     "objects": 0,
+     "with_price": 0
+    },
+    "mo": {
+     "objects": 2,
+     "with_price": 0
+    }
    },
-   {
-    "id": "2",
-    "name": "سارة محمود",
-    "price": null,
-    "cat": null,
-    "stock": null,
-    "sold": null
-   },
-   {
-    "id": "3",
-    "name": "كريم علي",
-    "price": null,
-    "cat": null,
-    "stock": null,
-    "sold": null
-   },
-   {
-    "id": "4",
-    "name": "منى حسن",
-    "price": null,
-    "cat": null,
-    "stock": null,
-    "sold": null
-   },
-   {
-    "id": "1",
-    "name": null,
-    "price": null,
-    "cat": null,
-    "stock": null,
-    "sold": null
-   },
-   {
-    "id": "2",
-    "name": null,
-    "price": null,
-    "cat": null,
-    "stock": null,
-    "sold": null
-   }
-  ],
-  "names_hash": "4f551e1d19f1893c"
- },
- "assets/app.js": {
-  "size": 339138,
-  "base64_img_bytes": 0,
-  "products": 0,
-  "ids_min": null,
-  "ids_max": null,
-  "price_min": null,
-  "price_max": null,
-  "price_sum": null,
-  "stock_sum": null,
-  "sold_sum": null,
-  "cats": {},
-  "sample": [],
-  "names_hash": "e3b0c44298fc1c14"
+   "products": 0,
+   "price_min": null,
+   "price_max": null,
+   "price_avg": null,
+   "stock_sum": null,
+   "sold_sum": null,
+   "cats": {},
+   "names_hash": "e3b0c44298fc1c14",
+   "sample": []
+  }
  }
 }
