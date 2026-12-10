@@ -1,4 +1,4 @@
-name: تهيئة Supabase (جداول + منتجات)
+name: تهيئة Supabase (جداول + منتجات + خدمات)
 
 # بيشغّل ملف الترحيل على مشروع Supabase ويملا جدول المنتجات من آخر قراءة ستوك.
 on:
@@ -19,6 +19,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: تجهيز الخدمات من data.js
+        run: |
+          node -e "
+          const fs=require('fs'); global.window=global;
+          eval(fs.readFileSync('site/assets/data.js','utf8'));
+          const rows=SERVICES.map(s=>({key:s.id,name:s.name,plat:s.plat||'خدمات متنوعة',type:s.type||'digital',price:Number(s.price)||0}));
+          fs.writeFileSync('data/_services.json',JSON.stringify(rows));
+          console.log('خدمات:',rows.length);
+          "
 
       - name: تشغيل الترحيل + ملء المنتجات
         env:
@@ -101,7 +111,34 @@ jobs:
                   out['seeded'] = total
                   print('اتملّى:', total, 'منتج')
 
+                  # ---- الخدمات الرقمية من data.js ----
+                  svc_path = 'data/_services.json'
+                  if os.path.exists(svc_path):
+                      svc = json.load(open(svc_path, encoding='utf-8'))
+                      svals, sseen = [], set()
+                      for r in svc:
+                          k, nm = (r.get('key') or ''), (r.get('name') or '')
+                          if not k or not nm or k in sseen:
+                              continue
+                          sseen.add(k)
+                          svals.append("('%s','%s','%s','%s',%s,true)" % (
+                              k.replace("'", "''")[:80], nm.replace("'", "''")[:180],
+                              (r.get('plat') or '').replace("'", "''")[:80],
+                              (r.get('type') or 'digital'), q(r.get('price'))))
+                      stotal = 0
+                      for i in range(0, len(svals), 300):
+                          chunk = svals[i:i + 300]
+                          qs = ("insert into public.services (source_key,name,plat,type,price,active) values "
+                                + ",".join(chunk) +
+                                " on conflict (source_key) do update set name=excluded.name, plat=excluded.plat, "
+                                "type=excluded.type, price=excluded.price, active=true;")
+                          if run_sql(qs, 'seed_svc_%d' % i):
+                              stotal += len(chunk)
+                      out['services_seeded'] = stotal
+                      print('اتملّت:', stotal, 'خدمة')
+
               run_sql('select count(*) as products from public.products;', 'verify')
+              run_sql('select count(*) as services from public.services;', 'verify_svc')
 
           os.makedirs('data', exist_ok=True)
           json.dump(out, open('data/_supabase_seed.json', 'w', encoding='utf-8'),

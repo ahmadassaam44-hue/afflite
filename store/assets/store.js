@@ -1,0 +1,449 @@
+/* ============================================================================
+   store.js — لوجيك صفحات المتجر (الواجهة + الخدمات + الطلب + لوحة المسوّق)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var NAV = [
+    { href: 'index.html', label: 'الرئيسية' },
+    { href: 'services.html', label: 'سوق الخدمات' },
+    { href: 'order.html', label: 'اطلب خدمة' },
+    { href: 'marketer.html', label: 'لوحة المسوّق' }
+  ];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function qs(k) { return new URLSearchParams(location.search).get(k) || ''; }
+
+  function toast(msg) {
+    var t = $('#toast2');
+    if (!t) { t = document.createElement('div'); t.id = 'toast2'; t.className = 'toast2'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------------- الهيدر والفوتر ---------------- */
+  var chromeDone = false;
+
+  function paintActions() {
+    var acts = $('#navActions');
+    if (!acts) return;
+    var u = window.SB.user();
+    acts.innerHTML = u
+      ? '<span class="user-chip" title="' + esc(u.email || '') + '">👤 ' +
+          esc(((u.user_metadata || {}).full_name) || (u.email || '').split('@')[0] || 'مسوّق') + '</span>' +
+        '<a class="btn btn-soft btn-sm" href="marketer.html">لوحتي</a>' +
+        '<button class="btn btn-ghost2 btn-sm" id="navLogout" type="button">خروج</button>'
+      : '<a class="btn btn-ghost2 btn-sm" href="login.html">دخول</a>' +
+        '<a class="btn btn-brand btn-sm" href="login.html#signup">انضم كمسوّق</a>';
+    var lo = $('#navLogout');
+    if (lo) lo.onclick = function () { window.SB.signOut(); location.href = 'index.html'; };
+  }
+
+  function renderChrome() {
+    if (chromeDone) { paintActions(); return; }
+    chromeDone = true;
+
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    var nav = $('#mainNav');
+    if (nav) {
+      nav.innerHTML = NAV.map(function (n) {
+        var active = n.href === here ? ' active' : '';
+        return '<a class="navlink' + active + '" href="' + n.href + '">' + n.label + '</a>';
+      }).join('');
+    }
+    paintActions();
+
+    var foot = $('#siteFoot');
+    if (foot) {
+      foot.innerHTML =
+        '<div class="wrap">' +
+          '<div><h4>Daily Store — ديلي ستور</h4>' +
+            '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
+            'سوق خدمات رقمية واجتماعية: متابعين، تفاعل، اشتراكات، وحسابات — بأسعار معلنة وتنفيذ بمتابعة.</p></div>' +
+          '<div><h4>الموقع</h4>' +
+            NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') + '</div>' +
+          '<div><h4>للمسوّقين</h4>' +
+            '<a href="login.html#signup">حساب مسوّق جديد</a>' +
+            '<a href="marketer.html">لوحة المسوّق</a>' +
+            '<a href="order.html">تسجيل طلب</a></div>' +
+          '<div><h4>الدفع والتوصيل</h4>' +
+            '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
+            'دفع عند الاستلام للطلبات المادية، وتحويل/محفظة للخدمات الرقمية. الشحن لكل المحافظات.</p></div>' +
+        '</div>' +
+        '<div class="copy">© 2026 Daily Store — كل الحقوق محفوظة</div>';
+    }
+
+    window.SB.ping().then(function () {
+      window.SB.banner();
+      document.body.setAttribute('data-mode', window.SB.mode);
+      paintActions();
+    });
+  }
+
+  /* ---------------- رقم الخدمات الحقيقي ---------------- */
+  function totalServices() {
+    return window.SB.plats().then(function (m) {
+      var t = 0;
+      for (var k in m) t += m[k];
+      return t;
+    });
+  }
+
+  /* ---------------- صفحة الرئيسية ---------------- */
+  function pageHome() {
+    var platBox = $('#platGrid');
+    window.SB.plats().then(function (m) {
+      var list = Object.keys(m).map(function (k) { return [k, m[k]]; })
+        .sort(function (a, b) { return b[1] - a[1]; });
+      var total = list.reduce(function (a, x) { return a + x[1]; }, 0);
+      if ($('#hsServices')) $('#hsServices').textContent = total.toLocaleString('ar-EG');
+      if ($('#hsPlats')) $('#hsPlats').textContent = list.length.toLocaleString('ar-EG');
+      if (platBox) {
+        platBox.innerHTML = list.slice(0, 12).map(function (p, i) {
+          return '<a class="plat-tile' + (i === 0 ? ' lead' : '') + '" href="services.html?plat=' +
+            encodeURIComponent(p[0]) + '"><b>' + esc(p[0]) + '</b><span>' +
+            p[1].toLocaleString('ar-EG') + ' خدمة</span></a>';
+        }).join('');
+      }
+    });
+
+    window.SB.listServices({ limit: 8 }).then(function (r) {
+      var box = $('#featured');
+      if (!box) return;
+      box.innerHTML = r.rows.map(card).join('') || '<div class="empty">مفيش خدمات متاحة حاليًا</div>';
+    });
+  }
+
+  function card(s) {
+    var href = 'order.html?svc=' + encodeURIComponent(s.source_key || s.id) +
+      '&name=' + encodeURIComponent(s.name) + '&price=' + encodeURIComponent(s.price);
+    return '<article class="svc-card">' +
+      '<div class="svc-top"><span class="svc-plat">' + esc(s.plat) + '</span>' +
+        '<span class="svc-type">' + (s.type === 'social' ? 'خدمة سوشيال' : 'خدمة رقمية') + '</span></div>' +
+      '<h3 title="' + esc(s.name) + '">' + esc(s.name) + '</h3>' +
+      '<div class="svc-foot"><span class="svc-price">' + window.SB.money(s.price) + '</span>' +
+        '<a class="btn btn-cta btn-sm" href="' + href + '">اطلب الآن</a></div>' +
+      '</article>';
+  }
+
+  /* ---------------- صفحة الخدمات ---------------- */
+  function pageServices() {
+    var per = 24, offset = 0, total = 0, loading = false;
+    var state = { q: qs('q'), plat: qs('plat') };
+
+    var sel = $('#platSel');
+    window.SB.plats().then(function (m) {
+      var list = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
+      if (sel) {
+        sel.innerHTML = '<option value="">كل المنصات</option>' + list.map(function (p) {
+          return '<option value="' + esc(p) + '"' + (p === state.plat ? ' selected' : '') + '>' +
+            esc(p) + ' (' + m[p].toLocaleString('ar-EG') + ')</option>';
+        }).join('');
+      }
+      var chips = $('#platChips');
+      if (chips) {
+        chips.innerHTML = ['<button class="chip' + (state.plat ? '' : ' active') + '" data-plat="">الكل</button>']
+          .concat(list.slice(0, 10).map(function (p) {
+            return '<button class="chip' + (p === state.plat ? ' active' : '') + '" data-plat="' + esc(p) + '">' + esc(p) + '</button>';
+          })).join('');
+        chips.onclick = function (e) {
+          var b = e.target.closest('[data-plat]');
+          if (!b) return;
+          state.plat = b.getAttribute('data-plat');
+          $$('.chip', chips).forEach(function (c) { c.classList.toggle('active', c === b); });
+          if (sel) sel.value = state.plat;
+          reload();
+        };
+      }
+    });
+
+    if ($('#qInput') && state.q) $('#qInput').value = state.q;
+    if (sel) sel.onchange = function () { state.plat = sel.value; reload(); };
+
+    var searchForm = $('#svcSearch');
+    if (searchForm) searchForm.onsubmit = function (e) {
+      e.preventDefault();
+      state.q = ($('#qInput').value || '').trim();
+      reload();
+    };
+    var clearBtn = $('#qClear');
+    if (clearBtn) clearBtn.onclick = function () {
+      $('#qInput').value = ''; state.q = ''; reload();
+    };
+
+    function reload() {
+      offset = 0;
+      $('#svcGrid').innerHTML = skeleton(6);
+      load(true);
+    }
+
+    function load(reset) {
+      if (loading) return;
+      loading = true;
+      window.SB.listServices({ q: state.q, plat: state.plat, limit: per, offset: offset })
+        .then(function (r) {
+          total = r.total;
+          var grid = $('#svcGrid');
+          if (reset) grid.innerHTML = '';
+          grid.insertAdjacentHTML('beforeend', r.rows.map(card).join(''));
+          offset += r.rows.length;
+          var cl = $('#countLine');
+          if (cl) {
+            cl.textContent = total
+              ? 'بنعرض ' + Math.min(offset, total).toLocaleString('ar-EG') + ' من ' +
+                total.toLocaleString('ar-EG') + ' خدمة' + (state.plat ? ' في «' + state.plat + '»' : '')
+              : 'مفيش نتائج مطابقة';
+          }
+          var more = $('#moreBtn');
+          if (more) more.style.display = offset >= total || !r.rows.length ? 'none' : 'inline-flex';
+          if (reset && !r.rows.length) grid.innerHTML = '<div class="empty">مفيش خدمات مطابقة للبحث ده. جرّب كلمة أعم.</div>';
+        })
+        .catch(function (e) {
+          $('#svcGrid').innerHTML = '<div class="empty">تعذّر تحميل الخدمات: ' + esc(e.message) + '</div>';
+        })
+        .then(function () { loading = false; });
+    }
+
+    var more = $('#moreBtn');
+    if (more) more.onclick = function () { load(false); };
+    load(true);
+  }
+
+  function skeleton(n) {
+    var s = '';
+    for (var i = 0; i < n; i++) {
+      s += '<article class="svc-card" style="opacity:.55"><div class="svc-top">' +
+        '<span class="svc-plat">…</span></div><h3>جاري تحميل الخدمة…</h3>' +
+        '<div class="svc-foot"><span class="svc-price">—</span><span class="btn btn-soft btn-sm">انتظر</span></div></article>';
+    }
+    return s;
+  }
+
+  /* ---------------- صفحة الطلب ---------------- */
+  var GOVS = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الدقهلية', 'الشرقية', 'المنوفية',
+    'الغربية', 'البحيرة', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء',
+    'جنوب سيناء', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان',
+    'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
+
+  function pageOrder() {
+    var name = qs('name'), price = Number(qs('price')) || 0, key = qs('svc');
+    if ($('#oService')) $('#oService').value = name;
+    if ($('#oSvcKey')) $('#oSvcKey').value = key;
+    var govSel = $('#oGov');
+    if (govSel) {
+      govSel.innerHTML = '<option value="">اختار المحافظة</option>' + GOVS.map(function (g) {
+        return '<option>' + g + '</option>';
+      }).join('');
+    }
+    var sumBox = $('#oSummary');
+    if (sumBox) {
+      var qty = Number(($('#oQty') || {}).value) || 1;
+      sumBox.innerHTML = price
+        ? 'سعر الخدمة: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' + window.SB.money(price * qty) + '</b>' +
+          '<br><small style="font-weight:600">السعر النهائي يتأكد من فريق التنفيذ قبل البدء، وأي فرق بيتقالك قبل الشغل.</small>'
+        : '<small style="font-weight:600">اختار الخدمة من <a href="services.html">سوق الخدمات</a> والسعر هيظهر هنا تلقائيًا.</small>';
+    }
+    var qtyEl = $('#oQty');
+    if (qtyEl) qtyEl.oninput = function () {
+      if (!sumBox) return;
+      var q = Number(qtyEl.value) || 1;
+      if (price) sumBox.innerHTML = 'سعر الخدمة: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' +
+        window.SB.money(price * q) + '</b>';
+    };
+
+    var form = $('#orderForm');
+    if (!form) return;
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var err = $('#oErr');
+      err.textContent = '';
+      var data = {
+        name: ($('#oName').value || '').trim(),
+        phone: ($('#oPhone').value || '').trim().replace(/\s|-/g, ''),
+        gov: $('#oGov').value,
+        address: ($('#oAddress').value || '').trim(),
+        note: ($('#oNote').value || '').trim(),
+        service: ($('#oService').value || '').trim(),
+        qty: Number($('#oQty').value) || 1,
+        price: price
+      };
+      if (data.name.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
+      if (!/^01[0-9]{9}$/.test(data.phone)) return (err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');
+      if (!data.gov) return (err.textContent = 'اختار المحافظة');
+      if (!data.service) return (err.textContent = 'اكتب اسم الخدمة أو اختارها من سوق الخدمات');
+
+      var btn = $('#oSubmit');
+      btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
+      var code = window.SB.uid().toUpperCase();
+      window.SB.createOrder({
+        code: code,
+        name: data.name,
+        phone: data.phone,
+        gov: data.gov,
+        address: data.address,
+        note: data.note,
+        items: [{ key: key || '', name: data.service, price: data.price, qty: data.qty }],
+        subtotal: data.price * data.qty,
+        total: data.price * data.qty,
+        ref: qs('ref')
+      }).then(function (res) {
+        form.hidden = true;
+        var box = $('#oDone');
+        box.hidden = false;
+        box.className = 'ok-box';
+        box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>رقم الطلب: <span class="code-pill">' + esc(res.row.code || code) + '</span><br>' +
+          'هنتواصل معاك على <b>' + esc(data.phone) + '</b> خلال 24 ساعة لتأكيد الخدمة والسعر النهائي.<br>' +
+          '<small style="font-weight:600">خلي رقم الطلب معاك للمتابعة.</small><br><br>' +
+          '<a class="btn btn-soft btn-sm" href="services.html">اطلب خدمة تانية</a> ' +
+          '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a>';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }).catch(function (e2) {
+        btn.disabled = false; btn.textContent = 'تأكيد الطلب';
+        err.textContent = 'مقدرناش نحفظ الطلب: ' + e2.message + ' — جرّب تاني أو كلّمنا على واتساب.';
+      });
+    };
+  }
+
+  /* ---------------- لوحة المسوّق ---------------- */
+  var STATUS_AR = { new: 'جديد', confirmed: 'مؤكد', shipped: 'تم الشحن', delivered: 'تم التسليم', cancelled: 'ملغي' };
+  var STATUS_TAG = { new: 'warn', confirmed: '', shipped: '', delivered: 'ok', cancelled: 'bad' };
+
+  function pageMarketer() {
+    var u = window.SB.user();
+    if (!u) { location.href = 'login.html?next=marketer.html'; return; }
+
+    var nm = ((u.user_metadata || {}).full_name) || (u.email || '').split('@')[0];
+    if ($('#mkName')) $('#mkName').textContent = nm;
+    if ($('#mkMail')) $('#mkMail').textContent = u.email || 'وضع المعاينة';
+
+    var base = (location.origin && location.origin !== 'null' ? location.origin : '') +
+      location.pathname.replace(/[^/]*$/, 'index.html');
+    var refLink = base + '?ref=' + encodeURIComponent(u.id ? String(u.id).slice(0, 8) : 'demo');
+    if ($('#refLink')) $('#refLink').value = refLink;
+    var copy = $('#refCopy');
+    if (copy) copy.onclick = function () {
+      var inp = $('#refLink');
+      inp.select();
+      try {
+        navigator.clipboard.writeText(inp.value).then(function () { toast('اتنسخ رابط الإحالة'); });
+      } catch (e) { document.execCommand('copy'); toast('اتنسخ رابط الإحالة'); }
+    };
+
+    window.SB.myStats().then(function (s) {
+      s = s || {};
+      var kp = [
+        ['طلباتي', (s.orders_count || 0).toLocaleString('ar-EG'), 'accent'],
+        ['قيمة الطلبات', window.SB.money(s.orders_total || 0), ''],
+        ['اتسلّم', (s.delivered_count || 0).toLocaleString('ar-EG'), 'ok'],
+        ['العمولة المستحقة', window.SB.money(s.earned || 0), 'gold']
+      ];
+      var box = $('#mkKpis');
+      if (box) box.innerHTML = kp.map(function (k) {
+        return '<div class="kpi ' + k[2] + '"><b>' + k[1] + '</b><small>' + k[0] + '</small></div>';
+      }).join('');
+    });
+
+    window.SB.myOrders().then(function (rows) {
+      var tb = $('#mkOrders');
+      if (!tb) return;
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="6"><div class="empty">مفيش طلبات لسه — انسخ رابط الإحالة وابدأ تشاركه.</div></td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.map(function (o) {
+        var item = (o.items && o.items[0] && o.items[0].name) || '—';
+        var d = o.created_at ? new Date(o.created_at) : null;
+        var date = d ? d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '—';
+        return '<tr><td>' + esc(o.code || '—') + '</td><td>' + esc(o.customer_name || '—') + '</td>' +
+          '<td title="' + esc(item) + '">' + esc(item.length > 34 ? item.slice(0, 34) + '…' : item) + '</td>' +
+          '<td>' + window.SB.money(o.total) + '</td>' +
+          '<td><span class="tag ' + (STATUS_TAG[o.status] || '') + '">' + (STATUS_AR[o.status] || o.status) + '</span></td>' +
+          '<td>' + date + '</td></tr>';
+      }).join('');
+    });
+
+    window.SB.myCommissions().then(function (rows) {
+      var tb = $('#mkComms');
+      if (!tb) return;
+      tb.innerHTML = rows.length
+        ? rows.map(function (c) {
+            return '<tr><td>' + esc(c.order_id || '—') + '</td><td>' + window.SB.money(c.amount) + '</td>' +
+              '<td><span class="tag ' + (c.status === 'paid' ? 'ok' : c.status === 'approved' ? '' : 'warn') + '">' +
+              (c.status === 'paid' ? 'مدفوعة' : c.status === 'approved' ? 'معتمدة' : 'قيد المراجعة') + '</span></td></tr>';
+          }).join('')
+        : '<tr><td colspan="3"><div class="empty">العمولات بتظهر هنا بعد اعتماد أول طلب مسلّم.</div></td></tr>';
+    });
+
+    window.SB.myNotifs().then(function (rows) {
+      var box = $('#mkNotifs');
+      if (!box) return;
+      box.innerHTML = rows.length
+        ? rows.map(function (n) {
+            return '<div class="notif-item"><b>' + esc(n.title) + '</b><div class="hint">' + esc(n.body || '') + '</div></div>';
+          }).join('')
+        : '<div class="empty">مفيش إشعارات جديدة.</div>';
+    });
+
+    var lo = $('#mkLogout');
+    if (lo) lo.onclick = function () { window.SB.signOut(); location.href = 'index.html'; };
+  }
+
+  /* ---------------- دخول ---------------- */
+  function pageLogin() {
+    var mode = (location.hash === '#signup' || qs('mode') === 'signup') ? 'signup' : 'in';
+    var next = qs('next') || 'marketer.html';
+
+    function paint() {
+      $('#formIn').hidden = mode !== 'in';
+      $('#formUp').hidden = mode !== 'signup';
+      $$('.tabs2 button').forEach(function (b) { b.classList.toggle('active', b.dataset.m === mode); });
+    }
+    $$('.tabs2 button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; paint(); }; });
+    paint();
+
+    $('#formIn').onsubmit = function (e) {
+      e.preventDefault();
+      var err = $('#inErr'); err.textContent = '';
+      var btn = $('#inBtn'); btn.disabled = true; btn.textContent = 'بندخل…';
+      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value)
+        .then(function () { location.href = next; })
+        .catch(function (x) { btn.disabled = false; btn.textContent = 'دخول'; err.textContent = x.message; });
+    };
+
+    $('#formUp').onsubmit = function (e) {
+      e.preventDefault();
+      var err = $('#upErr'); err.textContent = '';
+      var nm = $('#upName').value.trim(), mail = $('#upMail').value.trim(), ph = $('#upPhone').value.trim();
+      var pw = $('#upPass').value;
+      if (nm.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (err.textContent = 'الإيميل مش صحيح');
+      if (pw.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
+      var btn = $('#upBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
+      window.SB.signUp(mail, pw, nm, ph)
+        .then(function () {
+          if (window.SB.user()) { location.href = next; return; }
+          $('#formUp').innerHTML = '<div class="ok-box">تم إنشاء الحساب ✅<br>راجع بريدك وفعّل الحساب، وبعدها ادخل من تاب «دخول».</div>';
+        })
+        .catch(function (x) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; err.textContent = x.message; });
+    };
+  }
+
+  /* ---------------- التشغيل ---------------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    renderChrome();
+    var page = document.body.getAttribute('data-page');
+    if (page === 'home') pageHome();
+    else if (page === 'services') pageServices();
+    else if (page === 'order') pageOrder();
+    else if (page === 'marketer') pageMarketer();
+    else if (page === 'login') pageLogin();
+  });
+})();

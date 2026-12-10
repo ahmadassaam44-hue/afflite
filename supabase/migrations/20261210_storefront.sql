@@ -32,8 +32,10 @@ create index if not exists products_active_idx on public.products (active);
 -- ---------- 2) الخدمات الرقمية ----------
 create table if not exists public.services (
   id          bigserial primary key,
-  source_key  text unique not null,
+  source_key  text unique not null,          -- مثال: dg-gmail | svc-6489
   name        text not null,
+  plat        text not null default 'خدمات متنوعة',  -- المنصة: تليجرام / انستجرام / ...
+  type        text not null default 'digital',       -- digital | social
   cat         text not null default 'digital',
   price       numeric(12,2) not null default 0,
   old_price   numeric(12,2),
@@ -41,6 +43,9 @@ create table if not exists public.services (
   active      boolean not null default true,
   updated_at  timestamptz not null default now()
 );
+
+create index if not exists services_plat_idx   on public.services (plat) where active;
+create index if not exists services_price_idx  on public.services (price) where active;
 
 -- ---------- 3) الأوردرات ----------
 create table if not exists public.orders (

@@ -1,0 +1,101 @@
+name: رفع المتجر الجديد على الاستضافة (/store/)
+
+# بيرفع مجلد store/ من الريبو إلى فولدر جديد /store/ على الاستضافة.
+# ⚠️ مش بيلمس أي ملف قديم: لا تعديل ولا حذف خارج مجلد store/.
+# بيشتغل بكلمة store-push في رسالة الكوميت، أو يدويًا من Actions.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/store-push.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'store-push')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: رفع الملفات
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, posixpath
+
+          ftp = ftplib.FTP(os.environ['FTP_HOST'], timeout=120)
+          ftp.login(os.environ['FTP_USER'], os.environ['FTP_PASS'])
+          root = '/htdocs'
+          try:
+              ftp.cwd(root)
+          except Exception:
+              ds = []
+              ftp.retrlines('LIST', lambda l: ds.append(l.split()[-1]) if l.startswith('d') else None)
+              for d in ds:
+                  if d in ('.', '..'):
+                      continue
+                  try:
+                      ftp.cwd('/%s/htdocs' % d)
+                      root = '/%s/htdocs' % d
+                      break
+                  except Exception:
+                      continue
+          print('جذر الموقع:', root)
+
+          def ensure(path):
+              parts, cur = path.strip('/').split('/'), ''
+              for p in parts:
+                  cur += '/' + p
+                  try:
+                      ftp.cwd(cur)
+                  except Exception:
+                      try:
+                          ftp.mkd(cur)
+                      except Exception:
+                          pass
+                      ftp.cwd(cur)
+
+          base = posixpath.join(root, 'store')
+          sent = 0
+          for dirpath, _dirs, files in os.walk('store'):
+              for f in sorted(files):
+                  if f.startswith('.'):
+                      continue
+                  local = os.path.join(dirpath, f)
+                  rel = os.path.relpath(local, 'store').replace(os.sep, '/')
+                  target_dir = base if '/' not in rel else base + '/' + rel.rsplit('/', 1)[0]
+                  ensure(target_dir)
+                  with open(local, 'rb') as fh:
+                      ftp.storbinary('STOR ' + posixpath.join(base, rel), fh)
+                  sent += 1
+                  print('  رفع:', 'store/' + rel, '(%.1f ك.ب)' % (os.path.getsize(local) / 1024))
+
+          ftp.quit()
+          print('تم رفع %d ملف إلى %s' % (sent, base))
+          PY
+
+      - name: تسجيل نتيجة الرفع
+        if: always()
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import json, time
+          json.dump({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                     'target': 'store/ على الاستضافة'},
+                    open('data/_store_push.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_store_push.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "نتيجة رفع المتجر [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
