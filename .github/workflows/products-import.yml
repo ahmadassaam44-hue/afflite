@@ -45,7 +45,7 @@ jobs:
       - name: قراءة الشيت ورفع المنتجات
         run: |
           python3 - <<'PY'
-          import csv, json, os, re, sys, time, urllib.request, urllib.error
+          import csv, hashlib, json, os, re, sys, time, urllib.request, urllib.error
 
           REF = 'hbhuxhphlpgwqynstytw'
           TOKEN = (os.environ.get('SB_TOKEN') or '').strip()
@@ -138,8 +138,9 @@ jobs:
               k = re.sub(r'\s+', '-', key.strip())[:60]
               if k:
                   return k
-              base = re.sub(r'[^\w\u0600-\u06FF]+', '-', name).strip('-')[:60]
-              return 'sheet#' + (base or 'item')
+              base = re.sub(r'[^\w\u0600-\u06FF]+', '-', name).strip('-')[:50].strip('-')
+              h = hashlib.md5(name.encode('utf-8')).hexdigest()[:6]
+              return (base or 'item') + '-' + h
 
           vals = []
           for idx, row in enumerate(data[1:], start=2):

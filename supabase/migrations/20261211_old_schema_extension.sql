@@ -38,8 +38,9 @@ create index if not exists products_cat_idx    on public.products (category);
 -- ---------------------------------------------------------------------------
 -- 3) دالة: كود إحالة المسوّق الحالي (بيربط auth email بجدول marketers القديم)
 -- ---------------------------------------------------------------------------
+-- security definer: الدالة بتقرا marketers، ولو كانت invoker هيحصل recursion في سياسة marketers
 create or replace function public.my_ref_code()
-returns text language sql stable as $$
+returns text language sql stable security definer set search_path = public as $$
   select m.ref_code
   from public.marketers m
   where lower(m.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
@@ -47,7 +48,7 @@ returns text language sql stable as $$
 $$;
 
 create or replace function public.my_marketer_email()
-returns text language sql stable as $$
+returns text language sql stable security definer set search_path = public as $$
   select lower(m.email)
   from public.marketers m
   where lower(m.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
