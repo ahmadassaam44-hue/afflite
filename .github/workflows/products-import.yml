@@ -1,0 +1,259 @@
+name: استيراد منتجات من شيت إكسل
+
+# بيقرا data/products.xlsx (أو data/products.csv) ويرفع المنتجات على Supabase.
+# مفيش منتجات تلقائية: كل اللي في الشيت بس هو اللي بيتضاف.
+# الصفوف بتتحدث لو نفس «كود المنتج» موجود، وبتتضاف لو جديد.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'تجربة بدون كتابة في قاعدة البيانات'
+        type: boolean
+        default: false
+      file:
+        description: 'مسار الشيت (افتراضي data/products.xlsx)'
+        type: string
+        default: 'data/products.xlsx'
+  push:
+    paths:
+      - '.github/workflows/products-import.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: products-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'products-import')
+    timeout-minutes: 20
+    env:
+      SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+      SHEET: ${{ inputs.file || 'data/products.xlsx' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تجهيز مكتبة إكسل
+        run: pip install --quiet openpyxl
+
+      - name: قراءة الشيت ورفع المنتجات
+        run: |
+          python3 - <<'PY'
+          import csv, json, os, re, sys, time, urllib.request, urllib.error
+
+          REF = 'hbhuxhphlpgwqynstytw'
+          TOKEN = (os.environ.get('SB_TOKEN') or '').strip()
+          DRY = os.environ.get('DRY_RUN') == '1'
+          SHEET = os.environ.get('SHEET') or 'data/products.xlsx'
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                 'file': SHEET, 'dry_run': DRY, 'added': 0, 'updated': 0,
+                 'rejected': [], 'warnings': []}
+
+          def finish(code=0):
+              os.makedirs('data', exist_ok=True)
+              json.dump(out, open('data/_products_import.json', 'w', encoding='utf-8'),
+                        ensure_ascii=False, indent=1)
+              print(json.dumps({k: out[k] for k in ('added', 'updated')}, ensure_ascii=False))
+              if out['rejected']:
+                  print('صفوف مرفوضة:', len(out['rejected']))
+                  for r in out['rejected'][:15]:
+                      print('  -', r)
+              sys.exit(code)
+
+          # ---------- 1) قراءة الشيت ----------
+          rows = []
+          if SHEET.lower().endswith(('.xlsx', '.xlsm')):
+              from openpyxl import load_workbook
+              wb = load_workbook(SHEET, data_only=True)
+              ws = wb['المنتجات'] if 'المنتجات' in wb.sheetnames else wb.worksheets[0]
+              data = [[('' if c is None else str(c).strip()) for c in r] for r in ws.iter_rows(values_only=True)]
+          elif SHEET.lower().endswith('.csv'):
+              with open(SHEET, encoding='utf-8-sig') as fh:
+                  data = [[c.strip() for c in r] for r in csv.reader(fh)]
+          else:
+              out['error'] = 'صيغة الملف مش مدعومة — لازم xlsx أو csv'
+              finish(1)
+
+          data = [r for r in data if any(c for c in r)]
+          if len(data) < 2:
+              out['error'] = 'الشيت فاضي — مفيش صفوف بيانات تحت العناوين'
+              finish(1)
+
+          # ---------- 2) مطابقة أسماء الأعمدة (عربي أو إنجليزي) ----------
+          ALIASES = {
+              'key': ['كود المنتج', 'الكود', 'كود', 'source_key', 'key', 'sku'],
+              'name': ['اسم المنتج', 'الاسم', 'اسم', 'name', 'product', 'product name'],
+              'cat': ['القسم', 'التصنيف', 'قسم', 'category', 'cat'],
+              'price': ['سعر البيع', 'السعر', 'سعر', 'price', 'sale price'],
+              'old_price': ['السعر قبل الخصم', 'السعر القديم', 'سعر قبل الخصم', 'old_price', 'old price', 'compare price'],
+              'stock': ['المخزون', 'الكمية', 'كمية', 'stock', 'qty', 'quantity'],
+              'description': ['الوصف', 'وصف', 'description', 'desc'],
+              'image_url': ['رابط الصورة', 'الصورة', 'صورة', 'image', 'image_url', 'img'],
+              'hot': ['مميز', 'مميز؟', 'hot', 'featured'],
+              'active': ['نشط', 'نشط؟', 'active', 'enabled'],
+          }
+          head = [re.sub(r'\s+', ' ', h).strip() for h in data[0]]
+          col = {}
+          for field, names in ALIASES.items():
+              for i, h in enumerate(head):
+                  if h.lower() in [n.lower() for n in names]:
+                      col[field] = i
+                      break
+          missing = [f for f in ('name', 'cat', 'price') if f not in col]
+          if missing:
+              out['error'] = 'عناوين الأعمدة ناقصة: ' + ', '.join(missing) + ' — استخدم data/products_template.xlsx'
+              out['header_seen'] = head
+              finish(1)
+
+          # ---------- 3) تحقق وتحويل ----------
+          CATS = {'المنزل والمطبخ': 'home', 'منزل': 'home', 'home': 'home',
+                  'إلكترونيات': 'elec', 'الكترونيات': 'elec', 'elec': 'elec',
+                  'الصحة والجمال': 'health', 'صحة': 'health', 'health': 'health',
+                  'أدوات': 'tools', 'ادوات': 'tools', 'tools': 'tools'}
+          LIST_CATS = {'home', 'elec', 'health', 'tools'}
+          YES = {'نعم', 'yes', 'y', '1', 'true', 'صح'}
+          NO = {'لا', 'no', 'n', '0', 'false', 'غلط'}
+
+          def get(row, field, default=''):
+              i = col.get(field)
+              if i is None or i >= len(row):
+                  return default
+              return (row[i] or '').strip()
+
+          def num(v):
+              if v in ('', None):
+                  return None
+              v = str(v).replace(',', '').replace('ج', '').replace('EGP', '').strip()
+              m = re.search(r'-?\d+(\.\d+)?', v)
+              return float(m.group(0)) if m else None
+
+          def code_of(name, key):
+              k = re.sub(r'\s+', '-', key.strip())[:60]
+              if k:
+                  return k
+              base = re.sub(r'[^\w\u0600-\u06FF]+', '-', name).strip('-')[:60]
+              return 'sheet#' + (base or 'item')
+
+          vals = []
+          for idx, row in enumerate(data[1:], start=2):
+              name = get(row, 'name')
+              if not name:
+                  if any((c or '').strip() for c in row):
+                      out['rejected'].append('صف %d: اسم المنتج فاضي' % idx)
+                  continue
+              cat_raw = get(row, 'cat')
+              cat = CATS.get(cat_raw.lower() if cat_raw else '', CATS.get(cat_raw))
+              if cat not in LIST_CATS:
+                  out['rejected'].append('صف %d: قسم غير معروف «%s»' % (idx, cat_raw))
+                  continue
+              price = num(get(row, 'price'))
+              if price is None or price <= 0:
+                  out['rejected'].append('صف %d: سعر غير صحيح «%s»' % (idx, get(row, 'price')))
+                  continue
+              old_price = num(get(row, 'old_price'))
+              stock = num(get(row, 'stock'))
+              hot_raw = get(row, 'hot').lower()
+              act_raw = get(row, 'active').lower()
+              hot = hot_raw in YES
+              active = False if act_raw in NO else True
+              key = code_of(name, get(row, 'key'))
+
+              def s(v, n):
+                  return "'" + str(v).replace("'", "''")[:n] + "'"
+
+              vals.append((key, "(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)" % (
+                  s(key, 80), s(name, 180), s(cat, 10), '%.2f' % price,
+                  ('%.2f' % old_price) if old_price else 'null',
+                  str(int(stock)) if stock is not None else '0',
+                  s(get(row, 'description'), 900) if get(row, 'description') else 'null',
+                  s(get(row, 'image_url'), 400) if get(row, 'image_url') else 'null',
+                  'true' if hot else 'false', 'true' if active else 'false')))
+
+          if not vals:
+              out['error'] = 'مفيش صفوف صالحة — راجع التقرير'
+              finish(1)
+
+          out['rows_read'] = len(data) - 1
+          out['rows_valid'] = len(vals)
+
+          # ---------- 4) كتابة في Supabase ----------
+          if not TOKEN:
+              out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود في الأسرار — الشيت اتقرا بس مفيش رفع'
+              finish(1)
+
+          def run_sql(sql, label):
+              req = urllib.request.Request(
+                  'https://api.supabase.com/v1/projects/%s/database/query' % REF,
+                  data=json.dumps({'query': sql}).encode(),
+                  headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'},
+                  method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=180) as r:
+                      return True, r.read().decode()[:300]
+              except urllib.error.HTTPError as e:
+                  return False, e.read().decode()[:500]
+              except Exception as e:
+                  return False, str(e)[:300]
+
+          keys = [v[0] for v in vals]
+          existing = 0
+          for i in range(0, len(keys), 300):
+              part = keys[i:i + 300]
+              ok, body = run_sql(
+                  'select count(*)::int as n from public.products where source_key in (%s);'
+                  % ','.join("'" + k.replace("'", "''") + "'" for k in part), 'lookup_%d' % i)
+              if not ok:
+                  out['error'] = 'قراءة المنتجات الموجودة فشلت: ' + body
+                  finish(1)
+              m = re.search(r'\d+', body or '')
+              existing += int(m.group(0)) if m else 0
+          out['added'] = max(0, len(keys) - existing)
+          out['updated'] = len(keys) - out['added']
+
+          if DRY:
+              out['note'] = 'تجربة (dry run) — مفيش كتابة فعلية'
+              finish(0)
+
+          SQL_HEAD = ("insert into public.products "
+                      "(source_key,name,cat,price,old_price,stock,description,image_url,hot,active) values ")
+          SQL_TAIL = (" on conflict (source_key) do update set name=excluded.name, cat=excluded.cat, "
+                      "price=excluded.price, old_price=excluded.old_price, stock=excluded.stock, "
+                      "description=excluded.description, image_url=excluded.image_url, "
+                      "hot=excluded.hot, active=excluded.active;")
+
+          done, failed = 0, []
+          for i in range(0, len(vals), 200):
+              chunk = [v[1] for v in vals[i:i + 200]]
+              ok, body = run_sql(SQL_HEAD + ','.join(chunk) + SQL_TAIL, 'upsert_%d' % i)
+              if ok:
+                  done += len(chunk)
+              else:
+                  failed.append({'at': i, 'error': body})
+          out['written'] = done
+          if failed:
+              out['errors'] = failed[:5]
+              out['error'] = 'بعض الصفوف فشلت — راجع errors'
+
+          run_sql('select count(*) as total from public.products;', 'verify')
+          finish(0 if not failed else 1)
+
+          PY
+
+      - name: حفظ تقرير الاستيراد
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_products_import.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "تقرير استيراد المنتجات [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done

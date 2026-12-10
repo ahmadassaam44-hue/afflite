@@ -7,9 +7,11 @@
   var NAV = [
     { href: 'index.html', label: 'الرئيسية' },
     { href: 'services.html', label: 'سوق الخدمات' },
+    { href: 'products.html', label: 'المنتجات', optional: true },
     { href: 'order.html', label: 'اطلب خدمة' },
     { href: 'marketer.html', label: 'لوحة المسوّق' }
   ];
+  var productsCount = null;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
@@ -61,7 +63,7 @@
     var here = (location.pathname.split('/').pop() || 'index.html');
     var nav = $('#mainNav');
     if (nav) {
-      nav.innerHTML = NAV.map(function (n) {
+      nav.innerHTML = NAV.filter(function (n) { return !n.optional || productsCount > 0; }).map(function (n) {
         var active = n.href === here ? ' active' : '';
         return '<a class="navlink' + active + '" href="' + n.href + '">' + n.label + '</a>';
       }).join('');
@@ -92,6 +94,14 @@
       window.SB.banner();
       document.body.setAttribute('data-mode', window.SB.mode);
       paintActions();
+      return window.SB.countProducts();
+    }).then(function (n) {
+      productsCount = n || 0;
+      if (productsCount > 0 && nav && !nav.querySelector('a[href="products.html"]')) {
+        nav.innerHTML = NAV.filter(function (m) { return !m.optional || productsCount > 0; }).map(function (m) {
+          return '<a class="navlink' + (m.href === here ? ' active' : '') + '" href="' + m.href + '">' + m.label + '</a>';
+        }).join('');
+      }
     });
   }
 
@@ -234,6 +244,90 @@
     return s;
   }
 
+  /* ---------------- صفحة المنتجات ---------------- */
+  function productCard(p) {
+    var href = 'order.html?prod=' + encodeURIComponent(p.source_key || p.id) +
+      '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
+    var img = p.image_url
+      ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+      : '<span class="p-ph">🛍️</span>';
+    var old = p.old_price && Number(p.old_price) > Number(p.price)
+      ? '<s>' + window.SB.money(p.old_price) + '</s> ' : '';
+    var stock = Number(p.stock) > 0
+      ? '<span class="p-stock ok">متاح ' + Number(p.stock).toLocaleString('ar-EG') + ' قطعة</span>'
+      : '<span class="p-stock out">خلص من المخزن</span>';
+    return '<article class="p-card">' +
+      '<div class="p-img">' + img + '</div>' +
+      '<div class="p-body">' +
+        '<span class="p-cat">' + esc(window.SB.CAT_AR[p.cat] || 'منتجات') + '</span>' +
+        '<h3 title="' + esc(p.name) + '">' + esc(p.name) + '</h3>' +
+        '<p class="p-desc">' + esc((p.description || '').slice(0, 90)) + '</p>' +
+        stock +
+        '<div class="p-foot"><span class="p-price">' + old + window.SB.money(p.price) + '</span>' +
+          '<a class="btn btn-cta btn-sm" href="' + href + '">اطلب</a></div>' +
+      '</div></article>';
+  }
+
+  function pageProducts() {
+    var per = 24, offset = 0, total = 0, loading = false;
+    var state = { q: qs('q'), cat: qs('cat') };
+    var CATS = [['', 'كل الأقسام'], ['home', 'المنزل والمطبخ'], ['elec', 'إلكترونيات'],
+      ['health', 'الصحة والجمال'], ['tools', 'أدوات']];
+
+    var chips = $('#catChips');
+    if (chips) {
+      chips.innerHTML = CATS.map(function (c) {
+        return '<button class="chip' + (c[0] === state.cat ? ' active' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>';
+      }).join('');
+      chips.onclick = function (e) {
+        var b = e.target.closest('[data-cat]');
+        if (!b) return;
+        state.cat = b.getAttribute('data-cat');
+        $$('.chip', chips).forEach(function (c) { c.classList.toggle('active', c === b); });
+        reload();
+      };
+    }
+    var form = $('#prodSearch');
+    if (form) form.onsubmit = function (e) {
+      e.preventDefault();
+      state.q = ($('#qInput').value || '').trim();
+      reload();
+    };
+    var more = $('#moreBtn');
+    if (more) more.onclick = function () { load(false); };
+
+    function reload() { offset = 0; load(true); }
+
+    function load(reset) {
+      if (loading) return;
+      loading = true;
+      window.SB.listProducts({ q: state.q, cat: state.cat, limit: per, offset: offset })
+        .then(function (r) {
+          total = r.total;
+          var grid = $('#prodGrid');
+          if (reset) grid.innerHTML = '';
+          if (!r.rows.length && reset) {
+            grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+              (total === 0 && !state.q && !state.cat
+                ? 'المنتجات لسه مش مضافة — بتتضاف يدوي من لوحة Supabase أو من شيت إكسل (شوف data/products_template.xlsx).'
+                : 'مفيش منتجات مطابقة للبحث ده.') + '</div>';
+          } else {
+            grid.insertAdjacentHTML('beforeend', r.rows.map(productCard).join(''));
+          }
+          offset += r.rows.length;
+          var cl = $('#countLine');
+          if (cl) cl.textContent = total ? 'بنعرض ' + Math.min(offset, total).toLocaleString('ar-EG') +
+            ' من ' + total.toLocaleString('ar-EG') + ' منتج' : '';
+          if (more) more.style.display = offset >= total || !r.rows.length ? 'none' : 'inline-flex';
+        })
+        .catch(function (e) {
+          $('#prodGrid').innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+        })
+        .then(function () { loading = false; });
+    }
+    load(true);
+  }
+
   /* ---------------- صفحة الطلب ---------------- */
   var GOVS = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الدقهلية', 'الشرقية', 'المنوفية',
     'الغربية', 'البحيرة', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء',
@@ -241,7 +335,7 @@
     'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
 
   function pageOrder() {
-    var name = qs('name'), price = Number(qs('price')) || 0, key = qs('svc');
+    var name = qs('name'), price = Number(qs('price')) || 0, key = qs('svc') || qs('prod');
     if ($('#oService')) $('#oService').value = name;
     if ($('#oSvcKey')) $('#oSvcKey').value = key;
     var govSel = $('#oGov');
@@ -449,6 +543,7 @@
     var page = document.body.getAttribute('data-page');
     if (page === 'home') pageHome();
     else if (page === 'services') pageServices();
+    else if (page === 'products') pageProducts();
     else if (page === 'order') pageOrder();
     else if (page === 'marketer') pageMarketer();
     else if (page === 'login') pageLogin();

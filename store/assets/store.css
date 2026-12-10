@@ -244,3 +244,29 @@ header.site{position:sticky; top:0; z-index:60}
   background:rgba(255,255,255,.14); color:#fff; padding:.35rem .6rem; border-radius:999px;
   max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
+
+/* ---------- كروت المنتجات (بتظهر بس لما تحط منتجات) ---------- */
+.prod-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.9rem; margin:1rem 0}
+.p-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow-sm);
+  transition:box-shadow .15s, border-color .15s, transform .15s;
+}
+.p-card:hover{box-shadow:var(--shadow); border-color:#c3ccd2; transform:translateY(-2px)}
+.p-img{
+  height:170px; background:#f7f8f8; display:grid; place-items:center; overflow:hidden;
+  border-bottom:1px solid var(--line-soft);
+}
+.p-img img{width:100%; height:100%; object-fit:cover}
+.p-ph{font-size:2rem; opacity:.35}
+.p-body{padding:.8rem .9rem .9rem; display:flex; flex-direction:column; gap:.35rem; flex:1}
+.p-cat{font-size:.74rem; font-weight:900; color:var(--brand-2); background:var(--brand-soft); padding:.14rem .55rem; border-radius:999px; width:max-content}
+.p-card h3{font-size:.95rem; font-weight:800; margin:.1rem 0 0; line-height:1.7; font-family:var(--font);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:3.2em}
+.p-desc{margin:0; color:var(--muted); font-size:.82rem; line-height:1.7}
+.p-stock{font-size:.78rem; font-weight:800}
+.p-stock.ok{color:var(--ok)}
+.p-stock.out{color:var(--danger)}
+.p-foot{display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:auto; padding-top:.55rem; border-top:1px dashed var(--line-soft)}
+.p-price{font-family:var(--font-head); font-weight:900; font-size:1.1rem}
+.p-price s{color:var(--faint); font-size:.82rem; font-weight:600; margin-inline-end:.3rem}

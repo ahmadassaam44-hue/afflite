@@ -153,6 +153,41 @@
     });
   }
 
+  /* ---------------- المنتجات (بتتضاف يدوي أو من شيت إكسل) ---------------- */
+  var CAT_AR = { home: 'المنزل والمطبخ', elec: 'إلكترونيات', health: 'الصحة والجمال', tools: 'أدوات' };
+
+  function countProducts() {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return 0;
+      return fetch(CONFIG.url + '/rest/v1/products?select=id&active=eq.true&limit=1', {
+        headers: headers({ Prefer: 'count=exact', Range: '0-0' })
+      }).then(function (r) {
+        var cr = r.headers.get('content-range') || '';
+        return parseInt((cr.split('/')[1] || '0'), 10) || 0;
+      }).catch(function () { return 0; });
+    });
+  }
+
+  function listProducts(o) {
+    o = o || {};
+    var limit = o.limit || 24, offset = o.offset || 0;
+    return ping().then(function (mode) {
+      if (mode === 'demo') return { rows: [], total: 0, demo: true };
+      var qs = ['select=id,source_key,name,cat,price,old_price,stock,image_url,description,hot',
+        'active=eq.true', 'order=hot.desc,id.desc'];
+      if (o.cat) qs.push('cat=eq.' + encodeURIComponent(o.cat));
+      if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
+      return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
+        headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        var cr = r.headers.get('content-range') || '';
+        var total = parseInt((cr.split('/')[1] || '0'), 10) || 0;
+        return r.json().then(function (rows) { return { rows: rows, total: total, demo: false }; });
+      });
+    });
+  }
+
   /* ---------------- الأوردرات ---------------- */
   function createOrder(o) {
     var s = getSession();
@@ -311,6 +346,9 @@
     signUp: signUp,
     signOut: signOut,
     listServices: listServices,
+    listProducts: listProducts,
+    countProducts: countProducts,
+    CAT_AR: CAT_AR,
     plats: plats,
     createOrder: createOrder,
     myOrders: myOrders,

@@ -1,6 +1,7 @@
-name: تهيئة Supabase (جداول + منتجات + خدمات)
+name: تهيئة Supabase (جداول + خدمات)
 
-# بيشغّل ملف الترحيل على مشروع Supabase ويملا جدول المنتجات من آخر قراءة ستوك.
+# بيشغّل ملف الترحيل على مشروع Supabase ويملا جدول الخدمات من data.js.
+# المنتجات مش بتتملا تلقائيًا — بتتضاف يدوي أو من شيت إكسل (workflow: products-import).
 on:
   workflow_dispatch:
   push:
@@ -30,7 +31,7 @@ jobs:
           console.log('خدمات:',rows.length);
           "
 
-      - name: تشغيل الترحيل + ملء المنتجات
+      - name: تشغيل الترحيل + ملء الخدمات
         env:
           SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
@@ -63,6 +64,9 @@ jobs:
                   print(label, '-> فشل:', str(e)[:200])
                   return False
 
+          def q(v):
+              return 'null' if v in (None, '') else str(float(v))
+
           if not TOKEN:
               out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود في الأسرار'
               print(out['error'])
@@ -70,47 +74,6 @@ jobs:
               sql = open('supabase/migrations/20261210_storefront.sql', encoding='utf-8').read()
               ok = run_sql(sql, 'migration')
               if ok:
-                  rows = json.load(open('data/stock_now.json', encoding='utf-8')).get('rows') or []
-                  CAT = [('الكترون|موبايل|كاميرا|شاش|لمب|كشاف|سماع|باور|شاحن|USB|LED', 'elec'),
-                         ('تجميل|شعر|بشرة|عطر|مكياج|صحة|مساج|رياض|ضغط|رجيم', 'health'),
-                         ('ادوات|عدة|مفك|مثقاب|منشار|مفتاح|شنيور|سباك', 'tools')]
-                  def cat_of(name, cat):
-                      s = (name or '') + ' ' + (cat or '')
-                      for pat, code in CAT:
-                          if re.search(pat, s):
-                              return code
-                      return 'home'
-
-                  def q(v):
-                      return 'null' if v is None else str(float(v))
-
-                  vals, seen = [], set()
-                  for r in rows:
-                      key = '%s#%s' % (r.get('plat'), r.get('id'))
-                      if key in seen or not r.get('name'):
-                          continue
-                      seen.add(key)
-                      price = r.get('price')
-                      if not price or float(price) <= 0:
-                          continue
-                      name = str(r['name']).replace("'", "''")[:180]
-                      vals.append("('%s','%s','%s',%s,%s,%s,'%s',true)" % (
-                          key.replace("'", "''"), name, cat_of(r.get('name'), r.get('category')),
-                          q(price), int(r.get('qty') or 0),
-                          int(r.get('qty') or 0), r.get('plat') or ''))
-
-                  total = 0
-                  for i in range(0, len(vals), 300):
-                      chunk = vals[i:i + 300]
-                      s = ("insert into public.products (source_key,name,cat,price,stock,sold,platform,active) values "
-                           + ",".join(chunk) +
-                           " on conflict (source_key) do update set name=excluded.name, cat=excluded.cat, "
-                           "price=excluded.price, stock=excluded.stock, platform=excluded.platform, active=true;")
-                      if run_sql(s, 'seed_%d' % i):
-                          total += len(chunk)
-                  out['seeded'] = total
-                  print('اتملّى:', total, 'منتج')
-
                   # ---- الخدمات الرقمية من data.js ----
                   svc_path = 'data/_services.json'
                   if os.path.exists(svc_path):
