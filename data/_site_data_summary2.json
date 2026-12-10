@@ -1,0 +1,84 @@
+{
+ "at": "2026-12-10T22:05:22Z",
+ "assets/data.js": {
+  "size": 8130650,
+  "base64_img_bytes": 7949673,
+  "products": 9,
+  "ids_min": 1,
+  "ids_max": 4,
+  "price_min": null,
+  "price_max": null,
+  "price_sum": null,
+  "stock_sum": null,
+  "sold_sum": null,
+  "cats": {
+   "؟": 9
+  },
+  "sample": [
+   {
+    "id": "1",
+    "name": "أحمد محمد",
+    "price": null,
+    "cat": null,
+    "stock": null,
+    "sold": null
+   },
+   {
+    "id": "2",
+    "name": "سارة محمود",
+    "price": null,
+    "cat": null,
+    "stock": null,
+    "sold": null
+   },
+   {
+    "id": "3",
+    "name": "كريم علي",
+    "price": null,
+    "cat": null,
+    "stock": null,
+    "sold": null
+   },
+   {
+    "id": "4",
+    "name": "منى حسن",
+    "price": null,
+    "cat": null,
+    "stock": null,
+    "sold": null
+   },
+   {
+    "id": "1",
+    "name": null,
+    "price": null,
+    "cat": null,
+    "stock": null,
+    "sold": null
+   },
+   {
+    "id": "2",
+    "name": null,
+    "price": null,
+    "cat": null,
+    "stock": null,
+    "sold": null
+   }
+  ],
+  "names_hash": "4f551e1d19f1893c"
+ },
+ "assets/app.js": {
+  "size": 339138,
+  "base64_img_bytes": 0,
+  "products": 0,
+  "ids_min": null,
+  "ids_max": null,
+  "price_min": null,
+  "price_max": null,
+  "price_sum": null,
+  "stock_sum": null,
+  "sold_sum": null,
+  "cats": {},
+  "sample": [],
+  "names_hash": "e3b0c44298fc1c14"
+ }
+}
