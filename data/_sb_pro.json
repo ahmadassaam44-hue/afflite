@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:49:50Z",
+ "at": "2026-12-11T15:45:34Z",
  "orders_cols": [
   "id",
   "user_email",
@@ -27,7 +27,11 @@
   "user_name",
   "rating",
   "comment",
-  "created_at"
+  "created_at",
+  "stars",
+  "body",
+  "author",
+  "photos"
  ],
  "products_cols": [
   "uid",
