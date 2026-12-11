@@ -1,41 +1,511 @@
 {
- "at": "2026-12-11T00:51:02Z",
- "n_orders": 5,
+ "at": "2026-12-11T00:52:05Z",
+ "n_orders": 199,
  "status_all": {
-  "unknown": 5
+  "delivered": 46,
+  "cancelled": 96,
+  "returned": 46,
+  "no_answer": 8,
+  "pending": 3
  },
  "platforms": {
-  "غير معروف": {
+  "shopmart": {
+   "orders": 18,
+   "qty": 19,
+   "delivered": 8,
+   "delivered_qty": 8,
+   "revenue": 7935.0,
+   "delivered_rev": 3390.0,
+   "dead": 9,
+   "status": {
+    "delivered": 8,
+    "cancelled": 7,
+    "returned": 2,
+    "no_answer": 1
+   }
+  },
+  "timehand": {
    "orders": 5,
    "qty": 5,
+   "delivered": 1,
+   "delivered_qty": 1,
+   "revenue": 2395.0,
+   "delivered_rev": 510.0,
+   "dead": 4,
+   "status": {
+    "delivered": 1,
+    "cancelled": 4
+   }
+  },
+  "manual": {
+   "orders": 53,
+   "qty": 65,
+   "delivered": 6,
+   "delivered_qty": 6,
+   "revenue": 56420.0,
+   "delivered_rev": 5450.0,
+   "dead": 44,
+   "status": {
+    "cancelled": 25,
+    "delivered": 6,
+    "returned": 19,
+    "pending": 3
+   }
+  },
+  "cezma": {
+   "orders": 1,
+   "qty": 1,
    "delivered": 0,
    "delivered_qty": 0,
-   "revenue": 0.0,
+   "revenue": 1000.0,
    "delivered_rev": 0.0,
-   "dead": 0,
+   "dead": 1,
    "status": {
-    "unknown": 5
+    "returned": 1
+   }
+  },
+  "safqa": {
+   "orders": 113,
+   "qty": 116,
+   "delivered": 30,
+   "delivered_qty": 31,
+   "revenue": 148545.0,
+   "delivered_rev": 38465.0,
+   "dead": 77,
+   "status": {
+    "no_answer": 6,
+    "cancelled": 55,
+    "returned": 22,
+    "delivered": 30
+   }
+  },
+  "angazny": {
+   "orders": 7,
+   "qty": 9,
+   "delivered": 1,
+   "delivered_qty": 1,
+   "revenue": 3880.0,
+   "delivered_rev": 400.0,
+   "dead": 5,
+   "status": {
+    "returned": 2,
+    "cancelled": 3,
+    "delivered": 1,
+    "no_answer": 1
+   }
+  },
+  "vendoor": {
+   "orders": 2,
+   "qty": 2,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 780.0,
+   "delivered_rev": 0.0,
+   "dead": 2,
+   "status": {
+    "cancelled": 2
    }
   }
  },
  "rows": [
   {
-   "plat": "غير معروف",
-   "name": "بدون اسم",
+   "plat": "safqa",
+   "name": "flip | nokia 2720 موبايل",
+   "orders": 97,
+   "qty": 99,
+   "delivered": 26,
+   "delivered_qty": 26,
+   "revenue": 142475.0,
+   "delivered_rev": 36790.0,
+   "dead": 65,
+   "status": {
+    "no_answer": 6,
+    "cancelled": 52,
+    "returned": 13,
+    "delivered": 26
+   },
+   "first": "2026-11-04",
+   "last": "2026-11-18",
+   "cities": {
+    "القاهرة": 18,
+    "الأسكندرية": 11,
+    "الجيزة": 7,
+    "أسيوط": 6,
+    "البحر الأحمر": 6
+   }
+  },
+  {
+   "plat": "manual",
+   "name": "كاميرا A9 mini أفضل وأصغر كاميرا مراقبة",
+   "orders": 53,
+   "qty": 65,
+   "delivered": 6,
+   "delivered_qty": 6,
+   "revenue": 56420.0,
+   "delivered_rev": 5450.0,
+   "dead": 44,
+   "status": {
+    "cancelled": 25,
+    "delivered": 6,
+    "returned": 19,
+    "pending": 3
+   },
+   "first": "2026-10-20",
+   "last": "2026-12-04",
+   "cities": {
+    "القاهرة": 13,
+    "الجيزة": 9,
+    "البحيرة": 5,
+    "الوادي الجديد": 4,
+    "الإسكندرية": 3
+   }
+  },
+  {
+   "plat": "shopmart",
+   "name": "ماكينة صنع الفشار الكهربائية",
+   "orders": 12,
+   "qty": 13,
+   "delivered": 5,
+   "delivered_qty": 5,
+   "revenue": 5985.0,
+   "delivered_rev": 2340.0,
+   "dead": 6,
+   "status": {
+    "delivered": 5,
+    "cancelled": 5,
+    "returned": 1,
+    "no_answer": 1
+   },
+   "first": "2026-10-16",
+   "last": "2026-11-07",
+   "cities": {
+    "الجيزة": 3,
+    "الشرقية": 3,
+    "سوهاج": 1,
+    "القاهرة": 1,
+    "بني سويف": 1
+   }
+  },
+  {
+   "plat": "safqa",
+   "name": "مجموعة أربطة المقاومة الرياضية",
+   "orders": 12,
+   "qty": 12,
+   "delivered": 3,
+   "delivered_qty": 3,
+   "revenue": 4245.0,
+   "delivered_rev": 1050.0,
+   "dead": 9,
+   "status": {
+    "returned": 8,
+    "delivered": 3,
+    "cancelled": 1
+   },
+   "first": "2026-11-09",
+   "last": "2026-11-22",
+   "cities": {
+    "الجيزة": 2,
+    "المنيا": 2,
+    "القاهرة": 2,
+    "المنوفية": 1,
+    "بني سويف": 1
+   }
+  },
+  {
+   "plat": "shopmart",
+   "name": "مضخة ثدي كهربائية محمولة وقابلة للارتداء",
    "orders": 5,
    "qty": 5,
+   "delivered": 3,
+   "delivered_qty": 3,
+   "revenue": 1750.0,
+   "delivered_rev": 1050.0,
+   "dead": 2,
+   "status": {
+    "returned": 1,
+    "delivered": 3,
+    "cancelled": 1
+   },
+   "first": "2026-11-08",
+   "last": "2026-11-10",
+   "cities": {
+    "الغربية": 1,
+    "سوهاج": 1,
+    "بني سويف": 1,
+    "البحيرة": 1,
+    "الجيزة": 1
+   }
+  },
+  {
+   "plat": "safqa",
+   "name": "كرسي الصلاة الشرعي",
+   "orders": 1,
+   "qty": 2,
+   "delivered": 1,
+   "delivered_qty": 2,
+   "revenue": 625.0,
+   "delivered_rev": 625.0,
+   "dead": 0,
+   "status": {
+    "delivered": 1
+   },
+   "first": "2026-11-08",
+   "last": "2026-11-08",
+   "cities": {
+    "الدقهلية": 1
+   }
+  },
+  {
+   "plat": "angazny",
+   "name": "كرسي السجود",
+   "orders": 6,
+   "qty": 8,
+   "delivered": 1,
+   "delivered_qty": 1,
+   "revenue": 3000.0,
+   "delivered_rev": 400.0,
+   "dead": 5,
+   "status": {
+    "returned": 2,
+    "cancelled": 3,
+    "delivered": 1
+   },
+   "first": "2026-11-07",
+   "last": "2026-11-08",
+   "cities": {
+    "القاهرة": 2,
+    "الجيزة": 1,
+    "أسيوط": 1,
+    "القليوبية": 1,
+    "الشرقية": 1
+   }
+  },
+  {
+   "plat": "timehand",
+   "name": "ترتان الأصيل",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 1,
+   "delivered_qty": 1,
+   "revenue": 510.0,
+   "delivered_rev": 510.0,
+   "dead": 0,
+   "status": {
+    "delivered": 1
+   },
+   "first": "2026-10-17",
+   "last": "2026-10-17",
+   "cities": {
+    "القليوبية": 1
+   }
+  },
+  {
+   "plat": "timehand",
+   "name": "تيشيرت نص سوسته شتوي",
+   "orders": 2,
+   "qty": 2,
    "delivered": 0,
    "delivered_qty": 0,
-   "revenue": 0.0,
+   "revenue": 900.0,
+   "delivered_rev": 0.0,
+   "dead": 2,
+   "status": {
+    "cancelled": 2
+   },
+   "first": "2026-11-13",
+   "last": "2026-11-14",
+   "cities": {
+    "الجيزة": 2
+   }
+  },
+  {
+   "plat": "cezma",
+   "name": "كاميرا مراقبه داخلى بصوت unv",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 1000.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "returned": 1
+   },
+   "first": "2026-10-24",
+   "last": "2026-10-24",
+   "cities": {
+    "القاهرة": 1
+   }
+  },
+  {
+   "plat": "angazny",
+   "name": "كاميرا لمبة",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 880.0,
    "delivered_rev": 0.0,
    "dead": 0,
    "status": {
-    "unknown": 5
+    "no_answer": 1
    },
-   "first": null,
-   "last": null,
+   "first": "2026-11-12",
+   "last": "2026-11-12",
    "cities": {
-    "": 5
+    "الشرقية": 1
+   }
+  },
+  {
+   "plat": "timehand",
+   "name": "ترنج Limted edition",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 635.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-11-04",
+   "last": "2026-11-04",
+   "cities": {
+    "أسوان": 1
+   }
+  },
+  {
+   "plat": "vendoor",
+   "name": "بيجامة حريمي ستان مستورد 5 قطع",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 500.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-11-28",
+   "last": "2026-11-28",
+   "cities": {
+    "الجيزة": 1
+   }
+  },
+  {
+   "plat": "safqa",
+   "name": "شفاط ومضخة لبن يدوي",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 430.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-11-18",
+   "last": "2026-11-18",
+   "cities": {
+    "الفيوم": 1
+   }
+  },
+  {
+   "plat": "safqa",
+   "name": "شنطة crossbody ضد السرقة",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 400.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-11-12",
+   "last": "2026-11-12",
+   "cities": {
+    "الجيزة": 1
+   }
+  },
+  {
+   "plat": "safqa",
+   "name": "حزام الحمل الطبي",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 370.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "returned": 1
+   },
+   "first": "2026-11-07",
+   "last": "2026-11-07",
+   "cities": {
+    "القليوبية": 1
+   }
+  },
+  {
+   "plat": "timehand",
+   "name": "جاكت adidas ووتربروف",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 350.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-10-22",
+   "last": "2026-10-22",
+   "cities": {
+    "بني سويف": 1
+   }
+  },
+  {
+   "plat": "vendoor",
+   "name": "women lace pajama set",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 280.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-11-28",
+   "last": "2026-11-28",
+   "cities": {
+    "الجيزة": 1
+   }
+  },
+  {
+   "plat": "shopmart",
+   "name": "أداة تقوية قبضة اليد والساعد القابلة للتعديل مع عداد ميكانيكي",
+   "orders": 1,
+   "qty": 1,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 200.0,
+   "delivered_rev": 0.0,
+   "dead": 1,
+   "status": {
+    "cancelled": 1
+   },
+   "first": "2026-11-11",
+   "last": "2026-11-11",
+   "cities": {
+    "الفيوم": 1
    }
   }
  ]
