@@ -32,9 +32,7 @@ jobs:
           import json, os, time, urllib.request, urllib.error
           REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
           API='https://api.supabase.com/v1/projects/%s/database/query' % REF
-          ANON=('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhiaHV4aHBocGd3'
-                'cXluc3R5dHciLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc3Njg5MDc1MCwiZXhwIjoyMDkyNDY2NzUwfQ.'
-                'THAVZoJvoZYAqDUFCk3JCuRXq2-gPa0gvtRbzrZHkqg')
+          ANON=json.load(open('data/_anon_key.json',encoding='utf-8'))['anon']
           BASE='https://%s.supabase.co/rest/v1' % REF
           out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
 
@@ -134,6 +132,35 @@ jobs:
           json.dump(res,open('data/_store_upload.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           PY
 
+      - name: مطابقة الملفات على السيرفر
+        if: always()
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, json, time
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'files':{}}
+          try:
+              ftp=ftplib.FTP(os.environ['FTP_HOST'],timeout=120)
+              ftp.login(os.environ['FTP_USER'],os.environ['FTP_PASS'])
+              base='/egytvpro.ct.ws/htdocs/store'
+              for rel in ['index.html','products.html','services.html','assets/sb.js','assets/store.js','assets/store.css']:
+                  local=os.path.join('store',rel)
+                  lsize=os.path.getsize(local) if os.path.exists(local) else None
+                  try:
+                      rsize=ftp.size(base+'/'+rel)
+                  except Exception as e:
+                      rsize='ERR '+str(e)[:60]
+                  res['files'][rel]={'local':lsize,'remote':rsize,'match':lsize==rsize}
+              ftp.quit()
+          except Exception as e:
+              res['error']=str(e)[:200]
+          json.dump(res,open('data/_store_files.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(res,ensure_ascii=False)[:800])
+          PY
+
       - name: تجربة الموقع من النت
         if: always()
         run: |
@@ -160,7 +187,7 @@ jobs:
         if: always()
         run: |
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/_store_live.json data/_store_upload.json data/_store_probe.json || true
+          git add data/_store_live.json data/_store_upload.json data/_store_probe.json data/_store_files.json || true
           git diff --cached --quiet && exit 0
           git commit -m "نشر المتجر + نتيجة الفحص [skip ci]"
           for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
