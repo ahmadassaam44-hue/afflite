@@ -98,8 +98,7 @@
           '<div><h4>للمسوّقين</h4>' +
             '<a href="affiliate.html">برنامج المسوّقين</a>' +
             '<a href="register.html">حساب مسوّق جديد</a>' +
-            '<a href="marketer.html">لوحة المسوّق</a>' +
-            '<a href="order.html">اطلب منتج</a></div>' +
+            '<a href="terms.html">شروط العمولة</a></div>' +
           '<div><h4>السياسات</h4>' +
             '<a href="returns.html">الاستبدال والاسترجاع</a>' +
             '<a href="terms.html">سياسة الاستخدام</a>' +
