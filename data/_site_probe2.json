@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T13:54:32.525Z",
+ "at": "2026-12-11T13:59:10.989Z",
  "results": [
   {
    "url": "https://egytvpro.ct.ws/",
@@ -9,6 +9,8 @@
    "cookie_len": 39,
    "bypassed": true,
    "status": 200,
+   "cache_control": "no-store, no-cache, must-revalidate, max-age=0",
+   "content_type": "text/html; charset=UTF-8",
    "bytes": 5441,
    "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
    "markers": {
@@ -33,6 +35,8 @@
    "cookie_len": 39,
    "bypassed": true,
    "status": 200,
+   "cache_control": "no-store, no-cache, must-revalidate, max-age=0",
+   "content_type": "text/html; charset=UTF-8",
    "bytes": 5441,
    "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
    "markers": {
@@ -50,13 +54,19 @@
    "h1": "منتجات بتتباع فعلاً… بسعر واضح وطلب في دقيقة"
   },
   {
-   "url": "https://egytvpro.ct.ws/store/",
+   "url": "https://www.egytvpro.ct.ws/",
+   "error": "TypeError: fetch failed"
+  },
+  {
+   "url": "https://egytvpro.ct.ws/?v=1",
    "first_status": 200,
-   "first_bytes": 847,
+   "first_bytes": 845,
    "challenge": true,
    "cookie_len": 39,
    "bypassed": true,
    "status": 200,
+   "cache_control": "no-store, no-cache, must-revalidate, max-age=0",
+   "content_type": "text/html; charset=UTF-8",
    "bytes": 5441,
    "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
    "markers": {
@@ -72,54 +82,6 @@
    "has_theme": true,
    "has_sections": true,
    "h1": "منتجات بتتباع فعلاً… بسعر واضح وطلب في دقيقة"
-  },
-  {
-   "url": "https://egytvpro.ct.ws/login.html",
-   "first_status": 200,
-   "first_bytes": 851,
-   "challenge": true,
-   "cookie_len": 39,
-   "bypassed": true,
-   "status": 200,
-   "bytes": 3901,
-   "title": "تسجيل الدخول | Daily Store — ديلي ستور",
-   "markers": {
-    "new_home": true,
-    "new_link_product": false,
-    "old_services": false,
-    "old_product_pages": false,
-    "store_link": false
-   },
-   "snippet": "<!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" /> <meta name=\"theme-color\" content=\"#131921\" /> <meta name=\"description\" content=\"تسجيل الدخول — الدخول على حساب المسوّق ولوحة المتابعة.",
-   "md5": "0462a9c8d5442f7ad9c96f5077128c57",
-   "bytes2": 3901,
-   "has_theme": true,
-   "has_sections": false,
-   "h1": null
-  },
-  {
-   "url": "https://egytvpro.ct.ws/forgot.html",
-   "first_status": 200,
-   "first_bytes": 852,
-   "challenge": true,
-   "cookie_len": 39,
-   "bypassed": true,
-   "status": 200,
-   "bytes": 3110,
-   "title": "نسيت كلمة السر | Daily Store — ديلي ستور",
-   "markers": {
-    "new_home": true,
-    "new_link_product": false,
-    "old_services": false,
-    "old_product_pages": false,
-    "store_link": false
-   },
-   "snippet": "<!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" /> <meta name=\"theme-color\" content=\"#131921\" /> <meta name=\"description\" content=\"نسيت كلمة السر — بنبعتلك كود من 6 أرقام على إيميلك تغي",
-   "md5": "8735d102dbc1464f216b00d5337e3515",
-   "bytes2": 3110,
-   "has_theme": true,
-   "has_sections": false,
-   "h1": null
   }
  ]
 }
