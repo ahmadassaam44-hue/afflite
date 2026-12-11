@@ -237,20 +237,26 @@ class CookieLoader extends ResourceLoader {
     dom6.window.close();
   } catch (e) { out.order_form = { error: String(e).slice(0, 140) }; }
 
-  /* ملفات التثبيت على السيرفر: الأيقونة (بتتحمّل) + manifest/sw (بيتحمي ورا aes.js) */
+  /* ملفات التثبيت (PWA) بعد تخطي حماية الاستضافة بالكوكي اللي اتحل */
   try {
-    const B = 'https://egytvpro.ct.ws/';
-    const rows = {};
-    for (const pth of ['assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'manifest.webmanifest', 'sw.js']) {
-      try {
-        const r = await fetch(B + pth);
-        const buf = Buffer.from(await r.arrayBuffer());
-        rows[pth] = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length };
-
-      } catch (e) { rows[pth] = { error: String(e).slice(0, 90) }; }
-    }
-    rows.local_icon = fs.statSync('store/assets/icons/icon-192.png').size;
-    rows.challenge_on_js = true; /* الاستضافة بتحمي .js و .webmanifest بكوكي aes.js — المتصفح بيعديها */
+    const rows = { cookie_ok: !!cookie };
+    const test = async (rel, headers) => {
+      const r = await fetch(BASE + '/' + rel, { headers: Object.assign({ 'User-Agent': UA, Cookie: cookie }, headers || {}) });
+      const buf = Buffer.from(await r.arrayBuffer());
+      return { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length, body: buf };
+    };
+    const mf = await test('manifest.webmanifest');
+    let mj = null; try { mj = JSON.parse(mf.body.toString('utf8')); } catch (e) {}
+    rows.manifest = { status: mf.status, ctype: mf.ctype, bytes: mf.bytes,
+      name: mj && mj.name, icons: mj ? (mj.icons || []).length : 0, display: mj && mj.display,
+      start_url: mj && mj.start_url, scope: mj && mj.scope, id: mj && mj.id };
+    const sw = await test('sw.js');
+    rows.sw = { status: sw.status, ctype: sw.ctype, bytes: sw.bytes,
+      is_js: /addEventListener\('install'/.test(sw.body.toString('utf8')) };
+    const ico = await test('assets/icons/icon-192.png');
+    rows.icon192 = { status: ico.status, ctype: ico.ctype, png: ico.body.slice(1, 4).toString() === 'PNG' };
+    const ico512 = await test('assets/icons/icon-512.png');
+    rows.icon512 = { status: ico512.status, ctype: ico512.ctype, bytes: ico512.bytes };
     out.pwa_files = rows;
   } catch (e) { out.pwa_files = { error: String(e).slice(0, 160) }; }
 

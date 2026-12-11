@@ -1367,6 +1367,25 @@
 
   /* ---------------- تثبيت التطبيق (أندرويد / آيفون / كمبيوتر) ---------------- */
   var installEvt = null;
+  /* لازم نسجّل المستمع بدري جدًا — Chrome بيطلق الحدث قبل DOMContentLoaded */
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvt = e;
+    try {
+      $$('#pwaInstall').forEach(function (b) { b.hidden = false; });
+      var strip = document.querySelector('.pwa-strip');
+      if (strip) strip.hidden = false;
+    } catch (err) {}
+  });
+  window.addEventListener('appinstalled', function () {
+    installEvt = null;
+    try {
+      $$('#pwaInstall').forEach(function (b) { b.hidden = true; });
+      var strip = document.querySelector('.pwa-strip');
+      if (strip) strip.hidden = true;
+    } catch (err) {}
+    toast2('تم تثبيت التطبيق ✅');
+  });
 
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -1406,6 +1425,24 @@
     });
   }
 
+  function doInstall() {
+    if (installEvt) {
+      var ev = installEvt;
+      try {
+        ev.prompt();
+        if (ev.userChoice && ev.userChoice.then) {
+          ev.userChoice.then(function (c) {
+            if (c && c.outcome === 'accepted') toast2('بنجهّز التطبيق… ✅');
+            installEvt = null;
+          }).catch(function () {});
+        }
+      } catch (e) { iosSheet(); }
+      return;
+    }
+    /* مفيش برومبت جاهز: بنجرّب نجيب الحدث تاني، وإلا نعرض الخطوة المطلوبة */
+    iosSheet();
+  }
+
   function initPWA() {
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -1421,10 +1458,7 @@
       host.appendChild(el);
       el.hidden = false;
       btns.push(el);
-      el.onclick = function () {
-        if (installEvt) { installEvt.prompt(); return; }
-        iosSheet();
-      };
+      el.onclick = function () { doInstall(el); };
     }
     var footCol = document.querySelector('#siteFoot .wrap > div:last-child');
     if (footCol) addBtn(footCol);
@@ -1436,20 +1470,12 @@
       addBtn(strip);
     }
 
-    window.addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault();
-      installEvt = e;
-      btns.forEach(function (b) { b.hidden = false; });
-      var strip = document.querySelector('.pwa-strip');
-      if (strip) strip.hidden = false;
-    });
-    window.addEventListener('appinstalled', function () {
-      btns.forEach(function (b) { b.hidden = true; });
-      var strip = document.querySelector('.pwa-strip');
-      if (strip) strip.hidden = true;
-      toast2('تم تثبيت التطبيق على جهازك ✅');
-    });
-    if (isIOS()) {/* الزرار بيفتح تعليمات */ }
+    /* لو الحدث وصل قبل الـDOM بنعرض الزرار على طول */
+    btns.forEach(function (b) { b.hidden = false; });
+    if (installEvt) {
+      var strip2 = document.querySelector('.pwa-strip');
+      if (strip2) strip2.hidden = false;
+    }
   }
 
   /* ---------------- التشغيل ---------------- */
