@@ -1,8 +1,8 @@
 {
- "at": "2026-12-11T22:20:59.083Z",
+ "at": "2026-12-11T22:29:14.053Z",
  "base": "https://egytvpro.ct.ws/",
  "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
- "beforeinstallprompt": 0,
+ "beforeinstallprompt": 1,
  "sw": {
   "ready": "ready",
   "controller": true,
@@ -17,73 +17,31 @@
    "https://egytvpro.ct.ws/sw.js"
   ]
  },
- "manifestLink": "https://egytvpro.ct.ws/manifest.webmanifest",
+ "manifestLink": "https://egytvpro.ct.ws/manifest.css",
  "installability": {
-  "installabilityErrors": [
-   {
-    "errorId": "manifest-parsing-or-network-error",
-    "errorArguments": []
-   },
-   {
-    "errorId": "start-url-not-valid",
-    "errorArguments": []
-   },
-   {
-    "errorId": "manifest-missing-name-or-short-name",
-    "errorArguments": []
-   },
-   {
-    "errorId": "manifest-display-not-supported",
-    "errorArguments": []
-   },
-   {
-    "errorId": "manifest-missing-suitable-icon",
-    "errorArguments": [
-     {
-      "name": "minimum-icon-size-in-pixels",
-      "value": "144"
-     }
-    ]
-   },
-   {
-    "errorId": "no-acceptable-icon",
-    "errorArguments": [
-     {
-      "name": "minimum-icon-size-in-pixels",
-      "value": "144"
-     }
-    ]
-   }
-  ]
+  "installabilityErrors": []
  },
  "appManifest": {
-  "url": "https://egytvpro.ct.ws/manifest.webmanifest",
-  "errors": [
-   {
-    "message": "Line: 1, column: 1, Syntax error.",
-    "critical": 1,
-    "line": 1,
-    "column": 1
-   }
-  ],
+  "url": "https://egytvpro.ct.ws/manifest.css",
+  "errors": [],
   "hasParsed": true
  },
  "probes": {
+  "manifest.css": {
+   "status": 200,
+   "ctype": "application/manifest+json",
+   "len": 1249,
+   "head": "{ \"name\": \"ديلي ستور — Daily Store\", \"sho"
+  },
   "manifest.webmanifest": {
    "status": 200,
    "ctype": "text/html",
    "len": 861,
    "head": "<html><body><script type=\"text/javascript\" sr"
   },
-  "manifest.json": {
-   "status": 200,
-   "ctype": "text/html",
-   "len": 854,
-   "head": "<html><body><script type=\"text/javascript\" sr"
-  },
   "assets/theme.css": {
    "status": 200,
-   "ctype": "text/css",
+   "ctype": "application/manifest+json",
    "len": 32378,
    "head": "/* =========================================="
   },
@@ -106,8 +64,5 @@
    "head": "<!DOCTYPE html> <html lang=\"en\"> <head> "
   }
  },
- "logs": [
-  "console: Manifest: Line: 1, column: 1, Syntax error.",
-  "console: Manifest: Line: 1, column: 1, Syntax error."
- ]
+ "logs": []
 }
