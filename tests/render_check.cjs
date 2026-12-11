@@ -40,7 +40,8 @@ async function open(file, query) {
       img: !!cards[0].querySelector('.card-img img'),
       href: firstA ? firstA.getAttribute('href') : null
     } : null,
-    empty: (home.querySelector('#homeGrid .empty') || {}).textContent || null
+    empty: (home.querySelector('#homeGrid .empty') || {}).textContent || null,
+    leaks: (home.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
   };
 
   if (out.home.first && out.home.first.href) {
@@ -56,7 +57,8 @@ async function open(file, query) {
       order_href: orderBtn ? (orderBtn.getAttribute('href') || '') : null,
       related: d.querySelectorAll('#relGrid .card').length,
       qty_stepper: !!(d.querySelector('#pdMinus') && d.querySelector('#pdPlus')),
-      empty: (d.querySelector('#productDetail .empty') || {}).textContent || null
+      empty: (d.querySelector('#productDetail .empty') || {}).textContent || null,
+      leaks: (d.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
     };
   }
 

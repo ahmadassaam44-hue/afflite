@@ -153,9 +153,7 @@
   }
 
   /* ---------------- المنتجات (السكيما الحقيقية: products) ---------------- */
-  var PLAT_AR = { safqa: 'صفقة', vendoor: 'فين-دور', timehand: 'تايم هاند', m5zoon: 'مخزون',
-    shopmart: 'شوب مارت', angazny: 'أنجزني', g2g: 'G2G', social: 'سوشيال',
-    mnfean: 'منفعان', gamsgo: 'جيمزجو' };
+  var PLAT_AR = {}; /* مفيش أسماء متاجر في الكود */
 
   function platName(k) { return PLAT_AR[k] || k || 'متجر'; }
 
@@ -164,8 +162,8 @@
     return {
       key: p.uid,
       name: p.name,
-      cat: platName(p.platform),
-      plat: p.platform,
+      cat: '',
+      plat: '',
       price: p.price_num,
       price_text: p.price_text,
       old_price: null,
@@ -194,18 +192,8 @@
       if (mode === 'demo') { prodPlatCache = {}; return prodPlatCache; }
       var c = jget('ds_prod_plats', null);
       if (c && Date.now() - (c.at || 0) < 36e5) { prodPlatCache = c.data; return prodPlatCache; }
-      return fetch(CONFIG.url + '/rest/v1/products?select=platform&limit=6000', { headers: headers() })
-        .then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (rows) {
-          var m = {};
-          rows.forEach(function (r) {
-            var k = r.platform || 'other';
-            m[k] = (m[k] || 0) + 1;
-          });
-          prodPlatCache = m;
-          jset('ds_prod_plats', { at: Date.now(), data: m });
-          return m;
-        }).catch(function () { return {}; });
+      prodPlatCache = {};
+      return prodPlatCache;
     });
   }
 
@@ -214,9 +202,8 @@
     var limit = o.limit || 24, offset = o.offset || 0;
     return ping().then(function (mode) {
       if (mode === 'demo') return { rows: [], total: 0, demo: true };
-      var qs = ['select=uid,platform,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num',
+      var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num',
         'order=rank_num.asc.nullslast,updated_at.desc'];
-      if (o.plat) qs.push('platform=eq.' + encodeURIComponent(o.plat));
       if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
       return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
         headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })

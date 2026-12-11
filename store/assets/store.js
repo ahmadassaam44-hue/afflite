@@ -21,6 +21,22 @@
   }
   function qs(k) { return new URLSearchParams(location.search).get(k) || ''; }
 
+  /* هوية المنتج في الروابط بشكل مشفّر — مفيش أي اسم متجر بيبان */
+  function encId(v) {
+    try {
+      return btoa(unescape(encodeURIComponent(String(v || ''))))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) { return encodeURIComponent(String(v || '')); }
+  }
+  function decId(t) {
+    if (!t) return '';
+    try {
+      var s = t.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      return decodeURIComponent(escape(atob(s)));
+    } catch (e) { return t; }
+  }
+
   /* كود الإحالة: بيتحفظ أول ما حد ييجي من رابط مسوّق، وبيفضل معاه في كل طلب */
   function refCode() {
     var r = qs('ref');
@@ -113,50 +129,27 @@
     });
   }
 
-  /* ---------------- صفحة الرئيسية (منتجات) ---------------- */
+  /* ---------------- صفحة الرئيسية ---------------- */
   function pageHome() {
-    var grid = $('#homeGrid'), chips = $('#homeChips'), countLine = $('#homeCount');
+    var grid = $('#homeGrid'), countLine = $('#homeCount');
     window.SB.countProducts().then(function (n) {
       productsCount = n || 0;
       if ($('#heroCount')) $('#heroCount').textContent = productsCount.toLocaleString('ar-EG');
-      if (countLine) countLine.textContent = productsCount
-        ? 'بنعرض 12 من ' + productsCount.toLocaleString('ar-EG') + ' منتج'
-        : '';
     }).catch(function () {});
 
-    if (chips) {
-      window.SB.productPlats().then(function (m) {
-        var list = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
-        chips.innerHTML = ['<button class="chip active" data-plat="">كل المتاجر</button>']
-          .concat(list.map(function (k) {
-            return '<button class="chip" data-plat="' + esc(k) + '">' + esc(window.SB.platName(k)) +
-              ' (' + m[k].toLocaleString('ar-EG') + ')</button>';
-          })).join('');
-        chips.onclick = function (e) {
-          var b = e.target.closest('[data-plat]');
-          if (!b) return;
-          $$('.chip', chips).forEach(function (c) { c.classList.toggle('active', c === b); });
-          paint(b.getAttribute('data-plat'));
-        };
-      }).catch(function () {});
-    }
-
-    function paint(plat) {
-      if (!grid) return;
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">بنحمّل المنتجات…</div>';
-      window.SB.listProducts({ plat: plat || '', limit: 12 }).then(function (r) {
-        if (!r.rows.length) {
-          grid.innerHTML = '<div class="empty" style="grid-column:1/-1">مفيش منتجات متاحة حاليًا.</div>';
-          return;
-        }
-        grid.innerHTML = r.rows.map(productCard).join('');
-        if (countLine) countLine.textContent = 'بنعرض ' + r.rows.length.toLocaleString('ar-EG') +
-          ' من ' + (r.total || r.rows.length).toLocaleString('ar-EG') + ' منتج';
-      }).catch(function (e) {
-        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
-      });
-    }
-    paint('');
+    if (!grid) return;
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">بنحمّل المنتجات…</div>';
+    window.SB.listProducts({ limit: 12 }).then(function (r) {
+      if (!r.rows.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">مفيش منتجات متاحة حاليًا.</div>';
+        return;
+      }
+      grid.innerHTML = r.rows.map(productCard).join('');
+      if (countLine) countLine.textContent = 'بنعرض ' + r.rows.length.toLocaleString('ar-EG') +
+        ' من ' + (r.total || r.rows.length).toLocaleString('ar-EG') + ' منتج';
+    }).catch(function (e) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+    });
   }
 
   function pageServices() {
@@ -253,24 +246,21 @@
 
   /* ---------------- صفحة المنتجات ---------------- */
   function productCard(p) {
-    var key = p.key || '';
-    var href = 'product.html?id=' + encodeURIComponent(key);
-    var orderHref = 'order.html?prod=' + encodeURIComponent(key) +
+    var href = 'product.html?p=' + encId(p.key);
+    var orderHref = 'order.html?prod=' + encId(p.key) +
       '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
     var img = p.image_url
       ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />'
       : '<span class="p-ph">🛍️</span>';
-    var stockTxt = Number(p.stock) > 0
-      ? '<div class="stock ok">✅ متاح ' + Number(p.stock).toLocaleString('ar-EG') + ' قطعة</div>'
-      : '<div class="stock out">نفدت الكمية</div>';
+    var stock = Number(p.stock) || 0;
     return '<article class="card">' +
-      '<a class="card-img" href="' + href + '" aria-label="تفاصيل ' + esc(p.name) + '">' + img + '</a>' +
+      '<a class="card-img" href="' + href + '" aria-label="' + esc(p.name) + '">' + img +
+        (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>' : '') + '</a>' +
       '<div class="card-body">' +
-        '<span class="card-cat">' + esc(p.cat || 'منتج') + '</span>' +
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
-        stockTxt +
-        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
-          (p.price_text ? '<span class="hint" style="font-size:.78rem">' + esc(p.price_text) + '</span>' : '') + '</div>' +
+        '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
+          (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span></div>' +
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + orderHref + '">اطلب الآن</a>' +
           '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
@@ -281,7 +271,7 @@
   /* ---------------- صفحة المنتج (شكل أمازون) ---------------- */
   function pageProduct() {
     var box = $('#productDetail');
-    var uid = qs('id') || qs('uid');
+    var uid = decId(qs('p') || '') || qs('id') || qs('uid');
     if (!box) return;
     if (!uid) { box.innerHTML = '<div class="empty">اختار منتج من <a href="products.html">المنتجات</a>.</div>'; return; }
     box.innerHTML = '<div class="empty">بنحمّل المنتج…</div>';
@@ -297,11 +287,10 @@
               ' alt="' + esc(p.name) + '" loading="lazy" />';
           }).join('') + '</div>'
         : '<div class="thumbs"><img src="' + esc(main) + '" class="sel" alt="" /></div>';
-      var orderHref = 'order.html?prod=' + encodeURIComponent(p.key) +
+      var orderHref = 'order.html?prod=' + encId(p.key) +
         '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
       var stock = Number(p.stock) || 0;
       var specs = [
-        ['المتجر', p.cat || '—'],
         ['كود المنتج', p.ext_id || p.key || '—'],
         ['القسم', p.category || '—'],
         ['المخزون', stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية'],
@@ -312,15 +301,13 @@
 
       box.innerHTML =
         '<div class="backbar" style="margin-bottom:.6rem">' +
-          '<a class="btn btn-soft btn-sm" href="products.html">‹ كل المنتجات</a> ' +
-          '<a class="btn btn-ghost2 btn-sm" href="products.html?plat=' + encodeURIComponent(p.plat || '') + '">' + esc(p.cat || '') + '</a>' +
+          '<a class="btn btn-soft btn-sm" href="products.html">‹ كل المنتجات</a>' +
         '</div>' +
         '<div class="prod-layout">' +
           '<div class="pd-gallery">' +
             '<div class="prod-main-wrap"><img class="prod-main-img" id="pdMain" src="' + esc(main) + '" alt="' + esc(p.name) + '" /></div>' + thumbs +
           '</div>' +
           '<div class="pd-info">' +
-            '<span class="card-cat">' + esc(p.cat || 'منتج') + '</span>' +
             '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
             '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
               (stock > 0 ? 'متوفر في المخزن · اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
@@ -335,7 +322,7 @@
                 '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
               '<div class="pd-actions">' +
                 '<a class="btn-add" id="pdOrder" href="' + orderHref + '">' + (stock > 0 ? 'اطلب الآن' : 'نفدت الكمية') + '</a>' +
-                '<a class="btn btn-soft" href="products.html?plat=' + encodeURIComponent(p.plat || '') + '">منتجات ' + esc(p.cat || '') + '</a>' +
+                '<a class="btn btn-soft" href="products.html">كل المنتجات</a>' +
               '</div>' +
               '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '" style="margin-top:.5rem">' +
                 (stock > 0 ? 'المتاح: ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
@@ -344,7 +331,7 @@
             '<ul class="spec-list">' + specs + '</ul>' +
           '</div>' +
         '</div>' +
-        '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html?plat=' + encodeURIComponent(p.plat || '') + '">كل ' + esc(p.cat || '') + ' ‹</a></div>' +
+        '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html">كل المنتجات ‹</a></div>' +
         '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
 
       // معرض الصور
@@ -367,9 +354,10 @@
       if ($('#pdPlus')) $('#pdPlus').onclick = function () { setQty(qty + 1); };
       if (stock <= 0 && $('#pdOrder')) { $('#pdOrder').removeAttribute('href'); }
 
-      window.SB.relatedProducts(p.plat, p.key, 8).then(function (rows) {
+      window.SB.listProducts({ limit: 12 }).then(function (r) {
         var g = $('#relGrid');
         if (!g) return;
+        var rows = (r.rows || []).filter(function (x) { return x.key !== p.key; }).slice(0, 8);
         g.innerHTML = rows.length ? rows.map(productCard).join('')
           : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مشابهة حاليًا.</div>';
       });
@@ -380,26 +368,8 @@
 
   function pageProducts() {
     var per = 24, offset = 0, total = 0, loading = false;
-    var state = { q: qs('q'), plat: qs('plat') };
+    var state = { q: qs('q') };
 
-    var chips = $('#catChips');
-    if (chips) {
-      window.SB.productPlats().then(function (m) {
-        var list = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
-        chips.innerHTML = ['<button class="chip' + (state.plat ? '' : ' active') + '" data-plat="">كل المتاجر</button>']
-          .concat(list.map(function (k) {
-            return '<button class="chip' + (k === state.plat ? ' active' : '') + '" data-plat="' + esc(k) + '">' +
-              esc(window.SB.platName(k)) + ' (' + m[k].toLocaleString('ar-EG') + ')</button>';
-          })).join('');
-      });
-      chips.onclick = function (e) {
-        var b = e.target.closest('[data-plat]');
-        if (!b) return;
-        state.plat = b.getAttribute('data-plat');
-        $$('.chip', chips).forEach(function (c) { c.classList.toggle('active', c === b); });
-        reload();
-      };
-    }
     var form = $('#prodSearch');
     if (form) form.onsubmit = function (e) {
       e.preventDefault();
@@ -414,16 +384,13 @@
     function load(reset) {
       if (loading) return;
       loading = true;
-      window.SB.listProducts({ q: state.q, plat: state.plat, limit: per, offset: offset })
+      var grid = $('#prodGrid');
+      window.SB.listProducts({ q: state.q, limit: per, offset: offset })
         .then(function (r) {
           total = r.total;
-          var grid = $('#prodGrid');
           if (reset) grid.innerHTML = '';
           if (!r.rows.length && reset) {
-            grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
-              (total === 0 && !state.q && !state.plat
-                ? 'المنتجات لسه مش مضافة — بتتضاف يدوي من لوحة Supabase أو من شيت إكسل (شوف data/products_template.xlsx).'
-                : 'مفيش منتجات مطابقة للبحث ده.') + '</div>';
+            grid.innerHTML = '<div class="empty" style="grid-column:1/-1">مفيش منتجات مطابقة للبحث ده.</div>';
           } else {
             grid.insertAdjacentHTML('beforeend', r.rows.map(productCard).join(''));
           }
@@ -434,7 +401,7 @@
           if (more) more.style.display = offset >= total || !r.rows.length ? 'none' : 'inline-flex';
         })
         .catch(function (e) {
-          $('#prodGrid').innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+          grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
         })
         .then(function () { loading = false; });
     }
@@ -448,7 +415,7 @@
     'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
 
   function pageOrder() {
-    var name = qs('name'), price = Number(qs('price')) || 0, key = qs('svc') || qs('prod');
+    var name = qs('name'), price = Number(qs('price')) || 0, key = decId(qs('prod') || '') || qs('svc') || '';
     if ($('#oService')) $('#oService').value = name;
     if ($('#oSvcKey')) $('#oSvcKey').value = key;
     var govSel = $('#oGov');
