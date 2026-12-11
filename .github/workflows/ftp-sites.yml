@@ -1,0 +1,70 @@
+name: قائمة السيرفر + فحص الدومينات
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ftp-sites.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'ftp-sites')
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: سرد الملفات
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, json, time, urllib.request, urllib.error
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          try:
+              ftp=ftplib.FTP(os.environ['FTP_HOST'],timeout=120)
+              ftp.login(os.environ['FTP_USER'],os.environ['FTP_PASS'])
+              def listing(path):
+                  try:
+                      ftp.cwd(path)
+                      names=ftp.nlst()
+                      return names[:40]
+                  except Exception as e:
+                      return ['ERR '+str(e)[:80]]
+              res['root']=listing('/')
+              for d in ['/htdocs','/egytvpro.ct.ws/htdocs','/egytvpro.ct.ws/htdocs/store',
+                        '/wafirinhalk.ct.ws/htdocs','/wafirinhalk.ct.ws/htdocs/store']:
+                  res[d]=listing(d)
+              ftp.quit()
+          except Exception as e:
+              res['ftp_error']=str(e)[:200]
+          # HTTP
+          res['http']={}
+          for url in ['https://wafirinhalk.ct.ws/','https://egytvpro.ct.ws/',
+                      'https://egytvpro.ct.ws/store/','https://wafirinhalk.ct.ws/store/']:
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
+              try:
+                  with urllib.request.urlopen(req,timeout=40) as r:
+                      body=r.read(600).decode('utf-8','ignore')
+                      res['http'][url]={'code':r.status,'head':body[:300]}
+              except urllib.error.HTTPError as e:
+                  res['http'][url]={'code':e.code,'err':e.read(150).decode('utf-8','ignore')}
+              except Exception as e:
+                  res['http'][url]={'err':str(e)[:120]}
+          json.dump(res,open('data/_sites.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(res,ensure_ascii=False)[:1500])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_sites.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "قائمة السيرفر [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
