@@ -106,7 +106,11 @@ async function open(file, query, wait) {
     ['forgot', 'store/forgot.html', ''],
     ['reset', 'store/reset.html', ''],
     ['order', 'store/order.html', '?name=x&price=10'],
-    ['marketer', 'store/marketer.html', '']
+    ['marketer', 'store/marketer.html', ''],
+    ['returns', 'store/returns.html', ''],
+    ['terms', 'store/terms.html', ''],
+    ['privacy', 'store/privacy.html', ''],
+    ['affiliate', 'store/affiliate.html', '']
   ]) {
     const pg = await open(file, q, 1800);
     out[name] = {
@@ -115,15 +119,27 @@ async function open(file, query, wait) {
       titles: pg.d.querySelectorAll('.page-title').length,
       h1: pg.d.querySelectorAll('h1').length,
       foot: !!pg.d.querySelector('#siteFoot'),
+      doc: pg.d.querySelectorAll('.doc').length,
       errs: pg.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
     };
   }
+
+  // صفحة الطلب: اسم المنتج + الصورة + السعر التقريبي + ملاحظات
+  const ord = await open('store/order.html', '?name=خلاط&price=350', 1800);
+  out.order_form = {
+    name: (ord.d.querySelector('#oProdNameInput') || {}).value,
+    price: (ord.d.querySelector('#oMarketPrice') || {}).value,
+    has_img: !!ord.d.querySelector('#oImgUrl'),
+    has_note: !!ord.d.querySelector('#oFindNote'),
+    cities: ord.d.querySelectorAll('#oCity option').length
+  };
 
   // توحيد الرأس في كل الصفحات
   out.consistent = {};
   for (const [name, file] of [['home', 'store/index.html'], ['products', 'store/products.html'], ['category', 'store/category.html'],
     ['product', 'store/product.html'], ['order', 'store/order.html'], ['register', 'store/register.html'],
-    ['login', 'store/login.html'], ['forgot', 'store/forgot.html'], ['reset', 'store/reset.html'], ['marketer', 'store/marketer.html']]) {
+    ['login', 'store/login.html'], ['forgot', 'store/forgot.html'], ['reset', 'store/reset.html'], ['marketer', 'store/marketer.html'],
+    ['returns', 'store/returns.html'], ['terms', 'store/terms.html'], ['privacy', 'store/privacy.html'], ['affiliate', 'store/affiliate.html']]) {
     const pg = await open(file, name === 'product' ? '?p=' + token : (name === 'order' ? '?name=x&price=10' : ''), 1600);
     const d = pg.d;
     out.consistent[name] = {

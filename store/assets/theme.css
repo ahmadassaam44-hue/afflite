@@ -430,3 +430,24 @@ main > .wrap:last-child{padding-bottom:2.2rem}
   .page-actions .btn{flex:1 1 auto; justify-content:center}
   .crumb{font-size:.78rem}
 }
+
+/* ========== صفحات السياسات وبرنامج المسوق ========== */
+.docnav{display:flex; gap:.4rem; flex-wrap:wrap; margin:0 0 1rem}
+.doc{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg);
+  padding:1.3rem 1.5rem; box-shadow:var(--shadow-sm); max-width:900px;
+}
+.doc h2{font-family:var(--font-head); font-size:1.15rem; font-weight:900; margin:1.4rem 0 .5rem; color:var(--ink)}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-family:var(--font-head); font-size:1rem; font-weight:900; margin:1.05rem 0 .35rem; color:var(--ink)}
+.doc p{margin:.4rem 0; line-height:1.95; color:var(--ink); font-weight:600}
+.doc ul,.doc ol{margin:.4rem 0 .7rem; padding-inline-start:1.25rem; line-height:1.95; color:var(--ink); font-weight:600}
+.doc li{margin:.25rem 0}
+.doc b{font-weight:900}
+.doc .upd{color:var(--muted); font-size:.8rem; font-weight:700; margin-top:1.3rem; border-top:1px dashed var(--line); padding-top:.7rem}
+.doc .callout{background:var(--surface2); border-radius:14px; padding:.8rem 1rem; margin:.8rem 0; font-weight:700}
+@media (max-width:700px){ .doc{padding:1rem 1.05rem} }
+
+/* صف المزايا لما يبقى عنصرين */
+.benefits.benefits-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){ .benefits.benefits-2{grid-template-columns:1fr} }

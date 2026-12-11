@@ -108,6 +108,11 @@ jobs:
           q("""create trigger trg_order_stock after insert or update of status or delete on public.orders
                  for each row execute function public.order_stock_sync();""",'stock_trg')
 
+          # 4ب) أعمدة الطلب: صورة المنتج المطلوب + السعر التقريبي في السوق
+          q("""alter table public.orders
+                 add column if not exists image_url text,
+                 add column if not exists market_price numeric;""", 'orders_request_cols')
+
           # 5) تحقق
           out['products_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='products' order by ordinal_position;",'pcols') or [])]
           out['policies']=[(r['tablename'],r['policyname'],r['cmd']) for r in (q("select tablename,policyname,cmd from pg_policies where schemaname='public' order by tablename;",'pol') or [])]

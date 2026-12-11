@@ -251,3 +251,7 @@ begin
     return jsonb_build_object('ok', true);
 end;
 $$;
+
+-- ===== 2026-11: طلب منتج (اسم + صورة + سعر تقريبي في السوق) =====
+alter table public.orders add column if not exists image_url text;
+alter table public.orders add column if not exists market_price numeric;

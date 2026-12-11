@@ -385,6 +385,8 @@
       city: o.city || o.gov || '',
       address: o.address || '',
       note: o.note || '',
+      image_url: o.image_url || null,
+      market_price: o.market_price != null ? o.market_price : null,
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
       status: 'جديد'

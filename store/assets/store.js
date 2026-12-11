@@ -96,12 +96,14 @@
           '<div><h4>الموقع</h4>' +
             NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') + '</div>' +
           '<div><h4>للمسوّقين</h4>' +
+            '<a href="affiliate.html">برنامج المسوّقين</a>' +
             '<a href="register.html">حساب مسوّق جديد</a>' +
             '<a href="marketer.html">لوحة المسوّق</a>' +
-            '<a href="order.html">تسجيل طلب منتج</a></div>' +
-          '<div><h4>الدفع والتوصيل</h4>' +
-            '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
-            'دفع عند الاستلام لكل الطلبات — مفيش دفع أونلاين. الشحن لكل محافظات مصر.</p></div>' +
+            '<a href="order.html">اطلب منتج</a></div>' +
+          '<div><h4>السياسات</h4>' +
+            '<a href="returns.html">الاستبدال والاسترجاع</a>' +
+            '<a href="terms.html">سياسة الاستخدام</a>' +
+            '<a href="privacy.html">الخصوصية</a></div>' +
         '</div>' +
         '<div class="copy">© 2026 Daily Store — كل الحقوق محفوظة</div>';
     }
@@ -647,55 +649,81 @@
   }
 
   function pageOrder() {
-    var name = qs('name'), price = Number(qs('price')) || 0, key = decId(qs('prod') || '') || qs('svc') || '';
-    if ($('#oService')) $('#oService').value = name;
+    var qname = qs('name') || '';
+    var qprice = Number(qs('price')) || 0;
+    var key = decId(qs('prod') || '') || '';
+    var isBundle = qs('bundle') === '1';
+
+    var nameEl = $('#oProdNameInput');
+    var priceEl = $('#oMarketPrice');
+    var imgEl = $('#oImgUrl');
+    var prev = $('#oImgPrev');
+    var prevBox = $('#oImgPrevBox');
+
+    if (nameEl && qname) nameEl.value = qname;
+    if (priceEl && qprice) priceEl.value = qprice;
     if ($('#oSvcKey')) $('#oSvcKey').value = key;
 
-    /* بندل: بنسيب الاسم والسعر الإجمالي زي ما هما */
-    var isBundle = qs('bundle') === '1';
-    if (isBundle) {
-      var bimg = $('#oProdBox'); if (bimg) bimg.hidden = true;
-      if ($('#oSummary')) $('#oSummary').innerHTML = 'إجمالي البندل: <b>' + window.SB.money(price) +
-        '</b><br><small style="font-weight:700">' + esc(name) + '</small>';
-    }
-
-    /* صورة واسم المنتج بس — من غير أي تفاصيل زيادة */
-    if (key && !isBundle) {
-      window.SB.getProduct(key).then(function (p) {
-        if (!p) return;
-        name = p.name; price = Number(p.price) || price;
-        if ($('#oService')) $('#oService').value = p.name;
-        var box = $('#oProdBox');
-        if (box) {
-          var img = $('#oProdImg');
-          if (img) { img.src = (p.images && p.images[0]) || p.image_url || ''; img.alt = p.name; }
-          if ($('#oProdName')) $('#oProdName').textContent = p.name;
-          if ($('#oProdPrice')) $('#oProdPrice').textContent = window.SB.money(p.price) + ' للقطعة';
-          box.hidden = false;
-        }
-        if ($('#oSummary')) {
-          $('#oSummary').innerHTML = 'السعر: <b>' + window.SB.money(p.price) + '</b> — الشحن بيتحدد حسب المحافظة قبل التأكيد.';
-        }
-      }).catch(function () {});
-    }
     fillGovs($('#oGov'));
     fillCities($('#oCity'), '');
     if ($('#oGov')) $('#oGov').onchange = function () { fillCities($('#oCity'), this.value); };
-    var sumBox = $('#oSummary');
-    if (sumBox) {
+
+    function money(v) { return window.SB.money(v); }
+
+    /* صندوق الملخص: السعر التقريبي + الإجمالي */
+    function paintSummary() {
+      var box = $('#oSummary');
+      if (!box) return;
+      var price = Number(($('#oMarketPrice') || {}).value) || 0;
       var qty = Number(($('#oQty') || {}).value) || 1;
-      sumBox.innerHTML = price
-        ? 'سعر المنتج: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' + window.SB.money(price * qty) + '</b>' +
-          '<br><small style="font-weight:600">السعر النهائي يتأكد معاك على التليفون قبل الشحن.</small>'
-        : '<small style="font-weight:600">اختار المنتج من <a href="products.html">المنتجات</a> والسعر هيظهر هنا تلقائيًا.</small>';
+      box.innerHTML = price
+        ? 'السعر التقريبي في السوق: <b>' + money(price) + '</b> — الإجمالي التقريبي: <b>' + money(price * qty) + '</b>' +
+          '<br><small style="font-weight:600">السعر النهائي بنأكده معاك على التليفون قبل الشحن.</small>'
+        : '<small style="font-weight:600">مش لازم تعرف السعر — اكتب أقرب رقم شوفته في السوق، ولو مش عارفه سيبها فاضية وإحنا بنحددها معاك.</small>';
     }
-    var qtyEl = $('#oQty');
-    if (qtyEl) qtyEl.oninput = function () {
-      if (!sumBox) return;
-      var q = Number(qtyEl.value) || 1;
-      if (price) sumBox.innerHTML = 'سعر المنتج: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' +
-        window.SB.money(price * q) + '</b>';
-    };
+
+    /* معاينة الصورة */
+    function paintPreview() {
+      var url = (imgEl && imgEl.value || '').trim();
+      if (!prev || !prevBox) return;
+      if (url) { prev.src = url; prevBox.hidden = false; }
+      else { prev.removeAttribute('src'); prevBox.hidden = true; }
+    }
+
+    /* صندوق المنتج (اسم + صورة + سعر) لو جاي من صفحة منتج أو بندل */
+    function paintProductBox(name, price, img) {
+      var box = $('#oProdBox');
+      if (!box) return;
+      var im = $('#oProdImg');
+      if (im) { if (img) { im.src = img; im.alt = name || ''; } else { im.removeAttribute('src'); } }
+      if ($('#oProdName')) $('#oProdName').textContent = name || '—';
+      if ($('#oProdPrice')) $('#oProdPrice').textContent = price ? money(price) + ' تقريبًا' : 'السعر بيتحدد معاك';
+      box.hidden = false;
+    }
+
+    if (key && !isBundle) {
+      window.SB.getProduct(key).then(function (p) {
+        if (!p) return;
+        var img = (p.images && p.images[0]) || p.image_url || '';
+        if (nameEl) nameEl.value = p.name;
+        if (priceEl) { priceEl.value = Number(p.price) || 0; }
+        if (imgEl && !imgEl.value && img) { imgEl.value = img; paintPreview(); }
+        paintProductBox(p.name, Number(p.price) || 0, img);
+        paintSummary();
+      }).catch(function () {});
+    } else if (isBundle) {
+      paintProductBox(qname, qprice, '');
+      paintSummary();
+    } else if (qname) {
+      paintProductBox(qname, qprice, '');
+      paintSummary();
+    }
+
+    if (priceEl) priceEl.oninput = paintSummary;
+    if ($('#oQty')) $('#oQty').oninput = paintSummary;
+    if (imgEl) imgEl.oninput = paintPreview;
+    if (imgEl && imgEl.value) paintPreview();
+    paintSummary();
 
     var form = $('#orderForm');
     if (!form) return;
@@ -706,19 +734,20 @@
       var data = {
         name: ($('#oName').value || '').trim(),
         phone: ($('#oPhone').value || '').trim().replace(/\s|-/g, ''),
-        gov: $('#oGov').value,
+        gov: ($('#oGov') || {}).value || '',
         city: ($('#oCity') ? $('#oCity').value : ''),
         address: ($('#oAddress').value || '').trim(),
-        note: ($('#oNote').value || '').trim(),
-        service: ($('#oService').value || '').trim(),
-        qty: Number($('#oQty').value) || 1,
-        price: price
+        product: (nameEl ? nameEl.value : '').trim(),
+        image: (imgEl ? imgEl.value : '').trim(),
+        market: Number(($('#oMarketPrice') || {}).value) || 0,
+        note: ($('#oFindNote') ? $('#oFindNote').value : '').trim(),
+        qty: Number($('#oQty').value) || 1
       };
       if (data.name.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
       if (!/^01[0-9]{9}$/.test(data.phone)) return (err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');
       if (!data.gov) return (err.textContent = 'اختار المحافظة');
       if ($('#oCity') && !data.city) return (err.textContent = 'اختار المدينة / المنطقة');
-      if (!data.service) return (err.textContent = 'اكتب اسم المنتج أو اختاره من صفحة المنتجات');
+      if (!data.product) return (err.textContent = 'اكتب اسم المنتج المطلوب');
 
       var btn = $('#oSubmit');
       btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
@@ -726,14 +755,18 @@
       window.SB.createOrder({
         key: key || '',
         plat: '',
-        name: data.service,
+        name: data.product,
         qty: data.qty,
-        price: data.price,
-        total: data.price * data.qty,
+        price: data.market,
+        total: data.market * data.qty,
         customer_name: data.name,
         phone: data.phone,
         gov: data.gov,
-        address: data.address + (data.note ? ' — ملاحظات: ' + data.note : ''),
+        city: data.city,
+        address: data.address,
+        note: data.note,
+        image_url: data.image,
+        market_price: data.market || null,
         ref: refCode()
       }).then(function (res) {
         form.hidden = true;

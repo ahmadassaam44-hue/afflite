@@ -148,7 +148,8 @@ class CookieLoader extends ResourceLoader {
 
   // توحيد الشكل: نفس رأس الصفحة في كل صفحة
   out.pages = {};
-  for (const path of ['/products.html', '/order.html', '/login.html', '/forgot.html', '/reset.html', '/marketer.html']) {
+  for (const path of ['/products.html', '/order.html', '/login.html', '/forgot.html', '/reset.html', '/marketer.html',
+    '/returns.html', '/terms.html', '/privacy.html', '/affiliate.html']) {
     try {
       const pg = await raw(BASE + path, cookie);
       const dom5 = new JSDOM(pg.text, {
@@ -164,11 +165,35 @@ class CookieLoader extends ResourceLoader {
         title: (dd.querySelector('.page-title') || {}).textContent,
         h1: dd.querySelectorAll('h1').length,
         foot: !!dd.querySelector('#siteFoot'),
-        nav: dd.querySelectorAll('#mainNav a').length
+        nav: dd.querySelectorAll('#mainNav a').length,
+        doc: dd.querySelectorAll('.doc').length,
+        links: [...dd.querySelectorAll('.doc a, .docnav a')].length
       };
       dom5.window.close();
     } catch (e) { out.pages[path] = { error: String(e).slice(0, 120) }; }
   }
+
+  // صفحة الطلب: اسم + صورة + سعر تقريبي + ملاحظات
+  try {
+    const pg = await raw(BASE + '/order.html?name=%D8%AE%D9%84%D8%A7%D8%B7&price=350', cookie);
+    const dom6 = new JSDOM(pg.text, {
+      url: BASE + '/order.html', runScripts: 'dangerously', resources: new CookieLoader(cookie),
+      pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+      beforeParse(w) { w.fetch = (...a) => globalThis.fetch(...a); w.AbortController = globalThis.AbortController; }
+    });
+    await new Promise((r) => setTimeout(r, 6000));
+    const dd = dom6.window.document;
+    out.order_form = {
+      name: (dd.querySelector('#oProdNameInput') || {}).value,
+      price: (dd.querySelector('#oMarketPrice') || {}).value,
+      image_field: !!dd.querySelector('#oImgUrl'),
+      note_field: !!dd.querySelector('#oFindNote'),
+      govs: dd.querySelectorAll('#oGov option').length,
+      crumb: (dd.querySelector('.crumb') || {}).textContent,
+      title: (dd.querySelector('.page-title') || {}).textContent
+    };
+    dom6.window.close();
+  } catch (e) { out.order_form = { error: String(e).slice(0, 140) }; }
 
   fs.writeFileSync('data/_live_render.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 2500));

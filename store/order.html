@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#131921" />
-<meta name="description" content="سجّل طلب منتج من Daily Store — بنكلمك خلال 24 ساعة لتأكيد التفاصيل والتوصيل." />
+<meta name="description" content="اطلب منتج من Daily Store — اكتب الاسم، حط صورة، والسعر التقريبي في السوق، وإحنا بنجيبه لك." />
 <title>اطلب منتج | Daily Store — ديلي ستور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261216a" />
-<link rel="stylesheet" href="assets/store.css?v=20261216a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261216a" />
+<link rel="stylesheet" href="assets/style.css?v=20261217a" />
+<link rel="stylesheet" href="assets/store.css?v=20261217a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261217a" />
 </head>
 <body data-page="order">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -40,24 +40,50 @@
       <div class="page-head-row">
         <div>
           <h1 class="page-title">اطلب منتج</h1>
-          <p class="page-sub">املأ البيانات وبنتواصل معاك خلال 24 ساعة — مفيش دفع أونلاين في الخطوة دي.</p>
+          <p class="page-sub">اكتب اسم المنتج وحط صورته والسعر التقريبي اللي شوفته في السوق — وإحنا بنجيبه لك ونكلمك للتأكيد.</p>
         </div>
-        <div class="page-actions"><a class="btn btn-soft btn-sm" href="products.html">رجوع للمنتجات</a></div>
+        <div class="page-actions"><a class="btn btn-soft btn-sm" href="products.html">تصفح المنتجات</a></div>
       </div>
     </div>
-
-    <div class="panel prod-sum" id="oProdBox" style="margin-bottom:1rem" hidden>
-      <img id="oProdImg" alt="" />
-      <div class="prod-sum-info">
-        <b id="oProdName">—</b>
-        <span id="oProdPrice">—</span>
-      </div>
-    </div>
-    <div class="panel" style="margin-bottom:1rem"><div class="hint" id="oSummary"></div></div>
 
     <div id="oDone" hidden></div>
 
     <form class="panel form2" id="orderForm" novalidate>
+      <div class="full" id="oProdBox" hidden>
+        <div class="prod-sum">
+          <img id="oProdImg" alt="" />
+          <div class="prod-sum-info">
+            <b id="oProdName">—</b>
+            <span id="oProdPrice">—</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="full">اسم المنتج المطلوب
+        <input id="oProdNameInput" type="text" placeholder="مثال: خلاط كهربائي 2 لتر" autocomplete="off" required />
+      </label>
+
+      <label class="full">صورة المنتج (لينك صورة)
+        <input id="oImgUrl" type="url" dir="ltr" style="text-align:left" placeholder="https://…  (اختياري)" />
+      </label>
+      <div class="full" id="oImgPrevBox" hidden style="margin:-.3rem 0 .4rem">
+        <img id="oImgPrev" alt="معاينة صورة المنتج" style="max-height:150px; width:auto; border:1px solid var(--line); border-radius:12px; background:#fff; padding:.4rem" />
+      </div>
+
+      <label>السعر التقريبي في السوق (جنيه)
+        <input id="oMarketPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="مثال: 350" />
+      </label>
+
+      <label>الكمية
+        <input id="oQty" type="number" min="1" value="1" />
+      </label>
+
+      <label class="full">ملاحظات تساعدنا نلاقيه (اختياري)
+        <textarea id="oFindNote" rows="2" placeholder="المقاس، اللون، ماركة، مكان شوفته فيه، أو أي تفصيلة تفرق"></textarea>
+      </label>
+
+      <div class="full hint" id="oSummary"></div>
+
       <label>اسمك بالكامل
         <input id="oName" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي" required />
       </label>
@@ -70,20 +96,12 @@
       <label>المدينة / المنطقة
         <select id="oCity" required></select>
       </label>
-      <label>الكمية
-        <input id="oQty" type="number" min="1" value="1" />
+      <label class="full">العنوان بالتفصيل (اختياري — بنأكده معاك على التليفون)
+        <textarea id="oAddress" rows="2" placeholder="الشارع، رقم العمارة، علامة مميزة قريبة"></textarea>
       </label>
-      <label class="full">المنتج المطلوب
-        <input id="oService" type="text" placeholder="اختار المنتج من صفحة المنتجات" readonly required />
-      </label>
+
       <input id="oSvcKey" type="hidden" />
-      <label class="full">العنوان بالتفصيل
-        <textarea id="oAddress" rows="2" placeholder="العنوان بالتفصيل — الشارع، رقم العمارة، علامة مميزة قريبة"></textarea>
-      </label>
-      <label class="full">ملاحظات إضافية
-        <textarea id="oNote" rows="2" placeholder="أي تفاصيل تساعدنا ننفّذ الطلب صح"></textarea>
-      </label>
-      <div class="form-note">بالضغط على «تأكيد الطلب» بيتم تسجيل طلبك في النظام باسمك، وبيظهر في لوحة المسوّق لو جيت من رابط إحالة.</div>
+      <div class="form-note">بالضغط على «تأكيد الطلب» بيتم تسجيل طلبك في النظام باسمك. لو محدّدتش سعر، بنحدده معاك بعد ما نلاقي المنتج.</div>
       <div class="err-line" id="oErr"></div>
       <div class="full" style="display:flex; gap:.6rem; flex-wrap:wrap">
         <button class="btn btn-cta" id="oSubmit" type="submit">تأكيد الطلب</button>
@@ -95,8 +113,8 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/eg-cities.js?v=20261216a"></script>
-<script src="assets/sb.js?v=20261216a"></script>
-<script src="assets/store.js?v=20261216a"></script>
+<script src="assets/eg-cities.js?v=20261217a"></script>
+<script src="assets/sb.js?v=20261217a"></script>
+<script src="assets/store.js?v=20261217a"></script>
 </body>
 </html>
