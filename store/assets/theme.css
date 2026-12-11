@@ -451,3 +451,29 @@ main > .wrap:last-child{padding-bottom:2.2rem}
 /* صف المزايا لما يبقى عنصرين */
 .benefits.benefits-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:700px){ .benefits.benefits-2{grid-template-columns:1fr} }
+
+/* ========== سلايدر أقسام الرئيسية ========== */
+.cat-sec{margin-top:.4rem}
+.hslide{position:relative; display:flex; align-items:center; gap:.35rem}
+.hs-track{
+  display:flex; gap:.8rem; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding:.25rem .1rem .8rem; scroll-behavior:smooth; flex:1 1 auto;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+}
+.hs-track::-webkit-scrollbar{height:7px}
+.hs-track::-webkit-scrollbar-thumb{background:#dcd8f5; border-radius:99px}
+.hs-track > .card{
+  flex:0 0 218px; width:218px; max-width:218px; scroll-snap-align:start;
+}
+.hs-btn{
+  flex:0 0 36px; width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  font-size:1.2rem; font-weight:900; cursor:pointer; display:grid; place-items:center;
+  box-shadow:var(--shadow-sm); transition:transform .15s, box-shadow .15s, opacity .15s;
+}
+.hs-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+.hs-btn.off{opacity:.28; pointer-events:none}
+@media (max-width:700px){
+  .hs-btn{display:none}
+  .hs-track > .card{flex:0 0 168px; width:168px; max-width:168px}
+}

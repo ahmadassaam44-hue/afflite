@@ -49,14 +49,17 @@ function inline(file) {
   return html;
 }
 
-async function open(file, query, wait) {
+async function open(file, query, wait, seed) {
   const errs = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errs.push(String(e.message || e)));
   const dom = new JSDOM(inline(file), {
     url: 'http://localhost/' + file.replace('store/', '') + (query || ''),
     runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
-    beforeParse(w) { w.fetch = fakeFetch; w.AbortController = globalThis.AbortController; }
+    beforeParse(w) {
+      w.fetch = fakeFetch; w.AbortController = globalThis.AbortController;
+      if (seed) { try { Object.keys(seed).forEach((k) => w.localStorage.setItem(k, seed[k])); } catch (e) {} }
+    }
   });
   await new Promise((r) => setTimeout(r, wait || 1500));
   return { d: dom.window.document, errs };
@@ -134,11 +137,25 @@ async function open(file, query, wait) {
     cities: ord.d.querySelectorAll('#oCity option').length
   };
 
+  // لوحة المسوق: سايد بار جانبي مستقل
+  const sess = JSON.stringify({ user: { email: 'mk@test.com', user_metadata: { full_name: 'مسوق تجريبي' } }, access_token: 'x' });
+  const mk = await open('store/marketer.html', '', 2600, { ds_sb_session: sess });
+  out.marketer_dash = {
+    sidebar: mk.d.querySelectorAll('.dash-side').length,
+    tabs: mk.d.querySelectorAll('.ds-tab[data-tab]').length,
+    panes: mk.d.querySelectorAll('.pane').length,
+    has_store_header: !!mk.d.querySelector('header.site'),
+    crumb: !!mk.d.querySelector('.page-head'),
+    ref_value: (mk.d.querySelector('#refInput') || {}).value,
+    kpi: mk.d.querySelectorAll('.kpi').length,
+    errs: mk.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 4)
+  };
+
   // توحيد الرأس في كل الصفحات
   out.consistent = {};
   for (const [name, file] of [['home', 'store/index.html'], ['products', 'store/products.html'], ['category', 'store/category.html'],
     ['product', 'store/product.html'], ['order', 'store/order.html'], ['register', 'store/register.html'],
-    ['login', 'store/login.html'], ['forgot', 'store/forgot.html'], ['reset', 'store/reset.html'], ['marketer', 'store/marketer.html'],
+    ['login', 'store/login.html'], ['forgot', 'store/forgot.html'], ['reset', 'store/reset.html'],
     ['returns', 'store/returns.html'], ['terms', 'store/terms.html'], ['privacy', 'store/privacy.html'], ['affiliate', 'store/affiliate.html']]) {
     const pg = await open(file, name === 'product' ? '?p=' + token : (name === 'order' ? '?name=x&price=10' : ''), 1600);
     const d = pg.d;

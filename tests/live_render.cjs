@@ -148,7 +148,7 @@ class CookieLoader extends ResourceLoader {
 
   // توحيد الشكل: نفس رأس الصفحة في كل صفحة
   out.pages = {};
-  for (const path of ['/products.html', '/order.html', '/login.html', '/forgot.html', '/reset.html', '/marketer.html',
+  for (const path of ['/products.html', '/order.html', '/login.html', '/forgot.html', '/reset.html',
     '/returns.html', '/terms.html', '/privacy.html', '/affiliate.html']) {
     try {
       const pg = await raw(BASE + path, cookie);
@@ -172,6 +172,26 @@ class CookieLoader extends ResourceLoader {
       dom5.window.close();
     } catch (e) { out.pages[path] = { error: String(e).slice(0, 120) }; }
   }
+
+  // لوحة المسوّق المستقلة (سايد بار)
+  try {
+    const pg = await raw(BASE + '/marketer.html', cookie);
+    const domM = new JSDOM(pg.text, {
+      url: BASE + '/marketer.html', runScripts: 'dangerously', resources: new CookieLoader(cookie),
+      pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+      beforeParse(w) { w.fetch = (...a) => globalThis.fetch(...a); w.AbortController = globalThis.AbortController; }
+    });
+    await new Promise((r) => setTimeout(r, 5000));
+    const dd = domM.window.document;
+    out.marketer_dash = {
+      sidebar: dd.querySelectorAll('.dash-side').length,
+      tabs: [...dd.querySelectorAll('.ds-tab[data-tab]')].map((b) => b.getAttribute('data-title')),
+      panes: dd.querySelectorAll('.pane').length,
+      has_store_header: !!dd.querySelector('header.site'),
+      css_loaded: [...dd.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')).some((h) => /dash\.css/.test(h || ''))
+    };
+    domM.window.close();
+  } catch (e) { out.marketer_dash = { error: String(e).slice(0, 140) }; }
 
   // صفحة الطلب: اسم + صورة + سعر تقريبي + ملاحظات
   try {

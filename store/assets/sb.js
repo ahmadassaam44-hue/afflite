@@ -425,7 +425,13 @@
       total: o.total,
       status: o.status,
       created_at: o.created_at,
-      items: [{ name: o.pname, qty: o.qty, price: o.unit_price }]
+      items: [{ name: o.pname, qty: o.qty, price: o.unit_price }],
+      pname: o.pname || '',
+      qty: o.qty || 1,
+      unit_price: o.unit_price || 0,
+      city: o.city || '',
+      phone: o.customer_phone || '',
+      ref: o.marketer_ref || ''
     };
   }
 

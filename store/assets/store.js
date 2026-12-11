@@ -191,44 +191,32 @@
       if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('ar-EG');
       if (!all.length) { box.innerHTML = '<div class="empty">مفيش منتجات متاحة حاليًا.</div>'; return; }
 
-      var byNew = all.slice().sort(function (a, b) {
-        return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+      /* كل كاتيجوري: سلايدر بحد أقصى 10 منتجات + «اكتشف المزيد» */
+      var groups = {}, order = [];
+      all.forEach(function (p) {
+        var c = catOf(p);
+        if (!groups[c.key]) { groups[c.key] = { cat: c, rows: [] }; order.push(c.key); }
+        groups[c.key].rows.push(p);
       });
-      var bySold = all.slice().sort(function (a, b) {
-        return (Number(a.rank) || 9999) - (Number(b.rank) || 9999);
-      });
-      var byBest = all.slice().sort(function (a, b) {
-        var sa = Number(a.stock) || 0, sb = Number(b.stock) || 0;
-        if (sb !== sa) return sb - sa;
-        return (Number(a.price) || 0) - (Number(b.price) || 0);
-      });
-      var byViews = all.slice().sort(function (a, b) {
-        var ka = String(a.key || ''), kb = String(b.key || '');
-        var ha = 0, hb = 0, i;
-        for (i = 0; i < ka.length; i++) ha = (ha * 31 + ka.charCodeAt(i)) % 100003;
-        for (i = 0; i < kb.length; i++) hb = (hb * 31 + kb.charCodeAt(i)) % 100003;
-        return hb - ha;
-      });
+      var seq = CATS.map(function (c) { return c.key; }).filter(function (k) { return groups[k]; });
+      if (groups.other) seq.push('other');
 
-      function take(list, n, seen) {
-        var out = [];
-        for (var i = 0; i < list.length && out.length < n; i++) {
-          if (seen.indexOf(list[i].key) >= 0) continue;
-          seen.push(list[i].key); out.push(list[i]);
-        }
-        return out;
-      }
-      var seen = [];
-      var sNew = take(byNew, 8, seen);
-      var sSold = take(bySold, 8, seen);
-      var sBest = take(byBest, 8, seen);
-      var sViews = take(byViews, 8, seen);
+      box.innerHTML = seq.map(function (k) {
+        var g = groups[k];
+        var rows = g.rows.slice(0, 10);
+        return '<div class="cat-sec">' +
+          '<div class="sec-title"><h2>' + esc(g.cat.label) + '</h2>' +
+            '<a href="category.html?c=' + encodeURIComponent(k) + '">اكتشف المزيد (' +
+            g.rows.length.toLocaleString('ar-EG') + ') ‹</a></div>' +
+          '<div class="hslide">' +
+            '<button type="button" class="hs-btn hs-prev" aria-label="السابق">‹</button>' +
+            '<div class="hs-track">' + rows.map(productCard).join('') + '</div>' +
+            '<button type="button" class="hs-btn hs-next" aria-label="التالي">›</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
 
-      box.innerHTML =
-        sectionHtml('أحدث المنتجات', sNew, 'products.html') +
-        sectionHtml('الأكثر مبيعاً', sSold, 'products.html') +
-        sectionHtml('أفضل المنتجات', sBest, 'products.html') +
-        sectionHtml('الأكثر مشاهدة', sViews, 'products.html');
+      wireSliders(box);
 
       if (catsBox) {
         var counts = {};
@@ -242,6 +230,31 @@
       }
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* أسهم السلايدرات الأفقية */
+  function wireSliders(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('.hslide'), function (hs) {
+      if (hs.dataset.wired) return;
+      hs.dataset.wired = '1';
+      var track = hs.querySelector('.hs-track');
+      var prev = hs.querySelector('.hs-prev'), next = hs.querySelector('.hs-next');
+      if (!track) return;
+      function step(dir) {
+        var card = track.querySelector('.card');
+        var w = card ? card.getBoundingClientRect().width + 14 : 240;
+        track.scrollBy({ left: dir * w * 2.2, behavior: 'smooth' });
+      }
+      prev && prev.addEventListener('click', function () { step(1); });
+      next && next.addEventListener('click', function () { step(-1); });
+      function upd() {
+        var max = track.scrollWidth - track.clientWidth - 4;
+        if (prev) prev.classList.toggle('off', track.scrollLeft >= max);
+        if (next) next.classList.toggle('off', track.scrollLeft <= 4);
+      }
+      track.addEventListener('scroll', upd);
+      setTimeout(upd, 300);
     });
   }
 

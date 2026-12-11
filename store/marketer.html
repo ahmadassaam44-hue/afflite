@@ -4,122 +4,229 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#131921" />
-<meta name="description" content="لوحة المسوّق — طلباتك، عمولاتك، رابط الإحالة، وإشعاراتك في مكان واحد." />
+<meta name="description" content="لوحة المسوّق — طلباتك، عمولاتك، ورابط الإحالة في مكان واحد." />
 <title>لوحة المسوّق | Daily Store — ديلي ستور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261217a" />
-<link rel="stylesheet" href="assets/store.css?v=20261217a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261217a" />
+<link rel="stylesheet" href="assets/style.css?v=20261218a" />
+<link rel="stylesheet" href="assets/store.css?v=20261218a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261218a" />
+<link rel="stylesheet" href="assets/dash.css?v=20261218a" />
 </head>
-<body data-page="marketer">
-<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
+<body class="dash-body" data-page="marketer">
 
-<header class="site">
-  <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Daily Store — الرئيسية">
-      <span class="logo-mark">DS</span>
-      <span><span class="logo-name">Daily <span>Store</span></span><br /><span class="logo-sub">ديلي ستور — منتجات بيتها</span></span>
-    </a>
-    <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
-      <input name="q" type="search" placeholder="دوّر على منتج…" aria-label="بحث في المنتجات" />
-      <button class="btn btn-cta" type="submit">بحث</button>
-    </form>
-    <div class="nav-actions" id="navActions"></div>
-  </div>
-  <nav class="mainnav" aria-label="أقسام الموقع"><div class="mainnav-in" id="mainNav"></div></nav>
-</header>
+<div class="dash-mask" id="dashMask" aria-hidden="true"></div>
 
-<div class="sb-banner" id="sbBanner" hidden></div>
+<div class="dash-shell">
+  <aside class="dash-side" id="dashSide" aria-label="قائمة لوحة المسوّق">
+    <div class="ds-brand">
+      <a class="ds-logo" href="index.html" aria-label="المتجر">
+        <span class="logo-mark">DS</span>
+        <span><b>Daily Store</b><small>لوحة المسوّق</small></span>
+      </a>
+      <button type="button" class="ds-close" id="dsClose" aria-label="إغلاق القائمة">✕</button>
+    </div>
 
-<main>
-  <div class="wrap">
-    <div class="page-head">
-      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>لوحة المسوّق</b></div>
-      <div class="page-head-row">
-        <div>
-          <h1 class="page-title">لوحة المسوّق — <span id="mkName">…</span></h1>
-          <p class="page-sub">الحساب: <span id="mkMail">…</span> · <span id="mkStatus"></span></p>
-        </div>
-        <div class="page-actions">
-        <a class="btn btn-soft btn-sm" href="index.html">عرض المتجر</a>
-        <a class="btn btn-accent btn-sm" href="products.html">🛍️ المنتجات</a>
-          <button class="btn btn-ghost2 btn-sm" id="mkLogout" type="button">خروج</button>
-        </div>
+    <div class="ds-user">
+      <span class="ds-ava" id="dsAva">م</span>
+      <div class="ds-user-info">
+        <b id="dsName">…</b>
+        <small id="dsCode">كود الإحالة: …</small>
       </div>
     </div>
 
-    <div class="dash-layout">
-      <aside class="dash-side">
-        <div class="dash-side-title">حساب المسوّق</div>
-        <div class="tabs dash-tabs" id="dashTabs">
-          <button class="tab active" data-dtab="overview">نظرة عامة</button>
-          <button class="tab" data-dtab="orders">طلباتي</button>
-          <button class="tab" data-dtab="comm">عمولاتي</button>
-          <button class="tab" data-dtab="ref">رابط الإحالة</button>
-          <button class="tab" data-dtab="notify">الإشعارات</button>
-        </div>
-      </aside>
+    <nav class="ds-nav">
+      <p class="ds-sec">لوحتي</p>
+      <button type="button" class="ds-tab on" data-tab="overview" data-title="نظرة عامة"><span class="ic">📊</span><span>نظرة عامة</span></button>
+      <button type="button" class="ds-tab" data-tab="orders" data-title="طلباتي"><span class="ic">🧾</span><span>طلباتي</span><em class="pill-n" id="navOrders">0</em></button>
+      <button type="button" class="ds-tab" data-tab="wallet" data-title="المحفظة والعمولات"><span class="ic">💰</span><span>المحفظة والعمولات</span></button>
+      <button type="button" class="ds-tab" data-tab="calc" data-title="حاسبة الأرباح"><span class="ic">🧮</span><span>حاسبة الأرباح</span></button>
 
-      <div class="dash-main">
-        <div class="tabpane active" id="dtab-overview">
-          <div class="kpi-grid" id="mkKpis">
-            <div class="kpi"><b>…</b><small>بنحمّل الأرقام</small></div>
-          </div>
-          <div class="panel">
-            <h3 style="margin:0 0 .2rem">ابدأ من هنا</h3>
-            <p style="margin:0 0 .6rem">خد رابط الإحالة من تاب «رابط الإحالة» وابعته لعملائك — كل طلب منه بيتسجل باسمك.</p>
-            <div style="display:flex; gap:.5rem; flex-wrap:wrap">
-              <a class="btn btn-cta btn-sm" href="products.html">اتفرج على المنتجات</a>
-              <a class="btn btn-soft btn-sm" href="order.html">سجّل طلب بنفسك</a>
-            </div>
-          </div>
-        </div>
+      <p class="ds-sec">التسويق</p>
+      <button type="button" class="ds-tab" data-tab="link" data-title="رابط الإحالة"><span class="ic">🔗</span><span>رابط الإحالة</span></button>
+      <button type="button" class="ds-tab" data-tab="catalog" data-title="الكتالوج والعمولات"><span class="ic">🗂️</span><span>الكتالوج والعمولات</span></button>
+      <button type="button" class="ds-tab" data-tab="notifs" data-title="الإشعارات"><span class="ic">🔔</span><span>الإشعارات</span><em class="pill-n" id="navNotifs">0</em></button>
 
-        <div class="tabpane" id="dtab-orders">
-          <div class="sec-title"><h2>طلباتي</h2><span class="hint">آخر 200 طلب</span></div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>كود الطلب</th><th>العميل</th><th>المنتج</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
-              <tbody id="mkOrders"><tr><td colspan="6"><div class="empty">بنحمّل الطلبات…</div></td></tr></tbody>
-            </table>
-          </div>
-        </div>
+      <p class="ds-sec">الحساب</p>
+      <button type="button" class="ds-tab" data-tab="profile" data-title="بياناتي"><span class="ic">👤</span><span>بياناتي وإعداداتي</span></button>
+      <button type="button" class="ds-tab" data-tab="support" data-title="الدعم"><span class="ic">💬</span><span>الدعم المباشر</span></button>
+      <a class="ds-tab ds-link" href="index.html"><span class="ic">🏠</span><span>الرجوع للمتجر</span></a>
+      <button type="button" class="ds-tab ds-logout" id="dsLogout"><span class="ic">🚪</span><span>تسجيل الخروج</span></button>
+    </nav>
+  </aside>
 
-        <div class="tabpane" id="dtab-comm">
-          <div class="sec-title"><h2>عمولاتي</h2></div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>الطلب</th><th>العمولة</th><th>الحالة</th></tr></thead>
-              <tbody id="mkComms"><tr><td colspan="3"><div class="empty">بنحمّل العمولات…</div></td></tr></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="tabpane" id="dtab-ref">
-          <div class="panel">
-            <h3 style="margin:0 0 .2rem">رابط الإحالة بتاعك</h3>
-            <p style="margin:0 0 .3rem">أي حد يفتح الرابط ده ويطلب، الطلب بيتسجل باسمك تلقائيًا.</p>
-            <div class="ref-box">
-              <input id="refLink" type="text" readonly value="" aria-label="رابط الإحالة" />
-              <button class="btn btn-brand btn-sm" id="refCopy" type="button">انسخ الرابط</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="tabpane" id="dtab-notify">
-          <div class="sec-title"><h2>الإشعارات</h2></div>
-          <div class="panel" id="mkNotifs"><div class="empty">بنحمّل الإشعارات…</div></div>
-        </div>
+  <div class="dash-main">
+    <header class="dash-top">
+      <button type="button" class="dash-burger" id="dashBurger" aria-label="القائمة">☰</button>
+      <div class="dash-top-title"><b id="topTitle">نظرة عامة</b><small id="topSub">بيانات حسابك لحظة بلحظة</small></div>
+      <div class="dash-top-actions">
+        <a class="btn btn-soft btn-sm" href="products.html">المنتجات</a>
+        <a class="btn btn-brand btn-sm" href="link">رابطي</a>
       </div>
-    </div>
+    </header>
+
+    <main class="dash-content" id="dashContent">
+
+      <!-- نظرة عامة -->
+      <section class="pane on" id="pane-overview">
+        <div class="kpi-grid" id="kpis">
+          <div class="kpi"><span>طلباتي</span><b id="kOrders">—</b><small>إجمالي الطلبات من رابطك</small></div>
+          <div class="kpi"><span>إجمالي المبيعات</span><b id="kSales">—</b><small>قيمة الطلبات المسجلة</small></div>
+          <div class="kpi"><span>عمولة معلّقة</span><b id="kPending">—</b><small>بتتأكد بعد التسليم</small></div>
+          <div class="kpi"><span>عمولة مؤكدة</span><b id="kEarned">—</b><small>جاهزة للتحويل</small></div>
+        </div>
+
+        <div class="dash-box" id="refBox">
+          <div class="db-head"><h3>رابط الإحالة بتاعك</h3><button type="button" class="btn btn-soft btn-sm" id="copyRef">انسخ الرابط</button></div>
+          <div class="ref-line"><input id="refInput" readonly dir="ltr" value="…" /></div>
+          <p class="hint">أي زائر ييجي من الرابط ده بيتسجل باسمك لمدة 30 يوم، وأي طلب يعمله بيتحسب في لوحتك.</p>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>آخر الطلبات</h3><button type="button" class="btn btn-soft btn-sm" data-go="orders">كل الطلبات</button></div>
+          <div id="latestOrders" class="mini-list"><div class="dash-empty">بنحمّل…</div></div>
+        </div>
+      </section>
+
+      <!-- طلباتي -->
+      <section class="pane" id="pane-orders">
+        <div class="dash-box">
+          <div class="db-head">
+            <h3>طلباتي ومبيعاتي</h3>
+            <div class="db-actions">
+              <input type="search" id="ordSearch" placeholder="ابحث باسم المنتج أو رقم الطلب" />
+              <button type="button" class="btn btn-soft btn-sm" id="ordExport">تصدير CSV</button>
+            </div>
+          </div>
+          <div class="chip-row" id="ordChips"></div>
+          <div class="table-wrap">
+            <table class="dash-table" id="ordTable">
+              <thead><tr><th>الطلب</th><th>المنتج</th><th>العميل</th><th>المحافظة</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody><tr><td colspan="7" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="hint" id="ordCount"></p>
+        </div>
+      </section>
+
+      <!-- المحفظة -->
+      <section class="pane" id="pane-wallet">
+        <div class="kpi-grid">
+          <div class="kpi"><span>معلّقة</span><b id="wPending">—</b><small>طلبات لسه ماتسلّمتش</small></div>
+          <div class="kpi"><span>مؤكدة</span><b id="wConfirmed">—</b><small>مستحقة لك</small></div>
+          <div class="kpi"><span>مدفوعة</span><b id="wPaid">—</b><small>اتحوّلت قبل كده</small></div>
+        </div>
+        <div class="dash-box">
+          <div class="db-head"><h3>سجل العمولات</h3></div>
+          <div class="table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>الطلب</th><th>النوع</th><th>العمولة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody id="commRows"><tr><td colspan="5" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="hint">التحويل بيتم بعد تأكيد العمولة، على المحفظة أو الحساب المسجّل في بياناتك.</p>
+        </div>
+      </section>
+
+      <!-- حاسبة -->
+      <section class="pane" id="pane-calc">
+        <div class="dash-box">
+          <div class="db-head"><h3>حاسبة الأرباح</h3></div>
+          <div class="calc-grid">
+            <label>عدد الطلبات المتوقعة في الشهر<input id="cOrders" type="number" min="0" value="30" /></label>
+            <label>متوسط سعر الطلب (جنيه)<input id="cPrice" type="number" min="0" value="400" /></label>
+            <label>نسبة عمولتك (%)<input id="cRate" type="number" min="0" max="60" value="10" /></label>
+          </div>
+          <div class="calc-out">
+            <div><small>إجمالي المبيعات</small><b id="cSales">—</b></div>
+            <div><small>عمولتك الشهرية</small><b id="cComm">—</b></div>
+          </div>
+          <p class="hint">الحساب تقديري — العمولة الفعلية بتظهر في المحفظة لكل طلب على حدة.</p>
+        </div>
+      </section>
+
+      <!-- رابط الإحالة -->
+      <section class="pane" id="pane-link">
+        <div class="dash-box">
+          <div class="db-head"><h3>رابط الإحالة</h3><button type="button" class="btn btn-brand btn-sm" id="copyRef2">انسخ الرابط</button></div>
+          <div class="ref-line"><input id="refInput2" readonly dir="ltr" value="…" /></div>
+          <div class="share-row">
+            <a class="btn btn-soft btn-sm" id="shareWa" target="_blank" rel="noopener">مشاركة على واتساب</a>
+            <a class="btn btn-soft btn-sm" id="shareFb" target="_blank" rel="noopener">مشاركة على فيسبوك</a>
+            <a class="btn btn-soft btn-sm" id="openStore" target="_blank" rel="noopener">فتح المتجر بالرابط</a>
+          </div>
+          <ol class="steps-list">
+            <li>انسخ الرابط وابعته لأصحابك أو حطه في البايو.</li>
+            <li>الزائر بيفضل مربوط بكودك 30 يوم.</li>
+            <li>أول ما يطلب، الطلب بيظهر في «طلباتي» باسمك.</li>
+          </ol>
+        </div>
+        <div class="dash-box">
+          <div class="db-head"><h3>كود الإحالة</h3></div>
+          <div class="code-big" id="refCodeBig">…</div>
+        </div>
+      </section>
+
+      <!-- الكتالوج -->
+      <section class="pane" id="pane-catalog">
+        <div class="dash-box">
+          <div class="db-head">
+            <h3>الكتالوج والعمولات</h3>
+            <div class="db-actions"><input type="search" id="catSearch" placeholder="ابحث عن منتج" /></div>
+          </div>
+          <div class="cat-list" id="catList"><div class="dash-empty">بنحمّل…</div></div>
+        </div>
+      </section>
+
+      <!-- الإشعارات -->
+      <section class="pane" id="pane-notifs">
+        <div class="dash-box">
+          <div class="db-head"><h3>الإشعارات</h3></div>
+          <div id="notifList"><div class="dash-empty">بنحمّل…</div></div>
+        </div>
+      </section>
+
+      <!-- بياناتي -->
+      <section class="pane" id="pane-profile">
+        <div class="dash-box">
+          <div class="db-head"><h3>بياناتي</h3></div>
+          <div class="prof-grid" id="profGrid"><div class="dash-empty">بنحمّل…</div></div>
+          <div class="db-actions" style="margin-top:1rem">
+            <a class="btn btn-soft btn-sm" href="forgot.html">تغيير كلمة السر</a>
+            <a class="btn btn-soft btn-sm" href="register.html">حساب مسوّق جديد</a>
+            <button type="button" class="btn btn-ghost2 btn-sm" id="profLogout">تسجيل الخروج</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- الدعم -->
+      <section class="pane" id="pane-support">
+        <div class="dash-box">
+          <div class="db-head"><h3>الدعم المباشر</h3></div>
+          <p>لو عندك مشكلة في طلب أو عمولة، ابعتلنا رقم الطلب وهنراجعها. متوسط الرد خلال 24 ساعة.</p>
+          <div class="db-actions" style="margin-top:.8rem">
+            <a class="btn btn-brand btn-sm" id="supportWa" target="_blank" rel="noopener">كلمنا على واتساب</a>
+            <a class="btn btn-soft btn-sm" href="returns.html">سياسة الاستبدال</a>
+            <a class="btn btn-soft btn-sm" href="terms.html">سياسة الاستخدام</a>
+          </div>
+          <div class="faq">
+            <details open><summary>عمولتي لسه معلّقة، ليه؟</summary><p>العمولة بتتأكد بعد ما الطلب يتسلّم للعميل. لو الطلب اتلغي أو اترجع، العمولة بتُلغى تلقائيًا.</p></details>
+            <details><summary>الطلب اللي جالي مش في طلباتي؟</summary><p>اتأكد إن العميل فتح الموقع من رابطك وطلب في نفس المتصفح، أو إنه مامسحش بيانات المتصفح قبل الطلب.</p></details>
+            <details><summary>إمتى بقبض؟</summary><p>بعد تأكيد العمولات، وبتتحوّل على المحفظة أو الحساب اللي في بياناتك.</p></details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="dash-foot">© 2026 Daily Store — لوحة المسوّق · <a href="index.html">المتجر</a> · <a href="affiliate.html">برنامج المسوّقين</a></footer>
   </div>
-</main>
+</div>
 
-<footer class="site-foot" id="siteFoot"></footer>
+<div id="toast2" class="toast2"></div>
 
-<script src="assets/sb.js?v=20261217a"></script>
-<script src="assets/store.js?v=20261217a"></script>
+<script src="assets/sb.js?v=20261218a"></script>
+<script src="assets/dash.js?v=20261218a"></script>
 </body>
 </html>
