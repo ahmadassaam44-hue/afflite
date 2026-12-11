@@ -1,5 +1,26 @@
 {
- "at": "2026-12-11T02:02:36Z",
- "error": "{\"message\":\"Failed to run sql query: ERROR:  23503: insert or update on table \\\"products\\\" violates foreign key constraint \\\"products_platform_fkey\\\"\\nDETAIL:  Key (platform)=(shopmart) is not present in table \\\"platforms\\\".\\n\"}",
- "step": "insert"
+ "at": "2026-12-11T02:03:49Z",
+ "inserted": 84,
+ "after": [
+  {
+   "platform": "angazny",
+   "n": 3
+  },
+  {
+   "platform": "safqa",
+   "n": 100
+  },
+  {
+   "platform": "shopmart",
+   "n": 56
+  }
+ ],
+ "total": [
+  {
+   "n": 159
+  }
+ ],
+ "keep": 159,
+ "missing_after": [],
+ "missing_count": 0
 }
