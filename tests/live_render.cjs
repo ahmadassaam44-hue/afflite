@@ -1,4 +1,4 @@
-/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 13 */
+/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 14 */
 const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
 const fs = require('fs');
 
@@ -217,6 +217,16 @@ class CookieLoader extends ResourceLoader {
       catalog_kpis: dd.querySelectorAll('#pane-catalog .kpi').length,
       pv_modal: !!dd.querySelector('#prodView') && !!dd.querySelector('#prodViewBody'),
       catalog_btn_copy: !!dd.querySelector('#catList [data-copy]'),
+      ai_pane: !!dd.querySelector('#pane-ai'),
+      ai_chat: !!dd.querySelector('#aiChat') && !!dd.querySelector('#aiMic') && !!dd.querySelector('#aiVoiceToggle'),
+      ai_picks_box: !!dd.querySelector('#aiPicks'),
+      track_box: !!dd.querySelector('#trackBox') && !!dd.querySelector('#refShort'),
+      order_picker: !!dd.querySelector('#ofProdSel') && !!dd.querySelector('#ofProdSearch'),
+      price_is_hidden: ((dd.querySelector('#ofPrice') || {}).type || '') === 'hidden',
+      info_sheet: !!dd.querySelector('#infoSheet') && !!dd.querySelector('#infoBody'),
+      top_products_internal: !!dd.querySelector('[data-go="catalog"]') && !dd.querySelector('.dash-top a[href="products.html"]'),
+      faq_policy_buttons: dd.querySelectorAll('[data-info]').length,
+      short_copy_btn: !!dd.querySelector('#copyShort'),
       prod_strip: !!dd.querySelector('#ofProd'),
       nav_count: !!dd.querySelector('#navCatalog'),
       tab_label: ((dd.querySelector('.ds-tab[data-tab="catalog"] span:last-child') || {}).textContent || ''),
@@ -224,6 +234,18 @@ class CookieLoader extends ResourceLoader {
     };
     domM.window.close();
   } catch (e) { out.marketer_dash = { error: String(e).slice(0, 140) }; }
+
+  // اللينك القصير: الصفحة موجودة وبتقرأ الكود
+  try {
+    const sp = await raw(BASE + '/s.html?r=TEST01', cookie);
+    out.short_page = {
+      status: sp.status,
+      len: sp.text.length,
+      has_logic: /short_code=eq/.test(sp.text),
+      has_ref: /ds_ref/.test(sp.text),
+      is_html: /<html/i.test(sp.text)
+    };
+  } catch (e) { out.short_page = { error: String(e).slice(0, 120) }; }
 
   // صفحة الطلب: اسم + صورة + سعر تقريبي + ملاحظات
   try {
