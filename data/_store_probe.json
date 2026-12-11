@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-11T02:32:01Z",
+ "paths": {
+  "/": {
+   "code": 200,
+   "bytes": 844,
+   "looks_store": false
+  },
+  "/store/": {
+   "code": 200,
+   "bytes": 850,
+   "looks_store": true
+  },
+  "/store/index.html": {
+   "code": 200,
+   "bytes": 860,
+   "looks_store": true
+  },
+  "/store/products.html": {
+   "code": 200,
+   "bytes": 863,
+   "looks_store": true
+  },
+  "/store/services.html": {
+   "code": 200,
+   "bytes": 863,
+   "looks_store": true
+  }
+ }
+}

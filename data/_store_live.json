@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-11T02:31:46Z",
+ "products": {
+  "ok": false,
+  "code": 401,
+  "error": "{\"message\":\"Invalid API key\",\"hint\":\"Double check your Supabase `anon` or `service_role` API key.\"}"
+ },
+ "services": {
+  "ok": false,
+  "code": 401,
+  "error": "{\"message\":\"Invalid API key\",\"hint\":\"Double check your Supabase `anon` or `service_role` API key.\"}"
+ },
+ "shipping": {
+  "ok": false,
+  "code": 401,
+  "error": "{\"message\":\"Invalid API key\",\"hint\":\"Double check your Supabase `anon` or `service_role` API key.\"}"
+ },
+ "services_rls": {
+  "rls": [
+   {
+    "relrowsecurity": true
+   }
+  ],
+  "policies": [
+   {
+    "policyname": "services_public_read"
+   }
+  ]
+ }
+}

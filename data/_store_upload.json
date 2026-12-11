@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-11T02:31:47Z",
+ "root": "/egytvpro.ct.ws/htdocs",
+ "uploaded": 11,
+ "files": [
+  "index.html",
+  "login.html",
+  "marketer.html",
+  "order.html",
+  "products.html",
+  "services.html",
+  "assets/demo.js",
+  "assets/sb.js",
+  "assets/store.css",
+  "assets/store.js",
+  "assets/style.css"
+ ],
+ "failed": []
+}
