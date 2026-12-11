@@ -1,6 +1,6 @@
 {
- "at": "2026-12-11T13:21:04Z",
- "uploaded": 24,
+ "at": "2026-12-11T13:50:03Z",
+ "uploaded": 28,
  "failed": [],
  "removed_stale": [],
  "checks": {
@@ -17,16 +17,16 @@
    "remote": 4983
   },
   "assets/store.js": {
-   "local": 40583,
-   "remote": 40583
+   "local": 41161,
+   "remote": 41161
   },
   "assets/store.css": {
    "local": 17289,
    "remote": 17289
   },
   "assets/sb.js": {
-   "local": 20746,
-   "remote": 20746
+   "local": 22746,
+   "remote": 22746
   }
  }
 }
