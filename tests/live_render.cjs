@@ -1,4 +1,4 @@
-/* بيحمّل الموقع المنشور فعليًا (بعد تخطي حماية الاستضافة) وينفّذ الـJS كأنه متصفح — نسخة 4 */
+/* بيحمّل الموقع المنشور فعليًا (بعد تخطي حماية الاستضافة) وينفّذ الـJS كأنه متصفح — نسخة 5 */
 const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
 const fs = require('fs');
 
