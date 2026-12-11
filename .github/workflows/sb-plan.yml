@@ -1,0 +1,93 @@
+name: تحليل قبل التنظيف (قراءة بس)
+
+# بيجمع الأرقام اللي محتاجينها قبل أي حذف: فيها مبيعات؟ إيه صفوف الشحن؟ كام منتج ملابس/أحذية؟ مين الحسابات؟
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-plan.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-plan')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: جمع الأرقام
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'
+          TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          def q(sql,label,limit=None):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=240) as r:
+                      rows=json.loads(r.read().decode())
+                      s=str(rows)
+                      print('%-20s %s' % (label, s[:300]))
+                      return rows[:limit] if limit else rows
+              except urllib.error.HTTPError as e:
+                  print('%-20s FAIL %s' % (label, e.read().decode()[:250])); return None
+              except Exception as e:
+                  print('%-20s ERR %s' % (label, str(e)[:150])); return None
+
+          # مستندات app_docs (فيها تاريخ الموقع: طلبات/أرشيف؟)
+          out['app_docs']=q("select name, updated_at, length(data::text) as bytes from public.app_docs order by name;",'app_docs')
+          out['app_docs_peek']=q("select name, left(data::text, 160) as head from public.app_docs order by name;",'app_docs_peek')
+
+          # هل فيه أي عمود مبيعات؟
+          out['sales_cols']=q("""
+            select table_name, column_name from information_schema.columns
+            where table_schema='public' and (column_name ilike '%sold%' or column_name ilike '%sales%'
+              or column_name ilike '%qty%' or column_name ilike '%orders%' or column_name ilike '%rank%')
+            order by table_name, column_name;""",'sales_cols')
+
+          out['counts']=q("""select
+              (select count(*) from public.products) as products,
+              (select count(*) from public.orders) as orders,
+              (select count(*) from public.profiles) as profiles,
+              (select count(*) from public.shipping) as shipping,
+              (select count(*) from public.reviews) as reviews,
+              (select count(*) from public.product_views) as pviews;""",'counts')
+
+          out['products_by_platform']=q("select platform, count(*) as n from public.products group by platform order by n desc;",'by_platform')
+
+          # ملابس وأحذية (بالاسم)
+          out['clothing']=q(r"""
+            select count(*) as n from public.products
+            where name ~ '(ملابس|فستان|قميص|تيشيرت|تي شيرت|بنطلون|جاكيت|بلوزة|عباية|بدلة|طقم|أطقم|حذاء|احذية|أحذية|كوتشي|صندل|شوز|شبشب|سنيكر|بوط|جيب|تنورة|سويت|هودي)';
+          """,'clothing_count')
+
+          # الشحن
+          out['shipping_by_platform']=q("select platform, count(*) as n, min(region) as sample_region, min(fee) as sample_fee from public.shipping group by platform order by platform;",'ship_platforms')
+          out['shipping_timehand']=q("select * from public.shipping where platform ilike '%timehand%' or platform ilike '%تايم%' order by region;",'ship_timehand',limit=50)
+
+          # الحسابات
+          out['profiles_list']=q("select p.email, p.updated_at, (p.data->>'role') as role from public.profiles p order by p.email;",'profiles')
+          out['auth_users']=q("select email, created_at, last_sign_in_at, email_confirmed_at from auth.users order by created_at;",'auth_users')
+
+          os.makedirs('data',exist_ok=True)
+          json.dump(out,open('data/_sb_plan.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          PY
+
+      - name: حفظ التقرير
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_sb_plan.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "تحليل قبل التنظيف [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
