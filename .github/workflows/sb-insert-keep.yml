@@ -45,6 +45,11 @@ jobs:
                             ensure_ascii=False,indent=1)
                   raise SystemExit(1)
 
+          # لازم المنصات تكون موجودة (FK)
+          q("insert into public.platforms (key, name) values ('shopmart','شوب مارت'), "
+            "('angazny','أنجزني') on conflict (key) do nothing;",'plats')
+          print('المنصات:', q("select key, name from public.platforms order by key;",'plat_list'))
+
           rows=json.load(open('data/_insert_products.json',encoding='utf-8'))
           payload=json.dumps(rows,ensure_ascii=False).replace("'","''")
           sql = """
