@@ -232,6 +232,32 @@ class CookieLoader extends ResourceLoader {
     dom6.window.close();
   } catch (e) { out.order_form = { error: String(e).slice(0, 140) }; }
 
+  /* فحص ملفات التثبيت (PWA) على السيرفر */
+  try {
+    const B = 'https://egytvpro.ct.ws/';
+    const mf = await fetch(B + 'manifest.webmanifest');
+    const mt = await mf.text();
+    let mj = null; try { mj = JSON.parse(mt); } catch (e) {}
+    const sw = await fetch(B + 'sw.js');
+    const swt = await sw.text();
+    const ic = await fetch(B + 'assets/icons/icon-192.png');
+    const buf = Buffer.from(await ic.arrayBuffer());
+    out.pwa_files = {
+      manifest_status: mf.status,
+      manifest_ctype: mf.headers.get('content-type'),
+      manifest_name: mj && mj.name,
+      manifest_icons: mj ? (mj.icons || []).length : 0,
+      manifest_start: mj && mj.start_url,
+      sw_status: sw.status,
+      sw_ctype: sw.headers.get('content-type'),
+      sw_bytes: swt.length,
+      sw_has_fetch: /addEventListener\('fetch'/.test(swt),
+      icon_status: ic.status,
+      icon_bytes: buf.length,
+      icon_png: buf.slice(1, 4).toString() === 'PNG'
+    };
+  } catch (e) { out.pwa_files = { error: String(e).slice(0, 160) }; }
+
   fs.writeFileSync('data/_live_render.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 2500));
   process.exit(0);
