@@ -13,23 +13,22 @@ async function raw(url, cookie) {
   return { status: res.status, text, headers: res.headers };
 }
 
-/* بيشغّل نص التحدي عشان يطلّع الكوكي */
+/* بيشغّل التحدي كامل (بيحمّل /aes.js) ويطلّع الكوكيز الحقيقية */
 async function solve(html, url) {
-  const cookies = {};
-  const dom = new JSDOM(html, { url, runScripts: 'dangerously' });
-  const w = dom.window;
-  Object.defineProperty(w.document, 'cookie', {
-    get() { return Object.entries(cookies).map(([k, v]) => k + '=' + v).join('; '); },
-    set(v) {
-      const [pair] = String(v).split(';');
-      const i = pair.indexOf('=');
-      if (i > 0) cookies[pair.slice(0, i).trim()] = pair.slice(i + 1).trim();
-    }
+  const { CookieJar } = require('jsdom');
+  const jar = new CookieJar();
+  const vc = new VirtualConsole(); // بيمسك تحذيرات التنقل
+  const dom = new JSDOM(html, {
+    url,
+    runScripts: 'dangerously',
+    resources: 'usable',
+    cookieJar: jar,
+    virtualConsole: vc
   });
-  try { w.location.reload = () => {}; } catch (e) {}
-  await new Promise((r) => setTimeout(r, 1500));
+  await new Promise((r) => setTimeout(r, 6000));
+  const list = jar.getCookieStringSync(url) || '';
   dom.window.close();
-  return Object.entries(cookies).map(([k, v]) => k + '=' + v).join('; ');
+  return list;
 }
 
 async function probe(url) {
@@ -67,11 +66,10 @@ async function probe(url) {
 (async () => {
   const urls = [
     'https://egytvpro.ct.ws/',
-    'https://egytvpro.ct.ws/index.html',
-    'https://egytvpro.ct.ws/product.html?id=test',
-    'https://egytvpro.ct.ws/assets/store.js',
+    'https://egytvpro.ct.ws/register.html',
     'https://wafirinhalk.ct.ws/',
-    'https://wafirinhalk.ct.ws/login.html'
+    'https://wafirinhalk.ct.ws/register.html',
+    'https://wafirinhalk.ct.ws/assets/store.js'
   ];
   const out = { at: new Date().toISOString(), results: [] };
   for (const u of urls) {
