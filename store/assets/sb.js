@@ -256,8 +256,38 @@
           p.ext_id = raw.ext_id;
           p.updated_at = raw.updated_at;
           p.price_text = raw.price_text;
+          p.video_url = raw.video_url || '';
+          p.drive_url = raw.drive_url || '';
+          p.specs = raw.specs || null;
+          p.material = raw.material || '';
+          p.warranty = raw.warranty || '';
           return p;
         });
+    });
+  }
+
+  /* ---------------- تقييمات المنتج ---------------- */
+  function productReviews(uid) {
+    if (!uid) return Promise.resolve([]);
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at' +
+        '&product_uid=eq.' + encodeURIComponent(uid) + '&order=created_at.desc&limit=60', { headers: headers() })
+        .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    });
+  }
+
+  function addReview(uid, name, rating, comment) {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return { demo: true };
+      return fetch(CONFIG.url + '/rest/v1/reviews', {
+        method: 'POST',
+        headers: headers({ Prefer: 'return=representation' }),
+        body: JSON.stringify([{ product_uid: uid, user_name: name, rating: Number(rating) || 5, comment: comment }])
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error('مقدرناش نحفظ التقييم: ' + t.slice(0, 120)); });
+        return r.json();
+      });
     });
   }
 
@@ -352,7 +382,7 @@
       total: o.total || 0,
       customer_name: o.customer_name || o.name_customer || '',
       customer_phone: o.phone || '',
-      city: o.gov || '',
+      city: o.city || o.gov || '',
       address: o.address || '',
       note: o.note || '',
       marketer_ref: o.ref || refCode() || null,
@@ -508,13 +538,16 @@
     });
   }
 
-  function signUp(email, pass, name, phone) {
+  function signUp(email, pass, name, phone, extra) {
+    extra = extra || {};
     return ping().then(function (mode) {
       if (mode === 'demo') {
         setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: name } } });
         return { demo: true };
       }
-      return authCall('signup', { email: email, password: pass, data: { full_name: name, phone: phone || '' } })
+      return authCall('signup', { email: email, password: pass, data: {
+        full_name: name, phone: phone || '', whatsapp: extra.whatsapp || '',
+        gov: extra.gov || '', city: extra.city || '' } })
         .then(function (d) {
           if (d && d.access_token) {
             setSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
@@ -555,6 +588,8 @@
     getProduct: getProduct,
     allProducts: allProducts,
     relatedProducts: relatedProducts,
+    productReviews: productReviews,
+    addReview: addReview,
     resetPassword: resetPassword,
     verifyRecovery: verifyRecovery,
     updatePassword: updatePassword,

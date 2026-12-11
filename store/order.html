@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#131921" />
-<meta name="description" content="سجّل طلب خدمة في Daily Store — بنكلمك خلال 24 ساعة لتأكيد التفاصيل والسعر النهائي." />
+<meta name="description" content="سجّل طلب منتج من Daily Store — بنكلمك خلال 24 ساعة لتأكيد التفاصيل والتوصيل." />
 <title>اطلب منتج | Daily Store — ديلي ستور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/theme.css?v=20261215a" />
 </head>
 <body data-page="order">
-<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a href="register.html">تسجيل</a><a class="tb-join" href="register.html">انضم كمسوّق</a></span></div>
+<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
 
 <header class="site">
   <div class="header-in">
@@ -64,6 +64,9 @@
       <label>المحافظة
         <select id="oGov" required></select>
       </label>
+      <label>المدينة / المنطقة
+        <select id="oCity" required></select>
+      </label>
       <label>الكمية
         <input id="oQty" type="number" min="1" value="1" />
       </label>
@@ -89,6 +92,7 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
+<script src="assets/eg-cities.js?v=20261215a"></script>
 <script src="assets/sb.js?v=20261215a"></script>
 <script src="assets/store.js?v=20261215a"></script>
 </body>

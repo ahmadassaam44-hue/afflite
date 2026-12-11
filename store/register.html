@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/theme.css?v=20261215a" />
 </head>
 <body data-page="register">
-<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a href="register.html">تسجيل</a><a class="tb-join" href="register.html">انضم كمسوّق</a></span></div>
+<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
 
 <header class="site">
   <div class="header-in">
@@ -49,6 +49,10 @@
           <label>الاسم بالكامل<input id="regName" type="text" autocomplete="name" placeholder="محمد أحمد علي" required /></label>
           <label>الإيميل<input id="regMail" type="email" autocomplete="email" placeholder="name@mail.com" dir="ltr" style="text-align:left" required /></label>
           <label>رقم الموبايل<input id="regPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+          <label>رقم الواتساب <small style="font-weight:700; color:var(--muted)">(اختياري)</small>
+            <input id="regWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx — لو مختلف" /></label>
+          <label>المحافظة<select id="regGov" required><option value="">اختار المحافظة</option></select></label>
+          <label>المدينة / المنطقة<select id="regCity" required><option value="">اختار المحافظة الأول</option></select></label>
           <label>كلمة السر<input id="regPass" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل" required /></label>
           <label>تأكيد كلمة السر<input id="regPass2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
           <div class="err-line" id="regErr"></div>
@@ -63,6 +67,7 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
+<script src="assets/eg-cities.js?v=20261215a"></script>
 <script src="assets/sb.js?v=20261215a"></script>
 <script src="assets/store.js?v=20261215a"></script>
 </body>

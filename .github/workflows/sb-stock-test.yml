@@ -1,0 +1,69 @@
+name: اختبار الستوك (طلب / تسليم / مرتجع)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-stock-test.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-stock-test')
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تجربة
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          def q(sql,label=''):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=120) as r:
+                      return json.loads(r.read().decode() or '[]')
+              except urllib.error.HTTPError as e:
+                  out.setdefault('errors',[]).append([label,e.read().decode()[:200]]); return None
+
+          row=q("select uid, stock_num from public.products where coalesce(stock_num,0) > 5 order by uid limit 1;",'pick')
+          out['picked']=row
+          uid=row[0]['uid']; before=row[0]['stock_num']
+          out['before']=before
+
+          q("""insert into public.orders (user_email, platform, product_id, status, pname, customer_name,
+                 customer_phone, city, qty, unit_price, total)
+                 values ('stock-test@local','store','%s','جديد','منتج اختبار','تست','01000000000','القاهرة',2,%s,0);
+              """ % (uid.replace("'","''"), 0), 'insert')
+          out['after_insert']=q("select stock_num from public.products where uid='%s';" % uid.replace("'","''"),'s1')
+
+          q("update public.orders set status='تم التسليم' where user_email='stock-test@local';",'deliver')
+          out['after_delivered']=q("select stock_num from public.products where uid='%s';" % uid.replace("'","''"),'s2')
+
+          q("update public.orders set status='مرتجع' where user_email='stock-test@local';",'return')
+          out['after_return']=q("select stock_num from public.products where uid='%s';" % uid.replace("'","''"),'s3')
+
+          q("delete from public.orders where user_email='stock-test@local';",'cleanup')
+          out['after_cleanup']=q("select stock_num from public.products where uid='%s';" % uid.replace("'","''"),'s4')
+          out['orders_left']=q("select count(*) c from public.orders;",'c')
+          json.dump(out,open('data/_stock_test.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(out,ensure_ascii=False)[:800])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_stock_test.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "اختبار الستوك [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
