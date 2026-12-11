@@ -1,0 +1,119 @@
+{
+ "at": "2026-12-11T07:12:24.911Z",
+ "results": [
+  {
+   "url": "https://egytvpro.ct.ws/",
+   "first_status": 200,
+   "first_bytes": 841,
+   "challenge": true,
+   "cookie_len": 0,
+   "bypassed": false,
+   "status": 200,
+   "bytes": 841,
+   "title": null,
+   "markers": {
+    "new_home": false,
+    "new_link_product": false,
+    "old_services": false,
+    "old_product_pages": false,
+    "store_link": false
+   },
+   "snippet": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f++)e+=(16>d[f]?\"0\":\"\")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers(\"f655ba9d09a112d4968c"
+  },
+  {
+   "url": "https://egytvpro.ct.ws/index.html",
+   "first_status": 200,
+   "first_bytes": 851,
+   "challenge": true,
+   "cookie_len": 0,
+   "bypassed": false,
+   "status": 200,
+   "bytes": 851,
+   "title": null,
+   "markers": {
+    "new_home": false,
+    "new_link_product": false,
+    "old_services": false,
+    "old_product_pages": false,
+    "store_link": false
+   },
+   "snippet": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f++)e+=(16>d[f]?\"0\":\"\")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers(\"f655ba9d09a112d4968c"
+  },
+  {
+   "url": "https://egytvpro.ct.ws/product.html?id=test",
+   "first_status": 200,
+   "first_bytes": 861,
+   "challenge": true,
+   "cookie_len": 0,
+   "bypassed": false,
+   "status": 200,
+   "bytes": 861,
+   "title": null,
+   "markers": {
+    "new_home": false,
+    "new_link_product": true,
+    "old_services": false,
+    "old_product_pages": false,
+    "store_link": false
+   },
+   "snippet": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f++)e+=(16>d[f]?\"0\":\"\")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers(\"f655ba9d09a112d4968c"
+  },
+  {
+   "url": "https://egytvpro.ct.ws/assets/store.js",
+   "first_status": 200,
+   "first_bytes": 856,
+   "challenge": true,
+   "cookie_len": 0,
+   "bypassed": false,
+   "status": 200,
+   "bytes": 856,
+   "title": null,
+   "markers": {
+    "new_home": false,
+    "new_link_product": false,
+    "old_services": false,
+    "old_product_pages": false,
+    "store_link": false
+   },
+   "snippet": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f++)e+=(16>d[f]?\"0\":\"\")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers(\"f655ba9d09a112d4968c"
+  },
+  {
+   "url": "https://wafirinhalk.ct.ws/",
+   "first_status": 200,
+   "first_bytes": 844,
+   "challenge": true,
+   "cookie_len": 0,
+   "bypassed": false,
+   "status": 200,
+   "bytes": 844,
+   "title": null,
+   "markers": {
+    "new_home": false,
+    "new_link_product": false,
+    "old_services": false,
+    "old_product_pages": false,
+    "store_link": false
+   },
+   "snippet": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f++)e+=(16>d[f]?\"0\":\"\")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers(\"f655ba9d09a112d4968c"
+  },
+  {
+   "url": "https://wafirinhalk.ct.ws/login.html",
+   "first_status": 200,
+   "first_bytes": 854,
+   "challenge": true,
+   "cookie_len": 0,
+   "bypassed": false,
+   "status": 200,
+   "bytes": 854,
+   "title": null,
+   "markers": {
+    "new_home": false,
+    "new_link_product": false,
+    "old_services": false,
+    "old_product_pages": false,
+    "store_link": false
+   },
+   "snippet": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f++)e+=(16>d[f]?\"0\":\"\")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers(\"f655ba9d09a112d4968c"
+  }
+ ]
+}
