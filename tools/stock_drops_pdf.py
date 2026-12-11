@@ -19,7 +19,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from stock_range_pdf import Report, fmt, short_date, NAVY, INK, MUTED, GREEN, RED, AMBER, SOFT  # noqa: E402
+from stock_range_pdf import Report, fmt, sgn, short_date, NAVY, INK, MUTED, GREEN, RED, AMBER, SOFT  # noqa: E402
 
 PLAT_AR = {'vendoor': 'فين-دور', 'angazny': 'أنجزني', 'shopmart': 'شوب مارت',
            'timehand': 'تايم هاند', 'safqa': 'صفقة', 'm5zoon': 'مخزون'}
@@ -43,7 +43,7 @@ def load(d_from, d_to):
 def collect(hist, meta, dates, plats):
     """يرجّع {منصة: [صفوف]} مرتبة بأكبر نقص."""
     out = defaultdict(list)
-    stats = defaultdict(lambda: {'n': 0, 'q0': 0, 'q1': 0})
+    stats = defaultdict(lambda: {'n': 0, 'q0': 0, 'q1': 0, 'up': 0, 'upn': 0})
     for key, pts in hist.items():
         plat = key.split('#', 1)[0]
         if plats and plat not in plats:
@@ -63,6 +63,9 @@ def collect(hist, meta, dates, plats):
         st['n'] += 1
         st['q0'] += q0
         st['q1'] += q1
+        if q1 > q0:
+            st['up'] += q1 - q0
+            st['upn'] += 1
         if q1 >= q0:
             continue
         info = meta.get(key) or {}
@@ -117,27 +120,31 @@ def build(data, stats, dates, out_path, top_n, plats):
     y += 24
 
     pdf.sec(y, 'ملخص المنصات', 'مرتّب بأكبر نقص')
-    cols = [('المنصة', 40), ('منتجات ليها قراءات', 32), ('منهم نزل ستوكه', 30),
-            ('ستوك البداية', 30), ('إجمالي النقص', 28), ('أكبر نقص لمنتج', 26)]
+    cols = [('المنصة', 30), ('منتجات', 20), ('منها نزل', 20), ('كمية نزلت', 26),
+            ('كمية طلعت', 24), ('صافي التغيير', 30), ('أكبر نقص', 26)]
     rows = []
-    tot_all = 0
+    tot_all = tot_up = 0
     for p in sorted(plats, key=lambda x: -sum(r['drop'] for r in data.get(x, []))):
         lst = data.get(p, [])
-        st = stats.get(p) or {'n': 0, 'q0': 0}
+        st = stats.get(p) or {'n': 0, 'q0': 0, 'up': 0}
         tot_all += st['n']
-        rows.append([PLAT_AR.get(p, p), fmt(st['n']), (fmt(len(lst)), RED), fmt(st['q0']),
-                     (fmt(sum(r['drop'] for r in lst)), RED),
+        tot_up += st.get('up', 0)
+        dn = sum(r['drop'] for r in lst)
+        rows.append([PLAT_AR.get(p, p), fmt(st['n']), (fmt(len(lst)), AMBER), (fmt(dn), RED),
+                     (fmt(st.get('up', 0)), GREEN), (sgn(st.get('up', 0) - dn), RED if st.get('up', 0) - dn < 0 else GREEN),
                      (fmt(max((r['drop'] for r in lst), default=0)), RED)])
-    rows.append([('الإجمالي', INK), fmt(tot_all), (fmt(tot_n), RED), '', (fmt(tot_drop), RED),
+    rows.append([('الإجمالي', INK), fmt(tot_all), fmt(tot_n), (fmt(tot_drop), RED), (fmt(tot_up), GREEN),
+                 (sgn(tot_up - tot_drop), RED if tot_up < tot_drop else GREEN),
                  (fmt(biggest['drop'] if biggest else 0), RED)])
-    y = pdf.table(y + 9, cols, rows, sizes=[7.6] * 6, aligns=['R', 'C', 'C', 'C', 'C', 'C'])
+    y = pdf.table(y + 9, cols, rows, sizes=[7.6] * 7, aligns=['R', 'C', 'C', 'C', 'C', 'C', 'C'])
 
     pdf.set_font('Amiri', '', 7.6)
     pdf.set_text_color(*MUTED)
     pdf.set_xy(12, y + 3)
     pdf.multi_cell(186, 5.2,
                    'الطريقة: بنقارن أول قراءة ستوك وآخر قراءة في الفترة لكل منتج، والترتيب بأكبر فرق نازل. '
-                   'منصة مخزون مستبعدة لأن قراءاتها اتوقفت من 08-12، ومنصة صفقة منفصلة عن الطلب ده (لو عايزها قولّي).',
+                   'عمود "كمية طلعت" معناه منتجات ستوكها زاد في نفس الفترة (تزويد أو إعادة توزيع مقاسات)، '
+                   'وصافي التغيير = طلع − نزل. منصة مخزون مستبعدة لأن قراءاتها اتوقفت من 08-12.',
                    align='R')
 
     # ---------- تفصيل كل منصة ----------
