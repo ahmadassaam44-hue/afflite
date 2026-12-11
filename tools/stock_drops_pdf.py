@@ -26,25 +26,111 @@ PLAT_AR = {'vendoor': 'فين-دور', 'angazny': 'أنجزني', 'shopmart': '�
 DEFAULT_PLATS = ['safqa', 'vendoor', 'timehand', 'angazny', 'shopmart']
 
 
+import re
+
+_TASHKEEL = re.compile(r'[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]')
+
+CAT_EXCLUDE = ('احذيه', 'حذاء', 'شوز', 'ملابس', 'slipper', 'shoe', 'clothing', 'clothes',
+               'footwear', 'sneaker', 'sandal', 'apparel', 'fashion')
+
+AR_EXCLUDE = (
+    # أحذية
+    'حذاء', 'احذيه', 'شبشب', 'سليبر', 'صندل', 'كوتشي', 'شوز', 'سنيكر', 'كلوج', 'موكاسان',
+    'بالرينا', 'باليه', 'كعب عالي', 'بوت رجالي', 'بوت حريمي', 'جزمه', 'جزمة',
+    # ملابس
+    'ملابس', 'تيشيرت', 'تيشرت', 'تى شيرت', 'قميص', 'بنطلون', 'بنطال', 'شروال', 'جاكيت', 'جاكت',
+    'سويت شيرت', 'هودي', 'هودى', 'ترنج', 'ترينج', 'ترتان', 'بلوزه', 'بلوفر', 'فستان', 'جيبه',
+    'عبايه', 'بيجامه', 'بدله', 'سوت ', 'شورت', 'بولو', 'كارديجان', 'كاردونيه', 'فيست', 'توينز',
+    'كورسيه', 'لانجيري', 'سوتيان', 'سالوبيت', 'كمونو', 'كافتان', 'تونيك', 'ليجنج', 'بيجاما',
+    'هودى', 'اوفر سايز', 'اوفرسايز', 'شيرت', 'بلوزات', 'تونيك',
+)
+
+EN_EXCLUDE = (
+    'shoes', 'shoe', 'sneakers', 'sneaker', 'slippers', 'slipper', 'slides', 'slide', 'mules', 'mule',
+    'clogs', 'clog', 'loafers', 'loafer', 'sandals', 'sandal', 'flip flop', 'crocs', 'boots', 'boot',
+    'bootie', 'heels', 'ballerina', 'ballerine', 'oxford', 'derby', 'trainers', 'trainer', 'boat',
+    'bomber', 'blazer', 'parka', 'coat', 'jacket', 'hoodie', 'sweatshirt', 'sweater', 'pullover',
+    'cardigan', 'shirt', 'tee', 'polo', 'pants', 'trousers', 'jeans', 'cargo', 'shorts', 'skirt',
+    'dress', 'gown', 'abaya', 'kaftan', 'kimono', 'suit', 'blouse', 'tank', 'vest', 'bra', 'lingerie',
+    'pajama', 'pyjama', 'nightgown', 'robe', 'socks', 'oversized', 'knit', 'half zip', 'body',
+    'sweatpants', 'sweatpant', 'trackpants', 'zipper', 'quarter zip', 'samba', 'sapo', 'sneaker',
+    'sliders', 'slider', 'slipper', 'flipflop', 'flip-flop', 'pumps', 'wedges', 'espadrille',
+    # ماركات بتبيع ملابس/أحذية على المنصات دي
+    'adidas', 'nike', 'puma', 'reebok', 'skechers', 'under armour', 'new balance', 'clarks',
+    'timberland', 'levis', "levi's", 'zara', 'bershka', 'gucci', 'hermes', 'prada', 'dior',
+    'ahly', 'fur comfort', 'sportive',
+)
+_EN_RX = re.compile(r'\b(' + '|'.join(re.escape(k) for k in EN_EXCLUDE) + r')\b')
+
+
+def norm(t):
+    t = _TASHKEEL.sub('', str(t or ''))
+    for a, b in (('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ى', 'ي'), ('ة', 'ه'), ('ـ', '')):
+        t = t.replace(a, b)
+    return t.lower().strip()
+
+
+def is_clothing(name, category):
+    """منتج ملابس أو أحذية؟ (كاتيجوري + اسم، لأن كاتيجوري المنصات مش دقيق)"""
+    cat, nm = norm(category), norm(name)
+    if cat and any(k in cat for k in CAT_EXCLUDE):
+        return True
+    if any(k in nm for k in AR_EXCLUDE):
+        return True
+    if _EN_RX.search(nm):
+        return True
+    return False
+
+
 def dm(d):
     """2026-12-05 → 05/12"""
     return '%s/%s' % (d[8:10], d[5:7])
 
 
-def load(d_from, d_to):
+def load_lite_categories():
+    """(plat, id) → category من ملفات lite_<plat>.json (أدق من stock_now)"""
+    cats = {}
+    for plat in ('safqa', 'vendoor', 'timehand', 'angazny', 'shopmart', 'storedooo'):
+        fp = os.path.join(ROOT, 'data', 'lite_%s.json' % plat)
+        if not os.path.exists(fp):
+            continue
+        try:
+            rows = json.load(open(fp, encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(rows, dict):
+            rows = list(rows.values())
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            pid = str(r.get('id') or '')
+            cat = (r.get('category') or '').strip()
+            if pid and cat:
+                cats[(plat, pid)] = cat
+    return cats
+
+
+def load(d_from, d_to=''):
     hist = json.load(open(os.path.join(ROOT, 'data', 'stock_history.json'), encoding='utf-8'))
     now = json.load(open(os.path.join(ROOT, 'data', 'stock_now.json'), encoding='utf-8'))
     meta = {'%s#%s' % (r.get('plat'), r.get('id')): r for r in now.get('rows', [])}
+    cats = load_lite_categories()
+    for k, r in meta.items():
+        c = cats.get((r.get('plat'), str(r.get('id'))))
+        if c:
+            r = dict(r)
+            r['category'] = c
+            meta[k] = r
     all_dates = sorted({d for v in hist.values() for d, _q in v})
     dates = [d for d in all_dates if d >= d_from and (not d_to or d <= d_to)]
     return hist, meta, dates
 
 
-def collect(hist, meta, dates, plats):
+def collect(hist, meta, dates, plats, drop_fashion=False):
     """يرجّع {منصة: [صفوف]} مرتبة بأكبر نقص."""
     out = defaultdict(list)
     zeros = defaultdict(list)
-    stats = defaultdict(lambda: {'n': 0, 'q0': 0, 'q1': 0, 'up': 0, 'upn': 0, 'zero': 0, 'low': 0})
+    stats = defaultdict(lambda: {'n': 0, 'q0': 0, 'q1': 0, 'up': 0, 'upn': 0, 'zero': 0, 'low': 0, 'skip': 0})
     for key, pts in hist.items():
         plat = key.split('#', 1)[0]
         if plats and plat not in plats:
@@ -60,6 +146,10 @@ def collect(hist, meta, dates, plats):
             continue
         ds = [d for d in dates if d in m]
         q0, q1 = m[ds[0]], m[ds[-1]]
+        info_c = meta.get(key) or {}
+        if drop_fashion and is_clothing(info_c.get('name') or '', info_c.get('category') or ''):
+            stats[plat]['skip'] += 1
+            continue
         st = stats[plat]
         st['n'] += 1
         st['q0'] += q0
@@ -116,7 +206,7 @@ def build(data, stats, zeros, dates, out_path, top_n, plats):
     pdf.set_text_color(255, 255, 255)
     pdf.set_font('Amiri', '', 18)
     pdf.set_xy(12, 4)
-    pdf.cell(186, 9, 'المنتجات اللي ستوكها نقص — أكتر %d في كل منصة' % top_n, align='R')
+    pdf.cell(186, 9, 'المنتجات اللي ستوكها نقص — أكتر %d في كل منصة (من غير ملابس وأحذية)' % top_n, align='R')
     pdf.set_font('Amiri', '', 9)
     pdf.set_text_color(205, 213, 224)
     pdf.set_xy(12, 13.5)
@@ -255,6 +345,7 @@ def main():
     ap.add_argument('--to', dest='d_to', default='')
     ap.add_argument('--top', type=int, default=100)
     ap.add_argument('--plats', default=','.join(DEFAULT_PLATS))
+    ap.add_argument('--keep-clothing', action='store_true', help='متستبعدش الملابس والأحذية')
     ap.add_argument('--out', default='')
     args = ap.parse_args()
 
@@ -262,7 +353,7 @@ def main():
     hist, meta, dates = load(args.d_from, args.d_to)
     if not dates:
         raise SystemExit('مفيش قراءات في المدى المطلوب')
-    data, stats, zeros = collect(hist, meta, dates, plats)
+    data, stats, zeros = collect(hist, meta, dates, plats, drop_fashion=not args.keep_clothing)
     out = args.out or os.path.join(ROOT, 'reports', 'stock-drops-%s_%s.pdf' % (dates[0], dates[-1]))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     build(data, stats, zeros, dates, out, args.top, plats)
@@ -271,9 +362,9 @@ def main():
     print('أيام:', dates)
     for p in plats:
         lst = data.get(p, [])
-        print('%-9s نزل: %4d | نقص: %6d | صفّر: %3d | قرب يخلص: %3d | أول 3: %s'
+        print('%-9s نزل: %4d | نقص: %6d | صفّر: %3d | قرب يخلص: %3d | مستبعد ملابس: %3d | أول 3: %s'
               % (p, len(lst), sum(r['drop'] for r in lst), (stats.get(p) or {}).get('zero', 0),
-                 (stats.get(p) or {}).get('low', 0),
+                 (stats.get(p) or {}).get('low', 0), (stats.get(p) or {}).get('skip', 0),
                  ' / '.join('%s (%d)' % (r['name'][:22], r['drop']) for r in lst[:3])))
     print('CSV:', ', '.join(os.path.basename(c) for c in csvs))
 

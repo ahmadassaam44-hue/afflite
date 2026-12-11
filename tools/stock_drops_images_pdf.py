@@ -19,7 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from stock_range_pdf import Report, fmt, NAVY, INK, MUTED, GREEN, RED, AMBER, SOFT, LINE  # noqa: E402
-from stock_drops_pdf import PLAT_AR, DEFAULT_PLATS, dm  # noqa: E402
+from stock_drops_pdf import (PLAT_AR, DEFAULT_PLATS, dm, load as load_hist,  # noqa: E402
+                             collect as collect_shared)
 
 IMG_DIR = os.path.join(ROOT, 'reports', 'img')
 EXTS = ('.jpg', '.jpeg', '.png', '.webp')
@@ -33,45 +34,14 @@ def find_image(plat, pid):
     return None
 
 
-def collect(d_from, plats):
-    hist = json.load(open(os.path.join(ROOT, 'data', 'stock_history.json'), encoding='utf-8'))
-    now = json.load(open(os.path.join(ROOT, 'data', 'stock_now.json'), encoding='utf-8'))
-    meta = {'%s#%s' % (r.get('plat'), r.get('id')): r for r in now.get('rows', [])}
-    dates = [d for d in sorted({x for v in hist.values() for x, _q in v}) if d >= d_from]
-
-    out = defaultdict(list)
-    stats = defaultdict(lambda: {'n': 0, 'drop': 0, 'zero': 0, 'q0': 0, 'q1': 0})
-    for key, pts in hist.items():
-        plat = key.split('#', 1)[0]
-        if plat not in plats:
-            continue
-        m = {d: q for d, q in pts if d in dates}
-        if len(m) < 2:
-            continue
-        ds = [d for d in dates if d in m]
-        q0, q1 = m[ds[0]], m[ds[-1]]
-        st = stats[plat]
-        st['n'] += 1
-        st['q0'] += q0
-        st['q1'] += q1
-        if q1 == 0:
-            st['zero'] += 1
-        if q1 >= q0:
-            continue
-        pid = key.split('#', 1)[1]
-        info = meta.get(key) or {}
-        out[plat].append({
-            'id': pid, 'q0': q0, 'q1': q1, 'drop': q0 - q1,
-            'pct': (100.0 * (q0 - q1) / q0) if q0 else 0.0,
-            'name': (info.get('name') or pid).strip(),
-            'price': info.get('price') or '',
-            'img': find_image(plat, pid),
-            'vals': [m.get(d) for d in dates],
-        })
-        st['drop'] += q0 - q1
-    for p in out:
-        out[p].sort(key=lambda r: -r['drop'])
-    return out, stats, dates
+def collect(d_from, plats, drop_fashion=True):
+    """نفس منطق stock_drops_pdf.collect + إضافة مسار الصور."""
+    hist, meta, dates = load_hist(d_from)
+    data, stats, zeros = collect_shared(hist, meta, dates, plats, drop_fashion=drop_fashion)
+    for plat, items in data.items():
+        for r in items:
+            r['img'] = find_image(plat, r['id'])
+    return data, stats, dates
 
 
 class CardReport(Report):
@@ -159,11 +129,12 @@ def build(data, stats, dates, out_path, top_n, plats):
     pdf.set_text_color(255, 255, 255)
     pdf.set_font('Amiri', '', 18)
     pdf.set_xy(12, 4)
-    pdf.cell(186, 9, 'أكتر %d منتج نقص ستوكه في كل منصة — بالصور' % top_n, align='R')
+    pdf.cell(186, 9, 'المنتجات اللي ستوكها نقص — بالصور', align='R')
     pdf.set_font('Amiri', '', 9)
     pdf.set_text_color(205, 213, 224)
     pdf.set_xy(12, 13.5)
-    pdf.cell(186, 6, 'من %s لـ %s · %d قراءة · كان ← بقى' % (dm(first), dm(last), len(dates)), align='R')
+    pdf.cell(186, 6, 'من %s لـ %s · %d قراءة · كان ← بقى · من غير الملابس والأحذية'
+             % (dm(first), dm(last), len(dates)), align='R')
 
     # ملخص
     y = 32
@@ -179,18 +150,21 @@ def build(data, stats, dates, out_path, top_n, plats):
         pdf.kpi(12 + (w + 3) * i, y, w, val, label, color)
     y += 22
 
-    cols = [('المنصة', 34), ('منتجات', 20), ('منها نزل', 22), ('كمية نقصت', 28), ('خلص صفر', 24), ('ستوك البداية', 34)]
+    cols = [('المنصة', 34), ('منتجات', 20), ('منها نزل', 22), ('كمية نقصت', 28), ('خلص (صفر)', 24), ('ستوك البداية', 34)]
     rows = []
     for p in plats:
         st = stats.get(p) or {}
-        rows.append([PLAT_AR.get(p, p), fmt(st.get('n', 0)), (fmt(len(data.get(p, []))), AMBER),
-                     (fmt(st.get('drop', 0)), RED), (fmt(st.get('zero', 0)), RED), fmt(st.get('q0', 0))])
+        lst = data.get(p, [])
+        rows.append([PLAT_AR.get(p, p), fmt(st.get('n', 0)), (fmt(len(lst)), AMBER),
+                     (fmt(sum(r['drop'] for r in lst)), RED),
+                     (fmt(sum(1 for r in lst if r['q1'] == 0)), RED), fmt(st.get('q0', 0))])
     y = pdf.table(y, cols, rows, sizes=[8] * 6, aligns=['R', 'C', 'C', 'C', 'C', 'C'])
 
     pdf.set_font('Amiri', '', 7.4)
     pdf.set_text_color(*MUTED)
     pdf.set_xy(12, y + 2)
-    pdf.multi_cell(186, 5, 'الترتيب بأكبر نقص في الوحدات من أول قراءة لآخر قراءة. "خلص" معناه آخر ستوك = صفر.', align='R')
+    pdf.multi_cell(186, 5, 'الترتيب بأكبر نقص في الوحدات من أول قراءة لآخر قراءة. '
+                           '"خلص" معناه آخر ستوك = صفر. الملابس والأحذية مستبعدة.', align='R')
 
     # أعلى 8 على مستوى المتجر كله (تمهيدي في الغلاف)
     all_items = sorted((it for p in plats for it in data.get(p, [])), key=lambda r: -r['drop'])[:8]
@@ -214,7 +188,8 @@ def build(data, stats, dates, out_path, top_n, plats):
         pdf.set_text_color(255, 255, 255)
         pdf.set_font('Amiri', '', 12)
         pdf.set_xy(12, 3.4)
-        pdf.cell(120, 7, 'منصة %s — أكتر %d منتج نقص' % (PLAT_AR.get(p, p), len(lst)), align='R')
+        head = ('أكتر %d منتج نقص' % len(lst)) if len(lst) >= top_n else ('كل اللي نزل (%d منتج)' % len(lst))
+        pdf.cell(120, 7, 'منصة %s — %s' % (PLAT_AR.get(p, p), head), align='R')
         pdf.set_font('Amiri', '', 8)
         pdf.set_text_color(200, 209, 220)
         pdf.set_xy(120, 3.4)
@@ -243,11 +218,12 @@ def main():
     ap.add_argument('--to', dest='d_to', default='')
     ap.add_argument('--top', type=int, default=100)
     ap.add_argument('--plats', default=','.join(DEFAULT_PLATS))
+    ap.add_argument('--keep-clothing', action='store_true', help='متستبعدش الملابس والأحذية')
     ap.add_argument('--out', default='')
     args = ap.parse_args()
 
     plats = [p.strip() for p in args.plats.split(',') if p.strip()]
-    data, stats, dates = collect(args.d_from, plats)
+    data, stats, dates = collect(args.d_from, plats, drop_fashion=not args.keep_clothing)
     dates = [d for d in dates if not args.d_to or d <= args.d_to]
     out = args.out or os.path.join(ROOT, 'reports', 'stock-drops-images-%s_%s.pdf' % (dates[0], dates[-1]))
     build(data, stats, dates, out, args.top, plats)
