@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:21:24.676Z",
+ "at": "2026-12-11T17:24:43.606Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -225,17 +225,47 @@
   "title": "اطلب منتج"
  },
  "pwa_files": {
-  "manifest_status": 200,
-  "manifest_ctype": "text/html",
-  "manifest_name": null,
-  "manifest_icons": 0,
-  "manifest_start": null,
-  "sw_status": 200,
-  "sw_ctype": "text/html",
-  "sw_bytes": 846,
-  "sw_has_fetch": false,
-  "icon_status": 200,
-  "icon_bytes": 5467,
-  "icon_png": true
+  "manifest.webmanifest": {
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 861,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+  },
+  "store/manifest.webmanifest": {
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 867,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+  },
+  "sw.js": {
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 846,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+  },
+  "store/sw.js": {
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 852,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+  },
+  "assets/icons/icon-192.png": {
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 5467,
+   "head": "�PNG \u001a \u0000\u0000\u0000 IHDR\u0000\u0000\u0000�\u0000\u0000\u0000�\b\u0006\u0000\u0000\u0000R�l\u0007\u0000\u0000\u0000 pHYs\u0000\u0000\u000e�\u0000\u0000\u000e�\u0001�+\u000e\u001b\u0000\u0000\u0015 IDATx��{ld�]ǿ"
+  },
+  "store/assets/icons/icon-192.png": {
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 5467,
+   "head": "�PNG \u001a \u0000\u0000\u0000 IHDR\u0000\u0000\u0000�\u0000\u0000\u0000�\b\u0006\u0000\u0000\u0000R�l\u0007\u0000\u0000\u0000 pHYs\u0000\u0000\u000e�\u0000\u0000\u000e�\u0001�+\u000e\u001b\u0000\u0000\u0015 IDATx��{ld�]ǿ"
+  },
+  "store/index.html": {
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 857,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+  }
  }
 }
