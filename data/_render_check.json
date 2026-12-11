@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T13:18:46.502Z",
+ "at": "2026-12-11T13:47:40.241Z",
  "home": {
   "hero": "١٥٩",
   "cards": 32,
@@ -63,13 +63,19 @@
   "value": "Self-wringing microfiber flat floor mop"
  },
  "login": {
-  "tabs": [
-   "دخول",
-   "حساب جديد",
-   "نسيت كلمة السر"
-  ],
-  "reset_form": true,
-  "mail": true
+  "mail": true,
+  "forgot_link": true,
+  "register_link": true,
+  "tabs": 0
+ },
+ "forgot": {
+  "mail": true,
+  "btn": true
+ },
+ "reset": {
+  "code": true,
+  "pass": true,
+  "who": "بعتنالك كود على test@mail.com — اكتبه واختار كلمة السر الجديدة (الكود صالح ساعة)."
  },
  "register": {
   "fields": [
