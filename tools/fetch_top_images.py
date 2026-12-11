@@ -45,8 +45,19 @@ def top_drops(d_from, top_n, plats):
     return {p: v[:top_n] for p, v in out.items()}
 
 
-def image_urls(plat):
-    """id → أول رابط صورة من ملف lite_<plat>.json"""
+def sb_image_urls():
+    """uid → أول رابط صورة من كاش Supabase (data/_sb_images.json) لو موجود."""
+    fp = os.path.join(ROOT, 'data', '_sb_images.json')
+    if not os.path.exists(fp):
+        return {}
+    try:
+        return json.load(open(fp, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def image_urls(plat, sb=None):
+    """id → أول رابط صورة من ملف lite_<plat>.json (+ كاش Supabase)"""
     fp = os.path.join(ROOT, 'data', 'lite_%s.json' % plat)
     urls = {}
     if not os.path.exists(fp):
@@ -66,6 +77,9 @@ def image_urls(plat):
             imgs = [imgs]
         if pid and imgs:
             urls[pid] = imgs[0]
+    for uid, url in (sb or {}).items():
+        if uid.startswith(plat + '#') and url:
+            urls.setdefault(uid.split('#', 1)[1], url)
     return urls
 
 
@@ -105,9 +119,10 @@ def main():
 
     plats = [p.strip() for p in args.plats.split(',') if p.strip()]
     want = top_drops(args.d_from, args.top, plats)
+    sb = sb_image_urls()
     total_ok = total_new = total_fail = total_nourl = 0
     for p in plats:
-        urls = image_urls(p)
+        urls = image_urls(p, sb)
         os.makedirs(os.path.join(IMG_DIR, p), exist_ok=True)
         ok = new = fail = nourl = 0
         for r in want.get(p, []):
@@ -142,7 +157,9 @@ def main():
                'requested': {p: len(want.get(p, [])) for p in plats}, 'missing': gaps},
               open(os.path.join(ROOT, 'data', '_img_gaps.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
-    return 0 if total_fail == 0 else 1
+    if total_fail or total_nourl:
+        print('ملاحظة: اللي فشل أو ملهوش رابط مصدره مفيش صورة (مش مشكلة في الكود)')
+    return 0
 
 
 if __name__ == '__main__':

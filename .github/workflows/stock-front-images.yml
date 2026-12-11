@@ -25,13 +25,42 @@ jobs:
           python-version: '3.12'
       - name: تثبيت المكتبات
         run: pip install --quiet pillow
+      - name: كاش روابط الصور من Supabase
+        continue-on-error: true
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          sql = ("select uid, images from public.products "
+                 "where images is not null and jsonb_array_length(images) > 0;")
+          req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+              headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+          try:
+              with urllib.request.urlopen(req,timeout=180) as r:
+                  rows=json.loads(r.read().decode())
+              m={}
+              for row in rows:
+                  imgs=row.get('images') or []
+                  if isinstance(imgs,list) and imgs:
+                      u=imgs[0]
+                      if isinstance(u,dict): u=u.get('url') or u.get('src') or ''
+                      if u: m[row['uid']]=u
+              json.dump(m, open('data/_sb_images.json','w',encoding='utf-8'), ensure_ascii=False)
+              print('روابط من Supabase:', len(m))
+          except Exception as e:
+              print('فشل الكاش:', str(e)[:150])
+          PYEOF
+
       - name: تنزيل الصور
         run: python tools/fetch_top_images.py --top 100
       - name: حفظ
         if: always()
         run: |
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
-          git add reports/img data/_img_gaps.json || true
+          git add reports/img data/_img_gaps.json data/_sb_images.json || true
           git diff --cached --quiet && echo "مفيش صور جديدة" && exit 0
           git commit -m "صور المنتجات النازلة [skip ci]"
           for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
