@@ -1,0 +1,86 @@
+/* بيحمّل الموقع المنشور فعليًا (بعد تخطي حماية الاستضافة) وينفّذ الـJS كأنه متصفح */
+const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
+const fs = require('fs');
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125 Safari/537.36';
+const BASE = 'https://egytvpro.ct.ws';
+
+async function raw(url, cookie) {
+  const res = await fetch(url, { headers: { 'User-Agent': UA, ...(cookie ? { Cookie: cookie } : {}) }, redirect: 'follow' });
+  return { status: res.status, text: await res.text() };
+}
+
+async function solve(html, url) {
+  const jar = new CookieJar();
+  const dom = new JSDOM(html, { url, runScripts: 'dangerously', resources: 'usable', cookieJar: jar, virtualConsole: new VirtualConsole() });
+  await new Promise((r) => setTimeout(r, 6000));
+  const c = jar.getCookieStringSync(url) || '';
+  dom.window.close();
+  return c;
+}
+
+class CookieLoader extends ResourceLoader {
+  constructor(cookie) { super(); this.cookie = cookie; }
+  fetch(url, opts) {
+    if (/^https:\/\/egytvpro\.ct\.ws|^https:\/\/fonts\./.test(url) === false) return null;
+    return fetch(url, { headers: { 'User-Agent': UA, Cookie: this.cookie } })
+      .then((r) => r.arrayBuffer())
+      .then((b) => Buffer.from(b))
+      .catch(() => null);
+  }
+}
+
+(async () => {
+  const out = { at: new Date().toISOString(), base: BASE };
+  const first = await raw(BASE + '/');
+  out.first_bytes = Buffer.byteLength(first.text);
+  out.challenge = /toNumbers/.test(first.text);
+  let cookie = '';
+  if (out.challenge) {
+    cookie = await solve(first.text, BASE + '/');
+    out.cookie_len = cookie.length;
+  }
+  const page = await raw(BASE + '/', cookie);
+  out.page_bytes = Buffer.byteLength(page.text);
+  out.page_title = (page.text.match(/<title[^>]*>([\s\S]{0,120}?)<\/title>/i) || [])[1] || null;
+
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errors.push('jsdomError: ' + String(e.message || e).slice(0, 200)));
+  vc.on('error', (...a) => errors.push('console.error: ' + a.map(String).join(' ').slice(0, 200)));
+
+  const dom = new JSDOM(page.text, {
+    url: BASE + '/',
+    runScripts: 'dangerously',
+    resources: new CookieLoader(cookie),
+    pretendToBeVisual: true,
+    virtualConsole: vc,
+    beforeParse(w) {
+      w.fetch = (...a) => globalThis.fetch(...a);           // زي المتصفح
+      w.AbortController = globalThis.AbortController;
+      w.Headers = globalThis.Headers;
+      w.Request = globalThis.Request;
+      w.Response = globalThis.Response;
+    }
+  });
+
+  await new Promise((r) => setTimeout(r, 14000));
+  const d = dom.window.document;
+  out.rendered = {
+    sections: [...d.querySelectorAll('#homeSections .sec-title h2')].map((h) => h.textContent.trim()),
+    cards: d.querySelectorAll('#homeSections .card').length,
+    cats: d.querySelectorAll('#homeCats .cat-tile').length,
+    empty: (d.querySelector('#homeSections .empty') || {}).textContent || null,
+    nav: [...d.querySelectorAll('#mainNav a')].map((a) => a.textContent.trim()),
+    hero: (d.querySelector('#heroCount') || {}).textContent
+  };
+  out.errors = errors.slice(0, 8);
+  out.scripts_loaded = [...d.querySelectorAll('script[src]')].map((s) => s.getAttribute('src'));
+  fs.writeFileSync('data/_live_render.json', JSON.stringify(out, null, 1));
+  console.log(JSON.stringify(out, null, 1).slice(0, 2500));
+  process.exit(0);
+})().catch((e) => {
+  fs.writeFileSync('data/_live_render.json', JSON.stringify({ error: String(e) }));
+  console.error(e);
+  process.exit(0);
+});
