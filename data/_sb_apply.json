@@ -1,0 +1,256 @@
+{
+ "at": "2026-12-11T00:27:11Z",
+ "steps": [
+  {
+   "step": "migration",
+   "ok": true
+  },
+  {
+   "step": "seed_services",
+   "ok": true
+  },
+  {
+   "step": "n_products",
+   "ok": true
+  },
+  {
+   "step": "n_services",
+   "ok": true
+  },
+  {
+   "step": "n_orders",
+   "ok": true
+  },
+  {
+   "step": "n_marketers",
+   "ok": true
+  },
+  {
+   "step": "n_profiles",
+   "ok": true
+  },
+  {
+   "step": "n_shipping",
+   "ok": true
+  },
+  {
+   "step": "policies",
+   "ok": true
+  },
+  {
+   "step": "orders_columns",
+   "ok": true
+  }
+ ],
+ "counts": {
+  "products": [
+   {
+    "n": 3327
+   }
+  ],
+  "services": [
+   {
+    "n": 1027
+   }
+  ],
+  "orders": [
+   {
+    "n": 0
+   }
+  ],
+  "marketers": [
+   {
+    "n": 0
+   }
+  ],
+  "profiles": [
+   {
+    "n": 32
+   }
+  ],
+  "shipping": [
+   {
+    "n": 114
+   }
+  ]
+ },
+ "policies": [
+  {
+   "tablename": "commissions",
+   "policyname": "commissions_own_read"
+  },
+  {
+   "tablename": "homepage_slides",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "marketers",
+   "policyname": "marketers_own_read"
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "platforms",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public update"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public write"
+  },
+  {
+   "tablename": "products",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "services",
+   "policyname": "services_public_read"
+  },
+  {
+   "tablename": "shipping",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "site_news",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "site_stats",
+   "policyname": "public read"
+  }
+ ],
+ "orders_columns": [
+  {
+   "column_name": "id",
+   "data_type": "bigint",
+   "is_nullable": "NO"
+  },
+  {
+   "column_name": "user_email",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "platform",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "product_id",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "status",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "pname",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "customer_name",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "customer_phone",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "city",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "address",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "qty",
+   "data_type": "integer",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "unit_price",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "ship_fee",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "total",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "marketer_ref",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "visitor_id",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "note",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES"
+  }
+ ]
+}
