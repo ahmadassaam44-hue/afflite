@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:25:21Z",
+ "at": "2026-12-11T22:38:35Z",
  "uploaded": 72,
  "failed": [],
  "removed_stale": [],
@@ -41,8 +41,8 @@
    "remote": 21197
   },
   ".htaccess": {
-   "local": 1593,
-   "remote": 1593
+   "local": 1554,
+   "remote": 1554
   },
   "assets/store.js": {
    "local": 73304,
