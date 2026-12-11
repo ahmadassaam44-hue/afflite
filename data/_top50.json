@@ -1,0 +1,101 @@
+{
+ "at": "2026-12-11T00:36:41Z",
+ "orders_total": 199,
+ "orders_matched": 26,
+ "orders_unmatched": 173,
+ "products_total": 3327,
+ "products_with_sales": 9,
+ "clothing_products": 377,
+ "top50": [
+  {
+   "uid": "safqa#689e5794cea36353d6edde02",
+   "platform": "safqa",
+   "name": "مجموعة أربطة المقاومة الرياضية",
+   "price": 220.0,
+   "stock": "661",
+   "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1771321073307-IMG_6675.webp",
+   "sold_qty": 12,
+   "orders_count": 12,
+   "clothing": false
+  },
+  {
+   "uid": "angazny#2697",
+   "platform": "angazny",
+   "name": "كرسي السجود",
+   "price": 325.0,
+   "stock": "0",
+   "image": "https://angazny.fra1.cdn.digitaloceanspaces.com/imgs/SZY17787/EOCaSK4yIpDn29XEsEEVb6iIh6Y0jPF6587bhH75.jpg",
+   "sold_qty": 8,
+   "orders_count": 6,
+   "clothing": false
+  },
+  {
+   "uid": "safqa#67bcb2271d01274ec66b0f0d",
+   "platform": "safqa",
+   "name": "كرسي الصلاة الشرعي",
+   "price": 225.0,
+   "stock": "738",
+   "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_291196.20999192743_1750771304289_85063bad-b8be-4407-8279-5a28385b11ae.jpg",
+   "sold_qty": 2,
+   "orders_count": 1,
+   "clothing": false
+  },
+  {
+   "uid": "timehand#trtan-alasyl-f5JW2h",
+   "platform": "timehand",
+   "name": "ترتان الأصيل",
+   "price": 430.0,
+   "stock": "40",
+   "image": "https://time-hand.com/storage/app/public/product/2026-09-21-6ab16d94929e3.png",
+   "sold_qty": 1,
+   "orders_count": 1,
+   "clothing": false
+  },
+  {
+   "uid": "timehand#gakt-adidas-ootrbrof-3YhOu2",
+   "platform": "timehand",
+   "name": "جاكت adidas ووتربروف",
+   "price": 280.0,
+   "stock": "58",
+   "image": "https://time-hand.com/storage/app/public/product/2025-10-17-68f29ec332a5b.png",
+   "sold_qty": 1,
+   "orders_count": 1,
+   "clothing": false
+  },
+  {
+   "uid": "safqa#6850a6f4cd2f1d95c339a7d6",
+   "platform": "safqa",
+   "name": "حزام الحمل الطبي",
+   "price": 210.0,
+   "stock": "463",
+   "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1772198146391-IMG_7005.webp",
+   "sold_qty": 1,
+   "orders_count": 1,
+   "clothing": false
+  },
+  {
+   "uid": "angazny#2887",
+   "platform": "angazny",
+   "name": "كاميرا لمبة",
+   "price": 800.0,
+   "stock": "100",
+   "image": "https://angazny.fra1.cdn.digitaloceanspaces.com/imgs/SZY17787/TiXumuh3DPjbMioBaeV8JgL9PG3WhXahHHjss4oG.jpg",
+   "sold_qty": 1,
+   "orders_count": 1,
+   "clothing": false
+  },
+  {
+   "uid": "safqa#695eb5c7ddc488a504506e97",
+   "platform": "safqa",
+   "name": "شفاط ومضخة لبن يدوي",
+   "price": 260.0,
+   "stock": "469",
+   "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1771259530381-IMG_6598.webp",
+   "sold_qty": 1,
+   "orders_count": 1,
+   "clothing": false
+  }
+ ],
+ "keep_count": 385,
+ "delete_count": 2942
+}
