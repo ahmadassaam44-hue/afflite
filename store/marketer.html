@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261221a" />
-<link rel="stylesheet" href="assets/store.css?v=20261221a" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20261222a" />
+<link rel="stylesheet" href="assets/store.css?v=20261222a" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261221a" />
-<link rel="stylesheet" href="assets/dash.css?v=20261221a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261222a" />
+<link rel="stylesheet" href="assets/dash.css?v=20261222a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -48,13 +48,11 @@
       <button type="button" class="ds-tab on" data-tab="overview" data-title="نظرة عامة"><span class="ic">📊</span><span>نظرة عامة</span></button>
       <button type="button" class="ds-tab" data-tab="orders" data-title="طلباتي"><span class="ic">🧾</span><span>طلباتي</span><em class="pill-n" id="navOrders">0</em></button>
       <button type="button" class="ds-tab" data-tab="wallet" data-title="المحفظة والعمولات"><span class="ic">💰</span><span>المحفظة والعمولات</span></button>
-      <button type="button" class="ds-tab" data-tab="reports" data-title="التقارير العامة"><span class="ic">📈</span><span>التقارير العامة</span></button>
       <button type="button" class="ds-tab" data-tab="calc" data-title="حاسبة الأرباح"><span class="ic">🧮</span><span>حاسبة الأرباح</span></button>
 
       <p class="ds-sec">التسويق</p>
-      <button type="button" class="ds-tab" data-tab="link" data-title="رابط الإحالة"><span class="ic">🔗</span><span>رابط الإحالة</span></button>
       <button type="button" class="ds-tab" data-tab="catalog" data-title="الكتالوج والعمولات"><span class="ic">🗂️</span><span>الكتالوج والعمولات</span></button>
-      <button type="button" class="ds-tab" data-tab="notifs" data-title="الإشعارات"><span class="ic">🔔</span><span>الإشعارات</span><em class="pill-n" id="navNotifs">0</em></button>
+      <button type="button" class="ds-tab" data-tab="requests" data-title="طلبات المنتجات"><span class="ic">📦</span><span>طلبات المنتجات</span></button>
       <button type="button" class="ds-tab" data-tab="team" data-title="فريقي والإحالات"><span class="ic">👥</span><span>فريقي والإحالات</span></button>
 
       <p class="ds-sec">الحساب</p>
@@ -76,31 +74,51 @@
           <button type="button" class="ic-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">🔔<em class="ic-badge" id="notifBadge"></em></button>
           <div class="notif-pop" id="notifPop" hidden></div>
         </div>
-        <a class="btn btn-soft btn-sm" href="products.html">المنتجات</a>
-        <a class="btn btn-brand btn-sm" href="#link">رابطي</a>
+        <a class="btn btn-soft btn-sm btn-hide-sm" href="products.html">المنتجات</a>
+        <button type="button" class="btn btn-soft btn-sm" id="reqProductBtn">📦 طلب منتج</button>
+        <button type="button" class="btn btn-brand btn-sm" id="newOrderBtn">➕ أوردر جديد</button>
       </div>
     </header>
 
     <main class="dash-content" id="dashContent">
 
-      <!-- نظرة عامة -->
+      <!-- نظرة عامة (فيها التقارير العامة) -->
       <section class="pane on" id="pane-overview">
         <div class="kpi-grid" id="kpis">
-          <div class="kpi"><span>طلباتي</span><b id="kOrders">—</b><small>إجمالي الطلبات من رابطك</small></div>
-          <div class="kpi"><span>إجمالي المبيعات</span><b id="kSales">—</b><small>قيمة الطلبات المسجلة</small></div>
-          <div class="kpi"><span>عمولة معلّقة</span><b id="kPending">—</b><small>بتتأكد بعد التسليم</small></div>
-          <div class="kpi"><span>عمولة مؤكدة</span><b id="kEarned">—</b><small>جاهزة للتحويل</small></div>
+          <div class="kpi"><span>طلباتي</span><b id="kOrders">0</b><small>إجمالي الطلبات من رابطك</small></div>
+          <div class="kpi"><span>إجمالي المبيعات</span><b id="kSales">0 ج</b><small>قيمة الطلبات المسجلة</small></div>
+          <div class="kpi"><span>عمولة معلّقة</span><b id="kPending">0 ج</b><small>بتتأكد بعد التسليم</small></div>
+          <div class="kpi"><span>عمولة مؤكدة</span><b id="kEarned">0 ج</b><small>جاهزة للتحويل</small></div>
         </div>
 
-        <div class="dash-box" id="refBox">
-          <div class="db-head"><h3>رابط الإحالة بتاعك</h3><button type="button" class="btn btn-soft btn-sm" id="copyRef">انسخ الرابط</button></div>
-          <div class="ref-line"><input id="refInput" readonly dir="ltr" value="…" /></div>
-          <p class="hint">أي زائر ييجي من الرابط ده بيتسجل باسمك — الرابط دائم مش بينتهي، وأي طلب يعمله بيتحسب في لوحتك.</p>
+        <div class="dash-box">
+          <div class="db-head"><h3>التقارير العامة</h3><span class="hint" style="margin:0">أرقامك لحظة بلحظة</span></div>
+          <div class="kpi-grid sm" id="repKpis">
+            <div class="kpi"><span>طلبات اليوم</span><b id="rToday">0</b><small>أوردرات النهاردة</small></div>
+            <div class="kpi"><span>طلبات الأسبوع</span><b id="rWeek">0</b><small>آخر 7 أيام</small></div>
+            <div class="kpi"><span>طلبات الشهر</span><b id="rMonth">0</b><small>آخر 30 يوم</small></div>
+            <div class="kpi"><span>إجمالي الطلبات</span><b id="rAll">0</b><small>كل الطلبات</small></div>
+            <div class="kpi"><span>أرباح تم سحبها</span><b id="rPaid">0 ج</b><small>مدفوعة لك</small></div>
+            <div class="kpi"><span>إجمالي المبيعات</span><b id="rSales">0 ج</b><small>قيمة الطلبات</small></div>
+            <div class="kpi"><span>إجمالي الأرباح</span><b id="rProfit">0 ج</b><small>مؤكدة + مدفوعة</small></div>
+            <div class="kpi"><span>نسبة التسليم</span><b id="rDeliv">0%</b><small>من إجمالي الطلبات</small></div>
+            <div class="kpi"><span>نسبة التأكيد</span><b id="rConf">0%</b><small>مؤكد وما بعده</small></div>
+          </div>
         </div>
 
         <div class="dash-box">
           <div class="db-head"><h3>آخر الطلبات</h3><button type="button" class="btn btn-soft btn-sm" data-go="orders">كل الطلبات</button></div>
           <div id="latestOrders" class="mini-list"><div class="dash-empty">بنحمّل…</div></div>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>أسعار الشحن</h3><span class="hint" style="margin:0">بتتحسب تلقائي حسب المحافظة</span></div>
+          <div class="table-wrap">
+            <table class="dash-table" id="shipTable">
+              <thead><tr><th>المحافظة</th><th>سعر الشحن</th><th>مدة التوصيل</th></tr></thead>
+              <tbody><tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -112,6 +130,7 @@
             <div class="db-actions">
               <input type="search" id="ordSearch" placeholder="ابحث باسم المنتج أو رقم الطلب" />
               <button type="button" class="btn btn-soft btn-sm" id="ordExport">تصدير CSV</button>
+              <button type="button" class="btn btn-brand btn-sm" id="newOrderBtn2">➕ أوردر جديد</button>
             </div>
           </div>
           <div class="chip-row" id="ordChips"></div>
@@ -144,36 +163,6 @@
         </div>
       </section>
 
-      <!-- التقارير العامة -->
-      <section class="pane" id="pane-reports">
-        <div class="kpi-grid" id="repKpis">
-          <div class="kpi"><span>طلبات اليوم</span><b id="rToday">—</b><small>أوردرات النهاردة</small></div>
-          <div class="kpi"><span>طلبات الأسبوع</span><b id="rWeek">—</b><small>آخر 7 أيام</small></div>
-          <div class="kpi"><span>طلبات الشهر</span><b id="rMonth">—</b><small>آخر 30 يوم</small></div>
-          <div class="kpi"><span>إجمالي الطلبات</span><b id="rAll">—</b><small>كل الطلبات</small></div>
-          <div class="kpi"><span>أرباح تم سحبها</span><b id="rPaid">—</b><small>مدفوعة لك</small></div>
-          <div class="kpi"><span>إجمالي المبيعات</span><b id="rSales">—</b><small>قيمة الطلبات</small></div>
-          <div class="kpi"><span>إجمالي الأرباح</span><b id="rProfit">—</b><small>مؤكدة + مدفوعة</small></div>
-          <div class="kpi"><span>نسبة التسليم</span><b id="rDeliv">—</b><small>من إجمالي الطلبات</small></div>
-          <div class="kpi"><span>نسبة التأكيد</span><b id="rConf">—</b><small>مؤكد وما بعده</small></div>
-        </div>
-
-        <div class="dash-box">
-          <div class="db-head"><h3>المنتجات المضافة حديثاً</h3><a class="btn btn-soft btn-sm" href="products.html">كل المنتجات</a></div>
-          <div class="newprods" id="newProds"><div class="dash-empty">بنحمّل…</div></div>
-        </div>
-
-        <div class="dash-box">
-          <div class="db-head"><h3>أسعار الشحن</h3><span class="hint" style="margin:0">بتتحسب حسب المحافظة</span></div>
-          <div class="table-wrap">
-            <table class="dash-table" id="shipTable">
-              <thead><tr><th>المحافظة</th><th>سعر الشحن</th><th>مدة التوصيل</th></tr></thead>
-              <tbody><tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       <!-- فريقي والإحالات -->
       <section class="pane" id="pane-team">
         <div class="kpi-grid">
@@ -197,39 +186,19 @@
       <!-- حاسبة -->
       <section class="pane" id="pane-calc">
         <div class="dash-box">
-          <div class="db-head"><h3>حاسبة الأرباح</h3></div>
+          <div class="db-head"><h3>حاسبة الأرباح</h3><button type="button" class="btn btn-ghost2 btn-sm" id="calcReset">تصفير</button></div>
           <div class="calc-grid">
-            <label>عدد الطلبات المتوقعة في الشهر<input id="cOrders" type="number" min="0" value="30" /></label>
-            <label>متوسط سعر الطلب (جنيه)<input id="cPrice" type="number" min="0" value="400" /></label>
-            <label>نسبة عمولتك (%)<input id="cRate" type="number" min="0" max="60" value="10" /></label>
+            <label>عدد الطلبات المتوقعة في الشهر<input id="cOrders" type="number" min="0" step="1" placeholder="0" /></label>
+            <label>متوسط سعر الطلب (جنيه)<input id="cPrice" type="number" min="0" step="1" placeholder="0" /></label>
+            <label>عمولتك الثابتة لكل طلب (جنيه)<input id="cComm" type="number" min="0" step="1" placeholder="0" /></label>
+            <label>نسبة التسليم المتوقعة (%)<input id="cDeliv" type="number" min="0" max="100" step="1" placeholder="0" /></label>
           </div>
           <div class="calc-out">
-            <div><small>إجمالي المبيعات</small><b id="cSales">—</b></div>
-            <div><small>عمولتك الشهرية</small><b id="cComm">—</b></div>
+            <div><small>أوردرات متسلّمة متوقعة</small><b id="cDelivered">0</b></div>
+            <div><small>إجمالي المبيعات</small><b id="cSales">0 ج</b></div>
+            <div><small>عمولتك المتوقعة</small><b id="cTotal">0 ج</b></div>
           </div>
-          <p class="hint">الحساب تقديري — العمولة الفعلية بتظهر في المحفظة لكل طلب على حدة.</p>
-        </div>
-      </section>
-
-      <!-- رابط الإحالة -->
-      <section class="pane" id="pane-link">
-        <div class="dash-box">
-          <div class="db-head"><h3>رابط الإحالة</h3><button type="button" class="btn btn-brand btn-sm" id="copyRef2">انسخ الرابط</button></div>
-          <div class="ref-line"><input id="refInput2" readonly dir="ltr" value="…" /></div>
-          <div class="share-row">
-            <a class="btn btn-soft btn-sm" id="shareWa" target="_blank" rel="noopener">مشاركة على واتساب</a>
-            <a class="btn btn-soft btn-sm" id="shareFb" target="_blank" rel="noopener">مشاركة على فيسبوك</a>
-            <a class="btn btn-soft btn-sm" id="openStore" target="_blank" rel="noopener">فتح المتجر بالرابط</a>
-          </div>
-          <ol class="steps-list">
-            <li>انسخ الرابط وابعته لأصحابك أو حطه في البايو.</li>
-            <li>الزائر بيفضل مربوط بكودك دايمًا — الرابط مش بينتهي.</li>
-            <li>أول ما يطلب، الطلب بيظهر في «طلباتي» باسمك.</li>
-          </ol>
-        </div>
-        <div class="dash-box">
-          <div class="db-head"><h3>كود الإحالة</h3></div>
-          <div class="code-big" id="refCodeBig">…</div>
+          <p class="hint">الحساب تقديري — بيتحفظ تلقائيًا عشان تلاقيه لما ترجع تاني.</p>
         </div>
       </section>
 
@@ -244,11 +213,15 @@
         </div>
       </section>
 
-      <!-- الإشعارات -->
-      <section class="pane" id="pane-notifs">
+      <!-- طلبات المنتجات -->
+      <section class="pane" id="pane-requests">
         <div class="dash-box">
-          <div class="db-head"><h3>الإشعارات</h3></div>
-          <div id="notifList"><div class="dash-empty">بنحمّل…</div></div>
+          <div class="db-head">
+            <h3>طلبات المنتجات</h3>
+            <button type="button" class="btn btn-brand btn-sm" id="reqProductBtn2">📦 اطلب منتج جديد</button>
+          </div>
+          <p class="hint" style="margin-top:0">لو عايز منتج مش موجود في الموقع، اطلبه هنا والأدمن هيراجعه ويرد عليك.</p>
+          <div id="reqList" class="req-list"><div class="dash-empty">بنحمّل…</div></div>
         </div>
       </section>
 
@@ -289,9 +262,64 @@
   </div>
 </div>
 
+<div class="ds-modal" id="ordDialog" hidden>
+  <div class="ds-sheet ds-sheet-md">
+    <div class="ds-sheet-head"><h3>أوردر جديد</h3><button type="button" class="ds-x" data-close="ordDialog" aria-label="إغلاق">✕</button></div>
+    <form id="ordForm" class="ord-form" autocomplete="off">
+      <p class="of-sec">بيانات المنتج</p>
+      <div class="of-grid">
+        <label class="full">اسم المنتج<input id="ofName" type="text" placeholder="اسم المنتج" required /></label>
+        <label>الكمية<input id="ofQty" type="number" min="1" step="1" value="1" /></label>
+        <label>سعر القطعة (جنيه)<input id="ofPrice" type="number" min="0" step="1" placeholder="0" /></label>
+        <label>عمولة إضافية على القطعة (جنيه)<input id="ofMarkup" type="number" min="0" step="1" placeholder="0" /></label>
+      </div>
+      <p class="of-sec">بيانات العميل والتوصيل</p>
+      <div class="of-grid">
+        <label>اسم العميل<input id="ofCust" type="text" placeholder="اسم العميل" /></label>
+        <label>موبايل العميل<input id="ofPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
+        <label>المحافظة<select id="ofGov"></select></label>
+        <label>المدينة / المنطقة<select id="ofCity"></select></label>
+        <label class="full">تفاصيل العنوان (اختياري)<input id="ofAddr" type="text" placeholder="الشارع وعلامة مميزة" /></label>
+        <label class="full">ملاحظات<textarea id="ofNote" rows="2" placeholder="أي تفاصيل تخص الأوردر"></textarea></label>
+      </div>
+      <div class="of-sum" id="ofSum"></div>
+      <div class="err-line" id="ofErr"></div>
+      <div class="ds-sheet-foot">
+        <button class="btn btn-brand" id="ofSave" type="submit">حفظ الأوردر</button>
+        <button type="button" class="btn btn-ghost2" data-close="ordDialog">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="ds-modal" id="reqDialog" hidden>
+  <div class="ds-sheet">
+    <div class="ds-sheet-head"><h3>طلب منتج جديد</h3><button type="button" class="ds-x" data-close="reqDialog" aria-label="إغلاق">✕</button></div>
+    <form id="reqForm" autocomplete="off">
+      <label>اسم المنتج<input id="rqName" type="text" placeholder="اسم المنتج اللي عايزه" required /></label>
+      <label>رابط المنتج أو وصفه (اختياري)<input id="rqLink" type="text" placeholder="لينك أو وصف مختصر" /></label>
+      <label>لينك صورة (اختياري)<input id="rqImg" type="text" dir="ltr" placeholder="https://…" /></label>
+      <label>ملاحظات<input id="rqNote" type="text" placeholder="مقاس، لون، سعر متوقع…" /></label>
+      <div class="err-line" id="rqErr"></div>
+      <div class="ds-sheet-foot">
+        <button class="btn btn-brand" id="rqSave" type="submit">إرسال للأدمن</button>
+        <button type="button" class="btn btn-ghost2" data-close="reqDialog">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="ds-modal" id="ordView" hidden>
+  <div class="ds-sheet">
+    <div class="ds-sheet-head"><h3>تفاصيل الأوردر</h3><button type="button" class="ds-x" data-close="ordView" aria-label="إغلاق">✕</button></div>
+    <div id="ordViewBody" class="ord-view"></div>
+  </div>
+</div>
+
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/sb.js?v=20261221a"></script>
-<script src="assets/dash.js?v=20261221a"></script>
+<script src="assets/eg-cities.js?v=20261222a"></script>
+<script src="assets/sb.js?v=20261222a"></script>
+<script src="assets/dash.js?v=20261222a"></script>
 </body>
 </html>

@@ -334,6 +334,231 @@ jobs:
                  $fn$;""",'team_stats')
           q("grant execute on function public.team_stats() to authenticated;",'team_stats_grant')
 
+          # 4.4) حالات الطلب الجديدة + طلبات المنتجات + الأقسام + الشحن + الحاسبة + إضافة منتج
+          q("""alter table public.orders add column if not exists status_reason text;""",'o_reason')
+          q("""alter table public.orders add column if not exists status_changed_at timestamptz;""",'o_changed')
+          q("""alter table public.orders add column if not exists status_changed_by text;""",'o_by')
+          q("""do $$ declare c record; begin
+                 for c in select conname from pg_constraint
+                          where conrelid = 'public.orders'::regclass and contype = 'c'
+                            and pg_get_constraintdef(oid) ilike '%status%'
+                 loop execute format('alter table public.orders drop constraint %I', c.conname); end loop;
+               end $$;""",'o_status_check')
+          q("""alter table public.orders alter column status set default 'قيد التأكيد';""",'o_status_default')
+          q("""update public.orders set status = 'قيد التأكيد'
+                where status is null or lower(status) in ('جديد','new','');""",'o_migrate_status')
+
+          q("""create or replace function public.admin_set_order_status(p_id uuid, p_status text, p_reason text default null)
+               returns boolean language plpgsql security definer as $fn$
+               declare me text; st text; rs text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 st := coalesce(trim(p_status),'');
+                 rs := nullif(trim(coalesce(p_reason,'')),'');
+                 if st = '' then raise exception 'status required'; end if;
+                 if st in ('ملغي','مرتجع') and rs is null then
+                   raise exception 'reason required';
+                 end if;
+                 update public.orders set status = st,
+                        status_reason = case when st in ('ملغي','مرتجع') then rs else null end,
+                        status_changed_at = now(), status_changed_by = me, updated_at = now()
+                  where id = p_id;
+                 return true;
+               end $fn$;""",'admin_set_order_status')
+          q("grant execute on function public.admin_set_order_status(uuid,text,text) to authenticated;",'set_status_grant')
+
+          q("""create or replace function public.admin_orders()
+               returns jsonb language plpgsql security definer as $fn$
+               declare me text; res jsonb;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at desc), '[]'::jsonb) into res
+                   from (select * from public.orders order by created_at desc limit 500) t;
+                 return res;
+               end $fn$;""",'admin_orders')
+          q("grant execute on function public.admin_orders() to authenticated;",'admin_orders_grant')
+
+          q("""create table if not exists public.product_requests (
+                 id uuid primary key default gen_random_uuid(),
+                 marketer_email text, marketer_name text, ref_code text,
+                 name text not null, link text, image_url text, note text,
+                 status text not null default 'قيد المراجعة',
+                 admin_reply text,
+                 created_at timestamptz not null default now(),
+                 updated_at timestamptz not null default now());""",'pr_table')
+          q("alter table public.product_requests enable row level security;",'pr_rls')
+          q("drop policy if exists pr_insert on public.product_requests;",'pr_d1')
+          q("""create policy pr_insert on public.product_requests for insert to authenticated with check (true);""",'pr_p1')
+          q("drop policy if exists pr_select on public.product_requests;",'pr_d2')
+          q("""create policy pr_select on public.product_requests for select to authenticated
+                 using (lower(coalesce(marketer_email,'')) = lower(coalesce(auth.jwt() ->> 'email','')));""",'pr_p2')
+
+          q("""create or replace function public.request_product(p_name text, p_link text default null,
+                                                                 p_image text default null, p_note text default null)
+               returns uuid language plpgsql security definer as $fn$
+               declare me text; nm text; rf text; nid uuid;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if me = '' then raise exception 'login required'; end if;
+                 if coalesce(trim(p_name),'') = '' then raise exception 'name required'; end if;
+                 select name, ref_code into nm, rf from public.marketers where lower(email) = me limit 1;
+                 insert into public.product_requests(marketer_email, marketer_name, ref_code, name, link, image_url, note)
+                 values (me, coalesce(nm,''), rf, trim(p_name), nullif(trim(coalesce(p_link,'')),''),
+                         nullif(trim(coalesce(p_image,'')),''), nullif(trim(coalesce(p_note,'')),''))
+                 returning id into nid;
+                 return nid;
+               end $fn$;""",'request_product')
+          q("grant execute on function public.request_product(text,text,text,text) to authenticated;",'req_grant')
+
+          q("""create or replace function public.my_product_requests()
+               returns jsonb language plpgsql security definer as $fn$
+               declare me text; res jsonb;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at desc), '[]'::jsonb) into res
+                   from (select * from public.product_requests where lower(coalesce(marketer_email,'')) = me
+                          order by created_at desc limit 100) t;
+                 return res;
+               end $fn$;""",'my_reqs')
+          q("grant execute on function public.my_product_requests() to authenticated;",'my_reqs_grant')
+
+          q("""create or replace function public.admin_product_requests()
+               returns jsonb language plpgsql security definer as $fn$
+               declare me text; res jsonb;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at desc), '[]'::jsonb) into res
+                   from (select * from public.product_requests order by created_at desc limit 300) t;
+                 return res;
+               end $fn$;""",'admin_reqs')
+          q("grant execute on function public.admin_product_requests() to authenticated;",'admin_reqs_grant')
+
+          q("""create or replace function public.admin_reply_request(p_id uuid, p_status text, p_reply text default null)
+               returns boolean language plpgsql security definer as $fn$
+               declare me text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 update public.product_requests
+                    set status = coalesce(nullif(trim(p_status),''), status),
+                        admin_reply = nullif(trim(coalesce(p_reply,'')),''),
+                        updated_at = now()
+                  where id = p_id;
+                 return true;
+               end $fn$;""",'admin_reply_request')
+          q("grant execute on function public.admin_reply_request(uuid,text,text) to authenticated;",'reply_grant')
+
+          q("""create table if not exists public.categories (
+                 key text primary key, label text not null unique,
+                 created_at timestamptz not null default now());""",'cat_table')
+          q("""insert into public.categories(key,label) values
+                 ('home','المنزل والمطبخ'),('elec','إلكترونيات'),('beauty','الصحة والجمال'),
+                 ('kids','مستلزمات الأطفال'),('fun','ألعاب وترفيه'),('sport','رياضة'),
+                 ('car','مستلزمات السيارات'),('acc','إكسسوارات وشنط'),('gift','هدايا')
+               on conflict (key) do nothing;""",'cat_seed')
+          q("alter table public.categories enable row level security;",'cat_rls')
+          q("drop policy if exists cat_read on public.categories;",'cat_d1')
+          q("""create policy cat_read on public.categories for select using (true);""",'cat_p1')
+          q("""create or replace function public.categories_all()
+               returns jsonb language sql security definer as $fn$
+                 select coalesce(jsonb_agg(jsonb_build_object('key', key, 'label', label) order by created_at), '[]'::jsonb)
+                 from public.categories;
+               $fn$;""",'categories_all')
+          q("grant execute on function public.categories_all() to anon, authenticated;",'cats_grant')
+
+          q("""create or replace function public.admin_add_category(p_label text)
+               returns jsonb language plpgsql security definer as $fn$
+               declare me text; lb text; k text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 lb := trim(coalesce(p_label,''));
+                 if lb = '' then raise exception 'label required'; end if;
+                 select key into k from public.categories where label = lb;
+                 if k is null then
+                   k := 'c' || substr(md5(lb), 1, 8);
+                   insert into public.categories(key,label) values (k, lb) on conflict do nothing;
+                 end if;
+                 return jsonb_build_object('key', k, 'label', lb);
+               end $fn$;""",'admin_add_category')
+          q("grant execute on function public.admin_add_category(text) to authenticated;",'add_cat_grant')
+
+          q("""create or replace function public.admin_save_shipping(p_gov text, p_price numeric, p_days text default null)
+               returns boolean language plpgsql security definer as $fn$
+               declare me text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 insert into public.shipping_rates(gov, price, days) values (trim(p_gov), coalesce(p_price,0), nullif(trim(coalesce(p_days,'')),''))
+                   on conflict (gov) do update set price = excluded.price, days = coalesce(excluded.days, public.shipping_rates.days);
+                 return true;
+               end $fn$;""",'admin_save_shipping')
+          q("grant execute on function public.admin_save_shipping(text,numeric,text) to authenticated;",'ship_save_grant')
+
+          q("""alter table public.marketers
+                 add column if not exists calc_orders int default 0,
+                 add column if not exists calc_price numeric default 0,
+                 add column if not exists calc_comm numeric default 0,
+                 add column if not exists calc_deliv numeric default 0;""",'calc_cols')
+          q("""create or replace function public.save_calc(p_orders int, p_price numeric, p_comm numeric, p_deliv numeric)
+               returns boolean language plpgsql security definer as $fn$
+               declare me text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 update public.marketers set calc_orders = coalesce(p_orders,0), calc_price = coalesce(p_price,0),
+                        calc_comm = coalesce(p_comm,0), calc_deliv = coalesce(p_deliv,0)
+                  where lower(email) = me;
+                 return true;
+               end $fn$;""",'save_calc')
+          q("grant execute on function public.save_calc(int,numeric,numeric,numeric) to authenticated;",'save_calc_grant')
+          q("""create or replace function public.my_calc()
+               returns jsonb language plpgsql security definer as $fn$
+               declare me text; res jsonb;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 select jsonb_build_object('orders', coalesce(calc_orders,0), 'price', coalesce(calc_price,0),
+                                           'comm', coalesce(calc_comm,0), 'deliv', coalesce(calc_deliv,0))
+                   into res from public.marketers where lower(email) = me limit 1;
+                 return coalesce(res, '{}'::jsonb);
+               end $fn$;""",'my_calc')
+          q("grant execute on function public.my_calc() to authenticated;",'my_calc_grant')
+
+          q("""create or replace function public.admin_add_product(p_name text, p_price numeric, p_image text,
+                                                                 p_category text, p_desc text default null)
+               returns text language plpgsql security definer as $fn$
+               declare me text; uid_new text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 if coalesce(trim(p_name),'') = '' then raise exception 'name required'; end if;
+                 uid_new := 'shop#' || replace(gen_random_uuid()::text, '-', '');
+                 insert into public.products(uid, plat, id, name, category, price_num, price_text,
+                                             commission_num, stock, images, description, updated_at)
+                 values (uid_new, 'store', uid_new, trim(p_name), nullif(trim(coalesce(p_category,'')),''),
+                         coalesce(p_price,0), coalesce(p_price,0) || ' جنيه', 0, 100,
+                         case when coalesce(trim(p_image),'') = '' then '[]'::jsonb else jsonb_build_array(p_image) end,
+                         nullif(trim(coalesce(p_desc,'')),''), now());
+                 return uid_new;
+               end $fn$;""",'admin_add_product')
+          q("grant execute on function public.admin_add_product(text,numeric,text,text,text) to authenticated;",'add_prod_grant')
+
           # 4.5) تحقق من دوال الـAI (بدون مفتاح بترجع فاضي)
           out['ai_funcs']=[r['proname'] for r in (q("select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and proname in ('ai_http','ai_chat','ai_vision','ai_status','admin_save_ai','admin_save_vision','team_stats','claim_admin','admin_set_bundle') order by proname;",'aifuncs') or [])]
           out['ai_vision_nokey']=q("select public.ai_vision('') as v;",'aiv_nokey')

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261221a" />
-<link rel="stylesheet" href="assets/store.css?v=20261221a" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20261222a" />
+<link rel="stylesheet" href="assets/store.css?v=20261222a" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,7 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261221a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261222a" />
+<link rel="stylesheet" href="assets/dash.css?v=20261222a" />
 </head>
 <body data-page="admin">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -43,11 +44,11 @@
 <main>
   <div class="wrap">
     <div class="page-head">
-      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>إعدادات الموقع</b></div>
+      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>لوحة الأدمن</b></div>
       <div class="page-head-row">
         <div>
-          <h1 class="page-title">إعدادات الموقع (أدمن)</h1>
-          <p class="page-sub">مفتاح الـAPI وbase URL لأي مزود متوافق مع OpenAI (زي OpenRouter المجاني) — المفتاح بيتحفظ في قاعدة البيانات ومش بيظهر لأي زائر.</p>
+          <h1 class="page-title">لوحة الأدمن</h1>
+          <p class="page-sub">الطلبات وحالاتها، إضافة المنتجات والأقسام، طلبات المسوّقين، أسعار الشحن، وإعدادات الذكاء الاصطناعي.</p>
         </div>
         <div class="page-actions"><a class="btn btn-soft btn-sm" href="index.html">المتجر</a><a class="btn btn-soft btn-sm" href="marketer.html">لوحة المسوّق</a></div>
       </div>
@@ -65,49 +66,114 @@
       <button class="btn btn-brand" id="claimBtn" type="button">خلّي حسابي أدمن</button>
     </div>
 
-    <form class="panel form2" id="aiForm">
-      <h2 style="grid-column:1/-1; margin:0 0 .3rem; font-family:var(--font-head); font-size:1.1rem">إعدادات الذكاء الاصطناعي</h2>
-      <label class="full">Base URL
-        <input id="aiBase" type="url" dir="ltr" style="text-align:left" placeholder="https://openrouter.ai/api/v1" />
-      </label>
-      <label class="full">API Key
-        <input id="aiKey" type="password" dir="ltr" style="text-align:left" placeholder="sk-or-v1-…" autocomplete="off" />
-      </label>
-      <label>الموديل
-        <input id="aiModel" type="text" dir="ltr" style="text-align:left" placeholder="meta-llama/llama-3.3-70b-instruct:free" />
-      </label>
-
-      <label class="full">موديل الصور (بحث بالصور — اختياري، سيبه فاضي لو مش عارفه)
-        <input id="aiVision" type="text" dir="ltr" placeholder="qwen/qwen2.5-vl-72b-instruct:free" />
-      </label>
-      <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
-        <button class="btn btn-cta" id="aiSave" type="submit">حفظ الإعدادات</button>
-        <button class="btn btn-soft" type="button" id="aiTest">اختبار الاتصال</button>
-        <span id="aiState" style="font-weight:800; color:var(--muted)"></span>
-      </div>
-      <div class="full hint" style="margin:0">لو خلّيت الـAPI Key فاضي، السيستم بيشتغل بالطريقة العادية (باندل من نفس القسم) من غير أي ذكاء اصطناعي.</div>
-    </form>
-
-    <div class="panel" style="margin-top:1rem">
-      <h3 style="margin:0 0 .4rem">باندل المنتجات بالـAI</h3>
-      <p style="margin:0 0 .6rem">الزرار ده بيسأل الموديل يختار لكل منتج 3 منتجات مرتبطة/مكمّلة ليه من نفس القسم، وبيحفظ الاختيار في المنتج — فصفحة المنتج بتعرض باندل منطقي بدل منتجات عشوائية.</p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
-        <button class="btn btn-brand" type="button" id="genBtn">ولّد باندل لكل المنتجات</button>
-        <label style="display:flex; gap:.35rem; align-items:center; font-weight:800; font-size:.85rem">أقصى عدد منتجات
-          <input id="genLimit" type="number" min="1" max="200" value="40" style="width:90px; padding:.4rem; border:1px solid var(--line); border-radius:10px" />
-        </label>
-      </div>
-      <pre id="genLog" style="margin-top:.8rem; background:#0f1424; color:#c9d3ff; padding:.8rem; border-radius:12px; font-size:.8rem; max-height:280px; overflow:auto; direction:rtl; text-align:right; white-space:pre-wrap"></pre>
+    <div class="adm-tabs" id="admTabs" hidden>
+      <button type="button" class="adm-tab on" data-t="orders">🧾 الطلبات</button>
+      <button type="button" class="adm-tab" data-t="products">➕ إضافة منتج</button>
+      <button type="button" class="adm-tab" data-t="requests">📦 طلبات المنتجات <em class="pill-n" id="reqCount">0</em></button>
+      <button type="button" class="adm-tab" data-t="shipping">🚚 أسعار الشحن</button>
+      <button type="button" class="adm-tab" data-t="ai">🤖 الذكاء الاصطناعي</button>
     </div>
+
+    <section class="adm-pane on" id="ap-orders" hidden>
+      <div class="panel">
+        <div class="db-head"><h3>كل الطلبات</h3><input type="search" id="admOrdSearch" placeholder="ابحث برقم الطلب أو اسم العميل" /></div>
+        <div class="table-wrap">
+          <table class="dash-table" id="admOrdTable">
+            <thead><tr><th>الطلب</th><th>المنتج</th><th>العميل</th><th>المحافظة</th><th>الإجمالي</th><th>الحالة</th><th>السبب / تعديل</th></tr></thead>
+            <tbody><tr><td colspan="7" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint">لما تختار «ملغي» أو «مرتجع» لازم تكتب السبب، والسبب بيظهر للمسوّق في تفاصيل الأوردر.</p>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-products" hidden>
+      <form class="panel form2" id="prodForm" autocomplete="off">
+        <h2 style="grid-column:1/-1; margin:0 0 .4rem; font-family:var(--font-head); font-size:1.1rem">إضافة منتج جديد</h2>
+        <label>اسم المنتج<input id="prName" type="text" required placeholder="اسم المنتج" /></label>
+        <label>السعر (جنيه)<input id="prPrice" type="number" min="0" step="1" placeholder="0" /></label>
+        <label class="full">لينك الصورة<input id="prImage" type="text" dir="ltr" placeholder="https://…" /></label>
+        <label class="full">وصف مختصر (اختياري)<textarea id="prDesc" rows="2"></textarea></label>
+        <label>التصنيف
+          <select id="prCat"></select>
+        </label>
+        <label>أو أضف تصنيف جديد
+          <span class="inline-add">
+            <input id="prNewCat" type="text" placeholder="اسم التصنيف الجديد" />
+            <button type="button" class="btn btn-soft btn-sm" id="prAddCat">إضافة</button>
+          </span>
+        </label>
+        <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+          <button class="btn btn-cta" type="submit" id="prSave">حفظ المنتج</button>
+          <span id="prState" style="font-weight:800; color:var(--muted)"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="adm-pane" id="ap-requests" hidden>
+      <div class="panel">
+        <div class="db-head"><h3>طلبات المنتجات من المسوّقين</h3></div>
+        <div id="admReqList" class="req-list"><div class="dash-empty">بنحمّل…</div></div>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-shipping" hidden>
+      <div class="panel">
+        <div class="db-head"><h3>أسعار الشحن لكل محافظة</h3><button type="button" class="btn btn-brand btn-sm" id="shipSaveAll">حفظ الكل</button></div>
+        <div class="table-wrap">
+          <table class="dash-table" id="admShipTable">
+            <thead><tr><th>المحافظة</th><th>السعر (جنيه)</th><th>مدة التوصيل</th></tr></thead>
+            <tbody><tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint">السعر ده بيتحسب تلقائي على أي أوردر حسب محافظة العميل.</p>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-ai" hidden>
+      <form class="panel form2" id="aiForm">
+        <h2 style="grid-column:1/-1; margin:0 0 .3rem; font-family:var(--font-head); font-size:1.1rem">إعدادات الذكاء الاصطناعي</h2>
+        <label class="full">Base URL
+          <input id="aiBase" type="url" dir="ltr" style="text-align:left" placeholder="https://openrouter.ai/api/v1" />
+        </label>
+        <label class="full">API Key
+          <input id="aiKey" type="password" dir="ltr" style="text-align:left" placeholder="sk-or-v1-…" autocomplete="off" />
+        </label>
+        <label>الموديل
+          <input id="aiModel" type="text" dir="ltr" style="text-align:left" placeholder="meta-llama/llama-3.3-70b-instruct:free" />
+        </label>
+        <label>موديل الصور (بحث بالصور — اختياري)
+          <input id="aiVision" type="text" dir="ltr" style="text-align:left" placeholder="qwen/qwen2.5-vl-72b-instruct:free" />
+        </label>
+        <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+          <button class="btn btn-cta" id="aiSave" type="submit">حفظ الإعدادات</button>
+          <button class="btn btn-soft" type="button" id="aiTest">اختبار الاتصال</button>
+          <span id="aiState" style="font-weight:800; color:var(--muted)"></span>
+        </div>
+        <div class="full hint" style="margin:0">لو الـAPI Key فاضي، السيستم بيشتغل من غير ذكاء اصطناعي (باندل من نفس القسم).</div>
+      </form>
+
+      <div class="panel" style="margin-top:1rem">
+        <h3 style="margin:0 0 .4rem">باندل المنتجات بالـAI</h3>
+        <p style="margin:0 0 .6rem">بيسأل الموديل يختار لكل منتج 3 منتجات مرتبطة/مكمّلة من نفس القسم ويحفظ الاختيار في المنتج.</p>
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+          <button class="btn btn-brand" type="button" id="genBtn">ولّد باندل لكل المنتجات</button>
+          <label style="display:flex; gap:.35rem; align-items:center; font-weight:800; font-size:.85rem">أقصى عدد منتجات
+            <input id="genLimit" type="number" min="1" max="200" value="40" style="width:90px; padding:.4rem; border:1px solid var(--line); border-radius:10px" />
+          </label>
+        </div>
+        <pre id="genLog" style="margin-top:.8rem; background:#0f1424; color:#c9d3ff; padding:.8rem; border-radius:12px; font-size:.8rem; max-height:280px; overflow:auto; direction:rtl; text-align:right; white-space:pre-wrap"></pre>
+      </div>
+    </section>
+  </div>
+</main>
+
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20261221a"></script>
-<script src="assets/sb.js?v=20261221a"></script>
-<script src="assets/store.js?v=20261221a"></script>
-
-
-
-<script src="assets/admin.js?v=20261221a"></script>
+<script src="assets/eg-cities.js?v=20261222a"></script>
+<script src="assets/sb.js?v=20261222a"></script>
+<script src="assets/store.js?v=20261222a"></script>
+<script src="assets/admin.js?v=20261222a"></script>
 </body>
 </html>

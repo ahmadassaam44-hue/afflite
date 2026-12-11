@@ -114,6 +114,10 @@ create table if not exists public.marketers (
     created_at timestamptz not null default now()
 );
 
+-- 5.9 حالات الأوردر المعتمدة (٩ حالات): قيد التأكيد (الافتراضي) / مؤكد / جاري التحضير /
+--     تم التحضير / تم الشحن / تم التسليم / ملغي / مرتجع / لا يرد
+--     السبب بيتسجل في orders.status_reason عند الإلغاء أو الارتجاع.
+
 -- 6. جدول الأوردرات والعمولات وطلبات السحب
 create table if not exists public.orders (
     id uuid primary key default gen_random_uuid(),

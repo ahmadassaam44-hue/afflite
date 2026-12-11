@@ -249,3 +249,103 @@ body.dash-body a{text-decoration:none}
 .np-card small{color:#5b4bff; font-weight:900; font-size:.78rem}
 .np-noimg{display:grid; place-items:center; height:82px; width:100%; background:#fafbff; border-radius:10px; color:#b6bcd0}
 .dash-top-actions .ic-btn{background:#f5f3ff; border-color:#e6e2ff}
+
+/* ============ حالات الطلب (٩ حالات بألوان مميزة) ============ */
+.tag{font-weight:800; border-radius:999px; padding:.2rem .6rem; font-size:.74rem; display:inline-block; white-space:nowrap}
+.tag.pending{background:#fff4dc; color:#9a6800}
+.tag.confirmed{background:#e7f0ff; color:#1d4ed8}
+.tag.prep{background:#ede9ff; color:#5b3df6}
+.tag.prepared{background:#e9e6ff; color:#4338ca}
+.tag.shipped{background:#e0f7fb; color:#0e7490}
+.tag.delivered{background:#e6f8ee; color:#15803d}
+.tag.cancelled{background:#ffe9e9; color:#b42318}
+.tag.returned{background:#fff0e5; color:#b45309}
+.tag.noreply{background:#eef0f4; color:#5b6478}
+.tag.ok{background:#e6f8ee; color:#1c7a45}
+.tag.warn{background:#fff5e0; color:#9a6a00}
+.tag.bad{background:#ffe9e9; color:#a52121}
+.tag.info{background:#eae8ff; color:#4b3bff}
+.rsn{color:#b42318; cursor:help}
+.ord-row{cursor:pointer}
+.ord-row:hover td{background:#faf9ff}
+
+/* ============ المودالات ============ */
+.ds-modal{position:fixed; inset:0; z-index:130; display:grid; place-items:center; padding:.8rem;
+  background:rgba(14,17,40,.55); backdrop-filter:blur(2px); overflow:auto}
+.ds-modal[hidden]{display:none}
+.ds-sheet{background:#fff; border-radius:20px; width:100%; max-width:420px; max-height:92vh; overflow:auto;
+  padding:1rem 1rem 1.1rem; box-shadow:0 30px 70px rgba(10,12,35,.3)}
+.ds-sheet-md{max-width:560px}
+.ds-sheet-head{display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.7rem}
+.ds-sheet-head h3{margin:0; font-size:1.05rem; font-family:var(--font-head)}
+.ds-x{background:#f2f2f8; border:0; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:.9rem; color:#4a4f68}
+.ds-sheet-foot{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.9rem}
+.ds-sheet label{display:flex; flex-direction:column; gap:.3rem; font-size:.82rem; font-weight:800; color:#4a4f68; margin-bottom:.55rem}
+.ds-sheet input,.ds-sheet select,.ds-sheet textarea{
+  border:1px solid #e2e0ef; border-radius:12px; padding:.6rem .7rem; font:inherit; font-size:.9rem;
+  background:#fff; color:#20263f; width:100%;
+}
+.ds-sheet input:focus,.ds-sheet select:focus,.ds-sheet textarea:focus{outline:none; border-color:#8b7bff}
+body.ds-modal-open{overflow:hidden}
+
+/* فورم الأوردر */
+.of-sec{margin:.5rem 0 .5rem; font-weight:900; font-size:.8rem; color:#5b4bff}
+.of-grid{display:grid; grid-template-columns:1fr 1fr; gap:.55rem}
+.of-grid label{margin:0}
+.of-grid .full{grid-column:1/-1}
+@media (max-width:520px){ .of-grid{grid-template-columns:1fr} }
+.of-sum{background:#f8f7ff; border:1px solid #e8e4ff; border-radius:14px; padding:.7rem .85rem; margin-top:.4rem}
+.of-sum-row{display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-size:.86rem; padding:.22rem 0; color:#3b4160}
+.of-sum-row b{font-weight:900}
+.of-sum-row.total{border-top:1px dashed #d9d3ff; margin-top:.35rem; padding-top:.5rem; font-size:.95rem}
+.of-sum-row.total b{color:#4b3dff; font-size:1.05rem}
+.of-sum-row .ok{color:#15803d}
+
+/* تفاصيل الأوردر */
+.ov-row{display:flex; justify-content:space-between; gap:.6rem; padding:.4rem 0; border-bottom:1px solid #f1f1f8; font-size:.87rem}
+.ov-row span{color:#727a94; font-weight:700}
+.ov-row b{color:#20263f}
+.ov-reason{margin-top:.7rem; background:#fff4f4; border:1px solid #ffd9d9; border-radius:12px; padding:.6rem .75rem}
+.ov-reason b{color:#b42318; font-size:.82rem}
+.ov-reason p{margin:.25rem 0 0; font-size:.88rem; color:#3a2b2b}
+.ov-note{margin-top:.6rem; background:#f7f7fd; border-radius:12px; padding:.6rem .75rem}
+.ov-note b{font-size:.82rem; color:#4a4f68}
+.ov-note p{margin:.25rem 0 0; font-size:.88rem}
+
+/* طلبات المنتجات */
+.req-list{display:grid; gap:.6rem}
+.req-item{border:1px solid #eee9ff; border-radius:14px; padding:.7rem .85rem; background:#fff}
+.req-top{display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+.req-note{margin:.35rem 0 0; font-size:.85rem; color:#4a4f68}
+.req-link{display:inline-block; margin-top:.3rem; font-size:.8rem; color:#5b4bff; word-break:break-all}
+.req-reply{margin-top:.45rem; background:#eefbf2; border-radius:10px; padding:.45rem .6rem; font-size:.83rem; color:#14532d}
+.req-wait{margin-top:.45rem; font-size:.8rem; color:#8b92ab}
+.req-date{display:block; margin-top:.35rem; font-size:.74rem; color:#a3a9bd}
+
+/* كروت التقارير الأصغر */
+.kpi-grid.sm .kpi b{font-size:1.15rem}
+@media (max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .btn-hide-sm{display:none}
+}
+
+/* ============ لوحة الأدمن ============ */
+.adm-tabs{display:flex; gap:.4rem; flex-wrap:wrap; margin:0 0 1rem}
+.adm-tab{background:#fff; border:1px solid #e6e4f4; border-radius:999px; padding:.5rem .95rem;
+  font:inherit; font-weight:800; font-size:.85rem; color:#4a4f68; cursor:pointer}
+.adm-tab.on{background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; border-color:transparent;
+  box-shadow:0 8px 18px rgba(91,75,255,.25)}
+.adm-pane[hidden]{display:none}
+.adm-pane .panel{padding:1rem}
+.table-wrap{overflow:auto}
+.inline-add{display:flex; gap:.4rem; align-items:center}
+.inline-add input{flex:1; border:1px solid #e2e0ef; border-radius:10px; padding:.5rem .6rem; font:inherit; font-size:.86rem}
+.adm-row-sel{border:1px solid #e2e0ef; border-radius:10px; padding:.35rem .5rem; font:inherit; font-size:.82rem; font-weight:700; background:#fff; min-width:130px}
+.adm-reason{width:100%; margin-top:.35rem; border:1px solid #ffd9d9; background:#fff7f7; border-radius:10px; padding:.4rem .55rem; font:inherit; font-size:.8rem}
+.adm-reason[hidden]{display:none}
+.adm-save{margin-top:.35rem}
+.req-act{display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; margin-top:.5rem}
+.req-act select{border:1px solid #e2e0ef; border-radius:10px; padding:.35rem .5rem; font:inherit; font-size:.8rem; background:#fff}
+.req-act input{flex:1; min-width:140px; border:1px solid #e2e0ef; border-radius:10px; padding:.4rem .55rem; font:inherit; font-size:.82rem}
+.ship-inp{width:110px; border:1px solid #e2e0ef; border-radius:10px; padding:.35rem .5rem; font:inherit; font-size:.85rem}
+@media (max-width:640px){ .ship-inp{width:76px} .adm-row-sel{min-width:104px; font-size:.78rem} }

@@ -42,17 +42,40 @@
     clearTimeout(t._h);
     t._h = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
-  var STATUS_CLASS = {
-    'جديد': 'warn', 'مؤكد': 'info', 'تم الشحن': 'info', 'تم التسليم': 'ok',
-    'ملغي': 'bad', 'ملغى': 'bad', 'مرتجع': 'bad',
-    new: 'warn', confirmed: 'info', shipped: 'info', delivered: 'ok', cancelled: 'bad', returned: 'bad'
+  /* الحالات المعتمدة بالترتيب + لون لكل واحدة */
+  var STATUSES = [
+    { k: 'قيد التأكيد', c: 'pending' },
+    { k: 'مؤكد', c: 'confirmed' },
+    { k: 'جاري التحضير', c: 'prep' },
+    { k: 'تم التحضير', c: 'prepared' },
+    { k: 'تم الشحن', c: 'shipped' },
+    { k: 'تم التسليم', c: 'delivered' },
+    { k: 'ملغي', c: 'cancelled' },
+    { k: 'مرتجع', c: 'returned' },
+    { k: 'لا يرد', c: 'noreply' }
+  ];
+  var ALIAS = {
+    'جديد': 'قيد التأكيد', new: 'قيد التأكيد', pending: 'قيد التأكيد',
+    confirmed: 'مؤكد', preparing: 'جاري التحضير', prepared: 'تم التحضير',
+    shipped: 'تم الشحن', delivered: 'تم التسليم',
+    'ملغى': 'ملغي', cancelled: 'ملغي', canceled: 'ملغي',
+    returned: 'مرتجع', noreply: 'لا يرد', no_answer: 'لا يرد'
   };
-  var CANCELLED = ['ملغي', 'ملغى', 'مرتجع', 'مرتجع للمخزن', 'canceled', 'cancelled', 'returned'];
-  function statusLabel(s) {
-    var map = { new: 'جديد', confirmed: 'مؤكد', shipped: 'تم الشحن', delivered: 'تم التسليم', cancelled: 'ملغي', returned: 'مرتجع' };
-    return map[s] || s || '—';
+  var CONFIRMED_ON = ['مؤكد', 'جاري التحضير', 'تم التحضير', 'تم الشحن', 'تم التسليم'];
+  function canon(s) {
+    var v = String(s == null ? '' : s).trim();
+    return ALIAS[v] || v || 'قيد التأكيد';
   }
-  function isCancelled(s) { return CANCELLED.indexOf(String(s || '').toLowerCase()) >= 0 || CANCELLED.indexOf(s) >= 0; }
+  function statusMeta(s) {
+    var k = canon(s);
+    for (var i = 0; i < STATUSES.length; i++) if (STATUSES[i].k === k) return STATUSES[i];
+    return { k: k, c: 'pending' };
+  }
+  function statusLabel(s) { return statusMeta(s).k; }
+  function statusClass(s) { return statusMeta(s).c; }
+  function isCancelled(s) { var k = canon(s); return k === 'ملغي' || k === 'مرتجع'; }
+  function isDelivered(s) { return canon(s) === 'تم التسليم'; }
+  function isConfirmed(s) { return CONFIRMED_ON.indexOf(canon(s)) >= 0; }
 
   /* ---------------- التابات ---------------- */
   var TITLES = {};
@@ -146,9 +169,8 @@
     ST.orders.forEach(function (o) {
       var c = Number(o.commission) || 0;
       if (!c) return;
-      var st = String(o.status || '');
-      if (isCancelled(st)) return;
-      if (st === 'تم التسليم' || st === 'delivered') earnCalc += c; else pendCalc += c;
+      if (isCancelled(o.status)) return;
+      if (isDelivered(o.status)) earnCalc += c; else pendCalc += c;
     });
     var pending = pendCalc || Number(p.pending_commission || s.pending || 0) || 0;
     var earned = earnCalc || Number(p.confirmed_commission || s.earned || 0) || 0;
@@ -173,24 +195,15 @@
       return '<div class="mini-item"><div><b>' + esc(o.pname || (o.items && o.items[0] && o.items[0].name) || 'طلب') + '</b><br>' +
         '<small>' + esc(o.code || '') + ' · ' + fmtDate(o.created_at) + '</small></div>' +
         '<div style="text-align:center"><b>' + money(o.total) + '</b><br>' +
-        '<span class="tag ' + (STATUS_CLASS[o.status] || '') + '">' + esc(statusLabel(o.status)) + '</span></div></div>';
+        '<span class="tag ' + statusClass(o.status) + '">' + esc(statusLabel(o.status)) + '</span></div></div>';
     }).join('') : '<div class="dash-empty">مفيش طلبات لحد الآن — ابدأ شارك رابطك 🔗</div>';
   }
 
   /* ---------------- جدول الطلبات ---------------- */
-  var CHIPS = [
-    { k: 'all', n: 'الكل' }, { k: 'new', n: 'جديد' }, { k: 'confirmed', n: 'مؤكد' },
-    { k: 'shipped', n: 'تم الشحن' }, { k: 'delivered', n: 'تم التسليم' }, { k: 'cancelled', n: 'ملغي / مرتجع' }
-  ];
+  var CHIPS = [{ k: 'all', n: 'الكل' }].concat(STATUSES.map(function (x) { return { k: x.k, n: x.k }; }));
   function matchFilter(o, k) {
-    var s = String(o.status || '');
     if (k === 'all') return true;
-    if (k === 'new') return s === 'جديد' || s === 'new';
-    if (k === 'confirmed') return s === 'مؤكد' || s === 'confirmed';
-    if (k === 'shipped') return s === 'تم الشحن' || s === 'shipped';
-    if (k === 'delivered') return s === 'تم التسليم' || s === 'delivered';
-    if (k === 'cancelled') return isCancelled(s);
-    return true;
+    return canon(o.status) === k;
   }
   function paintOrders() {
     var chips = $('#ordChips');
@@ -211,12 +224,14 @@
     var tb = $('#ordTable tbody');
     if (tb) {
       tb.innerHTML = rows.length ? rows.map(function (o) {
-        return '<tr><td dir="ltr" style="text-align:right">' + esc(o.code || '—') + '</td>' +
+        return '<tr class="ord-row" data-ord="' + esc(o.id || o.code || '') + '" title="اضغط للتفاصيل">' +
+          '<td dir="ltr" style="text-align:right">' + esc(o.code || '—') + '</td>' +
           '<td>' + esc(o.pname || (o.items && o.items[0] && o.items[0].name) || '—') + '</td>' +
           '<td>' + esc(o.customer_name || '—') + (o.phone ? '<br><small style="color:#8b92ab">' + esc(o.phone) + '</small>' : '') + '</td>' +
           '<td>' + esc(o.city || '—') + '</td>' +
           '<td><b>' + money(o.total) + '</b></td>' +
-          '<td><span class="tag ' + (STATUS_CLASS[o.status] || '') + '">' + esc(statusLabel(o.status)) + '</span></td>' +
+          '<td><span class="tag ' + statusClass(o.status) + '">' + esc(statusLabel(o.status)) + '</span>' +
+            (o.status_reason ? ' <small class="rsn" title="' + esc(o.status_reason) + '">ⓘ</small>' : '') + '</td>' +
           '<td>' + fmtDate(o.created_at) + '</td></tr>';
       }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش طلبات مطابقة.</td></tr>';
     }
@@ -318,19 +333,68 @@
   });
   $('#catSearch') && $('#catSearch').addEventListener('input', paintCatalog);
 
-  /* ---------------- الحاسبة ---------------- */
-  function paintCalc() {
+  /* ---------------- الحاسبة (عمولة ثابتة + نسبة تسليم + حفظ) ---------------- */
+  var CALC_BASE = 'ds_calc_v1:';
+  function calcKey() { return CALC_BASE + ((ST.me && ST.me.email) || 'guest'); }
+  function calcRead() {
+    try { var v = JSON.parse(localStorage.getItem(calcKey()) || 'null'); return (v && typeof v === 'object') ? v : null; }
+    catch (e) { return null; }
+  }
+  function calcWrite(o) {
+    try { localStorage.setItem(calcKey(), JSON.stringify(o)); } catch (e) {}
+    try { SB.saveCalc && SB.saveCalc(o).catch(function () {}); } catch (e) {}
+  }
+  var calcTimer = null;
+  function paintCalc(save) {
     var n = Number(($('#cOrders') || {}).value) || 0;
     var pr = Number(($('#cPrice') || {}).value) || 0;
-    var rt = Number(($('#cRate') || {}).value) || 0;
-    var sales = n * pr;
-    var comm = sales * rt / 100;
-    if ($('#cSales')) $('#cSales').textContent = money(sales);
-    if ($('#cComm')) $('#cComm').textContent = money(comm);
+    var cm = Number(($('#cComm') || {}).value) || 0;
+    var dv = Number(($('#cDeliv') || {}).value) || 0;
+    if (dv < 0) dv = 0; if (dv > 100) dv = 100;
+    var delivered = n * dv / 100;
+    var sales = delivered * pr;
+    var comm = delivered * cm;
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+    set('#cDelivered', Math.round(delivered).toLocaleString('ar-EG'));
+    set('#cSales', money(sales));
+    set('#cTotal', money(comm));
+    if (save) {
+      clearTimeout(calcTimer);
+      calcTimer = setTimeout(function () {
+        calcWrite({ orders: n, price: pr, comm: cm, deliv: dv });
+      }, 800);
+    }
   }
-  ['#cOrders', '#cPrice', '#cRate'].forEach(function (s) {
-    $(s) && $(s).addEventListener('input', paintCalc);
+  ['#cOrders', '#cPrice', '#cComm', '#cDeliv'].forEach(function (sel) {
+    var el = $(sel);
+    if (el) el.addEventListener('input', function () { paintCalc(true); });
   });
+  $('#calcReset') && $('#calcReset').addEventListener('click', function () {
+    ['#cOrders', '#cPrice', '#cComm', '#cDeliv'].forEach(function (sel) { var el = $(sel); if (el) el.value = ''; });
+    try { localStorage.removeItem(calcKey()); } catch (e) {}
+    paintCalc(false);
+    toast('اتصفّرت الحاسبة');
+  });
+  function loadCalc() {
+    var saved = calcRead();
+    var apply = function (o) {
+      if (!o) return;
+      if (o.orders) $('#cOrders') && ($('#cOrders').value = o.orders);
+      if (o.price) $('#cPrice') && ($('#cPrice').value = o.price);
+      if (o.comm) $('#cComm') && ($('#cComm').value = o.comm);
+      if (o.deliv) $('#cDeliv') && ($('#cDeliv').value = o.deliv);
+      paintCalc(false);
+    };
+    apply(saved);
+    if (!saved) {
+      try {
+        SB.myCalc && SB.myCalc().then(function (o) {
+          if (o && (Number(o.orders) || Number(o.price) || Number(o.comm) || Number(o.deliv))) apply(o);
+        });
+      } catch (e) {}
+    }
+    paintCalc(false);
+  }
 
   /* ---------------- التقارير العامة ---------------- */
   function pct(a, b) { return b ? Math.round((a / b) * 100) + '%' : '0%'; }
@@ -345,9 +409,8 @@
       if (diff <= 7) week++;
       if (diff <= 30) month++;
       sales += Number(o.total) || 0;
-      var st = String(o.status || '');
-      if (st === 'تم التسليم' || st === 'delivered') deliv++;
-      if (st === 'مؤكد' || st === 'تم الشحن' || st === 'تم التسليم' || st === 'confirmed' || st === 'shipped' || st === 'delivered') conf++;
+      if (isDelivered(o.status)) deliv++;
+      if (isConfirmed(o.status)) conf++;
     });
     var p = ST.profile || {};
     var confirmed = Number(p.confirmed_commission || 0) || 0;
@@ -362,20 +425,6 @@
     set('#rProfit', money(confirmed + paid));
     set('#rDeliv', pct(deliv, os.length));
     set('#rConf', pct(conf, os.length));
-  }
-
-  function paintNewProds() {
-    var box = $('#newProds');
-    if (!box) return;
-    var rows = (ST.products || []).slice().sort(function (a, b) {
-      return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
-    }).slice(0, 8);
-    box.innerHTML = rows.length ? rows.map(function (p) {
-      var img = (p.images && p.images[0]) || p.image_url || '';
-      return '<a class="np-card" href="product.html?p=' + encId(p.key || p.uid) + '" target="_blank" rel="noopener">' +
-        (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="np-noimg">—</span>') +
-        '<b>' + esc(p.name || 'منتج') + '</b><small>' + money(p.price) + '</small></a>';
-    }).join('') : '<div class="dash-empty">مفيش منتجات.</div>';
   }
 
   function paintShipping() {
@@ -439,7 +488,7 @@
               return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
                 '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
             }).join('') : '<div class="dash-empty" style="padding:1rem">مفيش إشعارات جديدة.</div>') +
-            '<a class="np-more" href="#notifs">كل الإشعارات ‹</a></div>';
+            '</div>';
         }
       });
       document.addEventListener('click', function (e) {
@@ -447,6 +496,230 @@
       });
     }
   }
+
+  /* ---------------- المودالات ---------------- */
+  function openModal(id) {
+    var m = $('#' + id);
+    if (!m) return;
+    m.hidden = false;
+    document.body.classList.add('ds-modal-open');
+  }
+  function closeModal(id) {
+    var m = $('#' + id);
+    if (!m) return;
+    m.hidden = true;
+    if (!$$('.ds-modal').some(function (x) { return !x.hidden; })) {
+      document.body.classList.remove('ds-modal-open');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-close]');
+    if (c) { closeModal(c.getAttribute('data-close')); return; }
+    if (e.target.classList && e.target.classList.contains('ds-modal')) closeModal(e.target.id);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    $$('.ds-modal').forEach(function (m) { m.hidden = true; });
+    document.body.classList.remove('ds-modal-open');
+  });
+
+  /* ---------------- أسعار الشحن ---------------- */
+  var SHIP = { byGov: {}, govs: [] };
+  function loadShip() {
+    return SB.shippingRates().then(function (rows) {
+      SHIP.byGov = {}; SHIP.govs = [];
+      (rows || []).forEach(function (r) {
+        SHIP.byGov[r.gov] = Number(r.price) || 0;
+        SHIP.govs.push(r.gov);
+      });
+      return rows || [];
+    }).catch(function () { return []; });
+  }
+  function shipOf(gov) { return Number(SHIP.byGov[gov]) || 0; }
+  function govList() {
+    var g = Object.keys(window.EG || {});
+    return g.length ? g : SHIP.govs.slice();
+  }
+  function fillGov(sel, current) {
+    if (!sel) return;
+    sel.innerHTML = '<option value="">اختار المحافظة</option>' +
+      govList().map(function (g) { return '<option' + (g === current ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('');
+  }
+  function fillCity(sel, gov, current) {
+    if (!sel) return;
+    var list = (window.EG && window.EG[gov]) || [];
+    sel.innerHTML = list.length
+      ? '<option value="">اختار المدينة</option>' + list.map(function (c) { return '<option' + (c === current ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('')
+      : '<option value="">اختار المحافظة الأول</option>';
+  }
+
+  /* ---------------- مودال الأوردر ---------------- */
+  function ordTotals() {
+    var qty = Math.max(1, parseInt(($('#ofQty') || {}).value, 10) || 1);
+    var unit = Number(($('#ofPrice') || {}).value) || 0;
+    var mk = Number(($('#ofMarkup') || {}).value) || 0;
+    var gov = ($('#ofGov') || {}).value || '';
+    var ship = shipOf(gov);
+    var line;
+    try { line = SB.qtyLine(unit, qty); } catch (e) { line = { total: unit * qty, save: 0 }; }
+    var goods = Number(line.total) || 0;
+    var markup = mk * qty;
+    var comm = 50 + markup;
+    return { qty: qty, unit: unit, mk: mk, ship: ship, goods: goods, save: Number(line.save) || 0,
+             markup: markup, comm: comm, total: goods + markup + ship };
+  }
+  function paintOrdSum() {
+    var box = $('#ofSum');
+    if (!box) return;
+    var t = ordTotals();
+    box.innerHTML =
+      '<div class="of-sum-row"><span>قيمة المنتج' + (t.qty > 1 ? ' <small>(بعد خصم ' + money(t.save) + ' للكمية)</small>' : '') + '</span><b>' + money(t.goods) + '</b></div>' +
+      '<div class="of-sum-row"><span>سعر الشحن' + (t.ship ? '' : ' <small>(اختار المحافظة)</small>') + '</span><b>' + money(t.ship) + '</b></div>' +
+      '<div class="of-sum-row"><span>عمولتك على الأوردر <small>(50 ج + الإضافي)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
+      '<div class="of-sum-row total"><span>الإجمالي</span><b>' + money(t.total) + '</b></div>';
+  }
+  function openOrderDialog() {
+    if (window.EG) {
+      fillGov($('#ofGov'), '');
+      fillCity($('#ofCity'), '');
+    }
+    ['#ofName', '#ofPrice', '#ofMarkup', '#ofCust', '#ofPhone', '#ofAddr', '#ofNote'].forEach(function (sel) { var el = $(sel); if (el) el.value = ''; });
+    if ($('#ofQty')) $('#ofQty').value = 1;
+    if ($('#ofErr')) $('#ofErr').textContent = '';
+    loadShip().then(paintOrdSum);
+    paintOrdSum();
+    openModal('ordDialog');
+    setTimeout(function () { $('#ofName') && $('#ofName').focus(); }, 120);
+  }
+  $('#newOrderBtn') && $('#newOrderBtn').addEventListener('click', openOrderDialog);
+  $('#newOrderBtn2') && $('#newOrderBtn2').addEventListener('click', openOrderDialog);
+  ['#ofQty', '#ofPrice', '#ofMarkup'].forEach(function (sel) {
+    var el = $(sel);
+    if (el) el.addEventListener('input', paintOrdSum);
+  });
+  $('#ofGov') && $('#ofGov').addEventListener('change', function () {
+    fillCity($('#ofCity'), this.value, '');
+    paintOrdSum();
+  });
+  $('#ordForm') && ($('#ordForm').onsubmit = function (e) {
+    e.preventDefault();
+    var err = $('#ofErr');
+    err.textContent = '';
+    var t = ordTotals();
+    var name = (($('#ofName') || {}).value || '').trim();
+    var cust = (($('#ofCust') || {}).value || '').trim();
+    var phone = (($('#ofPhone') || {}).value || '').trim().replace(/\s|-/g, '');
+    var gov = ($('#ofGov') || {}).value || '';
+    var city = ($('#ofCity') || {}).value || '';
+    var addr = (($('#ofAddr') || {}).value || '').trim();
+    var note = (($('#ofNote') || {}).value || '').trim();
+    if (name.length < 2) return (err.textContent = 'اكتب اسم المنتج');
+    if (!t.unit) return (err.textContent = 'اكتب سعر القطعة');
+    if (cust.length < 3) return (err.textContent = 'اكتب اسم العميل');
+    if (!/^01[0-9]{9}$/.test(phone)) return (err.textContent = 'موبايل العميل لازم 11 رقم ويبدأ بـ 01');
+    if (!gov) return (err.textContent = 'اختار المحافظة');
+    var btn = $('#ofSave');
+    btn.disabled = true; btn.textContent = 'بنحفظ…';
+    SB.createOrder({
+      key: '', name: name, qty: t.qty, price: t.unit, total: t.total, shipping: t.ship,
+      markup: t.mk, commission: t.comm, customer_name: cust, phone: phone, gov: gov, city: city,
+      address: addr, note: note, ref: (ST.profile && ST.profile.ref_code) || ''
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'حفظ الأوردر';
+      closeModal('ordDialog');
+      toast('اتسجل الأوردر ✅');
+      refreshOrders();
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'حفظ الأوردر';
+      err.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    });
+  });
+
+  function refreshOrders() {
+    SB.myOrders().then(function (rows) {
+      ST.orders = rows || [];
+      paintKpis(); paintLatest(); paintOrders(); paintReports();
+    }).catch(function () {});
+  }
+
+  /* ---------------- تفاصيل الأوردر (بسبب الإلغاء/المرتجع) ---------------- */
+  function viewOrder(id) {
+    var o = ST.orders.filter(function (x) { return String(x.id || x.code || '') === String(id); })[0];
+    var body = $('#ordViewBody');
+    if (!o || !body) return;
+    var rows = [
+      ['رقم الطلب', o.code || '—'],
+      ['المنتج', o.pname || '—'],
+      ['الكمية', o.qty || 1],
+      ['العميل', (o.customer_name || '—') + (o.phone ? ' · ' + o.phone : '')],
+      ['المحافظة', o.city || o.gov || '—'],
+      ['العنوان', o.address || '—'],
+      ['الإجمالي', money(o.total)],
+      ['العمولة', money(o.commission)],
+      ['الشحن', money(o.ship_fee)],
+      ['الحالة', statusLabel(o.status)],
+      ['التاريخ', fmtDate(o.created_at)]
+    ];
+    body.innerHTML = rows.map(function (r) {
+      return '<div class="ov-row"><span>' + esc(r[0]) + '</span><b dir="auto">' + esc(r[1]) + '</b></div>';
+    }).join('') +
+      (o.status_reason ? '<div class="ov-reason"><b>سبب ' + esc(canon(o.status)) + '</b><p>' + esc(o.status_reason) + '</p></div>' : '') +
+      (o.note ? '<div class="ov-note"><b>ملاحظات</b><p>' + esc(o.note) + '</p></div>' : '');
+    openModal('ordView');
+  }
+  document.addEventListener('click', function (e) {
+    var tr = e.target.closest && e.target.closest('.ord-row');
+    if (tr) viewOrder(tr.getAttribute('data-ord'));
+  });
+
+  /* ---------------- طلبات المنتجات ---------------- */
+  var REQ_STATUS_CLASS = { 'قيد المراجعة': 'pending', 'تمت المراجعة': 'confirmed', 'مقبول': 'delivered', 'مرفوض': 'cancelled' };
+  function paintRequests() {
+    var box = $('#reqList');
+    if (!box) return;
+    SB.myProductRequests().then(function (rows) {
+      box.innerHTML = (rows && rows.length) ? rows.map(function (r) {
+        return '<div class="req-item">' +
+          '<div class="req-top"><b>' + esc(r.name || 'منتج') + '</b>' +
+            '<span class="tag ' + (REQ_STATUS_CLASS[r.status] || 'pending') + '">' + esc(r.status || 'قيد المراجعة') + '</span></div>' +
+          (r.note ? '<p class="req-note">' + esc(r.note) + '</p>' : '') +
+          (r.link ? '<a class="req-link" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(String(r.link).slice(0, 60)) + '</a>' : '') +
+          (r.admin_reply ? '<div class="req-reply"><b>رد الأدمن:</b> ' + esc(r.admin_reply) + '</div>' : '<div class="req-wait">مستني رد الأدمن…</div>') +
+          '<small class="req-date">' + fmtDate(r.created_at) + '</small></div>';
+      }).join('') : '<div class="dash-empty">مفيش طلبات منتجات لحد الآن.</div>';
+    }).catch(function () {
+      box.innerHTML = '<div class="dash-empty">مقدرناش نحمّل طلباتك.</div>';
+    });
+  }
+  function openReqDialog() {
+    ['#rqName', '#rqLink', '#rqImg', '#rqNote'].forEach(function (sel) { var el = $(sel); if (el) el.value = ''; });
+    if ($('#rqErr')) $('#rqErr').textContent = '';
+    openModal('reqDialog');
+    setTimeout(function () { $('#rqName') && $('#rqName').focus(); }, 120);
+  }
+  $('#reqProductBtn') && $('#reqProductBtn').addEventListener('click', openReqDialog);
+  $('#reqProductBtn2') && $('#reqProductBtn2').addEventListener('click', openReqDialog);
+  $('#reqForm') && ($('#reqForm').onsubmit = function (e) {
+    e.preventDefault();
+    var err = $('#rqErr');
+    err.textContent = '';
+    var name = (($('#rqName') || {}).value || '').trim();
+    if (name.length < 2) return (err.textContent = 'اكتب اسم المنتج');
+    var link = (($('#rqLink') || {}).value || '').trim();
+    var img = (($('#rqImg') || {}).value || '').trim();
+    var note = (($('#rqNote') || {}).value || '').trim();
+    var b = $('#rqSave');
+    b.disabled = true; b.textContent = 'بنرسل…';
+    SB.requestProduct({ name: name, link: link, image: img, note: note }).then(function () {
+      b.disabled = false; b.textContent = 'إرسال للأدمن';
+      closeModal('reqDialog');
+      toast('وصل طلبك للأدمن ✅');
+      paintRequests();
+    }).catch(function (x) {
+      b.disabled = false; b.textContent = 'إرسال للأدمن';
+      err.textContent = 'مقدرناش نرسل: ' + (x.message || x);
+    });
+  });
 
   /* ---------------- الخروج ---------------- */
   function logout() {
@@ -470,8 +743,12 @@
       ST.profile = r[0]; ST.orders = r[1] || []; ST.comms = r[2] || []; ST.notifs = r[3] || [];
     } catch (e) {}
 
-    paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile(); paintCalc();
-    paintReports(); paintTeam(); paintShipping(); paintTopWidgets();
+    paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile();
+    paintReports(); paintTeam(); paintShipping(); paintTopWidgets(); paintRequests();
+    loadShip();
+    loadCalc();
+
+    if (window.EG) { fillGov($('#ofGov'), ''); fillCity($('#ofCity'), ''); }
 
     if ($('#supportWa')) {
       var wnum = ((ST.profile && (ST.profile.whatsapp || ST.profile.phone)) || '').replace(/\D/g, '');
@@ -489,7 +766,7 @@
     try {
       var all = await SB.allProducts();
       ST.products = (all || []).filter(function (p) { return String(p.name || '').trim(); });
-      paintCatalog(); paintNewProds(); paintReports();
+      paintCatalog(); paintReports();
     } catch (e) { paintCatalog(); }
 
     window.addEventListener('hashchange', function () { go((location.hash || '').replace('#', '') || 'overview', true); });

@@ -27,6 +27,28 @@ function fakeFetch(url) {
     text: () => Promise.resolve(JSON.stringify(obj))
   });
   if (u.includes('/rest/v1/reviews')) return body([]);
+  if (u.includes('/rest/v1/rpc/')) {
+    if (u.includes('/ai_status')) return body({ base: '', model: '', has_key: false, vision: '' });
+    if (u.includes('/categories_all')) return body([
+      { key: 'home', label: 'المنزل والمطبخ' }, { key: 'elec', label: 'إلكترونيات' }, { key: 'beauty', label: 'الصحة والجمال' }
+    ]);
+    if (u.includes('/shipping_rates')) return body([]);
+    if (u.includes('/admin_orders')) return body([
+      { id: 'o1', order_no: 12, pname: 'خلاط', customer_name: 'أحمد', customer_phone: '01000000000', city: 'القاهرة', total: 400, status: 'قيد التأكيد', created_at: new Date().toISOString() },
+      { id: 'o2', order_no: 13, pname: 'مكنسة', customer_name: 'منى', customer_phone: '01100000000', city: 'الجيزة', total: 500, status: 'ملغي', status_reason: 'العميل رفض', created_at: new Date().toISOString() }
+    ]);
+    if (u.includes('/my_product_requests')) return body([
+      { id: 'r1', name: 'مروحة', status: 'قيد المراجعة', note: 'مطلوبة كتير', created_at: new Date().toISOString() }
+    ]);
+    if (u.includes('/admin_product_requests')) return body([
+      { id: 'r1', name: 'مروحة', status: 'قيد المراجعة', note: 'مطلوبة كتير', marketer_name: 'مسوق', created_at: new Date().toISOString() }
+    ]);
+    if (u.includes('/my_calc')) return body({});
+    return body(null);
+  }
+  if (u.includes('/rest/v1/shipping_rates')) {
+    return body([{ gov: 'القاهرة', price: 50, days: '1-2' }, { gov: 'الجيزة', price: 50, days: '1-2' }, { gov: 'الإسكندرية', price: 60, days: '2-3' }]);
+  }
   if (u.includes('/rest/v1/products')) {
     const m = u.match(/uid=eq\.([^&]+)/);
     if (m) {
@@ -176,9 +198,34 @@ async function open(file, query, wait, seed) {
     errs: ord.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
   };
 
-  // لوحة المسوق: سايد بار جانبي مستقل
+  // لوحة الأدمن: تابات + تغيير حالة + سبب الإلغاء
   const sess = JSON.stringify({ user: { email: 'mk@test.com', user_metadata: { full_name: 'مسوق تجريبي' } }, access_token: 'x' });
+  const adm2 = await open('store/admin.html', '', 2200, { ds_sb_session: sess });
+  out.admin_dash = {
+    tabs: adm2.d.querySelectorAll('.adm-tab').length,
+    tabs_hidden: !!adm2.d.querySelector('#admTabs').hidden,
+    rows: adm2.d.querySelectorAll('#admOrdTable tbody tr[data-id]').length,
+    reason_inputs: adm2.d.querySelectorAll('.adm-reason').length,
+    cats: adm2.d.querySelectorAll('#prCat option').length,
+    requests: adm2.d.querySelectorAll('#admReqList .req-item').length,
+    errs: adm2.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+  };
+
+  // لوحة المسوق: سايد بار جانبي مستقل
   const mk = await open('store/marketer.html', '', 2600, { ds_sb_session: sess });
+  const calcEls = ['#cOrders', '#cPrice', '#cComm', '#cDeliv'].map((x) => !!mk.d.querySelector(x));
+  mk.d.querySelector('#newOrderBtn') && mk.d.querySelector('#newOrderBtn').click();
+  await new Promise((r) => setTimeout(r, 300));
+  const dlgOpen = mk.d.querySelector('#ordDialog') && !mk.d.querySelector('#ordDialog').hidden;
+  out.order_dialog = {
+    open: !!dlgOpen,
+    govs: mk.d.querySelectorAll('#ofGov option').length,
+    sum_rows: mk.d.querySelectorAll('#ofSum .of-sum-row').length,
+    has_total: /الإجمالي/.test((mk.d.querySelector('#ofSum') || {}).innerHTML || ''),
+    calc_fields: calcEls,
+    calc_zero: ((mk.d.querySelector('#cTotal') || {}).textContent || '').indexOf('0') === 0,
+    tabs: [...mk.d.querySelectorAll('.ds-tab[data-tab]')].map((b) => b.getAttribute('data-tab'))
+  };
   out.marketer_dash = {
     sidebar: mk.d.querySelectorAll('.dash-side').length,
     tabs: mk.d.querySelectorAll('.ds-tab[data-tab]').length,

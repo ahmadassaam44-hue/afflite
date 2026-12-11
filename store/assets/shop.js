@@ -33,6 +33,17 @@
   /* ---------------- السلة ---------------- */
   function lineOf(it) { return SB.qtyLine(it.price, it.qty); }
 
+  var SHIP = {};
+  function loadShip() {
+    if (!SB.shippingRates) return Promise.resolve();
+    return SB.shippingRates().then(function (rows) {
+      SHIP = {};
+      (rows || []).forEach(function (r) { SHIP[r.gov] = Number(r.price) || 0; });
+      renderCart();
+    }).catch(function () {});
+  }
+  function shipOf(gov) { return Number(SHIP[gov]) || 0; }
+
   function renderCart() {
     var box = $('#cartList');
     if (!box) return;
@@ -79,12 +90,14 @@
     var full = 0, total = 0;
     items.forEach(function (it) { var l = lineOf(it); full += l.full; total += l.total; });
     var save = full - total;
+    var ship = shipOf((($('#cGov') || {}).value) || '');
     if ($('#csRows')) {
       $('#csRows').innerHTML =
         '<div class="cs-row"><span>الإجمالي قبل الخصم</span><b>' + money(full) + '</b></div>' +
         (save > 0 ? '<div class="cs-row save"><span>خصم الكمية (7%)</span><b>-' + money(save) + '</b></div>' : '') +
-        '<div class="cs-row"><span>الشحن</span><span style="color:var(--muted)">بيتحدد حسب المحافظة</span></div>' +
-        '<div class="cs-row total"><span>الإجمالي</span><b>' + money(total) + '</b></div>';
+        '<div class="cs-row"><span>الشحن</span><b>' + money(ship) + '</b>' +
+          (ship ? '' : ' <small style="color:var(--muted); font-weight:600">اختار المحافظة</small>') + '</div>' +
+        '<div class="cs-row total"><span>الإجمالي</span><b>' + money(total + ship) + '</b></div>';
     }
   }
 
@@ -153,11 +166,14 @@
           return '<option>' + esc(k) + '</option>';
         }).join('');
         g.onchange = function () {
-          var c = $('#cCity'); if (!c) return;
-          var list = (window.EG && window.EG[g.value]) || [];
-          c.innerHTML = list.length
-            ? '<option value="">اختار المدينة / المنطقة</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('')
-            : '<option value="">اختار المحافظة الأول</option>';
+          var c = $('#cCity');
+          if (c) {
+            var list = (window.EG && window.EG[g.value]) || [];
+            c.innerHTML = list.length
+              ? '<option value="">اختار المدينة / المنطقة</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('')
+              : '<option value="">اختار المحافظة الأول</option>';
+          }
+          renderCart();   /* الإجمالي بيتحدّث فورًا مع الشحن */
         };
       }
     }
@@ -189,7 +205,7 @@
           price: l.total / it.qty, total: l.total,
           customer_name: name, phone: phone, gov: gov, city: city,
           address: addr, note: note, image_url: it.image, market_price: it.price, ref: ref,
-          commission: ref ? 50 : 0
+          shipping: shipOf(gov), commission: ref ? 50 : 0
         }).catch(function () { return null; });
       });
 
@@ -217,7 +233,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     updateBadges();
-    if ($('#cartList')) { renderCart(); wireCheckout(); }
+    if ($('#cartList')) { renderCart(); wireCheckout(); loadShip(); }
     if ($('#wishGrid')) renderWish();
   });
 })();

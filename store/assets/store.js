@@ -258,6 +258,18 @@
   ];
   var CAT_OTHER = { key: 'other', label: 'منتجات متنوعة' };
 
+  /* الأقسام القادمة من قاعدة البيانات (تقدر تضيف قسم جديد من لوحة الأدمن) */
+  function loadCats() {
+    if (!window.SB || !SB.categoriesAll) return Promise.resolve();
+    return SB.categoriesAll().then(function (rows) {
+      (rows || []).forEach(function (c) {
+        if (!c || !c.label) return;
+        var exists = CATS.some(function (x) { return x.key === c.key || x.label === c.label; });
+        if (!exists) CATS.push({ key: c.key, label: c.label, m: [String(c.label).toLowerCase()] });
+      });
+    }).catch(function () {});
+  }
+
   function catOf(p) {
     var raw = String((p && p.category) || '').toLowerCase();
     if (!raw) return CAT_OTHER;
@@ -859,6 +871,16 @@
     if ($('#oSvcKey')) $('#oSvcKey').value = key;
     if ($('#oMkWrap') && refCode()) $('#oMkWrap').hidden = false;
 
+    /* أسعار الشحن حسب المحافظة */
+    var SHIP = {};
+    function shipOf(gov) { return Number(SHIP[gov]) || 0; }
+    if (window.SB.shippingRates) {
+      window.SB.shippingRates().then(function (rows) {
+        (rows || []).forEach(function (r) { SHIP[r.gov] = Number(r.price) || 0; });
+        paintSummary();
+      }).catch(function () {});
+    }
+
     /* بيانات التوصيل: بتتملى أوتوماتيك من الحساب — مش بتظهر في الفورم */
     var contact = { name: '', phone: '', gov: '', city: '', ready: false };
     var u0 = window.SB.user();
@@ -893,6 +915,7 @@
           '</div>' +
         '</div>';
       fillGovs($('#oGov'));
+      if ($('#oGov')) $('#oGov').onchange = paintSummary;
       var first = $('#oName');
       if (first) first.focus();
     }
@@ -908,11 +931,13 @@
       var mk = Number(($('#oMarkup') || {}).value) || 0;
       if (!price && !mk) { box.innerHTML = ''; return; }
       var line = window.SB.qtyLine(price, qty);
-      var total = line.total + mk * qty;
+      var ship = shipOf((($('#oGov') || {}).value) || '');
+      var total = line.total + mk * qty + ship;
       box.innerHTML =
         'السعر التقريبي: <b>' + money(price) + '</b>' +
         (qty > 1 ? ' · خصم 7% للكمية: <b>-' + money(line.save) + '</b>' : '') +
         (mk ? ' · عمولة إضافية: <b>' + money(mk * qty) + '</b>' : '') +
+        (ship ? ' · الشحن: <b>' + money(ship) + '</b>' : '') +
         '<br>الإجمالي التقريبي: <b>' + money(total) + '</b>' +
         '<br><small style="font-weight:600">السعر النهائي بنأكده معاك على التليفون قبل الشحن.</small>';
     }
@@ -992,7 +1017,8 @@
       btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
       var code = window.SB.uid().toUpperCase();
       var line = window.SB.qtyLine(data.market, data.qty);
-      var lineTotal = line.total + data.markup * data.qty;
+      var shipFee = shipOf(data.gov);
+      var lineTotal = line.total + data.markup * data.qty + shipFee;
       var unitEff = data.qty ? lineTotal / data.qty : data.market;
       window.SB.createOrder({
         key: key || '',
@@ -1001,6 +1027,7 @@
         qty: data.qty,
         price: unitEff,
         total: lineTotal,
+        shipping: shipFee,
         markup: data.markup,
         commission: refCode() ? (50 + data.markup * data.qty) : 0,
         customer_name: data.name,
@@ -1033,8 +1060,11 @@
 
   /* ---------------- لوحة المسوّق ---------------- */
   var STATUS_TAG = {
-    'جديد': 'warn', 'مؤكد': '', 'تم الشحن': '', 'تم التسليم': 'ok', 'ملغي': 'bad', 'مرتجع': 'bad',
-    new: 'warn', confirmed: '', shipped: '', delivered: 'ok', cancelled: 'bad'
+    'قيد التأكيد': 'warn', 'جديد': 'warn', new: 'warn',
+    'مؤكد': 'info', 'جاري التحضير': 'info', 'تم التحضير': 'info',
+    'تم الشحن': 'info', 'تم التسليم': 'ok',
+    'ملغي': 'bad', 'مرتجع': 'bad', 'لا يرد': 'bad',
+    confirmed: 'info', shipped: 'info', delivered: 'ok', cancelled: 'bad', returned: 'bad'
   };
 
   function pageMarketer() {
@@ -1427,6 +1457,11 @@
     renderChrome();
     initPWA();
     var page = document.body.getAttribute('data-page');
+    var run = function () { bootPage(page); };
+    loadCats().then(run).catch(run);
+  });
+
+  function bootPage(page) {
     if (page === 'home') pageHome();
     else if (page === 'products') pageProducts();
     else if (page === 'category') pageCategory();
@@ -1437,5 +1472,5 @@
     else if (page === 'reset') pageReset();
     else if (page === 'product') pageProduct();
     else if (page === 'register') pageRegister();
-  });
+  }
 })();

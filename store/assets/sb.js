@@ -438,7 +438,14 @@
       phone: o.customer_phone || '',
       ref: o.marketer_ref || '',
       commission: o.commission || 0,
-      markup: o.markup || 0
+      markup: o.markup || 0,
+      id: o.id || '',
+      order_no: o.order_no || null,
+      status_reason: o.status_reason || '',
+      ship_fee: o.ship_fee || 0,
+      address: o.address || '',
+      note: o.note || '',
+      gov: o.gov || o.city || ''
     };
   }
 
@@ -638,6 +645,30 @@
       }).catch(function () { return ''; });
     });
   }
+  /* ---------------- RPC موحّد ---------------- */
+  function rpc(name, body) {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return null;
+      return fetch(CONFIG.url + '/rest/v1/rpc/' + name, {
+        method: 'POST',
+        headers: headers({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(body || {})
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          var v = null;
+          try { v = t ? JSON.parse(t) : null; } catch (e) { v = t; }
+          if (!r.ok) {
+            var msg = (v && (v.message || v.hint || v.details)) || ('خطأ ' + r.status);
+            if (/not admin/i.test(msg)) msg = 'العملية دي للأدمن بس';
+            if (/login required/i.test(msg)) msg = 'سجّل دخولك الأول';
+            throw new Error(msg);
+          }
+          return v;
+        });
+      });
+    });
+  }
+
   function aiVision(dataUrl) {
     return ping().then(function (mode) {
       if (mode === 'demo') throw new Error('بحث الصور مش متاح في وضع العرض');
@@ -693,6 +724,44 @@
       .then(function (rows) { return rows || []; }).catch(function () { return []; });
   }
 
+  /* ---------------- طلبات المنتجات (مسوّق → أدمن) ---------------- */
+  function requestProduct(o) {
+    return rpc('request_product', {
+      p_name: o.name || '', p_link: o.link || '', p_image: o.image || '', p_note: o.note || ''
+    });
+  }
+  function myProductRequests() { return rpc('my_product_requests', {}).then(function (v) { return v || []; }); }
+  function adminProductRequests() { return rpc('admin_product_requests', {}).then(function (v) { return v || []; }); }
+  function replyRequest(id, status, reply) {
+    return rpc('admin_reply_request', { p_id: id, p_status: status || '', p_reply: reply || '' });
+  }
+
+  /* ---------------- الأوردرات (أدمن) ---------------- */
+  function adminOrders() { return rpc('admin_orders', {}).then(function (v) { return v || []; }); }
+  function setOrderStatus(id, status, reason) {
+    return rpc('admin_set_order_status', { p_id: id, p_status: status, p_reason: reason || null });
+  }
+
+  /* ---------------- الأقسام والمنتجات ---------------- */
+  function categoriesAll() { return rpc('categories_all', {}).then(function (v) { return v || []; }).catch(function () { return []; }); }
+  function addCategory(label) { return rpc('admin_add_category', { p_label: label }); }
+  function addProduct(o) {
+    return rpc('admin_add_product', {
+      p_name: o.name || '', p_price: Number(o.price) || 0, p_image: o.image || '',
+      p_category: o.category || '', p_desc: o.desc || ''
+    });
+  }
+
+  /* ---------------- الشحن والحاسبة ---------------- */
+  function saveShipping(gov, price, days) {
+    return rpc('admin_save_shipping', { p_gov: gov, p_price: Number(price) || 0, p_days: days || null });
+  }
+  function saveCalc(o) {
+    return rpc('save_calc', { p_orders: Math.round(Number(o.orders) || 0), p_price: Number(o.price) || 0,
+                              p_comm: Number(o.comm) || 0, p_deliv: Number(o.deliv) || 0 });
+  }
+  function myCalc() { return rpc('my_calc', {}).then(function (v) { return v || {}; }).catch(function () { return {}; }); }
+
   w.SB = {
     config: CONFIG,
     state: state,
@@ -741,6 +810,19 @@
     saveVision: saveVision,
     claimAdmin: claimAdmin,
     setBundle: setBundle,
-    productsByUids: productsByUids
+    productsByUids: productsByUids,
+    rpc: rpc,
+    requestProduct: requestProduct,
+    myProductRequests: myProductRequests,
+    adminProductRequests: adminProductRequests,
+    replyRequest: replyRequest,
+    adminOrders: adminOrders,
+    setOrderStatus: setOrderStatus,
+    categoriesAll: categoriesAll,
+    addCategory: addCategory,
+    addProduct: addProduct,
+    saveShipping: saveShipping,
+    saveCalc: saveCalc,
+    myCalc: myCalc
   };
 })(window);
