@@ -348,7 +348,6 @@
         groups[c.key].rows.push(p);
       });
       var seq = CATS.map(function (c) { return c.key; }).filter(function (k) { return groups[k]; });
-      if (groups.other) seq.push('other');
 
       box.innerHTML = topHtml + seq.map(function (k) {
         var g = groups[k];
@@ -370,8 +369,7 @@
       if (catsBox) {
         var counts = {};
         all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
-        var order = CATS.filter(function (c) { return counts[c.key]; })
-          .concat(counts.other ? [CAT_OTHER] : []);
+        var order = CATS.filter(function (c) { return counts[c.key]; });
         catsBox.innerHTML = order.map(function (c) {
           return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
             '<b>' + esc(c.label) + '</b><span>' + (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
@@ -743,7 +741,7 @@
         var counts = {};
         all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
         var list = [{ key: '', label: 'كل المنتجات' }].concat(
-          CATS.filter(function (c) { return counts[c.key]; }).concat(counts.other ? [CAT_OTHER] : [])
+          CATS.filter(function (c) { return counts[c.key]; })
         );
         chips.innerHTML = list.map(function (c) {
           return '<a class="chip' + ((state.cat || '') === c.key ? ' active' : '') +
@@ -781,7 +779,6 @@
       var counts = {};
       all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
       var list = CATS.filter(function (c) { return counts[c.key]; });
-      if (counts.other) list = list.concat([CAT_OTHER]);
 
       function tile(c, n) {
         return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
@@ -789,10 +786,10 @@
       }
 
       if (tiles) {
-        tiles.innerHTML = list.map(function (c) {
-          return '<a class="cat-tile' + (key === c.key ? ' active' : '') + '" href="category.html?c=' +
-            encodeURIComponent(c.key) + '"><b>' + esc(c.label) + '</b><span>' +
-            (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
+        tiles.hidden = !!key;           /* اختار قسم؟ يبقى الكروت متظهرش */
+        tiles.innerHTML = key ? '' : list.map(function (c) {
+          return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
+            '<b>' + esc(c.label) + '</b><span>' + (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
         }).join('');
       }
 

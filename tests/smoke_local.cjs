@@ -98,7 +98,18 @@ async function open(file, query, wait, seed) {
   };
 
   const cat = await open('store/category.html', '?c=home');
-  out.category = { title: (cat.d.querySelector('#catTitle') || {}).textContent, cards: cat.d.querySelectorAll('#catGrid .card').length };
+  out.category = {
+    title: (cat.d.querySelector('#catTitle') || {}).textContent,
+    cards: cat.d.querySelectorAll('#catGrid .card').length,
+    tiles_hidden: !!(cat.d.querySelector('#allCats') || {}).hidden,
+    tiles: cat.d.querySelectorAll('#allCats .cat-tile').length,
+    has_other: /منتجات متنوعة/.test((cat.d.querySelector('#catChips') || {}).innerHTML || '')
+  };
+  const catAll = await open('store/category.html', '', 2500);
+  out.category_all = {
+    tiles: catAll.d.querySelectorAll('#allCats .cat-tile').length,
+    other_tile: /منتجات متنوعة/.test((catAll.d.querySelector('#allCats') || {}).innerHTML || '')
+  };
 
   const token = Buffer.from('p#5').toString('base64url');
   const prod = await open('store/product.html', '?p=' + token, 2500);

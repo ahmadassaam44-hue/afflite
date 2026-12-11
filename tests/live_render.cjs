@@ -120,6 +120,8 @@ class CookieLoader extends ResourceLoader {
       await new Promise((r) => setTimeout(r, 9000));
       const dd = dom2.window.document;
       out[path] = {
+        tiles_hidden: !!(dd.querySelector('#allCats') || {}).hidden,
+        other_cat: /منتجات متنوعة/.test(dd.body.innerHTML),
         title: (dd.querySelector('#catTitle') || {}).textContent,
         count: (dd.querySelector('#catCount') || {}).textContent,
         tiles: dd.querySelectorAll('#allCats .cat-tile').length,
