@@ -1,0 +1,130 @@
+{
+ "at": "2026-12-11T01:59:31Z",
+ "keep": 159,
+ "found": 75,
+ "missing": [
+  "safqa#6b10394e7dfcc4203aab38a9",
+  "safqa#6b10085e7dfcc4203a7d6463",
+  "safqa#6a0b8487f8838175016d6983",
+  "safqa#6ae60dc038452a28213d9cad",
+  "safqa#6b0d9334394feba99b90d474",
+  "safqa#6b1048c27dfcc4203ab77948",
+  "safqa#6b10438d7dfcc4203ab30868",
+  "safqa#6b1157fe0494c2cb2fe1ae70",
+  "safqa#6b0c9c10e366584d65e0c625",
+  "safqa#6aeb3431875dd32b30b72026",
+  "safqa#6b153ba067ba098d8f6e5cc7",
+  "safqa#68a46b34189d18298d224f91",
+  "safqa#6b15328167ba098d8f676569",
+  "safqa#696289aa7fd9c61da9457f7f",
+  "safqa#6b0d9ebb394feba99b9a5486",
+  "safqa#6aef166643f54d3ca10eeddd",
+  "safqa#6b0d97cf394feba99b94ca19",
+  "safqa#6b0d487a394feba99b514c53",
+  "safqa#6b0d4318394feba99b4cc13b",
+  "safqa#6b100cfb7dfcc4203a828e48",
+  "safqa#6af05cda43f54d3ca1b4f611",
+  "safqa#68d306025174abbc69d7821c",
+  "safqa#6a8253cedd189c992344d917",
+  "safqa#6a9c371fc9d99a6b86d6a0ca",
+  "safqa#648783fc6c2eea6c3ea97bbd",
+  "safqa#6aeb1a6b875dd32b30a21dea",
+  "safqa#6acdf2718e0e888bb5be46d9",
+  "safqa#6adcabb6d45dfe6f0ea65122",
+  "shopmart#c0426b4e-a464-4784-b709-c33a5dc38062",
+  "shopmart#c8db380c-efcc-45b3-b7c6-0808d5e82b8b",
+  "shopmart#5d6690d4-8cfc-46b2-a779-519006ccd98a",
+  "shopmart#8b7c4173-806e-450f-9685-faf0163df252",
+  "shopmart#60da350b-126c-4ef9-b205-5dd81c116196",
+  "shopmart#21935a5f-3e0f-49df-b19c-fa0d39b789a0",
+  "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+  "shopmart#aab1dbd7-1100-4d9b-9103-b4f69ab01300",
+  "shopmart#ebce8fce-b786-4334-9d67-bec9ce3c40cb",
+  "shopmart#55ea2cc2-c149-465e-b71b-21fdb83fa74c",
+  "shopmart#437a73eb-94ca-4cdd-b092-75d38b3ff74e",
+  "shopmart#b565334b-2abf-4403-9f02-3cf43bc3bd37",
+  "shopmart#db8330d8-88e8-482b-a26c-46ef9ae55373",
+  "shopmart#67259348-a048-40c7-be30-a61c78845b29",
+  "shopmart#52454527-687a-4a04-8ed1-176368713c24",
+  "shopmart#7bff9a4f-5ff8-472e-a8d0-40b3b5cf0599",
+  "shopmart#9da41773-a170-4e8e-a8b5-5994bb85a369",
+  "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+  "shopmart#7011ad37-52a0-4a75-a928-83988ec42342",
+  "shopmart#57a2138a-3a59-47f5-9544-1496b534abcc",
+  "shopmart#4ebb412d-cf27-4543-8e12-0a6c99da2cf7",
+  "shopmart#a98179eb-1768-4564-a3ed-b8e323a2afb3",
+  "shopmart#19e40b98-c46a-49e8-91ed-b8f7073e910d",
+  "shopmart#e2dee4fe-206e-4f7a-ad45-e65b74e4f63b",
+  "shopmart#716c4699-e1ad-4bfd-98ca-b5111ef5a24f",
+  "shopmart#3707f1e7-3d4e-4fc1-af46-991107d603e4",
+  "shopmart#80e869b6-c85d-4f06-a5a1-f6f072d541c8",
+  "shopmart#88772c6c-4272-4848-a03e-9fe735cfa2ee",
+  "shopmart#ddf83762-3f36-4fb1-b66a-dca7f9e39c8f",
+  "shopmart#3d22d7ba-92bb-46d5-8006-5ad5396ea079",
+  "shopmart#c473e050-1729-4cee-a153-cceb016448c1",
+  "shopmart#50db8575-fe69-48f9-8801-86fc6e381fad",
+  "shopmart#a1d22105-3e52-42e5-831f-2ea2372b6bb6",
+  "shopmart#dfe01e13-6cb4-487c-b30e-c49ac1737b2c",
+  "shopmart#db854d27-a486-4fd6-84b8-447432bd843f",
+  "shopmart#6f004532-d899-444d-8569-486294816b24",
+  "shopmart#ca62e84b-f072-4054-b2ec-a4bc36f676e4",
+  "shopmart#b636e137-da67-4667-bc66-b97c6803d5a6",
+  "shopmart#10731446-b150-4b1e-85b1-3ccf78816d03",
+  "shopmart#cff9f60a-b440-4f25-a350-b69c1b7dfeb9",
+  "shopmart#20a55fe1-9465-40ea-8335-62b148635312",
+  "shopmart#a011abef-8b0e-4273-8351-edd83b455938",
+  "shopmart#325cf1c5-f00e-4e17-88a4-1865a6a56907",
+  "shopmart#8df6819d-a7df-4723-a7fa-13e3b130bb3d",
+  "shopmart#472b669f-918b-4937-80bd-d8557c729a5c",
+  "shopmart#05f02ced-1b21-4656-aa95-7b65553aadc1",
+  "shopmart#54af90c1-77de-474c-acc6-e25b39a35385",
+  "shopmart#a42ba126-6c0e-4582-9877-afa600128f56",
+  "shopmart#c67864e4-f33f-4457-b9cf-20f633175935",
+  "shopmart#4b2eca80-73a6-4433-acf9-9905ceaa2438",
+  "shopmart#b9efadd6-e1a4-43d3-85d8-e743204973bc",
+  "shopmart#19566c18-af70-427f-85b5-f5b03833a27e",
+  "shopmart#cd3a3a91-9ef3-42fc-b2ac-85073d2ed0b4",
+  "shopmart#bcf3fa93-1179-40df-ad61-6da0cc4a0632",
+  "shopmart#2040eda4-fccd-45e4-a1f7-27e25e73cfb4",
+  "shopmart#46368d96-aa5f-4720-a307-3c7c32fe8d98"
+ ],
+ "deleted": 3252,
+ "before": [
+  {
+   "platform": "angazny",
+   "n": 110
+  },
+  {
+   "platform": "m5zoon",
+   "n": 1555
+  },
+  {
+   "platform": "safqa",
+   "n": 448
+  },
+  {
+   "platform": "timehand",
+   "n": 328
+  },
+  {
+   "platform": "vendoor",
+   "n": 886
+  }
+ ],
+ "after": [
+  {
+   "platform": "angazny",
+   "n": 3
+  },
+  {
+   "platform": "safqa",
+   "n": 72
+  }
+ ],
+ "left": [
+  {
+   "n": 75
+  }
+ ],
+ "backup": "backup/products-before-clean.json.gz"
+}
