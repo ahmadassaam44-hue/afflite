@@ -124,6 +124,28 @@ class CookieLoader extends ResourceLoader {
       dom2.window.close();
     } catch (e) { out[path] = { error: String(e).slice(0, 120) }; }
   }
+  // صفحة التسجيل: محافظات ومدن + واتساب اختياري
+  try {
+    const pg = await raw('/register.html', cookie);
+    const dom4 = new JSDOM(pg.text, {
+      url: BASE + '/register.html', runScripts: 'dangerously', resources: new CookieLoader(cookie),
+      pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+      beforeParse(w) { w.fetch = (...a) => globalThis.fetch(...a); w.AbortController = globalThis.AbortController; }
+    });
+    await new Promise((r) => setTimeout(r, 8000));
+    const dd = dom4.window.document;
+    const gov = dd.querySelector('#regGov'), city = dd.querySelector('#regCity');
+    const reg = { govs: gov ? gov.options.length : 0, city_before: city ? city.options.length : 0, has_wa: !!dd.querySelector('#regWa') };
+    if (gov) {
+      gov.value = 'القاهرة';
+      gov.dispatchEvent(new dom4.window.Event('change'));
+      await new Promise((r) => setTimeout(r, 300));
+      reg.city_after_cairo = city ? city.options.length : 0;
+    }
+    out.register_page = reg;
+    dom4.window.close();
+  } catch (e) { out.register_page = { error: String(e).slice(0, 140) }; }
+
   fs.writeFileSync('data/_live_render.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 2500));
   process.exit(0);
