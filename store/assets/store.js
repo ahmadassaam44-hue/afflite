@@ -1,5 +1,5 @@
 /* ============================================================================
-   store.js — لوجيك صفحات المتجر (الواجهة + الخدمات + الطلب + لوحة المسوّق)
+   store.js — لوجيك صفحات المتجر (الواجهة + المنتجات + الطلب + لوحة المسوّق)
    ========================================================================== */
 (function () {
   'use strict';
@@ -67,7 +67,7 @@
         '<a class="btn btn-soft btn-sm" href="marketer.html">لوحتي</a>' +
         '<button class="btn btn-ghost2 btn-sm" id="navLogout" type="button">خروج</button>'
       : '<a class="btn btn-ghost2 btn-sm" href="login.html">دخول</a>' +
-        '<a class="btn btn-brand btn-sm" href="login.html#signup">انضم كمسوّق</a>';
+        '<a class="btn btn-brand btn-sm" href="register.html">انضم كمسوّق</a>';
     var lo = $('#navLogout');
     if (lo) lo.onclick = function () { window.SB.signOut(); location.href = 'index.html'; };
   }
@@ -92,16 +92,16 @@
         '<div class="wrap">' +
           '<div><h4>Daily Store — ديلي ستور</h4>' +
             '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
-            'سوق خدمات رقمية واجتماعية: متابعين، تفاعل، اشتراكات، وحسابات — بأسعار معلنة وتنفيذ بمتابعة.</p></div>' +
+            'منتجات بيتية وإلكترونيات ومستلزمات بأسعار معلنة ومخزون متحدّث لحظة بلحظة — وطلب في دقيقة.</p></div>' +
           '<div><h4>الموقع</h4>' +
             NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') + '</div>' +
           '<div><h4>للمسوّقين</h4>' +
-            '<a href="login.html#signup">حساب مسوّق جديد</a>' +
+            '<a href="register.html">حساب مسوّق جديد</a>' +
             '<a href="marketer.html">لوحة المسوّق</a>' +
             '<a href="order.html">تسجيل طلب منتج</a></div>' +
           '<div><h4>الدفع والتوصيل</h4>' +
             '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
-            'دفع عند الاستلام للطلبات المادية، وتحويل/محفظة للخدمات الرقمية. الشحن لكل المحافظات.</p></div>' +
+            'دفع عند الاستلام لكل الطلبات — مفيش دفع أونلاين. الشحن لكل محافظات مصر.</p></div>' +
         '</div>' +
         '<div class="copy">© 2026 Daily Store — كل الحقوق محفوظة</div>';
     }
@@ -121,7 +121,7 @@
     });
   }
 
-  /* ---------------- رقم الخدمات الحقيقي ---------------- */
+  /* ---------------- إحصائيات حقيقية ---------------- */
   function totalServices() {
     return window.SB.plats().then(function (m) {
       var t = 0;
@@ -430,8 +430,11 @@
       }).join('');
 
       box.innerHTML =
-        '<div class="backbar" style="margin-bottom:.6rem"><a class="btn btn-soft btn-sm" href="products.html">‹ كل المنتجات</a> ' +
-          '<a class="btn btn-ghost2 btn-sm" href="category.html?c=' + encodeURIComponent(catOf(p).key) + '">' + esc(catOf(p).label) + '</a></div>' +
+        '<div class="page-head" style="margin-top:.2rem"><div class="crumb">' +
+          '<a href="index.html">الرئيسية</a><i>‹</i>' +
+          '<a href="products.html">المنتجات</a><i>‹</i>' +
+          '<a href="category.html?c=' + encodeURIComponent(catOf(p).key) + '">' + esc(catOf(p).label) + '</a>' +
+          '<i>‹</i><b>' + esc(p.name) + '</b></div></div>' +
         '<div class="prod-layout">' +
           '<div class="pd-gallery">' +
             '<div class="prod-main-wrap"><img class="prod-main-img" id="pdMain" src="' + esc(main) + '" alt="' + esc(p.name) + '" /></div>' + thumbs +
@@ -566,9 +569,13 @@
     var sub = $('#catSub');
     var cl = $('#catCount');
 
+    var crumb = $('#catCrumb');
     if (cur && title) {
       title.textContent = cur.label;
+      if (crumb) crumb.textContent = cur.label;
       document.title = cur.label + ' | Daily Store — ديلي ستور';
+    } else if (crumb) {
+      crumb.textContent = 'الأقسام';
     }
 
     window.SB.allProducts().then(function (all) {
@@ -735,7 +742,7 @@
         box.className = 'ok-box';
         var shown = res.row.order_no ? ('DS-' + res.row.order_no) : (res.row.code || code);
         box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>رقم الطلب: <span class="code-pill">' + esc(shown) + '</span><br>' +
-          'هنتواصل معاك على <b>' + esc(data.phone) + '</b> خلال 24 ساعة لتأكيد الخدمة والسعر النهائي.<br>' +
+          'هنتواصل معاك على <b>' + esc(data.phone) + '</b> خلال 24 ساعة لتأكيد الطلب والسعر النهائي.<br>' +
           '<small style="font-weight:600">خلي رقم الطلب معاك للمتابعة.</small><br><br>' +
           '<a class="btn btn-soft btn-sm" href="products.html">اطلب منتج تاني</a> ' +
           '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a>';

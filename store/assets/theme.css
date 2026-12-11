@@ -387,3 +387,46 @@ body > .topbar{max-width:none; background:linear-gradient(90deg,#5b4bff,#8b5cf6 
 .bundle-foot small{display:block; color:var(--muted); font-weight:700}
 .bundle-foot b{font-family:var(--font-head); font-size:1.3rem; color:var(--brand)}
 .bundle-foot .btn-add{border-radius:999px; padding:.7rem 1.3rem; text-decoration:none; background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; font-weight:900}
+
+/* ==========================================================
+   توحيد الشكل — رأس صفحة واحد لكل صفحات المتجر
+   ========================================================== */
+.page-head{margin:1.15rem 0 1.1rem}
+.crumb{
+  display:flex; align-items:center; gap:.2rem; flex-wrap:wrap;
+  font-size:.82rem; font-weight:800; color:var(--muted); margin:0 0 .5rem; line-height:1.9;
+}
+.crumb a{color:var(--brand); text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb i{font-style:normal; opacity:.45; margin:0 .15rem}
+.crumb b{color:var(--ink); font-weight:900}
+.page-head-row{display:flex; align-items:flex-start; justify-content:space-between; gap:.9rem; flex-wrap:wrap}
+.page-title{
+  font-family:var(--font-head); font-weight:900; font-size:1.55rem;
+  line-height:1.35; margin:0; color:var(--ink);
+}
+.page-sub{margin:.3rem 0 0; color:var(--muted); font-size:.92rem; font-weight:700; line-height:1.8; max-width:70ch}
+.page-actions{display:flex; gap:.45rem; flex-wrap:wrap; align-items:center}
+.page-actions .btn{white-space:nowrap}
+
+/* الصفحات اللي لسه بتستخدم الشكل القديم تبان بنفس الرأس */
+.dash-head{margin:1.15rem 0 1.1rem}
+.dash-head h2{font-size:1.55rem}
+
+/* صفحات الحساب: نفس العرض ونفس المسافات زي باقي الصفحات */
+.wrap .auth-wrap{max-width:600px; margin:0 auto; padding:0 0 2.4rem}
+.wrap .auth-card{background:#fff; width:100%}
+.wrap .auth-card form{margin-top:.2rem}
+
+/* مسافات موحّدة أسفل المحتوى */
+main > .wrap,
+main > .wrap:last-child{padding-bottom:2.2rem}
+
+@media (max-width:700px){
+  .page-head{margin:.9rem 0 .9rem}
+  .page-title{font-size:1.28rem}
+  .page-sub{font-size:.88rem}
+  .page-actions{width:100%}
+  .page-actions .btn{flex:1 1 auto; justify-content:center}
+  .crumb{font-size:.78rem}
+}

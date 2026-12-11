@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261215a" />
-<link rel="stylesheet" href="assets/store.css?v=20261215a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261215a" />
+<link rel="stylesheet" href="assets/style.css?v=20261216a" />
+<link rel="stylesheet" href="assets/store.css?v=20261216a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216a" />
 </head>
 <body data-page="forgot">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -32,12 +32,18 @@
 </header>
 
 <main>
-  <div class="auth-wrap">
-    <div class="auth-card">
-      <h2>نسيت كلمة السر</h2>
-      <p class="auth-sub">اكتب إيميلك وهنبعتلك <b>كود من 6 أرقام</b> على بريدك، تغيّر بيه كلمة السر.</p>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>نسيت كلمة السر</b></div>
+      <div class="page-head-row">
+        <div><h1 class="page-title">نسيت كلمة السر</h1><p class="page-sub">اكتب إيميلك وهنبعتلك <b>كود من 6 أرقام</b> على بريدك، تغيّر بيه كلمة السر.</p></div>
+        <div class="page-actions"><a class="btn btn-soft btn-sm" href="products.html">تصفح المنتجات</a></div>
+      </div>
+    </div>
 
-      <form id="formForgot">
+    <div class="auth-wrap">
+    <div class="auth-card">
+            <form id="formForgot">
         <label>الإيميل<input id="fgMail" type="email" autocomplete="email" placeholder="name@mail.com" dir="ltr" style="text-align:left" required /></label>
         <div class="err-line" id="fgErr"></div>
         <button class="btn btn-cta" id="fgBtn" type="submit">ابعت الكود</button>
@@ -47,12 +53,13 @@
 
       <p class="auth-links"><a href="login.html">رجوع لتسجيل الدخول</a></p>
     </div>
+    </div>
   </div>
 </main>
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/sb.js?v=20261215a"></script>
-<script src="assets/store.js?v=20261215a"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/store.js?v=20261216a"></script>
 </body>
 </html>

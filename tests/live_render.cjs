@@ -146,6 +146,30 @@ class CookieLoader extends ResourceLoader {
     dom4.window.close();
   } catch (e) { out.register_page = { error: String(e).slice(0, 140) }; }
 
+  // توحيد الشكل: نفس رأس الصفحة في كل صفحة
+  out.pages = {};
+  for (const path of ['/products.html', '/order.html', '/login.html', '/forgot.html', '/reset.html', '/marketer.html']) {
+    try {
+      const pg = await raw(BASE + path, cookie);
+      const dom5 = new JSDOM(pg.text, {
+        url: BASE + path, runScripts: 'dangerously', resources: new CookieLoader(cookie),
+        pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+        beforeParse(w) { w.fetch = (...a) => globalThis.fetch(...a); w.AbortController = globalThis.AbortController; }
+      });
+      await new Promise((r) => setTimeout(r, 6000));
+      const dd = dom5.window.document;
+      out.pages[path] = {
+        head: dd.querySelectorAll('.page-head').length,
+        crumb: (dd.querySelector('.crumb') || {}).textContent,
+        title: (dd.querySelector('.page-title') || {}).textContent,
+        h1: dd.querySelectorAll('h1').length,
+        foot: !!dd.querySelector('#siteFoot'),
+        nav: dd.querySelectorAll('#mainNav a').length
+      };
+      dom5.window.close();
+    } catch (e) { out.pages[path] = { error: String(e).slice(0, 120) }; }
+  }
+
   fs.writeFileSync('data/_live_render.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 2500));
   process.exit(0);

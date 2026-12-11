@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261215a" />
-<link rel="stylesheet" href="assets/store.css?v=20261215a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261215a" />
+<link rel="stylesheet" href="assets/style.css?v=20261216a" />
+<link rel="stylesheet" href="assets/store.css?v=20261216a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216a" />
 </head>
 <body data-page="reset">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -32,12 +32,18 @@
 </header>
 
 <main>
-  <div class="auth-wrap">
-    <div class="auth-card">
-      <h2>تعيين كلمة سر جديدة</h2>
-      <p class="auth-sub" id="rsWho">اكتب الكود اللي وصلك على الإيميل، واختار كلمة السر الجديدة.</p>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>تعيين كلمة سر جديدة</b></div>
+      <div class="page-head-row">
+        <div><h1 class="page-title">تعيين كلمة سر جديدة</h1><p class="page-sub" id="rsWho">اكتب الكود اللي وصلك على الإيميل، واختار كلمة السر الجديدة.</p></div>
+        <div class="page-actions"><a class="btn btn-soft btn-sm" href="products.html">تصفح المنتجات</a></div>
+      </div>
+    </div>
 
-      <form id="formReset">
+    <div class="auth-wrap">
+    <div class="auth-card">
+            <form id="formReset">
         <label>الكود (6 أرقام)<input id="rsCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" dir="ltr" style="text-align:center; letter-spacing:6px; font-weight:900" required /></label>
         <label>كلمة السر الجديدة<input id="rsPass" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل" required /></label>
         <label>تأكيد كلمة السر<input id="rsPass2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
@@ -49,12 +55,13 @@
 
       <p class="auth-links"><a href="forgot.html">مفيش كود؟ اطلب كود جديد</a> · <a href="login.html">تسجيل الدخول</a></p>
     </div>
+    </div>
   </div>
 </main>
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/sb.js?v=20261215a"></script>
-<script src="assets/store.js?v=20261215a"></script>
+<script src="assets/sb.js?v=20261216a"></script>
+<script src="assets/store.js?v=20261216a"></script>
 </body>
 </html>

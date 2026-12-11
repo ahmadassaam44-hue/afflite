@@ -100,6 +100,41 @@ async function open(file, query, wait) {
   reg.d.querySelector('#regGov').dispatchEvent(new reg.d.defaultView.Event('change'));
   out.register.city_after_cairo = reg.d.querySelectorAll('#regCity option').length;
 
+  // صفحات الحساب واللوحة والطلب
+  for (const [name, file, q] of [
+    ['login', 'store/login.html', ''],
+    ['forgot', 'store/forgot.html', ''],
+    ['reset', 'store/reset.html', ''],
+    ['order', 'store/order.html', '?name=x&price=10'],
+    ['marketer', 'store/marketer.html', '']
+  ]) {
+    const pg = await open(file, q, 1800);
+    out[name] = {
+      heads: pg.d.querySelectorAll('.page-head').length,
+      crumb: (pg.d.querySelector('.crumb') || {}).textContent,
+      titles: pg.d.querySelectorAll('.page-title').length,
+      h1: pg.d.querySelectorAll('h1').length,
+      foot: !!pg.d.querySelector('#siteFoot'),
+      errs: pg.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+    };
+  }
+
+  // توحيد الرأس في كل الصفحات
+  out.consistent = {};
+  for (const [name, file] of [['home', 'store/index.html'], ['products', 'store/products.html'], ['category', 'store/category.html'],
+    ['product', 'store/product.html'], ['order', 'store/order.html'], ['register', 'store/register.html'],
+    ['login', 'store/login.html'], ['forgot', 'store/forgot.html'], ['reset', 'store/reset.html'], ['marketer', 'store/marketer.html']]) {
+    const pg = await open(file, name === 'product' ? '?p=' + token : (name === 'order' ? '?name=x&price=10' : ''), 1600);
+    const d = pg.d;
+    out.consistent[name] = {
+      heads: d.querySelectorAll('.page-head').length,
+      h1: d.querySelectorAll('h1').length,
+      foot: !!d.querySelector('#siteFoot'),
+      nav: d.querySelectorAll('#mainNav a').length,
+      same_wrap: !!d.querySelector('.wrap')
+    };
+  }
+
   console.log(JSON.stringify(out, null, 1));
   const bad = JSON.stringify(out).match(/not defined|is not a function/g);
   process.exit(bad ? 1 : 0);
