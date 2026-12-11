@@ -1,0 +1,105 @@
+name: نسخ صور المنتجات لاستضافة محايدة (Supabase Storage)
+
+# بياخد صور المنتجات من أي دي إن إيه خارجي، يرفعها على bucket اسمه products،
+# ويحدّث عمود images في القاعدة — عشان ميبقاش فيه أي اسم متجر في الكود أو الروابط.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-mirror-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-mirror-images')
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: نسخ الصور
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error, hashlib
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          BASE='https://%s.supabase.co' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+
+          def mgmt(sql):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=180) as r:
+                  return json.loads(r.read().decode() or '[]')
+
+          # مفتاح service_role (مش بيتحفظ في أي ملف)
+          keys=json.loads(urllib.request.urlopen(urllib.request.Request(
+              'https://api.supabase.com/v1/projects/%s/api-keys?reveal=true' % REF,
+              headers={'Authorization':'Bearer '+TOKEN}),timeout=120).read().decode())
+          sr=None
+          for k in keys:
+              if (k.get('name') or '').lower()=='service_role' or k.get('type')=='secret':
+                  sr=k.get('api_key') or k.get('apiKey')
+                  if (k.get('name') or '').lower()=='service_role': break
+          out['have_service_role']=bool(sr)
+
+          # إنشاء bucket عام
+          body=json.dumps({'id':'products','name':'products','public':True}).encode()
+          try:
+              req=urllib.request.Request(BASE+'/storage/v1/bucket',data=body,method='POST',
+                  headers={'Authorization':'Bearer '+sr,'apikey':sr,'Content-Type':'application/json'})
+              urllib.request.urlopen(req,timeout=60); out['bucket']='created'
+          except urllib.error.HTTPError as e:
+              out['bucket']='exists/'+str(e.code)
+
+          rows=mgmt("select uid, images from public.products where jsonb_array_length(coalesce(images,'[]'::jsonb))>0 order by uid;")
+          out['products_with_images']=len(rows)
+          ok=0; skipped=0; failed=[]
+          upd=[]
+          for r in rows:
+              uid=r['uid']; imgs=[u for u in (r.get('images') or []) if u]
+              new=[]
+              for i,u in enumerate(imgs):
+                  if 'supabase.co/storage/v1/object/public/products/' in u:
+                      new.append(u); skipped+=1; continue
+                  ext='.jpg'
+                  for e in ('.webp','.png','.jpeg','.jpg','.gif'):
+                      if u.lower().split('?')[0].endswith(e): ext=e; break
+                  path='%s/%d%s' % (hashlib.md5(uid.encode()).hexdigest()[:16], i, ext)
+                  try:
+                      req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                      data=urllib.request.urlopen(req,timeout=90).read()
+                      if len(data)<500: raise ValueError('صورة صغيرة/فاضية')
+                      ctype='image/webp' if ext=='.webp' else ('image/png' if ext=='.png' else 'image/jpeg')
+                      put=urllib.request.Request(BASE+'/storage/v1/object/products/'+path,data=data,method='POST',
+                          headers={'Authorization':'Bearer '+sr,'apikey':sr,'Content-Type':ctype,'x-upsert':'true'})
+                      urllib.request.urlopen(put,timeout=120)
+                      new.append(BASE+'/storage/v1/object/public/products/'+path)
+                      ok+=1
+                  except Exception as e:
+                      failed.append([u[:90],str(e)[:90]]); new.append(u)
+              if new!=imgs:
+                  js=json.dumps(new,ensure_ascii=False).replace("'","''")
+                  upd.append("update public.products set images='%s'::jsonb where uid='%s';" % (js,uid.replace("'","''")))
+              if len(upd)>=20:
+                  mgmt('\n'.join(upd)); upd=[]
+          if upd: mgmt('\n'.join(upd))
+          out.update(copied=ok, already=skipped, failed=len(failed), failed_sample=failed[:8])
+          left=mgmt("select count(*) c from public.products where images::text like '%safka%' or images::text like '%shopmart%';")
+          out['still_external']=left
+          json.dump(out,open('data/_mirror_images.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(out,ensure_ascii=False)[:1200])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_mirror_images.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نسخ الصور [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
