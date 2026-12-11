@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:17:50.523Z",
+ "at": "2026-12-11T18:33:51.764Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -41,8 +41,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261222a",
-  "assets/store.js?v=20261222a"
+  "assets/sb.js?v=20261224a",
+  "assets/store.js?v=20261224a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -228,27 +228,32 @@
   "title": "اطلب منتج"
  },
  "pwa_files": {
-  "assets/icons/icon-192.png": {
+  "cookie_ok": true,
+  "manifest": {
+   "status": 200,
+   "ctype": "application/manifest+json",
+   "bytes": 1362,
+   "name": "ديلي ستور — Daily Store",
+   "icons": 3,
+   "display": "standalone",
+   "start_url": "./index.html",
+   "scope": "./"
+  },
+  "sw": {
+   "status": 200,
+   "ctype": "application/javascript",
+   "bytes": 1813,
+   "is_js": true
+  },
+  "icon192": {
    "status": 200,
    "ctype": "image/png",
-   "bytes": 5467
+   "png": true
   },
-  "assets/icons/icon-512.png": {
+  "icon512": {
    "status": 200,
    "ctype": "image/png",
    "bytes": 11958
-  },
-  "manifest.webmanifest": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 861
-  },
-  "sw.js": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 846
-  },
-  "local_icon": 5032,
-  "challenge_on_js": true
+  }
  }
 }
