@@ -556,8 +556,9 @@ main > .wrap:last-child{padding-bottom:2.2rem}
 .pwa-btn:hover{filter:brightness(1.06)}
 #siteFoot .pwa-btn{margin-top:.6rem; font-size:.82rem; padding:.5rem .9rem; box-shadow:none}
 
-.pwa-sheet{position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:1rem;
+.pwa-sheet{position:fixed; inset:0; z-index:120; display:none; place-items:center; padding:1rem;
   background:rgba(14,17,38,.58); backdrop-filter:blur(3px)}
+.pwa-sheet.on{display:grid}
 .pwa-card{position:relative; width:100%; max-width:430px; background:#fff; border-radius:22px;
   padding:1.35rem 1.25rem 1.15rem; box-shadow:0 30px 60px rgba(10,12,30,.28)}
 .pwa-card h3{margin:0 0 .7rem; font-size:1.08rem; color:#171a2e}

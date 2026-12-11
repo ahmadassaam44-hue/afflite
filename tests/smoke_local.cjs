@@ -90,6 +90,11 @@ async function open(file, query, wait, seed) {
 (async () => {
   const out = {};
   const home = await open('store/index.html');
+  out.home_copy = {
+    cta_removed: !/عندك صفحة أو جروب/.test(home.d.body.innerHTML),
+    banner_hidden: (home.d.querySelector('#sbBanner') || {}).hidden !== false,
+    footer_text: /أسعار واضحة/.test((home.d.querySelector('#siteFoot') || {}).textContent || '')
+  };
   out.home = {
     sections: [...home.d.querySelectorAll('#homeSections .sec-title h2')].map((h) => h.textContent.trim()),
     cards: home.d.querySelectorAll('#homeSections .card').length,
@@ -102,7 +107,11 @@ async function open(file, query, wait, seed) {
     pwaBtn.click();
     pwaSheetShown = !!home.d.querySelector('#pwaSheet.on');
   }
-  out.pwa_click = { clicked: !!pwaBtn, sheet: pwaSheetShown, errs: home.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3) };
+  let sheetClosed = false;
+  const xBtn = home.d.querySelector('#pwaX');
+  if (xBtn) { xBtn.click(); sheetClosed = !home.d.querySelector('#pwaSheet.on'); }
+  out.pwa_click = { clicked: !!pwaBtn, sheet: pwaSheetShown, closes: sheetClosed,
+    errs: home.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3) };
   out.pwa = {
     manifest: !!home.d.querySelector('link[rel="manifest"]'),
     theme: (home.d.querySelector('meta[name="theme-color"]') || {}).content,

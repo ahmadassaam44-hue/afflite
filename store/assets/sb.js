@@ -89,18 +89,21 @@
   }
 
   /* ---------------- فحص الاتصال ---------------- */
-  function ping() {
+  function ping(tryNo) {
     if (state.mode !== 'unknown') return Promise.resolve(state.mode);
-    return fetch(CONFIG.url + '/rest/v1/services?select=id&limit=1', { headers: headers() })
+    tryNo = tryNo || 1;
+    return fetch(CONFIG.url + '/rest/v1/products?select=uid&limit=1', { headers: headers() })
       .then(function (r) {
-        state.mode = r.ok ? 'online' : 'demo';
+        /* أي رد من السيرفر (حتى 401/403) معناها الاتصال شغّال */
+        state.mode = (r.ok || r.status === 401 || r.status === 403 || r.status === 400 || r.status === 416) ? 'online' : 'demo';
         if (!r.ok) state.error = 'HTTP ' + r.status;
         return state.mode;
       })
       .catch(function (e) {
-        state.mode = 'demo';
-        state.error = e.message || 'لا يوجد اتصال';
-        return state.mode;
+        state.error = (e && e.message) || 'لا يوجد اتصال';
+        if (tryNo >= 2) { state.mode = 'demo'; return state.mode; }
+        /* محاولة تانية بعد لحظة قبل ما نحكم إنه أوفلاين */
+        return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return ping(tryNo + 1); });
       });
   }
 
@@ -582,16 +585,9 @@
 
   /* ---------------- بانر الحالة ---------------- */
   function banner() {
+    /* مفيش بانر معاينة خلاص — الصفحة بتشتغل عادي من غير أي رسالة */
     var el = document.getElementById('sbBanner');
-    if (!el) return;
-    if (state.mode === 'demo') {
-      el.className = 'sb-banner demo';
-      el.innerHTML = '<b>وضع المعاينة</b> — الربط بـ Supabase مش متاح من هنا، فالصفحة شغالة ببيانات حقيقية محفوظة محليًا. ' +
-        'لما تفتح الموقع من الاستضافة هيتصل بقاعدة البيانات مباشرة.';
-      el.hidden = false;
-    } else if (state.mode === 'online') {
-      el.hidden = true;
-    }
+    if (el) { el.hidden = true; el.innerHTML = ''; }
   }
 
   /* ---------------- خصم الكمية: 7% من القطعة التانية ---------------- */

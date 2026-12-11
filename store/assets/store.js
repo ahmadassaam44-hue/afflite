@@ -203,7 +203,7 @@
         '<div class="wrap">' +
           '<div><h4>Daily Store — ديلي ستور</h4>' +
             '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
-            'منتجات بيتية وإلكترونيات ومستلزمات بأسعار معلنة ومخزون متحدّث لحظة بلحظة — وطلب في دقيقة.</p></div>' +
+            'منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة — الدفع عند الاستلام وشحن لكل المحافظات، وطلب في دقيقة.</p></div>' +
           '<div><h4>الموقع</h4>' +
             NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') +
             '<a href="cart.html">سلة التسوق</a><a href="wishlist.html">المفضلة</a></div>' +
@@ -308,7 +308,6 @@
 
   function pageHome() {
     var box = ensureBox('homeSections');
-    var catsBox = ensureBox('homeCats');
     box.innerHTML = '<div class="empty">بنحمّل المنتجات…</div>';
 
     window.SB.allProducts().then(function (all) {
@@ -374,15 +373,6 @@
 
       wireSliders(box);
 
-      if (catsBox) {
-        var counts = {};
-        all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
-        var order = CATS.filter(function (c) { return counts[c.key]; });
-        catsBox.innerHTML = order.map(function (c) {
-          return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
-            '<b>' + esc(c.label) + '</b><span>' + (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
-        }).join('');
-      }
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
     });
