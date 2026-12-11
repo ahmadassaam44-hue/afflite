@@ -1,0 +1,160 @@
+name: استخراج أكتر 50 منتج مبيعًا + نسخة احتياطية
+
+# 1) بيقرا سجل الطلبات الحقيقي من app_docs/orders.json
+# 2) يجمع الكميات المبيعة لكل منتج ويطلع أكتر 50 (بدون ملابس وأحذية)
+# 3) يعمل نسخة احتياطية كاملة قبل أي حذف (Artifact)
+# مفيش أي حذف في الوركفلو ده.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-top50.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  top50:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-top50')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تحليل
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'
+          TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+
+          def q(sql):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=240) as r:
+                  return json.loads(r.read().decode())
+
+          orders_doc = q("select data from public.app_docs where name='orders.json';")
+          orders = orders_doc[0]['data'] if orders_doc else []
+          if isinstance(orders, dict):
+              orders = list(orders.values())
+          print('طلبات:', len(orders))
+          if orders:
+              print('مفاتيح أول طلب:', sorted(orders[0].keys()))
+
+          products = q("""select uid, platform, ext_id, name, price_num, stock_num, images, category, rank_num,
+                                 description from public.products;""")
+          print('منتجات:', len(products))
+
+          # خرائط مطابقة: uid / ext_id / الاسم
+          by_uid = {p['uid']: p for p in products}
+          by_ext = {}
+          by_name = {}
+          for p in products:
+              if p.get('ext_id'): by_ext.setdefault(str(p['ext_id']), p)
+              if p.get('name'): by_name.setdefault(p['name'].strip(), p)
+
+          def find_prod(o):
+              for k in ('product_uid','puid','product','product_id','pid','uid','item','sku'):
+                  v = o.get(k)
+                  if isinstance(v, str) and v:
+                      if v in by_uid: return by_uid[v]
+                      if v in by_ext: return by_ext[v]
+                      if '#' in v:
+                          pl, _, ex = v.partition('#')
+                          for p in products:
+                              if p['platform'] == pl and str(p.get('ext_id')) == ex: return p
+              nm = (o.get('name') or o.get('pname') or o.get('product_name') or '').strip()
+              if nm and nm in by_name: return by_name[nm]
+              return None
+
+          CLOTH = re.compile(r'(ملابس|فستان|قميص|تيشيرت|تي شيرت|بنطلون|جاكيت|بلوزة|عباية|بدلة|طقم|أطقم|حذاء|احذية|أحذية|كوتشي|صندل|شوز|شبشب|سنيكر|بوط|جيب|تنورة|سويت|هودي|بيجاما|لينجير)')
+
+          agg = {}
+          unmatched = 0
+          for o in orders:
+              p = find_prod(o)
+              if not p:
+                  unmatched += 1
+                  continue
+              qty = o.get('qty') or o.get('quantity') or 1
+              try: qty = int(qty)
+              except Exception: qty = 1
+              a = agg.setdefault(p['uid'], {'product': p, 'qty': 0, 'orders': 0})
+              a['qty'] += qty
+              a['orders'] += 1
+
+          rows = []
+          for uid, a in agg.items():
+              p = a['product']
+              rows.append({
+                  'uid': uid,
+                  'platform': p['platform'],
+                  'name': p['name'],
+                  'price': float(p['price_num']) if p.get('price_num') else 0,
+                  'stock': p.get('stock_num'),
+                  'image': (p.get('images') or [''])[0] if isinstance(p.get('images'), list) else '',
+                  'sold_qty': a['qty'],
+                  'orders_count': a['orders'],
+                  'clothing': bool(CLOTH.search(p['name'] or '')),
+              })
+          rows.sort(key=lambda r: (-r['sold_qty'], -r['orders_count']))
+          top = [r for r in rows if not r['clothing']][:50]
+
+          clothing_products = [p['uid'] for p in products if CLOTH.search(p['name'] or '')]
+          keep = sorted(set([r['uid'] for r in top]) | set(clothing_products))
+
+          report = {
+              'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'orders_total': len(orders), 'orders_matched': len(orders) - unmatched,
+              'orders_unmatched': unmatched,
+              'products_total': len(products),
+              'products_with_sales': len(rows),
+              'clothing_products': len(clothing_products),
+              'top50': top,
+              'keep_count': len(keep),
+              'delete_count': len(products) - len(keep),
+          }
+          os.makedirs('data', exist_ok=True)
+          json.dump(report, open('data/_top50.json','w',encoding='utf-8'), ensure_ascii=False, indent=1)
+          json.dump({'keep': keep}, open('data/_keep_uids.json','w',encoding='utf-8'), ensure_ascii=False)
+          print('مبيع:', len(rows), '| ملابس/أحذية:', len(clothing_products), '| هيتشال:', report['delete_count'])
+
+          # نسخة احتياطية كاملة قبل أي حذف
+          backup = {
+              'at': report['at'],
+              'products': products,
+              'app_docs': q("select name, data, updated_at from public.app_docs;"),
+              'profiles': q("select id, email, data, updated_at from public.profiles;"),
+              'auth_users': q("select id, email, created_at from auth.users;"),
+              'shipping': q("select * from public.shipping;"),
+              'orders_table': q("select * from public.orders;"),
+              'reviews': q("select * from public.reviews;"),
+              'tickets': q("select * from public.tickets;"),
+              'site_news': q("select * from public.site_news;"),
+              'homepage_slides': q("select * from public.homepage_slides;"),
+          }
+          os.makedirs('backup', exist_ok=True)
+          json.dump(backup, open('backup/before-clean-%s.json' % time.strftime('%Y%m%d-%H%M'),'w',encoding='utf-8'), ensure_ascii=False)
+          PY
+
+      - name: حفظ نسخة احتياطية كـ Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-before-clean
+          path: backup/
+          retention-days: 90
+
+      - name: حفظ التقرير
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_top50.json data/_keep_uids.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "أكتر 50 منتج مبيعًا + قائمة الاحتفاظ [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
