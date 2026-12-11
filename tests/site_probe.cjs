@@ -46,6 +46,8 @@ async function probe(url) {
     const second = await raw(url, cookie);
     out.bypassed = second.status === 200 && !/toNumbers/.test(second.text);
     out.status = second.status;
+    out.cache_control = second.headers.get('cache-control') || '';
+    out.content_type = second.headers.get('content-type') || '';
     out.bytes = Buffer.byteLength(second.text);
     out.text = second.text;
   }
@@ -72,9 +74,8 @@ async function probe(url) {
   const urls = [
     'https://egytvpro.ct.ws/',
     'https://egytvpro.ct.ws/index.html',
-    'https://egytvpro.ct.ws/store/',
-    'https://egytvpro.ct.ws/login.html',
-    'https://egytvpro.ct.ws/forgot.html'
+    'https://www.egytvpro.ct.ws/',
+    'https://egytvpro.ct.ws/?v=1'
   ];
   const out = { at: new Date().toISOString(), results: [] };
   for (const u of urls) {
