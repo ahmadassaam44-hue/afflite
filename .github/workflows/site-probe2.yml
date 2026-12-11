@@ -32,3 +32,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "فحص الموقع [skip ci]"
           for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
+
+# p2

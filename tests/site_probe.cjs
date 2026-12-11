@@ -59,17 +59,22 @@ async function probe(url) {
     old_product_pages: /product-1\.html/.test(t),
     store_link: /href="store\/"/.test(t)
   };
-  out.snippet = t.replace(/\s+/g, ' ').slice(0, 400);
+  out.snippet = t.replace(/\s+/g, ' ').slice(0, 300);
+  out.md5 = require('crypto').createHash('md5').update(t).digest('hex');
+  out.bytes2 = Buffer.byteLength(t);
+  out.has_theme = /theme\.css/.test(t);
+  out.has_sections = /homeSections/.test(t);
+  out.h1 = (t.match(/<h1[^>]*>([\s\S]{0,120}?)<\/h1>/i) || [])[1] || null;
   return out;
 }
 
 (async () => {
   const urls = [
     'https://egytvpro.ct.ws/',
-    'https://egytvpro.ct.ws/register.html',
-    'https://wafirinhalk.ct.ws/',
-    'https://wafirinhalk.ct.ws/register.html',
-    'https://wafirinhalk.ct.ws/assets/store.js'
+    'https://egytvpro.ct.ws/index.html',
+    'https://egytvpro.ct.ws/store/',
+    'https://egytvpro.ct.ws/login.html',
+    'https://egytvpro.ct.ws/forgot.html'
   ];
   const out = { at: new Date().toISOString(), results: [] };
   for (const u of urls) {
