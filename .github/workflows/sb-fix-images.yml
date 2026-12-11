@@ -1,0 +1,84 @@
+name: إصلاح آخر صور لسه على روابط خارجية
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-fix-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-fix-images')
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تنضيف
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error, hashlib, re
+          from urllib.parse import quote
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          BASE='https://%s.supabase.co' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          def mgmt(sql):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=180) as r:
+                  return json.loads(r.read().decode() or '[]')
+          keys=json.loads(urllib.request.urlopen(urllib.request.Request(
+              'https://api.supabase.com/v1/projects/%s/api-keys?reveal=true' % REF,
+              headers={'Authorization':'Bearer '+TOKEN}),timeout=120).read().decode())
+          sr=[k for k in keys if (k.get('name') or '').lower()=='service_role'][0]
+          sr=sr.get('api_key') or sr.get('apiKey')
+
+          rows=mgmt("select uid, images from public.products where images::text like '%safka%' or images::text like '%shopmart%';")
+          out['products']=len(rows)
+          fixed=0; dropped=0; kept=[]
+          upd=[]
+          for r in rows:
+              uid=r['uid']; new=[]
+              for u in (r.get('images') or []):
+                  if not u or 'supabase.co/storage/v1/object/public/products/' in u:
+                      if u: new.append(u)
+                      continue
+                  clean=re.sub(r'[\x00-\x20\x7f]', '', str(u))
+                  ok=False
+                  if clean.startswith('http'):
+                      try:
+                          data=urllib.request.urlopen(urllib.request.Request(clean,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
+                          if len(data)>500:
+                              ext='.webp' if clean.lower().split('?')[0].endswith('.webp') else ('.png' if '.png' in clean.lower() else '.jpg')
+                              path='%s/%s%s' % (hashlib.md5(uid.encode()).hexdigest()[:16], hashlib.md5(clean.encode()).hexdigest()[:10], ext)
+                              ctype='image/webp' if ext=='.webp' else ('image/png' if ext=='.png' else 'image/jpeg')
+                              put=urllib.request.Request(BASE+'/storage/v1/object/products/'+path,data=data,method='POST',
+                                  headers={'Authorization':'Bearer '+sr,'apikey':sr,'Content-Type':ctype,'x-upsert':'true'})
+                              urllib.request.urlopen(put,timeout=90)
+                              new.append(BASE+'/storage/v1/object/public/products/'+path); fixed+=1; ok=True
+                      except Exception as e:
+                          kept.append([uid,clean[:60],str(e)[:60]])
+                  if not ok: dropped+=1
+              js=json.dumps(new,ensure_ascii=False).replace("'","''")
+              upd.append("update public.products set images='%s'::jsonb where uid='%s';" % (js,uid.replace("'","''")))
+          if upd: mgmt('\n'.join(upd))
+          out.update(fixed=fixed,dropped=dropped,errors=kept[:8])
+          out['left']=mgmt("select count(*) c from public.products where images::text like '%safka%' or images::text like '%shopmart%';")
+          json.dump(out,open('data/_fix_images.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(out,ensure_ascii=False)[:900])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_fix_images.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "إصلاح الصور [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
