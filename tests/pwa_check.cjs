@@ -1,4 +1,4 @@
-/* فحص قابلية التثبيت بكروم حقيقي (Puppeteer) + أسباب المنع من CDP */
+/* فحص قابلية التثبيت بكروم حقيقي (Puppeteer + CDP) — نسخة 2 */
 const puppeteer = require('puppeteer');
 const fs = require('fs');
 
