@@ -1,31 +1,66 @@
 {
- "at": "2026-12-11T11:27:54.000Z",
+ "at": "2026-12-11T13:18:46.502Z",
  "home": {
   "hero": "١٥٩",
-  "count_line": "بنعرض ١٢ من ١٥٩ منتج",
-  "cards": 12,
+  "cards": 32,
   "first": {
-   "name": "مفتاح ربط شامل متعدد المقاسات",
-   "price": "٢٣٥ ج",
+   "name": "Self-wringing microfiber flat floor mop",
+   "price": "٣٤٥ ج",
    "img": true,
-   "href": "product.html?p=c2FmcWEjNmFlZjE2NjY0M2Y1NGQzY2ExMGVlZGRk"
+   "href": "product.html?p=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy"
   },
   "empty": null,
+  "sections": [
+   "أحدث المنتجات",
+   "الأكثر مبيعاً",
+   "أفضل المنتجات",
+   "الأكثر مشاهدة"
+  ],
+  "per_section": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "cats": [
+   "المنزل والمطبخ",
+   "إلكترونيات",
+   "الصحة والجمال",
+   "مستلزمات الأطفال",
+   "ألعاب وترفيه",
+   "رياضة",
+   "مستلزمات السيارات",
+   "إكسسوارات وشنط",
+   "هدايا",
+   "منتجات متنوعة"
+  ],
+  "topbar_links": [
+   "تسجيل الدخول",
+   "تسجيل",
+   "انضم كمسوّق"
+  ],
   "leaks": []
  },
  "product": {
-  "title": "مفتاح ربط شامل متعدد المقاسات",
-  "price": "٢٣٥ ج",
-  "thumbs": 5,
-  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/2b01f9936fdb2275/0.webp",
+  "title": "Self-wringing microfiber flat floor mop",
+  "price": "٣٤٥ ج",
+  "thumbs": 1,
+  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/a2153a97a3dd2ce3/0.webp",
   "specs": 6,
-  "order_href": "order.html?prod=c2FmcWEjNmFlZjE2NjY0M2Y1NGQzY2ExMGVlZGRk&name=%D9%85%D9%81%D8%AA%D8%A7%D8%AD%20%D8%B1%D8%A8%D8%B7%20%D8%B4%D8%A7%D9%85%D9%84%20%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA&price=235",
+  "order_href": "order.html?prod=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy&name=Self-wringing%20microfiber%20flat%20floor%20mop&price=345",
   "related": 8,
   "qty_stepper": true,
   "empty": null,
   "leaks": [],
   "img_status": 200,
   "img_host": "hbhuxhphlpgwqynstytw.supabase.co"
+ },
+ "order": {
+  "name": "Self-wringing microfiber flat floor mop",
+  "price": "٣٤٥ ج للقطعة",
+  "img": true,
+  "readonly": true,
+  "value": "Self-wringing microfiber flat floor mop"
  },
  "login": {
   "tabs": [
