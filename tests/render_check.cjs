@@ -62,6 +62,10 @@ async function open(file, query) {
       related: d.querySelectorAll('#relGrid .card').length,
       qty_stepper: !!(d.querySelector('#pdMinus') && d.querySelector('#pdPlus')),
       empty: (d.querySelector('#productDetail .empty') || {}).textContent || null,
+      reviews_box: !!d.querySelector('#pdReviews'),
+      review_form: !!d.querySelector('#revForm'),
+      bundle: !!d.querySelector('#pdBundle .bundle-items'),
+      media_box: !!d.querySelector('#pdMedia'),
       leaks: (d.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
     };
   }
@@ -106,6 +110,8 @@ async function open(file, query) {
   const rg = await open('store/register.html');
   out.register = {
     fields: [...rg.querySelectorAll('#regForm input')].map((i) => i.id).filter(Boolean),
+    gov_options: rg.querySelectorAll('#regGov option').length,
+    city_options: rg.querySelectorAll('#regCity option').length,
     btn: !!rg.querySelector('#regBtn')
   };
 

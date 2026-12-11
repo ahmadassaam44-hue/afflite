@@ -72,10 +72,37 @@ class CookieLoader extends ResourceLoader {
     cats: d.querySelectorAll('#homeCats .cat-tile').length,
     empty: (d.querySelector('#homeSections .empty') || {}).textContent || null,
     nav: [...d.querySelectorAll('#mainNav a')].map((a) => a.textContent.trim()),
-    hero: (d.querySelector('#heroCount') || {}).textContent
+    hero: (d.querySelector('#heroCount') || {}).textContent,
+    firstHref: (d.querySelector('#homeSections a.card-img') || {}).getAttribute
+      ? d.querySelector('#homeSections a.card-img').getAttribute('href') : null
   };
   out.errors = errors.slice(0, 8);
   out.scripts_loaded = [...d.querySelectorAll('script[src]')].map((s) => s.getAttribute('src'));
+
+  // صفحة منتج حقيقية
+  try {
+    const href = (out.rendered && out.rendered.firstHref) || null;
+    if (href) {
+      const path = '/' + href;
+      const pg = await raw(BASE + path, cookie);
+      const dom3 = new JSDOM(pg.text, {
+        url: BASE + path, runScripts: 'dangerously', resources: new CookieLoader(cookie),
+        pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+        beforeParse(w) { w.fetch = (...a) => globalThis.fetch(...a); w.AbortController = globalThis.AbortController; }
+      });
+      await new Promise((r) => setTimeout(r, 11000));
+      const dd = dom3.window.document;
+      out.product_page = {
+        title: (dd.querySelector('.pd-title') || {}).textContent,
+        reviews: dd.querySelectorAll('.rev-item').length,
+        has_review_form: !!dd.querySelector('#revForm'),
+        bundle_items: dd.querySelectorAll('.bundle-item').length,
+        info_cards: dd.querySelectorAll('.pd-ic').length,
+        buy: !!dd.querySelector('#pdOrder')
+      };
+      dom3.window.close();
+    }
+  } catch (e) { out.product_page = { error: String(e).slice(0, 140) }; }
 
   // صفحة الأقسام + قسم واحد
   for (const path of ['/category.html', '/category.html?c=home']) {
