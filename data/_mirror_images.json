@@ -1,0 +1,48 @@
+{
+ "at": "2026-12-11T11:18:30Z",
+ "have_service_role": true,
+ "bucket": "created",
+ "products_with_images": 159,
+ "copied": 406,
+ "already": 0,
+ "failed": 13,
+ "failed_sample": [
+  [
+   "/",
+   "unknown url type: '/'"
+  ],
+  [
+   "/",
+   "unknown url type: '/'"
+  ],
+  [
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_191803.41057110697_16",
+   "URL can't contain control characters. '/media/products/f_image_191803.41057110697_16866999"
+  ],
+  [
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_2528163.345447281_174",
+   "URL can't contain control characters. '/media/products/f_image_2528163.345447281_174966298"
+  ],
+  [
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_1744322.8746928026_17",
+   "URL can't contain control characters. '/media/products/f_image_1744322.8746928026_17496632"
+  ],
+  [
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_1055685.2110252485_17",
+   "URL can't contain control characters. '/media/products/f_image_1055685.2110252485_17496588"
+  ],
+  [
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_1036885.7162715333_17",
+   "URL can't contain control characters. '/media/products/f_image_1036885.7162715333_17517199"
+  ],
+  [
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/f_image_1526136.6337888255_17",
+   "URL can't contain control characters. '/media/products/f_image_1526136.6337888255_17517227"
+  ]
+ ],
+ "still_external": [
+  {
+   "c": 10
+  }
+ ]
+}
