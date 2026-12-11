@@ -1,37 +1,32 @@
 {
- "at": "2026-12-11T03:11:45Z",
- "uploaded": 18,
+ "at": "2026-12-11T03:37:26Z",
+ "uploaded": 22,
  "failed": [],
- "removed_stale": [
-  "/egytvpro.ct.ws/htdocs/services.html",
-  "/egytvpro.ct.ws/htdocs/store/services.html",
-  "/egytvpro.ct.ws/htdocs/assets/demo.js",
-  "/egytvpro.ct.ws/htdocs/store/assets/demo.js"
- ],
+ "removed_stale": [],
  "checks": {
   "index.html": {
-   "local": 5368,
-   "remote": 5368
+   "local": 5363,
+   "remote": 5363
   },
   "products.html": {
-   "local": 2652,
-   "remote": 2652
+   "local": 2647,
+   "remote": 2647
   },
   "order.html": {
    "local": 4471,
    "remote": 4471
   },
   "assets/store.js": {
-   "local": 27999,
-   "remote": 27999
+   "local": 37801,
+   "remote": 37801
   },
   "assets/store.css": {
-   "local": 15990,
-   "remote": 15990
+   "local": 17289,
+   "remote": 17289
   },
   "assets/sb.js": {
-   "local": 19213,
-   "remote": 19213
+   "local": 20569,
+   "remote": 20569
   }
  }
 }
