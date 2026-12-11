@@ -137,10 +137,27 @@
       '<div class="grid">' + rows.map(productCard).join('') + '</div>';
   }
 
+  /* لو الصفحة اتكاشت عند الزائر بنسخة أقدم، بنصنع الأقسام مكانها تلقائيًا */
+  function ensureBox(id, afterSelector) {
+    var el = document.getElementById(id);
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = id;
+    if (id === 'homeCats') el.className = 'cat-grid';
+    var stepsTitle = null;
+    var titles = document.querySelectorAll('.sec-title h2');
+    for (var i = 0; i < titles.length; i++) {
+      if (/الطلب بيمشي/.test(titles[i].textContent)) { stepsTitle = titles[i].closest('.sec-title'); break; }
+    }
+    var ref = stepsTitle || document.querySelector('.steps3') || document.querySelector('main');
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(el, ref);
+    else document.body.appendChild(el);
+    return el;
+  }
+
   function pageHome() {
-    var box = $('#homeSections');
-    var catsBox = $('#homeCats');
-    if (!box) return;
+    var box = ensureBox('homeSections');
+    var catsBox = ensureBox('homeCats');
     box.innerHTML = '<div class="empty">بنحمّل المنتجات…</div>';
 
     window.SB.allProducts().then(function (all) {
