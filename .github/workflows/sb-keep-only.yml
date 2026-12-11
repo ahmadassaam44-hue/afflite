@@ -1,0 +1,93 @@
+name: تنضيف المنتجات (نسيب بس اللي في التقرير)
+
+# بيحذف كل صفوف public.products ما عدا القائمة في data/_keep_uids.json
+# (منتجات صفقة + شوب مارت من تقرير نقص الستوك بالصور + 3 منتجات أنجزني).
+# الأول بيعمل نسخة احتياطية كاملة كـ artifact، وبعدين يحذف، وبعدين يطبع الأرقام.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-keep-only.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-keep-only')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: نسخة احتياطية + حذف
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, gzip, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+
+          def q(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=300) as r:
+                      rows=json.loads(r.read().decode())
+                      print('%-14s OK %s rows' % (label,len(rows))); return rows
+              except urllib.error.HTTPError as e:
+                  m=e.read().decode()[:400]; print('%-14s FAIL %s' % (label,m)); raise SystemExit(1)
+
+          keep=json.load(open('data/_keep_uids.json',encoding='utf-8'))
+          uids=keep['uids']
+          print('قائمة الإبقاء:',len(uids))
+
+          before=q("select platform, count(*) as n from public.products group by platform order by platform;",'before')
+          print('قبل:',before)
+
+          # النسخة الاحتياطية الكاملة
+          os.makedirs('backup',exist_ok=True)
+          data=q("select * from public.products;",'dump')
+          with gzip.open('backup/products-before-clean.json.gz','wt',encoding='utf-8') as f:
+              json.dump(data,f,ensure_ascii=False)
+          print('النسخة الاحتياطية:',len(data),'منتج')
+
+          # نتأكد إن كل uid موجود
+          quoted="','".join(u.replace("'","''") for u in uids)
+          found=q("select uid from public.products where uid in ('%s');" % quoted,'found')
+          found_uids={r['uid'] for r in found}
+          missing=[u for u in uids if u not in found_uids]
+          print('موجود في القاعدة:',len(found_uids),'| ناقص:',len(missing),missing[:10])
+
+          deleted=q("delete from public.products where uid not in ('%s') returning uid;" % quoted,'delete')
+          print('اتحذف:',len(deleted))
+
+          after=q("select platform, count(*) as n from public.products group by platform order by platform;",'after')
+          print('بعد:',after)
+          left=q("select count(*) as n from public.products;",'left')
+
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+               'keep':len(uids),'found':len(found_uids),'missing':missing,
+               'deleted':len(deleted),'before':before,'after':after,'left':left,
+               'backup':'backup/products-before-clean.json.gz'}
+          json.dump(out,open('data/_cleanup_result.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          PYEOF
+
+      - name: رفع النسخة الاحتياطية
+        uses: actions/upload-artifact@v4
+        with:
+          name: products-backup-before-clean
+          path: backup/products-before-clean.json.gz
+          retention-days: 90
+
+      - name: حفظ النتيجة
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_cleanup_result.json data/_keep_uids.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نتيجة تنضيف المنتجات [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done

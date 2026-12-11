@@ -1,1 +1,1599 @@
-{"keep": ["angazny#1650", "angazny#2341", "angazny#2697", "angazny#2790", "angazny#2791", "angazny#2830", "angazny#2837", "angazny#2849", "angazny#2858", "angazny#2859", "angazny#2864", "angazny#2887", "angazny#2890", "angazny#2904", "angazny#2939", "angazny#2947", "m5zoon#1291-AE", "m5zoon#1300-AE", "m5zoon#1338-AE", "m5zoon#1366-AE", "m5zoon#1647-JO", "m5zoon#1943-AE", "m5zoon#1946-AE", "m5zoon#2083-AE", "m5zoon#2390-AE", "m5zoon#2410-SA", "m5zoon#2521-AE", "m5zoon#2578-SA", "m5zoon#2579-SA", "m5zoon#2852-OM", "m5zoon#3048-OM", "m5zoon#3062-AE", "m5zoon#3063-AE", "m5zoon#3941-AE", "m5zoon#4110-AE", "m5zoon#4261-AE", "m5zoon#4316-AE", "m5zoon#4469-OM", "m5zoon#4525-SA", "m5zoon#4771-AE", "m5zoon#4966-SA", "m5zoon#4988-SA", "m5zoon#5195-OM", "m5zoon#5209-OM", "safqa#648783fc6c2eea6c3ea97bed", "safqa#6661c38f6bb2679227b82a14", "safqa#678b96bd85e034a4c2a0b73c", "safqa#67bcb2271d01274ec66b0f0d", "safqa#686920103d57f3e408816035", "safqa#686d54323d57f3e4086c9350", "safqa#6879abe68d9f44a8a1fd8776", "safqa#6880c34d8d9f44a8a13b86a2", "safqa#6883c92e8d9f44a8a1cda350", "safqa#689289ed8402b3f88268a631", "safqa#6895440c8402b3f882f4fc73", "safqa#689e5794cea36353d6edde02", "safqa#68ba1f1198be0c79cf631164", "safqa#68dbc14dd7c301f20540b9ef", "safqa#68f56124d7c301f205ff17d7", "safqa#69020498cceac5763c928a54", "safqa#6904e6a833a765a1debb9f70", "safqa#6907b445903051f2d1b33fe1", "safqa#691a33fe9f30377c91e3d3f4", "safqa#691f054c635aba1b6b9e952e", "safqa#698a5116150f699e762bf1d9", "safqa#69de0621ce9bd0ede8d3a9d4", "safqa#69e56db8e7a7da4c93706294", "safqa#6a6127de8a58367936180a95", "safqa#6a8f3b5bff4bc0f14e9b3f95", "timehand#-03Q0TH", "timehand#-8dqv18", "timehand#-cTRGKV", "timehand#-grbW47", "timehand#-l8QSnY", "timehand#-lVN7c7", "timehand#-mZkItH", "timehand#-n5uOvZ", "timehand#-wiv6tV", "timehand#-y4EoWS", "timehand#-yAHl3p", "timehand#-yPVrHB", "timehand#aabay-atfaly-woxyiG", "timehand#aabay-rgaly-trky-2EjSRx", "timehand#aabay-trky-64-qIcJGU", "timehand#bandl-ktaatyn-tyshyrt-aagynh-trky-NTsWrj", "timehand#bntlon-adydas-shbk-2VWpoM", "timehand#bntlon-antrlok-sadh-7KasFn", "timehand#bntlon-boy-frynd-mhyr-w8WKEt", "timehand#bntlon-boy-frynd-uZUcCy", "timehand#bntlon-gbrdyn-kargo-rwsKuB", "timehand#bntlon-gynz-oayd-lyg-hrymy-NWRvvp", "timehand#bntlon-gynz-oayd-lyg-rgaly-uxTGCl", "timehand#bntlon-klasyk-rgaly-ZZwI14", "timehand#bntlon-mylton-astk-fCDcLR", "timehand#bntlon-nayk-MrRrq0", "timehand#bntlon-nike-tyM8my", "timehand#bntlon-oayd-lyg-ktn-100-MpoaZR", "timehand#bntlon-oaydlyg-alo-xXt7Bp", "timehand#bttlon-brada-HL1hRb", "timehand#bygama-alklb-WjnY43", "timehand#bygama-dbdob-mq2OmW", "timehand#bygama-orod-pp2ev7", "timehand#bygama-simple-aofr-sayz-JNX3XR", "timehand#gybh-Lqcg1G", "timehand#hody-aofr-sayz-Q7HdcT", "timehand#hody-ktn-tob-Kxpp9t", "timehand#hody-nayk-ns-sosth-qGrsSH", "timehand#hody-refusion-JIWZyk", "timehand#hody-sadh-j7fh33", "timehand#hody-sadh-ktn-100-KY4w0V", "timehand#hthaaa-brydator-starz-Xq5V1h", "timehand#hthaaa-trtan-brydator-FjNcbR", "timehand#hthaaa-trtan-mondyal-bro-W99RZA", "timehand#kmys-aksford-sadh-mYHqol", "timehand#kmys-aofr-sayz-zrayr-eLnONn", "timehand#kmys-kardony-ns-km-GlBO0C", "timehand#kotshy-adydas-gh26wV", "timehand#kotshy-brydator-ryady-NgaGKN", "timehand#kotshy-mondyal-tym-x3qWMg", "timehand#kotshy-nayk-MizSjm", "timehand#shoz-slx-9E9HYd", "timehand#soyt-shyrt-lyakh-WO4kLH", "timehand#tkm-alahly-alahtyaty-nBfzYA", "timehand#tkm-alngmh-astanls-jKsX6i", "timehand#tkm-alsaaah-oalansyal-altrnd-7ylkMz", "timehand#tkm-alsnblh-KgEKUJ", "timehand#tkm-ansyal-msmar-o-kartyr-nNmGhU", "timehand#tkm-lazordy-astanls-2pS8Mk", "timehand#tkm-rknh-ktaatyn-koshh-hdyh-Vnan36", "timehand#tkm-rolks-hrymy-88MK3h", "timehand#tkm-rolks-ktaatyn-Vkm6vu", "timehand#tkm-sbykh-fine-gold-2JLOMF", "timehand#tkm-short-kt-VaZmQU", "timehand#trtan-alasyl-f5JW2h", "timehand#tyshrt-hody-kt-XFJbkz", "timehand#tyshyrt-albrofysor-tbpwyL", "timehand#tyshyrt-alnar-YbhxC4", "timehand#tyshyrt-alshms-xNxC6O", "timehand#tyshyrt-alzmalk-algdyd-21LMeS", "timehand#tyshyrt-alzmalk-almlky-VA2Cpz", "timehand#tyshyrt-aokland-U6gxBi", "timehand#tyshyrt-baris-RLXA8P", "timehand#tyshyrt-boks-fyt-tszqKH", "timehand#tyshyrt-bolo-kardony-mklm-nuL0vf", "timehand#tyshyrt-byzk-rXXytl", "timehand#tyshyrt-flantyno-zSb4sZ", "timehand#tyshyrt-focus-jqyv0S", "timehand#tyshyrt-frydom-oYsIvr", "timehand#tyshyrt-kardonyh-UGyVzo", "timehand#tyshyrt-layf-H8K2yN", "timehand#tyshyrt-ns-sosth-shtoy-paTDAI", "timehand#tyshyrt-polo-Qd9jJG", "timehand#tyshyrt-skyt-iKDkZu", "timehand#tyshyrt-tomy-vvI74u", "timehand#tyshyrt-tryko-aagyn-yak-RS4zwP", "timehand#tyshyrt-tryko-aagyn-yak-o5MoaQ", "timehand#tyshyrt-tryko-mdlaa-FDkCnw", "vendoor#1205", "vendoor#1241", "vendoor#1252", "vendoor#1343", "vendoor#1359", "vendoor#1418", "vendoor#1445", "vendoor#1446", "vendoor#1499", "vendoor#1701", "vendoor#1704", "vendoor#1708", "vendoor#2382", "vendoor#2388", "vendoor#2389", "vendoor#2390", "vendoor#2391", "vendoor#2750", "vendoor#3039", "vendoor#3040", "vendoor#3043", "vendoor#3142", "vendoor#3143", "vendoor#3148", "vendoor#3149", "vendoor#3160", "vendoor#3161", "vendoor#3169", "vendoor#3172", "vendoor#3173", "vendoor#3174", "vendoor#3175", "vendoor#3178", "vendoor#3192", "vendoor#3193", "vendoor#3272", "vendoor#3346", "vendoor#3347", "vendoor#3362", "vendoor#3431", "vendoor#3432", "vendoor#3439", "vendoor#3457", "vendoor#3662", "vendoor#3673", "vendoor#3769", "vendoor#3770", "vendoor#3800", "vendoor#3817", "vendoor#3818", "vendoor#4021", "vendoor#4022", "vendoor#4023", "vendoor#4079", "vendoor#4085", "vendoor#4125", "vendoor#4190", "vendoor#4245", "vendoor#4253", "vendoor#4343", "vendoor#4344", "vendoor#4345", "vendoor#4409", "vendoor#4411", "vendoor#4412", "vendoor#4480", "vendoor#4714", "vendoor#4717", "vendoor#4718", "vendoor#4719", "vendoor#4813", "vendoor#4841", "vendoor#4844", "vendoor#4849", "vendoor#4897", "vendoor#4898", "vendoor#4904", "vendoor#4906", "vendoor#4908", "vendoor#4910", "vendoor#4911", "vendoor#4912", "vendoor#4913", "vendoor#4916", "vendoor#4920", "vendoor#4924", "vendoor#4925", "vendoor#4926", "vendoor#4927", "vendoor#4928", "vendoor#4929", "vendoor#4930", "vendoor#4931", "vendoor#4932", "vendoor#4951", "vendoor#4952", "vendoor#4953", "vendoor#4965", "vendoor#4974", "vendoor#4978", "vendoor#4990", "vendoor#5015", "vendoor#5056", "vendoor#5094", "vendoor#5108", "vendoor#5109", "vendoor#5113", "vendoor#5114", "vendoor#5115", "vendoor#5116", "vendoor#5131", "vendoor#5132", "vendoor#5137", "vendoor#5139", "vendoor#5181", "vendoor#5191", "vendoor#5194", "vendoor#5213", "vendoor#5217", "vendoor#5246", "vendoor#5262", "vendoor#5274", "vendoor#5278", "vendoor#5305", "vendoor#5316", "vendoor#5318", "vendoor#5419", "vendoor#5420", "vendoor#5425", "vendoor#5426", "vendoor#5430", "vendoor#5441", "vendoor#5443", "vendoor#5447", "vendoor#5448", "vendoor#5449", "vendoor#5450", "vendoor#5451", "vendoor#5457", "vendoor#5460", "vendoor#5462", "vendoor#5464", "vendoor#5465", "vendoor#5470", "vendoor#5506", "vendoor#5527", "vendoor#5528", "vendoor#5533", "vendoor#5608", "vendoor#5609", "vendoor#5610", "vendoor#5613", "vendoor#5648", "vendoor#5649", "vendoor#5650", "vendoor#5651", "vendoor#5655", "vendoor#5663", "vendoor#5664", "vendoor#5665", "vendoor#5666", "vendoor#5667", "vendoor#5668", "vendoor#5669", "vendoor#5670", "vendoor#5671", "vendoor#5672", "vendoor#5673", "vendoor#5674", "vendoor#5683", "vendoor#5684", "vendoor#5687", "vendoor#5688", "vendoor#5689", "vendoor#5692", "vendoor#5693", "vendoor#5696", "vendoor#5697", "vendoor#5698", "vendoor#5699", "vendoor#5707", "vendoor#5708", "vendoor#5720", "vendoor#5721", "vendoor#5722", "vendoor#5723", "vendoor#5730", "vendoor#5732", "vendoor#5750", "vendoor#5763", "vendoor#5769", "vendoor#5777", "vendoor#5786", "vendoor#5804", "vendoor#5836", "vendoor#5837", "vendoor#5838", "vendoor#5839", "vendoor#5840", "vendoor#5861", "vendoor#5878", "vendoor#5939", "vendoor#5946", "vendoor#5951", "vendoor#5955", "vendoor#5962", "vendoor#5963", "vendoor#5971", "vendoor#5979"]}
+{
+ "at": "2026-12-11T01:58:53Z",
+ "source": "reports/stock-drops-images-2026-12-05_2026-12-11.pdf",
+ "rule": "كل منتجات صفقة (أكتر 100) + شوب مارت (كل اللي نزل) + 3 منتجات أنجزني بالاسم",
+ "uids": [
+  "safqa#6b10394e7dfcc4203aab38a9",
+  "safqa#68a8e1ea189d18298d0e571f",
+  "safqa#673a81b81548cec72da55125",
+  "safqa#688e725bb4f2089d481185f8",
+  "safqa#6b10085e7dfcc4203a7d6463",
+  "safqa#6709c5a6fa545406806eadaa",
+  "safqa#66567e450e468fed787e6dcb",
+  "safqa#6710650afa54540680a50684",
+  "safqa#6aae59d3ca38d5013cf8207e",
+  "safqa#6a0b8487f8838175016d6983",
+  "safqa#68e551a9d7c301f2050b30bb",
+  "safqa#6ae60dc038452a28213d9cad",
+  "safqa#6b0d9334394feba99b90d474",
+  "safqa#689288cc8402b3f8826891fd",
+  "safqa#6850a6f4cd2f1d95c339a7d6",
+  "safqa#677beafbbd99b1dff7d3e042",
+  "safqa#6b1048c27dfcc4203ab77948",
+  "safqa#66ec4ecccd332bac60b9c8ba",
+  "safqa#6b10438d7dfcc4203ab30868",
+  "safqa#6b1157fe0494c2cb2fe1ae70",
+  "safqa#67165500fa54540680d46097",
+  "safqa#6b0c9c10e366584d65e0c625",
+  "safqa#66de248628454669e04514f4",
+  "safqa#648783fc6c2eea6c3ea97bed",
+  "safqa#686920103d57f3e408816035",
+  "safqa#6a87bab16c33f3e3e4d15e52",
+  "safqa#6987e832150f699e76680056",
+  "safqa#6aeb3431875dd32b30b72026",
+  "safqa#68e518c2d7c301f205fc790f",
+  "safqa#6b153ba067ba098d8f6e5cc7",
+  "safqa#68a46b34189d18298d224f91",
+  "safqa#6a7e3e1ddd189c9923cfdf12",
+  "safqa#694e747fdbe98faafe7dd717",
+  "safqa#68e57ebad7c301f2051235d9",
+  "safqa#66f5f4e5cd332bac60ff875c",
+  "safqa#6b15328167ba098d8f676569",
+  "safqa#67bcb2271d01274ec66b0f0d",
+  "safqa#6626f1ec0e468fed78c7015d",
+  "safqa#685bd761cd2f1d95c3464e68",
+  "safqa#6ab24619ca38d5013cad069c",
+  "safqa#68ab59bf189d18298dad918b",
+  "safqa#696289aa7fd9c61da9457f7f",
+  "safqa#6806480402fb341d4f438dfb",
+  "safqa#68ac8fcf189d18298df1ac88",
+  "safqa#6904ebb833a765a1debd9b49",
+  "safqa#6911957911fc9175988dacd7",
+  "safqa#69a23f092a87779b4a7849b1",
+  "safqa#6b0d9ebb394feba99b9a5486",
+  "safqa#66ff003dcd332bac603f77e8",
+  "safqa#6aef166643f54d3ca10eeddd",
+  "safqa#6976902fd302277a9b245e01",
+  "safqa#648783fc6c2eea6c3ea97bf0",
+  "safqa#6824674fcbb435de1235deaf",
+  "safqa#6b0d97cf394feba99b94ca19",
+  "safqa#6b0d487a394feba99b514c53",
+  "safqa#678e45e485e034a4c2cb9243",
+  "safqa#68025b6331443c76196ee953",
+  "safqa#66b74ed649e955603dc17c02",
+  "safqa#6b0d4318394feba99b4cc13b",
+  "safqa#6b100cfb7dfcc4203a828e48",
+  "safqa#6a678f05a4ea3856512eb1c1",
+  "safqa#6904fc9933a765a1dec395c8",
+  "safqa#6979a0ef91f7563305cf26cb",
+  "safqa#66939f9e10520799a98ce304",
+  "safqa#6af05cda43f54d3ca1b4f611",
+  "safqa#681e11093a87ea85f4c08793",
+  "safqa#68d306025174abbc69d7821c",
+  "safqa#689e5794cea36353d6edde02",
+  "safqa#68ed97e8d7c301f20576bb7c",
+  "safqa#688e6764b4f2089d48107f20",
+  "safqa#68092337015f399decbce234",
+  "safqa#69c1db9dcc2eaa4914727bbd",
+  "safqa#6a8253cedd189c992344d917",
+  "safqa#6a7cc0fd42d4b8fe406a8d5a",
+  "safqa#6a9c371fc9d99a6b86d6a0ca",
+  "safqa#6987e9fc150f699e76681ad6",
+  "safqa#69c2db1ecc2eaa4914e85916",
+  "safqa#6716f4a3fa54540680da6252",
+  "safqa#6883c92e8d9f44a8a1cda350",
+  "safqa#6a502414fd268beb6d485ef0",
+  "safqa#69eca9dad84fc7e3c9cb0241",
+  "safqa#6a2aadd3f6c8815f8d4ff4e8",
+  "safqa#673741c81548cec72d727f2d",
+  "safqa#6a819176dd189c9923ee54a8",
+  "safqa#69e1350f5a30089224de3469",
+  "safqa#648783fc6c2eea6c3ea97bbd",
+  "safqa#6aeb1a6b875dd32b30a21dea",
+  "safqa#6a502bfafd268beb6d4a4717",
+  "safqa#69615044356433dea16f0bd8",
+  "safqa#6aa816c7ca38d5013cab91ee",
+  "safqa#69f92fd537a37898c2bb6d68",
+  "safqa#692ab9b6635aba1b6b8f8ecc",
+  "safqa#6a9328d3ff4bc0f14e52f1ed",
+  "safqa#68692b0b3d57f3e408866515",
+  "safqa#6a56bea1ecf12e1a4c0d4a85",
+  "safqa#686e52293d57f3e4089f9d3b",
+  "safqa#690bbea34c664f3498c4bc60",
+  "safqa#6acdf2718e0e888bb5be46d9",
+  "safqa#6adcabb6d45dfe6f0ea65122",
+  "safqa#699b8bf514c5513c14250893",
+  "shopmart#c0426b4e-a464-4784-b709-c33a5dc38062",
+  "shopmart#c8db380c-efcc-45b3-b7c6-0808d5e82b8b",
+  "shopmart#5d6690d4-8cfc-46b2-a779-519006ccd98a",
+  "shopmart#8b7c4173-806e-450f-9685-faf0163df252",
+  "shopmart#60da350b-126c-4ef9-b205-5dd81c116196",
+  "shopmart#21935a5f-3e0f-49df-b19c-fa0d39b789a0",
+  "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+  "shopmart#aab1dbd7-1100-4d9b-9103-b4f69ab01300",
+  "shopmart#ebce8fce-b786-4334-9d67-bec9ce3c40cb",
+  "shopmart#55ea2cc2-c149-465e-b71b-21fdb83fa74c",
+  "shopmart#437a73eb-94ca-4cdd-b092-75d38b3ff74e",
+  "shopmart#b565334b-2abf-4403-9f02-3cf43bc3bd37",
+  "shopmart#db8330d8-88e8-482b-a26c-46ef9ae55373",
+  "shopmart#67259348-a048-40c7-be30-a61c78845b29",
+  "shopmart#52454527-687a-4a04-8ed1-176368713c24",
+  "shopmart#7bff9a4f-5ff8-472e-a8d0-40b3b5cf0599",
+  "shopmart#9da41773-a170-4e8e-a8b5-5994bb85a369",
+  "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+  "shopmart#7011ad37-52a0-4a75-a928-83988ec42342",
+  "shopmart#57a2138a-3a59-47f5-9544-1496b534abcc",
+  "shopmart#4ebb412d-cf27-4543-8e12-0a6c99da2cf7",
+  "shopmart#a98179eb-1768-4564-a3ed-b8e323a2afb3",
+  "shopmart#19e40b98-c46a-49e8-91ed-b8f7073e910d",
+  "shopmart#e2dee4fe-206e-4f7a-ad45-e65b74e4f63b",
+  "shopmart#716c4699-e1ad-4bfd-98ca-b5111ef5a24f",
+  "shopmart#3707f1e7-3d4e-4fc1-af46-991107d603e4",
+  "shopmart#80e869b6-c85d-4f06-a5a1-f6f072d541c8",
+  "shopmart#88772c6c-4272-4848-a03e-9fe735cfa2ee",
+  "shopmart#ddf83762-3f36-4fb1-b66a-dca7f9e39c8f",
+  "shopmart#3d22d7ba-92bb-46d5-8006-5ad5396ea079",
+  "shopmart#c473e050-1729-4cee-a153-cceb016448c1",
+  "shopmart#50db8575-fe69-48f9-8801-86fc6e381fad",
+  "shopmart#a1d22105-3e52-42e5-831f-2ea2372b6bb6",
+  "shopmart#dfe01e13-6cb4-487c-b30e-c49ac1737b2c",
+  "shopmart#db854d27-a486-4fd6-84b8-447432bd843f",
+  "shopmart#6f004532-d899-444d-8569-486294816b24",
+  "shopmart#ca62e84b-f072-4054-b2ec-a4bc36f676e4",
+  "shopmart#b636e137-da67-4667-bc66-b97c6803d5a6",
+  "shopmart#10731446-b150-4b1e-85b1-3ccf78816d03",
+  "shopmart#cff9f60a-b440-4f25-a350-b69c1b7dfeb9",
+  "shopmart#20a55fe1-9465-40ea-8335-62b148635312",
+  "shopmart#a011abef-8b0e-4273-8351-edd83b455938",
+  "shopmart#325cf1c5-f00e-4e17-88a4-1865a6a56907",
+  "shopmart#8df6819d-a7df-4723-a7fa-13e3b130bb3d",
+  "shopmart#472b669f-918b-4937-80bd-d8557c729a5c",
+  "shopmart#05f02ced-1b21-4656-aa95-7b65553aadc1",
+  "shopmart#54af90c1-77de-474c-acc6-e25b39a35385",
+  "shopmart#a42ba126-6c0e-4582-9877-afa600128f56",
+  "shopmart#c67864e4-f33f-4457-b9cf-20f633175935",
+  "shopmart#4b2eca80-73a6-4433-acf9-9905ceaa2438",
+  "shopmart#b9efadd6-e1a4-43d3-85d8-e743204973bc",
+  "shopmart#19566c18-af70-427f-85b5-f5b03833a27e",
+  "shopmart#cd3a3a91-9ef3-42fc-b2ac-85073d2ed0b4",
+  "shopmart#bcf3fa93-1179-40df-ad61-6da0cc4a0632",
+  "shopmart#2040eda4-fccd-45e4-a1f7-27e25e73cfb4",
+  "shopmart#46368d96-aa5f-4720-a307-3c7c32fe8d98",
+  "angazny#2349",
+  "angazny#2882",
+  "angazny#2780"
+ ],
+ "rows": [
+  {
+   "uid": "safqa#6b10394e7dfcc4203aab38a9",
+   "plat": "safqa",
+   "id": "6b10394e7dfcc4203aab38a9",
+   "name": "موزع الحبوب والبقوليات المعلق",
+   "q0": 573,
+   "q1": 107,
+   "drop": 466
+  },
+  {
+   "uid": "safqa#68a8e1ea189d18298d0e571f",
+   "plat": "safqa",
+   "id": "68a8e1ea189d18298d0e571f",
+   "name": "محفظة كروت أوتوماتيكية معدن",
+   "q0": 3916,
+   "q1": 3492,
+   "drop": 424
+  },
+  {
+   "uid": "safqa#673a81b81548cec72da55125",
+   "plat": "safqa",
+   "id": "673a81b81548cec72da55125",
+   "name": "المنشر العامودي العملاق",
+   "q0": 485,
+   "q1": 74,
+   "drop": 411
+  },
+  {
+   "uid": "safqa#688e725bb4f2089d481185f8",
+   "plat": "safqa",
+   "id": "688e725bb4f2089d481185f8",
+   "name": "جهاز شفط الرؤوس السوداء وتنظيف البشرة بالماء",
+   "q0": 1048,
+   "q1": 657,
+   "drop": 391
+  },
+  {
+   "uid": "safqa#6b10085e7dfcc4203a7d6463",
+   "plat": "safqa",
+   "id": "6b10085e7dfcc4203a7d6463",
+   "name": "شريط إضاءة نيون led الذكي متعدد الألوان",
+   "q0": 543,
+   "q1": 158,
+   "drop": 385
+  },
+  {
+   "uid": "safqa#6709c5a6fa545406806eadaa",
+   "plat": "safqa",
+   "id": "6709c5a6fa545406806eadaa",
+   "name": "ركنة حمام مستورده",
+   "q0": 633,
+   "q1": 295,
+   "drop": 338
+  },
+  {
+   "uid": "safqa#66567e450e468fed787e6dcb",
+   "plat": "safqa",
+   "id": "66567e450e468fed787e6dcb",
+   "name": "مكبس الممبار والسجق",
+   "q0": 601,
+   "q1": 273,
+   "drop": 328
+  },
+  {
+   "uid": "safqa#6710650afa54540680a50684",
+   "plat": "safqa",
+   "id": "6710650afa54540680a50684",
+   "name": "بودرة تسليك الأحواض والبلاعات",
+   "q0": 1627,
+   "q1": 1313,
+   "drop": 314
+  },
+  {
+   "uid": "safqa#6aae59d3ca38d5013cf8207e",
+   "plat": "safqa",
+   "id": "6aae59d3ca38d5013cf8207e",
+   "name": "موبايل celphy c10 القلاب بشريحتين",
+   "q0": 301,
+   "q1": 0,
+   "drop": 301
+  },
+  {
+   "uid": "safqa#6a0b8487f8838175016d6983",
+   "plat": "safqa",
+   "id": "6a0b8487f8838175016d6983",
+   "name": "فرشة التنظيف الكهربائية 9x1",
+   "q0": 1462,
+   "q1": 1184,
+   "drop": 278
+  },
+  {
+   "uid": "safqa#68e551a9d7c301f2050b30bb",
+   "plat": "safqa",
+   "id": "68e551a9d7c301f2050b30bb",
+   "name": "طاقية الارنوب التريند ( بتنور)",
+   "q0": 321,
+   "q1": 48,
+   "drop": 273
+  },
+  {
+   "uid": "safqa#6ae60dc038452a28213d9cad",
+   "plat": "safqa",
+   "id": "6ae60dc038452a28213d9cad",
+   "name": "سماعة تكبير الصوت وتحسين السمع",
+   "q0": 429,
+   "q1": 164,
+   "drop": 265
+  },
+  {
+   "uid": "safqa#6b0d9334394feba99b90d474",
+   "plat": "safqa",
+   "id": "6b0d9334394feba99b90d474",
+   "name": "مشط إخفاء الشعر الأبيض بلمسة واحدة",
+   "q0": 331,
+   "q1": 67,
+   "drop": 264
+  },
+  {
+   "uid": "safqa#689288cc8402b3f8826891fd",
+   "plat": "safqa",
+   "id": "689288cc8402b3f8826891fd",
+   "name": "شنطة الشنيور والعدة المتكاملة",
+   "q0": 1799,
+   "q1": 1539,
+   "drop": 260
+  },
+  {
+   "uid": "safqa#6850a6f4cd2f1d95c339a7d6",
+   "plat": "safqa",
+   "id": "6850a6f4cd2f1d95c339a7d6",
+   "name": "حزام الحمل الطبي",
+   "q0": 1024,
+   "q1": 766,
+   "drop": 258
+  },
+  {
+   "uid": "safqa#677beafbbd99b1dff7d3e042",
+   "plat": "safqa",
+   "id": "677beafbbd99b1dff7d3e042",
+   "name": "كرسي تقويم وضعية الجلوس",
+   "q0": 244,
+   "q1": 2,
+   "drop": 242
+  },
+  {
+   "uid": "safqa#6b1048c27dfcc4203ab77948",
+   "plat": "safqa",
+   "id": "6b1048c27dfcc4203ab77948",
+   "name": "سوار تتبع المؤشرات الصحية والنشاط الرياضي wap",
+   "q0": 522,
+   "q1": 284,
+   "drop": 238
+  },
+  {
+   "uid": "safqa#66ec4ecccd332bac60b9c8ba",
+   "plat": "safqa",
+   "id": "66ec4ecccd332bac60b9c8ba",
+   "name": "أقراص تتظيف الغسالة",
+   "q0": 4506,
+   "q1": 4272,
+   "drop": 234
+  },
+  {
+   "uid": "safqa#6b10438d7dfcc4203ab30868",
+   "plat": "safqa",
+   "id": "6b10438d7dfcc4203ab30868",
+   "name": "جهاز مساج الرأس الكهربائي متعدد الأوضاع",
+   "q0": 482,
+   "q1": 262,
+   "drop": 220
+  },
+  {
+   "uid": "safqa#6b1157fe0494c2cb2fe1ae70",
+   "plat": "safqa",
+   "id": "6b1157fe0494c2cb2fe1ae70",
+   "name": "منظم المكياج والإكسسوارات الفاخر بـ6 أدراج",
+   "q0": 448,
+   "q1": 235,
+   "drop": 213
+  },
+  {
+   "uid": "safqa#67165500fa54540680d46097",
+   "plat": "safqa",
+   "id": "67165500fa54540680d46097",
+   "name": "هراسة الثوم",
+   "q0": 358,
+   "q1": 174,
+   "drop": 184
+  },
+  {
+   "uid": "safqa#6b0c9c10e366584d65e0c625",
+   "plat": "safqa",
+   "id": "6b0c9c10e366584d65e0c625",
+   "name": "دفاية الجيب الذكية مع باور بانك 2×1",
+   "q0": 476,
+   "q1": 297,
+   "drop": 179
+  },
+  {
+   "uid": "safqa#66de248628454669e04514f4",
+   "plat": "safqa",
+   "id": "66de248628454669e04514f4",
+   "name": "وصلة حنفية بفلتر",
+   "q0": 390,
+   "q1": 218,
+   "drop": 172
+  },
+  {
+   "uid": "safqa#648783fc6c2eea6c3ea97bed",
+   "plat": "safqa",
+   "id": "648783fc6c2eea6c3ea97bed",
+   "name": "قواعد تثبيت الغساله (طقم 4 قطع)",
+   "q0": 2407,
+   "q1": 2236,
+   "drop": 171
+  },
+  {
+   "uid": "safqa#686920103d57f3e408816035",
+   "plat": "safqa",
+   "id": "686920103d57f3e408816035",
+   "name": "طقم المفكات الذكية smartfix 25x",
+   "q0": 177,
+   "q1": 7,
+   "drop": 170
+  },
+  {
+   "uid": "safqa#6a87bab16c33f3e3e4d15e52",
+   "plat": "safqa",
+   "id": "6a87bab16c33f3e3e4d15e52",
+   "name": "جهاز مساج وتدفئة الركبة",
+   "q0": 169,
+   "q1": 0,
+   "drop": 169
+  },
+  {
+   "uid": "safqa#6987e832150f699e76680056",
+   "plat": "safqa",
+   "id": "6987e832150f699e76680056",
+   "name": "شريط ليد 5 متر بريموت",
+   "q0": 759,
+   "q1": 593,
+   "drop": 166
+  },
+  {
+   "uid": "safqa#6aeb3431875dd32b30b72026",
+   "plat": "safqa",
+   "id": "6aeb3431875dd32b30b72026",
+   "name": "ميدالية الطوارئ 6 في 1 متعددة الوظائف",
+   "q0": 435,
+   "q1": 275,
+   "drop": 160
+  },
+  {
+   "uid": "safqa#68e518c2d7c301f205fc790f",
+   "plat": "safqa",
+   "id": "68e518c2d7c301f205fc790f",
+   "name": "لعبة البازل المغناطيسية الضفدع",
+   "q0": 210,
+   "q1": 54,
+   "drop": 156
+  },
+  {
+   "uid": "safqa#6b153ba067ba098d8f6e5cc7",
+   "plat": "safqa",
+   "id": "6b153ba067ba098d8f6e5cc7",
+   "name": "مقلاة كهربائية بأربع قوالب غير لاصقة.",
+   "q0": 501,
+   "q1": 347,
+   "drop": 154
+  },
+  {
+   "uid": "safqa#68a46b34189d18298d224f91",
+   "plat": "safqa",
+   "id": "68a46b34189d18298d224f91",
+   "name": "معالج السلك الدبل فيس",
+   "q0": 3752,
+   "q1": 3599,
+   "drop": 153
+  },
+  {
+   "uid": "safqa#6a7e3e1ddd189c9923cfdf12",
+   "plat": "safqa",
+   "id": "6a7e3e1ddd189c9923cfdf12",
+   "name": "لصقات العناية بالدوالي veins",
+   "q0": 1825,
+   "q1": 1675,
+   "drop": 150
+  },
+  {
+   "uid": "safqa#694e747fdbe98faafe7dd717",
+   "plat": "safqa",
+   "id": "694e747fdbe98faafe7dd717",
+   "name": "أقراص مياة المساحات وتلميع الزجاج",
+   "q0": 7071,
+   "q1": 6925,
+   "drop": 146
+  },
+  {
+   "uid": "safqa#68e57ebad7c301f2051235d9",
+   "plat": "safqa",
+   "id": "68e57ebad7c301f2051235d9",
+   "name": "اللزق الجبار مانع التسريب",
+   "q0": 314,
+   "q1": 168,
+   "drop": 146
+  },
+  {
+   "uid": "safqa#66f5f4e5cd332bac60ff875c",
+   "plat": "safqa",
+   "id": "66f5f4e5cd332bac60ff875c",
+   "name": "سخان الفحم الكهربائي",
+   "q0": 381,
+   "q1": 236,
+   "drop": 145
+  },
+  {
+   "uid": "safqa#6b15328167ba098d8f676569",
+   "plat": "safqa",
+   "id": "6b15328167ba098d8f676569",
+   "name": "طابعة حرارية محمولة بلوتوث",
+   "q0": 518,
+   "q1": 374,
+   "drop": 144
+  },
+  {
+   "uid": "safqa#67bcb2271d01274ec66b0f0d",
+   "plat": "safqa",
+   "id": "67bcb2271d01274ec66b0f0d",
+   "name": "كرسي الصلاة الشرعي",
+   "q0": 874,
+   "q1": 731,
+   "drop": 143
+  },
+  {
+   "uid": "safqa#6626f1ec0e468fed78c7015d",
+   "plat": "safqa",
+   "id": "6626f1ec0e468fed78c7015d",
+   "name": "مروحة مزدوجه للسيارة والبيت",
+   "q0": 326,
+   "q1": 183,
+   "drop": 143
+  },
+  {
+   "uid": "safqa#685bd761cd2f1d95c3464e68",
+   "plat": "safqa",
+   "id": "685bd761cd2f1d95c3464e68",
+   "name": "قشارة الخضار بالخزان",
+   "q0": 423,
+   "q1": 281,
+   "drop": 142
+  },
+  {
+   "uid": "safqa#6ab24619ca38d5013cad069c",
+   "plat": "safqa",
+   "id": "6ab24619ca38d5013cad069c",
+   "name": "جهاز طرد وتدريب الكلاب بالموجات الصوتية 🐕",
+   "q0": 714,
+   "q1": 574,
+   "drop": 140
+  },
+  {
+   "uid": "safqa#68ab59bf189d18298dad918b",
+   "plat": "safqa",
+   "id": "68ab59bf189d18298dad918b",
+   "name": "حزام فسفوري للعربية",
+   "q0": 8446,
+   "q1": 8308,
+   "drop": 138
+  },
+  {
+   "uid": "safqa#696289aa7fd9c61da9457f7f",
+   "plat": "safqa",
+   "id": "696289aa7fd9c61da9457f7f",
+   "name": "شوكة  مساج الرأس",
+   "q0": 314,
+   "q1": 176,
+   "drop": 138
+  },
+  {
+   "uid": "safqa#6806480402fb341d4f438dfb",
+   "plat": "safqa",
+   "id": "6806480402fb341d4f438dfb",
+   "name": "ستارة الناموس المغناطيسية",
+   "q0": 1354,
+   "q1": 1218,
+   "drop": 136
+  },
+  {
+   "uid": "safqa#68ac8fcf189d18298df1ac88",
+   "plat": "safqa",
+   "id": "68ac8fcf189d18298df1ac88",
+   "name": "حامل موبايل سيلكون",
+   "q0": 3513,
+   "q1": 3378,
+   "drop": 135
+  },
+  {
+   "uid": "safqa#6904ebb833a765a1debd9b49",
+   "plat": "safqa",
+   "id": "6904ebb833a765a1debd9b49",
+   "name": "حامل الموبايل القابل للتعديل 360°",
+   "q0": 316,
+   "q1": 184,
+   "drop": 132
+  },
+  {
+   "uid": "safqa#6911957911fc9175988dacd7",
+   "plat": "safqa",
+   "id": "6911957911fc9175988dacd7",
+   "name": "أقراص تتظيف التواليت",
+   "q0": 5851,
+   "q1": 5720,
+   "drop": 131
+  },
+  {
+   "uid": "safqa#69a23f092a87779b4a7849b1",
+   "plat": "safqa",
+   "id": "69a23f092a87779b4a7849b1",
+   "name": "مضخة نقل السوائل والوقود",
+   "q0": 1575,
+   "q1": 1448,
+   "drop": 127
+  },
+  {
+   "uid": "safqa#6b0d9ebb394feba99b9a5486",
+   "plat": "safqa",
+   "id": "6b0d9ebb394feba99b9a5486",
+   "name": "وحدة تنظيم البهارات والتوابل 20 قطعة",
+   "q0": 656,
+   "q1": 534,
+   "drop": 122
+  },
+  {
+   "uid": "safqa#66ff003dcd332bac603f77e8",
+   "plat": "safqa",
+   "id": "66ff003dcd332bac603f77e8",
+   "name": "العازل الكوري الشفاف ضد الميه",
+   "q0": 749,
+   "q1": 628,
+   "drop": 121
+  },
+  {
+   "uid": "safqa#6aef166643f54d3ca10eeddd",
+   "plat": "safqa",
+   "id": "6aef166643f54d3ca10eeddd",
+   "name": "مفتاح ربط شامل متعدد المقاسات",
+   "q0": 647,
+   "q1": 532,
+   "drop": 115
+  },
+  {
+   "uid": "safqa#6976902fd302277a9b245e01",
+   "plat": "safqa",
+   "id": "6976902fd302277a9b245e01",
+   "name": "بخاخ مجدد المعادن ومزيل الصداء السحري",
+   "q0": 335,
+   "q1": 224,
+   "drop": 111
+  },
+  {
+   "uid": "safqa#648783fc6c2eea6c3ea97bf0",
+   "plat": "safqa",
+   "id": "648783fc6c2eea6c3ea97bf0",
+   "name": "المساحة الاعصاريه المثلثه",
+   "q0": 300,
+   "q1": 190,
+   "drop": 110
+  },
+  {
+   "uid": "safqa#6824674fcbb435de1235deaf",
+   "plat": "safqa",
+   "id": "6824674fcbb435de1235deaf",
+   "name": "ستاند فرنساوي زوجي",
+   "q0": 454,
+   "q1": 344,
+   "drop": 110
+  },
+  {
+   "uid": "safqa#6b0d97cf394feba99b94ca19",
+   "plat": "safqa",
+   "id": "6b0d97cf394feba99b94ca19",
+   "name": "كشاف الإضاءة ثلاثي الرؤوس بالطاقة الشمسية",
+   "q0": 345,
+   "q1": 237,
+   "drop": 108
+  },
+  {
+   "uid": "safqa#6b0d487a394feba99b514c53",
+   "plat": "safqa",
+   "id": "6b0d487a394feba99b514c53",
+   "name": "طقم إزالة الجلد الميت وتنعيم الكعبين",
+   "q0": 438,
+   "q1": 331,
+   "drop": 107
+  },
+  {
+   "uid": "safqa#678e45e485e034a4c2cb9243",
+   "plat": "safqa",
+   "id": "678e45e485e034a4c2cb9243",
+   "name": "أباجورة النجوم star master",
+   "q0": 693,
+   "q1": 589,
+   "drop": 104
+  },
+  {
+   "uid": "safqa#68025b6331443c76196ee953",
+   "plat": "safqa",
+   "id": "68025b6331443c76196ee953",
+   "name": "الغسالة المحمولة القابلة للطي",
+   "q0": 404,
+   "q1": 301,
+   "drop": 103
+  },
+  {
+   "uid": "safqa#66b74ed649e955603dc17c02",
+   "plat": "safqa",
+   "id": "66b74ed649e955603dc17c02",
+   "name": "عرض 3 قطع فوطة استانلس",
+   "q0": 601,
+   "q1": 498,
+   "drop": 103
+  },
+  {
+   "uid": "safqa#6b0d4318394feba99b4cc13b",
+   "plat": "safqa",
+   "id": "6b0d4318394feba99b4cc13b",
+   "name": "ماكينة حلاقة الذقن وإزالة شعر الجسم والأنف والأذن vgr v-625",
+   "q0": 257,
+   "q1": 157,
+   "drop": 100
+  },
+  {
+   "uid": "safqa#6b100cfb7dfcc4203a828e48",
+   "plat": "safqa",
+   "id": "6b100cfb7dfcc4203a828e48",
+   "name": "مشد الخصر والبطن الحراري بتقنية الضغط الثلاثي",
+   "q0": 983,
+   "q1": 883,
+   "drop": 100
+  },
+  {
+   "uid": "safqa#6a678f05a4ea3856512eb1c1",
+   "plat": "safqa",
+   "id": "6a678f05a4ea3856512eb1c1",
+   "name": "luxbath shelf | رف الحمام الفاخر",
+   "q0": 576,
+   "q1": 479,
+   "drop": 97
+  },
+  {
+   "uid": "safqa#6904fc9933a765a1dec395c8",
+   "plat": "safqa",
+   "id": "6904fc9933a765a1dec395c8",
+   "name": "جهاز تمرين العقلة المنزلي",
+   "q0": 444,
+   "q1": 348,
+   "drop": 96
+  },
+  {
+   "uid": "safqa#6979a0ef91f7563305cf26cb",
+   "plat": "safqa",
+   "id": "6979a0ef91f7563305cf26cb",
+   "name": "ماكينة الحلاقة الأمنه دابل هيد للسيدات",
+   "q0": 486,
+   "q1": 392,
+   "drop": 94
+  },
+  {
+   "uid": "safqa#66939f9e10520799a98ce304",
+   "plat": "safqa",
+   "id": "66939f9e10520799a98ce304",
+   "name": "مريلة مطبخ مستورده",
+   "q0": 2559,
+   "q1": 2475,
+   "drop": 84
+  },
+  {
+   "uid": "safqa#6af05cda43f54d3ca1b4f611",
+   "plat": "safqa",
+   "id": "6af05cda43f54d3ca1b4f611",
+   "name": "جهاز كشف أعطال السيارات",
+   "q0": 181,
+   "q1": 99,
+   "drop": 82
+  },
+  {
+   "uid": "safqa#681e11093a87ea85f4c08793",
+   "plat": "safqa",
+   "id": "681e11093a87ea85f4c08793",
+   "name": "مضخة الميه للسيارات والجناين",
+   "q0": 265,
+   "q1": 184,
+   "drop": 81
+  },
+  {
+   "uid": "safqa#68d306025174abbc69d7821c",
+   "plat": "safqa",
+   "id": "68d306025174abbc69d7821c",
+   "name": "الخرطوم السحري قابل للتمدد",
+   "q0": 685,
+   "q1": 605,
+   "drop": 80
+  },
+  {
+   "uid": "safqa#689e5794cea36353d6edde02",
+   "plat": "safqa",
+   "id": "689e5794cea36353d6edde02",
+   "name": "مجموعة أربطة المقاومة الرياضية",
+   "q0": 307,
+   "q1": 227,
+   "drop": 80
+  },
+  {
+   "uid": "safqa#68ed97e8d7c301f20576bb7c",
+   "plat": "safqa",
+   "id": "68ed97e8d7c301f20576bb7c",
+   "name": "دعامة الركبة الذكية",
+   "q0": 2009,
+   "q1": 1930,
+   "drop": 79
+  },
+  {
+   "uid": "safqa#688e6764b4f2089d48107f20",
+   "plat": "safqa",
+   "id": "688e6764b4f2089d48107f20",
+   "name": "فرشاة فرد الشعر الاحترافية",
+   "q0": 373,
+   "q1": 294,
+   "drop": 79
+  },
+  {
+   "uid": "safqa#68092337015f399decbce234",
+   "plat": "safqa",
+   "id": "68092337015f399decbce234",
+   "name": "فرشاة موهير الأصلية الجديدة مع البوكس",
+   "q0": 353,
+   "q1": 275,
+   "drop": 78
+  },
+  {
+   "uid": "safqa#69c1db9dcc2eaa4914727bbd",
+   "plat": "safqa",
+   "id": "69c1db9dcc2eaa4914727bbd",
+   "name": "جهاز التنظيف بالبخار 2026",
+   "q0": 318,
+   "q1": 242,
+   "drop": 76
+  },
+  {
+   "uid": "safqa#6a8253cedd189c992344d917",
+   "plat": "safqa",
+   "id": "6a8253cedd189c992344d917",
+   "name": "داش كام للسيارة 4 عدسات",
+   "q0": 1687,
+   "q1": 1613,
+   "drop": 74
+  },
+  {
+   "uid": "safqa#6a7cc0fd42d4b8fe406a8d5a",
+   "plat": "safqa",
+   "id": "6a7cc0fd42d4b8fe406a8d5a",
+   "name": "جهاز الجوشا الحراري لشد السيلوليت ونحت الجسم",
+   "q0": 850,
+   "q1": 777,
+   "drop": 73
+  },
+  {
+   "uid": "safqa#6a9c371fc9d99a6b86d6a0ca",
+   "plat": "safqa",
+   "id": "6a9c371fc9d99a6b86d6a0ca",
+   "name": "ماكينة إزالة شعر الجسم الشاملة 4×1",
+   "q0": 589,
+   "q1": 516,
+   "drop": 73
+  },
+  {
+   "uid": "safqa#6987e9fc150f699e76681ad6",
+   "plat": "safqa",
+   "id": "6987e9fc150f699e76681ad6",
+   "name": "كرة الأطفال المضيئة",
+   "q0": 583,
+   "q1": 518,
+   "drop": 65
+  },
+  {
+   "uid": "safqa#69c2db1ecc2eaa4914e85916",
+   "plat": "safqa",
+   "id": "69c2db1ecc2eaa4914e85916",
+   "name": "جهاز مساج الأصابع",
+   "q0": 403,
+   "q1": 346,
+   "drop": 57
+  },
+  {
+   "uid": "safqa#6716f4a3fa54540680da6252",
+   "plat": "safqa",
+   "id": "6716f4a3fa54540680da6252",
+   "name": "مالئ فراغات السيراميك المستورد",
+   "q0": 318,
+   "q1": 265,
+   "drop": 53
+  },
+  {
+   "uid": "safqa#6883c92e8d9f44a8a1cda350",
+   "plat": "safqa",
+   "id": "6883c92e8d9f44a8a1cda350",
+   "name": "طقم تثبيت الملاية 4 قطع",
+   "q0": 825,
+   "q1": 774,
+   "drop": 51
+  },
+  {
+   "uid": "safqa#6a502414fd268beb6d485ef0",
+   "plat": "safqa",
+   "id": "6a502414fd268beb6d485ef0",
+   "name": "مناديل إزالة البقع",
+   "q0": 423,
+   "q1": 378,
+   "drop": 45
+  },
+  {
+   "uid": "safqa#69eca9dad84fc7e3c9cb0241",
+   "plat": "safqa",
+   "id": "69eca9dad84fc7e3c9cb0241",
+   "name": "جهاز إزالة الزوائد الجلدية",
+   "q0": 805,
+   "q1": 761,
+   "drop": 44
+  },
+  {
+   "uid": "safqa#6a2aadd3f6c8815f8d4ff4e8",
+   "plat": "safqa",
+   "id": "6a2aadd3f6c8815f8d4ff4e8",
+   "name": "المنشار اللاسلكي المحمول",
+   "q0": 43,
+   "q1": 0,
+   "drop": 43
+  },
+  {
+   "uid": "safqa#673741c81548cec72d727f2d",
+   "plat": "safqa",
+   "id": "673741c81548cec72d727f2d",
+   "name": "نظارة القيادة المستوردة",
+   "q0": 816,
+   "q1": 773,
+   "drop": 43
+  },
+  {
+   "uid": "safqa#6a819176dd189c9923ee54a8",
+   "plat": "safqa",
+   "id": "6a819176dd189c9923ee54a8",
+   "name": "جهاز قياس الضغط الناطق",
+   "q0": 42,
+   "q1": 0,
+   "drop": 42
+  },
+  {
+   "uid": "safqa#69e1350f5a30089224de3469",
+   "plat": "safqa",
+   "id": "69e1350f5a30089224de3469",
+   "name": "فرشاة الأسنان الاوتوماتيكية",
+   "q0": 3755,
+   "q1": 3713,
+   "drop": 42
+  },
+  {
+   "uid": "safqa#648783fc6c2eea6c3ea97bbd",
+   "plat": "safqa",
+   "id": "648783fc6c2eea6c3ea97bbd",
+   "name": "كريستالة ازالة الشعر السحريه",
+   "q0": 1313,
+   "q1": 1271,
+   "drop": 42
+  },
+  {
+   "uid": "safqa#6aeb1a6b875dd32b30a21dea",
+   "plat": "safqa",
+   "id": "6aeb1a6b875dd32b30a21dea",
+   "name": "سخان سيراميك كهربائي تاتش",
+   "q0": 89,
+   "q1": 48,
+   "drop": 41
+  },
+  {
+   "uid": "safqa#6a502bfafd268beb6d4a4717",
+   "plat": "safqa",
+   "id": "6a502bfafd268beb6d4a4717",
+   "name": "مسدس تثبيت المسامير الاحترافي",
+   "q0": 424,
+   "q1": 384,
+   "drop": 40
+  },
+  {
+   "uid": "safqa#69615044356433dea16f0bd8",
+   "plat": "safqa",
+   "id": "69615044356433dea16f0bd8",
+   "name": "جهاز استنشاق البخار ميني",
+   "q0": 648,
+   "q1": 609,
+   "drop": 39
+  },
+  {
+   "uid": "safqa#6aa816c7ca38d5013cab91ee",
+   "plat": "safqa",
+   "id": "6aa816c7ca38d5013cab91ee",
+   "name": "دهان حماية المعادن وعزل الصدأ",
+   "q0": 39,
+   "q1": 0,
+   "drop": 39
+  },
+  {
+   "uid": "safqa#69f92fd537a37898c2bb6d68",
+   "plat": "safqa",
+   "id": "69f92fd537a37898c2bb6d68",
+   "name": "مسدس المساج 4 غيارات",
+   "q0": 196,
+   "q1": 158,
+   "drop": 38
+  },
+  {
+   "uid": "safqa#692ab9b6635aba1b6b8f8ecc",
+   "plat": "safqa",
+   "id": "692ab9b6635aba1b6b8f8ecc",
+   "name": "جل تنظيف المراحض والحوض",
+   "q0": 381,
+   "q1": 348,
+   "drop": 33
+  },
+  {
+   "uid": "safqa#6a9328d3ff4bc0f14e52f1ed",
+   "plat": "safqa",
+   "id": "6a9328d3ff4bc0f14e52f1ed",
+   "name": "ماكينة إزالة الشعر بالخيط الأوتوماتيكة",
+   "q0": 785,
+   "q1": 752,
+   "drop": 33
+  },
+  {
+   "uid": "safqa#68692b0b3d57f3e408866515",
+   "plat": "safqa",
+   "id": "68692b0b3d57f3e408866515",
+   "name": "أداة إزالة شعر الوجه والجسم",
+   "q0": 734,
+   "q1": 702,
+   "drop": 32
+  },
+  {
+   "uid": "safqa#6a56bea1ecf12e1a4c0d4a85",
+   "plat": "safqa",
+   "id": "6a56bea1ecf12e1a4c0d4a85",
+   "name": "باكت 10 قطع مسامير اضافية لمسدس المسامير",
+   "q0": 407,
+   "q1": 375,
+   "drop": 32
+  },
+  {
+   "uid": "safqa#686e52293d57f3e4089f9d3b",
+   "plat": "safqa",
+   "id": "686e52293d57f3e4089f9d3b",
+   "name": "الشماعة السحرية بالشفط",
+   "q0": 468,
+   "q1": 439,
+   "drop": 29
+  },
+  {
+   "uid": "safqa#690bbea34c664f3498c4bc60",
+   "plat": "safqa",
+   "id": "690bbea34c664f3498c4bc60",
+   "name": "لاصقات تبييض الأسنان",
+   "q0": 266,
+   "q1": 237,
+   "drop": 29
+  },
+  {
+   "uid": "safqa#6acdf2718e0e888bb5be46d9",
+   "plat": "safqa",
+   "id": "6acdf2718e0e888bb5be46d9",
+   "name": "مبولة طبية متنقلة",
+   "q0": 267,
+   "q1": 238,
+   "drop": 29
+  },
+  {
+   "uid": "safqa#6adcabb6d45dfe6f0ea65122",
+   "plat": "safqa",
+   "id": "6adcabb6d45dfe6f0ea65122",
+   "name": "دفاية الحائط الكهربائية بالريموت",
+   "q0": 519,
+   "q1": 491,
+   "drop": 28
+  },
+  {
+   "uid": "safqa#699b8bf514c5513c14250893",
+   "plat": "safqa",
+   "id": "699b8bf514c5513c14250893",
+   "name": "طاقية شمسية للوقاية من الشمس",
+   "q0": 377,
+   "q1": 350,
+   "drop": 27
+  },
+  {
+   "uid": "shopmart#c0426b4e-a464-4784-b709-c33a5dc38062",
+   "plat": "shopmart",
+   "id": "c0426b4e-a464-4784-b709-c33a5dc38062",
+   "name": "Colorful ceramic mugs",
+   "q0": 1067,
+   "q1": 827,
+   "drop": 240
+  },
+  {
+   "uid": "shopmart#c8db380c-efcc-45b3-b7c6-0808d5e82b8b",
+   "plat": "shopmart",
+   "id": "c8db380c-efcc-45b3-b7c6-0808d5e82b8b",
+   "name": "Small, portable, electric household sewing machine",
+   "q0": 497,
+   "q1": 309,
+   "drop": 188
+  },
+  {
+   "uid": "shopmart#5d6690d4-8cfc-46b2-a779-519006ccd98a",
+   "plat": "shopmart",
+   "id": "5d6690d4-8cfc-46b2-a779-519006ccd98a",
+   "name": "Electric steam egg cooker",
+   "q0": 441,
+   "q1": 265,
+   "drop": 176
+  },
+  {
+   "uid": "shopmart#8b7c4173-806e-450f-9685-faf0163df252",
+   "plat": "shopmart",
+   "id": "8b7c4173-806e-450f-9685-faf0163df252",
+   "name": "Adjustable Hand Grip and Forearm Strengthener with a Mechanical Counter",
+   "q0": 1371,
+   "q1": 1215,
+   "drop": 156
+  },
+  {
+   "uid": "shopmart#60da350b-126c-4ef9-b205-5dd81c116196",
+   "plat": "shopmart",
+   "id": "60da350b-126c-4ef9-b205-5dd81c116196",
+   "name": "Precision Screwdriver Set (24-in-1)",
+   "q0": 396,
+   "q1": 248,
+   "drop": 148
+  },
+  {
+   "uid": "shopmart#21935a5f-3e0f-49df-b19c-fa0d39b789a0",
+   "plat": "shopmart",
+   "id": "21935a5f-3e0f-49df-b19c-fa0d39b789a0",
+   "name": "Digital wrist blood pressure monitor with a display screen",
+   "q0": 500,
+   "q1": 359,
+   "drop": 141
+  },
+  {
+   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "plat": "shopmart",
+   "id": "226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "name": "Electric aroma diffuser with a wooden design",
+   "q0": 664,
+   "q1": 530,
+   "drop": 134
+  },
+  {
+   "uid": "shopmart#aab1dbd7-1100-4d9b-9103-b4f69ab01300",
+   "plat": "shopmart",
+   "id": "aab1dbd7-1100-4d9b-9103-b4f69ab01300",
+   "name": "4-in-1 Multifunctional Women’s Shaver and Personal Grooming Device",
+   "q0": 490,
+   "q1": 362,
+   "drop": 128
+  },
+  {
+   "uid": "shopmart#ebce8fce-b786-4334-9d67-bec9ce3c40cb",
+   "plat": "shopmart",
+   "id": "ebce8fce-b786-4334-9d67-bec9ce3c40cb",
+   "name": "A luxurious red, heart-shaped gift box",
+   "q0": 387,
+   "q1": 259,
+   "drop": 128
+  },
+  {
+   "uid": "shopmart#55ea2cc2-c149-465e-b71b-21fdb83fa74c",
+   "plat": "shopmart",
+   "id": "55ea2cc2-c149-465e-b71b-21fdb83fa74c",
+   "name": "Portable and wearable electric breast pump",
+   "q0": 460,
+   "q1": 341,
+   "drop": 119
+  },
+  {
+   "uid": "shopmart#437a73eb-94ca-4cdd-b092-75d38b3ff74e",
+   "plat": "shopmart",
+   "id": "437a73eb-94ca-4cdd-b092-75d38b3ff74e",
+   "name": "Skin care massage device for face and neck",
+   "q0": 308,
+   "q1": 192,
+   "drop": 116
+  },
+  {
+   "uid": "shopmart#b565334b-2abf-4403-9f02-3cf43bc3bd37",
+   "plat": "shopmart",
+   "id": "b565334b-2abf-4403-9f02-3cf43bc3bd37",
+   "name": "Magnetic Nasal Dilator",
+   "q0": 412,
+   "q1": 309,
+   "drop": 103
+  },
+  {
+   "uid": "shopmart#db8330d8-88e8-482b-a26c-46ef9ae55373",
+   "plat": "shopmart",
+   "id": "db8330d8-88e8-482b-a26c-46ef9ae55373",
+   "name": "Foam spray for cleaning kitchen grease",
+   "q0": 375,
+   "q1": 277,
+   "drop": 98
+  },
+  {
+   "uid": "shopmart#67259348-a048-40c7-be30-a61c78845b29",
+   "plat": "shopmart",
+   "id": "67259348-a048-40c7-be30-a61c78845b29",
+   "name": "Versatile 300W electric coffee and spice grinder",
+   "q0": 500,
+   "q1": 403,
+   "drop": 97
+  },
+  {
+   "uid": "shopmart#52454527-687a-4a04-8ed1-176368713c24",
+   "plat": "shopmart",
+   "id": "52454527-687a-4a04-8ed1-176368713c24",
+   "name": "3D Shiba Inu dog-shaped cushion",
+   "q0": 446,
+   "q1": 355,
+   "drop": 91
+  },
+  {
+   "uid": "shopmart#7bff9a4f-5ff8-472e-a8d0-40b3b5cf0599",
+   "plat": "shopmart",
+   "id": "7bff9a4f-5ff8-472e-a8d0-40b3b5cf0599",
+   "name": "Magnetic chess game",
+   "q0": 439,
+   "q1": 348,
+   "drop": 91
+  },
+  {
+   "uid": "shopmart#9da41773-a170-4e8e-a8b5-5994bb85a369",
+   "plat": "shopmart",
+   "id": "9da41773-a170-4e8e-a8b5-5994bb85a369",
+   "name": "Wireless Smart Hand Massager",
+   "q0": 354,
+   "q1": 265,
+   "drop": 89
+  },
+  {
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "plat": "shopmart",
+   "id": "24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "name": "Sensory squishy toy",
+   "q0": 295,
+   "q1": 207,
+   "drop": 88
+  },
+  {
+   "uid": "shopmart#7011ad37-52a0-4a75-a928-83988ec42342",
+   "plat": "shopmart",
+   "id": "7011ad37-52a0-4a75-a928-83988ec42342",
+   "name": "Flexible, rechargeable electric lighter",
+   "q0": 201,
+   "q1": 116,
+   "drop": 85
+  },
+  {
+   "uid": "shopmart#57a2138a-3a59-47f5-9544-1496b534abcc",
+   "plat": "shopmart",
+   "id": "57a2138a-3a59-47f5-9544-1496b534abcc",
+   "name": "360-degree labor-saving wrench for vehicle lifting",
+   "q0": 244,
+   "q1": 160,
+   "drop": 84
+  },
+  {
+   "uid": "shopmart#4ebb412d-cf27-4543-8e12-0a6c99da2cf7",
+   "plat": "shopmart",
+   "id": "4ebb412d-cf27-4543-8e12-0a6c99da2cf7",
+   "name": "4in-1 rechargeable women’s shaver",
+   "q0": 452,
+   "q1": 371,
+   "drop": 81
+  },
+  {
+   "uid": "shopmart#a98179eb-1768-4564-a3ed-b8e323a2afb3",
+   "plat": "shopmart",
+   "id": "a98179eb-1768-4564-a3ed-b8e323a2afb3",
+   "name": "YUEGAN YG-6090 Classic-Style Radio and Speaker",
+   "q0": 478,
+   "q1": 399,
+   "drop": 79
+  },
+  {
+   "uid": "shopmart#19e40b98-c46a-49e8-91ed-b8f7073e910d",
+   "plat": "shopmart",
+   "id": "19e40b98-c46a-49e8-91ed-b8f7073e910d",
+   "name": "GT31 Gaming Radiator Mobile Phone Cooler",
+   "q0": 387,
+   "q1": 313,
+   "drop": 74
+  },
+  {
+   "uid": "shopmart#e2dee4fe-206e-4f7a-ad45-e65b74e4f63b",
+   "plat": "shopmart",
+   "id": "e2dee4fe-206e-4f7a-ad45-e65b74e4f63b",
+   "name": "Mini Hot Air Popcorn Maker",
+   "q0": 273,
+   "q1": 199,
+   "drop": 74
+  },
+  {
+   "uid": "shopmart#716c4699-e1ad-4bfd-98ca-b5111ef5a24f",
+   "plat": "shopmart",
+   "id": "716c4699-e1ad-4bfd-98ca-b5111ef5a24f",
+   "name": "8-in-1 Steam Cleaner",
+   "q0": 377,
+   "q1": 312,
+   "drop": 65
+  },
+  {
+   "uid": "shopmart#3707f1e7-3d4e-4fc1-af46-991107d603e4",
+   "plat": "shopmart",
+   "id": "3707f1e7-3d4e-4fc1-af46-991107d603e4",
+   "name": "منظف بخار محمول عالي الضغط بقوة 2500 واط",
+   "q0": 433,
+   "q1": 368,
+   "drop": 65
+  },
+  {
+   "uid": "shopmart#80e869b6-c85d-4f06-a5a1-f6f072d541c8",
+   "plat": "shopmart",
+   "id": "80e869b6-c85d-4f06-a5a1-f6f072d541c8",
+   "name": "Hanging, foldable trash can designed for kitchen cabinet doors",
+   "q0": 581,
+   "q1": 518,
+   "drop": 63
+  },
+  {
+   "uid": "shopmart#88772c6c-4272-4848-a03e-9fe735cfa2ee",
+   "plat": "shopmart",
+   "id": "88772c6c-4272-4848-a03e-9fe735cfa2ee",
+   "name": "Portable manual concrete nail gun",
+   "q0": 197,
+   "q1": 134,
+   "drop": 63
+  },
+  {
+   "uid": "shopmart#ddf83762-3f36-4fb1-b66a-dca7f9e39c8f",
+   "plat": "shopmart",
+   "id": "ddf83762-3f36-4fb1-b66a-dca7f9e39c8f",
+   "name": "\"Evil Eye\" design LED warning light for cars or motorcycles",
+   "q0": 290,
+   "q1": 228,
+   "drop": 62
+  },
+  {
+   "uid": "shopmart#3d22d7ba-92bb-46d5-8006-5ad5396ea079",
+   "plat": "shopmart",
+   "id": "3d22d7ba-92bb-46d5-8006-5ad5396ea079",
+   "name": "Set of flexible resistance bands for exercise",
+   "q0": 246,
+   "q1": 189,
+   "drop": 57
+  },
+  {
+   "uid": "shopmart#c473e050-1729-4cee-a153-cceb016448c1",
+   "plat": "shopmart",
+   "id": "c473e050-1729-4cee-a153-cceb016448c1",
+   "name": "Space-themed lunch box",
+   "q0": 302,
+   "q1": 245,
+   "drop": 57
+  },
+  {
+   "uid": "shopmart#50db8575-fe69-48f9-8801-86fc6e381fad",
+   "plat": "shopmart",
+   "id": "50db8575-fe69-48f9-8801-86fc6e381fad",
+   "name": "Handheld garment steamer",
+   "q0": 370,
+   "q1": 314,
+   "drop": 56
+  },
+  {
+   "uid": "shopmart#a1d22105-3e52-42e5-831f-2ea2372b6bb6",
+   "plat": "shopmart",
+   "id": "a1d22105-3e52-42e5-831f-2ea2372b6bb6",
+   "name": "Carrot-shaped voice recorder pen from the movie Zootopia",
+   "q0": 219,
+   "q1": 166,
+   "drop": 53
+  },
+  {
+   "uid": "shopmart#dfe01e13-6cb4-487c-b30e-c49ac1737b2c",
+   "plat": "shopmart",
+   "id": "dfe01e13-6cb4-487c-b30e-c49ac1737b2c",
+   "name": "Electric cooktop",
+   "q0": 210,
+   "q1": 157,
+   "drop": 53
+  },
+  {
+   "uid": "shopmart#db854d27-a486-4fd6-84b8-447432bd843f",
+   "plat": "shopmart",
+   "id": "db854d27-a486-4fd6-84b8-447432bd843f",
+   "name": "Giraffe-shaped drawing projector for children",
+   "q0": 393,
+   "q1": 340,
+   "drop": 53
+  },
+  {
+   "uid": "shopmart#6f004532-d899-444d-8569-486294816b24",
+   "plat": "shopmart",
+   "id": "6f004532-d899-444d-8569-486294816b24",
+   "name": "Nescafé electric handheld mixer",
+   "q0": 240,
+   "q1": 189,
+   "drop": 51
+  },
+  {
+   "uid": "shopmart#ca62e84b-f072-4054-b2ec-a4bc36f676e4",
+   "plat": "shopmart",
+   "id": "ca62e84b-f072-4054-b2ec-a4bc36f676e4",
+   "name": "Stainless steel cutting board",
+   "q0": 433,
+   "q1": 384,
+   "drop": 49
+  },
+  {
+   "uid": "shopmart#b636e137-da67-4667-bc66-b97c6803d5a6",
+   "plat": "shopmart",
+   "id": "b636e137-da67-4667-bc66-b97c6803d5a6",
+   "name": "Interactive birdcage that talks and records sounds",
+   "q0": 303,
+   "q1": 255,
+   "drop": 48
+  },
+  {
+   "uid": "shopmart#10731446-b150-4b1e-85b1-3ccf78816d03",
+   "plat": "shopmart",
+   "id": "10731446-b150-4b1e-85b1-3ccf78816d03",
+   "name": "Medical splint for correcting big toe misalignment",
+   "q0": 300,
+   "q1": 252,
+   "drop": 48
+  },
+  {
+   "uid": "shopmart#cff9f60a-b440-4f25-a350-b69c1b7dfeb9",
+   "plat": "shopmart",
+   "id": "cff9f60a-b440-4f25-a350-b69c1b7dfeb9",
+   "name": "22-in-1 Multifunctional Vegetable and Fruit Chopper",
+   "q0": 176,
+   "q1": 133,
+   "drop": 43
+  },
+  {
+   "uid": "shopmart#20a55fe1-9465-40ea-8335-62b148635312",
+   "plat": "shopmart",
+   "id": "20a55fe1-9465-40ea-8335-62b148635312",
+   "name": "3-piece transparent makeup travel bag set – waterproof cosmetic bags",
+   "q0": 1046,
+   "q1": 1014,
+   "drop": 32
+  },
+  {
+   "uid": "shopmart#a011abef-8b0e-4273-8351-edd83b455938",
+   "plat": "shopmart",
+   "id": "a011abef-8b0e-4273-8351-edd83b455938",
+   "name": "Wacaco Minipresso Portable Manual Espresso Machine",
+   "q0": 239,
+   "q1": 209,
+   "drop": 30
+  },
+  {
+   "uid": "shopmart#325cf1c5-f00e-4e17-88a4-1865a6a56907",
+   "plat": "shopmart",
+   "id": "325cf1c5-f00e-4e17-88a4-1865a6a56907",
+   "name": "Double-walled stainless steel thermal flask for hot and cold beverages",
+   "q0": 374,
+   "q1": 345,
+   "drop": 29
+  },
+  {
+   "uid": "shopmart#8df6819d-a7df-4723-a7fa-13e3b130bb3d",
+   "plat": "shopmart",
+   "id": "8df6819d-a7df-4723-a7fa-13e3b130bb3d",
+   "name": "Magnetic Wristband",
+   "q0": 253,
+   "q1": 227,
+   "drop": 26
+  },
+  {
+   "uid": "shopmart#472b669f-918b-4937-80bd-d8557c729a5c",
+   "plat": "shopmart",
+   "id": "472b669f-918b-4937-80bd-d8557c729a5c",
+   "name": "Mini digital hand fan rechargeable via USB",
+   "q0": 132,
+   "q1": 107,
+   "drop": 25
+  },
+  {
+   "uid": "shopmart#05f02ced-1b21-4656-aa95-7b65553aadc1",
+   "plat": "shopmart",
+   "id": "05f02ced-1b21-4656-aa95-7b65553aadc1",
+   "name": "12-piece silicone kitchen utensil set with wooden handles and a storage holder",
+   "q0": 237,
+   "q1": 215,
+   "drop": 22
+  },
+  {
+   "uid": "shopmart#54af90c1-77de-474c-acc6-e25b39a35385",
+   "plat": "shopmart",
+   "id": "54af90c1-77de-474c-acc6-e25b39a35385",
+   "name": "Insulated travel bag for storing insulin and medications",
+   "q0": 350,
+   "q1": 328,
+   "drop": 22
+  },
+  {
+   "uid": "shopmart#a42ba126-6c0e-4582-9877-afa600128f56",
+   "plat": "shopmart",
+   "id": "a42ba126-6c0e-4582-9877-afa600128f56",
+   "name": "Flawless 2-in-1",
+   "q0": 138,
+   "q1": 124,
+   "drop": 14
+  },
+  {
+   "uid": "shopmart#c67864e4-f33f-4457-b9cf-20f633175935",
+   "plat": "shopmart",
+   "id": "c67864e4-f33f-4457-b9cf-20f633175935",
+   "name": "New Silver Crest blender, model SC-1589, 4500 watts",
+   "q0": 332,
+   "q1": 319,
+   "drop": 13
+  },
+  {
+   "uid": "shopmart#4b2eca80-73a6-4433-acf9-9905ceaa2438",
+   "plat": "shopmart",
+   "id": "4b2eca80-73a6-4433-acf9-9905ceaa2438",
+   "name": "Solar-powered outdoor lighting",
+   "q0": 306,
+   "q1": 294,
+   "drop": 12
+  },
+  {
+   "uid": "shopmart#b9efadd6-e1a4-43d3-85d8-e743204973bc",
+   "plat": "shopmart",
+   "id": "b9efadd6-e1a4-43d3-85d8-e743204973bc",
+   "name": "Dish drying mat",
+   "q0": 188,
+   "q1": 178,
+   "drop": 10
+  },
+  {
+   "uid": "shopmart#19566c18-af70-427f-85b5-f5b03833a27e",
+   "plat": "shopmart",
+   "id": "19566c18-af70-427f-85b5-f5b03833a27e",
+   "name": "Set of 12 LED bulbs for vanity and makeup mirror lighting",
+   "q0": 354,
+   "q1": 346,
+   "drop": 8
+  },
+  {
+   "uid": "shopmart#cd3a3a91-9ef3-42fc-b2ac-85073d2ed0b4",
+   "plat": "shopmart",
+   "id": "cd3a3a91-9ef3-42fc-b2ac-85073d2ed0b4",
+   "name": "Set of 3 Round Wireless LED Light Bulbs with Remote",
+   "q0": 219,
+   "q1": 211,
+   "drop": 8
+  },
+  {
+   "uid": "shopmart#bcf3fa93-1179-40df-ad61-6da0cc4a0632",
+   "plat": "shopmart",
+   "id": "bcf3fa93-1179-40df-ad61-6da0cc4a0632",
+   "name": "Self-wringing microfiber flat floor mop",
+   "q0": 264,
+   "q1": 257,
+   "drop": 7
+  },
+  {
+   "uid": "shopmart#2040eda4-fccd-45e4-a1f7-27e25e73cfb4",
+   "plat": "shopmart",
+   "id": "2040eda4-fccd-45e4-a1f7-27e25e73cfb4",
+   "name": "Automatic cordless electric fruit and vegetable peeler",
+   "q0": 301,
+   "q1": 297,
+   "drop": 4
+  },
+  {
+   "uid": "shopmart#46368d96-aa5f-4720-a307-3c7c32fe8d98",
+   "plat": "shopmart",
+   "id": "46368d96-aa5f-4720-a307-3c7c32fe8d98",
+   "name": "Stainless steel coffee thermos",
+   "q0": 984,
+   "q1": 980,
+   "drop": 4
+  },
+  {
+   "uid": "angazny#2349",
+   "plat": "angazny",
+   "id": "2349",
+   "name": "مج حراري",
+   "q0": 136,
+   "q1": 130,
+   "drop": 6
+  },
+  {
+   "uid": "angazny#2882",
+   "plat": "angazny",
+   "id": "2882",
+   "name": "بروجكتور رجل الفضاء",
+   "q0": 11,
+   "q1": 7,
+   "drop": 4
+  },
+  {
+   "uid": "angazny#2780",
+   "plat": "angazny",
+   "id": "2780",
+   "name": "CASIO - ساعه",
+   "q0": 12,
+   "q1": 9,
+   "drop": 3
+  }
+ ]
+}
