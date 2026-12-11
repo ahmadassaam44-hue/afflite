@@ -192,9 +192,19 @@ def build(data, stats, dates, out_path, top_n, plats):
     pdf.set_xy(12, y + 2)
     pdf.multi_cell(186, 5, 'الترتيب بأكبر نقص في الوحدات من أول قراءة لآخر قراءة. "خلص" معناه آخر ستوك = صفر.', align='R')
 
-    # كروت لكل منصة
+    # أعلى 8 على مستوى المتجر كله (تمهيدي في الغلاف)
+    all_items = sorted((it for p in plats for it in data.get(p, [])), key=lambda r: -r['drop'])[:8]
     cw, ch, gap = 45, 40, 2.0
     per_row = 4
+    if all_items:
+        pdf.sec(y + 8, 'أعلى 8 على مستوى المتجر كله', 'بالوحدات')
+        y2 = y + 17
+        for i, item in enumerate(all_items):
+            row, col = divmod(i, per_row)
+            x = 12 + (186 - (per_row * cw + (per_row - 1) * gap)) / 2 + (per_row - 1 - col) * (cw + gap)
+            pdf.card(x, y2 + row * (ch + gap), cw, ch, item, i + 1)
+
+    # كروت لكل منصة
     for p in plats:
         lst = data.get(p, [])[:top_n]
         if not lst:
