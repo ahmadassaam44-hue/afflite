@@ -1,0 +1,37 @@
+name: صور المنتجات النازلة (أكتر 100 لكل منصة)
+
+# بينزّل صور المنتجات اللي ستوكها نقص من 05-12 لمجلد reports/img/<plat>/
+# (بس الناقص — الموجود مش بيتنزّل تاني). مفيش أي رفع على الاستضافة.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/stock-front-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  imgs:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'stock-images')
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: تثبيت المكتبات
+        run: pip install --quiet pillow
+      - name: تنزيل الصور
+        run: python tools/fetch_top_images.py --top 100
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add reports/img data/_img_gaps.json || true
+          git diff --cached --quiet && echo "مفيش صور جديدة" && exit 0
+          git commit -m "صور المنتجات النازلة [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done

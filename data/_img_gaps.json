@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-11T01:23:18Z",
+ "requested": {
+  "safqa": 100,
+  "vendoor": 100,
+  "timehand": 72,
+  "angazny": 55,
+  "shopmart": 67
+ },
+ "missing": {
+  "vendoor": 9,
+  "timehand": 35,
+  "angazny": 9
+ }
+}
