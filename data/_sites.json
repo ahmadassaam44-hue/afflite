@@ -1,0 +1,88 @@
+{
+ "at": "2026-12-11T02:35:09Z",
+ "root": [
+  ".",
+  "..",
+  "egytvpro.ct.ws"
+ ],
+ "/htdocs": [
+  "ERR 550 Can't change directory to /htdocs: No such file or directory"
+ ],
+ "/egytvpro.ct.ws/htdocs": [
+  ".",
+  "..",
+  "assets",
+  "account.html",
+  "admin-shipping.html",
+  "affiliate-register.html",
+  "cart.html",
+  "category-elec.html",
+  "category-health.html",
+  "category-home.html",
+  "category-tools.html",
+  "commissions.html",
+  "dashboard-admin.html",
+  "dashboard-marketer.html",
+  "digital.html",
+  "go.html",
+  "imgorder.html",
+  "index.html",
+  "landing.html",
+  "login.html",
+  "manual-products.html",
+  "notifications.html",
+  "order.html",
+  "orders.html",
+  "pages.html",
+  "pay.html",
+  "product-1.html",
+  "product-10.html",
+  "product-11.html",
+  "product-12.html",
+  "product-13.html",
+  "product-14.html",
+  "product-15.html",
+  "product-16.html",
+  "product-17.html",
+  "product-2.html",
+  "product-3.html",
+  "product-4.html",
+  "product-5.html",
+  "product-6.html"
+ ],
+ "/egytvpro.ct.ws/htdocs/store": [
+  ".",
+  "..",
+  "index.html",
+  "login.html",
+  "marketer.html",
+  "order.html",
+  "products.html",
+  "services.html",
+  "assets"
+ ],
+ "/wafirinhalk.ct.ws/htdocs": [
+  "ERR 550 Can't change directory to /wafirinhalk.ct.ws/htdocs: No such file or directo"
+ ],
+ "/wafirinhalk.ct.ws/htdocs/store": [
+  "ERR 550 Can't change directory to /wafirinhalk.ct.ws/htdocs/store: No such file or d"
+ ],
+ "http": {
+  "https://wafirinhalk.ct.ws/": {
+   "code": 200,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f+"
+  },
+  "https://egytvpro.ct.ws/": {
+   "code": 200,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f+"
+  },
+  "https://egytvpro.ct.ws/store/": {
+   "code": 200,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f+"
+  },
+  "https://wafirinhalk.ct.ws/store/": {
+   "code": 200,
+   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e=\"\",f=0;f<d.length;f+"
+  }
+ }
+}
