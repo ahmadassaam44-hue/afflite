@@ -6,9 +6,8 @@
 
   var NAV = [
     { href: 'index.html', label: 'الرئيسية' },
-    { href: 'services.html', label: 'سوق الخدمات' },
-    { href: 'products.html', label: 'المنتجات', optional: true },
-    { href: 'order.html', label: 'اطلب خدمة' },
+    { href: 'products.html', label: 'المنتجات' },
+    { href: 'order.html', label: 'اطلب منتج' },
     { href: 'marketer.html', label: 'لوحة المسوّق' }
   ];
   var productsCount = null;
@@ -82,7 +81,7 @@
           '<div><h4>للمسوّقين</h4>' +
             '<a href="login.html#signup">حساب مسوّق جديد</a>' +
             '<a href="marketer.html">لوحة المسوّق</a>' +
-            '<a href="order.html">تسجيل طلب</a></div>' +
+            '<a href="order.html">تسجيل طلب منتج</a></div>' +
           '<div><h4>الدفع والتوصيل</h4>' +
             '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
             'دفع عند الاستلام للطلبات المادية، وتحويل/محفظة للخدمات الرقمية. الشحن لكل المحافظات.</p></div>' +
@@ -114,44 +113,52 @@
     });
   }
 
-  /* ---------------- صفحة الرئيسية ---------------- */
+  /* ---------------- صفحة الرئيسية (منتجات) ---------------- */
   function pageHome() {
-    var platBox = $('#platGrid');
-    window.SB.plats().then(function (m) {
-      var list = Object.keys(m).map(function (k) { return [k, m[k]]; })
-        .sort(function (a, b) { return b[1] - a[1]; });
-      var total = list.reduce(function (a, x) { return a + x[1]; }, 0);
-      if ($('#hsServices')) $('#hsServices').textContent = total.toLocaleString('ar-EG');
-      if ($('#hsPlats')) $('#hsPlats').textContent = list.length.toLocaleString('ar-EG');
-      if (platBox) {
-        platBox.innerHTML = list.slice(0, 12).map(function (p, i) {
-          return '<a class="plat-tile' + (i === 0 ? ' lead' : '') + '" href="services.html?plat=' +
-            encodeURIComponent(p[0]) + '"><b>' + esc(p[0]) + '</b><span>' +
-            p[1].toLocaleString('ar-EG') + ' خدمة</span></a>';
-        }).join('');
-      }
-    });
+    var grid = $('#homeGrid'), chips = $('#homeChips'), countLine = $('#homeCount');
+    window.SB.countProducts().then(function (n) {
+      productsCount = n || 0;
+      if ($('#heroCount')) $('#heroCount').textContent = productsCount.toLocaleString('ar-EG');
+      if (countLine) countLine.textContent = productsCount
+        ? 'بنعرض 12 من ' + productsCount.toLocaleString('ar-EG') + ' منتج'
+        : '';
+    }).catch(function () {});
 
-    window.SB.listServices({ limit: 8 }).then(function (r) {
-      var box = $('#featured');
-      if (!box) return;
-      box.innerHTML = r.rows.map(card).join('') || '<div class="empty">مفيش خدمات متاحة حاليًا</div>';
-    });
+    if (chips) {
+      window.SB.productPlats().then(function (m) {
+        var list = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
+        chips.innerHTML = ['<button class="chip active" data-plat="">كل المتاجر</button>']
+          .concat(list.map(function (k) {
+            return '<button class="chip" data-plat="' + esc(k) + '">' + esc(window.SB.platName(k)) +
+              ' (' + m[k].toLocaleString('ar-EG') + ')</button>';
+          })).join('');
+        chips.onclick = function (e) {
+          var b = e.target.closest('[data-plat]');
+          if (!b) return;
+          $$('.chip', chips).forEach(function (c) { c.classList.toggle('active', c === b); });
+          paint(b.getAttribute('data-plat'));
+        };
+      }).catch(function () {});
+    }
+
+    function paint(plat) {
+      if (!grid) return;
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">بنحمّل المنتجات…</div>';
+      window.SB.listProducts({ plat: plat || '', limit: 12 }).then(function (r) {
+        if (!r.rows.length) {
+          grid.innerHTML = '<div class="empty" style="grid-column:1/-1">مفيش منتجات متاحة حاليًا.</div>';
+          return;
+        }
+        grid.innerHTML = r.rows.map(productCard).join('');
+        if (countLine) countLine.textContent = 'بنعرض ' + r.rows.length.toLocaleString('ar-EG') +
+          ' من ' + (r.total || r.rows.length).toLocaleString('ar-EG') + ' منتج';
+      }).catch(function (e) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+      });
+    }
+    paint('');
   }
 
-  function card(s) {
-    var href = 'order.html?svc=' + encodeURIComponent(s.source_key || s.id) +
-      '&name=' + encodeURIComponent(s.name) + '&price=' + encodeURIComponent(s.price);
-    return '<article class="svc-card">' +
-      '<div class="svc-top"><span class="svc-plat">' + esc(s.plat) + '</span>' +
-        '<span class="svc-type">' + (s.type === 'social' ? 'خدمة سوشيال' : 'خدمة رقمية') + '</span></div>' +
-      '<h3 title="' + esc(s.name) + '">' + esc(s.name) + '</h3>' +
-      '<div class="svc-foot"><span class="svc-price">' + window.SB.money(s.price) + '</span>' +
-        '<a class="btn btn-cta btn-sm" href="' + href + '">اطلب الآن</a></div>' +
-      '</article>';
-  }
-
-  /* ---------------- صفحة الخدمات ---------------- */
   function pageServices() {
     var per = 24, offset = 0, total = 0, loading = false;
     var state = { q: qs('q'), plat: qs('plat') };
@@ -351,15 +358,15 @@
     if (sumBox) {
       var qty = Number(($('#oQty') || {}).value) || 1;
       sumBox.innerHTML = price
-        ? 'سعر الخدمة: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' + window.SB.money(price * qty) + '</b>' +
-          '<br><small style="font-weight:600">السعر النهائي يتأكد من فريق التنفيذ قبل البدء، وأي فرق بيتقالك قبل الشغل.</small>'
-        : '<small style="font-weight:600">اختار الخدمة من <a href="services.html">سوق الخدمات</a> والسعر هيظهر هنا تلقائيًا.</small>';
+        ? 'سعر المنتج: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' + window.SB.money(price * qty) + '</b>' +
+          '<br><small style="font-weight:600">السعر النهائي يتأكد معاك على التليفون قبل الشحن.</small>'
+        : '<small style="font-weight:600">اختار المنتج من <a href="products.html">المنتجات</a> والسعر هيظهر هنا تلقائيًا.</small>';
     }
     var qtyEl = $('#oQty');
     if (qtyEl) qtyEl.oninput = function () {
       if (!sumBox) return;
       var q = Number(qtyEl.value) || 1;
-      if (price) sumBox.innerHTML = 'سعر الخدمة: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' +
+      if (price) sumBox.innerHTML = 'سعر المنتج: <b>' + window.SB.money(price) + '</b> — الإجمالي التقريبي: <b>' +
         window.SB.money(price * q) + '</b>';
     };
 
@@ -382,7 +389,7 @@
       if (data.name.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
       if (!/^01[0-9]{9}$/.test(data.phone)) return (err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');
       if (!data.gov) return (err.textContent = 'اختار المحافظة');
-      if (!data.service) return (err.textContent = 'اكتب اسم الخدمة أو اختارها من سوق الخدمات');
+      if (!data.service) return (err.textContent = 'اكتب اسم المنتج أو اختاره من صفحة المنتجات');
 
       var btn = $('#oSubmit');
       btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
@@ -408,7 +415,7 @@
         box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>رقم الطلب: <span class="code-pill">' + esc(shown) + '</span><br>' +
           'هنتواصل معاك على <b>' + esc(data.phone) + '</b> خلال 24 ساعة لتأكيد الخدمة والسعر النهائي.<br>' +
           '<small style="font-weight:600">خلي رقم الطلب معاك للمتابعة.</small><br><br>' +
-          '<a class="btn btn-soft btn-sm" href="services.html">اطلب خدمة تانية</a> ' +
+          '<a class="btn btn-soft btn-sm" href="products.html">اطلب منتج تاني</a> ' +
           '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a>';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }).catch(function (e2) {
@@ -566,7 +573,6 @@
     renderChrome();
     var page = document.body.getAttribute('data-page');
     if (page === 'home') pageHome();
-    else if (page === 'services') pageServices();
     else if (page === 'products') pageProducts();
     else if (page === 'order') pageOrder();
     else if (page === 'marketer') pageMarketer();
