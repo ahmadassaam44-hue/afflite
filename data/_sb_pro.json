@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:17:44Z",
+ "at": "2026-12-11T18:21:15Z",
  "orders_cols": [
   "id",
   "user_email",
@@ -23,7 +23,10 @@
   "image_url",
   "market_price",
   "markup",
-  "commission"
+  "commission",
+  "status_reason",
+  "status_changed_at",
+  "status_changed_by"
  ],
  "reviews_cols": [
   "id",
@@ -52,6 +55,61 @@
   {
    "v": ""
   }
+ ],
+ "new_objs": [
+  {
+   "proname": "admin_add_category"
+  },
+  {
+   "proname": "admin_add_product"
+  },
+  {
+   "proname": "admin_orders"
+  },
+  {
+   "proname": "admin_product_requests"
+  },
+  {
+   "proname": "admin_reply_request"
+  },
+  {
+   "proname": "admin_save_shipping"
+  },
+  {
+   "proname": "admin_set_order_status"
+  },
+  {
+   "proname": "categories_all"
+  },
+  {
+   "proname": "my_calc"
+  },
+  {
+   "proname": "my_product_requests"
+  },
+  {
+   "proname": "request_product"
+  },
+  {
+   "proname": "save_calc"
+  }
+ ],
+ "categories_count": [
+  {
+   "c": 9
+  }
+ ],
+ "product_requests_ok": [
+  {
+   "c": 0
+  }
+ ],
+ "orders_status": [],
+ "calc_cols": [
+  "calc_comm",
+  "calc_deliv",
+  "calc_orders",
+  "calc_price"
  ],
  "products_cols": [
   "uid",
@@ -194,11 +252,6 @@
   ],
   [
    "reviews",
-   "public insert",
-   "INSERT"
-  ],
-  [
-   "reviews",
    "reviews_public_write",
    "INSERT"
   ],
@@ -206,6 +259,11 @@
    "reviews",
    "reviews_public_read",
    "SELECT"
+  ],
+  [
+   "reviews",
+   "public insert",
+   "INSERT"
   ],
   [
    "services",
