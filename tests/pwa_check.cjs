@@ -75,6 +75,33 @@ const BASE = 'https://egytvpro.ct.ws/';
     } catch (e) { out.probes[pth] = 'err:' + String(e).slice(0, 60); }
   }
 
+  /* الضغط على زرار التثبيت: لو البرومبت متاح ميفتحش ورقة الشرح */
+  out.click = await page.evaluate(() => {
+    const b = document.querySelector('#pwaInstall');
+    if (!b) return 'no-button';
+    b.click();
+    return { sheet_opened: !!document.querySelector('#pwaSheet.on') };
+  }).catch((e) => 'err:' + e.message);
+
+  /* نسخة /store/ كمان */
+  try {
+    const p2 = await browser.newPage();
+    await p2.evaluateOnNewDocument(() => {
+      window.__bip = 0;
+      window.addEventListener('beforeinstallprompt', () => { window.__bip = 1; });
+    });
+    await p2.goto(BASE + 'store/', { waitUntil: 'networkidle2', timeout: 90000 });
+    await new Promise((r) => setTimeout(r, 5000));
+    const c2 = await p2.createCDPSession();
+    await c2.send('Page.enable').catch(() => {});
+    out.store_path = {
+      bip: await p2.evaluate(() => window.__bip).catch(() => -1),
+      installability: await c2.send('Page.getInstallabilityErrors').catch((e) => 'err'),
+      manifest: await p2.evaluate(() => { const l = document.querySelector('link[rel=manifest]'); return l ? l.href : 'none'; })
+    };
+    await p2.close();
+  } catch (e) { out.store_path = 'err:' + String(e).slice(0, 120); }
+
   out.logs = logs.slice(0, 8);
   fs.writeFileSync('data/_pwa_check.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 4000));
