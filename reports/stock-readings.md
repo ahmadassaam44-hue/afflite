@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-10T14:48:08+00:00** · منتجات: **2,263** · اتصرف في القراءة دي: **7,696** قطعة
+> آخر قراءة: **2026-12-11T08:17:13+00:00** · منتجات: **2,267** · اتصرف في القراءة دي: **6,473** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-11T08:17:13+00:00 | 2,267 | 6,473 | 7,910 | 1,391,962 |
 | 2026-12-10T14:48:08+00:00 | 2,263 | 7,696 | 4,389 | 1,389,804 |
 | 2026-12-09T23:41:07+00:00 | 2,262 | 18,225 | 11,296 | 1,390,027 |
 | 2026-12-09T02:07:12+00:00 | 2,266 | 7,291 | 9,656 | 1,398,426 |
@@ -14,23 +15,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 516 |
-| Vendoor | 5221 | 357 |
-| Safqa | 6b10394e7dfcc4203aab38a9 | 288 |
-| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 203 |
-| Vendoor | 6174 | 160 |
-| Vendoor | 6280 | 158 |
-| Shopmart | 11d7591f-5446-411e-904c-0477d82c7fe5 | 148 |
-| Time Hand | oversized-half-zip-sweatshirt-uni-sex-tyh4Ss | 126 |
-| Shopmart | 20a55fe1-9465-40ea-8335-62b148635312 | 117 |
-| Shopmart | dcc1ba7d-e1f5-4bfe-b24d-c20870bda175 | 103 |
-| Safqa | 66d2071a96739cf4e4be600f | 86 |
-| Vendoor | 6232 | 86 |
-| Vendoor | 6177 | 84 |
-| Safqa | 691f054c635aba1b6b9e952e | 81 |
-| Time Hand | soyt-shyrt-m10-Ydmcf7 | 81 |
-| Safqa | 68a8e1ea189d18298d0e571f | 79 |
-| Safqa | 69c1db9dcc2eaa4914727bbd | 78 |
-| Shopmart | c0426b4e-a464-4784-b709-c33a5dc38062 | 78 |
-| Safqa | 673a81b81548cec72da55125 | 76 |
-| Shopmart | f5bfbfbd-5129-4883-8bd7-66ee58db36b9 | 74 |
+| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 274 |
+| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 240 |
+| Vendoor | 6375 | 158 |
+| Vendoor | 6386 | 157 |
+| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 132 |
+| Shopmart | 2040eda4-fccd-45e4-a1f7-27e25e73cfb4 | 113 |
+| Vendoor | 6117 | 101 |
+| Shopmart | ca62e84b-f072-4054-b2ec-a4bc36f676e4 | 101 |
+| Safqa | 69eca6f7d84fc7e3c9c80ea4 | 96 |
+| Safqa | 6b100cfb7dfcc4203a828e48 | 95 |
+| Safqa | 688e725bb4f2089d481185f8 | 88 |
+| Shopmart | 67259348-a048-40c7-be30-a61c78845b29 | 81 |
+| Vendoor | 6139 | 75 |
+| Shopmart | f5ddbfa4-bddc-4907-9636-9f5188d4403d | 73 |
+| Shopmart | 21935a5f-3e0f-49df-b19c-fa0d39b789a0 | 69 |
+| Shopmart | 2c9c1f7a-9313-4670-9dab-9a70fbc3d599 | 64 |
+| Time Hand | soyt-shyrt-aokland-DcpHNY | 61 |
+| Shopmart | 065f740c-7c45-470e-8c3d-c65de3e6cc21 | 60 |
+| Shopmart | c59f52de-7138-46ab-8201-cd3ebef18d76 | 59 |
+| Shopmart | aab1dbd7-1100-4d9b-9103-b4f69ab01300 | 58 |
