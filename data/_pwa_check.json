@@ -1,0 +1,74 @@
+{
+ "at": "2026-12-11T22:17:12.903Z",
+ "base": "https://egytvpro.ct.ws/",
+ "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
+ "beforeinstallprompt": 0,
+ "sw": {
+  "ready": "ready",
+  "controller": true,
+  "count": 1,
+  "scope": [
+   "https://egytvpro.ct.ws/"
+  ],
+  "active": [
+   true
+  ],
+  "script": [
+   "https://egytvpro.ct.ws/sw.js"
+  ]
+ },
+ "manifestLink": "https://egytvpro.ct.ws/manifest.webmanifest",
+ "installability": {
+  "installabilityErrors": [
+   {
+    "errorId": "manifest-parsing-or-network-error",
+    "errorArguments": []
+   },
+   {
+    "errorId": "start-url-not-valid",
+    "errorArguments": []
+   },
+   {
+    "errorId": "manifest-missing-name-or-short-name",
+    "errorArguments": []
+   },
+   {
+    "errorId": "manifest-display-not-supported",
+    "errorArguments": []
+   },
+   {
+    "errorId": "manifest-missing-suitable-icon",
+    "errorArguments": [
+     {
+      "name": "minimum-icon-size-in-pixels",
+      "value": "144"
+     }
+    ]
+   },
+   {
+    "errorId": "no-acceptable-icon",
+    "errorArguments": [
+     {
+      "name": "minimum-icon-size-in-pixels",
+      "value": "144"
+     }
+    ]
+   }
+  ]
+ },
+ "appManifest": {
+  "url": "https://egytvpro.ct.ws/manifest.webmanifest",
+  "errors": [
+   {
+    "message": "Line: 1, column: 1, Syntax error.",
+    "critical": 1,
+    "line": 1,
+    "column": 1
+   }
+  ],
+  "hasParsed": true
+ },
+ "logs": [
+  "console: Manifest: Line: 1, column: 1, Syntax error."
+ ]
+}
