@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:08:55.243Z",
+ "at": "2026-12-11T15:12:15.528Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -41,8 +41,8 @@
  },
  "/category.html": {
   "title": "الأقسام",
-  "count": "",
-  "tiles": 0,
+  "count": "١٥٩ منتج في ١٠ قسم — اختار قسم تعرض منتجاته",
+  "tiles": 10,
   "cards": 0
  },
  "/category.html?c=home": {
@@ -52,6 +52,9 @@
   "cards": 57
  },
  "register_page": {
-  "error": "TypeError: Failed to parse URL from /register.html"
+  "govs": 28,
+  "city_before": 1,
+  "has_wa": true,
+  "city_after_cairo": 28
  }
 }
