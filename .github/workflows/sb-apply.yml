@@ -1,0 +1,89 @@
+name: تطبيق إضافات Supabase
+
+# بيطبّق supabase/migrations/20261211_live_additions.sql على السكيما الحقيقية
+# (إضافات فقط — مفيش حذف لأي بيانات موجودة) وبعدها يملأ الخدمات.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-apply.yml'
+      - 'supabase/migrations/20261211_live_additions.sql'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-apply')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: التنفيذ
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+
+          REF = 'hbhuxhphlpgwqynstytw'
+          TOKEN = (os.environ.get('SB_TOKEN') or '').strip()
+          API = 'https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'steps': []}
+
+          def q(sql, label):
+              req = urllib.request.Request(API, data=json.dumps({'query': sql}).encode(),
+                  headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'},
+                  method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=240) as r:
+                      rows = json.loads(r.read().decode())
+                      out['steps'].append({'step': label, 'ok': True})
+                      print('%-22s OK %s' % (label, str(rows)[:200]))
+                      return rows
+              except urllib.error.HTTPError as e:
+                  msg = e.read().decode()[:400]
+                  out['steps'].append({'step': label, 'ok': False, 'error': msg})
+                  print('%-22s FAIL %s' % (label, msg[:300]))
+                  return None
+              except Exception as e:
+                  out['steps'].append({'step': label, 'ok': False, 'error': str(e)[:200]})
+                  print('%-22s ERR %s' % (label, str(e)[:150]))
+                  return None
+
+          if not TOKEN:
+              out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود في الأسرار'
+              print(out['error'])
+          else:
+              q(open('supabase/migrations/20261211_live_additions.sql', encoding='utf-8').read(), 'migration')
+              q(open('supabase/seed_services.sql', encoding='utf-8').read(), 'seed_services')
+              out['counts'] = {
+                  'products': q('select count(*)::int as n from public.products;', 'n_products'),
+                  'services': q('select count(*)::int as n from public.services;', 'n_services'),
+                  'orders': q('select count(*)::int as n from public.orders;', 'n_orders'),
+                  'marketers': q('select count(*)::int as n from public.marketers;', 'n_marketers'),
+                  'profiles': q('select count(*)::int as n from public.profiles;', 'n_profiles'),
+                  'shipping': q('select count(*)::int as n from public.shipping;', 'n_shipping'),
+              }
+              out['policies'] = q("select tablename, policyname from pg_policies where schemaname='public' order by tablename;", 'policies')
+              out['orders_columns'] = q("select column_name, data_type, is_nullable from information_schema.columns where table_schema='public' and table_name='orders' order by ordinal_position;", 'orders_columns')
+
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/_sb_apply.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+
+      - name: حفظ التقرير
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_sb_apply.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "تقرير تطبيق إضافات Supabase [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
