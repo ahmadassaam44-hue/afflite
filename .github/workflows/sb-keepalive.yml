@@ -1,0 +1,55 @@
+name: إبقاء مشروع Supabase صاحي
+
+# مشاريع Supabase المجانية بتتوقف (pause) بعد أسبوع من غير أي نشاط.
+# الوركفلو ده بيعمل طلب قراءة بسيط كل يومين عشان المشروع يفضل شغال.
+# بيستخدم المفتاح العام (anon) الموجود في الكود — مش محتاج أي سر.
+on:
+  schedule:
+    - cron: '0 6 */2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: قراءة بسيطة من قاعدة البيانات
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error
+          KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhiaHV4aHBobHBnd3F5bnN0eXR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4OTA3NTAsImV4cCI6MjA5MjQ2Njc1MH0.THAVZoJvoZYAqDUFCk3JCuRXq2-gPa0gvtRbzrZHkqg'
+          URL = 'https://hbhuxhphlpgwqynstytw.supabase.co/rest/v1/products?select=uid&limit=1'
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          req = urllib.request.Request(URL, headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  out['status'] = r.status
+                  print('ok', r.status)
+          except urllib.error.HTTPError as e:
+              out['status'] = e.code
+              out['error'] = e.read().decode()[:200]
+              print('HTTP', e.code, out['error'])
+          except Exception as e:
+              out['status'] = 0
+              out['error'] = str(e)[:200]
+              print('فشل:', out['error'])
+          json.dump(out, open('data/_sb_keepalive.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+
+      - name: حفظ النتيجة
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_sb_keepalive.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نبضة Supabase [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
