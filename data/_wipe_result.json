@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-11T02:16:45Z",
+ "keep_user": "7d919272-bb3d-460f-9643-0377853d4025",
+ "deleted": {
+  "app_docs": 11,
+  "orders": 0,
+  "reviews": 0,
+  "product_views": 1,
+  "tickets": 0,
+  "site_users": 0,
+  "site_news": 0,
+  "site_stats": 1,
+  "homepage_slides": 0,
+  "marketers": 0,
+  "notifications": 0,
+  "payouts": 0,
+  "profiles": 0,
+  "auth.users": 32
+ },
+ "after_counts": {
+  "app_docs": 0,
+  "commissions": 0,
+  "homepage_slides": 0,
+  "marketers": 0,
+  "notifications": 0,
+  "orders": 0,
+  "payouts": 0,
+  "platforms": 7,
+  "product_views": 0,
+  "products": 159,
+  "profiles": 1,
+  "reviews": 0,
+  "services": 1027,
+  "shipping": 1,
+  "site_news": 0,
+  "site_stats": 0,
+  "site_users": 0,
+  "tickets": 0
+ },
+ "backup": "backup/db-before-wipe.json.gz"
+}
