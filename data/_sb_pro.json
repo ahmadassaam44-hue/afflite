@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:26:32Z",
+ "at": "2026-12-11T17:10:18Z",
  "orders_cols": [
   "id",
   "user_email",
@@ -21,7 +21,9 @@
   "note",
   "updated_at",
   "image_url",
-  "market_price"
+  "market_price",
+  "markup",
+  "commission"
  ],
  "reviews_cols": [
   "id",
@@ -34,6 +36,22 @@
   "body",
   "author",
   "photos"
+ ],
+ "ai_funcs": [
+  "admin_save_ai",
+  "admin_save_vision",
+  "admin_set_bundle",
+  "ai_chat",
+  "ai_http",
+  "ai_status",
+  "ai_vision",
+  "claim_admin",
+  "team_stats"
+ ],
+ "ai_vision_nokey": [
+  {
+   "v": ""
+  }
  ],
  "products_cols": [
   "uid",
