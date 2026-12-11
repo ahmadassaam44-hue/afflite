@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-11T14:53:04Z",
+ "picked": [
+  {
+   "uid": "angazny#2349",
+   "stock_num": "138"
+  }
+ ],
+ "before": "138",
+ "after_insert": [
+  {
+   "stock_num": "136"
+  }
+ ],
+ "after_delivered": [
+  {
+   "stock_num": "136"
+  }
+ ],
+ "after_return": [
+  {
+   "stock_num": "138"
+  }
+ ],
+ "after_cleanup": [
+  {
+   "stock_num": "138"
+  }
+ ],
+ "orders_left": [
+  {
+   "c": 0
+  }
+ ]
+}
