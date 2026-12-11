@@ -1,10 +1,10 @@
 {
- "at": "2026-12-11T15:45:40.747Z",
+ "at": "2026-12-11T16:02:36.323Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
  "cookie_len": 39,
- "page_bytes": 5104,
+ "page_bytes": 4300,
  "page_title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "rendered": {
   "sections": [
@@ -28,8 +28,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261217a",
-  "assets/store.js?v=20261217a"
+  "assets/sb.js?v=20261218a",
+  "assets/store.js?v=20261218a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -108,16 +108,6 @@
    "doc": 0,
    "links": 0
   },
-  "/marketer.html": {
-   "head": 1,
-   "crumb": "الرئيسية‹لوحة المسوّق",
-   "title": "لوحة المسوّق — …",
-   "h1": 1,
-   "foot": true,
-   "nav": 5,
-   "doc": 0,
-   "links": 0
-  },
   "/returns.html": {
    "head": 1,
    "crumb": "الرئيسية‹الاستبدال والاسترجاع",
@@ -158,6 +148,23 @@
    "doc": 1,
    "links": 4
   }
+ },
+ "marketer_dash": {
+  "sidebar": 1,
+  "tabs": [
+   "نظرة عامة",
+   "طلباتي",
+   "المحفظة والعمولات",
+   "حاسبة الأرباح",
+   "رابط الإحالة",
+   "الكتالوج والعمولات",
+   "الإشعارات",
+   "بياناتي",
+   "الدعم"
+  ],
+  "panes": 9,
+  "has_store_header": false,
+  "css_loaded": true
  },
  "order_form": {
   "name": "",
