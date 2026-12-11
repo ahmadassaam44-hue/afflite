@@ -706,19 +706,16 @@
 
   /* ---------------- دخول ---------------- */
   function pageLogin() {
-    var mode = (location.hash === '#signup' || qs('mode') === 'signup') ? 'signup' : 'in';
+    var f = $('#formIn');
+    if (!f) return;
     var next = qs('next') || 'marketer.html';
-
-    function paint() {
-      if ($('#formIn')) $('#formIn').hidden = mode !== 'in';
-      if ($('#formUp')) $('#formUp').hidden = mode !== 'signup';
-      if ($('#formReset')) $('#formReset').hidden = mode !== 'reset';
-      $$('.tabs2 button').forEach(function (b) { b.classList.toggle('active', b.dataset.m === mode); });
-    }
-    $$('.tabs2 button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; paint(); }; });
-    paint();
-
-    $('#formIn').onsubmit = function (e) {
+    var tg = $('#pwdToggle');
+    if (tg) tg.onclick = function () {
+      var i = $('#inPass');
+      i.type = i.type === 'password' ? 'text' : 'password';
+      tg.textContent = i.type === 'password' ? '👁 إظهار' : '🙈 إخفاء';
+    };
+    f.onsubmit = function (e) {
       e.preventDefault();
       var err = $('#inErr'); err.textContent = '';
       var btn = $('#inBtn'); btn.disabled = true; btn.textContent = 'بندخل…';
@@ -726,37 +723,62 @@
         .then(function () { location.href = next; })
         .catch(function (x) { btn.disabled = false; btn.textContent = 'دخول'; err.textContent = x.message; });
     };
+  }
 
-    $('#formUp').onsubmit = function (e) {
+  /* نسيت كلمة السر — خطوة 1: بعت الكود */
+  function pageForgot() {
+    var f = $('#formForgot');
+    if (!f) return;
+    f.onsubmit = function (e) {
       e.preventDefault();
-      var err = $('#upErr'); err.textContent = '';
-      var nm = $('#upName').value.trim(), mail = $('#upMail').value.trim(), ph = $('#upPhone').value.trim();
-      var pw = $('#upPass').value;
-      if (nm.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (err.textContent = 'الإيميل مش صحيح');
-      if (pw.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
-      var btn = $('#upBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
-      window.SB.signUp(mail, pw, nm, ph)
-        .then(function () {
-          if (window.SB.user()) { location.href = next; return; }
-          $('#formUp').innerHTML = '<div class="ok-box">تم إنشاء الحساب ✅<br>راجع بريدك وفعّل الحساب، وبعدها ادخل من تاب «دخول».</div>';
-        })
-        .catch(function (x) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; err.textContent = x.message; });
-    };
-    var rf = $('#formReset');
-    if (rf) rf.onsubmit = function (e) {
-      e.preventDefault();
-      var msg = $('#resetMsg'); msg.className = 'err-line'; msg.textContent = '';
-      var mail = $('#resetMail').value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (msg.textContent = 'اكتب إيميل صحيح');
-      var btn = $('#resetBtn'); btn.disabled = true; btn.textContent = 'بنبعت اللينك…';
+      var err = $('#fgErr'); err.textContent = '';
+      var mail = $('#fgMail').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (err.textContent = 'اكتب إيميل صحيح');
+      var btn = $('#fgBtn'); btn.disabled = true; btn.textContent = 'بنبعت…';
       window.SB.resetPassword(mail).then(function () {
-        msg.className = 'ok-box';
-        msg.innerHTML = 'بعتنالك لينك تغيير كلمة السر على <b>' + mail + '</b><br>افتح بريدك واضغط اللينك (بص في الـSpam كمان) — اللينك صالح ساعة واحدة.';
+        f.hidden = true;
+        var d = $('#fgDone');
+        d.hidden = false;
+        d.className = 'ok-box';
+        d.innerHTML = 'بعتنالك كود من 6 أرقام على <b dir="ltr">' + esc(mail) + '</b><br>' +
+          'بص في البريد (وشوف الـSpam). <a href="reset.html?e=' + encodeURIComponent(encId(mail)) + '">اكتب الكود هنا ›</a>';
       }).catch(function (x) {
-        btn.disabled = false; btn.textContent = 'ابعت لينك الاستعادة';
-        msg.className = 'err-line'; msg.textContent = x.message;
+        btn.disabled = false; btn.textContent = 'ابعت الكود'; err.textContent = x.message;
       });
+    };
+  }
+
+  /* نسيت كلمة السر — خطوة 2: الكود + كلمة السر الجديدة */
+  function pageReset() {
+    var f = $('#formReset');
+    if (!f) return;
+    var mail = decId(qs('e') || '');
+    if (!mail) {
+      $('#rsWho').innerHTML = 'مفيش طلب استعادة — <a href="forgot.html">اطلب كود جديد</a>.';
+      f.hidden = true;
+      return;
+    }
+    $('#rsWho').innerHTML = 'بعتنالك كود على <b dir="ltr">' + esc(mail) + '</b> — اكتبه واختار كلمة السر الجديدة (الكود صالح ساعة).';
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var err = $('#rsErr'); err.textContent = '';
+      var code = ($('#rsCode').value || '').replace(/\D/g, '');
+      var p1 = $('#rsPass').value, p2 = $('#rsPass2').value;
+      if (code.length !== 6) return (err.textContent = 'اكتب الكود المكوّن من 6 أرقام');
+      if (p1.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
+      if (p1 !== p2) return (err.textContent = 'الكلمتين مش متطابقتين');
+      var btn = $('#rsBtn'); btn.disabled = true; btn.textContent = 'بنحفظ…';
+      window.SB.verifyRecovery(mail, code)
+        .then(function () { return window.SB.updatePassword(p1); })
+        .then(function () {
+          f.hidden = true;
+          var d = $('#rsDone');
+          d.hidden = false; d.className = 'ok-box';
+          d.innerHTML = 'تم تغيير كلمة السر ✅<br><a href="login.html">ادخل بكلمة السر الجديدة ›</a>';
+        })
+        .catch(function (x) {
+          btn.disabled = false; btn.textContent = 'احفظ كلمة السر'; err.textContent = x.message;
+        });
     };
   }
 
@@ -793,6 +815,8 @@
     else if (page === 'order') pageOrder();
     else if (page === 'marketer') pageMarketer();
     else if (page === 'login') pageLogin();
+    else if (page === 'forgot') pageForgot();
+    else if (page === 'reset') pageReset();
     else if (page === 'product') pageProduct();
     else if (page === 'register') pageRegister();
   });

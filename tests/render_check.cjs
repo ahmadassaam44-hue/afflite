@@ -89,9 +89,18 @@ async function open(file, query) {
 
   const lg = await open('store/login.html');
   out.login = {
-    tabs: [...lg.querySelectorAll('.tabs2 button')].map((b) => b.textContent.trim()),
-    reset_form: !!lg.querySelector('#formReset'),
-    mail: !!lg.querySelector('#inMail')
+    mail: !!lg.querySelector('#inMail'),
+    forgot_link: !!lg.querySelector('a[href="forgot.html"]'),
+    register_link: !!lg.querySelector('a[href="register.html"]'),
+    tabs: lg.querySelectorAll('.tabs2').length
+  };
+  const fg = await open('store/forgot.html');
+  out.forgot = { mail: !!fg.querySelector('#fgMail'), btn: !!fg.querySelector('#fgBtn') };
+  const rs = await open('store/reset.html', '?e=' + Buffer.from('test@mail.com').toString('base64url'));
+  out.reset = {
+    code: !!rs.querySelector('#rsCode'),
+    pass: !!rs.querySelector('#rsPass'),
+    who: (rs.querySelector('#rsWho') || {}).textContent
   };
 
   const rg = await open('store/register.html');

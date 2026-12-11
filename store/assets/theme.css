@@ -317,3 +317,11 @@ body > .topbar{max-width:none; background:linear-gradient(90deg,#5b4bff,#8b5cf6 
   .topbar{justify-content:center; text-align:center}
   .topbar .tb-links{width:100%; justify-content:center}
 }
+
+/* ---------- صفحات الحساب (منفصلة) ---------- */
+.auth-links{text-align:center; margin:.9rem 0 0; font-size:.9rem; font-weight:800; color:var(--muted)}
+.auth-links a{color:var(--brand); text-decoration:none}
+.auth-links a:hover{text-decoration:underline}
+.auth-logo .logo-mark{background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff}
+.remember input{accent-color:var(--brand)}
+#rsCode{letter-spacing:8px; font-family:var(--font-head); font-size:1.2rem}

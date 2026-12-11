@@ -267,8 +267,50 @@
     }).catch(function () { return []; });
   }
 
+  /* استعادة كلمة السر بالكود (نفس نظام الموقع القديم) */
   function resetPassword(email) {
     return authCall('recover', { email: email });
+  }
+
+  function verifyRecovery(email, token) {
+    return fetch(CONFIG.url + '/auth/v1/verify', {
+      method: 'POST',
+      headers: { apikey: CONFIG.anon, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'recovery', email: email, token: token })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null;
+        try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+        if (!r.ok) {
+          var m = (d && (d.error_description || d.msg || d.message)) || ('HTTP ' + r.status);
+          if (/expired|invalid/i.test(m)) m = 'الكود غلط أو انتهت صلاحيته — اطلب كود جديد واكتب آخر كود وصلك';
+          throw new Error(m);
+        }
+        if (d && d.access_token) setSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
+        return d;
+      });
+    });
+  }
+
+  function updatePassword(pass) {
+    var s = getSession();
+    if (!s || !s.access_token) return Promise.reject(new Error('مفيش جلسة استعادة — ابدأ من صفحة نسيت كلمة السر'));
+    return fetch(CONFIG.url + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: CONFIG.anon, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pass })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null;
+        try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+        if (!r.ok) {
+          var m = (d && (d.error_description || d.msg || d.message)) || ('HTTP ' + r.status);
+          if (/weak|characters/i.test(m)) m = 'كلمة السر ضعيفة — 6 حروف على الأقل';
+          throw new Error(m);
+        }
+        return d;
+      });
+    });
   }
 
   /* ---------------- البروفايل (صف المسوّق القديم) ---------------- */
@@ -514,6 +556,8 @@
     allProducts: allProducts,
     relatedProducts: relatedProducts,
     resetPassword: resetPassword,
+    verifyRecovery: verifyRecovery,
+    updatePassword: updatePassword,
     countProducts: countProducts,
     productPlats: productPlats,
     platName: platName,
