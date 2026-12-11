@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:42:20.033Z",
+ "at": "2026-12-11T16:55:44.753Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -38,8 +38,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261219a",
-  "assets/store.js?v=20261219a"
+  "assets/sb.js?v=20261220a",
+  "assets/store.js?v=20261220a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -53,15 +53,19 @@
   "supplier_price_removed": true
  },
  "/category.html": {
+  "tiles_hidden": false,
+  "other_cat": false,
   "title": "الأقسام",
-  "count": "١٥٩ منتج في ١٠ قسم — اختار قسم تعرض منتجاته",
-  "tiles": 10,
+  "count": "١٥٩ منتج في ٩ قسم — اختار قسم تعرض منتجاته",
+  "tiles": 9,
   "cards": 0
  },
  "/category.html?c=home": {
+  "tiles_hidden": true,
+  "other_cat": false,
   "title": "المنزل والمطبخ",
   "count": "بنعرض ٥٧ منتج في القسم",
-  "tiles": 10,
+  "tiles": 0,
   "cards": 57
  },
  "register_page": {
