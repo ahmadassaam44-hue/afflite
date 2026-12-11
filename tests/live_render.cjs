@@ -253,6 +253,15 @@ class CookieLoader extends ResourceLoader {
     const sw = await test('sw.js');
     rows.sw = { status: sw.status, ctype: sw.ctype, bytes: sw.bytes,
       is_js: /addEventListener\('install'/.test(sw.body.toString('utf8')) };
+    const js = await fetch(BASE + '/assets/store.js', { headers: { 'User-Agent': UA, Cookie: cookie } });
+    const jst = await js.text();
+    rows.store_js = {
+      status: js.status,
+      ctype: js.headers.get('content-type'),
+      early_prompt: /window\.addEventListener\('beforeinstallprompt'/.test(jst),
+      direct_prompt: /function doInstall/.test(jst),
+      sw_register: /serviceWorker\.register\('sw\.js'\)/.test(jst)
+    };
     const ico = await test('assets/icons/icon-192.png');
     rows.icon192 = { status: ico.status, ctype: ico.ctype, png: ico.body.slice(1, 4).toString() === 'PNG' };
     const ico512 = await test('assets/icons/icon-512.png');
