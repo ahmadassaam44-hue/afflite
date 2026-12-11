@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:17:44Z",
+ "at": "2026-12-11T18:25:49Z",
  "uploaded": 70,
  "failed": [],
  "removed_stale": [],
@@ -45,8 +45,8 @@
    "remote": 1184
   },
   "assets/store.js": {
-   "local": 73173,
-   "remote": 73173
+   "local": 73166,
+   "remote": 73166
   },
   "assets/store.css": {
    "local": 17289,
