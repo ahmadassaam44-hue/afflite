@@ -96,6 +96,13 @@ async function open(file, query, wait, seed) {
     cats: home.d.querySelectorAll('#homeCats .cat-tile').length,
     errs: home.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
   };
+  const pwaBtn = home.d.querySelector('#pwaInstall');
+  let pwaSheetShown = false;
+  if (pwaBtn) {
+    pwaBtn.click();
+    pwaSheetShown = !!home.d.querySelector('#pwaSheet.on');
+  }
+  out.pwa_click = { clicked: !!pwaBtn, sheet: pwaSheetShown, errs: home.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3) };
   out.pwa = {
     manifest: !!home.d.querySelector('link[rel="manifest"]'),
     theme: (home.d.querySelector('meta[name="theme-color"]') || {}).content,

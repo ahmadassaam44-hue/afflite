@@ -1428,6 +1428,24 @@
     });
   }
 
+  /* الضغط على الزرار: برومبت التثبيت الحقيقي فورًا لو متاح */
+  function doInstall() {
+    if (installEvt) {
+      var ev = installEvt;
+      try {
+        ev.prompt();
+        if (ev.userChoice && ev.userChoice.then) {
+          ev.userChoice.then(function (c) {
+            if (c && c.outcome === 'accepted') toast2('بنجهّز التطبيق… ✅');
+            installEvt = null;
+          }).catch(function () {});
+        }
+      } catch (e) { iosSheet(); }
+      return;
+    }
+    iosSheet();
+  }
+
   function initPWA() {
     if (isStandalone()) return;
 
