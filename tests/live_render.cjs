@@ -1,4 +1,4 @@
-/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 11 */
+/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 12 */
 const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
 const fs = require('fs');
 
@@ -216,7 +216,11 @@ class CookieLoader extends ResourceLoader {
       catalog_cards: dd.querySelectorAll('#catList .mcat').length,
       catalog_kpis: dd.querySelectorAll('#pane-catalog .kpi').length,
       pv_modal: !!dd.querySelector('#prodView') && !!dd.querySelector('#prodViewBody'),
-      catalog_btn_copy: !!dd.querySelector('#catList [data-copy]')
+      catalog_btn_copy: !!dd.querySelector('#catList [data-copy]'),
+      prod_strip: !!dd.querySelector('#ofProd'),
+      nav_count: !!dd.querySelector('#navCatalog'),
+      tab_label: ((dd.querySelector('.ds-tab[data-tab="catalog"] span:last-child') || {}).textContent || ''),
+      mkcss_styled: getComputedStyle(dd.querySelector('#catList') || dd.body).display
     };
     domM.window.close();
   } catch (e) { out.marketer_dash = { error: String(e).slice(0, 140) }; }
