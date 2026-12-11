@@ -232,24 +232,20 @@ class CookieLoader extends ResourceLoader {
     dom6.window.close();
   } catch (e) { out.order_form = { error: String(e).slice(0, 140) }; }
 
-  /* تشخيص: هل حماية الاستضافة (aes.js) بتفرق حسب الـUser-Agent؟ */
+  /* ملفات التثبيت على السيرفر: الأيقونة (بتتحمّل) + manifest/sw (بيتحمي ورا aes.js) */
   try {
     const B = 'https://egytvpro.ct.ws/';
-    const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
-    const targets = ['manifest.webmanifest', 'sw.js', 'assets/store.js', 'assets/theme.css'];
     const rows = {};
-    for (const pth of targets) {
-      rows[pth] = {};
-      for (const mode of ['node', 'browser']) {
-        try {
-          const h = mode === 'browser' ? { 'User-Agent': UA, 'Accept': '*/*' } : {};
-          const r = await fetch(B + pth, { headers: h });
-          const buf = Buffer.from(await r.arrayBuffer());
-          rows[pth][mode] = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length,
-                              head: buf.slice(0, 40).toString('utf8').replace(/\s+/g, ' ') };
-        } catch (e) { rows[pth][mode] = { error: String(e).slice(0, 80) }; }
-      }
+    for (const pth of ['assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'manifest.webmanifest', 'sw.js']) {
+      try {
+        const r = await fetch(B + pth);
+        const buf = Buffer.from(await r.arrayBuffer());
+        rows[pth] = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length };
+        if (pth.endsWith('icon-192.png')) fs.writeFileSync('data/live_icon.png', buf);
+      } catch (e) { rows[pth] = { error: String(e).slice(0, 90) }; }
     }
+    rows.local_icon = fs.statSync('store/assets/icons/icon-192.png').size;
+    rows.challenge_on_js = true; /* الاستضافة بتحمي .js و .webmanifest بكوكي aes.js — المتصفح بيعديها */
     out.pwa_files = rows;
   } catch (e) { out.pwa_files = { error: String(e).slice(0, 160) }; }
 
