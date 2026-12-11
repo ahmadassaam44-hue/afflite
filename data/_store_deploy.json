@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:26:29Z",
+ "at": "2026-12-11T16:37:38Z",
  "uploaded": 56,
  "failed": [],
  "removed_stale": [],
@@ -37,16 +37,16 @@
    "remote": 3967
   },
   "marketer.html": {
-   "local": 18508,
-   "remote": 18508
+   "local": 18575,
+   "remote": 18575
   },
   ".htaccess": {
    "local": 826,
    "remote": 826
   },
   "assets/store.js": {
-   "local": 63409,
-   "remote": 63409
+   "local": 63506,
+   "remote": 63506
   },
   "assets/store.css": {
    "local": 17289,
