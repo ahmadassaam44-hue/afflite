@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:28:01.226Z",
+ "at": "2026-12-11T17:31:26.877Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -225,24 +225,61 @@
   "title": "اطلب منتج"
  },
  "pwa_files": {
-  "cookie": "",
   "manifest.webmanifest": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 861,
-   "parse": "fail"
+   "node": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 861,
+    "head": "<html><body><script type=\"text/javascrip"
+   },
+   "browser": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 861,
+    "head": "<html><body><script type=\"text/javascrip"
+   }
   },
   "sw.js": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 846,
-   "is_js": false
+   "node": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 846,
+    "head": "<html><body><script type=\"text/javascrip"
+   },
+   "browser": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 846,
+    "head": "<html><body><script type=\"text/javascrip"
+   }
   },
-  "assets/icons/icon-192.png": {
-   "status": 200,
-   "ctype": "image/png",
-   "bytes": 5467,
-   "png": true
+  "assets/store.js": {
+   "node": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 856,
+    "head": "<html><body><script type=\"text/javascrip"
+   },
+   "browser": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 856,
+    "head": "<html><body><script type=\"text/javascrip"
+   }
+  },
+  "assets/theme.css": {
+   "node": {
+    "status": 200,
+    "ctype": "text/css",
+    "bytes": 32778,
+    "head": "/* ====================================="
+   },
+   "browser": {
+    "status": 200,
+    "ctype": "text/css",
+    "bytes": 32778,
+    "head": "/* ====================================="
+   }
   }
  }
 }
