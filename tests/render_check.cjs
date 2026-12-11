@@ -62,6 +62,14 @@ async function open(file, query) {
     };
   }
 
+  if (out.product && out.product.main_img) {
+    try {
+      const r = await fetch(out.product.main_img, { method: 'GET', headers: { 'User-Agent': 'Mozilla/5.0' } });
+      out.product.img_status = r.status;
+      out.product.img_host = new URL(out.product.main_img).host;
+    } catch (e) { out.product.img_status = 'ERR ' + String(e).slice(0, 60); }
+  }
+
   const lg = await open('store/login.html');
   out.login = {
     tabs: [...lg.querySelectorAll('.tabs2 button')].map((b) => b.textContent.trim()),
