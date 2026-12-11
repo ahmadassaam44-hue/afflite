@@ -1,0 +1,116 @@
+name: تخزين الموقع القديم + نشر المتجر الجديد على الجذر
+
+# 1) ينقل كل ملفات الموقع القديم من الجذر إلى مجلد _old-site/ (مش بيمسح — قابل للرجوع)
+# 2) يرفع ملفات المتجر الجديد (store/) إلى الجذر نفسه
+# 3) يتحقق من الأحجام
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/store-root.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  root:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'store-root')
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: نقل القديم + رفع الجديد
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, posixpath, json, time
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          HOST=os.environ['FTP_HOST']; USER=os.environ['FTP_USER']; PW=os.environ['FTP_PASS']
+          ftp=ftplib.FTP(HOST,timeout=240); ftp.login(USER,PW)
+          root='/egytvpro.ct.ws/htdocs'; old=root+'/_old-site'
+          def mkd(p):
+              try: ftp.cwd(p); ftp.cwd(root)
+              except Exception:
+                  try: ftp.mkd(p)
+                  except Exception as e: print('mkd فشل',p,str(e)[:80])
+          mkd(old)
+          entries=[]
+          ftp.cwd(root)
+          try:
+              ftp.retrlines('MLSD', lambda l: entries.append(l))
+              parsed=[]
+              for e in entries:
+                  meta,_,nm=e.partition(' ')
+                  typ='dir' if 'type=dir' in meta else 'file'
+                  parsed.append((nm.strip(),typ))
+          except Exception:
+              lines=[]
+              ftp.retrlines('LIST', lambda l: lines.append(l))
+              parsed=[(' '.join(l.split()[8:]), 'dir' if l.startswith('d') else 'file') for l in lines if len(l.split())>=9]
+          moved=[]; kept=[]; failed=[]
+          for name,typ in parsed:
+              if name in ('.','..','_old-site'): continue
+              if name=='store':
+                  kept.append('store'); continue
+              try:
+                  ftp.rename(posixpath.join(root,name), posixpath.join(old,name))
+                  moved.append(name)
+              except Exception as e:
+                  failed.append([name,str(e)[:80]])
+          res['moved_to_old']=len(moved); res['old_files']=moved
+          res['failed_move']=failed; res['kept']=kept
+
+          # رفع المتجر على الجذر
+          sent=[]; up_failed=[]
+          def ensure(p):
+              cur=''
+              for part in p.strip('/').split('/'):
+                  cur+='/'+part
+                  try: ftp.cwd(cur)
+                  except Exception:
+                      try: ftp.mkd(cur)
+                      except Exception: pass
+                      try: ftp.cwd(cur)
+                      except Exception: pass
+          for dirpath,_d,files in os.walk('store'):
+              for f in sorted(files):
+                  if f.startswith('.'): continue
+                  local=os.path.join(dirpath,f)
+                  rel=os.path.relpath(local,'store').replace(os.sep,'/')
+                  target=posixpath.join(root,rel)
+                  ensure(posixpath.dirname(target))
+                  try:
+                      with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
+                      sent.append(rel)
+                  except Exception as e:
+                      up_failed.append([rel,str(e)[:80]])
+          res['uploaded_root']=len(sent); res['files_root']=sent; res['upload_failed']=up_failed
+
+          # تحقق
+          checks={}
+          for rel in ['index.html','products.html','assets/sb.js','assets/store.js']:
+              local='store/'+rel
+              try: rsize=ftp.size(posixpath.join(root,rel))
+              except Exception as e: rsize='ERR'
+              checks[rel]={'local':os.path.getsize(local),'remote':rsize}
+          res['checks']=checks
+          # نتأكد إن القديم موجود في _old-site
+          ftp.cwd(old); res['old_site_listing']=sorted(ftp.nlst())[:12]
+          ftp.quit()
+          json.dump(res,open('data/_root_deploy.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print('اتنقل للقديم:',len(moved),'| اترفع للجذر:',len(sent),'| فشل:',len(failed),len(up_failed))
+          print(checks)
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_root_deploy.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نشر المتجر على الجذر [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
