@@ -23,7 +23,7 @@ from stock_range_pdf import Report, fmt, sgn, short_date, NAVY, INK, MUTED, GREE
 
 PLAT_AR = {'vendoor': 'فين-دور', 'angazny': 'أنجزني', 'shopmart': 'شوب مارت',
            'timehand': 'تايم هاند', 'safqa': 'صفقة', 'm5zoon': 'مخزون'}
-DEFAULT_PLATS = ['vendoor', 'angazny', 'shopmart', 'timehand']
+DEFAULT_PLATS = ['safqa', 'vendoor', 'timehand', 'angazny', 'shopmart']
 
 
 def dm(d):
@@ -43,7 +43,8 @@ def load(d_from, d_to):
 def collect(hist, meta, dates, plats):
     """يرجّع {منصة: [صفوف]} مرتبة بأكبر نقص."""
     out = defaultdict(list)
-    stats = defaultdict(lambda: {'n': 0, 'q0': 0, 'q1': 0, 'up': 0, 'upn': 0})
+    zeros = defaultdict(list)
+    stats = defaultdict(lambda: {'n': 0, 'q0': 0, 'q1': 0, 'up': 0, 'upn': 0, 'zero': 0, 'low': 0})
     for key, pts in hist.items():
         plat = key.split('#', 1)[0]
         if plats and plat not in plats:
@@ -63,6 +64,23 @@ def collect(hist, meta, dates, plats):
         st['n'] += 1
         st['q0'] += q0
         st['q1'] += q1
+        info0 = meta.get(key) or {}
+        nm = (info0.get('name') or key.split('#', 1)[-1]).strip()
+        pid = key.split('#', 1)[-1]
+        if q1 == 0:
+            st['zero'] += 1
+        if 0 < q1 <= 5:
+            st['low'] += 1
+        # أول يوم وصل فيه للصفر
+        zd = next((d for d in ds if m[d] == 0), None)
+        if zd:
+            zeros[plat].append({'name': nm, 'id': pid, 'q0': q0, 'q1': q1,
+                                'zero_date': zd, 'restocked': q1 > 0, 'low': False,
+                                'vals': [m.get(d) for d in dates]})
+        elif 0 < q1 <= 5:
+            zeros[plat].append({'name': nm, 'id': pid, 'q0': q0, 'q1': q1,
+                                'zero_date': None, 'restocked': False, 'low': True,
+                                'vals': [m.get(d) for d in dates]})
         if q1 > q0:
             st['up'] += q1 - q0
             st['upn'] += 1
@@ -81,10 +99,12 @@ def collect(hist, meta, dates, plats):
         })
     for p in out:
         out[p].sort(key=lambda r: (-r['drop'], r['name']))
-    return out, stats
+    for p in zeros:
+        zeros[p].sort(key=lambda r: (r['restocked'], r['q1'], -r['q0']))
+    return out, stats, zeros
 
 
-def build(data, stats, dates, out_path, top_n, plats):
+def build(data, stats, zeros, dates, out_path, top_n, plats):
     first, last = dates[0], dates[-1]
     meta = {'footer': 'Daily Store — نقص الستوك — المصدر: stock_history.json — %s' % first}
     pdf = Report(meta)
@@ -120,8 +140,8 @@ def build(data, stats, dates, out_path, top_n, plats):
     y += 24
 
     pdf.sec(y, 'ملخص المنصات', 'مرتّب بأكبر نقص')
-    cols = [('المنصة', 30), ('منتجات', 20), ('منها نزل', 20), ('كمية نزلت', 26),
-            ('كمية طلعت', 24), ('صافي التغيير', 30), ('أكبر نقص', 26)]
+    cols = [('المنصة', 28), ('منتجات', 18), ('منها نزل', 18), ('كمية نزلت', 24),
+            ('كمية طلعت', 22), ('صافي التغيير', 26), ('صفّر', 16), ('قرب يخلص', 22)]
     rows = []
     tot_all = tot_up = 0
     for p in sorted(plats, key=lambda x: -sum(r['drop'] for r in data.get(x, []))):
@@ -132,11 +152,13 @@ def build(data, stats, dates, out_path, top_n, plats):
         dn = sum(r['drop'] for r in lst)
         rows.append([PLAT_AR.get(p, p), fmt(st['n']), (fmt(len(lst)), AMBER), (fmt(dn), RED),
                      (fmt(st.get('up', 0)), GREEN), (sgn(st.get('up', 0) - dn), RED if st.get('up', 0) - dn < 0 else GREEN),
-                     (fmt(max((r['drop'] for r in lst), default=0)), RED)])
+                     (fmt(st.get('zero', 0)), RED), fmt(st.get('low', 0))])
+    tot_zero = sum(st.get('zero', 0) for st in stats.values())
+    tot_low = sum(st.get('low', 0) for st in stats.values())
     rows.append([('الإجمالي', INK), fmt(tot_all), fmt(tot_n), (fmt(tot_drop), RED), (fmt(tot_up), GREEN),
                  (sgn(tot_up - tot_drop), RED if tot_up < tot_drop else GREEN),
-                 (fmt(biggest['drop'] if biggest else 0), RED)])
-    y = pdf.table(y + 9, cols, rows, sizes=[7.6] * 7, aligns=['R', 'C', 'C', 'C', 'C', 'C', 'C'])
+                 (fmt(tot_zero), RED), fmt(tot_low)])
+    y = pdf.table(y + 9, cols, rows, sizes=[7.4] * 8, aligns=['R', 'C', 'C', 'C', 'C', 'C', 'C', 'C'])
 
     pdf.set_font('Amiri', '', 7.6)
     pdf.set_text_color(*MUTED)
@@ -161,15 +183,51 @@ def build(data, stats, dates, out_path, top_n, plats):
             y0 = 18
         pdf.sec(y0, 'منصة %s — أكتر %d منتج نقص ستوكه' % (PLAT_AR.get(p, p), top_n),
                 'أكتر %d من %d منتج · إجمالي النقص %s وحدة' % (len(lst), len(data.get(p, [])), fmt(total)))
-        cols = [('#', 8), ('المنتج', 66), ('كود', 22)] + [(dm(d), 14) for d in dates] \
-               + [('النقص', 16), ('%', 14)]
+        nd = len(dates)
+        date_w = 14 if nd <= 5 else (12.5 if nd == 6 else 11.4)
+        code_w = 22 if nd <= 5 else 18
+        name_w = 186 - 8 - code_w - date_w * nd - 16 - 13
+        cols = [('#', 8), ('المنتج', name_w), ('كود', code_w)] + [(dm(d), date_w) for d in dates] \
+               + [('النقص', 16), ('%', 13)]
+        max_name = max(18, int(name_w / 1.55))
         rows = []
         for i, r in enumerate(lst, 1):
             vals = [('—' if v is None else fmt(v), INK) for v in r['vals']]
-            rows.append([str(i), r['name'][:56], r['id'][-14:]] + vals
+            rows.append([str(i), r['name'][:max_name], r['id'][-12:]] + vals
                         + [(fmt(r['drop']), RED), ('%d%%' % round(r['pct']), MUTED)])
-        pdf.table(y0 + 9, cols, rows, sizes=[6.6, 6.4, 6.2] + [6.2] * len(dates) + [6.6, 6.2],
-                  aligns=['C', 'R', 'C'] + ['C'] * len(dates) + ['C', 'C'])
+        y = pdf.table(y0 + 9, cols, rows, sizes=[6.5, 6.3, 6.0] + [6.0] * nd + [6.4, 6.0],
+                      aligns=['C', 'R', 'C'] + ['C'] * nd + ['C', 'C'])
+
+        # منتجات المنصة اللي الستوك بتاعها خلص أو قرب يخلص
+        zl = zeros.get(p, [])
+        if zl:
+            if y > 215:
+                pdf.add_page()
+                y = 18
+            else:
+                y += 10
+            dead = sum(1 for r in zl if r['q1'] == 0 and r['q0'] > 0)
+            soon = sum(1 for r in zl if r['low'])
+            never = sum(1 for r in zl if r['q1'] == 0 and r['q0'] == 0)
+            pdf.sec(y, 'منتجات %s اللي ستوكها خلص أو قرب يخلص' % PLAT_AR.get(p, p),
+                    'خلص %d · باقي 5 أو أقل %d · كان صفر من الأول %d' % (dead, soon, never))
+            cols = [('#', 8), ('المنتج', 70), ('كود', 18), ('كان', 16), ('صفّر يوم', 20),
+                    ('آخر قراءة', 18), ('الحالة', 36)]
+            rows = []
+            for i, r in enumerate(zl[:60], 1):
+                if r['q1'] == 0 and r['q0'] == 0:
+                    state = ('كان صفر من الأول', MUTED)
+                elif r['q1'] == 0:
+                    state = ('خلص من الستوك', RED)
+                elif r['restocked']:
+                    state = ('رجعت الكمية', GREEN)
+                else:
+                    state = ('باقي %s بس' % fmt(r['q1']), AMBER)
+                rows.append([str(i), r['name'][:62], r['id'][-13:], fmt(r['q0']),
+                             (dm(r['zero_date']) if (r['zero_date'] and r['q0'] > 0) else '—'),
+                             (('0', RED) if r['q1'] == 0 else (fmt(r['q1']), AMBER)), state])
+            y = pdf.table(y + 9, cols, rows, sizes=[6.8, 6.6, 6.4, 6.6, 6.6, 6.6, 6.4],
+                          aligns=['C', 'R', 'C', 'C', 'C', 'C', 'C'])
 
     pdf.output(out_path)
     return out_path
@@ -204,17 +262,18 @@ def main():
     hist, meta, dates = load(args.d_from, args.d_to)
     if not dates:
         raise SystemExit('مفيش قراءات في المدى المطلوب')
-    data, stats = collect(hist, meta, dates, plats)
+    data, stats, zeros = collect(hist, meta, dates, plats)
     out = args.out or os.path.join(ROOT, 'reports', 'stock-drops-%s_%s.pdf' % (dates[0], dates[-1]))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    build(data, stats, dates, out, args.top, plats)
+    build(data, stats, zeros, dates, out, args.top, plats)
     csvs = write_csv(data, plats, dates, os.path.join(ROOT, 'reports'))
     print('PDF:', out)
     print('أيام:', dates)
     for p in plats:
         lst = data.get(p, [])
-        print('%-9s نزل ستوكه: %4d | إجمالي النقص: %6d | أول 3: %s'
-              % (p, len(lst), sum(r['drop'] for r in lst),
+        print('%-9s نزل: %4d | نقص: %6d | صفّر: %3d | قرب يخلص: %3d | أول 3: %s'
+              % (p, len(lst), sum(r['drop'] for r in lst), (stats.get(p) or {}).get('zero', 0),
+                 (stats.get(p) or {}).get('low', 0),
                  ' / '.join('%s (%d)' % (r['name'][:22], r['drop']) for r in lst[:3])))
     print('CSV:', ', '.join(os.path.basename(c) for c in csvs))
 
