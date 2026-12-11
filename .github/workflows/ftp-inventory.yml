@@ -1,0 +1,86 @@
+name: جرد ملفات الجذر (الموقع القديم)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ftp-inventory.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  inv:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'ftp-inventory')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: جرد
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, json, time
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          ftp=ftplib.FTP(os.environ['FTP_HOST'],timeout=180)
+          ftp.login(os.environ['FTP_USER'],os.environ['FTP_PASS'])
+          root='/egytvpro.ct.ws/htdocs'
+          files=[]; dirs=[]
+          def walk(path):
+              try:
+                  ftp.cwd(path)
+              except Exception:
+                  return
+              entries=[]
+              try:
+                  ftp.retrlines('MLSD', lambda l: entries.append(l))
+              except Exception:
+                  ftp.retrlines('LIST', lambda l: entries.append(l))
+              for e in entries:
+                  parts=e.split(';')
+                  name=None; typ=None; size=None
+                  if 'type=' in e:
+                      meta,_,nm=e.partition(' ')
+                      for kv in meta.split(';'):
+                          if kv.startswith('type='): typ=kv[5:]
+                          if kv.startswith('size='): size=int(kv[5:])
+                      name=nm.strip()
+                  else:
+                      toks=e.split()
+                      if len(toks)>=9:
+                          name=' '.join(toks[8:]); typ='dir' if e.startswith('d') else 'file'
+                          try: size=int(toks[4])
+                          except Exception: size=None
+                  if not name or name in ('.','..'): continue
+                  full=path+'/'+name
+                  if typ=='dir':
+                      dirs.append(full)
+                      if full.count('/')<=4 and 'store' not in full.split('/')[-1]:
+                          walk(full)
+                  else:
+                      files.append({'path':full,'size':size})
+          walk(root)
+          res['dirs']=dirs
+          res['file_count']=len(files)
+          res['total_mb']=round(sum(f['size'] or 0 for f in files)/1048576,2)
+          res['top']=sorted(files,key=lambda f:-(f['size'] or 0))[:25]
+          res['root_files']=[f for f in files if f['path'].count('/')==root.count('/')+1][:80]
+          ftp.quit()
+          json.dump(res,open('data/_ftp_inventory.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print('ملفات:',res['file_count'],'حجم:',res['total_mb'],'MB')
+          print('مجلدات:',[d.replace(root,'') for d in res['dirs']][:20])
+          print('أكبر:',[(f['path'].replace(root,''),f['size']) for f in res['top'][:8]])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_ftp_inventory.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "جرد ملفات الاستضافة [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
