@@ -1,4 +1,4 @@
-/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 6 */
+/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 7 */
 const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
 const fs = require('fs');
 
