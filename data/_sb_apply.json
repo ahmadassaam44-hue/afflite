@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:27:11Z",
+ "at": "2026-12-11T23:40:02Z",
  "steps": [
   {
    "step": "migration",
@@ -7,6 +7,14 @@
   },
   {
    "step": "seed_services",
+   "ok": true
+  },
+  {
+   "step": "bot_faq_shortcodes",
+   "ok": true
+  },
+  {
+   "step": "short_codes",
    "ok": true
   },
   {
@@ -42,10 +50,15 @@
    "ok": true
   }
  ],
+ "short_codes": [
+  {
+   "with_code": 159
+  }
+ ],
  "counts": {
   "products": [
    {
-    "n": 3327
+    "n": 159
    }
   ],
   "services": [
@@ -65,16 +78,28 @@
   ],
   "profiles": [
    {
-    "n": 32
+    "n": 1
    }
   ],
   "shipping": [
    {
-    "n": 114
+    "n": 1
    }
   ]
  },
  "policies": [
+  {
+   "tablename": "app_admins",
+   "policyname": "app_admins_self"
+  },
+  {
+   "tablename": "bot_faq",
+   "policyname": "bot_faq_read"
+  },
+  {
+   "tablename": "categories",
+   "policyname": "cat_read"
+  },
   {
    "tablename": "commissions",
    "policyname": "commissions_own_read"
@@ -97,11 +122,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
+   "policyname": "orders_public_insert"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
    "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
@@ -116,8 +149,12 @@
    "policyname": "public read"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public read"
+   "tablename": "product_requests",
+   "policyname": "pr_insert"
+  },
+  {
+   "tablename": "product_requests",
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_views",
@@ -128,8 +165,16 @@
    "policyname": "public write"
   },
   {
+   "tablename": "product_views",
+   "policyname": "public read"
+  },
+  {
    "tablename": "products",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
@@ -140,12 +185,20 @@
    "policyname": "public read"
   },
   {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
+  },
+  {
    "tablename": "services",
    "policyname": "services_public_read"
   },
   {
    "tablename": "shipping",
    "policyname": "public read"
+  },
+  {
+   "tablename": "shipping_rates",
+   "policyname": "ship_read"
   },
   {
    "tablename": "site_news",
@@ -250,6 +303,41 @@
   {
    "column_name": "updated_at",
    "data_type": "timestamp with time zone",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "image_url",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "market_price",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "markup",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "commission",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "status_reason",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "status_changed_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "status_changed_by",
+   "data_type": "text",
    "is_nullable": "YES"
   }
  ]
