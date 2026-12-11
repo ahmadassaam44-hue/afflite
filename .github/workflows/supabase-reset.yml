@@ -1,0 +1,126 @@
+name: تصفير وتهيئة Supabase (كل حاجة مرة واحدة)
+
+# بيعمل كل خطوات قاعدة البيانات من غير ما تفتح Supabase:
+#   1) جرد الجداول الموجودة
+#   2) السكيما القديمة supabase_schema.sql + الإضافة عليها
+#   3) تصفير بيانات المتجر (منتجات/خدمات/طلبات/مسوقين/عمولات/سحوبات/إحصائيات)
+#      ⚠️ مش بيلمس الحسابات: profiles و auth.users زي ما هما
+#   4) ملء 1,027 خدمة
+#   5) تقرير بالنتيجة في data/_sb_reset.json
+# محتاج سر واحد: SUPABASE_ACCESS_TOKEN (Settings → Secrets → Actions)
+on:
+  workflow_dispatch:
+    inputs:
+      wipe:
+        description: 'تصفير بيانات المتجر قبل التهيئة'
+        type: boolean
+        default: true
+  push:
+    paths:
+      - '.github/workflows/supabase-reset.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supabase-reset
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-reset')
+    timeout-minutes: 25
+    env:
+      WIPE: ${{ github.event_name == 'workflow_dispatch' && (inputs.wipe && '1' || '0') || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تنفيذ الخطوات
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+
+          REF = 'hbhuxhphlpgwqynstytw'
+          TOKEN = (os.environ.get('SB_TOKEN') or '').strip()
+          WIPE = os.environ.get('WIPE') == '1'
+          API = 'https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'wipe': WIPE, 'steps': []}
+
+          def q(sql, label):
+              req = urllib.request.Request(API, data=json.dumps({'query': sql}).encode(),
+                  headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'},
+                  method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=240) as r:
+                      body = r.read().decode()
+                      try:
+                          rows = json.loads(body)
+                      except Exception:
+                          rows = body[:300]
+                      out['steps'].append({'step': label, 'ok': True, 'result': rows if isinstance(rows, list) and len(str(rows)) < 800 else 'ok'})
+                      print('%-20s OK %s' % (label, str(rows)[:300]))
+                      return rows
+              except urllib.error.HTTPError as e:
+                  msg = e.read().decode()[:400]
+                  out['steps'].append({'step': label, 'ok': False, 'error': msg})
+                  print('%-20s FAIL %s' % (label, msg[:300]))
+                  return None
+              except Exception as e:
+                  out['steps'].append({'step': label, 'ok': False, 'error': str(e)[:250]})
+                  print('%-20s ERR %s' % (label, str(e)[:200]))
+                  return None
+
+          if not TOKEN:
+              out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود في أسرار الريبو'
+              print(out['error'])
+          else:
+              out['tables_before'] = q(
+                  "select table_name from information_schema.tables "
+                  "where table_schema='public' and table_type='BASE TABLE' order by table_name;", 'inventory')
+
+              q(open('supabase_schema.sql', encoding='utf-8').read(), 'schema_base')
+              q(open('supabase/migrations/20261211_old_schema_extension.sql', encoding='utf-8').read(), 'schema_extension')
+
+              if WIPE:
+                  q("""
+                    truncate table public.events, public.likes, public.carts, public.cart_items,
+                                   public.orders, public.commissions, public.payouts,
+                                   public.products, public.services, public.marketers,
+                                   public.daily_stats, public.fraud_alerts, public.audit_logs
+                    restart identity cascade;
+                  """, 'wipe_store_data')
+
+              q(open('supabase/seed_services.sql', encoding='utf-8').read(), 'seed_services')
+
+              out['counts'] = {
+                  'products': q('select count(*)::int as n from public.products;', 'n_products'),
+                  'services': q('select count(*)::int as n from public.services;', 'n_services'),
+                  'orders': q('select count(*)::int as n from public.orders;', 'n_orders'),
+                  'marketers': q('select count(*)::int as n from public.marketers;', 'n_marketers'),
+                  'profiles': q('select count(*)::int as n from public.profiles;', 'n_profiles'),
+              }
+              out['policies'] = q(
+                  "select tablename, policyname from pg_policies where schemaname='public' "
+                  "order by tablename, policyname;", 'policies')
+
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/_sb_reset.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+
+      - name: حفظ التقرير
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_sb_reset.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "تقرير تهيئة Supabase [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
