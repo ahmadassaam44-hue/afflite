@@ -27,18 +27,20 @@ jobs:
       - name: تنفيذ الصفحة
         run: |
           node -e '
-          const fs=require("fs"), path=require("path"), {JSDOM, ResourceLoader}=require("jsdom");
-          class Local extends ResourceLoader {
-            fetch(url, opts){ if(/^https?:/.test(url)) return null; return super.fetch(url, opts); }
-          }
+          const fs=require("fs");
+          const {JSDOM, VirtualConsole}=require("jsdom");
           (async () => {
-            const html=fs.readFileSync("store/index.html","utf8");
+            let html=fs.readFileSync("store/index.html","utf8");
+            html=html.replace(/<script src="([^"]+)"><\/script>/g, (m,src) => {
+              try { return "<script>" + fs.readFileSync("store/"+src,"utf8") + "</script>"; }
+              catch(e){ return ""; }
+            });
+            html=html.replace(/<link[^>]*href="https?:[^"]*"[^>]*>/g,"");
             const dom=new JSDOM(html,{url:"http://localhost/index.html",runScripts:"dangerously",
-              resources:new Local(), pretendToBeVisual:true, virtualConsole:new (require("jsdom").VirtualConsole)()});
+              pretendToBeVisual:true, virtualConsole:new VirtualConsole()});
             const w=dom.window;
             w.fetch=(...a)=>globalThis.fetch(...a);
             w.AbortController=globalThis.AbortController;
-            await new Promise(r=>w.addEventListener("load",r));
             await new Promise(r=>setTimeout(r,9000));
             const d=w.document;
             const cards=[...d.querySelectorAll("#homeGrid .p-card")];
@@ -60,6 +62,7 @@ jobs:
             dom.window.close();
           })().catch(e=>{console.error("FAIL",e); fs.writeFileSync("data/_render_check.json",JSON.stringify({error:String(e)}));});
           '
+
       - name: حفظ
         if: always()
         run: |
