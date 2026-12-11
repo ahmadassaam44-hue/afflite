@@ -1,10 +1,10 @@
 {
- "at": "2026-12-11T15:12:15.528Z",
+ "at": "2026-12-11T15:32:32.058Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
  "cookie_len": 39,
- "page_bytes": 5425,
+ "page_bytes": 5417,
  "page_title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "rendered": {
   "sections": [
@@ -28,8 +28,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261215a",
-  "assets/store.js?v=20261215a"
+  "assets/sb.js?v=20261216a",
+  "assets/store.js?v=20261216a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -56,5 +56,55 @@
   "city_before": 1,
   "has_wa": true,
   "city_after_cairo": 28
+ },
+ "pages": {
+  "/products.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹المنتجات",
+   "title": "المنتجات",
+   "h1": 1,
+   "foot": true,
+   "nav": 5
+  },
+  "/order.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹المنتجات‹اطلب منتج",
+   "title": "اطلب منتج",
+   "h1": 1,
+   "foot": true,
+   "nav": 5
+  },
+  "/login.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹تسجيل الدخول",
+   "title": "تسجيل الدخول",
+   "h1": 1,
+   "foot": true,
+   "nav": 5
+  },
+  "/forgot.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹نسيت كلمة السر",
+   "title": "نسيت كلمة السر",
+   "h1": 1,
+   "foot": true,
+   "nav": 5
+  },
+  "/reset.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹تعيين كلمة سر جديدة",
+   "title": "تعيين كلمة سر جديدة",
+   "h1": 1,
+   "foot": true,
+   "nav": 5
+  },
+  "/marketer.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹لوحة المسوّق",
+   "title": "لوحة المسوّق — …",
+   "h1": 1,
+   "foot": true,
+   "nav": 5
+  }
  }
 }
