@@ -1,0 +1,59 @@
+name: تحقق سريع من القاعدة
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-verify.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-verify')
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تحقق
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          def q(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      rows=json.loads(r.read().decode()); out[label]=rows; return rows
+              except urllib.error.HTTPError as e:
+                  out[label]={'error':e.read().decode()[:300]}; return None
+          out['per_platform']=q("select platform, count(*) n, sum(stock_num) stock, "
+                                "sum(case when has_images then 1 else 0 end) with_img "
+                                "from public.products group by platform order by platform;",'pp')
+          out['sample']=q("select uid, name, price_num, stock_num, category, "
+                          "jsonb_array_length(images) as imgs from public.products "
+                          "order by platform, stock_num desc limit 8;",'sample')
+          out['tables']=q("select 'products' t, count(*) n from public.products "
+                          "union all select 'services', count(*) from public.services "
+                          "union all select 'shipping', count(*) from public.shipping "
+                          "union all select 'profiles', count(*) from public.profiles "
+                          "union all select 'auth_users', count(*) from auth.users;",'tables')
+          json.dump(out,open('data/_verify.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(out,ensure_ascii=False)[:1200])
+          PYEOF
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_verify.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "تحقق من القاعدة [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
