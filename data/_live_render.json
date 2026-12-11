@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:05:46.607Z",
+ "at": "2026-12-11T16:26:37.042Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -34,8 +34,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261218a",
-  "assets/store.js?v=20261218a"
+  "assets/sb.js?v=20261219a",
+  "assets/store.js?v=20261219a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -153,6 +153,26 @@
    "nav": 5,
    "doc": 1,
    "links": 4
+  },
+  "/cart.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹سلة التسوق",
+   "title": "سلة التسوق",
+   "h1": 1,
+   "foot": true,
+   "nav": 5,
+   "doc": 0,
+   "links": 0
+  },
+  "/wishlist.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹المفضلة",
+   "title": "المفضلة",
+   "h1": 1,
+   "foot": true,
+   "nav": 5,
+   "doc": 0,
+   "links": 0
   }
  },
  "marketer_dash": {
@@ -161,14 +181,19 @@
    "نظرة عامة",
    "طلباتي",
    "المحفظة والعمولات",
+   "التقارير العامة",
    "حاسبة الأرباح",
    "رابط الإحالة",
    "الكتالوج والعمولات",
    "الإشعارات",
+   "فريقي والإحالات",
    "بياناتي",
    "الدعم"
   ],
-  "panes": 9,
+  "top_icons": 3,
+  "reports_pane": true,
+  "team_pane": true,
+  "panes": 11,
   "has_store_header": false,
   "css_loaded": true
  },
