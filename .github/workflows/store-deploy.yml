@@ -46,7 +46,7 @@ jobs:
           for base in bases:
               for dirpath,_d,files in os.walk('store'):
                   for f in sorted(files):
-                      if f.startswith('.'): continue
+                      if f.startswith('.') and f != '.htaccess': continue
                       local=os.path.join(dirpath,f)
                       rel=os.path.relpath(local,'store').replace(os.sep,'/')
                       target=posixpath.join(base,rel)
@@ -91,3 +91,5 @@ jobs:
 # d5
 
 # d6
+
+# d7
