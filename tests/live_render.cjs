@@ -1,4 +1,4 @@
-/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 10 */
+/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 11 */
 const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
 const fs = require('fs');
 
@@ -210,7 +210,13 @@ class CookieLoader extends ResourceLoader {
       team_pane: !!dd.querySelector('#pane-team'),
       panes: dd.querySelectorAll('.pane').length,
       has_store_header: !!dd.querySelector('header.site'),
-      css_loaded: [...dd.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')).some((h) => /dash\.css/.test(h || ''))
+      css_loaded: [...dd.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')).some((h) => /dash\.css/.test(h || '')),
+      catalog_pane: !!dd.querySelector('#pane-catalog'),
+      catalog_ui: !!dd.querySelector('#catList') && !!dd.querySelector('#catSort') && !!dd.querySelector('#catChips') && !!dd.querySelector('#catMore'),
+      catalog_cards: dd.querySelectorAll('#catList .mcat').length,
+      catalog_kpis: dd.querySelectorAll('#pane-catalog .kpi').length,
+      pv_modal: !!dd.querySelector('#prodView') && !!dd.querySelector('#prodViewBody'),
+      catalog_btn_copy: !!dd.querySelector('#catList [data-copy]')
     };
     domM.window.close();
   } catch (e) { out.marketer_dash = { error: String(e).slice(0, 140) }; }
