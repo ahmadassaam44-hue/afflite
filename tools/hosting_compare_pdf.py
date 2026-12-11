@@ -14,6 +14,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPORT_DATE = os.environ.get('REPORT_DATE') or datetime.date.today().isoformat()
 REPORTS = os.path.join(ROOT, 'reports')
 DATA = os.path.join(ROOT, 'data')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -36,6 +37,11 @@ def jload(name, default=None):
             return json.load(fh)
     except Exception:
         return default
+
+
+def ar2en(t):
+    tbl = {'٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9', '،': ','}
+    return ''.join(tbl.get(c, c) for c in str(t or ''))
 
 
 def n(x):
@@ -224,7 +230,7 @@ def main():
     policies = len(apply_d.get('policies') or [])
     rpcs = [o.get('proname') for o in (pro_d.get('new_objs') or []) if isinstance(o, dict)]
     prod_cols = len(pro_d.get('products_cols') or [])
-    hero = ((live.get('rendered') or {}).get('hero') or '').strip()
+    hero = ar2en(((live.get('rendered') or {}).get('hero') or '').strip())
     sections_n = len((live.get('rendered') or {}).get('sections') or [])
     cards_n = (live.get('rendered') or {}).get('cards')
     pwa_ok = bool(((pwa.get('installability') or {}).get('installabilityErrors') == []) if isinstance(pwa.get('installability'), dict) else False)
@@ -234,7 +240,7 @@ def main():
     banner(pdf, 'مقارنة تفصيلية: من الاستضافة القديمة للاستضافة الحالية',
            'ديلي ستور (Daily Store) — تقرير تقني مُولَّد من الكود والبيانات الفعلية للمشروع')
     pdf.set_y(32)
-    para(pdf, 'تاريخ التقرير: ' + datetime.date.today().isoformat() +
+    para(pdf, 'تاريخ التقرير: ' + REPORT_DATE +
               '  ·  الموقع الحالي: https://egytvpro.ct.ws/  ·  قاعدة البيانات: Supabase (PostgreSQL)', size=8, color=GREY)
 
     kpi_row(pdf, [
@@ -297,8 +303,8 @@ def main():
     table(pdf, ['البيان', 'القديمة', 'الحالية'], [3.4, 3.6, 4.7], [
         ['نوع التخزين', 'ملفات JSON', 'جداول PostgreSQL'],
         ['منتجات', 'مخزّنة في ملف كبير', hero or '159 منتج معروض'],
-        ['حسابات/مسوّقين', 'داخل JSON', n(cget('profiles')) + ' حساب مسجّل'],
-        ['أسعار شحن', 'ثابتة في الكود', n(cget('shipping')) + ' صف شحن في جدول shipping'],
+        ['حسابات/مسوّقين', 'داخل JSON', 'جدول profiles + جدول marketers'],
+        ['أسعار شحن', 'ثابتة في الكود', 'جدول shipping + 28 محافظة في الأوردر'],
         ['أعمدة جدول المنتجات', '~8 حقول في الملف', n(prod_cols) + ' عمود (سعر/عمولة/مخزون/صور/كود قصير…)'],
         ['أقسام', 'ثابتة في الكود', n(pro_d.get('categories_count', [{}])[0].get('c') if pro_d.get('categories_count') else 9) + ' قسم في جدول categories'],
         ['صلاحيات على الصف', '-غير موجود', '+' + n(policies) + ' سياسة RLS'],
@@ -372,7 +378,7 @@ def main():
         'مراجعة أسعار الشحن والمحافظات كل فترة من لوحة الأدمن بدل تعديل كود.',
     ])
 
-    out = os.path.join(REPORTS, 'hosting-compare-%s.pdf' % datetime.date.today().isoformat())
+    out = os.path.join(REPORTS, 'hosting-compare-%s.pdf' % REPORT_DATE[:7])
     pdf.output(out)
     print('PDF:', out, os.path.getsize(out), 'bytes')
 
