@@ -76,6 +76,27 @@ class CookieLoader extends ResourceLoader {
   };
   out.errors = errors.slice(0, 8);
   out.scripts_loaded = [...d.querySelectorAll('script[src]')].map((s) => s.getAttribute('src'));
+
+  // صفحة الأقسام + قسم واحد
+  for (const path of ['/category.html', '/category.html?c=home']) {
+    try {
+      const pg = await raw(BASE + path, cookie);
+      const dom2 = new JSDOM(pg.text, {
+        url: BASE + path, runScripts: 'dangerously', resources: new CookieLoader(cookie),
+        pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+        beforeParse(w) { w.fetch = (...a) => globalThis.fetch(...a); w.AbortController = globalThis.AbortController; }
+      });
+      await new Promise((r) => setTimeout(r, 9000));
+      const dd = dom2.window.document;
+      out[path] = {
+        title: (dd.querySelector('#catTitle') || {}).textContent,
+        count: (dd.querySelector('#catCount') || {}).textContent,
+        tiles: dd.querySelectorAll('#allCats .cat-tile').length,
+        cards: dd.querySelectorAll('#catGrid .card').length
+      };
+      dom2.window.close();
+    } catch (e) { out[path] = { error: String(e).slice(0, 120) }; }
+  }
   fs.writeFileSync('data/_live_render.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 2500));
   process.exit(0);

@@ -7,6 +7,7 @@
   var NAV = [
     { href: 'index.html', label: 'الرئيسية' },
     { href: 'products.html', label: 'المنتجات' },
+    { href: 'category.html', label: 'الأقسام' },
     { href: 'order.html', label: 'اطلب منتج' },
     { href: 'marketer.html', label: 'لوحة المسوّق' }
   ];
@@ -209,7 +210,7 @@
         var order = CATS.filter(function (c) { return counts[c.key]; })
           .concat(counts.other ? [CAT_OTHER] : []);
         catsBox.innerHTML = order.map(function (c) {
-          return '<a class="cat-tile" href="products.html?cat=' + c.key + '">' +
+          return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
             '<b>' + esc(c.label) + '</b><span>' + (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
         }).join('');
       }
@@ -454,6 +455,61 @@
       });
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتج: ' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* ---------------- صفحة الأقسام ---------------- */
+  function pageCategory() {
+    var key = qs('c') || '';
+    var grid = $('#catGrid');
+    var tiles = $('#allCats');
+    var chips = $('#catChips');
+    if (!grid) return;
+
+    window.SB.allProducts().then(function (all) {
+      var counts = {};
+      all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
+      var list = CATS.filter(function (c) { return counts[c.key]; }).concat(counts.other ? [CAT_OTHER] : []);
+
+      /* شريط أقسام في كل الصفحات */
+      if (chips) {
+        chips.innerHTML = ['<a class="chip' + (key ? '' : ' active') + '" href="category.html">كل الأقسام</a>']
+          .concat(list.map(function (c) {
+            return '<a class="chip' + (key === c.key ? ' active' : '') + '" href="category.html?c=' +
+              encodeURIComponent(c.key) + '">' + esc(c.label) + ' (' + counts[c.key].toLocaleString('ar-EG') + ')</a>';
+          })).join('');
+      }
+
+      var current = null;
+      list.forEach(function (c) { if (c.key === key) current = c; });
+
+      if (!current) {
+        /* صفحة كل الأقسام */
+        if (tiles) {
+          tiles.innerHTML = list.map(function (c) {
+            return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
+              '<b>' + esc(c.label) + '</b><span>' + counts[c.key].toLocaleString('ar-EG') + ' منتج</span></a>';
+          }).join('');
+        }
+        var all2 = all.slice(0, 12);
+        grid.innerHTML = all2.map(productCard).join('');
+        if ($('#catCount')) $('#catCount').textContent = 'بنعرض 12 من ' + all.length.toLocaleString('ar-EG') + ' منتج — أو اختار قسم من فوق';
+        return;
+      }
+
+      /* صفحة قسم واحد */
+      if (tiles) tiles.innerHTML = '';
+      var rows = all.filter(function (p) { return catOf(p).key === current.key; });
+      if ($('#catTitle')) $('#catTitle').textContent = current.label;
+      if ($('#catSub')) $('#catSub').textContent = 'كل منتجات قسم ' + current.label + ' — ' +
+        rows.length.toLocaleString('ar-EG') + ' منتج.';
+      document.title = current.label + ' | Daily Store';
+      if ($('#catCount')) $('#catCount').textContent = rows.length
+        ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج' : '';
+      grid.innerHTML = rows.length ? rows.map(productCard).join('')
+        : '<div class="empty" style="grid-column:1/-1">مفيش منتجات في القسم ده حاليًا.</div>';
+    }).catch(function (e) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل الأقسام: ' + esc(e.message) + '</div>';
     });
   }
 
@@ -829,6 +885,7 @@
     var page = document.body.getAttribute('data-page');
     if (page === 'home') pageHome();
     else if (page === 'products') pageProducts();
+    else if (page === 'category') pageCategory();
     else if (page === 'order') pageOrder();
     else if (page === 'marketer') pageMarketer();
     else if (page === 'login') pageLogin();
