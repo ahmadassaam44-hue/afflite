@@ -241,7 +241,7 @@ class CookieLoader extends ResourceLoader {
         const r = await fetch(B + pth);
         const buf = Buffer.from(await r.arrayBuffer());
         rows[pth] = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length };
-        if (pth.endsWith('icon-192.png')) fs.writeFileSync('data/live_icon.png', buf);
+
       } catch (e) { rows[pth] = { error: String(e).slice(0, 90) }; }
     }
     rows.local_icon = fs.statSync('store/assets/icons/icon-192.png').size;

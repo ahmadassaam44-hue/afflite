@@ -723,11 +723,16 @@
 
     function paint() {
       var all = window.__all || [];
-      var rows = all.filter(function (p) {
-        if (state.cat && catOf(p).key !== state.cat) return false;
-        if (state.q && String(p.name || '').toLowerCase().indexOf(state.q.toLowerCase()) < 0) return false;
-        return true;
+      var terms = String(state.q || '').toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; });
+      var rows = [];
+      all.forEach(function (p) {
+        if (state.cat && catOf(p).key !== state.cat) return;
+        if (!terms.length) { rows.push(p); return; }
+        var hay = (String(p.name || '') + ' ' + String(p.category || '') + ' ' + String(p.description || '')).toLowerCase();
+        var hits = terms.filter(function (t) { return hay.indexOf(t) >= 0; }).length;
+        if (hits) { p.__hits = hits; rows.push(p); }
       });
+      if (terms.length) rows.sort(function (a, b) { return (b.__hits || 0) - (a.__hits || 0); });
       var cl = $('#countLine');
       if (cl) cl.textContent = rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج' : '';
       grid.innerHTML = rows.length ? rows.map(productCard).join('')
@@ -1319,7 +1324,7 @@
       if (!dataUrl) return done('الصورة مش مقروءة — جرّب صورة تانية');
       toast2('بندوّر على الصورة… لحظة');
       window.SB.aiVision(dataUrl).then(function (words) {
-        words = String(words || '').replace(/[\r\n]+/g, ' ').replace(/[^\u0600-\u06FF\w\s]/g, ' ').trim();
+        words = String(words || '').replace(/[\r\n]+/g, ' ').replace(/[^\u0600-\u06FFA-Za-z0-9\s]/g, ' ').trim();
         var list = words.split(/\s+/).filter(function (w) { return w.length > 1 && w !== 'المنتج' && w !== 'منتج'; }).slice(0, 6);
         if (!list.length) return done('مقدرناش نعرف المنتج — جرّب بكلمة أو صورة أوضح');
         done('لقينا: ' + list.join(' '));

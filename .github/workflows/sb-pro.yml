@@ -277,7 +277,7 @@ jobs:
                          'role','user',
                          'content', jsonb_build_array(
                            jsonb_build_object('type','text','text',
-                             'اكتب كلمات مفتاحية عربية قصيرة (من 2 لـ 5 كلمات) تصف المنتج في الصورة للبحث في متجر. اكتب الكلمات بس في سطر واحد بدون شرح وبدون ترقيم.'),
+                             'اكتب من 2 لـ 5 كلمات مفتاحية تصف المنتج في الصورة للبحث في متجر (اكتبها بالعربي والإنجليزي). سطر واحد بس، بدون شرح وبدون ترقيم.'),
                            jsonb_build_object('type','image_url','image_url', jsonb_build_object('url', p_image))
                          )))));
                    if coalesce(raw,'') <> '' then
