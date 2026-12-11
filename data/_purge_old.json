@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-11T03:00:58Z",
+ "old_removed": true,
+ "deleted": {
+  "files": 57,
+  "dirs": 2
+ },
+ "root_after": [
+  "assets",
+  "index.html",
+  "login.html",
+  "marketer.html",
+  "order.html",
+  "products.html",
+  "services.html",
+  "store"
+ ],
+ "store_after": [
+  "assets",
+  "index.html",
+  "login.html",
+  "marketer.html",
+  "order.html",
+  "products.html",
+  "services.html"
+ ]
+}
