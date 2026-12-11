@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'store/**'
       - '.github/workflows/store-deploy.yml'
 
 permissions:
