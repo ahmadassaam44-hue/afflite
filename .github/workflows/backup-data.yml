@@ -6,11 +6,6 @@ on:
   schedule:
     - cron: '0 1 * * 0'          # كل أحد 3 الصبح بتوقيت القاهرة تقريباً
   workflow_dispatch:
-  push:
-    branches:
-      - arena/5c8aefcc-afflite
-    paths:
-      - '.github/workflows/backup-data.yml'
 
 permissions:
   contents: read
@@ -40,6 +35,12 @@ jobs:
             jq '.[0].rows' "$RUNNER_TEMP/out.json" > "backup/$2"
           }
           run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.profiles order by email) t" profiles.json
+          run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.orders order by created_at desc) t" orders.json
+          run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.marketers order by created_at) t" marketers.json
+          run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.commissions order by created_at) t" commissions.json
+          run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.payouts order by created_at) t" payouts.json
+          run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.products order by updated_at desc) t" products.json
+          run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select * from public.services order by id) t" services.json
           run_query "select coalesce(json_agg(t), '[]'::json) as rows from (select name, data, updated_at from public.app_docs order by name) t" app_docs.json
           echo "حجم الملفات:"; wc -c backup/*.json
           # تحقق إن الملفات JSON صحيحة وفيها بيانات
