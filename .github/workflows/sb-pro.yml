@@ -1,0 +1,125 @@
+name: ترقية قاعدة البيانات (ستوك + تقييمات + فيديو/درايف)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-pro.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  pro:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-pro')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تنفيذ
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          def q(sql, label=''):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      return json.loads(r.read().decode() or '[]')
+              except urllib.error.HTTPError as e:
+                  msg=e.read().decode()[:300]
+                  out.setdefault('errors',[]).append([label,msg]); print('ERR',label,msg); return None
+
+          # 0) شكل الجداول الحالي
+          out['orders_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' order by ordinal_position;",'orders_cols') or [])]
+          out['reviews_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='reviews' order by ordinal_position;",'reviews_cols') or [])]
+
+          # 1) أعمدة جديدة للمنتج: فيديو + درايف + مواصفات + كفالة + بندل
+          q("""alter table public.products
+                 add column if not exists video_url text,
+                 add column if not exists drive_url text,
+                 add column if not exists specs jsonb default '{}'::jsonb,
+                 add column if not exists material text,
+                 add column if not exists warranty text,
+                 add column if not exists brand text,
+                 add column if not exists tags text[];""", 'products_alter')
+
+          # 2) التقييمات: ربط بالمنتج + أعمدة النص والنجوم
+          q("""alter table public.reviews
+                 add column if not exists product_uid text,
+                 add column if not exists stars int,
+                 add column if not exists body text,
+                 add column if not exists author text,
+                 add column if not exists photos jsonb default '[]'::jsonb;""", 'reviews_alter')
+          q("create index if not exists reviews_product_uid_idx on public.reviews(product_uid);",'reviews_idx')
+
+          # 3) صلاحيات الأوردرات: العميل يقدر يعمل طلب، ويشوف طلباته هو بس
+          q("alter table public.orders enable row level security;",'orders_rls')
+          q("drop policy if exists orders_public_insert on public.orders;",'orders_drop_ins')
+          q("""create policy orders_public_insert on public.orders
+                 for insert to anon, authenticated with check (true);""",'orders_insert')
+          q("drop policy if exists orders_owner_select on public.orders;",'orders_drop_sel')
+          q("""create policy orders_owner_select on public.orders
+                 for select to anon, authenticated
+                 using (lower(coalesce(user_email,'')) = lower(coalesce(auth.jwt() ->> 'email','')));""",'orders_select')
+          q("drop policy if exists reviews_public_read on public.reviews;",'rev_drop_sel')
+          q("create policy reviews_public_read on public.reviews for select to anon, authenticated using (true);",'rev_select')
+          q("drop policy if exists reviews_public_write on public.reviews;",'rev_drop_ins')
+          q("create policy reviews_public_write on public.reviews for insert to anon, authenticated with check (true);",'rev_insert')
+
+          # 4) الستوك: ينقص عند الطلب، يفضل ناقص عند التسليم، يرجع عند الإلغاء/المرتجع
+          q("""create or replace function public.order_stock_sync() returns trigger
+               language plpgsql security definer as $$
+               declare v_uid text; v_qty int; v_old text; v_new text;
+                       cancelled text[] := array['ملغي','ملغى','مرتجع','مرتجع للمخزن','canceled','cancelled','returned'];
+               begin
+                 v_uid := coalesce(new.product_id, old.product_id);
+                 v_qty := greatest(1, coalesce(new.qty, old.qty, 1));
+                 v_new := lower(coalesce(new.status,''));
+                 v_old := lower(coalesce(old.status,''));
+                 if v_uid is null or v_uid = '' then return null; end if;
+                 if tg_op = 'INSERT' then
+                   if not (v_new = any(cancelled)) then
+                     update public.products set stock_num = greatest(0, coalesce(stock_num,0) - v_qty) where uid = v_uid;
+                   end if;
+                 elsif tg_op = 'UPDATE' then
+                   if v_new is distinct from v_old then
+                     if v_new = any(cancelled) and not (v_old = any(cancelled)) then
+                       update public.products set stock_num = coalesce(stock_num,0) + v_qty where uid = v_uid;
+                     elsif v_old = any(cancelled) and not (v_new = any(cancelled)) then
+                       update public.products set stock_num = greatest(0, coalesce(stock_num,0) - v_qty) where uid = v_uid;
+                     end if;
+                   end if;
+                 elsif tg_op = 'DELETE' then
+                   if not (v_old = any(cancelled)) then
+                     update public.products set stock_num = coalesce(stock_num,0) + v_qty where uid = v_uid;
+                   end if;
+                 end if;
+                 return null;
+               end $$;""",'stock_fn')
+          q("drop trigger if exists trg_order_stock on public.orders;",'stock_trg_drop')
+          q("""create trigger trg_order_stock after insert or update of status or delete on public.orders
+                 for each row execute function public.order_stock_sync();""",'stock_trg')
+
+          # 5) تحقق
+          out['products_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='products' order by ordinal_position;",'pcols') or [])]
+          out['policies']=[(r['tablename'],r['policyname'],r['cmd']) for r in (q("select tablename,policyname,cmd from pg_policies where schemaname='public' order by tablename;",'pol') or [])]
+          out['counts']=q("select (select count(*) from public.products) products, (select count(*) from public.reviews) reviews, (select count(*) from public.orders) orders;",'counts')
+          json.dump(out,open('data/_sb_pro.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps({k:v for k,v in out.items() if k in ('orders_cols','reviews_cols','counts','errors')},ensure_ascii=False)[:1200])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_sb_pro.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "ترقية القاعدة [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
