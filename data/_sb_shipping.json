@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-11T00:40:02Z",
+ "before": [
+  {
+   "platform": "angazny",
+   "n": 30
+  },
+  {
+   "platform": "m5zoon",
+   "n": 4
+  },
+  {
+   "platform": "safka",
+   "n": 26
+  },
+  {
+   "platform": "timehand",
+   "n": 27
+  },
+  {
+   "platform": "vendoor",
+   "n": 27
+  }
+ ],
+ "delete": [],
+ "after": [
+  {
+   "platform": "timehand",
+   "region": "القاهرة",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": ""
+  }
+ ],
+ "count": [
+  {
+   "n": 1
+  }
+ ]
+}
