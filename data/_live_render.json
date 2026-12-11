@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:45:16.234Z",
+ "at": "2026-12-11T18:53:12.737Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -41,8 +41,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261225a",
-  "assets/store.js?v=20261225a"
+  "assets/sb.js?v=20261226a",
+  "assets/store.js?v=20261226a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -249,7 +249,7 @@
    "status": 200,
    "ctype": "application/javascript",
    "early_prompt": true,
-   "direct_prompt": false,
+   "direct_prompt": true,
    "sw_register": true
   },
   "icon192": {
