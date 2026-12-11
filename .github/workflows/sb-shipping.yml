@@ -1,0 +1,57 @@
+name: تنظيم الشحن (صف واحد للتايم هاند)
+
+# بيحذف كل صفوف الشحن ويسيب صف واحد بس: timehand / القاهرة / 80 جنيه.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-shipping.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-shipping')
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تنفيذ
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'
+          TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          def q(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      rows=json.loads(r.read().decode())
+                      print('%-18s OK %s' % (label, str(rows)[:200]))
+                      out[label]=rows; return rows
+              except urllib.error.HTTPError as e:
+                  m=e.read().decode()[:300]; print('%-18s FAIL %s' % (label,m)); out[label]={'error':m}; return None
+          out['before']=q("select platform, count(*) as n from public.shipping group by platform order by platform;",'before')
+          q("delete from public.shipping where not (platform='timehand' and region='القاهرة');", 'delete')
+          out['after']=q("select platform, region, fee, currency, notes from public.shipping;",'after')
+          q("select count(*) as n from public.shipping;", 'count')
+          os.makedirs('data',exist_ok=True)
+          json.dump(out,open('data/_sb_shipping.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          PYEOF
+
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_sb_shipping.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "تنظيم الشحن: صف واحد للتايم هاند [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
