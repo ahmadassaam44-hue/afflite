@@ -62,7 +62,7 @@ const BASE = 'https://egytvpro.ct.ws/';
   } catch (e) { out.appManifest = 'err:' + String(e.message).slice(0, 120); }
 
   /* probes: أي امتدادات بتعدّي حماية الاستضافة بدون كوكي (زي ما كروم بيجيب المانيفست) */
-  const probes = ['manifest.webmanifest', 'manifest.json', 'assets/theme.css', 'sw.js',
+  const probes = ['manifest.css', 'manifest.webmanifest', 'assets/theme.css', 'sw.js',
                   'assets/icons/icon-192.png', 'robots.txt'];
   out.probes = {};
   for (const pth of probes) {
