@@ -295,6 +295,7 @@
         if ($('#aiModel')) $('#aiModel').value = st.model || '';
         if ($('#aiVision')) $('#aiVision').value = st.vision || '';
         state(st.has_key ? ('متصل — المفتاح ينتهي بـ ' + (st.key_tail || '')) : 'مفيش مفتاح محفوظ لحد الآن', !st.has_key);
+        if ($('#aiWarn')) $('#aiWarn').hidden = !!st.has_key;
       } else {
         $('#admSetup') && ($('#admSetup').hidden = false);
       }
