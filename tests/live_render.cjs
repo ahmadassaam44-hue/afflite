@@ -126,7 +126,7 @@ class CookieLoader extends ResourceLoader {
   }
   // صفحة التسجيل: محافظات ومدن + واتساب اختياري
   try {
-    const pg = await raw('/register.html', cookie);
+    const pg = await raw(BASE + '/register.html', cookie);
     const dom4 = new JSDOM(pg.text, {
       url: BASE + '/register.html', runScripts: 'dangerously', resources: new CookieLoader(cookie),
       pretendToBeVisual: true, virtualConsole: new VirtualConsole(),

@@ -584,9 +584,11 @@
       }
 
       if (tiles) {
-        tiles.innerHTML = key
-          ? list.map(function (c) { return tile(c, counts[c.key] || 0); }).join('')
-          : '';
+        tiles.innerHTML = list.map(function (c) {
+          return '<a class="cat-tile' + (key === c.key ? ' active' : '') + '" href="category.html?c=' +
+            encodeURIComponent(c.key) + '"><b>' + esc(c.label) + '</b><span>' +
+            (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
+        }).join('');
       }
 
       if (chips) {
@@ -601,7 +603,11 @@
         ? all.filter(function (p) { return catOf(p).key === key; })
         : [];
 
-      if (cl) cl.textContent = key ? (rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج في القسم' : '') : '';
+      if (cl) {
+        cl.textContent = key
+          ? (rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج في القسم' : '')
+          : (all.length ? all.length.toLocaleString('ar-EG') + ' منتج في ' + list.length.toLocaleString('ar-EG') + ' قسم — اختار قسم تعرض منتجاته' : '');
+      }
 
       if (grid) {
         if (!key) {
