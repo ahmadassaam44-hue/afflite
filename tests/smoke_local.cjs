@@ -74,6 +74,13 @@ async function open(file, query, wait, seed) {
     cats: home.d.querySelectorAll('#homeCats .cat-tile').length,
     errs: home.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
   };
+  out.pwa = {
+    manifest: !!home.d.querySelector('link[rel="manifest"]'),
+    theme: (home.d.querySelector('meta[name="theme-color"]') || {}).content,
+    install_btn: !!home.d.querySelector('#pwaInstall'),
+    apple_icon: !!home.d.querySelector('link[rel="apple-touch-icon"]'),
+    cam_btns: home.d.querySelectorAll('.search .cam-btn').length
+  };
 
   const prods = await open('store/products.html');
   out.products = { cards: prods.d.querySelectorAll('#prodGrid .card').length, errs: prods.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3) };
@@ -164,7 +171,9 @@ async function open(file, query, wait, seed) {
     price: (ord.d.querySelector('#oMarketPrice') || {}).value,
     has_img: !!ord.d.querySelector('#oImgUrl'),
     has_note: !!ord.d.querySelector('#oFindNote'),
-    cities: ord.d.querySelectorAll('#oCity option').length
+    contact_fields: ord.d.querySelectorAll('#oName,#oPhone,#oGov,#oCity').length,
+    contact_slot: !!ord.d.querySelector('#oContact'),
+    errs: ord.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
   };
 
   // لوحة المسوق: سايد بار جانبي مستقل

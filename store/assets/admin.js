@@ -32,6 +32,7 @@
       if ($('#aiSetup')) $('#aiSetup').hidden = true;
       if ($('#aiBase')) $('#aiBase').value = st.base || '';
       if ($('#aiModel')) $('#aiModel').value = st.model || '';
+      if ($('#aiVision')) $('#aiVision').value = st.vision || '';
       state(st.has_key ? ('متصل — المفتاح ينتهي بـ ' + (st.key_tail || '')) : 'مفيش مفتاح محفوظ لحد الآن', !st.has_key);
     } else {
       if ($('#admSetup')) $('#admSetup').hidden = false;
@@ -62,7 +63,11 @@
     var b = $('#aiSave');
     b.disabled = true; b.textContent = 'بنحفظ…';
     state('بنحفظ…');
+    var vision = ($('#aiVision') ? ($('#aiVision').value || '').trim() : '');
     SB.saveAi(base, key, model).then(function () {
+      if (vision && window.SB.saveVision) return window.SB.saveVision(vision);
+      return true;
+    }).then(function () {
       b.disabled = false; b.textContent = 'حفظ الإعدادات';
       state('اتحفظ ✅');
       if ($('#aiKey')) $('#aiKey').value = '';

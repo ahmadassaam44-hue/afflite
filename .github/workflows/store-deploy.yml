@@ -65,7 +65,8 @@ jobs:
           checks={}
           for rel in ['index.html','products.html','product.html','order.html','login.html','register.html',
                       'forgot.html','reset.html','marketer.html','.htaccess',
-                      'assets/store.js','assets/store.css','assets/sb.js','assets/theme.css','assets/style.css']:
+                      'assets/store.js','assets/store.css','assets/sb.js','assets/theme.css','assets/style.css',
+                      'manifest.webmanifest','sw.js','assets/icons/icon-192.png']:
               local='store/'+rel
               try: r=ftp.size(posixpath.join(root,rel))
               except Exception: r='ERR'

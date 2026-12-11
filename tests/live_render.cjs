@@ -74,6 +74,10 @@ class CookieLoader extends ResourceLoader {
     nav: [...d.querySelectorAll('#mainNav a')].map((a) => a.textContent.trim()),
     hero: (d.querySelector('#heroCount') || {}).textContent,
     shop_icons: d.querySelectorAll('.shop-bar .ic-btn').length,
+    manifest: !!d.querySelector('link[rel="manifest"]'),
+    install_btn: !!d.querySelector('#pwaInstall'),
+    cam_btn: d.querySelectorAll('.search .cam-btn').length,
+    login_btns: d.querySelectorAll('#navActions a[href="login.html"],#navActions a[href="register.html"]').length,
     firstHref: (d.querySelector('#homeSections a.card-img') || {}).getAttribute
       ? d.querySelector('#homeSections a.card-img').getAttribute('href') : null
   };
@@ -217,6 +221,7 @@ class CookieLoader extends ResourceLoader {
       price: (dd.querySelector('#oMarketPrice') || {}).value,
       image_field: !!dd.querySelector('#oImgUrl'),
       markup_field: !!dd.querySelector('#oMarkup'),
+      contact_fields: dd.querySelectorAll('#oName,#oPhone,#oGov,#oCity').length,
       no_price_hint: !/مش لازم تعرف السعر/.test(pg.text),
       no_form_note: !/بالضغط على «تأكيد الطلب» بيتم/.test(pg.text),
       note_field: !!dd.querySelector('#oFindNote'),

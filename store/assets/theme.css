@@ -532,3 +532,54 @@ main > .wrap:last-child{padding-bottom:2.2rem}
 .cs-row.total{border-top:1px dashed var(--line); margin-top:.4rem; padding-top:.6rem; font-size:1.05rem}
 .cart-sum .btn{width:100%; margin-top:.65rem; justify-content:center}
 @media (max-width:820px){ .cart-grid{grid-template-columns:1fr} .cart-sum{position:static} }
+
+/* ---------- بحث بالصور ---------- */
+.search{display:flex; align-items:center; gap:.4rem}
+.search input{flex:1; min-width:0}
+.search .cam-btn{
+  flex:0 0 auto; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+  background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); color:#fff;
+  font-size:1.05rem; cursor:pointer; transition:.18s; padding:0;
+}
+.search .cam-btn:hover{background:rgba(255,255,255,.3)}
+.search .cam-btn:disabled{opacity:.6; cursor:progress}
+
+/* ---------- تثبيت التطبيق ---------- */
+.pwa-strip{display:flex; justify-content:center; margin:.85rem 0 .2rem}
+.pwa-strip[hidden]{display:none}
+.pwa-btn{
+  display:inline-flex; align-items:center; gap:.45rem; cursor:pointer;
+  background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; border:0;
+  font:inherit; font-weight:800; font-size:.92rem; padding:.62rem 1.15rem; border-radius:999px;
+  box-shadow:0 10px 22px rgba(91,75,255,.28);
+}
+.pwa-btn:hover{filter:brightness(1.06)}
+#siteFoot .pwa-btn{margin-top:.6rem; font-size:.82rem; padding:.5rem .9rem; box-shadow:none}
+
+.pwa-sheet{position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:1rem;
+  background:rgba(14,17,38,.58); backdrop-filter:blur(3px)}
+.pwa-card{position:relative; width:100%; max-width:430px; background:#fff; border-radius:22px;
+  padding:1.35rem 1.25rem 1.15rem; box-shadow:0 30px 60px rgba(10,12,30,.28)}
+.pwa-card h3{margin:0 0 .7rem; font-size:1.08rem; color:#171a2e}
+.pwa-card ol{margin:0 0 .7rem; padding-inline-start:1.2rem; line-height:2; font-size:.92rem; color:#3a3f57}
+.pwa-card b{color:#4b3dff}
+.pwa-note{margin:0; font-size:.8rem; color:#6b7285; line-height:1.9}
+.pwa-x{position:absolute; inset-inline-start:.7rem; top:.55rem; background:#f2f2f8; border:0;
+  width:30px; height:30px; border-radius:50%; cursor:pointer; color:#4a4f68; font-size:.9rem}
+
+/* ---------- بيانات التوصيل في صفحة الطلب (تظهر عند الحاجة بس) ---------- */
+.contact-chip{
+  background:#f4f2ff; border:1px solid #e3ddff; color:#3c3560; border-radius:14px;
+  padding:.7rem .9rem; font-size:.9rem; font-weight:600;
+}
+.contact-chip a{color:#5b4bff; font-weight:800; margin-inline-start:.4rem}
+.ask-contact{background:#fff8ec; border:1px solid #ffe3b8; border-radius:16px; padding:.9rem 1rem}
+.ask-title{margin:0 0 .6rem; font-size:.9rem; font-weight:700; color:#8a5a00}
+.ask-title a{color:#5b4bff}
+.ask-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem}
+.ask-grid label{display:flex; flex-direction:column; gap:.3rem; font-size:.82rem; font-weight:700; color:#4a4f68}
+.ask-grid input,.ask-grid select{
+  border:1px solid #e2e0ef; border-radius:12px; padding:.55rem .7rem; font:inherit;
+  font-size:.9rem; background:#fff; color:#20263f;
+}
+.ask-grid input:focus,.ask-grid select:focus{outline:none; border-color:#8b7bff}

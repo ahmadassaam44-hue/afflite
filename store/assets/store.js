@@ -176,15 +176,11 @@
     if (!acts) return;
     var u = window.SB.user();
     acts.innerHTML = shopBarHtml() + (u
-      ? '<span class="user-chip" title="' + esc(u.email || '') + '">👤 ' +
-          esc(((u.user_metadata || {}).full_name) || (u.email || '').split('@')[0] || 'مسوّق') + '</span>' +
-        '<a class="btn btn-soft btn-sm" href="marketer.html">لوحتي</a>' +
-        '<button class="btn btn-ghost2 btn-sm" id="navLogout" type="button">خروج</button>'
-      : '<a class="btn btn-ghost2 btn-sm" href="login.html">دخول</a>' +
-        '<a class="btn btn-brand btn-sm" href="register.html">انضم كمسوّق</a>');
-    var lo = $('#navLogout');
-    if (lo) lo.onclick = function () { window.SB.signOut(); location.href = 'index.html'; };
+      ? '<a class="ic-btn" href="marketer.html" aria-label="حسابي" title="' +
+          esc(u.email || 'حسابي') + '">👤</a>'
+      : '<a class="ic-btn" href="login.html" aria-label="دخول / حسابي" title="دخول / حسابي">👤</a>');
     wireShop();
+    wireImgSearch();
   }
 
   function renderChrome() {
@@ -858,9 +854,43 @@
     if ($('#oSvcKey')) $('#oSvcKey').value = key;
     if ($('#oMkWrap') && refCode()) $('#oMkWrap').hidden = false;
 
-    fillGovs($('#oGov'));
-    fillCities($('#oCity'), '');
-    if ($('#oGov')) $('#oGov').onchange = function () { fillCities($('#oCity'), this.value); };
+    /* بيانات التوصيل: بتتملى أوتوماتيك من الحساب — مش بتظهر في الفورم */
+    var contact = { name: '', phone: '', gov: '', city: '', ready: false };
+    var u0 = window.SB.user();
+    var meta = (u0 && u0.user_metadata) || {};
+    if (u0) {
+      window.SB.myProfile().then(function (pr) {
+        contact.name = (pr && pr.name) || meta.full_name || '';
+        contact.phone = String((pr && pr.phone) || meta.phone || '').replace(/\D/g, '');
+        contact.gov = meta.gov || '';
+        contact.city = meta.city || '';
+        contact.ready = !!(contact.name && /^01[0-9]{9}$/.test(contact.phone) && contact.gov);
+        if (contact.ready) {
+          var box = $('#oContact');
+          if (box) box.innerHTML = '<div class="contact-chip">بنتوصل على: <b>' + esc(contact.name) +
+            '</b> · <span dir="ltr">' + esc(contact.phone) + '</span> · <b>' + esc(contact.gov) +
+            '</b> <a href="marketer.html#profile">تعديل</a></div>';
+        }
+      }).catch(function () {});
+    }
+
+    function askContact() {
+      var box = $('#oContact');
+      if (!box || box.querySelector('#oName')) return;
+      box.innerHTML =
+        '<div class="ask-contact">' +
+          '<p class="ask-title">محتاجين بيانات التوصيل مرة واحدة بس' +
+            (u0 ? '' : ' — أو <a href="login.html">سجّل دخولك</a> وبياناتك هتتملى لوحدها') + '</p>' +
+          '<div class="ask-grid">' +
+            '<label>الاسم<input id="oName" type="text" autocomplete="name" placeholder="اسمك بالكامل" /></label>' +
+            '<label>الموبايل<input id="oPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" /></label>' +
+            '<label>المحافظة<select id="oGov"></select></label>' +
+          '</div>' +
+        '</div>';
+      fillGovs($('#oGov'));
+      var first = $('#oName');
+      if (first) first.focus();
+    }
 
     function money(v) { return window.SB.money(v); }
 
@@ -933,10 +963,10 @@
       var err = $('#oErr');
       err.textContent = '';
       var data = {
-        name: ($('#oName').value || '').trim(),
-        phone: ($('#oPhone').value || '').trim().replace(/\s|-/g, ''),
-        gov: ($('#oGov') || {}).value || '',
-        city: ($('#oCity') ? $('#oCity').value : ''),
+        name: ($('#oName') ? ($('#oName').value || '').trim() : contact.name),
+        phone: ($('#oPhone') ? ($('#oPhone').value || '').trim().replace(/\s|-/g, '') : contact.phone),
+        gov: ($('#oGov') ? ($('#oGov').value || '') : contact.gov),
+        city: ($('#oCity') ? $('#oCity').value : contact.city),
         address: ($('#oAddress') ? ($('#oAddress').value || '').trim() : ''),
         product: (nameEl ? nameEl.value : '').trim(),
         image: (imgEl ? imgEl.value : '').trim(),
@@ -945,10 +975,12 @@
         note: ($('#oFindNote') ? $('#oFindNote').value : '').trim(),
         qty: Number($('#oQty').value) || 1
       };
-      if (data.name.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
-      if (!/^01[0-9]{9}$/.test(data.phone)) return (err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');
-      if (!data.gov) return (err.textContent = 'اختار المحافظة');
-      if ($('#oCity') && !data.city) return (err.textContent = 'اختار المدينة / المنطقة');
+      if (!data.name || data.name.length < 3 || !/^01[0-9]{9}$/.test(data.phone) || !data.gov) {
+        askContact();
+        err.textContent = 'كمّل بيانات التوصيل اللي ظهرت تحت';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        return;
+      }
       if (!data.product) return (err.textContent = 'اكتب اسم المنتج المطلوب');
 
       var btn = $('#oSubmit');
@@ -1234,9 +1266,161 @@
     };
   }
 
+  /* ---------------- بحث بالصور ---------------- */
+  function wireImgSearch() {
+    document.querySelectorAll('.search').forEach(function (form) {
+      if (form.querySelector('.cam-btn')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cam-btn ic-btn';
+      b.title = 'دوّر بصورة';
+      b.setAttribute('aria-label', 'بحث بالصور');
+      b.innerHTML = '📷';
+      form.appendChild(b);
+      var inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = 'image/*';
+      inp.hidden = true;
+      b.parentNode.appendChild(inp);
+      b.onclick = function () { inp.click(); };
+      inp.onchange = function () {
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        runImageSearch(f, b);
+        inp.value = '';
+      };
+    });
+  }
+
+  function shrinkImage(file, maxSide, cb) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () {
+      var w = im.width, h = im.height, k = Math.min(1, maxSide / Math.max(w, h));
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * k); c.height = Math.round(h * k);
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      cb(c.toDataURL('image/jpeg', 0.72));
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); cb(''); };
+    im.src = url;
+  }
+
+  function runImageSearch(file, btn) {
+    var old = btn.innerHTML;
+    btn.innerHTML = '⏳';
+    btn.disabled = true;
+    function done(msg) { btn.innerHTML = old; btn.disabled = false; if (msg) toast2(msg); }
+    shrinkImage(file, 448, function (dataUrl) {
+      if (!dataUrl) return done('الصورة مش مقروءة — جرّب صورة تانية');
+      toast2('بندوّر على الصورة… لحظة');
+      window.SB.aiVision(dataUrl).then(function (words) {
+        words = String(words || '').replace(/[\r\n]+/g, ' ').replace(/[^\u0600-\u06FF\w\s]/g, ' ').trim();
+        var list = words.split(/\s+/).filter(function (w) { return w.length > 1 && w !== 'المنتج' && w !== 'منتج'; }).slice(0, 6);
+        if (!list.length) return done('مقدرناش نعرف المنتج — جرّب بكلمة أو صورة أوضح');
+        done('لقينا: ' + list.join(' '));
+        location.href = 'products.html?q=' + encodeURIComponent(list.join(' ').slice(0, 40));
+      }).catch(function () {
+        done('بحث الصور محتاج تفعيل الذكاء الاصطناعي من لوحة الأدمن (admin.html).');
+      });
+    });
+  }
+
+  /* ---------------- تثبيت التطبيق (أندرويد / آيفون / كمبيوتر) ---------------- */
+  var installEvt = null;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true ||
+      document.referrer.indexOf('android-app://') === 0;
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function pwaBtnHtml() {
+    return '<button type="button" class="pwa-btn" id="pwaInstall" hidden>📲 ثبّت التطبيق على جهازك</button>';
+  }
+
+  function iosSheet() {
+    var box = $('#pwaSheet');
+    if (box) { box.classList.add('on'); return; }
+    box = document.createElement('div');
+    box.className = 'pwa-sheet on';
+    box.id = 'pwaSheet';
+    box.innerHTML =
+      '<div class="pwa-card">' +
+        '<button type="button" class="pwa-x" id="pwaX" aria-label="إغلاق">✕</button>' +
+        '<h3>ثبّت ديلي ستور على الآيفون</h3>' +
+        '<ol>' +
+          '<li>افتح الموقع في <b>Safari</b>.</li>' +
+          '<li>اضغط زرار <b>المشاركة</b> (مربع فيه سهم لفوق ⬆️) في آخر الشاشة.</li>' +
+          '<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> من القائمة.</li>' +
+          '<li>اضغط <b>«إضافة»</b> — الأيقونة هتنزل على جهازك زي أي تطبيق.</li>' +
+        '</ol>' +
+        '<p class="pwa-note">على الأندرويد: من قائمة المتصفح (⋮) → «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>وعلى الكمبيوتر: فيه أيقونة تثبيت ⊕ في شريط العنوان في Chrome/Edge.</p>' +
+      '</div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.id === 'pwaX') box.classList.remove('on');
+    });
+  }
+
+  function initPWA() {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+    if (isStandalone()) return;
+
+    var btns = [];
+    function addBtn(host) {
+      if (!host) return;
+      var b = document.createElement('div');
+      b.innerHTML = pwaBtnHtml();
+      var el = b.firstChild;
+      host.appendChild(el);
+      el.hidden = false;
+      btns.push(el);
+      el.onclick = function () {
+        if (installEvt) { installEvt.prompt(); return; }
+        iosSheet();
+      };
+    }
+    var footCol = document.querySelector('#siteFoot .wrap > div:last-child');
+    if (footCol) addBtn(footCol);
+    var bar = $('#homeSearch');
+    if (bar && bar.parentNode) {
+      var strip = document.createElement('div');
+      strip.className = 'pwa-strip';
+      bar.parentNode.insertBefore(strip, bar.nextSibling);
+      addBtn(strip);
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      installEvt = e;
+      btns.forEach(function (b) { b.hidden = false; });
+      var strip = document.querySelector('.pwa-strip');
+      if (strip) strip.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      btns.forEach(function (b) { b.hidden = true; });
+      var strip = document.querySelector('.pwa-strip');
+      if (strip) strip.hidden = true;
+      toast2('تم تثبيت التطبيق على جهازك ✅');
+    });
+    if (isIOS()) {/* الزرار بيفتح تعليمات */ }
+  }
+
   /* ---------------- التشغيل ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
     renderChrome();
+    initPWA();
     var page = document.body.getAttribute('data-page');
     if (page === 'home') pageHome();
     else if (page === 'products') pageProducts();

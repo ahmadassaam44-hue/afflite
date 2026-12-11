@@ -192,13 +192,49 @@ jobs:
                  select value into k from public.app_settings where key='ai_key';
                  select value into m from public.app_settings where key='ai_model';
                  return jsonb_build_object('base',coalesce(b,''),'model',coalesce(m,''),
+                                           'vision', coalesce((select value from public.app_settings where key='ai_vision_model'),''),
                                            'has_key', coalesce(k,'') <> '', 'key_tail', right(coalesce(k,''),4));
                end $fn$;""",'ai_status')
           q("grant execute on function public.ai_status() to authenticated;",'ai_status_grant')
 
+          q("""create or replace function public.ai_http(p_url text, p_headers jsonb, p_body jsonb)
+               returns text language plpgsql security definer as $fn$
+               declare req bigint; code int; content text; i int; sch text;
+               begin
+                 foreach sch in array array['net',''] loop
+                   begin
+                     if sch = '' then
+                       execute 'select http_post(url := $1, headers := $2, body := $3)' into req
+                         using p_url, p_headers, p_body;
+                     else
+                       execute format('select %I.http_post(url := $1, headers := $2, body := $3)', sch) into req
+                         using p_url, p_headers, p_body;
+                     end if;
+                     exit;
+                   exception when others then req := null;
+                   end;
+                 end loop;
+                 if req is null then return ''; end if;
+                 for i in 1..24 loop
+                   perform pg_sleep(0.5);
+                   begin
+                     if sch = '' then
+                       execute 'select status_code, content from _http_response where id = $1' into code, content using req;
+                     else
+                       execute format('select status_code, content from %I._http_response where id = $1', sch) into code, content using req;
+                     end if;
+                     if code is not null then exit; end if;
+                   exception when others then code := null;
+                   end;
+                 end loop;
+                 if code is null then return ''; end if;
+                 return content;
+               end $fn$;""",'ai_http')
+          q("revoke all on function public.ai_http(text,jsonb,jsonb) from anon, authenticated;",'ai_http_revoke')
+
           q("""create or replace function public.ai_chat(p_prompt text, p_max int default 400)
                returns text language plpgsql security definer as $fn$
-               declare b text; k text; m text; req bigint; code int; content text; i int;
+               declare b text; k text; m text; raw text;
                begin
                  select value into b from public.app_settings where key='ai_base';
                  select value into k from public.app_settings where key='ai_key';
@@ -206,24 +242,67 @@ jobs:
                  if coalesce(b,'') = '' or coalesce(k,'') = '' then return ''; end if;
                  b := rtrim(b,'/');
                  if coalesce(m,'') = '' then m := 'meta-llama/llama-3.3-70b-instruct:free'; end if;
-                 select net.http_post(
-                   url := b || '/chat/completions',
-                   headers := jsonb_build_object('Content-Type','application/json','Authorization','Bearer ' || k),
-                   body := jsonb_build_object('model', m,
+                 raw := public.ai_http(
+                   b || '/chat/completions',
+                   jsonb_build_object('Content-Type','application/json','Authorization','Bearer ' || k),
+                   jsonb_build_object('model', m,
                              'messages', jsonb_build_array(jsonb_build_object('role','user','content',p_prompt)),
-                             'max_tokens', p_max, 'temperature', 0.4)
-                 ) into req;
-                 for i in 1..40 loop
-                   perform pg_sleep(0.5);
-                   select status_code, content into code, content from net._http_response where id = req;
-                   if code is not null then exit; end if;
-                 end loop;
-                 if code is null then return ''; end if;
+                             'max_tokens', p_max, 'temperature', 0.4));
+                 if coalesce(raw,'') = '' then return ''; end if;
                  begin
-                   return (content::jsonb -> 'choices' -> 0 -> 'message' ->> 'content');
+                   return (raw::jsonb -> 'choices' -> 0 -> 'message' ->> 'content');
                  exception when others then return ''; end;
                end $fn$;""",'ai_chat')
           q("grant execute on function public.ai_chat(text,int) to anon, authenticated;",'ai_chat_grant')
+
+          q("""create or replace function public.ai_vision(p_image text)
+               returns text language plpgsql security definer as $fn$
+               declare b text; k text; m text; raw text; models text[]; mm text;
+               begin
+                 if coalesce(p_image,'') = '' or length(p_image) > 400000 then return ''; end if;
+                 select value into b from public.app_settings where key='ai_base';
+                 select value into k from public.app_settings where key='ai_key';
+                 select value into m from public.app_settings where key='ai_vision_model';
+                 if coalesce(b,'') = '' or coalesce(k,'') = '' then return ''; end if;
+                 if coalesce(m,'') = '' then m := 'qwen/qwen2.5-vl-72b-instruct:free'; end if;
+                 b := rtrim(b,'/');
+                 models := array[m, 'meta-llama/llama-3.2-11b-vision-instruct:free',
+                                   'google/gemini-2.0-flash-exp:free', 'qwen/qwen2.5-vl-72b-instruct:free'];
+                 foreach mm in array models loop
+                   raw := public.ai_http(
+                     b || '/chat/completions',
+                     jsonb_build_object('Content-Type','application/json','Authorization','Bearer ' || k),
+                     jsonb_build_object('model', mm, 'max_tokens', 60, 'temperature', 0.2,
+                       'messages', jsonb_build_array(jsonb_build_object(
+                         'role','user',
+                         'content', jsonb_build_array(
+                           jsonb_build_object('type','text','text',
+                             'اكتب كلمات مفتاحية عربية قصيرة (من 2 لـ 5 كلمات) تصف المنتج في الصورة للبحث في متجر. اكتب الكلمات بس في سطر واحد بدون شرح وبدون ترقيم.'),
+                           jsonb_build_object('type','image_url','image_url', jsonb_build_object('url', p_image))
+                         )))));
+                   if coalesce(raw,'') <> '' then
+                     begin
+                       raw := raw::jsonb -> 'choices' -> 0 -> 'message' ->> 'content';
+                     exception when others then raw := ''; end;
+                     if coalesce(raw,'') <> '' then return trim(raw); end if;
+                   end if;
+                 end loop;
+                 return '';
+               end $fn$;""",'ai_vision')
+          q("grant execute on function public.ai_vision(text) to anon, authenticated;",'ai_vision_grant')
+          q("""create or replace function public.admin_save_vision(p_model text)
+               returns boolean language plpgsql security definer as $fn$
+               declare me text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 insert into public.app_settings(key,value) values ('ai_vision_model',coalesce(p_model,''))
+                   on conflict (key) do update set value = coalesce(excluded.value,''), updated_at = now();
+                 return true;
+               end $fn$;""",'admin_save_vision')
+          q("grant execute on function public.admin_save_vision(text) to authenticated;",'save_vision_grant')
           q("create extension if not exists pg_net;",'pg_net')
 
           q("""create or replace function public.admin_set_bundle(p_uid text, p_uids text[])

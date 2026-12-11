@@ -638,6 +638,21 @@
       }).catch(function () { return ''; });
     });
   }
+  function aiVision(dataUrl) {
+    return ping().then(function (mode) {
+      if (mode === 'demo') throw new Error('بحث الصور مش متاح في وضع العرض');
+      return fetch(CONFIG.url + '/rest/v1/rpc/ai_vision', {
+        method: 'POST',
+        headers: headers({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ p_image: String(dataUrl || '') })
+      }).then(function (r) { return r.text(); }).then(function (t) {
+        var v;
+        try { v = JSON.parse(t); } catch (e) { v = ''; }
+        if (typeof v !== 'string' || !v.trim()) throw new Error('الذكاء الاصطناعي مش مفعّل');
+        return v;
+      });
+    });
+  }
   function aiStatus() {
     return fetch(CONFIG.url + '/rest/v1/rpc/ai_status', {
       method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
@@ -653,6 +668,12 @@
       if (!r.ok) return r.text().then(function (t) { throw new Error(t.slice(0, 200)); });
       return true;
     });
+  }
+  function saveVision(model) {
+    return fetch(CONFIG.url + '/rest/v1/rpc/admin_save_vision', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_model: model || '' })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
   function claimAdmin() {
     return fetch(CONFIG.url + '/rest/v1/rpc/claim_admin', {
@@ -714,8 +735,10 @@
     teamMembers: teamMembers,
     teamStats: teamStats,
     aiChat: aiChat,
+    aiVision: aiVision,
     aiStatus: aiStatus,
     saveAi: saveAi,
+    saveVision: saveVision,
     claimAdmin: claimAdmin,
     setBundle: setBundle,
     productsByUids: productsByUids
