@@ -1,11 +1,18 @@
 {
- "at": "2026-12-11T00:36:41Z",
+ "at": "2026-12-11T00:39:04Z",
  "orders_total": 199,
  "orders_matched": 26,
  "orders_unmatched": 173,
+ "status_breakdown": {
+  "delivered": 46,
+  "cancelled": 96,
+  "returned": 46,
+  "no_answer": 8,
+  "pending": 3
+ },
  "products_total": 3327,
- "products_with_sales": 9,
- "clothing_products": 377,
+ "products_with_sales": 5,
+ "clothing_products": 362,
  "top50": [
   {
    "uid": "safqa#689e5794cea36353d6edde02",
@@ -14,19 +21,8 @@
    "price": 220.0,
    "stock": "661",
    "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1771321073307-IMG_6675.webp",
-   "sold_qty": 12,
-   "orders_count": 12,
-   "clothing": false
-  },
-  {
-   "uid": "angazny#2697",
-   "platform": "angazny",
-   "name": "كرسي السجود",
-   "price": 325.0,
-   "stock": "0",
-   "image": "https://angazny.fra1.cdn.digitaloceanspaces.com/imgs/SZY17787/EOCaSK4yIpDn29XEsEEVb6iIh6Y0jPF6587bhH75.jpg",
-   "sold_qty": 8,
-   "orders_count": 6,
+   "sold_qty": 3,
+   "orders_count": 3,
    "clothing": false
   },
   {
@@ -41,34 +37,12 @@
    "clothing": false
   },
   {
-   "uid": "timehand#trtan-alasyl-f5JW2h",
-   "platform": "timehand",
-   "name": "ترتان الأصيل",
-   "price": 430.0,
-   "stock": "40",
-   "image": "https://time-hand.com/storage/app/public/product/2026-09-21-6ab16d94929e3.png",
-   "sold_qty": 1,
-   "orders_count": 1,
-   "clothing": false
-  },
-  {
-   "uid": "timehand#gakt-adidas-ootrbrof-3YhOu2",
-   "platform": "timehand",
-   "name": "جاكت adidas ووتربروف",
-   "price": 280.0,
-   "stock": "58",
-   "image": "https://time-hand.com/storage/app/public/product/2025-10-17-68f29ec332a5b.png",
-   "sold_qty": 1,
-   "orders_count": 1,
-   "clothing": false
-  },
-  {
-   "uid": "safqa#6850a6f4cd2f1d95c339a7d6",
-   "platform": "safqa",
-   "name": "حزام الحمل الطبي",
-   "price": 210.0,
-   "stock": "463",
-   "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1772198146391-IMG_7005.webp",
+   "uid": "angazny#2697",
+   "platform": "angazny",
+   "name": "كرسي السجود",
+   "price": 325.0,
+   "stock": "0",
+   "image": "https://angazny.fra1.cdn.digitaloceanspaces.com/imgs/SZY17787/EOCaSK4yIpDn29XEsEEVb6iIh6Y0jPF6587bhH75.jpg",
    "sold_qty": 1,
    "orders_count": 1,
    "clothing": false
@@ -83,19 +57,8 @@
    "sold_qty": 1,
    "orders_count": 1,
    "clothing": false
-  },
-  {
-   "uid": "safqa#695eb5c7ddc488a504506e97",
-   "platform": "safqa",
-   "name": "شفاط ومضخة لبن يدوي",
-   "price": 260.0,
-   "stock": "469",
-   "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1771259530381-IMG_6598.webp",
-   "sold_qty": 1,
-   "orders_count": 1,
-   "clothing": false
   }
  ],
- "keep_count": 385,
- "delete_count": 2942
+ "keep_count": 366,
+ "delete_count": 2961
 }
