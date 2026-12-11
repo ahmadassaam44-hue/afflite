@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
 
+# manual-refresh: تشغيل قراءة جديدة عند الحاجة
 concurrency:
   group: stock-snapshot
   cancel-in-progress: false
