@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:45:34Z",
+ "at": "2026-12-11T15:48:39Z",
  "orders_cols": [
   "id",
   "user_email",
@@ -19,7 +19,9 @@
   "marketer_ref",
   "visitor_id",
   "note",
-  "updated_at"
+  "updated_at",
+  "image_url",
+  "market_price"
  ],
  "reviews_cols": [
   "id",
@@ -187,6 +189,30 @@
    "SELECT"
   ]
  ],
+ "orders_cols_after": [
+  "id",
+  "user_email",
+  "platform",
+  "product_id",
+  "status",
+  "created_at",
+  "pname",
+  "customer_name",
+  "customer_phone",
+  "city",
+  "address",
+  "qty",
+  "unit_price",
+  "ship_fee",
+  "total",
+  "marketer_ref",
+  "visitor_id",
+  "note",
+  "updated_at",
+  "image_url",
+  "market_price"
+ ],
+ "order_insert_test": "ok",
  "counts": [
   {
    "products": 159,
