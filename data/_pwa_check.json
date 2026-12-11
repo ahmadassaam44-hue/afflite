@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:17:12.903Z",
+ "at": "2026-12-11T22:20:59.083Z",
  "base": "https://egytvpro.ct.ws/",
  "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "beforeinstallprompt": 0,
@@ -68,7 +68,46 @@
   ],
   "hasParsed": true
  },
+ "probes": {
+  "manifest.webmanifest": {
+   "status": 200,
+   "ctype": "text/html",
+   "len": 861,
+   "head": "<html><body><script type=\"text/javascript\" sr"
+  },
+  "manifest.json": {
+   "status": 200,
+   "ctype": "text/html",
+   "len": 854,
+   "head": "<html><body><script type=\"text/javascript\" sr"
+  },
+  "assets/theme.css": {
+   "status": 200,
+   "ctype": "text/css",
+   "len": 32378,
+   "head": "/* =========================================="
+  },
+  "sw.js": {
+   "status": 200,
+   "ctype": "text/html",
+   "len": 846,
+   "head": "<html><body><script type=\"text/javascript\" sr"
+  },
+  "assets/icons/icon-192.png": {
+   "status": 200,
+   "ctype": "image/png",
+   "len": 5230,
+   "head": "�PNG \u001a \u0000\u0000\u0000 IHDR\u0000\u0000\u0000�\u0000\u0000\u0000�\b\u0006\u0000\u0000\u0000R�l\u0007\u0000\u0000\u0000 pHYs\u0000\u0000\u000e�"
+  },
+  "robots.txt": {
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "len": 11909,
+   "head": "<!DOCTYPE html> <html lang=\"en\"> <head> "
+  }
+ },
  "logs": [
+  "console: Manifest: Line: 1, column: 1, Syntax error.",
   "console: Manifest: Line: 1, column: 1, Syntax error."
  ]
 }
