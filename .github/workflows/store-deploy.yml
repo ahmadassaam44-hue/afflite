@@ -62,7 +62,9 @@ jobs:
                   try: ftp.delete(posixpath.join(base,stale)); removed.append(posixpath.join(base,stale))
                   except Exception: pass
           checks={}
-          for rel in ['index.html','products.html','order.html','assets/store.js','assets/store.css','assets/sb.js']:
+          for rel in ['index.html','products.html','product.html','order.html','login.html','register.html',
+                      'forgot.html','reset.html','marketer.html','.htaccess',
+                      'assets/store.js','assets/store.css','assets/sb.js','assets/theme.css','assets/style.css']:
               local='store/'+rel
               try: r=ftp.size(posixpath.join(root,rel))
               except Exception: r='ERR'
@@ -95,3 +97,5 @@ jobs:
 # d7
 
 # d8
+
+# d9
