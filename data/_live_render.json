@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T23:22:19.150Z",
+ "at": "2026-12-11T23:43:38.476Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -40,15 +40,15 @@
   "install_btn": true,
   "cam_btn": 1,
   "login_btns": 1,
-  "firstHref": "product.html?p=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy"
+  "firstHref": "product.html?p=c2hvcG1hcnQjY2ZmOWY2MGEtYjQ0MC00ZjI1LWEzNTAtYjY5YzFiN2RmZWI5"
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261231a",
-  "assets/store.js?v=20261231a"
+  "assets/sb.js?v=20270101a",
+  "assets/store.js?v=20270101a"
  ],
  "product_page": {
-  "title": "Self-wringing microfiber flat floor mop",
+  "title": "22-in-1 Multifunctional Vegetable and Fruit Chopper",
   "reviews": 0,
   "has_review_form": true,
   "bundle_items": 3,
@@ -199,6 +199,7 @@
    "طلباتي",
    "المحفظة والعمولات",
    "حاسبة الأرباح",
+   "المساعد الذكي",
    "كتالوج المنتجات",
    "طلبات المنتجات",
    "فريقي والإحالات",
@@ -213,7 +214,7 @@
   "requests_tab": true,
   "quick_buttons": true,
   "team_pane": true,
-  "panes": 9,
+  "panes": 10,
   "has_store_header": false,
   "css_loaded": true,
   "catalog_pane": true,
@@ -222,10 +223,27 @@
   "catalog_kpis": 4,
   "pv_modal": true,
   "catalog_btn_copy": false,
+  "ai_pane": true,
+  "ai_chat": true,
+  "ai_picks_box": true,
+  "track_box": true,
+  "order_picker": true,
+  "price_is_hidden": true,
+  "info_sheet": true,
+  "top_products_internal": true,
+  "faq_policy_buttons": 4,
+  "short_copy_btn": true,
   "prod_strip": true,
   "nav_count": true,
   "tab_label": "",
   "mkcss_styled": "grid"
+ },
+ "short_page": {
+  "status": 200,
+  "len": 5182,
+  "has_logic": true,
+  "has_ref": true,
+  "is_html": true
  },
  "order_form": {
   "name": "",
