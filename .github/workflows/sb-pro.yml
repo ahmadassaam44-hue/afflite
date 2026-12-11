@@ -563,6 +563,16 @@ jobs:
           out['ai_funcs']=[r['proname'] for r in (q("select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and proname in ('ai_http','ai_chat','ai_vision','ai_status','admin_save_ai','admin_save_vision','team_stats','claim_admin','admin_set_bundle') order by proname;",'aifuncs') or [])]
           out['ai_vision_nokey']=q("select public.ai_vision('') as v;",'aiv_nokey')
 
+          # 4.6) تحقق من كائنات التعديلات الجديدة
+          out['new_objs']=q("""select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+                 where n.nspname='public' and proname in ('request_product','my_product_requests','admin_product_requests',
+                 'admin_reply_request','admin_orders','admin_set_order_status','admin_save_shipping','save_calc','my_calc',
+                 'admin_add_product','admin_add_category','categories_all') order by proname;""",'newobjs')
+          out['categories_count']=q("select count(*)::int as c from public.categories;",'cats_n')
+          out['product_requests_ok']=q("select count(*)::int as c from public.product_requests;",'preq_n')
+          out['orders_status']=q("select status, count(*)::int as c from public.orders group by status order by status;",'ord_st')
+          out['calc_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='marketers' and column_name like 'calc_%' order by column_name;",'calc_cols') or [])]
+
           # 5) تحقق
           out['products_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='products' order by ordinal_position;",'pcols') or [])]
           out['policies']=[(r['tablename'],r['policyname'],r['cmd']) for r in (q("select tablename,policyname,cmd from pg_policies where schemaname='public' order by tablename;",'pol') or [])]
