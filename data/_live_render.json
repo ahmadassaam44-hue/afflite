@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-11T14:14:42.540Z",
+ "base": "https://egytvpro.ct.ws",
+ "first_bytes": 841,
+ "challenge": true,
+ "cookie_len": 39,
+ "page_bytes": 5441,
+ "page_title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
+ "rendered": {
+  "sections": [
+   "أحدث المنتجات",
+   "الأكثر مبيعاً",
+   "أفضل المنتجات",
+   "الأكثر مشاهدة"
+  ],
+  "cards": 32,
+  "cats": 10,
+  "empty": null,
+  "nav": [
+   "الرئيسية",
+   "المنتجات",
+   "اطلب منتج",
+   "لوحة المسوّق"
+  ],
+  "hero": "١٥٩"
+ },
+ "errors": [],
+ "scripts_loaded": [
+  "assets/sb.js",
+  "assets/store.js"
+ ]
+}
