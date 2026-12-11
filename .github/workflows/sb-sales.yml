@@ -1,0 +1,126 @@
+name: الأكثر مبيعًا لكل منصة (تجميع الطلبات)
+
+# بيقرا الطلبات من app_docs (orders.json) ويطلع تجميع مجهول الهوية:
+# لكل منتج على كل منصة → عدد الطلبات، الكمية، الإيراد، وحالة الطلب.
+# مفيش أي بيانات عميل (اسم/تليفون/عنوان) بتتكتب في الملف.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-sales.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-sales')
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تجميع المبيعات
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, collections, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'
+          TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          def q(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      rows=json.loads(r.read().decode())
+                      print('%-14s OK %d rows' % (label,len(rows))); return rows
+              except urllib.error.HTTPError as e:
+                  print('%-14s FAIL %s' % (label,e.read().decode()[:300])); return None
+          print('docs:', [r.get('name') for r in (q("select name, length(data::text) as n from public.app_docs order by name;",'docs') or [])])
+          got=q("select name, data from public.app_docs where name ilike '%order%';",'orders_doc')
+          raw=None
+          for r in (got or []):
+              print('doc', r.get('name'), 'type', type(r.get('data')).__name__)
+              raw=r.get('data'); break
+          rows=[]
+          if isinstance(raw,dict):
+              for k in ('orders','items','list','data','rows'):
+                  if isinstance(raw.get(k),list): rows=raw[k]; print('list key:',k); break
+              if not rows:
+                  for k,v in raw.items():
+                      if isinstance(v,list): rows=v; print('list key:',k); break
+          elif isinstance(raw,list):
+              rows=raw
+          print('orders:',len(rows))
+          if not rows:
+              raise SystemExit('مفيش طلبات اتقرأت')
+
+          DELIVERED={'delivered','done','completed','delivered_paid'}
+          DEAD={'cancelled','canceled','returned','refunded'}
+          def norm(s): return ' '.join(str(s or '').split()).strip()
+          def num(v):
+              try: return float(v or 0)
+              except Exception: return 0.0
+          def plat_of(o): return norm(o.get('plat') or o.get('platform') or 'غير معروف')
+
+          per=collections.defaultdict(lambda: {'orders':0,'qty':0,'delivered':0,'delivered_qty':0,
+                                               'revenue':0.0,'delivered_rev':0.0,'dead':0,'status':collections.Counter(),
+                                               'first':None,'last':None,'cities':collections.Counter()})
+          plat=collections.defaultdict(lambda: {'orders':0,'qty':0,'delivered':0,'delivered_qty':0,'revenue':0.0,
+                                                'delivered_rev':0.0,'dead':0,'status':collections.Counter()})
+          st_all=collections.Counter()
+          for o in rows:
+              p=plat_of(o); nm=norm(o.get('pname') or o.get('product') or o.get('name') or 'بدون اسم')
+              st=norm(o.get('status') or 'unknown').lower()
+              qty=int(num(o.get('qty') or 1)) or 1
+              tot=num(o.get('total')) or num(o.get('base_price'))*qty
+              at=norm(o.get('at') or o.get('created_at'))[:10]
+              st_all[st]+=1
+              k=(p,nm); d=per[k]
+              d['orders']+=1; d['qty']+=qty; d['revenue']+=tot; d['status'][st]+=1
+              if st in DEAD: d['dead']+=1
+              if st in DELIVERED:
+                  d['delivered']+=1; d['delivered_qty']+=qty; d['delivered_rev']+=tot
+              if at:
+                  d['first']=at if not d['first'] or at<d['first'] else d['first']
+                  d['last']=at if not d['last'] or at>d['last'] else d['last']
+              d['cities'][norm(o.get('city') or '')]+=1
+              s=plat[p]
+              s['orders']+=1; s['qty']+=qty; s['revenue']+=tot; s['status'][st]+=1
+              if st in DEAD: s['dead']+=1
+              if st in DELIVERED:
+                  s['delivered']+=1; s['delivered_qty']+=qty; s['delivered_rev']+=tot
+
+          out_rows=[]
+          for (p,nm),d in per.items():
+              out_rows.append({'plat':p,'name':nm,'orders':d['orders'],'qty':d['qty'],
+                               'delivered':d['delivered'],'delivered_qty':d['delivered_qty'],
+                               'revenue':round(d['revenue'],2),'delivered_rev':round(d['delivered_rev'],2),
+                               'dead':d['dead'],'status':dict(d['status']),
+                               'first':d['first'],'last':d['last'],
+                               'cities':dict(d['cities'].most_common(5))})
+          out_rows.sort(key=lambda r:(-r['delivered_qty'],-r['qty'],-r['revenue']))
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+               'n_orders':len(rows),'status_all':dict(st_all),
+               'platforms':{p:{k:(round(v,2) if isinstance(v,float) else (dict(v) if isinstance(v,collections.Counter) else v))
+                               for k,v in s.items()} for p,s in plat.items()},
+               'rows':out_rows}
+          os.makedirs('data',exist_ok=True)
+          json.dump(out,open('data/_sales_by_product.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print('منتجات×منصة:',len(out_rows),'| حالات:',dict(st_all))
+          for p,s in sorted(plat.items(),key=lambda x:-x[1]['delivered']):
+              print('%-10s orders %3d  delivered %3d  dead %3d  rev %9.0f' % (p,s['orders'],s['delivered'],s['dead'],s['revenue']))
+          PYEOF
+
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_sales_by_product.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "تجميع الأكثر مبيعًا لكل منصة [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
