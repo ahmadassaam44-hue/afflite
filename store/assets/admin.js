@@ -343,13 +343,24 @@
       b.disabled = true; b.textContent = 'بنجرب…';
       state('بنجرب الاتصال…');
       log('اختبار الاتصال…');
-      SB.aiChat('اكتب كلمة واحدة بس: تمام', 20).then(function (t) {
+      var txt = function (t) { return (t && t.status === 'done') ? t.text : ''; };
+      SB.aiAsk('اكتب كلمة واحدة بس: تمام', 32, function (res) {
+        if (res && res.model) log('بنجرب الموديل: ' + res.model);
+      }).then(function (t) {
         b.disabled = false; b.textContent = 'اختبار الاتصال';
-        if (t) { state('الاتصال شغّال ✅'); log('رد الموديل: ' + String(t).slice(0, 120)); }
-        else { state('مفيش رد — راجع الـkey والـbase url', true); log('مفيش رد من المزود (احتمال المفتاح أو الرابط غلط).'); }
-      }).catch(function () {
+        var ans = String(t || '');
+        if (ans && ans.indexOf('⚠️') !== 0 && ans.indexOf('⌛') !== 0) {
+          state('الاتصال شغّال ✅');
+          log('رد الموديل: ' + ans.slice(0, 160));
+        } else {
+          state('مفيش رد — شوف التفاصيل تحت', true);
+          log('التفاصيل: ' + ans.slice(0, 300));
+          log('لو الرسالة بتقول إن الموديل غير موجود: غيّر اسم الموديل، أو سيب الموديل الافتراضي (فيه موديلات بديلة تلقائية).');
+        }
+      }).catch(function (e) {
         b.disabled = false; b.textContent = 'اختبار الاتصال';
         state('فشل الاختبار', true);
+        log('خطأ: ' + String((e && e.message) || e).slice(0, 200));
       });
     });
 

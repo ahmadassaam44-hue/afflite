@@ -1200,10 +1200,18 @@
     var done = function (txt) {
       ST.aiBusy = false;
       if (wait.parentNode) wait.parentNode.removeChild(wait);
-      aiReply(txt || 'مش قادر أوصل للذكاء الاصطناعي دلوقتي — جرّب تاني أو اسأل الدعم.');
+      var t = String(txt || '').trim();
+      aiReply(t || 'مش قادر أوصل للذكاء الاصطناعي دلوقتي — جرّب تاني أو اسأل الدعم.');
     };
-    if (!window.SB || !SB.aiChat) return done('');
-    SB.aiChat(aiContext() + '\nسؤال المسوّق: ' + q, 500).then(function (t) { done(t); }).catch(function () { done(''); });
+    var tick = function (res) {
+      var tx = wait.querySelector('.ai-tx');
+      if (!tx) return;
+      tx.textContent = (res && res.model) ? ('بفكر… (الموديل: ' + String(res.model).split('/').pop() + ')') : 'بفكر…';
+    };
+    if (!window.SB || !SB.aiAsk) return done('');
+    SB.aiAsk(aiContext() + '\nسؤال المسوّق: ' + q, 500, tick)
+      .then(function (t) { done(t); })
+      .catch(function (e) { done('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')); });
   }
   function renderAiSugg() {
     var box = $('#aiSugg');

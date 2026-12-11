@@ -664,6 +664,51 @@
     return rpc('product_by_code', { p_code: String(code || '') }).catch(function () { return null; });
   }
 
+  /* ---------------- AI غير متزامن (start + poll) ---------------- */
+  function aiChatStart(prompt, max) {
+    return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat_start', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_prompt: String(prompt || ''), p_max: max || 400 })
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t) || {}; } catch (e) { return { error: 'رد غير مفهوم من السيرفر' }; }
+    }).catch(function (e) { return { error: String(e.message || e) }; });
+  }
+  function aiChatPoll(id) {
+    return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat_poll', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_id: id })
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t) || {}; } catch (e) { return { status: 'error', text: 'رد غير مفهوم' }; }
+    }).catch(function (e) { return { status: 'error', text: String(e.message || e) }; });
+  }
+  /* بيرجع نص الرد، أو رسالة بادئة بـ⚠️ لو حصل خطأ */
+  function aiAsk(prompt, max, onTick) {
+    return aiChatStart(prompt, max).then(function (st) {
+      if (!st || st.error) return '⚠️ ' + ((st && st.error) || 'مش قادر أبدأ الطلب');
+      var tries = 0;
+      return new Promise(function (resolve) {
+        function tick() {
+          tries++;
+          aiChatPoll(st.id).then(function (res) {
+            if (res && res.status === 'done') return resolve(res.text || '');
+            if (res && res.status === 'error') return resolve('⚠️ ' + (res.text || 'مفيش رد'));
+            if (tries > 42) return resolve('⌛ الموديل بطيء — جرّب تاني');
+            if (onTick) { try { onTick(res || {}); } catch (e) {} }
+            setTimeout(tick, 1400);
+          });
+        }
+        setTimeout(tick, 1200);
+      });
+    });
+  }
+  function aiDiag() {
+    return fetch(CONFIG.url + '/rest/v1/rpc/ai_diag', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'رد غير مفهوم' }; }
+    }).catch(function (e) { return { ok: false, error: String(e.message || e) }; });
+  }
+
   /* ---------------- RPC موحّد ---------------- */
   function rpc(name, body) {
     return ping().then(function (mode) {
@@ -823,6 +868,10 @@
     teamMembers: teamMembers,
     teamStats: teamStats,
     aiChat: aiChat,
+    aiAsk: aiAsk,
+    aiChatStart: aiChatStart,
+    aiChatPoll: aiChatPoll,
+    aiDiag: aiDiag,
     allFaq: allFaq,
     adminFaqList: adminFaqList,
     adminSaveFaq: adminSaveFaq,

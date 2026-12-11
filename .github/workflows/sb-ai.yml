@@ -1,0 +1,84 @@
+name: إصلاح وفحص الذكاء الاصطناعي
+
+# بيطبّق supabase/migrations/20261214_ai_fix.sql (إضافي فقط)
+# وبعدها بيجرب مكالمة حقيقية للموديل ويسجل الخطأ الحقيقي في data/_ai_test.json
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-ai.yml'
+      - 'supabase/migrations/20261214_ai_fix.sql'
+
+permissions:
+  contents: write
+
+jobs:
+  ai:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-ai')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تنفيذ وفحص
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+
+          REF = 'hbhuxhphlpgwqynstytw'
+          TOKEN = (os.environ.get('SB_TOKEN') or '').strip()
+          API = 'https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+
+          def q(sql, label=''):
+              req = urllib.request.Request(API, data=json.dumps({'query': sql}).encode(),
+                  headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'},
+                  method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      return json.loads(r.read().decode() or '[]')
+              except urllib.error.HTTPError as e:
+                  msg = e.read().decode()[:400]
+                  out.setdefault('errors', []).append([label, msg])
+                  print('ERR', label, msg[:300])
+                  return None
+              except Exception as e:
+                  out.setdefault('errors', []).append([label, str(e)[:200]])
+                  print('ERR', label, str(e)[:200])
+                  return None
+
+          if not TOKEN:
+              out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود'
+          else:
+              q(open('supabase/migrations/20261214_ai_fix.sql', encoding='utf-8').read(), 'migration_ai')
+              out['config'] = q("select key, case when key='ai_key' then (case when coalesce(value,'')='' then '' else '***' || right(value,4) end) else value end as v from public.app_settings where key in ('ai_base','ai_model','ai_key','ai_vision_model') order by key;", 'config')
+              print('config:', out['config'])
+
+              # مكالمة حقيقية للموديل (بتاخد لحد 40 ثانية)
+              res = q("select public.ai_diag() as d;", 'ai_diag')
+              if res:
+                  out['diag'] = res[0].get('d') if isinstance(res[0], dict) else res[0]
+              print('diag:', json.dumps(out.get('diag'), ensure_ascii=False)[:800])
+
+              out['jobs'] = q("select status, mi, left(coalesce(error,''),160) as err, left(coalesce(answer,''),120) as ans from public.ai_jobs order by created_at desc limit 3;", 'jobs')
+
+          os.makedirs('data', exist_ok=True)
+          json.dump(out, open('data/_ai_test.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+
+      - name: حفظ التقرير
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/_ai_test.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "فحص الذكاء الاصطناعي [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+            sleep 5
+          done
