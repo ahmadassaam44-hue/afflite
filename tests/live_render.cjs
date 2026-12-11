@@ -232,34 +232,23 @@ class CookieLoader extends ResourceLoader {
     dom6.window.close();
   } catch (e) { out.order_form = { error: String(e).slice(0, 140) }; }
 
-  /* فحص ملفات التثبيت (PWA) — بعد تخطي حماية الاستضافة (aes.js) بكوكي من جلسة jsdom */
+  /* تشخيص: هل حماية الاستضافة (aes.js) بتفرق حسب الـUser-Agent؟ */
   try {
     const B = 'https://egytvpro.ct.ws/';
-    let ck = '';
-    try {
-      const d0 = new JSDOM(fs.readFileSync('store/index.html', 'utf8'), {
-        url: B, runScripts: 'dangerously', resources: 'usable', pretendToBeVisual: true
-      });
-      await new Promise((r) => setTimeout(r, 6000));
-      ck = d0.window.document.cookie || '';
-      d0.window.close();
-    } catch (e) {}
-    const withCk = (u) => fetch(u, { headers: ck ? { Cookie: ck } : {} });
-    const rows = { cookie: ck ? ck.slice(0, 40) : '' };
-    const paths = ['manifest.webmanifest', 'sw.js', 'assets/icons/icon-192.png'];
-    for (const pth of paths) {
-      try {
-        const r = await withCk(B + pth);
-        const buf = Buffer.from(await r.arrayBuffer());
-        const txt = buf.slice(0, 160).toString('utf8');
-        const row = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length };
-        if (/\.(webmanifest)$/.test(pth)) {
-          try { const j = JSON.parse(buf.toString('utf8')); row.name = j.name; row.icons = (j.icons || []).length; row.display = j.display; } catch (e) { row.parse = 'fail'; }
-        }
-        if (pth === 'sw.js') { row.is_js = /addEventListener\('install'/.test(buf.toString('utf8')); }
-        if (pth.endsWith('.png')) { row.png = txt.slice(1, 4) === 'PNG'; }
-        rows[pth] = row;
-      } catch (e) { rows[pth] = { error: String(e).slice(0, 90) }; }
+    const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+    const targets = ['manifest.webmanifest', 'sw.js', 'assets/store.js', 'assets/theme.css'];
+    const rows = {};
+    for (const pth of targets) {
+      rows[pth] = {};
+      for (const mode of ['node', 'browser']) {
+        try {
+          const h = mode === 'browser' ? { 'User-Agent': UA, 'Accept': '*/*' } : {};
+          const r = await fetch(B + pth, { headers: h });
+          const buf = Buffer.from(await r.arrayBuffer());
+          rows[pth][mode] = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length,
+                              head: buf.slice(0, 40).toString('utf8').replace(/\s+/g, ' ') };
+        } catch (e) { rows[pth][mode] = { error: String(e).slice(0, 80) }; }
+      }
     }
     out.pwa_files = rows;
   } catch (e) { out.pwa_files = { error: String(e).slice(0, 160) }; }
