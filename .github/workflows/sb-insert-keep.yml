@@ -1,0 +1,88 @@
+name: إضافة منتجات التقرير (صفقة + شوب مارت)
+
+# بيقرا data/_insert_products.json (المنتجات اللي في تقرير نقص الستوك بالصور
+# واللي مش موجودة في public.products) ويدخلها/يحدّثها.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-insert-keep.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  insert:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-insert-keep')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: إدخال المنتجات
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+
+          def q(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=300) as r:
+                      rows=json.loads(r.read().decode())
+                      print('%-10s OK %s rows' % (label,len(rows))); return rows
+              except urllib.error.HTTPError as e:
+                  m=e.read().decode()[:500]; print('%-10s FAIL %s' % (label,m)); raise SystemExit(1)
+
+          rows=json.load(open('data/_insert_products.json',encoding='utf-8'))
+          payload=json.dumps(rows,ensure_ascii=False).replace("'","''")
+          sql = """
+          insert into public.products
+            (uid, platform, ext_id, name, sku, price_num, price_text, commission_num, stock_num,
+             images, videos, files, description, seller, sizes, colors, source_url, extra,
+             updated_at, country, category, has_images)
+          select uid, platform, ext_id, name, sku, price_num, price_text, commission_num, stock_num,
+                 images, videos, files, description, seller, sizes, colors, source_url, extra,
+                 now(), country, category, has_images
+          from jsonb_to_recordset('%s'::jsonb) as x(
+                 uid text, platform text, ext_id text, name text, sku text, price_num numeric,
+                 price_text text, commission_num numeric, stock_num int, images jsonb, videos jsonb,
+                 files jsonb, description text, seller text, sizes jsonb, colors jsonb,
+                 source_url text, extra jsonb, country text, category text, has_images boolean)
+          on conflict (uid) do update set
+                 name=excluded.name, stock_num=excluded.stock_num, price_num=excluded.price_num,
+                 price_text=excluded.price_text, images=excluded.images, category=excluded.category,
+                 has_images=excluded.has_images, description=excluded.description, updated_at=now()
+          returning uid;
+          """ % payload
+          inserted=q(sql,'insert')
+
+          after=q("select platform, count(*) as n from public.products group by platform order by platform;",'after')
+          total=q("select count(*) as n from public.products;",'total')
+          keep=set(json.load(open('data/_keep_uids.json',encoding='utf-8'))['uids'])
+          have=q("select uid from public.products;",'uids')
+          have_uids={r['uid'] for r in have}
+          print('المطلوب:',len(keep),'| الموجود:',len(have_uids),'| ناقص:',len(keep-have_uids))
+
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+               'inserted':len(inserted),'after':after,'total':total,
+               'keep':len(keep),'missing_after':sorted(keep-have_uids)[:20],
+               'missing_count':len(keep-have_uids)}
+          json.dump(out,open('data/_insert_result.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(out,ensure_ascii=False)[:600])
+          PYEOF
+
+      - name: حفظ النتيجة
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_insert_result.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نتيجة إضافة منتجات التقرير [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
