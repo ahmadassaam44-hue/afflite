@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:57:52.180Z",
+ "at": "2026-12-11T15:08:55.243Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -7,10 +7,15 @@
  "page_bytes": 5425,
  "page_title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "rendered": {
-  "sections": [],
-  "cards": 0,
-  "cats": 0,
-  "empty": "تعذّر تحميل المنتجات: productCard is not defined",
+  "sections": [
+   "أحدث المنتجات",
+   "الأكثر مبيعاً",
+   "أفضل المنتجات",
+   "الأكثر مشاهدة"
+  ],
+  "cards": 32,
+  "cats": 10,
+  "empty": null,
   "nav": [
    "الرئيسية",
    "المنتجات",
@@ -19,13 +24,21 @@
    "لوحة المسوّق"
   ],
   "hero": "١٥٩",
-  "firstHref": null
+  "firstHref": "product.html?p=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy"
  },
  "errors": [],
  "scripts_loaded": [
   "assets/sb.js?v=20261215a",
   "assets/store.js?v=20261215a"
  ],
+ "product_page": {
+  "title": "Self-wringing microfiber flat floor mop",
+  "reviews": 0,
+  "has_review_form": true,
+  "bundle_items": 3,
+  "info_cards": 4,
+  "buy": true
+ },
  "/category.html": {
   "title": "الأقسام",
   "count": "",
@@ -33,9 +46,12 @@
   "cards": 0
  },
  "/category.html?c=home": {
-  "title": "الأقسام",
-  "count": "",
-  "tiles": 0,
-  "cards": 0
+  "title": "المنزل والمطبخ",
+  "count": "بنعرض ٥٧ منتج في القسم",
+  "tiles": 10,
+  "cards": 57
+ },
+ "register_page": {
+  "error": "TypeError: Failed to parse URL from /register.html"
  }
 }
