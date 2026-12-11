@@ -940,7 +940,7 @@
         phone: ($('#oPhone').value || '').trim().replace(/\s|-/g, ''),
         gov: ($('#oGov') || {}).value || '',
         city: ($('#oCity') ? $('#oCity').value : ''),
-        address: ($('#oAddress').value || '').trim(),
+        address: ($('#oAddress') ? ($('#oAddress').value || '').trim() : ''),
         product: (nameEl ? nameEl.value : '').trim(),
         image: (imgEl ? imgEl.value : '').trim(),
         market: Number(($('#oMarketPrice') || {}).value) || 0,
