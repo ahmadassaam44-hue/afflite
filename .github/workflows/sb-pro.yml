@@ -334,6 +334,10 @@ jobs:
                  $fn$;""",'team_stats')
           q("grant execute on function public.team_stats() to authenticated;",'team_stats_grant')
 
+          # 4.5) تحقق من دوال الـAI (بدون مفتاح بترجع فاضي)
+          out['ai_funcs']=[r['proname'] for r in (q("select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and proname in ('ai_http','ai_chat','ai_vision','ai_status','admin_save_ai','admin_save_vision','team_stats','claim_admin','admin_set_bundle') order by proname;",'aifuncs') or [])]
+          out['ai_vision_nokey']=q("select public.ai_vision('') as v;",'aiv_nokey')
+
           # 5) تحقق
           out['products_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='products' order by ordinal_position;",'pcols') or [])]
           out['policies']=[(r['tablename'],r['policyname'],r['cmd']) for r in (q("select tablename,policyname,cmd from pg_policies where schemaname='public' order by tablename;",'pol') or [])]
