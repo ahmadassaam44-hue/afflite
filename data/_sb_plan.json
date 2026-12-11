@@ -1,0 +1,773 @@
+{
+ "at": "2026-12-11T00:35:08Z",
+ "app_docs": [
+  {
+   "name": "audit_logs.json",
+   "updated_at": "2026-12-10 21:07:47.330897+00",
+   "bytes": 174232
+  },
+  {
+   "name": "balance_ledger.json",
+   "updated_at": "2026-12-09 20:15:22.270003+00",
+   "bytes": 91460
+  },
+  {
+   "name": "deleted_orders.json",
+   "updated_at": "2026-11-27 22:51:39.281446+00",
+   "bytes": 4385
+  },
+  {
+   "name": "marketer_stores.json",
+   "updated_at": "2026-12-04 14:55:43.775499+00",
+   "bytes": 18976
+  },
+  {
+   "name": "newsletter.json",
+   "updated_at": "2026-10-19 21:52:54.577604+00",
+   "bytes": 806
+  },
+  {
+   "name": "noon_codes.json",
+   "updated_at": "2026-10-19 09:53:39.966178+00",
+   "bytes": 306
+  },
+  {
+   "name": "notifications.json",
+   "updated_at": "2026-12-09 20:15:55.004893+00",
+   "bytes": 97824
+  },
+  {
+   "name": "orders.json",
+   "updated_at": "2026-12-09 20:15:21.780428+00",
+   "bytes": 167087
+  },
+  {
+   "name": "payouts.json",
+   "updated_at": "2026-11-24 06:31:10.922409+00",
+   "bytes": 5320
+  },
+  {
+   "name": "settings.json",
+   "updated_at": "2026-11-27 17:32:34.857317+00",
+   "bytes": 660
+  },
+  {
+   "name": "support_chats.json",
+   "updated_at": "2026-12-09 18:52:11.603637+00",
+   "bytes": 27192
+  }
+ ],
+ "app_docs_peek": [
+  {
+   "name": "audit_logs.json",
+   "head": "[{\"at\": \"2026-11-15T12:30:15-05:00\", \"id\": \"aud_6af9ec27b1ca5\", \"ip\": \"197.120.32.29\", \"action\": \"admin_session\", \"target\": \"admin@wafirinhalk.com\", \"details\": "
+  },
+  {
+   "name": "balance_ledger.json",
+   "head": "[{\"at\": \"2026-10-16T09:39:07-04:00\", \"by\": \"mhmwdhassan250@gmail.com\", \"type\": \"commission\", \"email\": \"mhmwdhassan250@gmail.com\", \"state\": \"pending\", \"amount\": "
+  },
+  {
+   "name": "deleted_orders.json",
+   "head": "[{\"order\": {\"at\": \"2026-10-26T14:03:15-04:00\", \"id\": \"tyshyrt-skyt-iKDkZu\", \"qty\": 1, \"ref\": \"MK-AHMED-22\", \"src\": \"landing\", \"sub\": \"\", \"city\": \"البحر الأحمر\","
+  },
+  {
+   "name": "marketer_stores.json",
+   "head": "{\"MK-MK-10\": {\"products\": {\"manual#manual-14\": {\"id\": \"manual-14\", \"plat\": \"manual\", \"added_at\": \"2026-11-27T17:37:12-05:00\", \"extra_comm\": 0}, \"safqa#67bcb2271"
+  },
+  {
+   "name": "newsletter.json",
+   "head": "[{\"at\": \"2026-10-11T06:15:36-04:00\", \"via\": \"register\", \"name\": \"لاتل\", \"email\": \"aaa@gmail.com\"}, {\"at\": \"2026-10-15T18:29:49-04:00\", \"via\": \"register\", \"name\""
+  },
+  {
+   "name": "noon_codes.json",
+   "head": "[{\"id\": \"nc04abacb4\", \"code\": \"WAFR27\", \"name\": \"كارولين شاكر\", \"note\": \"\", \"email\": \"kokytoto000@gmail.com\", \"share\": 50, \"status\": \"approved\", \"appeals\": [], "
+  },
+  {
+   "name": "notifications.json",
+   "head": "[{\"at\": \"2026-11-16T12:01:55-05:00\", \"for\": \"am0475688@gmail.com\", \"link\": \"dashboard/orders.php\", \"read\": true, \"text\": \"📦 حالة طلبك أصبحت: تم التوصيل\"}, {\"at\""
+  },
+  {
+   "name": "orders.json",
+   "head": "[{\"at\": \"2026-10-16T09:39:04-04:00\", \"id\": \"e2dee4fe-206e-4f7a-ad45-e65b74e4f63b\", \"qty\": 1, \"ref\": \"MK-MAHMO-70\", \"src\": \"\", \"sub\": \"\", \"city\": \"سوهاج\", \"plat\""
+  },
+  {
+   "name": "payouts.json",
+   "head": "[{\"at\": \"2026-10-26T08:51:48-04:00\", \"name\": \"كارولين شاكر\", \"user\": \"kokytoto000@gmail.com\", \"notes\": \"01202474781\", \"amount\": 1810, \"method\": \"instapay\", \"sta"
+  },
+  {
+   "name": "settings.json",
+   "head": "{\"phone\": \"\", \"ga4_id\": \"\", \"gtm_id\": \"\", \"pay_we\": \"\", \"usd_egp\": \"\", \"pay_bank\": \"\", \"pay_name\": \"\", \"pay_note\": \"\", \"whatsapp\": \"\", \"meta_pixel\": \"\", \"pay_or"
+  },
+  {
+   "name": "support_chats.json",
+   "head": "{\"am0475688@gmail.com\": {\"messages\": [{\"at\": \"2026-11-03T19:12:28-05:00\", \"id\": \"m_6aea786cdfe1a\", \"text\": \"أهلاً بك يا محمد جمال في الشات المباشر مع الإدارة 👋 "
+  }
+ ],
+ "sales_cols": [
+  {
+   "table_name": "marketer_stats",
+   "column_name": "orders_count"
+  },
+  {
+   "table_name": "marketers",
+   "column_name": "orders_count"
+  },
+  {
+   "table_name": "orders",
+   "column_name": "qty"
+  },
+  {
+   "table_name": "products",
+   "column_name": "rank_num"
+  }
+ ],
+ "counts": [
+  {
+   "products": 3327,
+   "orders": 0,
+   "profiles": 32,
+   "shipping": 114,
+   "reviews": 0,
+   "pviews": 1
+  }
+ ],
+ "products_by_platform": [
+  {
+   "platform": "m5zoon",
+   "n": 1555
+  },
+  {
+   "platform": "vendoor",
+   "n": 886
+  },
+  {
+   "platform": "safqa",
+   "n": 448
+  },
+  {
+   "platform": "timehand",
+   "n": 328
+  },
+  {
+   "platform": "angazny",
+   "n": 110
+  }
+ ],
+ "clothing": [
+  {
+   "n": 373
+  }
+ ],
+ "shipping_by_platform": [
+  {
+   "platform": "angazny",
+   "n": 30,
+   "sample_region": "أسوان",
+   "sample_fee": "80"
+  },
+  {
+   "platform": "m5zoon",
+   "n": 4,
+   "sample_region": "الأردن",
+   "sample_fee": "2.5"
+  },
+  {
+   "platform": "safka",
+   "n": 26,
+   "sample_region": "أسوان",
+   "sample_fee": "85"
+  },
+  {
+   "platform": "timehand",
+   "n": 27,
+   "sample_region": "أسوان",
+   "sample_fee": "80"
+  },
+  {
+   "platform": "vendoor",
+   "n": 27,
+   "sample_region": "أسوان",
+   "sample_fee": "80"
+  }
+ ],
+ "shipping_timehand": [
+  {
+   "platform": "timehand",
+   "region": "أسوان",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "أسيوط",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الأقصر",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الإسكندرية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الإسماعيلية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "البحر الأحمر",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "البحيرة",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الجيزة",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الدقهلية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "السويس",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الشرقية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الغربية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الفيوم",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "القاهرة",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "القليوبية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "المنوفية",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "المنيا",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "الوادي الجديد",
+   "fee": "90",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "بني سويف",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "بورسعيد",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "جنوب سيناء",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "دمياط",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "سوهاج",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "شمال سيناء",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "قنا",
+   "fee": "95",
+   "currency": "جنيه",
+   "notes": "صعيد مصر",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "كفر الشيخ",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  },
+  {
+   "platform": "timehand",
+   "region": "مطروح",
+   "fee": "80",
+   "currency": "جنيه",
+   "notes": "",
+   "updated_at": "2026-09-24 04:08:09.810974+00"
+  }
+ ],
+ "profiles_list": [
+  {
+   "email": "abcdefghijklmn1234515@gmail.com",
+   "updated_at": "2026-11-15 13:49:19.340599+00",
+   "role": "marketer"
+  },
+  {
+   "email": "abdelrahmen66544@gmail.com",
+   "updated_at": "2026-11-24 06:37:18.525438+00",
+   "role": "marketer"
+  },
+  {
+   "email": "abdelrahmen665544@gmail.com",
+   "updated_at": "2026-10-16 11:15:28.230026+00",
+   "role": "marketer"
+  },
+  {
+   "email": "abdelwahab680@gmail.com",
+   "updated_at": "2026-11-07 18:01:20.214382+00",
+   "role": "marketer"
+  },
+  {
+   "email": "addkhkj1@gmail.com",
+   "updated_at": "2026-11-23 13:12:52.221278+00",
+   "role": "marketer"
+  },
+  {
+   "email": "admin@wafirinhalk.com",
+   "updated_at": "2026-11-29 18:28:18.695766+00",
+   "role": "admin"
+  },
+  {
+   "email": "ahmadassaam44@gmail.com",
+   "updated_at": "2026-11-25 05:51:55.583797+00",
+   "role": "marketer"
+  },
+  {
+   "email": "ahmedobu77@gmail.com",
+   "updated_at": "2026-12-07 06:49:21.558263+00",
+   "role": "marketer"
+  },
+  {
+   "email": "alshmndym89@gmail.com",
+   "updated_at": "2026-11-05 07:15:18.831187+00",
+   "role": "marketer"
+  },
+  {
+   "email": "am0475688@gmail.com",
+   "updated_at": "2026-11-23 19:30:00.595586+00",
+   "role": "marketer"
+  },
+  {
+   "email": "amedsalah87@gmail.com",
+   "updated_at": "2026-11-13 13:24:19.706191+00",
+   "role": "marketer"
+  },
+  {
+   "email": "apdofathy6554@gmail.com",
+   "updated_at": "2026-12-02 23:33:10.674682+00",
+   "role": "marketer"
+  },
+  {
+   "email": "atoqa08@gmail.com",
+   "updated_at": "2026-12-09 20:15:22.050174+00",
+   "role": "marketer"
+  },
+  {
+   "email": "ayachemist130@yahoo.com",
+   "updated_at": "2026-11-13 22:43:25.657094+00",
+   "role": "marketer"
+  },
+  {
+   "email": "bakr010298@gmail.com",
+   "updated_at": "2026-11-15 06:25:30.683686+00",
+   "role": "marketer"
+  },
+  {
+   "email": "dobezlol271@gmail.com",
+   "updated_at": "2026-10-27 11:12:49.476524+00",
+   "role": "marketer"
+  },
+  {
+   "email": "ghadeer22825@gmail.com",
+   "updated_at": "2026-10-21 06:36:31.910362+00",
+   "role": "marketer"
+  },
+  {
+   "email": "goldentaginvestment@gmail.com",
+   "updated_at": "2026-11-19 09:39:13.712605+00",
+   "role": "marketer"
+  },
+  {
+   "email": "halayousef08@gmail.com",
+   "updated_at": "2026-10-30 09:52:34.264935+00",
+   "role": "marketer"
+  },
+  {
+   "email": "hema01009277403@gmail.com",
+   "updated_at": "2026-11-09 13:11:41.323317+00",
+   "role": "marketer"
+  },
+  {
+   "email": "hussiencat9@gmail.com",
+   "updated_at": "2026-10-27 18:14:15.267354+00",
+   "role": "marketer"
+  },
+  {
+   "email": "kokytoto000@gmail.com",
+   "updated_at": "2026-11-26 18:11:56.179525+00",
+   "role": "marketer"
+  },
+  {
+   "email": "maheymariam966@gmail.com",
+   "updated_at": "2026-12-04 14:52:18.164263+00",
+   "role": "marketer"
+  },
+  {
+   "email": "mano183200@gmail.com",
+   "updated_at": "2026-10-16 09:25:39.361271+00",
+   "role": "marketer"
+  },
+  {
+   "email": "mervatmena145@gmail.com",
+   "updated_at": "2026-11-26 18:11:45.310556+00",
+   "role": "marketer"
+  },
+  {
+   "email": "mhmwdhassan250@gmail.com",
+   "updated_at": "2026-11-08 13:18:48.778508+00",
+   "role": "marketer"
+  },
+  {
+   "email": "mohanedelbasosey@gmail.com",
+   "updated_at": "2026-11-04 15:47:02.346765+00",
+   "role": "marketer"
+  },
+  {
+   "email": "mostafa011012013014015016@gmail.com",
+   "updated_at": "2026-11-05 00:01:56.114608+00",
+   "role": "marketer"
+  },
+  {
+   "email": "mostafa1911bakr@gmail.com",
+   "updated_at": "2026-12-05 05:26:56.717039+00",
+   "role": "marketer"
+  },
+  {
+   "email": "nadasalman261@gmail.com",
+   "updated_at": "2026-10-17 12:19:16.835439+00",
+   "role": "marketer"
+  },
+  {
+   "email": "s14363154@gmail.com",
+   "updated_at": "2026-11-29 20:09:48.784153+00",
+   "role": "marketer"
+  },
+  {
+   "email": "sslmy5689@gmail.com",
+   "updated_at": "2026-11-26 18:12:08.280529+00",
+   "role": "marketer"
+  }
+ ],
+ "auth_users": [
+  {
+   "email": "ahmadassaam44@gmail.com",
+   "created_at": "2026-10-11 21:40:21.636255+00",
+   "last_sign_in_at": "2026-10-26 18:05:13.913425+00",
+   "email_confirmed_at": "2026-10-11 21:40:21.666325+00"
+  },
+  {
+   "email": "admin@wafirinhalk.com",
+   "created_at": "2026-10-12 14:21:31.024167+00",
+   "last_sign_in_at": "2026-12-07 15:18:32.680416+00",
+   "email_confirmed_at": "2026-10-12 14:21:31.02736+00"
+  },
+  {
+   "email": "mano183200@gmail.com",
+   "created_at": "2026-10-15 20:52:12.268089+00",
+   "last_sign_in_at": "2026-10-16 11:37:02.299507+00",
+   "email_confirmed_at": "2026-10-15 20:52:12.311212+00"
+  },
+  {
+   "email": "mhmwdhassan250@gmail.com",
+   "created_at": "2026-10-15 22:29:47.402089+00",
+   "last_sign_in_at": "2026-11-16 10:32:02.297292+00",
+   "email_confirmed_at": "2026-10-15 22:29:47.421826+00"
+  },
+  {
+   "email": "abdelrahmen665544@gmail.com",
+   "created_at": "2026-10-16 10:28:08.075831+00",
+   "last_sign_in_at": "2026-10-22 00:23:46.368577+00",
+   "email_confirmed_at": "2026-10-16 10:28:08.119251+00"
+  },
+  {
+   "email": "abdelrahmen66544@gmail.com",
+   "created_at": "2026-10-16 10:34:27.456591+00",
+   "last_sign_in_at": "2026-12-09 14:31:17.939089+00",
+   "email_confirmed_at": "2026-10-16 10:34:27.48254+00"
+  },
+  {
+   "email": "mostafa011012013014015016@gmail.com",
+   "created_at": "2026-10-16 18:43:53.583975+00",
+   "last_sign_in_at": "2026-10-22 20:21:22.047013+00",
+   "email_confirmed_at": "2026-10-16 18:43:53.61366+00"
+  },
+  {
+   "email": "nadasalman261@gmail.com",
+   "created_at": "2026-10-17 11:21:57.135272+00",
+   "last_sign_in_at": "2026-10-17 14:19:10.107498+00",
+   "email_confirmed_at": "2026-10-17 11:21:57.164014+00"
+  },
+  {
+   "email": "mervatmena145@gmail.com",
+   "created_at": "2026-10-18 21:10:55.001371+00",
+   "last_sign_in_at": "2026-10-21 17:13:27.742076+00",
+   "email_confirmed_at": "2026-10-18 21:10:55.043333+00"
+  },
+  {
+   "email": "hmsmjzhz@gmail.com",
+   "created_at": "2026-10-18 22:44:00.032086+00",
+   "last_sign_in_at": "2026-10-19 09:21:54.194143+00",
+   "email_confirmed_at": "2026-10-18 22:44:00.066046+00"
+  },
+  {
+   "email": "kokytoto000@gmail.com",
+   "created_at": "2026-10-19 09:39:08.400545+00",
+   "last_sign_in_at": "2026-11-16 22:23:29.136636+00",
+   "email_confirmed_at": "2026-10-19 09:39:08.420005+00"
+  },
+  {
+   "email": "halayousef08@gmail.com",
+   "created_at": "2026-10-19 21:52:54.063781+00",
+   "last_sign_in_at": "2026-10-30 09:54:45.293785+00",
+   "email_confirmed_at": "2026-10-19 21:52:54.120596+00"
+  },
+  {
+   "email": "ghadeer22825@gmail.com",
+   "created_at": "2026-10-21 06:36:30.659925+00",
+   "last_sign_in_at": "2026-10-21 06:36:30.689931+00",
+   "email_confirmed_at": "2026-10-21 06:36:30.683671+00"
+  },
+  {
+   "email": "hema01009277403@gmail.com",
+   "created_at": "2026-10-21 10:59:45.102606+00",
+   "last_sign_in_at": "2026-12-10 13:13:49.524799+00",
+   "email_confirmed_at": "2026-10-21 10:59:45.122244+00"
+  },
+  {
+   "email": "dobezlol271@gmail.com",
+   "created_at": "2026-10-27 11:12:47.726283+00",
+   "last_sign_in_at": "2026-10-27 11:12:47.764774+00",
+   "email_confirmed_at": "2026-10-27 11:12:47.757942+00"
+  },
+  {
+   "email": "hussiencat9@gmail.com",
+   "created_at": "2026-10-27 18:14:14.066611+00",
+   "last_sign_in_at": null,
+   "email_confirmed_at": "2026-10-27 18:14:14.113486+00"
+  },
+  {
+   "email": "am0475688@gmail.com",
+   "created_at": "2026-11-03 23:25:56.445872+00",
+   "last_sign_in_at": "2026-12-06 09:20:57.634248+00",
+   "email_confirmed_at": "2026-11-03 23:25:56.490405+00"
+  },
+  {
+   "email": "mohanedelbasosey@gmail.com",
+   "created_at": "2026-11-04 15:47:01.044842+00",
+   "last_sign_in_at": "2026-11-04 15:47:01.108367+00",
+   "email_confirmed_at": "2026-11-04 15:47:01.098064+00"
+  },
+  {
+   "email": "atoqa08@gmail.com",
+   "created_at": "2026-11-04 16:03:44.540802+00",
+   "last_sign_in_at": "2026-12-08 21:41:58.726775+00",
+   "email_confirmed_at": "2026-11-04 16:03:44.559087+00"
+  },
+  {
+   "email": "abdelwahab680@gmail.com",
+   "created_at": "2026-11-04 21:15:04.752092+00",
+   "last_sign_in_at": null,
+   "email_confirmed_at": "2026-11-04 21:15:04.809273+00"
+  },
+  {
+   "email": "alshmndym89@gmail.com",
+   "created_at": "2026-11-05 07:15:17.146897+00",
+   "last_sign_in_at": "2026-11-10 14:52:09.048347+00",
+   "email_confirmed_at": "2026-11-05 07:15:17.197808+00"
+  },
+  {
+   "email": "abcdefghijklmn1234515@gmail.com",
+   "created_at": "2026-11-07 02:29:10.949625+00",
+   "last_sign_in_at": "2026-11-07 02:37:52.316856+00",
+   "email_confirmed_at": "2026-11-07 02:29:11.001195+00"
+  },
+  {
+   "email": "sslmy5689@gmail.com",
+   "created_at": "2026-11-07 14:17:10.714652+00",
+   "last_sign_in_at": "2026-11-07 14:39:03.278771+00",
+   "email_confirmed_at": "2026-11-07 14:17:10.746421+00"
+  },
+  {
+   "email": "ayachemist130@yahoo.com",
+   "created_at": "2026-11-13 00:53:42.541945+00",
+   "last_sign_in_at": null,
+   "email_confirmed_at": "2026-11-13 00:53:42.595205+00"
+  },
+  {
+   "email": "amedsalah87@gmail.com",
+   "created_at": "2026-11-13 13:21:02.825575+00",
+   "last_sign_in_at": "2026-11-13 13:27:32.95535+00",
+   "email_confirmed_at": "2026-11-13 13:21:02.873131+00"
+  },
+  {
+   "email": "bakr010298@gmail.com",
+   "created_at": "2026-11-15 06:25:28.960819+00",
+   "last_sign_in_at": "2026-11-15 06:25:29.035352+00",
+   "email_confirmed_at": "2026-11-15 06:25:29.024618+00"
+  },
+  {
+   "email": "goldentaginvestment@gmail.com",
+   "created_at": "2026-11-19 03:46:05.141657+00",
+   "last_sign_in_at": "2026-11-19 09:38:14.247283+00",
+   "email_confirmed_at": "2026-11-19 03:46:05.170671+00"
+  },
+  {
+   "email": "addkhkj1@gmail.com",
+   "created_at": "2026-11-23 13:12:50.786356+00",
+   "last_sign_in_at": "2026-11-23 13:56:57.272615+00",
+   "email_confirmed_at": "2026-11-23 13:12:50.812708+00"
+  },
+  {
+   "email": "s14363154@gmail.com",
+   "created_at": "2026-11-29 20:09:48.123378+00",
+   "last_sign_in_at": null,
+   "email_confirmed_at": "2026-11-29 20:09:48.168792+00"
+  },
+  {
+   "email": "apdofathy6554@gmail.com",
+   "created_at": "2026-12-02 23:30:30.020048+00",
+   "last_sign_in_at": "2026-12-02 23:33:10.027259+00",
+   "email_confirmed_at": "2026-12-02 23:30:30.060697+00"
+  },
+  {
+   "email": "maheymariam966@gmail.com",
+   "created_at": "2026-12-04 14:52:16.832531+00",
+   "last_sign_in_at": "2026-12-04 14:52:16.899682+00",
+   "email_confirmed_at": "2026-12-04 14:52:16.886966+00"
+  },
+  {
+   "email": "mostafa1911bakr@gmail.com",
+   "created_at": "2026-12-05 05:26:54.91032+00",
+   "last_sign_in_at": "2026-12-05 13:57:02.874131+00",
+   "email_confirmed_at": "2026-12-05 05:26:54.960143+00"
+  },
+  {
+   "email": "ahmedobu77@gmail.com",
+   "created_at": "2026-12-07 06:49:20.269892+00",
+   "last_sign_in_at": "2026-12-08 10:52:57.075826+00",
+   "email_confirmed_at": "2026-12-07 06:49:20.314349+00"
+  }
+ ]
+}
