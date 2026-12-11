@@ -96,7 +96,7 @@
             STATUSES.map(function (s) { return '<option' + (s === st ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
           '</select>' +
           '<input class="adm-reason" data-rsn="' + esc(o.id) + '" placeholder="' + (st === 'مرتجع' ? 'سبب المرتجع' : 'سبب الإلغاء') + '" value="' + esc(o.status_reason || '') + '"' + (needReason ? '' : ' hidden') + ' />' +
-          '<button type=" button" class="btn btn-soft btn-sm adm-save" data-save="' + esc(o.id) + '">حفظ</button>' +
+          '<button type="button" class="btn btn-soft btn-sm adm-save" data-save="' + esc(o.id) + '">حفظ</button>' +
         '</td></tr>';
     }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش طلبات مطابقة.</td></tr>';
   }

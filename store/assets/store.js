@@ -148,7 +148,7 @@
                 '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
             }).join('')
               : '<div class="empty" style="padding:1rem">مفيش إشعارات جديدة — تابع طلباتك من لوحة المسوّق.</div>') +
-            '<a class="np-more" href="marketer.html#notifs">كل الإشعارات ‹</a></div>';
+            '<a class="np-more" href="marketer.html">لوحة المسوّق ‹</a></div>';
         };
         if (!u) return done([]);
         window.SB.myNotifs().then(function (rows) {
