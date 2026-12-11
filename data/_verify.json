@@ -1,0 +1,131 @@
+{
+ "at": "2026-12-11T02:18:38Z",
+ "pp": [
+  {
+   "platform": "angazny",
+   "n": 3,
+   "stock": "151",
+   "with_img": 3
+  },
+  {
+   "platform": "safqa",
+   "n": 100,
+   "stock": "95386",
+   "with_img": 100
+  },
+  {
+   "platform": "shopmart",
+   "n": 56,
+   "stock": "18264",
+   "with_img": 56
+  }
+ ],
+ "per_platform": [
+  {
+   "platform": "angazny",
+   "n": 3,
+   "stock": "151",
+   "with_img": 3
+  },
+  {
+   "platform": "safqa",
+   "n": 100,
+   "stock": "95386",
+   "with_img": 100
+  },
+  {
+   "platform": "shopmart",
+   "n": 56,
+   "stock": "18264",
+   "with_img": 56
+  }
+ ],
+ "sample": [
+  {
+   "uid": "angazny#2349",
+   "name": "مج حراري",
+   "price_num": "149.0",
+   "stock_num": "138",
+   "category": "أدوات المطبخ",
+   "imgs": 2
+  },
+  {
+   "uid": "angazny#2780",
+   "name": "CASIO - ساعه",
+   "price_num": "250.0",
+   "stock_num": "13",
+   "category": "ساعات",
+   "imgs": 2
+  },
+  {
+   "uid": "angazny#2882",
+   "name": "بروجكتور رجل الفضاء",
+   "price_num": "320.0",
+   "stock_num": "0",
+   "category": "ملابس رجالي",
+   "imgs": 1
+  },
+  {
+   "uid": "safqa#68ab59bf189d18298dad918b",
+   "name": "حزام فسفوري للعربية",
+   "price_num": "60",
+   "stock_num": "8700",
+   "category": "مستلزمات السيارات",
+   "imgs": 5
+  },
+  {
+   "uid": "safqa#66ec4ecccd332bac60b9c8ba",
+   "name": "أقراص تتظيف الغسالة",
+   "price_num": "85",
+   "stock_num": "7754",
+   "category": "إلكترونيات",
+   "imgs": 2
+  },
+  {
+   "uid": "safqa#694e747fdbe98faafe7dd717",
+   "name": "أقراص مياة المساحات وتلميع الزجاج",
+   "price_num": "90",
+   "stock_num": "7469",
+   "category": "السيارات",
+   "imgs": 7
+  },
+  {
+   "uid": "safqa#6911957911fc9175988dacd7",
+   "name": "أقراص تتظيف التواليت",
+   "price_num": "110",
+   "stock_num": "6639",
+   "category": "عام",
+   "imgs": 2
+  },
+  {
+   "uid": "safqa#68a46b34189d18298d224f91",
+   "name": "معالج السلك الدبل فيس",
+   "price_num": "140.0",
+   "stock_num": "3599",
+   "category": "المنزل والمطبخ",
+   "imgs": 2
+  }
+ ],
+ "tables": [
+  {
+   "t": "products",
+   "n": 159
+  },
+  {
+   "t": "services",
+   "n": 1027
+  },
+  {
+   "t": "shipping",
+   "n": 1
+  },
+  {
+   "t": "profiles",
+   "n": 1
+  },
+  {
+   "t": "auth_users",
+   "n": 1
+  }
+ ]
+}
