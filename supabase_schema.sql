@@ -255,3 +255,14 @@ $$;
 -- ===== 2026-11: طلب منتج (اسم + صورة + سعر تقريبي في السوق) =====
 alter table public.orders add column if not exists image_url text;
 alter table public.orders add column if not exists market_price numeric;
+
+-- ===== 2026-11: تيم/ليدر + عمولة ثابتة + ماركب + باندل AI + شحن + إعدادات AI =====
+alter table public.marketers add column if not exists parent_ref text;
+alter table public.marketers add column if not exists fixed_commission numeric default 50;
+alter table public.marketers add column if not exists paid_commission numeric default 0;
+alter table public.orders add column if not exists markup numeric default 0;
+alter table public.orders add column if not exists commission numeric default 0;
+alter table public.products add column if not exists bundle_uids jsonb default '[]'::jsonb;
+create table if not exists public.shipping_rates (gov text primary key, price numeric not null default 60, days text default '2-5 أيام');
+create table if not exists public.app_settings (key text primary key, value text, updated_at timestamptz default now());
+create table if not exists public.app_admins (email text primary key, created_at timestamptz default now());

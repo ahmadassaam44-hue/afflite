@@ -78,6 +78,25 @@ async function open(file, query, wait, seed) {
   const prods = await open('store/products.html');
   out.products = { cards: prods.d.querySelectorAll('#prodGrid .card').length, errs: prods.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3) };
 
+  const cart0 = await open('store/cart.html', '', 1500);
+  out.cart = {
+    empty: !!cart0.d.querySelector('#cartList .empty'),
+    govs: cart0.d.querySelectorAll('#cGov option').length,
+    errs: cart0.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+  };
+
+  const wish0 = await open('store/wishlist.html', '', 1500);
+  out.wishlist = {
+    empty: !!wish0.d.querySelector('#wishGrid .empty'),
+    errs: wish0.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+  };
+
+  const adm = await open('store/admin.html', '', 1500);
+  out.admin = {
+    guard: !!(adm.d.querySelector('#admGuard') && !adm.d.querySelector('#admGuard').hidden),
+    errs: adm.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+  };
+
   const cat = await open('store/category.html', '?c=home');
   out.category = { title: (cat.d.querySelector('#catTitle') || {}).textContent, cards: cat.d.querySelectorAll('#catGrid .card').length };
 

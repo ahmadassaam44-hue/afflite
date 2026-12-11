@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#131921" />
+<meta name="description" content="إعدادات المتجر — مفتاح الـAI وbase URL وتوليد الباندل." />
+<title>إعدادات الموقع (أدمن) | Daily Store — ديلي ستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20261219a" />
+<link rel="stylesheet" href="assets/store.css?v=20261219a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261219a" />
+</head>
+<body data-page="admin">
+<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html" aria-label="Daily Store — الرئيسية">
+      <span class="logo-mark">DS</span>
+      <span><span class="logo-name">Daily <span>Store</span></span><br /><span class="logo-sub">ديلي ستور — منتجات بيتها</span></span>
+    </a>
+    <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
+      <input name="q" type="search" placeholder="دوّر على منتج…" aria-label="بحث في المنتجات" />
+      <button class="btn btn-cta" type="submit">بحث</button>
+    </form>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+  <nav class="mainnav" aria-label="أقسام الموقع"><div class="mainnav-in" id="mainNav"></div></nav>
+</header>
+
+<div class="sb-banner" id="sbBanner" hidden></div>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>إعدادات الموقع</b></div>
+      <div class="page-head-row">
+        <div>
+          <h1 class="page-title">إعدادات الموقع (أدمن)</h1>
+          <p class="page-sub">مفتاح الـAPI وbase URL لأي مزود متوافق مع OpenAI (زي OpenRouter المجاني) — المفتاح بيتحفظ في قاعدة البيانات ومش بيظهر لأي زائر.</p>
+        </div>
+        <div class="page-actions"><a class="btn btn-soft btn-sm" href="index.html">المتجر</a><a class="btn btn-soft btn-sm" href="marketer.html">لوحة المسوّق</a></div>
+      </div>
+    </div>
+
+    <div class="panel" id="admGuard" hidden>
+      <h3 style="margin:0 0 .5rem">محتاج تسجيل دخول</h3>
+      <p>سجّل دخولك الأول بحسابك، وبعدها ارجع للصفحة دي.</p>
+      <a class="btn btn-brand" href="login.html?next=admin.html">تسجيل الدخول</a>
+    </div>
+
+    <div class="panel" id="admSetup" hidden style="margin-bottom:1rem">
+      <h3 style="margin:0 0 .4rem">تفعيل صلاحية الأدمن</h3>
+      <p style="margin:0 0 .6rem">مفيش أدمن متسجل لحد الآن — أول حساب يضغط الزرار ده بيبقى أدمن الموقع.</p>
+      <button class="btn btn-brand" id="claimBtn" type="button">خلّي حسابي أدمن</button>
+    </div>
+
+    <form class="panel form2" id="aiForm">
+      <h2 style="grid-column:1/-1; margin:0 0 .3rem; font-family:var(--font-head); font-size:1.1rem">إعدادات الذكاء الاصطناعي</h2>
+      <label class="full">Base URL
+        <input id="aiBase" type="url" dir="ltr" style="text-align:left" placeholder="https://openrouter.ai/api/v1" />
+      </label>
+      <label class="full">API Key
+        <input id="aiKey" type="password" dir="ltr" style="text-align:left" placeholder="sk-or-v1-…" autocomplete="off" />
+      </label>
+      <label>الموديل
+        <input id="aiModel" type="text" dir="ltr" style="text-align:left" placeholder="meta-llama/llama-3.3-70b-instruct:free" />
+      </label>
+      <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+        <button class="btn btn-cta" id="aiSave" type="submit">حفظ الإعدادات</button>
+        <button class="btn btn-soft" type="button" id="aiTest">اختبار الاتصال</button>
+        <span id="aiState" style="font-weight:800; color:var(--muted)"></span>
+      </div>
+      <div class="full hint" style="margin:0">لو خلّيت الـAPI Key فاضي، السيستم بيشتغل بالطريقة العادية (باندل من نفس القسم) من غير أي ذكاء اصطناعي.</div>
+    </form>
+
+    <div class="panel" style="margin-top:1rem">
+      <h3 style="margin:0 0 .4rem">باندل المنتجات بالـAI</h3>
+      <p style="margin:0 0 .6rem">الزرار ده بيسأل الموديل يختار لكل منتج 3 منتجات مرتبطة/مكمّلة ليه من نفس القسم، وبيحفظ الاختيار في المنتج — فصفحة المنتج بتعرض باندل منطقي بدل منتجات عشوائية.</p>
+      <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+        <button class="btn btn-brand" type="button" id="genBtn">ولّد باندل لكل المنتجات</button>
+        <label style="display:flex; gap:.35rem; align-items:center; font-weight:800; font-size:.85rem">أقصى عدد منتجات
+          <input id="genLimit" type="number" min="1" max="200" value="40" style="width:90px; padding:.4rem; border:1px solid var(--line); border-radius:10px" />
+        </label>
+      </div>
+      <pre id="genLog" style="margin-top:.8rem; background:#0f1424; color:#c9d3ff; padding:.8rem; border-radius:12px; font-size:.8rem; max-height:280px; overflow:auto; direction:rtl; text-align:right; white-space:pre-wrap"></pre>
+    </div>
+<footer class="site-foot" id="siteFoot"></footer>
+<div id="toast2" class="toast2"></div>
+
+<script src="assets/eg-cities.js?v=20261219a"></script>
+<script src="assets/sb.js?v=20261219a"></script>
+<script src="assets/store.js?v=20261219a"></script>
+
+
+
+<script src="assets/admin.js?v=20261219a"></script>
+</body>
+</html>

@@ -149,7 +149,7 @@ class CookieLoader extends ResourceLoader {
   // توحيد الشكل: نفس رأس الصفحة في كل صفحة
   out.pages = {};
   for (const path of ['/products.html', '/order.html', '/login.html', '/forgot.html', '/reset.html',
-    '/returns.html', '/terms.html', '/privacy.html', '/affiliate.html']) {
+    '/returns.html', '/terms.html', '/privacy.html', '/affiliate.html', '/cart.html', '/wishlist.html']) {
     try {
       const pg = await raw(BASE + path, cookie);
       const dom5 = new JSDOM(pg.text, {
@@ -186,6 +186,9 @@ class CookieLoader extends ResourceLoader {
     out.marketer_dash = {
       sidebar: dd.querySelectorAll('.dash-side').length,
       tabs: [...dd.querySelectorAll('.ds-tab[data-tab]')].map((b) => b.getAttribute('data-title')),
+      top_icons: dd.querySelectorAll('.dash-top .ic-btn').length,
+      reports_pane: !!dd.querySelector('#pane-reports'),
+      team_pane: !!dd.querySelector('#pane-team'),
       panes: dd.querySelectorAll('.pane').length,
       has_store_header: !!dd.querySelector('header.site'),
       css_loaded: [...dd.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')).some((h) => /dash\.css/.test(h || ''))

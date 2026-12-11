@@ -161,6 +161,8 @@
     var imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
     return {
       key: p.uid,
+      uid: p.uid,
+      bundle_uids: p.bundle_uids || [],
       name: p.name,
       cat: '',
       plat: '',
@@ -261,6 +263,7 @@
           p.specs = raw.specs || null;
           p.material = raw.material || '';
           p.warranty = raw.warranty || '';
+          p.bundle_uids = raw.bundle_uids || [];
           return p;
         });
     });
@@ -387,6 +390,8 @@
       note: o.note || '',
       image_url: o.image_url || null,
       market_price: o.market_price != null ? o.market_price : null,
+      markup: o.markup || 0,
+      commission: o.commission || 0,
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
       status: 'جديد'
@@ -431,7 +436,9 @@
       unit_price: o.unit_price || 0,
       city: o.city || '',
       phone: o.customer_phone || '',
-      ref: o.marketer_ref || ''
+      ref: o.marketer_ref || '',
+      commission: o.commission || 0,
+      markup: o.markup || 0
     };
   }
 
@@ -555,7 +562,8 @@
       }
       return authCall('signup', { email: email, password: pass, data: {
         full_name: name, phone: phone || '', whatsapp: extra.whatsapp || '',
-        gov: extra.gov || '', city: extra.city || '' } })
+        gov: extra.gov || '', city: extra.city || '',
+        parent_ref: extra.parent_ref || '' } })
         .then(function (d) {
           if (d && d.access_token) {
             setSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
@@ -577,6 +585,91 @@
     } else if (state.mode === 'online') {
       el.hidden = true;
     }
+  }
+
+  /* ---------------- خصم الكمية: 7% من القطعة التانية ---------------- */
+  function qtyTotal(price, qty, pct) {
+    var p = Number(price) || 0, q = Math.max(1, Number(qty) || 1);
+    var off = pct == null ? 7 : Number(pct);
+    return p + (q - 1) * p * (1 - off / 100);
+  }
+  function qtyLine(price, qty, pct) {
+    var p = Number(price) || 0, q = Math.max(1, Number(qty) || 1);
+    var total = qtyTotal(p, q, pct);
+    return { total: total, full: p * q, save: p * q - total };
+  }
+
+  /* ---------------- أسعار الشحن ---------------- */
+  function shippingRates() {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      return rest('shipping_rates?select=gov,price,days&order=price.asc').catch(function () { return []; });
+    });
+  }
+
+  /* ---------------- تيم/ليدر ---------------- */
+  function teamMembers() {
+    return myProfile().then(function (p) {
+      if (!p || !p.ref_code) return [];
+      return rest('marketers?select=email,name,ref_code,parent_ref,orders_count,pending_commission,confirmed_commission,paid_commission,created_at&parent_ref=eq.' +
+        encodeURIComponent(p.ref_code) + '&order=created_at.desc&limit=200').catch(function () { return []; });
+    });
+  }
+
+  function teamStats() {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      return fetch(CONFIG.url + '/rest/v1/rpc/team_stats', {
+        method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
+      }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    });
+  }
+
+  /* ---------------- الـAI (مفتاح محفوظ في القاعدة، مش ظاهر لأي زمن) ---------------- */
+  function aiChat(prompt, max) {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return '';
+      return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat', {
+        method: 'POST',
+        headers: headers({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ p_prompt: prompt, p_max: max || 400 })
+      }).then(function (r) { return r.text(); }).then(function (t) {
+        try { var v = JSON.parse(t); return typeof v === 'string' ? v : ''; } catch (e) { return ''; }
+      }).catch(function () { return ''; });
+    });
+  }
+  function aiStatus() {
+    return fetch(CONFIG.url + '/rest/v1/rpc/ai_status', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { return null; }
+    }).catch(function () { return null; });
+  }
+  function saveAi(base, key, model) {
+    return fetch(CONFIG.url + '/rest/v1/rpc/admin_save_ai', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_base: base, p_key: key, p_model: model })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t.slice(0, 200)); });
+      return true;
+    });
+  }
+  function claimAdmin() {
+    return fetch(CONFIG.url + '/rest/v1/rpc/claim_admin', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
+    }).then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return false; } });
+  }
+  function setBundle(uid, uids) {
+    return fetch(CONFIG.url + '/rest/v1/rpc/admin_set_bundle', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_uid: uid, p_uids: uids })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function productsByUids(uids) {
+    if (!uids || !uids.length) return Promise.resolve([]);
+    var q = uids.map(function (u) { return '"' + String(u).replace(/"/g, '') + '"'; }).join(',');
+    return rest('products?select=*&uid=in.(' + encodeURIComponent(q) + ')&limit=20')
+      .then(function (rows) { return rows || []; }).catch(function () { return []; });
   }
 
   w.SB = {
@@ -614,6 +707,17 @@
     visitorId: visitorId,
     CAT_AR: { home: 'المنزل والمطبخ', elec: 'إلكترونيات', health: 'الصحة والجمال', tools: 'أدوات' },
     money: money,
-    uid: uid
+    uid: uid,
+    qtyTotal: qtyTotal,
+    qtyLine: qtyLine,
+    shippingRates: shippingRates,
+    teamMembers: teamMembers,
+    teamStats: teamStats,
+    aiChat: aiChat,
+    aiStatus: aiStatus,
+    saveAi: saveAi,
+    claimAdmin: claimAdmin,
+    setBundle: setBundle,
+    productsByUids: productsByUids
   };
 })(window);

@@ -1,0 +1,223 @@
+/* ==========================================================
+   shop.js — سلة التسوق + المفضلة
+   ========================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var SB = window.SB;
+  var CART_KEY = 'ds_cart', WISH_KEY = 'ds_wish';
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function cart() { var a = read(CART_KEY, []); return Array.isArray(a) ? a : []; }
+  function toast(msg) {
+    var t = $('#toast2'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function updateBadges() {
+    var c = cart().reduce(function (s, i) { return s + (Number(i.qty) || 1); }, 0);
+    var w = (read(WISH_KEY, []) || []).length;
+    var cb = $('#cartBadge'), wb = $('#wishBadge');
+    if (cb) { cb.textContent = c ? c.toLocaleString('ar-EG') : ''; cb.classList.toggle('on', c > 0); }
+    if (wb) { wb.textContent = w ? w.toLocaleString('ar-EG') : ''; wb.classList.toggle('on', w > 0); }
+  }
+
+  /* ---------------- السلة ---------------- */
+  function lineOf(it) { return SB.qtyLine(it.price, it.qty); }
+
+  function renderCart() {
+    var box = $('#cartList');
+    if (!box) return;
+    var items = cart();
+    if (!items.length) {
+      box.innerHTML = '<div class="empty" style="padding:2rem 1rem">السلة فاضية — <a href="products.html">اختار منتجات من هنا</a></div>';
+      if ($('#csRows')) $('#csRows').innerHTML = '<div class="empty">—</div>';
+      if ($('#cSubmit')) $('#cSubmit').disabled = true;
+      return;
+    }
+    if ($('#cSubmit')) $('#cSubmit').disabled = false;
+    box.innerHTML = items.map(function (it) {
+      var l = lineOf(it);
+      return '<div class="cart-item" data-uid="' + esc(it.uid) + '">' +
+        (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" />' : '<img alt="" />') +
+        '<div class="ci-body"><b>' + esc(it.name) + '</b>' +
+          '<small>' + money(it.price) + ' للقطعة' + (Number(it.qty) > 1 ? ' · خصم 7% على التانية' : '') + '</small>' +
+          '<div class="qty-stepper" style="margin-top:.35rem">' +
+            '<button type="button" data-act="minus">−</button><span>' + (Number(it.qty) || 1).toLocaleString('ar-EG') + '</span>' +
+            '<button type="button" data-act="plus">+</button></div>' +
+        '</div>' +
+        '<div style="text-align:center"><div class="ci-total">' + money(l.total) + '</div>' +
+          '<button type="button" class="btn btn-ghost2 btn-sm" data-act="remove" style="margin-top:.35rem">حذف</button></div>' +
+        '</div>';
+    }).join('');
+
+    $$('.cart-item', box).forEach(function (row) {
+      var uid = row.getAttribute('data-uid');
+      function find() { return cart().filter(function (x) { return x.uid === uid; })[0]; }
+      function setQty(q) {
+        var a = cart();
+        a.forEach(function (x) { if (x.uid === uid) x.qty = Math.max(1, Number(q) || 1); });
+        write(CART_KEY, a); renderCart(); updateBadges();
+      }
+      var b = row.querySelector('[data-act="minus"]'), p = row.querySelector('[data-act="plus"]'), r = row.querySelector('[data-act="remove"]');
+      b && b.addEventListener('click', function () { var i = find(); if (i) setQty(Number(i.qty) - 1); });
+      p && p.addEventListener('click', function () { var i = find(); if (i) setQty(Number(i.qty) + 1); });
+      r && r.addEventListener('click', function () {
+        write(CART_KEY, cart().filter(function (x) { return x.uid !== uid; }));
+        renderCart(); updateBadges(); toast('اتشال من السلة');
+      });
+    });
+
+    var full = 0, total = 0;
+    items.forEach(function (it) { var l = lineOf(it); full += l.full; total += l.total; });
+    var save = full - total;
+    if ($('#csRows')) {
+      $('#csRows').innerHTML =
+        '<div class="cs-row"><span>الإجمالي قبل الخصم</span><b>' + money(full) + '</b></div>' +
+        (save > 0 ? '<div class="cs-row save"><span>خصم الكمية (7%)</span><b>-' + money(save) + '</b></div>' : '') +
+        '<div class="cs-row"><span>الشحن</span><span style="color:var(--muted)">بيتحدد حسب المحافظة</span></div>' +
+        '<div class="cs-row total"><span>الإجمالي</span><b>' + money(total) + '</b></div>';
+    }
+  }
+
+  /* ---------------- المفضلة ---------------- */
+  function renderWish() {
+    var box = $('#wishGrid');
+    if (!box) return;
+    var uids = read(WISH_KEY, []) || [];
+    if (!uids.length) {
+      box.innerHTML = '<div class="empty" style="grid-column:1/-1; padding:2rem 1rem">المفضلة فاضية — اضغط 🤍 على أي منتج تحبه.</div>';
+      return;
+    }
+    Promise.all(uids.map(function (u) { return SB.getProduct(u).catch(function () { return null; }); }))
+      .then(function (rows) {
+        var list = (rows || []).filter(Boolean);
+        if (!list.length) {
+          box.innerHTML = '<div class="empty" style="grid-column:1/-1">المنتجات اللي في المفضلة مش متاحة حاليًا.</div>';
+          return;
+        }
+        box.innerHTML = list.map(function (p) {
+          var img = (p.images && p.images[0]) || p.image_url || '';
+          var link = 'product.html?p=' + b64(p.key);
+          return '<div class="card" style="display:flex; flex-direction:column">' +
+            '<a class="card-img" href="' + link + '">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" />' : '') + '</a>' +
+            '<div class="card-body"><h3 class="card-title"><a href="' + link + '">' + esc(p.name) + '</a></h3>' +
+              '<div class="price">' + money(p.price) + '</div>' +
+              '<div style="display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem">' +
+                '<button type="button" class="btn btn-brand btn-sm" data-add="' + esc(p.key) + '">أضف للسلة</button>' +
+                '<button type="button" class="btn btn-ghost2 btn-sm" data-del="' + esc(p.key) + '">إزالة</button>' +
+              '</div></div></div>';
+        }).join('');
+        $$('[data-add]', box).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var uid = b.getAttribute('data-add');
+            var p = list.filter(function (x) { return x.key === uid; })[0];
+            if (!p) return;
+            var a = cart(); var found = a.filter(function (x) { return x.uid === uid; })[0];
+            if (found) found.qty = (Number(found.qty) || 1) + 1;
+            else a.push({ uid: uid, name: p.name, price: Number(p.price) || 0, image: (p.images && p.images[0]) || p.image_url || '', qty: 1 });
+            write(CART_KEY, a); updateBadges(); toast('اتضاف للسلة 🛒');
+          });
+        });
+        $$('[data-del]', box).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var uid = b.getAttribute('data-del');
+            write(WISH_KEY, (read(WISH_KEY, []) || []).filter(function (x) { return x !== uid; }));
+            renderWish(); updateBadges();
+          });
+        });
+      });
+  }
+
+  function b64(v) {
+    try { return btoa(unescape(encodeURIComponent(String(v || '')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    catch (e) { return encodeURIComponent(String(v || '')); }
+  }
+
+  /* ---------------- إتمام الطلب من السلة ---------------- */
+  function wireCheckout() {
+    var f = $('#cartForm');
+    if (!f) return;
+    if (window.EG) {
+      var g = $('#cGov');
+      if (g) {
+        g.innerHTML = '<option value="">اختار المحافظة</option>' + Object.keys(window.EG).map(function (k) {
+          return '<option>' + esc(k) + '</option>';
+        }).join('');
+        g.onchange = function () {
+          var c = $('#cCity'); if (!c) return;
+          var list = (window.EG && window.EG[g.value]) || [];
+          c.innerHTML = list.length
+            ? '<option value="">اختار المدينة / المنطقة</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('')
+            : '<option value="">اختار المحافظة الأول</option>';
+        };
+      }
+    }
+
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var err = $('#cErr'); if (err) err.textContent = '';
+      var items = cart();
+      if (!items.length) return (err.textContent = 'السلة فاضية');
+      var name = ($('#cName').value || '').trim();
+      var phone = ($('#cPhone').value || '').trim().replace(/\s|-/g, '');
+      var gov = ($('#cGov') || {}).value || '';
+      var city = ($('#cCity') || {}).value || '';
+      var addr = ($('#cAddress') || {}).value || '';
+      var note = ($('#cNote') || {}).value || '';
+      if (name.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
+      if (!/^01[0-9]{9}$/.test(phone)) return (err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');
+      if (!gov) return (err.textContent = 'اختار المحافظة');
+      if (!city) return (err.textContent = 'اختار المدينة / المنطقة');
+
+      var btn = $('#cSubmit'); btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
+      var ref = '';
+      try { ref = localStorage.getItem('ds_ref') || ''; } catch (e2) {}
+
+      var jobs = items.map(function (it) {
+        var l = SB.qtyLine(it.price, it.qty);
+        return SB.createOrder({
+          key: it.uid, plat: '', name: it.name, qty: it.qty,
+          price: l.total / it.qty, total: l.total,
+          customer_name: name, phone: phone, gov: gov, city: city,
+          address: addr, note: note, image_url: it.image, market_price: it.price, ref: ref,
+          commission: ref ? 50 : 0
+        }).catch(function () { return null; });
+      });
+
+      Promise.all(jobs).then(function (res) {
+        var ok = (res || []).filter(Boolean);
+        write(CART_KEY, []);
+        updateBadges(); renderCart();
+        var box = $('#cDone');
+        if (box) {
+          box.hidden = false; box.className = 'ok-box';
+          box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>' +
+            'عدد المنتجات: <b>' + ok.length.toLocaleString('ar-EG') + '</b><br>' +
+            'هنتواصل معاك على <b>' + esc(phone) + '</b> خلال 24 ساعة لتأكيد الطلب والشحن.<br><br>' +
+            '<a class="btn btn-soft btn-sm" href="products.html">أكمل التسوق</a> ' +
+            '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a>';
+        }
+        if (f) f.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }).catch(function (e3) {
+        btn.disabled = false; btn.textContent = 'تأكيد الطلب';
+        if (err) err.textContent = 'مقدرناش نحفظ الطلب: ' + e3.message;
+      });
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    updateBadges();
+    if ($('#cartList')) { renderCart(); wireCheckout(); }
+    if ($('#wishGrid')) renderWish();
+  });
+})();

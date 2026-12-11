@@ -71,6 +71,8 @@
       link: 'رابطك الخاص وأدوات المشاركة',
       catalog: 'المنتجات وعمولة كل منتج',
       notifs: 'تحديثات الطلبات والعمولات',
+      reports: 'التقارير العامة',
+      team: 'فريقي والإحالات',
       profile: 'بيانات حساب المسوّق',
       support: 'مساعدتك في أي مشكلة'
     };
@@ -139,8 +141,17 @@
     var p = ST.profile || {}, s = ST.stats || {};
     var count = Number(p.orders_count != null ? p.orders_count : (s.orders_count || ST.orders.length)) || 0;
     var sales = ST.orders.reduce(function (a, o) { return a + (Number(o.total) || 0); }, 0);
-    var pending = Number(p.pending_commission != null ? p.pending_commission : (s.pending || 0)) || 0;
-    var earned = Number(p.confirmed_commission != null ? p.confirmed_commission : (s.earned || 0)) || 0;
+    /* العمولة بتتحسب من الطلبات: المعلّقة = مش متسلّمة، المؤكدة = متسلّمة */
+    var pendCalc = 0, earnCalc = 0;
+    ST.orders.forEach(function (o) {
+      var c = Number(o.commission) || 0;
+      if (!c) return;
+      var st = String(o.status || '');
+      if (isCancelled(st)) return;
+      if (st === 'تم التسليم' || st === 'delivered') earnCalc += c; else pendCalc += c;
+    });
+    var pending = pendCalc || Number(p.pending_commission || s.pending || 0) || 0;
+    var earned = earnCalc || Number(p.confirmed_commission || s.earned || 0) || 0;
     var paid = Number(p.paid_commission || 0) || 0;
     if ($('#kOrders')) $('#kOrders').textContent = count.toLocaleString('ar-EG');
     if ($('#kSales')) $('#kSales').textContent = money(sales);
@@ -321,6 +332,122 @@
     $(s) && $(s).addEventListener('input', paintCalc);
   });
 
+  /* ---------------- التقارير العامة ---------------- */
+  function pct(a, b) { return b ? Math.round((a / b) * 100) + '%' : '0%'; }
+  function paintReports() {
+    var os = ST.orders || [];
+    var now = new Date();
+    var day = 0, week = 0, month = 0, deliv = 0, conf = 0, sales = 0;
+    os.forEach(function (o) {
+      var d = new Date(o.created_at);
+      var diff = isNaN(d) ? 999 : (now - d) / 86400000;
+      if (diff <= 1) day++;
+      if (diff <= 7) week++;
+      if (diff <= 30) month++;
+      sales += Number(o.total) || 0;
+      var st = String(o.status || '');
+      if (st === 'تم التسليم' || st === 'delivered') deliv++;
+      if (st === 'مؤكد' || st === 'تم الشحن' || st === 'تم التسليم' || st === 'confirmed' || st === 'shipped' || st === 'delivered') conf++;
+    });
+    var p = ST.profile || {};
+    var confirmed = Number(p.confirmed_commission || 0) || 0;
+    var paid = Number(p.paid_commission || 0) || 0;
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+    set('#rToday', day.toLocaleString('ar-EG'));
+    set('#rWeek', week.toLocaleString('ar-EG'));
+    set('#rMonth', month.toLocaleString('ar-EG'));
+    set('#rAll', os.length.toLocaleString('ar-EG'));
+    set('#rPaid', money(paid));
+    set('#rSales', money(sales));
+    set('#rProfit', money(confirmed + paid));
+    set('#rDeliv', pct(deliv, os.length));
+    set('#rConf', pct(conf, os.length));
+  }
+
+  function paintNewProds() {
+    var box = $('#newProds');
+    if (!box) return;
+    var rows = (ST.products || []).slice().sort(function (a, b) {
+      return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+    }).slice(0, 8);
+    box.innerHTML = rows.length ? rows.map(function (p) {
+      var img = (p.images && p.images[0]) || p.image_url || '';
+      return '<a class="np-card" href="product.html?p=' + encId(p.key || p.uid) + '" target="_blank" rel="noopener">' +
+        (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="np-noimg">—</span>') +
+        '<b>' + esc(p.name || 'منتج') + '</b><small>' + money(p.price) + '</small></a>';
+    }).join('') : '<div class="dash-empty">مفيش منتجات.</div>';
+  }
+
+  function paintShipping() {
+    var tb = $('#shipTable tbody');
+    if (!tb) return;
+    SB.shippingRates().then(function (rows) {
+      tb.innerHTML = (rows && rows.length) ? rows.map(function (r) {
+        return '<tr><td>' + esc(r.gov) + '</td><td><b>' + money(r.price) + '</b></td><td>' + esc(r.days || '—') + '</td></tr>';
+      }).join('') : '<tr><td colspan="3" class="dash-empty">أسعار الشحن هتظهر بعد تشغيل ترقية القاعدة.</td></tr>';
+    }).catch(function () {
+      tb.innerHTML = '<tr><td colspan="3" class="dash-empty">مقدرناش نحمّل أسعار الشحن.</td></tr>';
+    });
+  }
+
+  /* ---------------- فريقي والإحالات ---------------- */
+  function paintTeam() {
+    var tb = $('#teamRows');
+    if (!tb) return;
+    SB.teamStats().then(function (rows) {
+      rows = rows || [];
+      var o = 0, d = 0, c = 0;
+      rows.forEach(function (r) { o += Number(r.orders) || 0; d += Number(r.delivered) || 0; c += Number(r.commission) || 0; });
+      var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+      set('#tCount', rows.length.toLocaleString('ar-EG'));
+      set('#tOrders', o.toLocaleString('ar-EG'));
+      set('#tDelivered', d.toLocaleString('ar-EG'));
+      set('#tComm', money(c));
+      tb.innerHTML = rows.length ? rows.map(function (r) {
+        return '<tr><td>' + esc(r.name || r.email || '—') + '</td><td dir="ltr" style="text-align:right">' + esc(r.ref || '—') + '</td>' +
+          '<td><b>' + (Number(r.orders) || 0).toLocaleString('ar-EG') + '</b></td>' +
+          '<td>' + (Number(r.delivered) || 0).toLocaleString('ar-EG') + '</td>' +
+          '<td><b>' + money(r.commission) + '</b></td></tr>';
+      }).join('') : '<tr><td colspan="5" class="dash-empty">مفيش مسوّقين تحتك لحد الآن — ابعتلهم رابط التسجيل بتاعك.</td></tr>';
+    }).catch(function () {
+      tb.innerHTML = '<tr><td colspan="5" class="dash-empty">مقدرناش نحمّل بيانات الفريق.</td></tr>';
+    });
+  }
+
+  /* ---------------- أيقونات السلة/المفضلة/الإشعارات فوق ---------------- */
+  function paintTopWidgets() {
+    var cartN = 0, wishN = 0;
+    try {
+      var c = JSON.parse(localStorage.getItem('ds_cart') || '[]') || [];
+      cartN = c.reduce(function (s, i) { return s + (Number(i.qty) || 1); }, 0);
+      wishN = (JSON.parse(localStorage.getItem('ds_wish') || '[]') || []).length;
+    } catch (e) {}
+    var cb = $('#cartBadge'), wb = $('#wishBadge'), nb = $('#notifBadge');
+    if (cb) { cb.textContent = cartN ? cartN.toLocaleString('ar-EG') : ''; cb.classList.toggle('on', cartN > 0); }
+    if (wb) { wb.textContent = wishN ? wishN.toLocaleString('ar-EG') : ''; wb.classList.toggle('on', wishN > 0); }
+    var unread = (ST.notifs || []).filter(function (n) { return !n.read; }).length;
+    if (nb) { nb.textContent = unread ? unread.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', unread > 0); }
+
+    var btn = $('#notifBtn'), pop = $('#notifPop');
+    if (btn && pop) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        pop.hidden = !pop.hidden;
+        if (!pop.hidden) {
+          pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
+            ((ST.notifs || []).length ? ST.notifs.slice(0, 6).map(function (n) {
+              return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
+                '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
+            }).join('') : '<div class="dash-empty" style="padding:1rem">مفيش إشعارات جديدة.</div>') +
+            '<a class="np-more" href="#notifs">كل الإشعارات ‹</a></div>';
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) pop.hidden = true;
+      });
+    }
+  }
+
   /* ---------------- الخروج ---------------- */
   function logout() {
     try { SB.signOut(); } catch (e) {}
@@ -344,6 +471,7 @@
     } catch (e) {}
 
     paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile(); paintCalc();
+    paintReports(); paintTeam(); paintShipping(); paintTopWidgets();
 
     if ($('#supportWa')) {
       var wnum = ((ST.profile && (ST.profile.whatsapp || ST.profile.phone)) || '').replace(/\D/g, '');
@@ -361,7 +489,7 @@
     try {
       var all = await SB.allProducts();
       ST.products = (all || []).filter(function (p) { return String(p.name || '').trim(); });
-      paintCatalog();
+      paintCatalog(); paintNewProds(); paintReports();
     } catch (e) { paintCatalog(); }
 
     window.addEventListener('hashchange', function () { go((location.hash || '').replace('#', '') || 'overview', true); });

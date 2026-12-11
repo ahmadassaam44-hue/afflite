@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261218a" />
-<link rel="stylesheet" href="assets/store.css?v=20261218a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261218a" />
-<link rel="stylesheet" href="assets/dash.css?v=20261218a" />
+<link rel="stylesheet" href="assets/style.css?v=20261219a" />
+<link rel="stylesheet" href="assets/store.css?v=20261219a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261219a" />
+<link rel="stylesheet" href="assets/dash.css?v=20261219a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -41,12 +41,14 @@
       <button type="button" class="ds-tab on" data-tab="overview" data-title="نظرة عامة"><span class="ic">📊</span><span>نظرة عامة</span></button>
       <button type="button" class="ds-tab" data-tab="orders" data-title="طلباتي"><span class="ic">🧾</span><span>طلباتي</span><em class="pill-n" id="navOrders">0</em></button>
       <button type="button" class="ds-tab" data-tab="wallet" data-title="المحفظة والعمولات"><span class="ic">💰</span><span>المحفظة والعمولات</span></button>
+      <button type="button" class="ds-tab" data-tab="reports" data-title="التقارير العامة"><span class="ic">📈</span><span>التقارير العامة</span></button>
       <button type="button" class="ds-tab" data-tab="calc" data-title="حاسبة الأرباح"><span class="ic">🧮</span><span>حاسبة الأرباح</span></button>
 
       <p class="ds-sec">التسويق</p>
       <button type="button" class="ds-tab" data-tab="link" data-title="رابط الإحالة"><span class="ic">🔗</span><span>رابط الإحالة</span></button>
       <button type="button" class="ds-tab" data-tab="catalog" data-title="الكتالوج والعمولات"><span class="ic">🗂️</span><span>الكتالوج والعمولات</span></button>
       <button type="button" class="ds-tab" data-tab="notifs" data-title="الإشعارات"><span class="ic">🔔</span><span>الإشعارات</span><em class="pill-n" id="navNotifs">0</em></button>
+      <button type="button" class="ds-tab" data-tab="team" data-title="فريقي والإحالات"><span class="ic">👥</span><span>فريقي والإحالات</span></button>
 
       <p class="ds-sec">الحساب</p>
       <button type="button" class="ds-tab" data-tab="profile" data-title="بياناتي"><span class="ic">👤</span><span>بياناتي وإعداداتي</span></button>
@@ -61,8 +63,14 @@
       <button type="button" class="dash-burger" id="dashBurger" aria-label="القائمة">☰</button>
       <div class="dash-top-title"><b id="topTitle">نظرة عامة</b><small id="topSub">بيانات حسابك لحظة بلحظة</small></div>
       <div class="dash-top-actions">
+        <a class="ic-btn" href="cart.html" aria-label="سلة التسوق" title="سلة التسوق">🛒<em class="ic-badge" id="cartBadge"></em></a>
+        <a class="ic-btn" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️<em class="ic-badge" id="wishBadge"></em></a>
+        <div class="notif-wrap">
+          <button type="button" class="ic-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">🔔<em class="ic-badge" id="notifBadge"></em></button>
+          <div class="notif-pop" id="notifPop" hidden></div>
+        </div>
         <a class="btn btn-soft btn-sm" href="products.html">المنتجات</a>
-        <a class="btn btn-brand btn-sm" href="link">رابطي</a>
+        <a class="btn btn-brand btn-sm" href="#link">رابطي</a>
       </div>
     </header>
 
@@ -80,7 +88,7 @@
         <div class="dash-box" id="refBox">
           <div class="db-head"><h3>رابط الإحالة بتاعك</h3><button type="button" class="btn btn-soft btn-sm" id="copyRef">انسخ الرابط</button></div>
           <div class="ref-line"><input id="refInput" readonly dir="ltr" value="…" /></div>
-          <p class="hint">أي زائر ييجي من الرابط ده بيتسجل باسمك لمدة 30 يوم، وأي طلب يعمله بيتحسب في لوحتك.</p>
+          <p class="hint">أي زائر ييجي من الرابط ده بيتسجل باسمك — الرابط دائم مش بينتهي، وأي طلب يعمله بيتحسب في لوحتك.</p>
         </div>
 
         <div class="dash-box">
@@ -129,6 +137,56 @@
         </div>
       </section>
 
+      <!-- التقارير العامة -->
+      <section class="pane" id="pane-reports">
+        <div class="kpi-grid" id="repKpis">
+          <div class="kpi"><span>طلبات اليوم</span><b id="rToday">—</b><small>أوردرات النهاردة</small></div>
+          <div class="kpi"><span>طلبات الأسبوع</span><b id="rWeek">—</b><small>آخر 7 أيام</small></div>
+          <div class="kpi"><span>طلبات الشهر</span><b id="rMonth">—</b><small>آخر 30 يوم</small></div>
+          <div class="kpi"><span>إجمالي الطلبات</span><b id="rAll">—</b><small>كل الطلبات</small></div>
+          <div class="kpi"><span>أرباح تم سحبها</span><b id="rPaid">—</b><small>مدفوعة لك</small></div>
+          <div class="kpi"><span>إجمالي المبيعات</span><b id="rSales">—</b><small>قيمة الطلبات</small></div>
+          <div class="kpi"><span>إجمالي الأرباح</span><b id="rProfit">—</b><small>مؤكدة + مدفوعة</small></div>
+          <div class="kpi"><span>نسبة التسليم</span><b id="rDeliv">—</b><small>من إجمالي الطلبات</small></div>
+          <div class="kpi"><span>نسبة التأكيد</span><b id="rConf">—</b><small>مؤكد وما بعده</small></div>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>المنتجات المضافة حديثاً</h3><a class="btn btn-soft btn-sm" href="products.html">كل المنتجات</a></div>
+          <div class="newprods" id="newProds"><div class="dash-empty">بنحمّل…</div></div>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>أسعار الشحن</h3><span class="hint" style="margin:0">بتتحسب حسب المحافظة</span></div>
+          <div class="table-wrap">
+            <table class="dash-table" id="shipTable">
+              <thead><tr><th>المحافظة</th><th>سعر الشحن</th><th>مدة التوصيل</th></tr></thead>
+              <tbody><tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- فريقي والإحالات -->
+      <section class="pane" id="pane-team">
+        <div class="kpi-grid">
+          <div class="kpi"><span>أعضاء الفريق</span><b id="tCount">—</b><small>مسوّقين تحتك</small></div>
+          <div class="kpi"><span>طلبات الفريق</span><b id="tOrders">—</b><small>كل أوردرات التيم</small></div>
+          <div class="kpi"><span>اتسلّم من الفريق</span><b id="tDelivered">—</b><small>أوردرات مكتملة</small></div>
+          <div class="kpi"><span>عمولات الفريق</span><b id="tComm">—</b><small>محسوبة على الأعضاء</small></div>
+        </div>
+        <div class="dash-box">
+          <div class="db-head"><h3>المسوّقين اللي جبتهم</h3></div>
+          <div class="table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>المسوّق</th><th>كود الإحالة</th><th>الأوردرات</th><th>اتسلّم</th><th>الفلوس</th></tr></thead>
+              <tbody id="teamRows"><tr><td colspan="5" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="hint">أي مسوّق يسجّل من رابطك بيبقى تحتك في نفس التيم، وكل أرقامه بتظهر هنا وبتتجمّع مع أرقام التيم.</p>
+        </div>
+      </section>
+
       <!-- حاسبة -->
       <section class="pane" id="pane-calc">
         <div class="dash-box">
@@ -158,7 +216,7 @@
           </div>
           <ol class="steps-list">
             <li>انسخ الرابط وابعته لأصحابك أو حطه في البايو.</li>
-            <li>الزائر بيفضل مربوط بكودك 30 يوم.</li>
+            <li>الزائر بيفضل مربوط بكودك دايمًا — الرابط مش بينتهي.</li>
             <li>أول ما يطلب، الطلب بيظهر في «طلباتي» باسمك.</li>
           </ol>
         </div>
@@ -226,7 +284,7 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/sb.js?v=20261218a"></script>
-<script src="assets/dash.js?v=20261218a"></script>
+<script src="assets/sb.js?v=20261219a"></script>
+<script src="assets/dash.js?v=20261219a"></script>
 </body>
 </html>

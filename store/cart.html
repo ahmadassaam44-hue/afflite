@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#131921" />
+<meta name="description" content="سلة التسوق — راجع منتجاتك، الكميات، وخصم 7% على القطعة التانية." />
+<title>سلة التسوق | Daily Store — ديلي ستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20261219a" />
+<link rel="stylesheet" href="assets/store.css?v=20261219a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261219a" />
+</head>
+<body data-page="cart">
+<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — الأسعار والمخزون متحدّثين لحظة بلحظة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html" aria-label="Daily Store — الرئيسية">
+      <span class="logo-mark">DS</span>
+      <span><span class="logo-name">Daily <span>Store</span></span><br /><span class="logo-sub">ديلي ستور — منتجات بيتها</span></span>
+    </a>
+    <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
+      <input name="q" type="search" placeholder="دوّر على منتج…" aria-label="بحث في المنتجات" />
+      <button class="btn btn-cta" type="submit">بحث</button>
+    </form>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+  <nav class="mainnav" aria-label="أقسام الموقع"><div class="mainnav-in" id="mainNav"></div></nav>
+</header>
+
+<div class="sb-banner" id="sbBanner" hidden></div>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>سلة التسوق</b></div>
+      <div class="page-head-row">
+        <div>
+          <h1 class="page-title">سلة التسوق</h1>
+          <p class="page-sub">راجع اللي اخترته، عدّل الكميات، وخصم 7% بيتحسب تلقائي من القطعة التانية.</p>
+        </div>
+        <div class="page-actions"><a class="btn btn-soft btn-sm" href="products.html">تصفح المنتجات</a></div>
+      </div>
+    </div>
+
+    <div class="cart-grid">
+      <div>
+        <div id="cartList"><div class="empty">بنحمّل السلة…</div></div>
+      </div>
+      <aside class="cart-sum" id="cartSum">
+        <h3>ملخص الطلب</h3>
+        <div id="csRows"><div class="empty">—</div></div>
+        <a class="btn btn-cta" href="#checkout" id="goCheckout">إتمام الطلب</a>
+        <p class="hint" style="margin-top:.5rem">خصم 7% بيتحسب تلقائي على القطعة التانية وكل اللي بعدها من نفس المنتج.</p>
+      </aside>
+    </div>
+
+    <form class="panel form2" id="cartForm" style="margin-top:1rem">
+      <h2 id="checkout" style="grid-column:1/-1; font-family:var(--font-head); font-size:1.1rem; margin:0 0 .3rem">بيانات التوصيل</h2>
+      <label>اسمك بالكامل<input id="cName" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي" required /></label>
+      <label>رقم الموبايل<input id="cPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+      <label>المحافظة<select id="cGov" required></select></label>
+      <label>المدينة / المنطقة<select id="cCity" required></select></label>
+      <label class="full">العنوان بالتفصيل (اختياري)<textarea id="cAddress" rows="2" placeholder="الشارع، رقم العمارة، علامة مميزة"></textarea></label>
+      <label class="full">ملاحظات (اختياري)<textarea id="cNote" rows="2" placeholder="أي تفاصيل تساعدنا"></textarea></label>
+      <div class="full" id="cErr" style="color:#b42318; font-weight:800"></div>
+      <div class="full" style="display:flex; gap:.6rem; flex-wrap:wrap">
+        <button class="btn btn-cta" id="cSubmit" type="submit">تأكيد الطلب</button>
+        <a class="btn btn-ghost2" href="products.html">أضف منتجات تانية</a>
+      </div>
+    </form>
+    <div id="cDone" hidden></div>
+  </div>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+<div id="toast2" class="toast2"></div>
+
+<script src="assets/eg-cities.js?v=20261219a"></script>
+<script src="assets/sb.js?v=20261219a"></script>
+<script src="assets/store.js?v=20261219a"></script>
+<script src="assets/shop.js?v=20261219a"></script>
+</body>
+</html>

@@ -113,6 +113,148 @@ jobs:
                  add column if not exists image_url text,
                  add column if not exists market_price numeric;""", 'orders_request_cols')
 
+          # 4ج) المسوّقين: ليدر/تيم + عمولة ثابتة + باندل بالـAI + أسعار الشحن + إعدادات الـAI
+          q("""alter table public.marketers
+                 add column if not exists parent_ref text,
+                 add column if not exists fixed_commission numeric default 50,
+                 add column if not exists paid_commission numeric default 0;""",'marketers_team_cols')
+          q("alter table public.orders add column if not exists markup numeric default 0, add column if not exists commission numeric default 0;",'orders_markup_cols')
+          q("alter table public.products add column if not exists bundle_uids jsonb default '[]'::jsonb;",'products_bundle_cols')
+
+          q("""create table if not exists public.shipping_rates(
+                   gov text primary key, price numeric not null default 60, days text default '2-5 أيام');""",'ship_table')
+          q("alter table public.shipping_rates enable row level security;",'ship_rls')
+          q("drop policy if exists ship_read on public.shipping_rates;",'ship_drop')
+          q("create policy ship_read on public.shipping_rates for select to anon, authenticated using (true);",'ship_read')
+          q("""insert into public.shipping_rates(gov,price,days) values
+                 ('القاهرة',50,'1-2 يوم'),('الجيزة',50,'1-2 يوم'),('القليوبية',55,'2-3 أيام'),
+                 ('الإسكندرية',60,'2-3 أيام'),('الدقهلية',65,'2-4 أيام'),('الشرقية',65,'2-4 أيام'),
+                 ('الغربية',65,'2-4 أيام'),('المنوفية',65,'2-4 أيام'),('البحيرة',65,'2-4 أيام'),
+                 ('كفر الشيخ',65,'2-4 أيام'),('دمياط',65,'2-4 أيام'),('بورسعيد',65,'2-4 أيام'),
+                 ('الإسماعيلية',65,'2-4 أيام'),('السويس',65,'2-4 أيام'),('الفيوم',70,'3-5 أيام'),
+                 ('بني سويف',70,'3-5 أيام'),('المنيا',75,'3-5 أيام'),('أسيوط',75,'3-5 أيام'),
+                 ('سوهاج',75,'3-5 أيام'),('قنا',80,'4-6 أيام'),('الأقصر',80,'4-6 أيام'),
+                 ('أسوان',85,'4-6 أيام'),('البحر الأحمر',85,'4-6 أيام'),('الوادي الجديد',90,'5-7 أيام'),
+                 ('مطروح',90,'5-7 أيام'),('شمال سيناء',95,'5-7 أيام'),('جنوب سيناء',95,'5-7 أيام')
+               on conflict (gov) do nothing;""",'ship_seed')
+
+          # إعدادات الـAI: مفتاح + base url محفوظين في قاعدة البيانات (مش ظاهرين لأي زائر)
+          q("""create table if not exists public.app_settings(
+                   key text primary key, value text, updated_at timestamptz default now());""",'settings_table')
+          q("alter table public.app_settings enable row level security;",'settings_rls')
+          q("""create table if not exists public.app_admins(
+                   email text primary key, created_at timestamptz default now());""",'admins_table')
+          q("alter table public.app_admins enable row level security;",'admins_rls')
+          q("drop policy if exists app_admins_self on public.app_admins;",'admins_drop')
+          q("""create policy app_admins_self on public.app_admins for select to authenticated
+                 using (lower(email) = lower(coalesce(auth.jwt() ->> 'email','')));""",'admins_pol')
+
+          q("""create or replace function public.claim_admin() returns boolean
+               language plpgsql security definer as $fn$
+               declare n int; me text;
+               begin
+                 select count(*) into n from public.app_admins;
+                 if n > 0 then return false; end if;
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if me = '' then return false; end if;
+                 insert into public.app_admins(email) values (me) on conflict do nothing;
+                 return true;
+               end $fn$;""",'claim_admin')
+          q("grant execute on function public.claim_admin() to authenticated;",'claim_grant')
+
+          q("""create or replace function public.admin_save_ai(p_base text, p_key text, p_model text)
+               returns boolean language plpgsql security definer as $fn$
+               declare me text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 insert into public.app_settings(key,value) values ('ai_base',coalesce(p_base,''))
+                   on conflict (key) do update set value = coalesce(excluded.value,''), updated_at = now();
+                 insert into public.app_settings(key,value) values ('ai_key',coalesce(p_key,''))
+                   on conflict (key) do update set value = coalesce(excluded.value,''), updated_at = now();
+                 insert into public.app_settings(key,value) values ('ai_model',coalesce(p_model,''))
+                   on conflict (key) do update set value = coalesce(excluded.value,''), updated_at = now();
+                 return true;
+               end $fn$;""",'admin_save_ai')
+          q("grant execute on function public.admin_save_ai(text,text,text) to authenticated;",'save_ai_grant')
+
+          q("""create or replace function public.ai_status() returns jsonb
+               language plpgsql security definer as $fn$
+               declare me text; b text; k text; m text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 select value into b from public.app_settings where key='ai_base';
+                 select value into k from public.app_settings where key='ai_key';
+                 select value into m from public.app_settings where key='ai_model';
+                 return jsonb_build_object('base',coalesce(b,''),'model',coalesce(m,''),
+                                           'has_key', coalesce(k,'') <> '', 'key_tail', right(coalesce(k,''),4));
+               end $fn$;""",'ai_status')
+          q("grant execute on function public.ai_status() to authenticated;",'ai_status_grant')
+
+          q("""create or replace function public.ai_chat(p_prompt text, p_max int default 400)
+               returns text language plpgsql security definer as $fn$
+               declare b text; k text; m text; req bigint; code int; content text; i int;
+               begin
+                 select value into b from public.app_settings where key='ai_base';
+                 select value into k from public.app_settings where key='ai_key';
+                 select value into m from public.app_settings where key='ai_model';
+                 if coalesce(b,'') = '' or coalesce(k,'') = '' then return ''; end if;
+                 b := rtrim(b,'/');
+                 if coalesce(m,'') = '' then m := 'meta-llama/llama-3.3-70b-instruct:free'; end if;
+                 select net.http_post(
+                   url := b || '/chat/completions',
+                   headers := jsonb_build_object('Content-Type','application/json','Authorization','Bearer ' || k),
+                   body := jsonb_build_object('model', m,
+                             'messages', jsonb_build_array(jsonb_build_object('role','user','content',p_prompt)),
+                             'max_tokens', p_max, 'temperature', 0.4)
+                 ) into req;
+                 for i in 1..40 loop
+                   perform pg_sleep(0.5);
+                   select status_code, content into code, content from net._http_response where id = req;
+                   if code is not null then exit; end if;
+                 end loop;
+                 if code is null then return ''; end if;
+                 begin
+                   return (content::jsonb -> 'choices' -> 0 -> 'message' ->> 'content');
+                 exception when others then return ''; end;
+               end $fn$;""",'ai_chat')
+          q("grant execute on function public.ai_chat(text,int) to anon, authenticated;",'ai_chat_grant')
+          q("create extension if not exists pg_net;",'pg_net')
+
+          q("""create or replace function public.admin_set_bundle(p_uid text, p_uids text[])
+               returns boolean language plpgsql security definer as $fn$
+               declare me text;
+               begin
+                 me := lower(coalesce(auth.jwt() ->> 'email',''));
+                 if not exists (select 1 from public.app_admins where lower(email) = me) then
+                   raise exception 'not admin';
+                 end if;
+                 update public.products set bundle_uids = to_jsonb(p_uids) where uid = p_uid;
+                 return true;
+               end $fn$;""",'admin_set_bundle')
+          q("grant execute on function public.admin_set_bundle(text,text[]) to authenticated;",'bundle_grant')
+
+          q("""create or replace function public.team_stats()
+                   returns table(email text, name text, ref text, orders bigint, delivered bigint, commission numeric)
+                   language sql security definer as $fn$
+                   select m.email, coalesce(m.name,''), m.ref_code,
+                          count(o.id) as orders,
+                          count(o.id) filter (where lower(coalesce(o.status,'')) in ('تم التسليم','delivered')) as delivered,
+                          coalesce(sum(coalesce(o.commission,0)),0) as commission
+                   from public.marketers me
+                   join public.marketers m on m.parent_ref = me.ref_code
+                   left join public.orders o on o.marketer_ref = m.ref_code
+                   where lower(coalesce(me.email,'')) = lower(coalesce(auth.jwt() ->> 'email',''))
+                   group by m.email, m.name, m.ref_code
+                   order by count(o.id) desc;
+                 $fn$;""",'team_stats')
+          q("grant execute on function public.team_stats() to authenticated;",'team_stats_grant')
+
           # 5) تحقق
           out['products_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='products' order by ordinal_position;",'pcols') or [])]
           out['policies']=[(r['tablename'],r['policyname'],r['cmd']) for r in (q("select tablename,policyname,cmd from pg_policies where schemaname='public' order by tablename;",'pol') or [])]
