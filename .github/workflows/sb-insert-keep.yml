@@ -38,7 +38,12 @@ jobs:
                       rows=json.loads(r.read().decode())
                       print('%-10s OK %s rows' % (label,len(rows))); return rows
               except urllib.error.HTTPError as e:
-                  m=e.read().decode()[:500]; print('%-10s FAIL %s' % (label,m)); raise SystemExit(1)
+                  m=e.read().decode()[:800]; print('%-10s FAIL %s' % (label,m))
+                  json.dump({'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+                             'error':m,'step':label},
+                            open('data/_insert_result.json','w',encoding='utf-8'),
+                            ensure_ascii=False,indent=1)
+                  raise SystemExit(1)
 
           rows=json.load(open('data/_insert_products.json',encoding='utf-8'))
           payload=json.dumps(rows,ensure_ascii=False).replace("'","''")
