@@ -1,0 +1,34 @@
+name: فحص الموقع الحقيقي (بعد حماية الاستضافة)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/site-probe2.yml'
+      - 'tests/site_probe.cjs'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'site-probe2')
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm i jsdom@24 --no-audit --no-fund --silent
+      - run: node tests/site_probe.cjs
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_site_probe2.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "فحص الموقع [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
