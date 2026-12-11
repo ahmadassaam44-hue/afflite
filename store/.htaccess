@@ -7,7 +7,6 @@
 DirectoryIndex index.html index.htm
 
 AddType application/manifest+json .webmanifest
-AddType application/manifest+json .css
 
 # المانيفست بيتخدم بامتداد .css عشان حماية الاستضافة بتحجب .webmanifest/.json بدون كوكي
 <IfModule mod_mime.c>
