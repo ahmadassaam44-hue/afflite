@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:39:23Z",
+ "at": "2026-12-11T18:17:44Z",
  "orders_cols": [
   "id",
   "user_email",
@@ -93,6 +93,11 @@
    "SELECT"
   ],
   [
+   "categories",
+   "cat_read",
+   "SELECT"
+  ],
+  [
    "commissions",
    "commissions_own_read",
    "SELECT"
@@ -109,23 +114,18 @@
   ],
   [
    "notifications",
-   "notifs_own_update",
-   "UPDATE"
+   "notifs_own_read",
+   "SELECT"
   ],
   [
    "notifications",
-   "notifs_own_read",
-   "SELECT"
+   "notifs_own_update",
+   "UPDATE"
   ],
   [
    "orders",
    "orders_guest_insert",
    "INSERT"
-  ],
-  [
-   "orders",
-   "orders_own_read",
-   "SELECT"
   ],
   [
    "orders",
@@ -138,8 +138,8 @@
    "INSERT"
   ],
   [
-   "payouts",
-   "payouts_own_read",
+   "orders",
+   "orders_own_read",
    "SELECT"
   ],
   [
@@ -148,7 +148,27 @@
    "INSERT"
   ],
   [
+   "payouts",
+   "payouts_own_read",
+   "SELECT"
+  ],
+  [
    "platforms",
+   "public read",
+   "SELECT"
+  ],
+  [
+   "product_requests",
+   "pr_select",
+   "SELECT"
+  ],
+  [
+   "product_requests",
+   "pr_insert",
+   "INSERT"
+  ],
+  [
+   "product_views",
    "public read",
    "SELECT"
   ],
@@ -163,18 +183,13 @@
    "INSERT"
   ],
   [
-   "product_views",
-   "public read",
-   "SELECT"
-  ],
-  [
    "products",
    "public read",
    "SELECT"
   ],
   [
    "reviews",
-   "reviews_public_read",
+   "public read",
    "SELECT"
   ],
   [
@@ -184,13 +199,13 @@
   ],
   [
    "reviews",
-   "public read",
-   "SELECT"
+   "reviews_public_write",
+   "INSERT"
   ],
   [
    "reviews",
-   "reviews_public_write",
-   "INSERT"
+   "reviews_public_read",
+   "SELECT"
   ],
   [
    "services",
@@ -241,7 +256,10 @@
   "image_url",
   "market_price",
   "markup",
-  "commission"
+  "commission",
+  "status_reason",
+  "status_changed_at",
+  "status_changed_by"
  ],
  "order_insert_test": "ok",
  "counts": [
