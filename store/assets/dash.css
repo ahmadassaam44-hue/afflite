@@ -349,3 +349,75 @@ body.ds-modal-open{overflow:hidden}
 .req-act input{flex:1; min-width:140px; border:1px solid #e2e0ef; border-radius:10px; padding:.4rem .55rem; font:inherit; font-size:.82rem}
 .ship-inp{width:110px; border:1px solid #e2e0ef; border-radius:10px; padding:.35rem .5rem; font:inherit; font-size:.85rem}
 @media (max-width:640px){ .ship-inp{width:76px} .adm-row-sel{min-width:104px; font-size:.78rem} }
+
+/* ============ كتالوج منتجات المسوّق ============ */
+.db-select{
+  border:1px solid #e2e5f0; border-radius:10px; padding:.5rem .7rem;
+  font-family:inherit; font-size:.84rem; font-weight:800; color:#3a4060; background:#fafbff; cursor:pointer;
+}
+.mcat-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:.75rem;
+}
+.mcat{
+  display:flex; flex-direction:column; background:#fff; border:1px solid #eceef7;
+  border-radius:16px; overflow:hidden; cursor:pointer;
+  transition:box-shadow .15s, border-color .15s, transform .15s;
+}
+.mcat:hover{border-color:#cfc9ff; box-shadow:0 10px 24px rgba(91,75,255,.12); transform:translateY(-1px)}
+.mcat-img{
+  position:relative; aspect-ratio:1/1; background:#fafbff; display:grid; place-items:center;
+  padding:.5rem; border-bottom:1px solid #f3f4fb;
+}
+.mcat-img img{width:100%; height:100%; object-fit:contain}
+.mcat-noimg{font-family:'Cairo',sans-serif; font-weight:900; color:#c9cde0; font-size:1.1rem}
+.mcat-out{
+  position:absolute; top:.45rem; inset-inline-end:.45rem; font-style:normal;
+  background:#ffe9e9; color:#b42318; font-size:.68rem; font-weight:900;
+  border-radius:999px; padding:.15rem .5rem;
+}
+.mcat-body{padding:.6rem .65rem .7rem; display:flex; flex-direction:column; gap:.4rem; flex:1}
+.mcat-cat{
+  align-self:flex-start; background:#f2f0ff; color:#5b4bff; border-radius:999px;
+  padding:.16rem .55rem; font-size:.68rem; font-weight:900; white-space:nowrap;
+}
+.mcat-name{
+  font-size:.86rem; font-weight:800; color:#20263f; line-height:1.55; min-height:2.7em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.mcat-money{
+  display:flex; align-items:center; justify-content:space-between; gap:.35rem;
+  background:#f8f9ff; border:1px solid #eef0fa; border-radius:12px; padding:.4rem .5rem;
+}
+.mcat-money small{display:block; color:#8b92ab; font-size:.65rem; font-weight:800; white-space:nowrap}
+.mcat-money b{display:block; font-size:.85rem; font-weight:900; color:#20263f; margin-top:.1rem}
+.mcat-comm b{color:#128a54}
+.mcat-actions{display:flex; gap:.3rem; margin-top:auto}
+.mcat-actions .btn{flex:1; padding-inline:.4rem}
+.mcat-actions .mcat-ic{flex:0 0 38px; padding:0; display:grid; place-items:center}
+.mcat-more{display:flex; justify-content:center; margin-top:.8rem}
+.mcat-more .btn[hidden]{display:none}
+
+/* تفاصيل المنتج */
+.pv-top{display:flex; gap:.8rem; align-items:flex-start; margin-bottom:.6rem}
+.pv-img{
+  width:104px; height:104px; flex:0 0 104px; border-radius:14px; border:1px solid #eef0f8;
+  background:#fafbff; display:grid; place-items:center; padding:.4rem;
+}
+.pv-img img{width:100%; height:100%; object-fit:contain}
+.pv-head{min-width:0; flex:1}
+.pv-head h4{margin:.35rem 0 .5rem; font-size:.98rem; font-weight:900; color:#15192b; line-height:1.6}
+.pv-money{display:flex; gap:.5rem; flex-wrap:wrap}
+.pv-money>div{background:#f8f9ff; border:1px solid #eef0fa; border-radius:12px; padding:.35rem .6rem}
+.pv-money small{display:block; color:#8b92ab; font-size:.65rem; font-weight:800}
+.pv-money b{display:block; font-size:.88rem; font-weight:900; color:#20263f; margin-top:.1rem}
+.pv-desc{
+  margin:.2rem 0 .7rem; font-size:.85rem; font-weight:700; color:#4a506e; line-height:1.9;
+  background:#fafbff; border:1px solid #eef0f8; border-radius:12px; padding:.6rem .7rem;
+}
+@media (max-width:520px){
+  .mcat-grid{grid-template-columns:repeat(2,1fr); gap:.55rem}
+  .mcat-name{font-size:.8rem}
+  .mcat-money{flex-direction:column; align-items:flex-start; gap:.25rem}
+  .mcat-actions .btn{font-size:.76rem; padding:.4rem .3rem}
+  .pv-img{width:84px; height:84px; flex:0 0 84px}
+}

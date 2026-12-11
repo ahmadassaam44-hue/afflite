@@ -253,6 +253,38 @@ async function open(file, query, wait, seed) {
     errs: mk.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 4)
   };
 
+  // كتالوج المنتجات في لوحة المسوق: عمولة + تفاصيل + طلب مباشر
+  await new Promise((r) => setTimeout(r, 900));
+  const catCards = mk.d.querySelectorAll('#catList .mcat');
+  const mkOrd = {};
+  const ordBtn = mk.d.querySelector('#catList [data-corder]');
+  if (ordBtn) {
+    ordBtn.click();
+    await new Promise((r) => setTimeout(r, 260));
+    mkOrd.open = mk.d.querySelector('#ordDialog') && !mk.d.querySelector('#ordDialog').hidden;
+    mkOrd.name = (mk.d.querySelector('#ofName') || {}).value || '';
+    mkOrd.price = (mk.d.querySelector('#ofPrice') || {}).value || '';
+    mkOrd.markup = (mk.d.querySelector('#ofMarkup') || {}).value || '';
+    mkOrd.sum = ((mk.d.querySelector('#ofSum') || {}).textContent || '').replace(/\s+/g, ' ').slice(0, 120);
+    const closeBtn = mk.d.querySelector('#ordDialog [data-close]');
+    if (closeBtn) closeBtn.click();
+  }
+  const viewBtn = mk.d.querySelector('#catList [data-cview]');
+  if (viewBtn) { viewBtn.click(); await new Promise((r) => setTimeout(r, 200)); }
+  out.marketer_catalog = {
+    cards: catCards.length,
+    chips: mk.d.querySelectorAll('#catChips .chip').length,
+    first_price: ((mk.d.querySelector('#catList .mcat-money b') || {}).textContent || ''),
+    first_comm: ((mk.d.querySelector('#catList .mcat-comm b') || {}).textContent || ''),
+    kpi_total: ((mk.d.querySelector('#mcTotal') || {}).textContent || ''),
+    kpi_top: ((mk.d.querySelector('#mcTop') || {}).textContent || ''),
+    order: mkOrd,
+    pv_open: !!(mk.d.querySelector('#prodView') && !mk.d.querySelector('#prodView').hidden),
+    pv_rows: mk.d.querySelectorAll('#prodViewBody .ov-row').length,
+    pv_has_order: !!mk.d.querySelector('#prodViewBody [data-corder]'),
+    errs: mk.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 4)
+  };
+
   // توحيد الرأس في كل الصفحات
   out.consistent = {};
   for (const [name, file] of [['home', 'store/index.html'], ['products', 'store/products.html'], ['category', 'store/category.html'],

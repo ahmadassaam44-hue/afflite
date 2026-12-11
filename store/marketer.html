@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261229a" />
-<link rel="stylesheet" href="assets/store.css?v=20261229a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20261230a" />
+<link rel="stylesheet" href="assets/store.css?v=20261230a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261229a" />
-<link rel="stylesheet" href="assets/dash.css?v=20261229a" />
+<link rel="stylesheet" href="assets/theme.css?v=20261230a" />
+<link rel="stylesheet" href="assets/dash.css?v=20261230a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -204,12 +204,30 @@
 
       <!-- الكتالوج -->
       <section class="pane" id="pane-catalog">
+        <div class="kpi-grid sm">
+          <div class="kpi"><span>منتجات الكتالوج</span><b id="mcTotal">0</b><small>كل المنتجات المتاحة للتسويق</small></div>
+          <div class="kpi"><span>أعلى عمولة للقطعة</span><b id="mcTop">0 ج</b><small>أحسن منتج تكسب منه</small></div>
+          <div class="kpi"><span>متوسط عمولة القطعة</span><b id="mcAvg">0 ج</b><small>على المنتجات المعروضة</small></div>
+          <div class="kpi"><span>عمولتك الثابتة</span><b id="mcFixed">50 ج</b><small>+ عمولة المنتج على كل أوردر</small></div>
+        </div>
+
         <div class="dash-box">
           <div class="db-head">
-            <h3>الكتالوج والعمولات</h3>
-            <div class="db-actions"><input type="search" id="catSearch" placeholder="ابحث عن منتج" /></div>
+            <h3>كتالوج المنتجات والعمولات</h3>
+            <div class="db-actions">
+              <input type="search" id="catSearch" placeholder="ابحث باسم المنتج أو القسم" />
+              <select id="catSort" class="db-select" aria-label="ترتيب الكتالوج">
+                <option value="comm">الأعلى عمولة</option>
+                <option value="cheap">الأقل سعر</option>
+                <option value="price">الأغلى سعر</option>
+                <option value="name">الاسم (أ - ي)</option>
+              </select>
+            </div>
           </div>
-          <div class="cat-list" id="catList"><div class="dash-empty">بنحمّل…</div></div>
+          <div class="chip-row" id="catChips"></div>
+          <div class="mcat-grid" id="catList"><div class="dash-empty">بنحمّل…</div></div>
+          <div class="mcat-more"><button type="button" class="btn btn-soft btn-sm" id="catMore" hidden>عرض منتجات أكتر</button></div>
+          <p class="hint" id="catCount"></p>
         </div>
       </section>
 
@@ -316,10 +334,17 @@
   </div>
 </div>
 
+<div class="ds-modal" id="prodView" hidden>
+  <div class="ds-sheet ds-sheet-md">
+    <div class="ds-sheet-head"><h3>تفاصيل المنتج</h3><button type="button" class="ds-x" data-close="prodView" aria-label="إغلاق">✕</button></div>
+    <div id="prodViewBody" class="pv-body"></div>
+  </div>
+</div>
+
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20261229a"></script>
-<script src="assets/sb.js?v=20261229a"></script>
-<script src="assets/dash.js?v=20261229a"></script>
+<script src="assets/eg-cities.js?v=20261230a"></script>
+<script src="assets/sb.js?v=20261230a"></script>
+<script src="assets/dash.js?v=20261230a"></script>
 </body>
 </html>

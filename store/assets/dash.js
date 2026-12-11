@@ -11,7 +11,8 @@
   var ST = {
     me: null, profile: null, orders: [], stats: null,
     comms: [], notifs: [], products: [],
-    ordFilter: 'all', ordQuery: ''
+    ordFilter: 'all', ordQuery: '',
+    catKey: 'all', catLimit: 36, ordPre: null
   };
 
   function esc(v) {
@@ -300,38 +301,195 @@
     }).join('');
   }
 
-  /* ---------------- الكتالوج ---------------- */
+  /* ---------------- الكتالوج (منتجات بعمولتها + طلب مباشر) ---------------- */
+  var MCATS = [
+    { k: 'home',   l: 'المنزل والمطبخ',     m: ['housewares', 'home', 'المنزل', 'مطبخ', 'kitchen', 'أدوات منزلية'] },
+    { k: 'elec',   l: 'إلكترونيات',         m: ['electron', 'إلكترون', 'الكترون', 'تكنولوجيا'] },
+    { k: 'beauty', l: 'الصحة والجمال',      m: ['beauty', 'health', 'العناية', 'تجميل', 'صحة'] },
+    { k: 'kids',   l: 'مستلزمات الأطفال',   m: ['nursing', 'baby', 'أطفال', 'اطفال', 'رضاعة'] },
+    { k: 'fun',    l: 'ألعاب وترفيه',       m: ['entertainment', 'games', 'لعبة', 'ألعاب', 'ترفيه'] },
+    { k: 'sport',  l: 'رياضة',              m: ['sport', 'رياض'] },
+    { k: 'car',    l: 'مستلزمات السيارات',  m: ['car', 'سيار'] },
+    { k: 'acc',    l: 'إكسسوارات وشنط',     m: ['accessor', 'إكسسوار', 'bag', 'شنط', 'حقيب'] },
+    { k: 'gift',   l: 'هدايا',              m: ['gift', 'هدايا'] }
+  ];
+  var MCAT_OTHER = { k: 'other', l: 'أقسام أخرى' };
+  function mcatOf(p) {
+    var raw = String((p && p.category) || '').toLowerCase();
+    if (!raw) return MCAT_OTHER;
+    for (var i = 0; i < MCATS.length; i++) {
+      for (var j = 0; j < MCATS[i].m.length; j++) {
+        if (raw.indexOf(String(MCATS[i].m[j]).toLowerCase()) >= 0) return MCATS[i];
+      }
+    }
+    return MCAT_OTHER;
+  }
+  function commOf(p) {
+    var v = (p && p.commission != null) ? p.commission : (p && p.commission_num);
+    return Number(v) || 0;
+  }
+  function priceOf(p) { return Number(p && p.price) || 0; }
+  function prodHref(p) {
+    var ref = (ST.profile && ST.profile.ref_code) || '';
+    return 'product.html?p=' + encId(p.uid) + (ref ? '&ref=' + encodeURIComponent(ref) : '');
+  }
+  function catPicked() { return ST.catKey || 'all'; }
+  function catFiltered() {
+    var q = (($('#catSearch') || {}).value || '').trim().toLowerCase();
+    var key = catPicked();
+    var rows = (ST.products || []).filter(function (p) {
+      if (key !== 'all' && mcatOf(p).k !== key) return false;
+      if (!q) return true;
+      var hay = (String(p.name || '') + ' ' + String(p.category || '') + ' ' + String(p.description || '') + ' ' + mcatOf(p).l).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    var sort = (($('#catSort') || {}).value) || 'comm';
+    rows.sort(function (a, b) {
+      if (sort === 'cheap') return priceOf(a) - priceOf(b);
+      if (sort === 'price') return priceOf(b) - priceOf(a);
+      if (sort === 'name') return String(a.name || '').localeCompare(String(b.name || ''), 'ar');
+      return (commOf(b) - commOf(a)) || (priceOf(b) - priceOf(a));
+    });
+    return rows;
+  }
+  function paintCatKpis(rows) {
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+    set('#mcTotal', (ST.products || []).length || 0);
+    var comms = (ST.products || []).map(commOf).filter(function (n) { return n > 0; });
+    comms.sort(function (a, b) { return b - a; });
+    set('#mcTop', comms.length ? money(comms[0]) : '—');
+    var avg = comms.length ? Math.round(comms.reduce(function (a, b) { return a + b; }, 0) / comms.length) : 0;
+    set('#mcAvg', comms.length ? money(avg) : '—');
+    var fx = $('#mcFixed');
+    if (fx) fx.textContent = money(50);
+  }
+  function paintCatChips() {
+    var box = $('#catChips');
+    if (!box) return;
+    var counts = {};
+    (ST.products || []).forEach(function (p) {
+      var k = mcatOf(p).k;
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    var items = [{ k: 'all', l: 'كل المنتجات', n: (ST.products || []).length }].concat(
+      MCATS.filter(function (c) { return counts[c.k]; }).map(function (c) { return { k: c.k, l: c.l, n: counts[c.k] }; })
+    );
+    if (counts.other) items.push({ k: 'other', l: MCAT_OTHER.l, n: counts.other });
+    var key = catPicked();
+    box.innerHTML = items.map(function (c) {
+      return '<button type="button" class="chip' + (c.k === key ? ' on' : '') + '" data-ccat="' + c.k + '">' + esc(c.l) + ' <small>(' + c.n + ')</small></button>';
+    }).join('');
+  }
+  function catCard(p) {
+    var img = (p.images && p.images[0]) || p.image_url || '';
+    var comm = commOf(p);
+    var price = priceOf(p);
+    var stock = p.stock == null ? null : Number(p.stock);
+    var inStock = stock == null ? null : stock > 0;
+    return '<article class="mcat" data-uid="' + esc(p.uid) + '">' +
+      '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">DS</span>') +
+        (inStock === false ? '<em class="mcat-out">خلص</em>' : '') + '</div>' +
+      '<div class="mcat-body">' +
+        '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
+        '<b class="mcat-name" title="' + esc(p.name || 'منتج') + '">' + esc(p.name || 'منتج') + '</b>' +
+        '<div class="mcat-money">' +
+          '<div><small>سعر البيع</small><b>' + money(price) + '</b></div>' +
+          '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div>' +
+        '</div>' +
+        '<div class="mcat-actions">' +
+          '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
+          '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-copy="' + esc(prodHref(p)) + '" title="انسخ رابط الإحالة" aria-label="انسخ رابط الإحالة">🔗</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
   function paintCatalog() {
     var box = $('#catList');
     if (!box) return;
-    var q = (($('#catSearch') || {}).value || '').trim().toLowerCase();
-    var rows = ST.products.filter(function (p) {
-      return !q || String(p.name || '').toLowerCase().indexOf(q) >= 0;
-    }).slice(0, 60);
-    box.innerHTML = rows.length ? rows.map(function (p) {
-      var img = (p.images && p.images[0]) || p.image_url || '';
-      var comm = Number(p.commission_num || 0);
-      var href = 'product.html?p=' + encId(p.uid) + (ST.profile && ST.profile.ref_code ? '&ref=' + encodeURIComponent(ST.profile.ref_code) : '');
-      return '<div class="cat-row">' +
-        (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<img alt="" />') +
-        '<div class="ci"><b>' + esc(p.name || 'منتج') + '</b>' +
-        '<small>' + money(p.price) + (comm ? ' · عمولة ' + money(comm) : '') + '</small></div>' +
-        '<div class="cw"><a class="btn btn-soft btn-sm" href="' + href + '" target="_blank" rel="noopener">صفحة المنتج</a>' +
-        '<button type="button" class="btn btn-soft btn-sm" data-copy="' + esc(href) + '">انسخ الرابط</button></div>' +
-        '</div>';
-    }).join('') : '<div class="dash-empty">مفيش منتجات مطابقة.</div>';
+    paintCatKpis();
+    paintCatChips();
+    if (!(ST.products || []).length) {
+      box.innerHTML = '<div class="dash-empty">مفيش منتجات متاحة دلوقتي — جرّب تحديث الصفحة بعد شوية.</div>';
+      if ($('#catCount')) $('#catCount').textContent = '';
+      if ($('#catMore')) $('#catMore').hidden = true;
+      return;
+    }
+    var rows = catFiltered();
+    var limit = ST.catLimit || 36;
+    var shown = rows.slice(0, limit);
+    box.innerHTML = shown.length ? shown.map(catCard).join('')
+      : '<div class="dash-empty">مفيش منتجات مطابقة للبحث.</div>';
+    if ($('#catMore')) $('#catMore').hidden = rows.length <= limit;
+    if ($('#catCount')) {
+      $('#catCount').textContent = rows.length
+        ? 'بنعرض ' + shown.length + ' من ' + rows.length + ' منتج — العمولة دي بتتضاف على الـ50 ج الثابتة في كل أوردر.'
+        : '';
+    }
+  }
+  (function bindCatalog() {
+    if ($('#catSearch')) $('#catSearch').addEventListener('input', function () { ST.catLimit = 36; paintCatalog(); });
+    if ($('#catSort')) $('#catSort').addEventListener('change', function () { ST.catLimit = 36; paintCatalog(); });
+    if ($('#catMore')) $('#catMore').addEventListener('click', function () { ST.catLimit = (ST.catLimit || 36) + 36; paintCatalog(); });
+    document.addEventListener('click', function (e) {
+      var chip = e.target.closest && e.target.closest('[data-ccat]');
+      if (chip) { ST.catKey = chip.getAttribute('data-ccat'); ST.catLimit = 36; paintCatalog(); }
+    });
+  })();
+
+  /* تفاصيل المنتج للمسوّق */
+  function findProduct(uid) {
+    return (ST.products || []).filter(function (x) { return String(x.uid) === String(uid); })[0];
+  }
+  function openProdView(uid) {
+    var p = findProduct(uid);
+    var body = $('#prodViewBody');
+    if (!p || !body) return;
+    var img = (p.images && p.images[0]) || p.image_url || '';
+    var comm = commOf(p);
+    var price = priceOf(p);
+    var stock = p.stock == null ? null : Number(p.stock);
+    var href = prodHref(p);
+    var rows = [
+      ['القسم', mcatOf(p).l],
+      ['سعر البيع', money(price)],
+      ['عمولتك على القطعة', comm ? '+' + money(comm) : '—'],
+      ['عمولتك على أول قطعة', money(50 + comm)],
+      ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
+      ['حالة المنتج', p.name ? 'متاح للتسويق' : '—']
+    ];
+    body.innerHTML =
+      '<div class="pv-top">' +
+        '<div class="pv-img">' + (img ? '<img src="' + esc(img) + '" alt="" />' : '<span class="mcat-noimg">DS</span>') + '</div>' +
+        '<div class="pv-head"><h4>' + esc(p.name || 'منتج') + '</h4><span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
+          '<div class="pv-money"><div><small>سعر البيع</small><b>' + money(price) + '</b></div>' +
+          '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div></div>' +
+        '</div>' +
+      '</div>' +
+      (p.description ? '<p class="pv-desc">' + esc(String(p.description).slice(0, 400)) + '</p>' : '') +
+      rows.map(function (r) { return '<div class="ov-row"><span>' + esc(r[0]) + '</span><b dir="auto">' + esc(r[1]) + '</b></div>'; }).join('') +
+      '<div class="ds-sheet-foot">' +
+        '<button type="button" class="btn btn-brand" data-corder="' + esc(p.uid) + '">اطلب الأوردر</button>' +
+        '<a class="btn btn-soft" href="' + esc(href) + '" target="_blank" rel="noopener">صفحة المنتج</a>' +
+        '<button type="button" class="btn btn-soft" data-copy="' + esc(href) + '">انسخ رابط الإحالة</button>' +
+      '</div>';
+    openModal('prodView');
   }
 
+  function orderFromProduct(uid) {
+    var p = findProduct(uid);
+    if (!p) return;
+    closeModal('prodView');
+    openOrderDialog({ name: p.name || '', price: priceOf(p), markup: commOf(p), uid: p.uid, image_url: (p.images && p.images[0]) || p.image_url || '' });
+  }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-copy]');
-    if (!b) return;
-    var href = b.getAttribute('data-copy');
-    var full = location.origin + location.pathname.replace(/[^/]*$/, '') + href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(full).then(function () { toast('اتنسخ الرابط ✅'); }).catch(function () { toast(full); });
-    } else toast(full);
+    var o = e.target.closest && e.target.closest('[data-corder]');
+    if (o) { orderFromProduct(o.getAttribute('data-corder')); return; }
+    var v = e.target.closest && e.target.closest('[data-cview]');
+    if (v) { openProdView(v.getAttribute('data-cview')); return; }
+    var card = e.target.closest && e.target.closest('.mcat');
+    if (card && !e.target.closest('button') && !e.target.closest('a')) openProdView(card.getAttribute('data-uid'));
   });
-  $('#catSearch') && $('#catSearch').addEventListener('input', paintCatalog);
 
   /* ---------------- الحاسبة (عمولة ثابتة + نسبة تسليم + حفظ) ---------------- */
   var CALC_BASE = 'ds_calc_v1:';
@@ -578,7 +736,7 @@
       '<div class="of-sum-row"><span>عمولتك على الأوردر <small>(50 ج + الإضافي)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
       '<div class="of-sum-row total"><span>الإجمالي</span><b>' + money(t.total) + '</b></div>';
   }
-  function openOrderDialog() {
+  function openOrderDialog(pre) {
     if (window.EG) {
       fillGov($('#ofGov'), '');
       fillCity($('#ofCity'), '');
@@ -586,10 +744,21 @@
     ['#ofName', '#ofPrice', '#ofMarkup', '#ofCust', '#ofPhone', '#ofAddr', '#ofNote'].forEach(function (sel) { var el = $(sel); if (el) el.value = ''; });
     if ($('#ofQty')) $('#ofQty').value = 1;
     if ($('#ofErr')) $('#ofErr').textContent = '';
+    /* تعبئة مسبقة لما المسوّق يطلب من الكتالوج */
+    ST.ordPre = null;
+    if (pre && typeof pre === 'object' && pre.name) {
+      ST.ordPre = pre;
+      if ($('#ofName')) $('#ofName').value = pre.name;
+      if ($('#ofPrice') && pre.price != null) $('#ofPrice').value = Math.round(Number(pre.price) || 0);
+      if ($('#ofMarkup') && pre.markup != null) $('#ofMarkup').value = Math.round(Number(pre.markup) || 0);
+    }
     loadShip().then(paintOrdSum);
     paintOrdSum();
     openModal('ordDialog');
-    setTimeout(function () { $('#ofName') && $('#ofName').focus(); }, 120);
+    setTimeout(function () {
+      var f = (pre && pre.name) ? $('#ofCust') : $('#ofName');
+      f && f.focus();
+    }, 120);
   }
   $('#newOrderBtn') && $('#newOrderBtn').addEventListener('click', openOrderDialog);
   $('#newOrderBtn2') && $('#newOrderBtn2').addEventListener('click', openOrderDialog);
@@ -620,8 +789,10 @@
     if (!gov) return (err.textContent = 'اختار المحافظة');
     var btn = $('#ofSave');
     btn.disabled = true; btn.textContent = 'بنحفظ…';
+    var pre = ST.ordPre || {};
     SB.createOrder({
-      key: '', name: name, qty: t.qty, price: t.unit, total: t.total, shipping: t.ship,
+      key: pre.uid || '', product_id: pre.uid || '', image_url: pre.image_url || null,
+      name: name, qty: t.qty, price: t.unit, total: t.total, shipping: t.ship,
       markup: t.mk, commission: t.comm, customer_name: cust, phone: phone, gov: gov, city: city,
       address: addr, note: note, ref: (ST.profile && ST.profile.ref_code) || ''
     }).then(function () {
