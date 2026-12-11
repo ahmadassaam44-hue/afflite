@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-11T23:52:30Z",
+ "config": [
+  {
+   "key": "ai_base",
+   "v": "https://openrouter.ai/api/v1"
+  },
+  {
+   "key": "ai_model",
+   "v": "meta/muse-ember-1.1:free"
+  }
+ ],
+ "diag": {
+  "ok": false,
+  "base": "https://openrouter.ai/api/v1",
+  "error": "مفتاح الذكاء الاصطناعي مش محفوظ — الأدمن يحفظه من لوحة التحكم",
+  "model": "meta/muse-ember-1.1:free",
+  "has_key": false,
+  "key_tail": ""
+ },
+ "jobs": []
+}
