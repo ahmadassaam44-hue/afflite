@@ -28,7 +28,7 @@ async function open(file, query) {
   const out = { at: new Date().toISOString() };
 
   const home = await open('store/index.html');
-  const cards = [...home.querySelectorAll('#homeGrid .card')];
+  const cards = [...home.querySelectorAll('#homeSections .card')];
   const firstA = cards[0] ? cards[0].querySelector('a.card-img') : null;
   out.home = {
     hero: (home.querySelector('#heroCount') || {}).textContent,
@@ -40,7 +40,11 @@ async function open(file, query) {
       img: !!cards[0].querySelector('.card-img img'),
       href: firstA ? firstA.getAttribute('href') : null
     } : null,
-    empty: (home.querySelector('#homeGrid .empty') || {}).textContent || null,
+    empty: (home.querySelector('#homeSections .empty') || {}).textContent || null,
+    sections: [...home.querySelectorAll('#homeSections .sec-title h2')].map((h) => h.textContent.trim()),
+    per_section: [...home.querySelectorAll('#homeSections .grid')].map((g) => g.querySelectorAll('.card').length),
+    cats: [...home.querySelectorAll('#homeCats .cat-tile b')].map((b) => b.textContent.trim()),
+    topbar_links: [...home.querySelectorAll('.topbar .tb-links a')].map((a) => a.textContent.trim()),
     leaks: (home.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
   };
 
@@ -68,6 +72,19 @@ async function open(file, query) {
       out.product.img_status = r.status;
       out.product.img_host = new URL(out.product.main_img).host;
     } catch (e) { out.product.img_status = 'ERR ' + String(e).slice(0, 60); }
+  }
+
+  // صفحة الطلب: صورة واسم المنتج
+  if (out.home.first && out.home.first.href) {
+    const token = out.home.first.href.split('p=')[1];
+    const od = await open('store/order.html', '?prod=' + token + '&name=x&price=1');
+    out.order = {
+      name: (od.querySelector('#oProdName') || {}).textContent,
+      price: (od.querySelector('#oProdPrice') || {}).textContent,
+      img: !!((od.querySelector('#oProdImg') || {}).src || '').length,
+      readonly: od.querySelector('#oService') ? od.querySelector('#oService').hasAttribute('readonly') : null,
+      value: (od.querySelector('#oService') || {}).value
+    };
   }
 
   const lg = await open('store/login.html');

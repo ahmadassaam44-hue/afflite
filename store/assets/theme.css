@@ -258,3 +258,62 @@ header.site{
   .pd-price{font-size:1.6rem}
   .topbar{font-size:.74rem}
 }
+
+/* ---------- شريط علوي: السطر + لينكات الدخول والتسجيل ---------- */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+  flex-wrap:wrap; padding:.5rem 1rem; max-width:1240px; margin:0 auto;
+}
+.topbar .tb-line{font-size:.84rem; font-weight:700}
+.topbar .tb-links{display:flex; align-items:center; gap:.35rem; flex-wrap:wrap}
+.topbar .tb-links a{
+  color:#fff; text-decoration:none; font-size:.82rem; font-weight:800;
+  padding:.28rem .7rem; border-radius:999px; border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12); transition:background .15s, transform .15s;
+}
+.topbar .tb-links a:hover{background:rgba(255,255,255,.28); transform:translateY(-1px)}
+.topbar .tb-links a.tb-join{
+  background:#fff; color:#5b4bff; border-color:#fff; box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
+.topbar .tb-links a.tb-join:hover{background:#f2efff; color:#4a3ce0}
+/* الشريط نفسه بيتلوّن بالكامل */
+body > .topbar{max-width:none; background:linear-gradient(90deg,#5b4bff,#8b5cf6 55%,#ff6a3d)}
+
+/* ---------- الكارت كله يتفتح بالضغط ---------- */
+.card{position:relative}
+.card .card-name a:after{content:''; position:absolute; inset:0; z-index:1; border-radius:inherit}
+.card .card-actions{position:relative; z-index:2}
+.card-img{position:relative; z-index:0}
+
+/* ---------- شيب الكاتيجوري على الكارت ---------- */
+.card-cat2{
+  width:max-content; font-size:.72rem; font-weight:800; color:var(--brand);
+  background:var(--brand-soft); padding:.16rem .6rem; border-radius:999px;
+}
+
+/* ---------- مربعات الكاتيجوري في الرئيسية ---------- */
+.cat-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:.75rem; margin:.4rem 0 1.6rem}
+.cat-tile{
+  display:flex; flex-direction:column; gap:.2rem; text-decoration:none;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:.95rem 1rem; box-shadow:var(--shadow-sm); transition:transform .16s, box-shadow .16s, border-color .16s;
+}
+.cat-tile:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:#ded9ff}
+.cat-tile b{font-family:var(--font-head); font-weight:900; color:var(--ink); font-size:.98rem}
+.cat-tile span{color:var(--muted); font-size:.82rem; font-weight:700}
+
+/* ---------- ملخص المنتج في صفحة الطلب ---------- */
+.prod-sum{display:flex; align-items:center; gap:.9rem}
+.prod-sum img{
+  width:92px; height:92px; object-fit:cover; border-radius:14px;
+  border:1px solid var(--line); background:#f7f6fd; flex:0 0 auto;
+}
+.prod-sum .prod-sum-info{display:flex; flex-direction:column; gap:.25rem}
+.prod-sum b{font-family:var(--font-head); font-weight:900; font-size:1.02rem; line-height:1.6}
+.prod-sum span{color:var(--brand); font-weight:900}
+#oService{background:var(--surface2); font-weight:800; cursor:not-allowed}
+
+@media (max-width:700px){
+  .topbar{justify-content:center; text-align:center}
+  .topbar .tb-links{width:100%; justify-content:center}
+}

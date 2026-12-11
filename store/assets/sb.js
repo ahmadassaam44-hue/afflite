@@ -171,6 +171,9 @@
       image_url: imgs[0] || '',
       description: p.description || '',
       commission: p.commission_num,
+      category: p.category || '',
+      rank: p.rank_num,
+      updated_at: p.updated_at || '',
       hot: Number(p.rank_num || 999) < 100
     };
   }
@@ -218,6 +221,26 @@
   }
 
   /* ---------------- منتج واحد + منتجات مشابهة ---------------- */
+  var allCache = null;
+  function allProducts() {
+    if (allCache) return Promise.resolve(allCache);
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num,updated_at' +
+        '&limit=600&order=rank_num.asc.nullslast';
+      return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          allCache = rows.map(function (raw) {
+            var p = mapProduct(raw);
+            p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
+            return p;
+          });
+          return allCache;
+        });
+    });
+  }
+
   function getProduct(uid) {
     return ping().then(function (mode) {
       if (mode === 'demo') return null;
@@ -488,6 +511,7 @@
     plats: plats,
     listProducts: listProducts,
     getProduct: getProduct,
+    allProducts: allProducts,
     relatedProducts: relatedProducts,
     resetPassword: resetPassword,
     countProducts: countProducts,
