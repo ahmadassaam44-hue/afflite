@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-11T00:51:02Z",
+ "n_orders": 5,
+ "status_all": {
+  "unknown": 5
+ },
+ "platforms": {
+  "غير معروف": {
+   "orders": 5,
+   "qty": 5,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 0.0,
+   "delivered_rev": 0.0,
+   "dead": 0,
+   "status": {
+    "unknown": 5
+   }
+  }
+ },
+ "rows": [
+  {
+   "plat": "غير معروف",
+   "name": "بدون اسم",
+   "orders": 5,
+   "qty": 5,
+   "delivered": 0,
+   "delivered_qty": 0,
+   "revenue": 0.0,
+   "delivered_rev": 0.0,
+   "dead": 0,
+   "status": {
+    "unknown": 5
+   },
+   "first": null,
+   "last": null,
+   "cities": {
+    "": 5
+   }
+  }
+ ]
+}
