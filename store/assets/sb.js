@@ -152,30 +152,60 @@
     });
   }
 
-  /* ---------------- منتجات (السكيما القديمة) ---------------- */
-  var CAT_AR = { home: 'المنزل والمطبخ', elec: 'إلكترونيات', health: 'الصحة والجمال', tools: 'أدوات' };
+  /* ---------------- المنتجات (السكيما الحقيقية: products) ---------------- */
+  var PLAT_AR = { safqa: 'صفقة', vendoor: 'فين-دور', timehand: 'تايم هاند', m5zoon: 'مخزون',
+    shopmart: 'شوب مارت', angazny: 'أنجزني', g2g: 'G2G', social: 'سوشيال',
+    mnfean: 'منفعان', gamsgo: 'جيمزجو' };
+
+  function platName(k) { return PLAT_AR[k] || k || 'متجر'; }
 
   function mapProduct(p) {
+    var imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
     return {
       key: p.uid,
       name: p.name,
-      cat: p.category || '',
+      cat: platName(p.platform),
+      plat: p.platform,
       price: p.price_num,
-      old_price: p.orig_suggested,
-      stock: p.stock,
-      image_url: p.image_url || '',
+      price_text: p.price_text,
+      old_price: null,
+      stock: p.stock_num,
+      image_url: imgs[0] || '',
       description: p.description || '',
-      hot: !!p.hot,
-      plat: p.plat || ''
+      commission: p.commission_num,
+      hot: Number(p.rank_num || 999) < 100
     };
   }
 
   function countProducts() {
     return ping().then(function (mode) {
       if (mode === 'demo') return 0;
-      return fetch(CONFIG.url + '/rest/v1/products?select=uid&source_status=eq.active', {
+      return fetch(CONFIG.url + '/rest/v1/products?select=uid', {
         headers: headers({ Prefer: 'count=exact', Range: '0-0' })
       }).then(totalFrom).catch(function () { return 0; });
+    });
+  }
+
+  var prodPlatCache = null;
+
+  function productPlats() {
+    if (prodPlatCache) return Promise.resolve(prodPlatCache);
+    return ping().then(function (mode) {
+      if (mode === 'demo') { prodPlatCache = {}; return prodPlatCache; }
+      var c = jget('ds_prod_plats', null);
+      if (c && Date.now() - (c.at || 0) < 36e5) { prodPlatCache = c.data; return prodPlatCache; }
+      return fetch(CONFIG.url + '/rest/v1/products?select=platform&limit=6000', { headers: headers() })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          var m = {};
+          rows.forEach(function (r) {
+            var k = r.platform || 'other';
+            m[k] = (m[k] || 0) + 1;
+          });
+          prodPlatCache = m;
+          jset('ds_prod_plats', { at: Date.now(), data: m });
+          return m;
+        }).catch(function () { return {}; });
     });
   }
 
@@ -184,9 +214,9 @@
     var limit = o.limit || 24, offset = o.offset || 0;
     return ping().then(function (mode) {
       if (mode === 'demo') return { rows: [], total: 0, demo: true };
-      var qs = ['select=uid,plat,id,name,category,price_num,orig_suggested,stock,image_url,description,hot',
-        'source_status=eq.active', 'order=hot.desc,updated_at.desc'];
-      if (o.cat) qs.push('category=eq.' + encodeURIComponent(o.cat));
+      var qs = ['select=uid,platform,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num',
+        'order=rank_num.asc.nullslast,updated_at.desc'];
+      if (o.plat) qs.push('platform=eq.' + encodeURIComponent(o.plat));
       if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
       return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
         headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
@@ -227,19 +257,21 @@
 
   /* ---------------- الأوردرات (أعمدة السكيما القديمة) ---------------- */
   function createOrder(o) {
+    var u = user();
     var row = {
+      user_email: (u && u.email) || (o.email || 'guest@store'),
+      platform: o.platform || 'store',
       product_id: o.key || o.product_id || '',
       pname: o.name,
-      plat: o.plat || '',
-      variant: '',
       qty: o.qty || 1,
       unit_price: o.price || 0,
       ship_fee: o.shipping || 0,
       total: o.total || 0,
-      customer_name: o.name_customer || o.customer_name || '',
+      customer_name: o.customer_name || o.name_customer || '',
       customer_phone: o.phone || '',
       city: o.gov || '',
       address: o.address || '',
+      note: o.note || '',
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
       status: 'جديد'
@@ -273,7 +305,7 @@
 
   function mapOrder(o) {
     return {
-      code: o.order_no ? 'DS-' + o.order_no : (o.id || ''),
+      code: o.id ? ('DS-' + o.id) : (o.order_no ? 'DS-' + o.order_no : ''),
       customer_name: o.customer_name,
       total: o.total,
       status: o.status,
@@ -348,8 +380,14 @@
   }
 
   function myNotifs() {
-    // السكيما القديمة مفيهاش جدول إشعارات — بترجع فاضية لحد ما نضيفه
-    return Promise.resolve([]);
+    var u = user();
+    if (!u || !u.email) return Promise.resolve([]);
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      return rest('notifications?select=id,title,body,read,created_at&user_email=eq.' +
+        encodeURIComponent(u.email) + '&order=created_at.desc&limit=50')
+        .catch(function () { return []; });
+    });
   }
 
   /* ---------------- Auth ---------------- */
@@ -432,6 +470,8 @@
     plats: plats,
     listProducts: listProducts,
     countProducts: countProducts,
+    productPlats: productPlats,
+    platName: platName,
     myProfile: myProfile,
     refCode: refCode,
     createOrder: createOrder,
@@ -440,7 +480,7 @@
     myCommissions: myCommissions,
     myNotifs: myNotifs,
     visitorId: visitorId,
-    CAT_AR: CAT_AR,
+    CAT_AR: { home: 'المنزل والمطبخ', elec: 'إلكترونيات', health: 'الصحة والجمال', tools: 'أدوات' },
     money: money,
     uid: uid
   };

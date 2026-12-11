@@ -259,7 +259,7 @@
     return '<article class="p-card">' +
       '<div class="p-img">' + img + '</div>' +
       '<div class="p-body">' +
-        '<span class="p-cat">' + esc(window.SB.CAT_AR[p.cat] || 'منتجات') + '</span>' +
+        '<span class="p-cat">' + esc(p.cat || 'منتج') + '</span>' +
         '<h3 title="' + esc(p.name) + '">' + esc(p.name) + '</h3>' +
         '<p class="p-desc">' + esc((p.description || '').slice(0, 90)) + '</p>' +
         stock +
@@ -270,19 +270,22 @@
 
   function pageProducts() {
     var per = 24, offset = 0, total = 0, loading = false;
-    var state = { q: qs('q'), cat: qs('cat') };
-    var CATS = [['', 'كل الأقسام'], ['home', 'المنزل والمطبخ'], ['elec', 'إلكترونيات'],
-      ['health', 'الصحة والجمال'], ['tools', 'أدوات']];
+    var state = { q: qs('q'), plat: qs('plat') };
 
     var chips = $('#catChips');
     if (chips) {
-      chips.innerHTML = CATS.map(function (c) {
-        return '<button class="chip' + (c[0] === state.cat ? ' active' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>';
-      }).join('');
+      window.SB.productPlats().then(function (m) {
+        var list = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; });
+        chips.innerHTML = ['<button class="chip' + (state.plat ? '' : ' active') + '" data-plat="">كل المتاجر</button>']
+          .concat(list.map(function (k) {
+            return '<button class="chip' + (k === state.plat ? ' active' : '') + '" data-plat="' + esc(k) + '">' +
+              esc(window.SB.platName(k)) + ' (' + m[k].toLocaleString('ar-EG') + ')</button>';
+          })).join('');
+      });
       chips.onclick = function (e) {
-        var b = e.target.closest('[data-cat]');
+        var b = e.target.closest('[data-plat]');
         if (!b) return;
-        state.cat = b.getAttribute('data-cat');
+        state.plat = b.getAttribute('data-plat');
         $$('.chip', chips).forEach(function (c) { c.classList.toggle('active', c === b); });
         reload();
       };
@@ -301,14 +304,14 @@
     function load(reset) {
       if (loading) return;
       loading = true;
-      window.SB.listProducts({ q: state.q, cat: state.cat, limit: per, offset: offset })
+      window.SB.listProducts({ q: state.q, plat: state.plat, limit: per, offset: offset })
         .then(function (r) {
           total = r.total;
           var grid = $('#prodGrid');
           if (reset) grid.innerHTML = '';
           if (!r.rows.length && reset) {
             grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
-              (total === 0 && !state.q && !state.cat
+              (total === 0 && !state.q && !state.plat
                 ? 'المنتجات لسه مش مضافة — بتتضاف يدوي من لوحة Supabase أو من شيت إكسل (شوف data/products_template.xlsx).'
                 : 'مفيش منتجات مطابقة للبحث ده.') + '</div>';
           } else {
