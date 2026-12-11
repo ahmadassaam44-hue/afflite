@@ -266,6 +266,9 @@ async function open(file, query, wait, seed) {
     mkOrd.price = (mk.d.querySelector('#ofPrice') || {}).value || '';
     mkOrd.markup = (mk.d.querySelector('#ofMarkup') || {}).value || '';
     mkOrd.sum = ((mk.d.querySelector('#ofSum') || {}).textContent || '').replace(/\s+/g, ' ').slice(0, 120);
+    mkOrd.prod_strip = !!mk.d.querySelector('#ofProd') && !mk.d.querySelector('#ofProd').hidden;
+    mkOrd.strip_text = ((mk.d.querySelector('#ofProd') || {}).textContent || '').replace(/\s+/g, ' ').slice(0, 80);
+    mkOrd.nav_count = ((mk.d.querySelector('#navCatalog') || {}).textContent || '');
     const closeBtn = mk.d.querySelector('#ordDialog [data-close]');
     if (closeBtn) closeBtn.click();
   }

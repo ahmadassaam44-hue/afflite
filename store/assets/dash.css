@@ -421,3 +421,13 @@ body.ds-modal-open{overflow:hidden}
   .mcat-actions .btn{font-size:.76rem; padding:.4rem .3rem}
   .pv-img{width:84px; height:84px; flex:0 0 84px}
 }
+
+/* شريط المنتج المختار في فورم الأوردر */
+.of-prod{
+  display:flex; align-items:center; gap:.6rem; background:#f8f7ff; border:1px solid #e8e4ff;
+  border-radius:12px; padding:.5rem .6rem; margin-bottom:.6rem;
+}
+.of-prod[hidden]{display:none}
+.of-prod img{width:46px; height:46px; flex:0 0 46px; object-fit:contain; border-radius:9px; background:#fff; border:1px solid #eef0f8; padding:2px}
+.of-prod b{display:block; font-size:.84rem; font-weight:900; color:#20263f; line-height:1.5}
+.of-prod small{display:block; color:#5b4bff; font-size:.74rem; font-weight:800; margin-top:.15rem}

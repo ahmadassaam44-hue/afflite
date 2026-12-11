@@ -355,6 +355,7 @@
   function paintCatKpis(rows) {
     var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
     set('#mcTotal', (ST.products || []).length || 0);
+    set('#navCatalog', (ST.products || []).length || 0);
     var comms = (ST.products || []).map(commOf).filter(function (n) { return n > 0; });
     comms.sort(function (a, b) { return b - a; });
     set('#mcTop', comms.length ? money(comms[0]) : '—');
@@ -751,6 +752,17 @@
       if ($('#ofName')) $('#ofName').value = pre.name;
       if ($('#ofPrice') && pre.price != null) $('#ofPrice').value = Math.round(Number(pre.price) || 0);
       if ($('#ofMarkup') && pre.markup != null) $('#ofMarkup').value = Math.round(Number(pre.markup) || 0);
+    }
+    var pb = $('#ofProd');
+    if (pb) {
+      if (pre && pre.name) {
+        pb.hidden = false;
+        pb.innerHTML = (pre.image_url ? '<img src="' + esc(pre.image_url) + '" alt="" />' : '') +
+          '<div><b>' + esc(pre.name) + '</b><small>سعر القطعة ' + money(pre.price) +
+          ' · عمولتك/قطعة +' + money(pre.markup) + '</small></div>';
+      } else {
+        pb.hidden = true; pb.innerHTML = '';
+      }
     }
     loadShip().then(paintOrdSum);
     paintOrdSum();
