@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/sb-apply.yml'
       - 'supabase/migrations/20261211_live_additions.sql'
+      - 'supabase/migrations/20261213_bot_faq_shortcodes.sql'
 
 permissions:
   contents: write
@@ -60,6 +61,8 @@ jobs:
           else:
               q(open('supabase/migrations/20261211_live_additions.sql', encoding='utf-8').read(), 'migration')
               q(open('supabase/seed_services.sql', encoding='utf-8').read(), 'seed_services')
+              q(open('supabase/migrations/20261213_bot_faq_shortcodes.sql', encoding='utf-8').read(), 'bot_faq_shortcodes')
+              out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
                   'services': q('select count(*)::int as n from public.services;', 'n_services'),
