@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:30:21.501Z",
+ "at": "2026-12-11T16:42:20.033Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -33,6 +33,7 @@
    "لوحة المسوّق"
   ],
   "hero": "١٥٩",
+  "shop_icons": 3,
   "firstHref": "product.html?p=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy"
  },
  "errors": [],
@@ -46,7 +47,10 @@
   "has_review_form": true,
   "bundle_items": 3,
   "info_cards": 4,
-  "buy": true
+  "buy": true,
+  "add_to_cart": true,
+  "wish_btn": true,
+  "supplier_price_removed": true
  },
  "/category.html": {
   "title": "الأقسام",
@@ -204,6 +208,9 @@
   "name": "",
   "price": "",
   "image_field": true,
+  "markup_field": true,
+  "no_price_hint": true,
+  "no_form_note": true,
   "note_field": true,
   "govs": 28,
   "crumb": "الرئيسية‹المنتجات‹اطلب منتج",
