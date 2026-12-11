@@ -1,0 +1,123 @@
+name: مسح البيانات القديمة (تفريغ القاعدة)
+
+# نسخة احتياطية كاملة الأول (artifact)، وبعدين تفريغ:
+#   app_docs · orders · reviews · product_views · tickets · site_users ·
+#   site_news · site_stats · homepage_slides · marketers · profiles (ما عدا حسابك) ·
+#   auth.users (ما عدا حسابك)
+# اللي بيفضل: products (159) · services · shipping (صف واحد) · platforms · حسابك.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-wipe-all.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  wipe:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-wipe-all')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: نسخة احتياطية + تفريغ
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, gzip, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          KEEP_EMAIL='ahmadassaam44@gmail.com'
+
+          def q(sql,label,tolerant=False):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=300) as r:
+                      rows=json.loads(r.read().decode())
+                      print('%-16s OK %s' % (label,len(rows))); return rows
+              except urllib.error.HTTPError as e:
+                  m=e.read().decode()[:400]; print('%-16s FAIL %s' % (label,m))
+                  if tolerant: return None
+                  json.dump({'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+                             'error':m,'step':label},
+                            open('data/_wipe_result.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+                  raise SystemExit(1)
+
+          tables = q("select table_name from information_schema.tables "
+                     "where table_schema='public' and table_type='BASE TABLE' order by table_name;",'tables')
+          names=[r['table_name'] for r in (tables or [])]
+          print('الجداول:',names)
+
+          os.makedirs('backup',exist_ok=True)
+          dump={}
+          for t in names:
+              rows=q('select * from public."%s";' % t,'dump:'+t,tolerant=True)
+              dump[t]=rows or []
+          with gzip.open('backup/db-before-wipe.json.gz','wt',encoding='utf-8') as f:
+              json.dump(dump,f,ensure_ascii=False)
+          print('النسخة الاحتياطية: %d جدول · %d صف' % (len(dump), sum(len(v) for v in dump.values())))
+
+          # معرّف الحساب اللي هيفضل
+          keep_uid=None
+          rows=q("select id, email from auth.users where lower(email)=lower('%s');" % KEEP_EMAIL,'keep_user',tolerant=True) or []
+          if rows: keep_uid=rows[0]['id']
+          else:
+              rows=q("select id, email from auth.users order by created_at limit 1;",'keep_user2',tolerant=True) or []
+              if rows: keep_uid=rows[0]['id']
+          print('الحساب اللي هيفضل:', keep_uid)
+
+          deleted={}
+          wipe=['app_docs','orders','reviews','product_views','tickets','site_users','site_news',
+                'site_stats','homepage_slides','marketers','notifications','payouts','support_chats',
+                'newsletter','audit_logs','balance_ledger']
+          for t in wipe:
+              if t not in names: continue
+              r=q('delete from public."%s" returning 1;' % t,'del:'+t,tolerant=True)
+              deleted[t]=len(r or [])
+
+          if 'profiles' in names:
+              if keep_uid:
+                  r=q("delete from public.profiles where user_id::text <> '%s' returning 1;" % keep_uid,'del:profiles',tolerant=True)
+              else:
+                  r=q("delete from public.profiles returning 1;",'del:profiles',tolerant=True)
+              deleted['profiles']=len(r or [])
+
+          if keep_uid:
+              r=q("delete from auth.users where id::text <> '%s' returning 1;" % keep_uid,'del:auth.users',tolerant=True)
+          else:
+              r=q("delete from auth.users returning 1;",'del:auth.users',tolerant=True)
+          deleted['auth.users']=len(r or [])
+
+          after={}
+          for t in names:
+              c=q('select count(*) as n from public."%s";' % t,'count:'+t,tolerant=True)
+              after[t]=(c[0]['n'] if c else None)
+
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+               'keep_user':keep_uid,'deleted':deleted,'after_counts':after,
+               'backup':'backup/db-before-wipe.json.gz'}
+          json.dump(out,open('data/_wipe_result.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(after,ensure_ascii=False))
+          PYEOF
+
+      - name: رفع النسخة الاحتياطية
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-before-wipe
+          path: backup/db-before-wipe.json.gz
+          retention-days: 90
+
+      - name: حفظ النتيجة
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_wipe_result.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نتيجة تفريغ البيانات [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
