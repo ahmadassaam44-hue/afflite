@@ -1,0 +1,84 @@
+name: مسح الموقع القديم من الاستضافة (النسخة محفوظة في الريبو)
+
+# بيمسح /_old-site من السيرفر نهائيًا. النسخة الكاملة موجودة في الريبو: مجلد site/
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ftp-purge-old.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'ftp-purge-old')
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: مسح _old-site
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, json, time
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          ftp=ftplib.FTP(os.environ['FTP_HOST'],timeout=240)
+          ftp.login(os.environ['FTP_USER'],os.environ['FTP_PASS'])
+          root='/egytvpro.ct.ws/htdocs'; old=root+'/_old-site'
+          def entries(path):
+              out=[]
+              ftp.cwd(path)
+              try:
+                  lines=[]
+                  ftp.retrlines('MLSD', lambda l: lines.append(l))
+                  for l in lines:
+                      meta,_,nm=l.partition(' ')
+                      out.append((nm.strip(), 'dir' if 'type=dir' in meta else 'file'))
+              except Exception:
+                  lines=[]
+                  ftp.retrlines('LIST', lambda l: lines.append(l))
+                  out=[(' '.join(l.split()[8:]), 'dir' if l.startswith('d') else 'file') for l in lines if len(l.split())>=9]
+              return [e for e in out if e[0] not in ('.','..')]
+          deleted={'files':0,'dirs':0}
+          def purge(path):
+              try:
+                  items=entries(path)
+              except Exception as e:
+                  res.setdefault('errors',[]).append([path,str(e)[:80]]); return
+              for name,typ in items:
+                  full=path+'/'+name
+                  if typ=='dir':
+                      purge(full)
+                      try: ftp.rmd(full); deleted['dirs']+=1
+                      except Exception as e: res.setdefault('errors',[]).append([full,str(e)[:80]])
+                  else:
+                      try: ftp.delete(full); deleted['files']+=1
+                      except Exception as e: res.setdefault('errors',[]).append([full,str(e)[:80]])
+          purge(old)
+          try:
+              ftp.rmd(old); deleted['dirs']+=1; res['old_removed']=True
+          except Exception as e:
+              res['old_removed']=False; res.setdefault('errors',[]).append(['rmd _old-site',str(e)[:100]])
+          res['deleted']=deleted
+          # تأكيد الحالة بعد المسح
+          ftp.cwd(root)
+          res['root_after']=sorted(n for n,_t in entries(root))[:20]
+          res['store_after']=sorted(n for n,_t in entries(root+'/store'))[:20]
+          ftp.quit()
+          json.dump(res,open('data/_purge_old.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(res,ensure_ascii=False)[:900])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_purge_old.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "مسح القديم من الاستضافة [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
