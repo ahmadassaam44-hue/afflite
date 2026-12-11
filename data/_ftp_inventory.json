@@ -1,0 +1,329 @@
+{
+ "at": "2026-12-11T02:55:03Z",
+ "dirs": [
+  "/egytvpro.ct.ws/htdocs/assets",
+  "/egytvpro.ct.ws/htdocs/store"
+ ],
+ "file_count": 57,
+ "total_mb": 8.91,
+ "top": [
+  {
+   "path": "/egytvpro.ct.ws/htdocs/assets/data.js",
+   "size": 8130650
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/assets/app.js",
+   "size": 339138
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/dashboard-marketer.html",
+   "size": 45563
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/assets/style.css",
+   "size": 39882
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/index.html",
+   "size": 18994
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/imgorder.html",
+   "size": 17305
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/register.html",
+   "size": 17180
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/login.html",
+   "size": 17123
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/wallet.html",
+   "size": 16943
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/services.html",
+   "size": 16862
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/landing.html",
+   "size": 16338
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/shop.html",
+   "size": 16290
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-home.html",
+   "size": 16284
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-health.html",
+   "size": 16282
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-elec.html",
+   "size": 16270
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/search.html",
+   "size": 16254
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-tools.html",
+   "size": 16251
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/storefront.html",
+   "size": 15944
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/tracking.html",
+   "size": 15816
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/dashboard-admin.html",
+   "size": 15657
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/roles.html",
+   "size": 15586
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/commissions.html",
+   "size": 15579
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/orders.html",
+   "size": 15567
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/order.html",
+   "size": 15387
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/cart.html",
+   "size": 15347
+  }
+ ],
+ "root_files": [
+  {
+   "path": "/egytvpro.ct.ws/htdocs/account.html",
+   "size": 15080
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/admin-shipping.html",
+   "size": 15112
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/affiliate-register.html",
+   "size": 15105
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/cart.html",
+   "size": 15347
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-elec.html",
+   "size": 16270
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-health.html",
+   "size": 16282
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-home.html",
+   "size": 16284
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/category-tools.html",
+   "size": 16251
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/commissions.html",
+   "size": 15579
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/dashboard-admin.html",
+   "size": 15657
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/dashboard-marketer.html",
+   "size": 45563
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/digital.html",
+   "size": 367
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/go.html",
+   "size": 469
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/imgorder.html",
+   "size": 17305
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/index.html",
+   "size": 18994
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/landing.html",
+   "size": 16338
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/login.html",
+   "size": 17123
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/manual-products.html",
+   "size": 15115
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/notifications.html",
+   "size": 15100
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/order.html",
+   "size": 15387
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/orders.html",
+   "size": 15567
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/pages.html",
+   "size": 15099
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/pay.html",
+   "size": 15083
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-1.html",
+   "size": 15210
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-10.html",
+   "size": 15202
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-11.html",
+   "size": 15201
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-12.html",
+   "size": 15198
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-13.html",
+   "size": 15216
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-14.html",
+   "size": 15194
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-15.html",
+   "size": 15202
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-16.html",
+   "size": 15220
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-17.html",
+   "size": 15213
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-2.html",
+   "size": 15215
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-3.html",
+   "size": 15213
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-4.html",
+   "size": 15213
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-5.html",
+   "size": 15201
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-6.html",
+   "size": 15196
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-7.html",
+   "size": 15193
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-8.html",
+   "size": 15198
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/product-9.html",
+   "size": 15192
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/quick-order.html",
+   "size": 15120
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/register.html",
+   "size": 17180
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/roles.html",
+   "size": 15586
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/search.html",
+   "size": 16254
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/sections.html",
+   "size": 15095
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/services.html",
+   "size": 16862
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/shipping.html",
+   "size": 15093
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/shop.html",
+   "size": 16290
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/social.html",
+   "size": 383
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/store.html",
+   "size": 15089
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/storefront.html",
+   "size": 15944
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/support.html",
+   "size": 15095
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/tracking.html",
+   "size": 15816
+  },
+  {
+   "path": "/egytvpro.ct.ws/htdocs/wallet.html",
+   "size": 16943
+  }
+ ]
+}
