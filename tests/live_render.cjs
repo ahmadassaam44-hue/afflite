@@ -1,4 +1,4 @@
-/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 12 */
+/* بيحمّل الموقع المنشور فعليًا وينفّذ الـJS كأنه متصفح — نسخة 13 */
 const { JSDOM, VirtualConsole, CookieJar, ResourceLoader } = require('jsdom');
 const fs = require('fs');
 
@@ -220,7 +220,7 @@ class CookieLoader extends ResourceLoader {
       prod_strip: !!dd.querySelector('#ofProd'),
       nav_count: !!dd.querySelector('#navCatalog'),
       tab_label: ((dd.querySelector('.ds-tab[data-tab="catalog"] span:last-child') || {}).textContent || ''),
-      mkcss_styled: getComputedStyle(dd.querySelector('#catList') || dd.body).display
+      mkcss_styled: dd.defaultView.getComputedStyle(dd.querySelector('#catList') || dd.body).display
     };
     domM.window.close();
   } catch (e) { out.marketer_dash = { error: String(e).slice(0, 140) }; }
