@@ -1,10 +1,10 @@
 {
- "at": "2026-12-11T15:32:32.058Z",
+ "at": "2026-12-11T15:45:40.747Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
  "cookie_len": 39,
- "page_bytes": 5417,
+ "page_bytes": 5104,
  "page_title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "rendered": {
   "sections": [
@@ -28,8 +28,8 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js?v=20261216a",
-  "assets/store.js?v=20261216a"
+  "assets/sb.js?v=20261217a",
+  "assets/store.js?v=20261217a"
  ],
  "product_page": {
   "title": "Self-wringing microfiber flat floor mop",
@@ -64,7 +64,9 @@
    "title": "المنتجات",
    "h1": 1,
    "foot": true,
-   "nav": 5
+   "nav": 5,
+   "doc": 0,
+   "links": 0
   },
   "/order.html": {
    "head": 1,
@@ -72,7 +74,9 @@
    "title": "اطلب منتج",
    "h1": 1,
    "foot": true,
-   "nav": 5
+   "nav": 5,
+   "doc": 0,
+   "links": 0
   },
   "/login.html": {
    "head": 1,
@@ -80,7 +84,9 @@
    "title": "تسجيل الدخول",
    "h1": 1,
    "foot": true,
-   "nav": 5
+   "nav": 5,
+   "doc": 0,
+   "links": 0
   },
   "/forgot.html": {
    "head": 1,
@@ -88,7 +94,9 @@
    "title": "نسيت كلمة السر",
    "h1": 1,
    "foot": true,
-   "nav": 5
+   "nav": 5,
+   "doc": 0,
+   "links": 0
   },
   "/reset.html": {
    "head": 1,
@@ -96,7 +104,9 @@
    "title": "تعيين كلمة سر جديدة",
    "h1": 1,
    "foot": true,
-   "nav": 5
+   "nav": 5,
+   "doc": 0,
+   "links": 0
   },
   "/marketer.html": {
    "head": 1,
@@ -104,7 +114,58 @@
    "title": "لوحة المسوّق — …",
    "h1": 1,
    "foot": true,
-   "nav": 5
+   "nav": 5,
+   "doc": 0,
+   "links": 0
+  },
+  "/returns.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹الاستبدال والاسترجاع",
+   "title": "الاستبدال والاسترجاع",
+   "h1": 1,
+   "foot": true,
+   "nav": 5,
+   "doc": 1,
+   "links": 4
+  },
+  "/terms.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹سياسة الاستخدام",
+   "title": "سياسة الاستخدام",
+   "h1": 1,
+   "foot": true,
+   "nav": 5,
+   "doc": 1,
+   "links": 4
+  },
+  "/privacy.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹الخصوصية",
+   "title": "الخصوصية",
+   "h1": 1,
+   "foot": true,
+   "nav": 5,
+   "doc": 1,
+   "links": 4
+  },
+  "/affiliate.html": {
+   "head": 1,
+   "crumb": "الرئيسية‹برنامج المسوّقين",
+   "title": "برنامج المسوّقين",
+   "h1": 1,
+   "foot": true,
+   "nav": 5,
+   "doc": 1,
+   "links": 4
   }
+ },
+ "order_form": {
+  "name": "",
+  "price": "",
+  "image_field": true,
+  "note_field": true,
+  "govs": 28,
+  "crumb": "الرئيسية‹المنتجات‹اطلب منتج",
+  "title": "اطلب منتج"
  }
 }
