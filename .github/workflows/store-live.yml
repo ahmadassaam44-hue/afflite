@@ -1,0 +1,166 @@
+name: نشر المتجر على الاستضافة + التأكد إن المنتجات بتظهر
+
+# 1) يتأكد إن anon key يقدر يقرا products / services / shipping
+# 2) يصلّح صلاحية القراءة لو خدمات مش مقروءة
+# 3) يرفع مجلد store/ إلى /htdocs/store/ على InfinityFree
+# 4) يجرّب يفتح /store/ من النت ويسجل النتيجة
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/store-live.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'store-live')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: فحص Supabase (anon) + إصلاح الصلاحيات
+        id: sb
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          ANON=('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhiaHV4aHBocGd3'
+                'cXluc3R5dHciLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc3Njg5MDc1MCwiZXhwIjoyMDkyNDY2NzUwfQ.'
+                'THAVZoJvoZYAqDUFCk3JCuRXq2-gPa0gvtRbzrZHkqg')
+          BASE='https://%s.supabase.co/rest/v1' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+
+          def admin(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      return json.loads(r.read().decode())
+              except urllib.error.HTTPError as e:
+                  print(label,'FAIL',e.read().decode()[:200]); return None
+
+          def anon(table,select='*',limit=1):
+              url='%s/%s?select=%s&limit=%d' % (BASE,table,select,limit)
+              req=urllib.request.Request(url,headers={'apikey':ANON,'Authorization':'Bearer '+ANON,
+                                                      'Prefer':'count=exact'})
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as r:
+                      body=r.read().decode()
+                      rng=r.headers.get('content-range') or ''
+                      return {'ok':True,'count':rng.split('/')[-1],'sample':json.loads(body or '[]')[:1]}
+              except urllib.error.HTTPError as e:
+                  return {'ok':False,'code':e.code,'error':e.read().decode()[:200]}
+
+          out['products']=anon('products','uid,name,price_num,stock_num,images',2)
+          out['services']=anon('services','*',1)
+          out['shipping']=anon('shipping','*',1)
+          print('products:',out['products'].get('count'),'ok',out['products'].get('ok'))
+          print('services:',out['services'].get('count'),'ok',out['services'].get('ok'))
+          print('shipping:',out['shipping'].get('count'),'ok',out['shipping'].get('ok'))
+
+          # خدمات مش مقروءة؟ نضيف صلاحية قراءة عامة
+          if not out['services'].get('ok'):
+              rls=admin("select relrowsecurity from pg_class where relname='services';",'rls') or []
+              has_policy=admin("select policyname from pg_policies where tablename='services';",'pol') or []
+              out['services_rls']={'rls':rls,'policies':has_policy}
+              if not has_policy:
+                  admin("alter table public.services enable row level security;",'en')
+                  admin("create policy \"public read\" on public.services for select using (true);",'mk')
+                  out['services']=anon('services','*',1)
+          json.dump(out,open('data/_store_live.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          PYEOF
+
+      - name: رفع store/ على الاستضافة
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, posixpath, json, time
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          try:
+              ftp=ftplib.FTP(os.environ['FTP_HOST'],timeout=180)
+              ftp.login(os.environ['FTP_USER'],os.environ['FTP_PASS'])
+              root='/htdocs'
+              try:
+                  ftp.cwd(root)
+              except Exception:
+                  ds=[]
+                  ftp.retrlines('LIST',lambda l: ds.append(l.split()[-1]) if l.startswith('d') else None)
+                  for d in ds:
+                      if d in ('.','..'): continue
+                      try:
+                          ftp.cwd('/%s/htdocs'%d); root='/%s/htdocs'%d; break
+                      except Exception: continue
+              res['root']=root
+              def ensure(path):
+                  cur=''
+                  for p in path.strip('/').split('/'):
+                      cur+='/'+p
+                      try: ftp.cwd(cur)
+                      except Exception:
+                          try: ftp.mkd(cur)
+                          except Exception: pass
+                          ftp.cwd(cur)
+              base=posixpath.join(root,'store')
+              sent=[]; failed=[]
+              for dirpath,_d,files in os.walk('store'):
+                  for f in sorted(files):
+                      if f.startswith('.'): continue
+                      local=os.path.join(dirpath,f)
+                      rel=os.path.relpath(local,'store').replace(os.sep,'/')
+                      tdir=base if '/' not in rel else base+'/'+rel.rsplit('/',1)[0]
+                      ensure(tdir)
+                      try:
+                          with open(local,'rb') as fh:
+                              ftp.storbinary('STOR '+posixpath.join(base,rel),fh)
+                          sent.append(rel)
+                      except Exception as e:
+                          failed.append([rel,str(e)[:120]])
+              ftp.quit()
+              res['uploaded']=len(sent); res['files']=sent; res['failed']=failed
+              print('اترفع %d ملف' % len(sent), failed[:3])
+          except Exception as e:
+              res['error']=str(e)[:300]; print('FTP FAIL',res['error'])
+          json.dump(res,open('data/_store_upload.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          PY
+
+      - name: تجربة الموقع من النت
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'paths':{}}
+          for p in ['/', '/store/', '/store/index.html', '/store/products.html', '/store/services.html']:
+              url='https://wafirinhalk.ct.ws'+p
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
+              try:
+                  with urllib.request.urlopen(req,timeout=45) as r:
+                      body=r.read(4000).decode('utf-8','ignore')
+                      res['paths'][p]={'code':r.status,'bytes':len(body),
+                                       'looks_store':('المتجر' in body or 'store' in body.lower())}
+              except urllib.error.HTTPError as e:
+                  res['paths'][p]={'code':e.code,'error':e.read(200).decode('utf-8','ignore')[:120]}
+              except Exception as e:
+                  res['paths'][p]={'error':str(e)[:120]}
+          json.dump(res,open('data/_store_probe.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(res,ensure_ascii=False)[:600])
+          PY
+
+      - name: حفظ النتائج
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_store_live.json data/_store_upload.json data/_store_probe.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نشر المتجر + نتيجة الفحص [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
