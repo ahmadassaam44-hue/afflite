@@ -1,0 +1,264 @@
+{
+ "at": "2026-12-11T00:24:32Z",
+ "wipe": true,
+ "steps": [
+  {
+   "step": "inventory",
+   "ok": true,
+   "result": [
+    {
+     "table_name": "app_docs"
+    },
+    {
+     "table_name": "homepage_slides"
+    },
+    {
+     "table_name": "orders"
+    },
+    {
+     "table_name": "platforms"
+    },
+    {
+     "table_name": "product_views"
+    },
+    {
+     "table_name": "products"
+    },
+    {
+     "table_name": "profiles"
+    },
+    {
+     "table_name": "reviews"
+    },
+    {
+     "table_name": "shipping"
+    },
+    {
+     "table_name": "site_news"
+    },
+    {
+     "table_name": "site_stats"
+    },
+    {
+     "table_name": "site_users"
+    },
+    {
+     "table_name": "tickets"
+    }
+   ]
+  },
+  {
+   "step": "schema_base",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42804: foreign key constraint \\\"commissions_order_id_fkey\\\" cannot be implemented\\nDETAIL:  Key columns \\\"order_id\\\" and \\\"id\\\" are of incompatible types: uuid and bigint.\\n\"}"
+  },
+  {
+   "step": "schema_extension",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"source_status\\\" does not exist\\n\"}"
+  },
+  {
+   "step": "wipe_store_data",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42P01: relation \\\"public.events\\\" does not exist\\n\"}"
+  },
+  {
+   "step": "seed_services",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42P01: relation \\\"public.services\\\" does not exist\\nLINE 7: insert into public.services (source_key,name,plat,type,price,active) values\\n                    ^\\n\"}"
+  },
+  {
+   "step": "n_products",
+   "ok": true,
+   "result": [
+    {
+     "n": 3327
+    }
+   ]
+  },
+  {
+   "step": "n_services",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42P01: relation \\\"public.services\\\" does not exist\\nLINE 1: select count(*)::int as n from public.services;\\n                                       ^\\n\"}"
+  },
+  {
+   "step": "n_orders",
+   "ok": true,
+   "result": [
+    {
+     "n": 0
+    }
+   ]
+  },
+  {
+   "step": "n_marketers",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42P01: relation \\\"public.marketers\\\" does not exist\\nLINE 1: select count(*)::int as n from public.marketers;\\n                                       ^\\n\"}"
+  },
+  {
+   "step": "n_profiles",
+   "ok": true,
+   "result": [
+    {
+     "n": 32
+    }
+   ]
+  },
+  {
+   "step": "policies",
+   "ok": true,
+   "result": [
+    {
+     "tablename": "homepage_slides",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "platforms",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "product_views",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "product_views",
+     "policyname": "public update"
+    },
+    {
+     "tablename": "product_views",
+     "policyname": "public write"
+    },
+    {
+     "tablename": "products",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "reviews",
+     "policyname": "public insert"
+    },
+    {
+     "tablename": "reviews",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "shipping",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "site_news",
+     "policyname": "public read"
+    },
+    {
+     "tablename": "site_stats",
+     "policyname": "public read"
+    }
+   ]
+  }
+ ],
+ "tables_before": [
+  {
+   "table_name": "app_docs"
+  },
+  {
+   "table_name": "homepage_slides"
+  },
+  {
+   "table_name": "orders"
+  },
+  {
+   "table_name": "platforms"
+  },
+  {
+   "table_name": "product_views"
+  },
+  {
+   "table_name": "products"
+  },
+  {
+   "table_name": "profiles"
+  },
+  {
+   "table_name": "reviews"
+  },
+  {
+   "table_name": "shipping"
+  },
+  {
+   "table_name": "site_news"
+  },
+  {
+   "table_name": "site_stats"
+  },
+  {
+   "table_name": "site_users"
+  },
+  {
+   "table_name": "tickets"
+  }
+ ],
+ "counts": {
+  "products": [
+   {
+    "n": 3327
+   }
+  ],
+  "services": null,
+  "orders": [
+   {
+    "n": 0
+   }
+  ],
+  "marketers": null,
+  "profiles": [
+   {
+    "n": 32
+   }
+  ]
+ },
+ "policies": [
+  {
+   "tablename": "homepage_slides",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "platforms",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public update"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public write"
+  },
+  {
+   "tablename": "products",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "shipping",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "site_news",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "site_stats",
+   "policyname": "public read"
+  }
+ ]
+}
