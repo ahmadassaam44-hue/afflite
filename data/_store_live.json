@@ -1,29 +1,52 @@
 {
- "at": "2026-12-11T02:31:46Z",
+ "at": "2026-12-11T02:36:35Z",
  "products": {
-  "ok": false,
-  "code": 401,
-  "error": "{\"message\":\"Invalid API key\",\"hint\":\"Double check your Supabase `anon` or `service_role` API key.\"}"
+  "ok": true,
+  "count": "159",
+  "sample": [
+   {
+    "uid": "safqa#6b10394e7dfcc4203aab38a9",
+    "name": "موزع الحبوب والبقوليات المعلق",
+    "price_num": 190.0,
+    "stock_num": 107,
+    "images": [
+     "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1796225378538-74B9CC71-2B75-4417-A820-8F8293EFF28A.webp",
+     "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1796225378539-92532E81-F1FC-4E66-8713-FAD96163564F.webp",
+     "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1796225378540-IMG_6705.webp",
+     "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1796225378540-IMG_6701.webp"
+    ]
+   }
+  ]
  },
  "services": {
-  "ok": false,
-  "code": 401,
-  "error": "{\"message\":\"Invalid API key\",\"hint\":\"Double check your Supabase `anon` or `service_role` API key.\"}"
+  "ok": true,
+  "count": "1027",
+  "sample": [
+   {
+    "id": 1,
+    "source_key": "dg-gmail",
+    "name": "Gmail Phone Verified Account — حساب جيميل موثّق برقم هاتف (2FA)",
+    "plat": "حسابات بريد إلكتروني",
+    "type": "digital",
+    "price": 140.0,
+    "old_price": null,
+    "description": null,
+    "active": true,
+    "updated_at": "2026-12-11T00:27:13.377956+00:00"
+   }
+  ]
  },
  "shipping": {
-  "ok": false,
-  "code": 401,
-  "error": "{\"message\":\"Invalid API key\",\"hint\":\"Double check your Supabase `anon` or `service_role` API key.\"}"
- },
- "services_rls": {
-  "rls": [
+  "ok": true,
+  "count": "1",
+  "sample": [
    {
-    "relrowsecurity": true
-   }
-  ],
-  "policies": [
-   {
-    "policyname": "services_public_read"
+    "platform": "timehand",
+    "region": "القاهرة",
+    "fee": 80,
+    "currency": "جنيه",
+    "notes": "",
+    "updated_at": "2026-09-24T04:08:09.810974+00:00"
    }
   ]
  }

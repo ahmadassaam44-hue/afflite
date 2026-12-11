@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-11T02:36:53Z",
+ "files": {
+  "index.html": {
+   "local": 5406,
+   "remote": 5406,
+   "match": true
+  },
+  "products.html": {
+   "local": 2702,
+   "remote": 2702,
+   "match": true
+  },
+  "services.html": {
+   "local": 3047,
+   "remote": 3047,
+   "match": true
+  },
+  "assets/sb.js": {
+   "local": 19213,
+   "remote": 19213,
+   "match": true
+  },
+  "assets/store.js": {
+   "local": 27890,
+   "remote": 27890,
+   "match": true
+  },
+  "assets/store.css": {
+   "local": 15990,
+   "remote": 15990,
+   "match": true
+  }
+ }
+}
