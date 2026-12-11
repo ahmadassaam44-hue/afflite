@@ -1,10 +1,10 @@
 {
- "at": "2026-12-11T14:38:53.447Z",
+ "at": "2026-12-11T14:44:30.981Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
  "cookie_len": 39,
- "page_bytes": 5441,
+ "page_bytes": 5465,
  "page_title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "rendered": {
   "sections": [
@@ -19,6 +19,7 @@
   "nav": [
    "الرئيسية",
    "المنتجات",
+   "الأقسام",
    "اطلب منتج",
    "لوحة المسوّق"
   ],
@@ -26,15 +27,19 @@
  },
  "errors": [],
  "scripts_loaded": [
-  "assets/sb.js",
-  "assets/store.js"
+  "assets/sb.js?v=20261215a",
+  "assets/store.js?v=20261215a"
  ],
  "/category.html": {
-  "tiles": 0,
-  "cards": 0
+  "title": "الأقسام",
+  "count": "بنعرض 12 من ١٥٩ منتج — أو اختار قسم من فوق",
+  "tiles": 10,
+  "cards": 12
  },
  "/category.html?c=home": {
+  "title": "المنزل والمطبخ",
+  "count": "بنعرض ٥٧ منتج",
   "tiles": 0,
-  "cards": 0
+  "cards": 57
  }
 }
