@@ -51,6 +51,24 @@ const BASE = 'https://egytvpro.ct.ws/';
     return l ? l.href : 'none';
   }).catch(() => 'err');
 
+  /* هل الـCSS بيتحمّل فعلاً؟ (الميم تايب الغلط بيمنع الستايل) */
+  out.styled = await page.evaluate(() => {
+    const sheets = [...document.styleSheets].map((s) => {
+      let n = -1;
+      try { n = s.cssRules ? s.cssRules.length : -2; } catch (e) { n = -3; }
+      return { href: (s.href || 'inline').split('/').pop(), rules: n };
+    });
+    const h1 = document.querySelector('h1');
+    const cs = h1 ? getComputedStyle(h1) : null;
+    return {
+      sheets,
+      blocked: sheets.filter((s) => s.rules === -1 || s.rules === -3 || s.rules === 0).length,
+      h1_font: cs ? cs.fontFamily.slice(0, 40) : 'none',
+      h1_size: cs ? cs.fontSize : 'none',
+      body_bg: getComputedStyle(document.body).backgroundColor
+    };
+  }).catch((e) => 'err:' + e.message);
+
   const client = await page.createCDPSession();
   await client.send('Page.enable').catch(() => {});
   try {
