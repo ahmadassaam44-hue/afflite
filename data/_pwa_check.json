@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:32:47.431Z",
+ "at": "2026-12-11T22:42:28.892Z",
  "base": "https://egytvpro.ct.ws/",
  "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "beforeinstallprompt": 1,
@@ -18,6 +18,30 @@
   ]
  },
  "manifestLink": "https://egytvpro.ct.ws/manifest.css",
+ "styled": {
+  "sheets": [
+   {
+    "href": "css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap",
+    "rules": -3
+   },
+   {
+    "href": "style.css?v=20261229a",
+    "rules": 363
+   },
+   {
+    "href": "store.css?v=20261229a",
+    "rules": 145
+   },
+   {
+    "href": "theme.css?v=20261229a",
+    "rules": 302
+   }
+  ],
+  "blocked": 1,
+  "h1_font": "Cairo, Tajawal, system-ui, sans-serif",
+  "h1_size": "24px",
+  "body_bg": "rgb(245, 244, 251)"
+ },
  "installability": {
   "installabilityErrors": []
  },
@@ -41,7 +65,7 @@
   },
   "assets/theme.css": {
    "status": 200,
-   "ctype": "application/manifest+json",
+   "ctype": "text/css",
    "len": 32378,
    "head": "/* =========================================="
   },
