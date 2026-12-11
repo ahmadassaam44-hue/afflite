@@ -253,26 +253,129 @@
 
   /* ---------------- صفحة المنتجات ---------------- */
   function productCard(p) {
-    var href = 'order.html?prod=' + encodeURIComponent(p.source_key || p.id) +
+    var key = p.key || '';
+    var href = 'product.html?id=' + encodeURIComponent(key);
+    var orderHref = 'order.html?prod=' + encodeURIComponent(key) +
       '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
     var img = p.image_url
       ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />'
       : '<span class="p-ph">🛍️</span>';
-    var old = p.old_price && Number(p.old_price) > Number(p.price)
-      ? '<s>' + window.SB.money(p.old_price) + '</s> ' : '';
-    var stock = Number(p.stock) > 0
-      ? '<span class="p-stock ok">متاح ' + Number(p.stock).toLocaleString('ar-EG') + ' قطعة</span>'
-      : '<span class="p-stock out">خلص من المخزن</span>';
-    return '<article class="p-card">' +
-      '<div class="p-img">' + img + '</div>' +
-      '<div class="p-body">' +
-        '<span class="p-cat">' + esc(p.cat || 'منتج') + '</span>' +
-        '<h3 title="' + esc(p.name) + '">' + esc(p.name) + '</h3>' +
-        '<p class="p-desc">' + esc((p.description || '').slice(0, 90)) + '</p>' +
-        stock +
-        '<div class="p-foot"><span class="p-price">' + old + window.SB.money(p.price) + '</span>' +
-          '<a class="btn btn-cta btn-sm" href="' + href + '">اطلب</a></div>' +
+    var stockTxt = Number(p.stock) > 0
+      ? '<div class="stock ok">✅ متاح ' + Number(p.stock).toLocaleString('ar-EG') + ' قطعة</div>'
+      : '<div class="stock out">نفدت الكمية</div>';
+    return '<article class="card">' +
+      '<a class="card-img" href="' + href + '" aria-label="تفاصيل ' + esc(p.name) + '">' + img + '</a>' +
+      '<div class="card-body">' +
+        '<span class="card-cat">' + esc(p.cat || 'منتج') + '</span>' +
+        '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+        stockTxt +
+        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + ' <small>جنيه</small></span>' +
+          (p.price_text ? '<span class="hint" style="font-size:.78rem">' + esc(p.price_text) + '</span>' : '') + '</div>' +
+        '<div class="card-actions">' +
+          '<a class="btn-add" href="' + orderHref + '">اطلب الآن</a>' +
+          '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
+        '</div>' +
       '</div></article>';
+  }
+
+  /* ---------------- صفحة المنتج (شكل أمازون) ---------------- */
+  function pageProduct() {
+    var box = $('#productDetail');
+    var uid = qs('id') || qs('uid');
+    if (!box) return;
+    if (!uid) { box.innerHTML = '<div class="empty">اختار منتج من <a href="products.html">المنتجات</a>.</div>'; return; }
+    box.innerHTML = '<div class="empty">بنحمّل المنتج…</div>';
+
+    window.SB.getProduct(uid).then(function (p) {
+      if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
+      document.title = p.name + ' | Daily Store';
+      var imgs = (p.images && p.images.length ? p.images : [p.image_url]).filter(Boolean);
+      var main = imgs[0] || '';
+      var thumbs = imgs.length > 1
+        ? '<div class="thumbs">' + imgs.slice(0, 8).map(function (g, i) {
+            return '<img src="' + esc(g) + '" data-full="' + esc(g) + '"' + (i === 0 ? ' class="sel"' : '') +
+              ' alt="' + esc(p.name) + '" loading="lazy" />';
+          }).join('') + '</div>'
+        : '<div class="thumbs"><img src="' + esc(main) + '" class="sel" alt="" /></div>';
+      var orderHref = 'order.html?prod=' + encodeURIComponent(p.key) +
+        '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
+      var stock = Number(p.stock) || 0;
+      var specs = [
+        ['المتجر', p.cat || '—'],
+        ['كود المنتج', p.ext_id || p.key || '—'],
+        ['القسم', p.category || '—'],
+        ['المخزون', stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية'],
+        ['الدفع', 'عند الاستلام'],
+        ['التوصيل', 'لكل المحافظات'],
+        ['آخر تحديث', (p.updated_at || '').slice(0, 10) || '—']
+      ].map(function (r) { return '<li><b>' + esc(r[0]) + '</b><span>' + esc(String(r[1])) + '</span></li>'; }).join('');
+
+      box.innerHTML =
+        '<div class="backbar" style="margin-bottom:.6rem">' +
+          '<a class="btn btn-soft btn-sm" href="products.html">‹ كل المنتجات</a> ' +
+          '<a class="btn btn-ghost2 btn-sm" href="products.html?plat=' + encodeURIComponent(p.plat || '') + '">' + esc(p.cat || '') + '</a>' +
+        '</div>' +
+        '<div class="prod-layout">' +
+          '<div class="pd-gallery">' +
+            '<div class="prod-main-wrap"><img class="prod-main-img" id="pdMain" src="' + esc(main) + '" alt="' + esc(p.name) + '" /></div>' + thumbs +
+          '</div>' +
+          '<div class="pd-info">' +
+            '<span class="card-cat">' + esc(p.cat || 'منتج') + '</span>' +
+            '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
+            '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
+              (stock > 0 ? 'متوفر في المخزن · اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
+            (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
+            '<div class="buy-box">' +
+              '<div class="pd-price">' + window.SB.money(p.price) + ' <small style="font-size:.85rem;color:var(--muted)">جنيه</small></div>' +
+              (p.price_text ? '<div class="hint">السعر المسجّل عند المتجر: ' + esc(p.price_text) + '</div>' : '') +
+              '<div class="pd-meta" style="margin:.4rem 0">✅ دفع عند الاستلام · 🚚 شحن لكل المحافظات · 🔄 استبدال لو المنتج وصلك بايظ</div>' +
+              '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
+                '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
+                '<span id="pdQtyVal">1</span>' +
+                '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
+              '<div class="pd-actions">' +
+                '<a class="btn-add" id="pdOrder" href="' + orderHref + '">' + (stock > 0 ? 'اطلب الآن' : 'نفدت الكمية') + '</a>' +
+                '<a class="btn btn-soft" href="products.html?plat=' + encodeURIComponent(p.plat || '') + '">منتجات ' + esc(p.cat || '') + '</a>' +
+              '</div>' +
+              '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '" style="margin-top:.5rem">' +
+                (stock > 0 ? 'المتاح: ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+            '</div>' +
+            '<h3 style="margin:1rem 0 .4rem; font-weight:900">المواصفات</h3>' +
+            '<ul class="spec-list">' + specs + '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html?plat=' + encodeURIComponent(p.plat || '') + '">كل ' + esc(p.cat || '') + ' ‹</a></div>' +
+        '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
+
+      // معرض الصور
+      $$('#productDetail .thumbs img').forEach(function (im) {
+        im.onclick = function () {
+          $$('#productDetail .thumbs img').forEach(function (x) { x.classList.remove('sel'); });
+          im.classList.add('sel');
+          var full = im.getAttribute('data-full') || im.src;
+          if ($('#pdMain')) $('#pdMain').src = full;
+        };
+      });
+      // الكمية
+      var qty = 1;
+      function setQty(n) { qty = Math.max(1, Math.min(stock || 1, n)); if ($('#pdQtyVal')) $('#pdQtyVal').textContent = qty; upd(); }
+      function upd() {
+        var a = $('#pdOrder'); if (a) a.href = orderHref + '&qty=' + qty;
+        if ($('#pdQtyVal')) $('#pdQtyVal').textContent = qty;
+      }
+      if ($('#pdMinus')) $('#pdMinus').onclick = function () { setQty(qty - 1); };
+      if ($('#pdPlus')) $('#pdPlus').onclick = function () { setQty(qty + 1); };
+      if (stock <= 0 && $('#pdOrder')) { $('#pdOrder').removeAttribute('href'); }
+
+      window.SB.relatedProducts(p.plat, p.key, 8).then(function (rows) {
+        var g = $('#relGrid');
+        if (!g) return;
+        g.innerHTML = rows.length ? rows.map(productCard).join('')
+          : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مشابهة حاليًا.</div>';
+      });
+    }).catch(function (e) {
+      box.innerHTML = '<div class="empty">تعذّر تحميل المنتج: ' + esc(e.message) + '</div>';
+    });
   }
 
   function pageProducts() {
@@ -457,6 +560,17 @@
       }
     });
 
+    var tabs = $$('#dashTabs .tab');
+    tabs.forEach(function (t) {
+      t.onclick = function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        $$('.tabpane').forEach(function (p) { p.classList.remove('active'); });
+        var pane = $('#dtab-' + t.getAttribute('data-dtab'));
+        if (pane) pane.classList.add('active');
+      };
+    });
+
     var copy = $('#refCopy');
     if (copy) copy.onclick = function () {
       var inp = $('#refLink');
@@ -534,8 +648,9 @@
     var next = qs('next') || 'marketer.html';
 
     function paint() {
-      $('#formIn').hidden = mode !== 'in';
-      $('#formUp').hidden = mode !== 'signup';
+      if ($('#formIn')) $('#formIn').hidden = mode !== 'in';
+      if ($('#formUp')) $('#formUp').hidden = mode !== 'signup';
+      if ($('#formReset')) $('#formReset').hidden = mode !== 'reset';
       $$('.tabs2 button').forEach(function (b) { b.classList.toggle('active', b.dataset.m === mode); });
     }
     $$('.tabs2 button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; paint(); }; });
@@ -566,6 +681,45 @@
         })
         .catch(function (x) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; err.textContent = x.message; });
     };
+    var rf = $('#formReset');
+    if (rf) rf.onsubmit = function (e) {
+      e.preventDefault();
+      var msg = $('#resetMsg'); msg.className = 'err-line'; msg.textContent = '';
+      var mail = $('#resetMail').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (msg.textContent = 'اكتب إيميل صحيح');
+      var btn = $('#resetBtn'); btn.disabled = true; btn.textContent = 'بنبعت اللينك…';
+      window.SB.resetPassword(mail).then(function () {
+        msg.className = 'ok-box';
+        msg.innerHTML = 'بعتنالك لينك تغيير كلمة السر على <b>' + mail + '</b><br>افتح بريدك واضغط اللينك (بص في الـSpam كمان) — اللينك صالح ساعة واحدة.';
+      }).catch(function (x) {
+        btn.disabled = false; btn.textContent = 'ابعت لينك الاستعادة';
+        msg.className = 'err-line'; msg.textContent = x.message;
+      });
+    };
+  }
+
+  function pageRegister() {
+    var f = $('#regForm');
+    if (!f) return;
+    var err = $('#regErr');
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      err.textContent = '';
+      var nm = $('#regName').value.trim(), mail = $('#regMail').value.trim(),
+          ph = $('#regPhone').value.trim().replace(/\s|-/g, ''),
+          pw = $('#regPass').value, pw2 = $('#regPass2').value;
+      if (nm.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (err.textContent = 'الإيميل مش صحيح');
+      if (!/^01[0-9]{9}$/.test(ph)) return (err.textContent = 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
+      if (pw.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
+      if (pw !== pw2) return (err.textContent = 'كلمة السر وتأكيدها مش زي بعض');
+      var btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
+      window.SB.signUp(mail, pw, nm, ph).then(function () {
+        $('#regForm').innerHTML = '<div class="ok-box">تم إنشاء حسابك ✅<br>' +
+          (window.SB.user() ? 'تقدر تدخل على <a href="marketer.html">لوحة المسوّق</a> على طول.' :
+            'راجع بريدك وفعّل الحساب، وبعدها <a href="login.html">ادخل من هنا</a>.') + '</div>';
+      }).catch(function (x) { btn.disabled = false; btn.textContent = 'افتح الحساب'; err.textContent = x.message; });
+    };
   }
 
   /* ---------------- التشغيل ---------------- */
@@ -577,5 +731,7 @@
     else if (page === 'order') pageOrder();
     else if (page === 'marketer') pageMarketer();
     else if (page === 'login') pageLogin();
+    else if (page === 'product') pageProduct();
+    else if (page === 'register') pageRegister();
   });
 })();

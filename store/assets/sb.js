@@ -230,6 +230,37 @@
     });
   }
 
+  /* ---------------- منتج واحد + منتجات مشابهة ---------------- */
+  function getProduct(uid) {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return null;
+      return fetch(CONFIG.url + '/rest/v1/products?select=*&uid=eq.' + encodeURIComponent(uid) + '&limit=1',
+        { headers: headers() }).then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          if (!rows.length) return null;
+          var raw = rows[0], p = mapProduct(raw);
+          p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
+          p.description = raw.description || '';
+          p.category = raw.category || '';
+          p.rank = raw.rank_num;
+          p.ext_id = raw.ext_id;
+          p.updated_at = raw.updated_at;
+          p.price_text = raw.price_text;
+          return p;
+        });
+    });
+  }
+
+  function relatedProducts(plat, exclude, limit) {
+    return listProducts({ plat: plat, limit: (limit || 8) + 4 }).then(function (r) {
+      return (r.rows || []).filter(function (x) { return x.key !== exclude; }).slice(0, limit || 8);
+    }).catch(function () { return []; });
+  }
+
+  function resetPassword(email) {
+    return authCall('recover', { email: email });
+  }
+
   /* ---------------- البروفايل (صف المسوّق القديم) ---------------- */
   var profileCache = null;
 
@@ -469,6 +500,9 @@
     listServices: listServices,
     plats: plats,
     listProducts: listProducts,
+    getProduct: getProduct,
+    relatedProducts: relatedProducts,
+    resetPassword: resetPassword,
     countProducts: countProducts,
     productPlats: productPlats,
     platName: platName,

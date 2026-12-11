@@ -26,42 +26,67 @@ jobs:
       - run: npm i jsdom@24 --no-audit --no-fund --silent
       - name: تنفيذ الصفحة
         run: |
-          node -e '
+          cat > /tmp/check.js <<'JS'
           const fs=require("fs");
           const {JSDOM, VirtualConsole}=require("jsdom");
-          (async () => {
-            let html=fs.readFileSync("store/index.html","utf8");
-            html=html.replace(/<script src="([^"]+)"><\/script>/g, (m,src) => {
-              try { return "<script>" + fs.readFileSync("store/"+src,"utf8") + "</script>"; }
-              catch(e){ return ""; }
+          function inline(file){
+            let html=fs.readFileSync(file,"utf8");
+            html=html.replace(/<script src="([^"]+)"><\/script>/g,(m,src)=>{
+              try{ return "<script>"+fs.readFileSync("store/"+src,"utf8")+"</script>"; }catch(e){ return ""; }
             });
             html=html.replace(/<link[^>]*href="https?:[^"]*"[^>]*>/g,"");
-            const dom=new JSDOM(html,{url:"http://localhost/index.html",runScripts:"dangerously",
-              pretendToBeVisual:true, virtualConsole:new VirtualConsole()});
-            const w=dom.window;
-            w.fetch=(...a)=>globalThis.fetch(...a);
-            w.AbortController=globalThis.AbortController;
-            await new Promise(r=>setTimeout(r,9000));
-            const d=w.document;
-            const cards=[...d.querySelectorAll("#homeGrid .p-card")];
-            const out={
-              at:new Date().toISOString(),
-              hero_count:(d.querySelector("#heroCount")||{}).textContent,
-              count_line:(d.querySelector("#homeCount")||{}).textContent,
-              chips:[...d.querySelectorAll("#homeChips .chip")].map(c=>c.textContent.trim()),
+            return html;
+          }
+          async function open(file, q){
+            const dom=new JSDOM(inline(file),{url:"http://localhost/"+file.replace("store/","")+(q||""),
+              runScripts:"dangerously",pretendToBeVisual:true,virtualConsole:new VirtualConsole()});
+            dom.window.fetch=(...a)=>globalThis.fetch(...a);
+            dom.window.AbortController=globalThis.AbortController;
+            await new Promise(r=>setTimeout(r,8000));
+            return dom.window.document;
+          }
+          (async()=>{
+            const out={at:new Date().toISOString()};
+            // 1) الرئيسية
+            const home=await open("store/index.html");
+            const cards=[...home.querySelectorAll("#homeGrid .card")];
+            out.home={hero:(home.querySelector("#heroCount")||{}).textContent,
+              count_line:(home.querySelector("#homeCount")||{}).textContent,
               cards:cards.length,
-              first:cards[0]?{name:(cards[0].querySelector("h3")||{}).textContent,
-                              price:(cards[0].querySelector(".p-price")||{}).textContent,
-                              img:!!cards[0].querySelector(".p-img img")}:null,
-              empty:(d.querySelector("#homeGrid .empty")||{}).textContent||null,
-              nav:[...d.querySelectorAll("#mainNav a")].map(a=>a.textContent.trim()),
-              services_link:!!d.querySelector("[href*=services]")
-            };
-            fs.writeFileSync("data/_render_check.json", JSON.stringify(out,null,1));
-            console.log(JSON.stringify(out,null,1).slice(0,1500));
-            dom.window.close();
-          })().catch(e=>{console.error("FAIL",e); fs.writeFileSync("data/_render_check.json",JSON.stringify({error:String(e)}));});
-          '
+              first:cards[0]?{name:(cards[0].querySelector(".card-name")||{}).textContent,
+                              price:(cards[0].querySelector(".price")||{}).textContent,
+                              img:!!cards[0].querySelector(".card-img img"),
+                              href:(cards[0].querySelector("a.card-img")||{}).getAttribute?cards[0].querySelector("a.card-img").getAttribute("href"):null}:null,
+              empty:(home.querySelector("#homeGrid .empty")||{}).textContent||null};
+            // 2) صفحة المنتج
+            const href=out.home.first && out.home.first.href;
+            if(href){
+              const d=await open("store/product.html", "?"+href.split("?")[1]);
+              out.product={title:(d.querySelector(".pd-title")||{}).textContent,
+                price:(d.querySelector(".pd-price")||{}).textContent,
+                thumbs:d.querySelectorAll(".thumbs img").length,
+                main_img:(d.querySelector("#pdMain")||{}).getAttribute?(d.querySelector("#pdMain").getAttribute("src")||"").slice(0,40):null,
+                specs:d.querySelectorAll(".spec-list li").length,
+                order_btn:(d.querySelector("#pdOrder")||{}).getAttribute?(d.querySelector("#pdOrder").getAttribute("href")||"").slice(0,40):null,
+                related:d.querySelectorAll("#relGrid .card").length,
+                qty_stepper:!!(d.querySelector("#pdMinus")&&d.querySelector("#pdPlus"))};
+            }
+            // 3) الدخول / التسجيل / لوحة المسوق (وجود العناصر)
+            const lg=await open("store/login.html");
+            out.login={tabs:[...lg.querySelectorAll(".tabs2 button")].map(b=>b.textContent.trim()),
+              reset_form:!!lg.querySelector("#formReset"), mail:!!lg.querySelector("#inMail")};
+            const rg=await open("store/register.html");
+            out.register={fields:[...rg.querySelectorAll("#regForm input")].map(i=>i.id).filter(Boolean),
+              btn:!!rg.querySelector("#regBtn")};
+            const mk=await open("store/marketer.html","").catch(()=>null);
+            out.marketer={tabs:mk?[...mk.querySelectorAll("#dashTabs .tab")].map(b=>b.textContent.trim()):null,
+              side:mk?!!mk.querySelector(".dash-side"):null};
+            fs.writeFileSync("data/_render_check.json",JSON.stringify(out,null,1));
+            console.log(JSON.stringify(out,null,1).slice(0,2200));
+            process.exit(0);
+          })().catch(e=>{console.error("FAIL",e);fs.writeFileSync("data/_render_check.json",JSON.stringify({error:String(e)}));process.exit(0);});
+          JS
+          node /tmp/check.js
 
       - name: حفظ
         if: always()

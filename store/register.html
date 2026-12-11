@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#131921" />
+<meta name="description" content="افتح حساب مسوّق في Daily Store — رابط إحالة خاص بيك، عمولة على كل طلب، ولوحة متابعة." />
+<title>تسجيل مسوّق جديد | Daily Store — ديلي ستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20261212b" />
+<link rel="stylesheet" href="assets/store.css?v=20261212b" />
+</head>
+<body data-page="register">
+<div class="topbar">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — التسجيل مجاني ومفيش رسوم على المسوّق</div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html" aria-label="Daily Store — الرئيسية">
+      <span class="logo-mark">DS</span>
+      <span><span class="logo-name">Daily <span>Store</span></span><br /><span class="logo-sub">ديلي ستور — منتجات بيتها</span></span>
+    </a>
+    <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
+      <input name="q" type="search" placeholder="دوّر على منتج…" aria-label="بحث في المنتجات" />
+      <button class="btn btn-cta" type="submit">بحث</button>
+    </form>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+  <nav class="mainnav" aria-label="أقسام الموقع"><div class="mainnav-in" id="mainNav"></div></nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="auth-wrap" style="padding-top:1.4rem">
+      <div class="auth-card" style="max-width:560px">
+        <h2>افتح حساب مسوّق</h2>
+        <p class="auth-sub">سجّل مرة واحدة، وخد رابط إحالة خاص بيك — كل طلب يجي منه بيتسجل باسمك بعمولته.</p>
+
+        <div class="benefits" style="grid-template-columns:1fr 1fr; margin:0 0 1rem">
+          <div class="benefit"><span style="font-size:1.2rem">🔗</span><div><b>رابط إحالة</b><span>خاص بيك انت بس</span></div></div>
+          <div class="benefit"><span style="font-size:1.2rem">💰</span><div><b>عمولة على كل طلب</b><span>بتتحسب أول ما يتسلّم</span></div></div>
+          <div class="benefit"><span style="font-size:1.2rem">📊</span><div><b>لوحة متابعة</b><span>الطلبات والأرقام لحظة بلحظة</span></div></div>
+          <div class="benefit"><span style="font-size:1.2rem">🎁</span><div><b>بدون رسوم</b><span>التسجيل مجاني تمامًا</span></div></div>
+        </div>
+
+        <form id="regForm" novalidate>
+          <label>الاسم بالكامل<input id="regName" type="text" autocomplete="name" placeholder="محمد أحمد علي" required /></label>
+          <label>الإيميل<input id="regMail" type="email" autocomplete="email" placeholder="name@mail.com" dir="ltr" style="text-align:left" required /></label>
+          <label>رقم الموبايل<input id="regPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+          <label>كلمة السر<input id="regPass" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل" required /></label>
+          <label>تأكيد كلمة السر<input id="regPass2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
+          <div class="err-line" id="regErr"></div>
+          <button class="btn btn-cta" id="regBtn" type="submit">افتح الحساب</button>
+        </form>
+
+        <p class="hint" style="margin:1rem 0 0; text-align:center">عندك حساب بالفعل؟ <a href="login.html">ادخل من هنا</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+
+<script src="assets/sb.js"></script>
+<script src="assets/store.js"></script>
+</body>
+</html>

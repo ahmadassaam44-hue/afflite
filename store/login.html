@@ -35,17 +35,19 @@
 <main>
   <div class="auth-wrap">
     <div class="auth-card">
-      <h2>حساب المسوّق</h2>
-      <p class="auth-sub">ادخل على لوحتك، أو افتح حساب مسوّق جديد في دقيقة.</p>
+      <h2>تسجيل الدخول</h2>
+      <p class="auth-sub">ادخل على لوحتك كمسوّق، أو افتح حساب جديد، أو استرجع كلمة السر.</p>
 
       <div class="tabs2">
         <button type="button" data-m="in" class="active">دخول</button>
         <button type="button" data-m="signup">حساب جديد</button>
+        <button type="button" data-m="reset">نسيت كلمة السر</button>
       </div>
 
       <form id="formIn">
         <label>الإيميل<input id="inMail" type="email" autocomplete="email" placeholder="name@mail.com" required /></label>
         <label>كلمة السر<input id="inPass" type="password" autocomplete="current-password" placeholder="••••••" required /></label>
+        <label class="remember" style="display:flex; gap:.4rem; align-items:center; font-size:.85rem; font-weight:700"><input type="checkbox" checked /> تذكرني في هذا الجهاز</label>
         <div class="err-line" id="inErr"></div>
         <button class="btn btn-cta" id="inBtn" type="submit">دخول</button>
       </form>
@@ -59,7 +61,15 @@
         <button class="btn btn-cta" id="upBtn" type="submit">إنشاء الحساب</button>
       </form>
 
-      <p class="hint" style="margin:1rem 0 0; text-align:center">مش عارف تدخل؟ كلّمنا من <a href="index.html">الصفحة الرئيسية</a> وهنساعدك.</p>
+      <form id="formReset" hidden>
+        <p class="auth-sub" style="margin:0 0 .6rem">اكتب إيميلك وهنبعتلك لينك تغيّر بيه كلمة السر.</p>
+        <label>الإيميل<input id="resetMail" type="email" autocomplete="email" placeholder="name@mail.com" required /></label>
+        <div class="err-line" id="resetMsg"></div>
+        <button class="btn btn-cta" id="resetBtn" type="submit">ابعت لينك الاستعادة</button>
+      </form>
+
+      <p class="hint" style="margin:1rem 0 0; text-align:center">مش عارف تدخل؟ جرّب «نسيت كلمة السر» فوق، أو كلّمنا من <a href="index.html">الصفحة الرئيسية</a>.</p>
+      <p class="hint" style="margin:.5rem 0 0; text-align:center">أول مرة معانا؟ <a href="register.html">افتح حساب مسوّق جديد</a></p>
     </div>
   </div>
 </main>
