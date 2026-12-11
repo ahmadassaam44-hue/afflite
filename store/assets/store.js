@@ -209,7 +209,8 @@
             '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
             'منتجات بيتية وإلكترونيات ومستلزمات بأسعار معلنة ومخزون متحدّث لحظة بلحظة — وطلب في دقيقة.</p></div>' +
           '<div><h4>الموقع</h4>' +
-            NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') + '</div>' +
+            NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') +
+            '<a href="cart.html">سلة التسوق</a><a href="wishlist.html">المفضلة</a></div>' +
           '<div><h4>للمسوّقين</h4>' +
             '<a href="affiliate.html">برنامج المسوّقين</a>' +
             '<a href="register.html">حساب مسوّق جديد</a>' +
