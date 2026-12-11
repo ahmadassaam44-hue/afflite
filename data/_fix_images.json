@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-11T11:25:43Z",
+ "products": 10,
+ "fixed": 0,
+ "dropped": 11,
+ "errors": [
+  [
+   "safqa#69615044356433dea16f0bd8",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "HTTP Error 404: Not Found"
+  ],
+  [
+   "safqa#686e52293d57f3e4089f9d3b",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "'ascii' codec can't encode characters in position 60-73: ord"
+  ],
+  [
+   "safqa#6626f1ec0e468fed78c7015d",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "'ascii' codec can't encode characters in position 60-83: ord"
+  ],
+  [
+   "safqa#692ab9b6635aba1b6b8f8ecc",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "HTTP Error 404: Not Found"
+  ],
+  [
+   "safqa#68025b6331443c76196ee953",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "'ascii' codec can't encode characters in position 61-86: ord"
+  ],
+  [
+   "safqa#686920103d57f3e408816035",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "'ascii' codec can't encode characters in position 61-68: ord"
+  ],
+  [
+   "safqa#6824674fcbb435de1235deaf",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "'ascii' codec can't encode characters in position 61-82: ord"
+  ],
+  [
+   "safqa#68692b0b3d57f3e408866515",
+   "https://safka.fra1.cdn.digitaloceanspaces.com/media/products",
+   "'ascii' codec can't encode characters in position 61-83: ord"
+  ]
+ ],
+ "left": [
+  {
+   "c": 0
+  }
+ ]
+}
