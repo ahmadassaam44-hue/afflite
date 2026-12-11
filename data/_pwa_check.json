@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:29:14.053Z",
+ "at": "2026-12-11T22:32:47.431Z",
  "base": "https://egytvpro.ct.ws/",
  "title": "Daily Store — ديلي ستور | منتجات بأسعار معلنة",
  "beforeinstallprompt": 1,
@@ -63,6 +63,16 @@
    "len": 11909,
    "head": "<!DOCTYPE html> <html lang=\"en\"> <head> "
   }
+ },
+ "click": {
+  "sheet_opened": false
+ },
+ "store_path": {
+  "bip": 1,
+  "installability": {
+   "installabilityErrors": []
+  },
+  "manifest": "https://egytvpro.ct.ws/store/manifest.css"
  },
  "logs": []
 }
