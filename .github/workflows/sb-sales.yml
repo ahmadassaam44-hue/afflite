@@ -59,8 +59,7 @@ jobs:
               raw=r.get('data'); cands=lists_in(raw)
               probe.append({'name':r.get('name'),'bytes':r.get('n'),
                             'type':type(raw).__name__,
-                            'lists':[{'key':k,'n':len(v),'orders':is_orders(v)} for k,v in cands][:6],
-                            'dict_keys':(list(raw.keys())[:12] if isinstance(raw,dict) else None)})
+                            'lists':[{'key':k,'n':len(v),'orders':is_orders(v)} for k,v in cands][:6]})
               for k,v in cands:
                   if is_orders(v) and len(v)>len(best):
                       best=v; best_name='%s/%s'%(r.get('name'),k)

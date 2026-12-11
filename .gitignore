@@ -90,3 +90,6 @@ data/visual_cezma.idx
 data/visual_cezma.bin.part-*
 data/visual_cezma.idx.part-*
 data/zz_cezma_index/
+
+# ملفات تشخيص مؤقتة (ممكن تحتوي بيانات)
+data/_sales_probe.json
