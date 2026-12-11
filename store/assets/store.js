@@ -269,7 +269,7 @@
         '<span class="card-cat">' + esc(p.cat || 'منتج') + '</span>' +
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
         stockTxt +
-        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + ' <small>جنيه</small></span>' +
+        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
           (p.price_text ? '<span class="hint" style="font-size:.78rem">' + esc(p.price_text) + '</span>' : '') + '</div>' +
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + orderHref + '">اطلب الآن</a>' +
@@ -326,7 +326,7 @@
               (stock > 0 ? 'متوفر في المخزن · اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
             (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
             '<div class="buy-box">' +
-              '<div class="pd-price">' + window.SB.money(p.price) + ' <small style="font-size:.85rem;color:var(--muted)">جنيه</small></div>' +
+              '<div class="pd-price">' + window.SB.money(p.price) + '</div>' +
               (p.price_text ? '<div class="hint">السعر المسجّل عند المتجر: ' + esc(p.price_text) + '</div>' : '') +
               '<div class="pd-meta" style="margin:.4rem 0">✅ دفع عند الاستلام · 🚚 شحن لكل المحافظات · 🔄 استبدال لو المنتج وصلك بايظ</div>' +
               '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
