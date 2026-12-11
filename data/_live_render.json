@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:24:43.606Z",
+ "at": "2026-12-11T17:28:01.226Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -225,47 +225,24 @@
   "title": "اطلب منتج"
  },
  "pwa_files": {
+  "cookie": "",
   "manifest.webmanifest": {
    "status": 200,
    "ctype": "text/html",
    "bytes": 861,
-   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
-  },
-  "store/manifest.webmanifest": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 867,
-   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+   "parse": "fail"
   },
   "sw.js": {
    "status": 200,
    "ctype": "text/html",
    "bytes": 846,
-   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
-  },
-  "store/sw.js": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 852,
-   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+   "is_js": false
   },
   "assets/icons/icon-192.png": {
    "status": 200,
    "ctype": "image/png",
    "bytes": 5467,
-   "head": "�PNG \u001a \u0000\u0000\u0000 IHDR\u0000\u0000\u0000�\u0000\u0000\u0000�\b\u0006\u0000\u0000\u0000R�l\u0007\u0000\u0000\u0000 pHYs\u0000\u0000\u000e�\u0000\u0000\u000e�\u0001�+\u000e\u001b\u0000\u0000\u0015 IDATx��{ld�]ǿ"
-  },
-  "store/assets/icons/icon-192.png": {
-   "status": 200,
-   "ctype": "image/png",
-   "bytes": 5467,
-   "head": "�PNG \u001a \u0000\u0000\u0000 IHDR\u0000\u0000\u0000�\u0000\u0000\u0000�\b\u0006\u0000\u0000\u0000R�l\u0007\u0000\u0000\u0000 pHYs\u0000\u0000\u000e�\u0000\u0000\u000e�\u0001�+\u000e\u001b\u0000\u0000\u0015 IDATx��{ld�]ǿ"
-  },
-  "store/index.html": {
-   "status": 200,
-   "ctype": "text/html",
-   "bytes": 857,
-   "head": "<html><body><script type=\"text/javascript\" src=\"/aes.js\" ></script><sc"
+   "png": true
   }
  }
 }
