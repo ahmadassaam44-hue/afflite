@@ -61,6 +61,20 @@ const BASE = 'https://egytvpro.ct.ws/';
     out.appManifest = { url: m.url, errors: m.errors, hasParsed: !!m.parsed };
   } catch (e) { out.appManifest = 'err:' + String(e.message).slice(0, 120); }
 
+  /* probes: أي امتدادات بتعدّي حماية الاستضافة بدون كوكي (زي ما كروم بيجيب المانيفست) */
+  const probes = ['manifest.webmanifest', 'manifest.json', 'assets/theme.css', 'sw.js',
+                  'assets/icons/icon-192.png', 'robots.txt'];
+  out.probes = {};
+  for (const pth of probes) {
+    try {
+      const r = await fetch(BASE + pth, {
+        headers: { 'Accept': 'application/manifest+json,application/json,*/*', 'Sec-Fetch-Dest': 'manifest', 'User-Agent': 'Mozilla/5.0 Chrome/125' }
+      });
+      const t = await r.text();
+      out.probes[pth] = { status: r.status, ctype: r.headers.get('content-type'), len: t.length, head: t.slice(0, 45).replace(/\s+/g, ' ') };
+    } catch (e) { out.probes[pth] = 'err:' + String(e).slice(0, 60); }
+  }
+
   out.logs = logs.slice(0, 8);
   fs.writeFileSync('data/_pwa_check.json', JSON.stringify(out, null, 1));
   console.log(JSON.stringify(out, null, 1).slice(0, 4000));
