@@ -73,6 +73,7 @@ class CookieLoader extends ResourceLoader {
     empty: (d.querySelector('#homeSections .empty') || {}).textContent || null,
     nav: [...d.querySelectorAll('#mainNav a')].map((a) => a.textContent.trim()),
     hero: (d.querySelector('#heroCount') || {}).textContent,
+    shop_icons: d.querySelectorAll('.shop-bar .ic-btn').length,
     firstHref: (d.querySelector('#homeSections a.card-img') || {}).getAttribute
       ? d.querySelector('#homeSections a.card-img').getAttribute('href') : null
   };
@@ -98,7 +99,10 @@ class CookieLoader extends ResourceLoader {
         has_review_form: !!dd.querySelector('#revForm'),
         bundle_items: dd.querySelectorAll('.bundle-item').length,
         info_cards: dd.querySelectorAll('.pd-ic').length,
-        buy: !!dd.querySelector('#pdOrder')
+        buy: !!dd.querySelector('#pdOrder'),
+        add_to_cart: !!dd.querySelector('#pdCart'),
+        wish_btn: !!dd.querySelector('#pdWish'),
+        supplier_price_removed: !/السعر المسجّل عند المورد/.test(pg.text)
       };
       dom3.window.close();
     }
@@ -210,6 +214,9 @@ class CookieLoader extends ResourceLoader {
       name: (dd.querySelector('#oProdNameInput') || {}).value,
       price: (dd.querySelector('#oMarketPrice') || {}).value,
       image_field: !!dd.querySelector('#oImgUrl'),
+      markup_field: !!dd.querySelector('#oMarkup'),
+      no_price_hint: !/مش لازم تعرف السعر/.test(pg.text),
+      no_form_note: !/بالضغط على «تأكيد الطلب» بيتم/.test(pg.text),
       note_field: !!dd.querySelector('#oFindNote'),
       govs: dd.querySelectorAll('#oGov option').length,
       crumb: (dd.querySelector('.crumb') || {}).textContent,
