@@ -1,0 +1,112 @@
+{
+ "at": "2026-12-11T02:56:51Z",
+ "moved_to_old": 55,
+ "old_files": [
+  "assets",
+  "account.html",
+  "admin-shipping.html",
+  "affiliate-register.html",
+  "cart.html",
+  "category-elec.html",
+  "category-health.html",
+  "category-home.html",
+  "category-tools.html",
+  "commissions.html",
+  "dashboard-admin.html",
+  "dashboard-marketer.html",
+  "digital.html",
+  "go.html",
+  "imgorder.html",
+  "index.html",
+  "landing.html",
+  "login.html",
+  "manual-products.html",
+  "notifications.html",
+  "order.html",
+  "orders.html",
+  "pages.html",
+  "pay.html",
+  "product-1.html",
+  "product-10.html",
+  "product-11.html",
+  "product-12.html",
+  "product-13.html",
+  "product-14.html",
+  "product-15.html",
+  "product-16.html",
+  "product-17.html",
+  "product-2.html",
+  "product-3.html",
+  "product-4.html",
+  "product-5.html",
+  "product-6.html",
+  "product-7.html",
+  "product-8.html",
+  "product-9.html",
+  "quick-order.html",
+  "register.html",
+  "roles.html",
+  "search.html",
+  "sections.html",
+  "services.html",
+  "shipping.html",
+  "shop.html",
+  "social.html",
+  "store.html",
+  "storefront.html",
+  "support.html",
+  "tracking.html",
+  "wallet.html"
+ ],
+ "failed_move": [],
+ "kept": [
+  "store"
+ ],
+ "uploaded_root": 11,
+ "files_root": [
+  "index.html",
+  "login.html",
+  "marketer.html",
+  "order.html",
+  "products.html",
+  "services.html",
+  "assets/demo.js",
+  "assets/sb.js",
+  "assets/store.css",
+  "assets/store.js",
+  "assets/style.css"
+ ],
+ "upload_failed": [],
+ "checks": {
+  "index.html": {
+   "local": 5406,
+   "remote": 5406
+  },
+  "products.html": {
+   "local": 2702,
+   "remote": 2702
+  },
+  "assets/sb.js": {
+   "local": 19213,
+   "remote": 19213
+  },
+  "assets/store.js": {
+   "local": 27890,
+   "remote": 27890
+  }
+ },
+ "old_site_listing": [
+  ".",
+  "..",
+  "account.html",
+  "admin-shipping.html",
+  "affiliate-register.html",
+  "assets",
+  "cart.html",
+  "category-elec.html",
+  "category-health.html",
+  "category-home.html",
+  "category-tools.html",
+  "commissions.html"
+ ]
+}
