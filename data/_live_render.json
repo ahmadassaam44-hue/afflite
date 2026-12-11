@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:26:22.527Z",
+ "at": "2026-12-11T14:38:53.447Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -28,5 +28,13 @@
  "scripts_loaded": [
   "assets/sb.js",
   "assets/store.js"
- ]
+ ],
+ "/category.html": {
+  "tiles": 0,
+  "cards": 0
+ },
+ "/category.html?c=home": {
+  "tiles": 0,
+  "cards": 0
+ }
 }
