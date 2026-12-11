@@ -40,24 +40,38 @@ jobs:
                       print('%-14s OK %d rows' % (label,len(rows))); return rows
               except urllib.error.HTTPError as e:
                   print('%-14s FAIL %s' % (label,e.read().decode()[:300])); return None
-          print('docs:', [r.get('name') for r in (q("select name, length(data::text) as n from public.app_docs order by name;",'docs') or [])])
-          got=q("select name, data from public.app_docs where name ilike '%order%';",'orders_doc')
-          raw=None
-          for r in (got or []):
-              print('doc', r.get('name'), 'type', type(r.get('data')).__name__)
-              raw=r.get('data'); break
-          rows=[]
-          if isinstance(raw,dict):
-              for k in ('orders','items','list','data','rows'):
-                  if isinstance(raw.get(k),list): rows=raw[k]; print('list key:',k); break
-              if not rows:
+          docs=q("select name, length(data::text) as n, data from public.app_docs order by name;",'docs') or []
+          probe=[]; best=[]; best_name=None
+          def lists_in(raw):
+              outs=[]
+              if isinstance(raw,list): outs.append(('$',raw))
+              elif isinstance(raw,dict):
                   for k,v in raw.items():
-                      if isinstance(v,list): rows=v; print('list key:',k); break
-          elif isinstance(raw,list):
-              rows=raw
-          print('orders:',len(rows))
+                      if isinstance(v,list): outs.append((k,v))
+              return outs
+          def is_orders(lst):
+              if not lst or not isinstance(lst[0],dict): return False
+              keys=set()
+              for it in lst[:50]:
+                  if isinstance(it,dict): keys|=set(it.keys())
+              return bool({'pname','plat','order_no'} & keys)
+          for r in docs:
+              raw=r.get('data'); cands=lists_in(raw)
+              probe.append({'name':r.get('name'),'bytes':r.get('n'),
+                            'type':type(raw).__name__,
+                            'lists':[{'key':k,'n':len(v),'orders':is_orders(v)} for k,v in cands][:6],
+                            'dict_keys':(list(raw.keys())[:12] if isinstance(raw,dict) else None)})
+              for k,v in cands:
+                  if is_orders(v) and len(v)>len(best):
+                      best=v; best_name='%s/%s'%(r.get('name'),k)
+          print(json.dumps(probe,ensure_ascii=False)[:3000])
+          json.dump({'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'docs':probe,
+                     'picked':best_name,'picked_n':len(best)},
+                    open('data/_sales_probe.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          rows=best
+          print('picked:',best_name,'orders:',len(rows))
           if not rows:
-              raise SystemExit('مفيش طلبات اتقرأت')
+              raise SystemExit('مفيش قائمة طلبات واضحة في app_docs')
 
           DELIVERED={'delivered','done','completed','delivered_paid'}
           DEAD={'cancelled','canceled','returned','refunded'}
@@ -120,7 +134,7 @@ jobs:
         if: always()
         run: |
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/_sales_by_product.json || true
+          git add data/_sales_by_product.json data/_sales_probe.json || true
           git diff --cached --quiet && exit 0
           git commit -m "تجميع الأكثر مبيعًا لكل منصة [skip ci]"
           for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
