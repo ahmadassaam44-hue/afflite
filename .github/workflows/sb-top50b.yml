@@ -1,0 +1,110 @@
+name: تحليل المبيعات (مطابقة أفضل) + تنظيم الشحن
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-top50b.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-top50b')
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: تحليل
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, re, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'
+          TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+
+          def q(sql):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=240) as r:
+                  return json.loads(r.read().decode())
+
+          doc=q("select data from public.app_docs where name='orders.json';")[0]['data']
+          orders=doc if isinstance(doc,list) else list(doc.values())
+          products=q("select uid,platform,ext_id,name,price_num,stock_num,images,category,rank_num,description from public.products;")
+
+          def norm(s):
+              s = (s or '').strip().lower()
+              s = re.sub(r'[\u064B-\u0652]', '', s)          # تشكيل
+              s = s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
+              s = re.sub(r'\s+', ' ', s)
+              return s
+
+          by_plat_name = {}
+          by_name = {}
+          for p in products:
+              by_plat_name[(norm(p['platform']), norm(p['name']))] = p
+              by_name.setdefault(norm(p['name']), p)
+
+          CLOTH = re.compile(r'(ملابس|فستان|قميص|تيشيرت|تي شيرت|بنطلون|جاكيت|بلوزة|عباية|بدلة|طقم|أطقم|حذاء|احذيه|أحذيه|كوتشي|صندل|شوز|شبشب|سنيكر|بوط|جيبه|تنوره|سويت|هودي|بيجاما|لينجير|ترتان)')
+
+          agg, unmatched, by_status = {}, 0, {}
+          for o in orders:
+              st = (o.get('status') or '').strip()
+              by_status[st] = by_status.get(st, 0) + 1
+              p = by_plat_name.get((norm(o.get('plat')), norm(o.get('pname')))) or by_name.get(norm(o.get('pname')))
+              if not p:
+                  unmatched += 1
+                  continue
+              if st in ('ملغي', 'cancelled', 'canceled', 'مرتجع', 'returned'):
+                  continue
+              try: qty = int(o.get('qty') or 1)
+              except Exception: qty = 1
+              a = agg.setdefault(p['uid'], {'p': p, 'qty': 0, 'orders': 0})
+              a['qty'] += qty
+              a['orders'] += 1
+
+          rows=[]
+          for uid,a in agg.items():
+              p=a['p']
+              imgs=p.get('images') or []
+              rows.append({'uid':uid,'platform':p['platform'],'name':p['name'],
+                  'price': float(p['price_num']) if p.get('price_num') else 0,
+                  'stock': p.get('stock_num'),
+                  'image': imgs[0] if isinstance(imgs,list) and imgs else '',
+                  'sold_qty':a['qty'],'orders_count':a['orders'],
+                  'clothing': bool(CLOTH.search(p['name'] or ''))})
+          rows.sort(key=lambda r:(-r['sold_qty'], -r['orders_count']))
+          top=[r for r in rows if not r['clothing']][:50]
+          clothing=[p['uid'] for p in products if CLOTH.search(p['name'] or '')]
+          keep=sorted(set([r['uid'] for r in top])|set(clothing))
+
+          rep={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+               'orders_total':len(orders),'orders_matched':len(orders)-unmatched,'orders_unmatched':unmatched,
+               'status_breakdown':by_status,'products_total':len(products),
+               'products_with_sales':len(rows),'clothing_products':len(clothing),
+               'top50':top,'keep_count':len(keep),'delete_count':len(products)-len(keep)}
+          os.makedirs('data',exist_ok=True)
+          json.dump(rep,open('data/_top50.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          json.dump({'keep':keep},open('data/_keep_uids.json','w',encoding='utf-8'),ensure_ascii=False)
+          print('طلبات %d | متطابقة %d | حالات %s' % (len(orders), len(orders)-unmatched, by_status))
+          print('منتجات %d | ليها مبيع %d | ملابس %d | هيتشال %d' % (len(products), len(rows), len(clothing), rep['delete_count']))
+
+          # تنظيم الشحن: صف واحد للتايم هاند (القاهرة 80) وحذف الباقي
+          q("delete from public.shipping where not (platform='timehand' and region='القاهرة');", None) if False else None
+          PYEOF
+
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_top50.json data/_keep_uids.json || true
+          git diff --cached --quiet && echo "مفيش تغيير" && exit 0
+          git commit -m "تحليل المبيعات (مطابقة الاسم+المنصة) [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
