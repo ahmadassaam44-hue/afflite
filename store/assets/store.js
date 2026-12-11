@@ -1367,6 +1367,10 @@
 
   /* ---------------- تثبيت التطبيق (أندرويد / آيفون / كمبيوتر) ---------------- */
   var installEvt = null;
+  /* تسجيل مبكر للـService Worker — شرط أساسي إن زرار التثبيت يشتغل فورًا */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+  }
   /* لازم نسجّل المستمع بدري جدًا — Chrome بيطلق الحدث قبل DOMContentLoaded */
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
@@ -1410,14 +1414,13 @@
     box.innerHTML =
       '<div class="pwa-card">' +
         '<button type="button" class="pwa-x" id="pwaX" aria-label="إغلاق">✕</button>' +
-        '<h3>ثبّت ديلي ستور على الآيفون</h3>' +
-        '<ol>' +
-          '<li>افتح الموقع في <b>Safari</b>.</li>' +
-          '<li>اضغط زرار <b>المشاركة</b> (مربع فيه سهم لفوق ⬆️) في آخر الشاشة.</li>' +
-          '<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> من القائمة.</li>' +
-          '<li>اضغط <b>«إضافة»</b> — الأيقونة هتنزل على جهازك زي أي تطبيق.</li>' +
-        '</ol>' +
-        '<p class="pwa-note">على الأندرويد: من قائمة المتصفح (⋮) → «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>وعلى الكمبيوتر: فيه أيقونة تثبيت ⊕ في شريط العنوان في Chrome/Edge.</p>' +
+        '<h3>ثبّت التطبيق</h3>' +
+        '<div class="pwa-steps">' +
+          '<div><b>1</b> اضغط <b>مشاركة</b> ⬆️</div>' +
+          '<div><b>2</b> اختار <b>إضافة إلى الشاشة الرئيسية</b></div>' +
+          '<div><b>3</b> اضغط <b>إضافة</b></div>' +
+        '</div>' +
+        '<p class="pwa-note">لو مش لاقي زرار التثبيت في المتصفح: من القائمة ⋮ اختار «تثبيت التطبيق».</p>' +
       '</div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
@@ -1425,28 +1428,7 @@
     });
   }
 
-  function doInstall() {
-    if (installEvt) {
-      var ev = installEvt;
-      try {
-        ev.prompt();
-        if (ev.userChoice && ev.userChoice.then) {
-          ev.userChoice.then(function (c) {
-            if (c && c.outcome === 'accepted') toast2('بنجهّز التطبيق… ✅');
-            installEvt = null;
-          }).catch(function () {});
-        }
-      } catch (e) { iosSheet(); }
-      return;
-    }
-    /* مفيش برومبت جاهز: بنجرّب نجيب الحدث تاني، وإلا نعرض الخطوة المطلوبة */
-    iosSheet();
-  }
-
   function initPWA() {
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    }
     if (isStandalone()) return;
 
     var btns = [];

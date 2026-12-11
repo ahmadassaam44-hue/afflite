@@ -583,3 +583,9 @@ main > .wrap:last-child{padding-bottom:2.2rem}
   font-size:.9rem; background:#fff; color:#20263f;
 }
 .ask-grid input:focus,.ask-grid select:focus{outline:none; border-color:#8b7bff}
+
+/* ورقة تثبيت مختصرة */
+.pwa-steps{display:grid; gap:.5rem; margin:.2rem 0 .6rem}
+.pwa-steps div{display:flex; align-items:center; gap:.55rem; font-size:.92rem; color:#33384f; font-weight:700}
+.pwa-steps b:first-child{width:26px; height:26px; border-radius:50%; background:#efeaff; color:#5b4bff;
+  display:grid; place-items:center; font-size:.85rem; flex:0 0 auto}
