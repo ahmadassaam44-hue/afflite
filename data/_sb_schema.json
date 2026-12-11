@@ -1,0 +1,861 @@
+{
+ "at": "2026-12-11T00:25:45Z",
+ "tables": [
+  {
+   "table_name": "app_docs",
+   "columns": 3
+  },
+  {
+   "table_name": "homepage_slides",
+   "columns": 6
+  },
+  {
+   "table_name": "orders",
+   "columns": 6
+  },
+  {
+   "table_name": "platforms",
+   "columns": 2
+  },
+  {
+   "table_name": "product_views",
+   "columns": 3
+  },
+  {
+   "table_name": "products",
+   "columns": 23
+  },
+  {
+   "table_name": "profiles",
+   "columns": 4
+  },
+  {
+   "table_name": "reviews",
+   "columns": 6
+  },
+  {
+   "table_name": "shipping",
+   "columns": 6
+  },
+  {
+   "table_name": "site_news",
+   "columns": 3
+  },
+  {
+   "table_name": "site_stats",
+   "columns": 7
+  },
+  {
+   "table_name": "site_users",
+   "columns": 4
+  },
+  {
+   "table_name": "tickets",
+   "columns": 4
+  }
+ ],
+ "columns": [
+  {
+   "table_name": "app_docs",
+   "column_name": "name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "app_docs",
+   "column_name": "data",
+   "data_type": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'null'::jsonb"
+  },
+  {
+   "table_name": "app_docs",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "id",
+   "data_type": "bigint",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "image",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "link",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "title",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "active",
+   "data_type": "boolean",
+   "is_nullable": "YES",
+   "column_default": "true"
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "sort",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "orders",
+   "column_name": "id",
+   "data_type": "bigint",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "orders",
+   "column_name": "user_email",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "orders",
+   "column_name": "platform",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "orders",
+   "column_name": "product_id",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "orders",
+   "column_name": "status",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "'قيد التأكيد'::text"
+  },
+  {
+   "table_name": "orders",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "platforms",
+   "column_name": "key",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "platforms",
+   "column_name": "name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "product_views",
+   "column_name": "uid",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "product_views",
+   "column_name": "views",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "1"
+  },
+  {
+   "table_name": "product_views",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "products",
+   "column_name": "uid",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "products",
+   "column_name": "platform",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "products",
+   "column_name": "ext_id",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "products",
+   "column_name": "name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "products",
+   "column_name": "sku",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "price_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "products",
+   "column_name": "price_text",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "commission_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "products",
+   "column_name": "stock_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "products",
+   "column_name": "images",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "products",
+   "column_name": "videos",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "products",
+   "column_name": "files",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "products",
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "seller",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "sizes",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "products",
+   "column_name": "colors",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "products",
+   "column_name": "source_url",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "extra",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": "'{}'::jsonb"
+  },
+  {
+   "table_name": "products",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "products",
+   "column_name": "rank_num",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "products",
+   "column_name": "country",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "'مصر'::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "category",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "has_images",
+   "data_type": "boolean",
+   "is_nullable": "YES",
+   "column_default": "true"
+  },
+  {
+   "table_name": "profiles",
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "column_name": "email",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "column_name": "data",
+   "data_type": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'{}'::jsonb"
+  },
+  {
+   "table_name": "profiles",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "reviews",
+   "column_name": "id",
+   "data_type": "bigint",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "reviews",
+   "column_name": "product_uid",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "reviews",
+   "column_name": "user_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "reviews",
+   "column_name": "rating",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "reviews",
+   "column_name": "comment",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "reviews",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "shipping",
+   "column_name": "platform",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "shipping",
+   "column_name": "region",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "shipping",
+   "column_name": "fee",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "shipping",
+   "column_name": "currency",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "'جنيه'::text"
+  },
+  {
+   "table_name": "shipping",
+   "column_name": "notes",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "shipping",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "site_news",
+   "column_name": "id",
+   "data_type": "bigint",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "site_news",
+   "column_name": "text",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "site_news",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "id",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "total_products",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "total_images",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "total_videos",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "total_files",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": "0"
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "site_stats",
+   "column_name": "platforms_json",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "site_users",
+   "column_name": "email",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "site_users",
+   "column_name": "name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "site_users",
+   "column_name": "pass_hash",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "site_users",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "tickets",
+   "column_name": "id",
+   "data_type": "bigint",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "tickets",
+   "column_name": "user_email",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "tickets",
+   "column_name": "msg",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "tickets",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": "now()"
+  }
+ ],
+ "counts": [
+  {
+   "table_name": "shipping",
+   "approx_rows": 114
+  },
+  {
+   "table_name": "profiles",
+   "approx_rows": 32
+  },
+  {
+   "table_name": "app_docs",
+   "approx_rows": 11
+  },
+  {
+   "table_name": "orders",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "tickets",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "platforms",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "reviews",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "product_views",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "homepage_slides",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "site_news",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "site_stats",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "products",
+   "approx_rows": 0
+  },
+  {
+   "table_name": "site_users",
+   "approx_rows": 0
+  }
+ ],
+ "policies": [
+  {
+   "tablename": "homepage_slides",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "(active = true)"
+  },
+  {
+   "tablename": "platforms",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public update",
+   "cmd": "UPDATE",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public write",
+   "cmd": "INSERT",
+   "roles": "{public}",
+   "qual": null
+  },
+  {
+   "tablename": "products",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert",
+   "cmd": "INSERT",
+   "roles": "{public}",
+   "qual": null
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "shipping",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "site_news",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  },
+  {
+   "tablename": "site_stats",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true"
+  }
+ ],
+ "rls_enabled": [
+  {
+   "table_name": "app_docs",
+   "rls": true
+  },
+  {
+   "table_name": "homepage_slides",
+   "rls": true
+  },
+  {
+   "table_name": "orders",
+   "rls": true
+  },
+  {
+   "table_name": "platforms",
+   "rls": true
+  },
+  {
+   "table_name": "product_views",
+   "rls": true
+  },
+  {
+   "table_name": "products",
+   "rls": true
+  },
+  {
+   "table_name": "profiles",
+   "rls": true
+  },
+  {
+   "table_name": "reviews",
+   "rls": true
+  },
+  {
+   "table_name": "shipping",
+   "rls": true
+  },
+  {
+   "table_name": "site_news",
+   "rls": true
+  },
+  {
+   "table_name": "site_stats",
+   "rls": true
+  },
+  {
+   "table_name": "site_users",
+   "rls": true
+  },
+  {
+   "table_name": "tickets",
+   "rls": true
+  }
+ ],
+ "views": [],
+ "functions": [
+  {
+   "routine_name": "app_docs_touch"
+  },
+  {
+   "routine_name": "profiles_touch"
+  }
+ ],
+ "sample_product": [
+  {
+   "uid": "m5zoon#2950-AE",
+   "platform": "m5zoon",
+   "ext_id": "2950-AE",
+   "name": "حقيبة لويس فيتون الما لون ابيض*كافيه",
+   "sku": "SKU: GEN-17184985",
+   "price_num": "210.0",
+   "price_text": "210 درهم",
+   "commission_num": "100.0",
+   "stock_num": "0",
+   "images": [
+    "https://m5zoon.com/public/uploads/products/1749737270195555.webp"
+   ],
+   "videos": [],
+   "files": [
+    "#"
+   ],
+   "description": "حقيبة لويس فيتون الما لون ابيض*كافيه كود المنتج: #2950 SKU: GEN-17184985 110 درهم سعر التكلفة 210 درهم سعر بيع مقترح 100 درهم الربح اطلب الآن اضف الى العربة ملفات المنتج",
+   "seller": "",
+   "sizes": [],
+   "colors": [],
+   "source_url": "",
+   "extra": {
+    "cost": "110 درهم",
+    "market": "AE",
+    "profit": "100 درهم",
+    "ad_words": "",
+    "features": "",
+    "stock_id": "2267",
+    "suggested": "210 درهم",
+    "dimensions": "",
+    "quick_desc": "حقيبة لويس فيتون الما لون ابيض*كافيه كود المنتج: #2950 SKU: GEN-17184985 110 درهم سعر التكلفة 210 درهم سعر بيع مقترح 100 درهم الربح اطلب الآن اضف الى العربة ملفات المنتج",
+    "media_links": [
+     "#"
+    ],
+    "price_boxes": [
+     "110 درهم سعر التكلفة",
+     "110 درهم",
+     "210 درهم سعر بيع مقترح",
+     "210 درهم",
+     "100 درهم الربح",
+     "100 درهم"
+    ],
+    "description_html": "\n"
+   },
+   "updated_at": "2026-09-25 14:15:30.272572+00",
+   "rank_num": 450,
+   "country": "الإمارات",
+   "category": "شنط ومحافظ",
+   "has_images": true
+  }
+ ],
+ "sample_platform": [
+  {
+   "key": "safqa",
+   "name": "صفقة"
+  },
+  {
+   "key": "vendoor",
+   "name": "فين-دور"
+  },
+  {
+   "key": "timehand",
+   "name": "تايم هاند"
+  }
+ ]
+}
