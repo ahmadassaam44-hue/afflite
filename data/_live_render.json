@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:18:12.592Z",
+ "at": "2026-12-11T17:21:24.676Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -223,5 +223,19 @@
   "govs": 0,
   "crumb": "الرئيسية‹المنتجات‹اطلب منتج",
   "title": "اطلب منتج"
+ },
+ "pwa_files": {
+  "manifest_status": 200,
+  "manifest_ctype": "text/html",
+  "manifest_name": null,
+  "manifest_icons": 0,
+  "manifest_start": null,
+  "sw_status": 200,
+  "sw_ctype": "text/html",
+  "sw_bytes": 846,
+  "sw_has_fetch": false,
+  "icon_status": 200,
+  "icon_bytes": 5467,
+  "icon_png": true
  }
 }
