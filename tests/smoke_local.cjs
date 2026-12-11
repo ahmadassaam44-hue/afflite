@@ -43,8 +43,14 @@ function fakeFetch(url) {
     if (u.includes('/admin_product_requests')) return body([
       { id: 'r1', name: 'مروحة', status: 'قيد المراجعة', note: 'مطلوبة كتير', marketer_name: 'مسوق', created_at: new Date().toISOString() }
     ]);
+    if (u.includes('/bot_faq_all')) return body([{ id: 'f1', q: 'إمتى بقبض؟', a: 'بعد التسليم', keywords: 'قبض تحويل', sort: 100 }]);
+    if (u.includes('/admin_faq_list')) return body([{ id: 'f1', q: 'إمتى بقبض؟', a: 'بعد التسليم', keywords: 'قبض تحويل', sort: 100, active: true }]);
+    if (u.includes('/admin_save_faq')) return body({ id: 'f1' });
     if (u.includes('/my_calc')) return body({});
     return body(null);
+  }
+  if (u.includes('/rest/v1/marketers')) {
+    return body([{ email: 'me@test.dev', ref_code: 'AB12CD', name: 'مسوق تجريبي', status: 'approved', orders_count: 3, clicks_count: 10, pending_commission: 50, confirmed_commission: 120, paid_commission: 0 }]);
   }
   if (u.includes('/rest/v1/shipping_rates')) {
     return body([{ gov: 'القاهرة', price: 50, days: '1-2' }, { gov: 'الجيزة', price: 50, days: '1-2' }, { gov: 'الإسكندرية', price: 60, days: '2-3' }]);
@@ -224,6 +230,9 @@ async function open(file, query, wait, seed) {
     reason_inputs: adm2.d.querySelectorAll('.adm-reason').length,
     cats: adm2.d.querySelectorAll('#prCat option').length,
     requests: adm2.d.querySelectorAll('#admReqList .req-item').length,
+    faq_form: !!adm2.d.querySelector('#faqForm'),
+    faq_list: adm2.d.querySelectorAll('#faqList .req-item').length,
+    faq_tab: !!adm2.d.querySelector('.adm-tab[data-t="faq"]'),
     errs: adm2.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
   };
 
@@ -286,6 +295,53 @@ async function open(file, query, wait, seed) {
     pv_rows: mk.d.querySelectorAll('#prodViewBody .ov-row').length,
     pv_has_order: !!mk.d.querySelector('#prodViewBody [data-corder]'),
     errs: mk.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 4)
+  };
+
+  // المساعد الذكي + كود التتبع + اختيار المنتج + صفحات جوه اللوحة
+  await new Promise((r) => setTimeout(r, 600));
+  const aiPicks = mk.d.querySelectorAll('#aiPicks .mcat');
+  const aiChips = mk.d.querySelectorAll('#aiSugg .ai-chip');
+  const aiMsgs = mk.d.querySelectorAll('#aiChat .ai-msg');
+  const selOpts = mk.d.querySelectorAll('#ofProdSel option');
+  mk.d.querySelector('[data-go="catalog"]') && mk.d.querySelector('[data-go="catalog"]').click();
+  await new Promise((r) => setTimeout(r, 150));
+  const catalogueOn = !!((mk.d.querySelector('#pane-catalog') || {}).classList || { contains: () => false }).contains('on');
+  mk.d.querySelector('.ds-tab[data-tab="ai"]') && mk.d.querySelector('.ds-tab[data-tab="ai"]').click();
+  await new Promise((r) => setTimeout(r, 150));
+  const aiOn = !!((mk.d.querySelector('#pane-ai') || {}).classList || { contains: () => false }).contains('on');
+  out.marketer_ai = {
+    pane: !!mk.d.querySelector('#pane-ai'),
+    intro_msgs: aiMsgs.length,
+    chips: aiChips.length,
+    picks: aiPicks.length,
+    pick_reason: ((mk.d.querySelector('#aiPicks .ai-reason') || {}).textContent || '').slice(0, 40),
+    mic: !!mk.d.querySelector('#aiMic'),
+    voice_btn: !!mk.d.querySelector('#aiVoiceToggle'),
+    open_on_click: aiOn,
+    catalog_from_top: catalogueOn,
+    errs: mk.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 4)
+  };
+  out.marketer_track = {
+    box: !!mk.d.querySelector('#trackBox'),
+    code: ((mk.d.querySelector('#refCodeBig') || {}).textContent || ''),
+    short: ((mk.d.querySelector('#refShort') || {}).value || ''),
+    copy_btn: !!mk.d.querySelector('#copyShort'),
+    card_short: !!mk.d.querySelector('#catList [data-scopy]'),
+    short_is_short: /s\.html/.test(((mk.d.querySelector('#refShort') || {}).value || ''))
+  };
+  out.order_picker = {
+    options: selOpts.length,
+    has_search: !!mk.d.querySelector('#ofProdSearch'),
+    price_hidden: ((mk.d.querySelector('#ofPrice') || {}).type || ''),
+    no_price_label: !/سعر القطعة \(جنيه\)/.test(mk.d.body.innerHTML)
+  };
+
+  // صفحة اللينك القصير: بتخزّن كود التتبع
+  const shortPg = await open('store/s.html', '?p=' + Buffer.from('p#1').toString('base64url') + '&r=AB12CD&pr=345', 400);
+  out.short_page = {
+    ref_saved: (() => { try { return shortPg.d.defaultView.localStorage.getItem('ds_ref'); } catch (e) { return null; } })(),
+    has_box: !!shortPg.d.querySelector('.sl-box'),
+    code_path: /short_code=eq/.test(shortPg.d.documentElement.innerHTML)
   };
 
   // توحيد الرأس في كل الصفحات

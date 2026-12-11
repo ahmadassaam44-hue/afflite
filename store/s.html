@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#5b4bff" />
+<title>جاري التحويل… | Daily Store</title>
+<link rel="stylesheet" href="assets/style.css?v=20270101a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270101a" />
+<style>
+  body{display:grid;place-items:center;min-height:100vh;background:#f5f4fb;margin:0;font-family:'Tajawal','Cairo',system-ui,sans-serif}
+  .sl-box{background:#fff;border:1px solid #e8e6f5;border-radius:20px;padding:1.6rem 1.4rem;text-align:center;max-width:340px;box-shadow:0 18px 40px rgba(20,20,60,.08)}
+  .sl-mark{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin:0 auto .8rem;background:linear-gradient(135deg,#5b4bff,#8b5cf6);color:#fff;font-weight:900;font-family:'Cairo',sans-serif}
+  .sl-box b{display:block;font-size:1rem;color:#20263f;font-weight:900;margin-bottom:.3rem}
+  .sl-box small{display:block;color:#7b8199;font-weight:700;font-size:.85rem;line-height:1.9}
+  .sl-box a{display:inline-block;margin-top:.9rem;background:#5b4bff;color:#fff;text-decoration:none;border-radius:12px;padding:.6rem 1.1rem;font-weight:800;font-size:.88rem}
+</style>
+<link rel="manifest" href="manifest.css" />
+</head>
+<body>
+<div class="sl-box" id="slBox">
+  <span class="sl-mark">DS</span>
+  <b>ثانية واحدة…</b>
+  <small id="slMsg">بنحوّلك للمنتج</small>
+  <a id="slGo" href="index.html">افتح المتجر</a>
+</div>
+
+<script>
+/* ==========================================================
+   s.html — اللينك القصير للمسوّق
+   الشكل: s.html?c=<كود المنتج> & r=<كود التتبع> & pr=<سعر مثبّت>
+   بيحوّل لصفحة المنتج بنفس المسوّق والسعر المثبّت.
+   ========================================================== */
+(function () {
+  'use strict';
+  var API = 'https://hbhuxhphlpgwqynstytw.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhiaHV4aHBobHBnd3F5bnN0eXR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4OTA3NTAsImV4cCI6MjA5MjQ2Njc1MH0.THAVZoJvoZYAqDUFCk3JCuRXq2-gPa0gvtRbzrZHkqg';
+
+  function qs(k) {
+    var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  function b64d(v) {
+    try {
+      var s = String(v).replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      return decodeURIComponent(escape(atob(s)));
+    } catch (e) { return ''; }
+  }
+  function b64e(v) {
+    try {
+      return btoa(unescape(encodeURIComponent(String(v)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) { return ''; }
+  }
+  function go(href) {
+    try { location.replace(href); } catch (e) { location.href = href; }
+    var a = document.getElementById('slGo');
+    if (a) a.href = href;
+  }
+  function fail(msg) {
+    var b = document.getElementById('slMsg');
+    if (b) b.textContent = msg;
+  }
+
+  var code = qs('c') || qs('code');
+  var ref  = (qs('r') || qs('ref') || '').toUpperCase();
+  var pr   = Number(qs('pr') || qs('price')) || 0;
+  var raw  = qs('p') || '';
+
+  /* كود التتبع بيتخزن عشان كل طلب بعد كده يتحسب للمسوّق */
+  if (ref) {
+    try { localStorage.setItem('ds_ref', ref); } catch (e) {}
+    try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+  }
+
+  function target(uid, name, price) {
+    var p = pr > 0 ? pr : (Number(price) || 0);
+    var href = 'product.html?p=' + b64e(uid);
+    if (ref) href += '&ref=' + encodeURIComponent(ref);
+    if (p > 0) href += '&price=' + encodeURIComponent(p);
+    return href;
+  }
+
+  /* 1) لو اللينك فيه المنتج مباشرة */
+  if (raw) {
+    var uid = b64d(raw);
+    if (uid) { go(target(uid)); return; }
+  }
+
+  /* 2) بالكود القصير — بنجيب المنتج من قاعدة البيانات */
+  if (!code) { fail('اللينك ناقص كود المنتج'); return; }
+  fail('بندوّر على المنتج…');
+
+  fetch(API + '/rest/v1/products?select=uid,name,price_num&short_code=eq.' + encodeURIComponent(code) + '&limit=1', {
+    headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, Accept: 'application/json' }
+  }).then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      if (rows && rows.length) { go(target(rows[0].uid, rows[0].name, rows[0].price_num)); return; }
+      /* 3) احتياطي: الكود ممكن يكون بادئة uid */
+      return fetch(API + '/rest/v1/products?select=uid,name,price_num&uid=eq.' + encodeURIComponent(code) + '&limit=1', {
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, Accept: 'application/json' }
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (r2) {
+        if (r2 && r2.length) { go(target(r2[0].uid, r2[0].name, r2[0].price_num)); return; }
+        fail('المنتج مش موجود — بنحوّلك للمتجر');
+        setTimeout(function () { go('index.html' + (ref ? '?ref=' + encodeURIComponent(ref) : '')); }, 900);
+      });
+    })
+    .catch(function () {
+      fail('النت ضعيف — بنحوّلك للمتجر');
+      setTimeout(function () { go('index.html' + (ref ? '?ref=' + encodeURIComponent(ref) : '')); }, 900);
+    });
+})();
+</script>
+</body>
+</html>

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261231a" />
-<link rel="stylesheet" href="assets/store.css?v=20261231a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270101a" />
+<link rel="stylesheet" href="assets/store.css?v=20270101a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261231a" />
-<link rel="stylesheet" href="assets/dash.css?v=20261231a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270101a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270101a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -51,6 +51,7 @@
       <button type="button" class="ds-tab" data-tab="calc" data-title="حاسبة الأرباح"><span class="ic">🧮</span><span>حاسبة الأرباح</span></button>
 
       <p class="ds-sec">التسويق</p>
+      <button type="button" class="ds-tab" data-tab="ai" data-title="المساعد الذكي"><span class="ic">🤖</span><span>المساعد الذكي</span></button>
       <button type="button" class="ds-tab" data-tab="catalog" data-title="كتالوج المنتجات"><span class="ic">🗂️</span><span>كتالوج المنتجات</span><em class="pill-n" id="navCatalog">0</em></button>
       <button type="button" class="ds-tab" data-tab="requests" data-title="طلبات المنتجات"><span class="ic">📦</span><span>طلبات المنتجات</span></button>
       <button type="button" class="ds-tab" data-tab="team" data-title="فريقي والإحالات"><span class="ic">👥</span><span>فريقي والإحالات</span></button>
@@ -74,7 +75,7 @@
           <button type="button" class="ic-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">🔔<em class="ic-badge" id="notifBadge"></em></button>
           <div class="notif-pop" id="notifPop" hidden></div>
         </div>
-        <a class="btn btn-soft btn-sm btn-hide-sm" href="products.html">المنتجات</a>
+        <button type="button" class="btn btn-soft btn-sm btn-hide-sm" data-go="catalog">المنتجات</button>
         <button type="button" class="btn btn-soft btn-sm" id="reqProductBtn">📦 طلب منتج</button>
         <button type="button" class="btn btn-brand btn-sm" id="newOrderBtn">➕ أوردر جديد</button>
       </div>
@@ -89,6 +90,21 @@
           <div class="kpi"><span>إجمالي المبيعات</span><b id="kSales">0 ج</b><small>قيمة الطلبات المسجلة</small></div>
           <div class="kpi"><span>عمولة معلّقة</span><b id="kPending">0 ج</b><small>بتتأكد بعد التسليم</small></div>
           <div class="kpi"><span>عمولة مؤكدة</span><b id="kEarned">0 ج</b><small>جاهزة للتحويل</small></div>
+        </div>
+
+        <div class="dash-box" id="trackBox">
+          <div class="db-head"><h3>كود التتبع واللينك القصير</h3><span class="tag info">مهم جدًا</span></div>
+          <div class="track-grid">
+            <div class="track-code"><small>كود التتبع بتاعك</small><b id="refCodeBig">—</b></div>
+            <div class="track-links">
+              <label>لينك المتجر القصير<input id="refShort" readonly dir="ltr" /></label>
+              <div class="db-actions">
+                <button type="button" class="btn btn-brand btn-sm" id="copyShort">انسخ اللينك القصير</button>
+                <button type="button" class="btn btn-soft btn-sm" id="copyCode">انسخ الكود</button>
+              </div>
+            </div>
+          </div>
+          <p class="hint">اللينك ده قصير وبيفتح المتجر بكودك — أي أوردر ييجي منه بيتحسب لك، والكود شغال دايم حتى لو العميل رجع بعد شهور. وفي كل منتج في الكتالوج فيه زرار 🔗 بينسخ لينك قصير للمنتج بسعر مثبّت.</p>
         </div>
 
         <div class="dash-box">
@@ -202,6 +218,39 @@
         </div>
       </section>
 
+      <!-- المساعد الذكي -->
+      <section class="pane" id="pane-ai">
+        <div class="dash-box ai-box">
+          <div class="db-head">
+            <h3>المساعد الذكي</h3>
+            <div class="db-actions">
+              <button type="button" class="btn btn-soft btn-sm" id="aiVoiceToggle">🔊 الصوت: مفتوح</button>
+              <button type="button" class="btn btn-ghost2 btn-sm" id="aiClear">مسح المحادثة</button>
+            </div>
+          </div>
+          <div class="ai-chat" id="aiChat"></div>
+          <div class="ai-sugg" id="aiSugg"></div>
+          <form class="ai-form" id="aiForm" autocomplete="off">
+            <button type="button" class="ai-mic" id="aiMic" title="اتكلم بالميكروفون" aria-label="اتكلم">🎤</button>
+            <input id="aiInput" type="text" placeholder="اسألني عن منتج، عمولة، شحن، أو قوللي «رشّحلي منتج رابح»…" />
+            <button class="btn btn-brand btn-sm" type="submit">ابعت</button>
+          </form>
+          <p class="hint" id="aiNote">المساعد شايف المنتجات وعمولاتها وبياناتك، وبيجاوب بصوت كمان — ولو الأدمن أضاف سؤال وجواب بيتقال هنا.</p>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head">
+            <h3>منتجات مرشّحة ليك</h3>
+            <div class="db-actions">
+              <button type="button" class="btn btn-soft btn-sm" id="aiRefresh">حدّث الترشيح</button>
+              <button type="button" class="btn btn-brand btn-sm" id="aiAdvice">حلّلها بالـAI</button>
+            </div>
+          </div>
+          <div class="mcat-grid" id="aiPicks"><div class="dash-empty">بنحسب…</div></div>
+          <p class="hint">الترشيح مبني على عمولة المنتج، توفره، القسم، ومبيعاتك السابقة.</p>
+        </div>
+      </section>
+
       <!-- الكتالوج -->
       <section class="pane" id="pane-catalog">
         <div class="kpi-grid sm">
@@ -250,7 +299,7 @@
           <div class="prof-grid" id="profGrid"><div class="dash-empty">بنحمّل…</div></div>
           <div class="db-actions" style="margin-top:1rem">
             <a class="btn btn-soft btn-sm" href="forgot.html">تغيير كلمة السر</a>
-            <a class="btn btn-soft btn-sm" href="register.html">حساب مسوّق جديد</a>
+            <a class="btn btn-soft btn-sm" href="register.html" target="_blank" rel="noopener">حساب مسوّق جديد</a>
             <button type="button" class="btn btn-ghost2 btn-sm" id="profLogout">تسجيل الخروج</button>
           </div>
         </div>
@@ -263,8 +312,9 @@
           <p>لو عندك مشكلة في طلب أو عمولة، ابعتلنا رقم الطلب وهنراجعها. متوسط الرد خلال 24 ساعة.</p>
           <div class="db-actions" style="margin-top:.8rem">
             <a class="btn btn-brand btn-sm" id="supportWa" target="_blank" rel="noopener">كلمنا على واتساب</a>
-            <a class="btn btn-soft btn-sm" href="returns.html">سياسة الاستبدال</a>
-            <a class="btn btn-soft btn-sm" href="terms.html">سياسة الاستخدام</a>
+            <button type="button" class="btn btn-soft btn-sm" data-info="returns">سياسة الاستبدال</button>
+            <button type="button" class="btn btn-soft btn-sm" data-info="terms">سياسة الاستخدام</button>
+            <button type="button" class="btn btn-soft btn-sm" data-info="privacy">الخصوصية</button>
           </div>
           <div class="faq">
             <details open><summary>عمولتي لسه معلّقة، ليه؟</summary><p>العمولة بتتأكد بعد ما الطلب يتسلّم للعميل. لو الطلب اتلغي أو اترجع، العمولة بتُلغى تلقائيًا.</p></details>
@@ -276,7 +326,7 @@
 
     </main>
 
-    <footer class="dash-foot">© 2026 Daily Store — لوحة المسوّق · <a href="index.html">المتجر</a> · <a href="affiliate.html">برنامج المسوّقين</a> · <a href="admin.html">إعدادات الموقع (أدمن)</a></footer>
+    <footer class="dash-foot">© 2026 Daily Store — لوحة المسوّق · <a href="index.html">المتجر</a> · <button type="button" class="foot-link" data-info="affiliate">برنامج المسوّقين</button> · <a href="admin.html">إعدادات الموقع (أدمن)</a></footer>
   </div>
 </div>
 
@@ -286,10 +336,14 @@
     <form id="ordForm" class="ord-form" autocomplete="off">
       <p class="of-sec">بيانات المنتج</p>
       <div class="of-prod" id="ofProd" hidden></div>
+      <label class="full of-pick">المنتج من الكتالوج — ابحث واختار
+        <input id="ofProdSearch" type="search" placeholder="اكتب حرف من اسم المنتج…" />
+        <select id="ofProdSel" size="6" aria-label="قائمة المنتجات"></select>
+      </label>
+      <input id="ofPrice" type="hidden" />
       <div class="of-grid">
         <label class="full">اسم المنتج<input id="ofName" type="text" placeholder="اسم المنتج" required /></label>
         <label>الكمية<input id="ofQty" type="number" min="1" step="1" value="1" /></label>
-        <label>سعر القطعة (جنيه)<input id="ofPrice" type="number" min="0" step="1" placeholder="0" /></label>
         <label>عمولة إضافية على القطعة (جنيه)<input id="ofMarkup" type="number" min="0" step="1" placeholder="0" /></label>
       </div>
       <p class="of-sec">بيانات العميل والتوصيل</p>
@@ -342,10 +396,17 @@
   </div>
 </div>
 
+<div class="ds-modal" id="infoSheet" hidden>
+  <div class="ds-sheet ds-sheet-md">
+    <div class="ds-sheet-head"><h3 id="infoTitle">تفاصيل</h3><button type="button" class="ds-x" data-close="infoSheet" aria-label="إغلاق">✕</button></div>
+    <div id="infoBody" class="info-body"><div class="dash-empty">بنحمّل…</div></div>
+  </div>
+</div>
+
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20261231a"></script>
-<script src="assets/sb.js?v=20261231a"></script>
-<script src="assets/dash.js?v=20261231a"></script>
+<script src="assets/eg-cities.js?v=20270101a"></script>
+<script src="assets/sb.js?v=20270101a"></script>
+<script src="assets/dash.js?v=20270101a"></script>
 </body>
 </html>

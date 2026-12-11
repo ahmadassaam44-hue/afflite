@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261231a" />
-<link rel="stylesheet" href="assets/store.css?v=20261231a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270101a" />
+<link rel="stylesheet" href="assets/store.css?v=20270101a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261231a" />
-<link rel="stylesheet" href="assets/dash.css?v=20261231a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270101a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270101a" />
 </head>
 <body data-page="admin">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — أسعار واضحة وطلب في دقيقة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -72,6 +72,7 @@
       <button type="button" class="adm-tab" data-t="requests">📦 طلبات المنتجات <em class="pill-n" id="reqCount">0</em></button>
       <button type="button" class="adm-tab" data-t="shipping">🚚 أسعار الشحن</button>
       <button type="button" class="adm-tab" data-t="ai">🤖 الذكاء الاصطناعي</button>
+      <button type="button" class="adm-tab" data-t="faq">💬 أسئلة وأجوبة البوت <em class="pill-n" id="faqCount">0</em></button>
     </div>
 
     <section class="adm-pane on" id="ap-orders" hidden>
@@ -164,6 +165,37 @@
         </div>
         <pre id="genLog" style="margin-top:.8rem; background:#0f1424; color:#c9d3ff; padding:.8rem; border-radius:12px; font-size:.8rem; max-height:280px; overflow:auto; direction:rtl; text-align:right; white-space:pre-wrap"></pre>
       </div>
+
+    <section class="adm-pane" id="ap-faq" hidden>
+      <div class="panel">
+        <h3 style="margin:0 0 .3rem; font-family:var(--font-head); font-size:1.05rem">أسئلة وأجوبة المساعد الذكي</h3>
+        <p class="hint" style="margin:0 0 .7rem">اكتب السؤال والجواب اللي عايز البوت يرد بيهم على المسوّقين. البوت بيستخدمهم قبل أي إجابة من الذكاء الاصطناعي.</p>
+        <form id="faqForm" class="form2">
+          <input id="faqId" type="hidden" />
+          <label class="full">السؤال
+            <input id="faqQ" type="text" placeholder="مثال: إمتى بقبض عمولتي؟" required />
+          </label>
+          <label class="full">الجواب
+            <textarea id="faqA" rows="3" placeholder="اكتب الرد اللي البوت يقوله بالحرف" required></textarea>
+          </label>
+          <label>كلمات مفتاحية (بينها مسافة)
+            <input id="faqK" type="text" placeholder="قبض عمولة تحويل فلوس" />
+          </label>
+          <label>الترتيب
+            <input id="faqS" type="number" min="1" max="999" step="1" value="100" />
+          </label>
+          <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+            <button class="btn btn-brand" id="faqSave" type="submit">حفظ السؤال</button>
+            <button class="btn btn-soft" type="button" id="faqReset">سؤال جديد</button>
+            <span id="faqState" style="font-weight:800; color:var(--muted)"></span>
+          </div>
+        </form>
+      </div>
+      <div class="panel" style="margin-top:1rem">
+        <div class="db-head"><h3 style="margin:0">الأسئلة المحفوظة</h3><span class="hint" style="margin:0" id="faqHint"></span></div>
+        <div id="faqList"><div class="dash-empty">بنحمّل…</div></div>
+      </div>
+    </section>
     </section>
   </div>
 </main>
@@ -171,9 +203,9 @@
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20261231a"></script>
-<script src="assets/sb.js?v=20261231a"></script>
-<script src="assets/store.js?v=20261231a"></script>
-<script src="assets/admin.js?v=20261231a"></script>
+<script src="assets/eg-cities.js?v=20270101a"></script>
+<script src="assets/sb.js?v=20270101a"></script>
+<script src="assets/store.js?v=20270101a"></script>
+<script src="assets/admin.js?v=20270101a"></script>
 </body>
 </html>

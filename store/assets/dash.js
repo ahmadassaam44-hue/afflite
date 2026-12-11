@@ -12,7 +12,8 @@
     me: null, profile: null, orders: [], stats: null,
     comms: [], notifs: [], products: [],
     ordFilter: 'all', ordQuery: '',
-    catKey: 'all', catLimit: 36, ordPre: null
+    catKey: 'all', catLimit: 36, ordPre: null,
+    faq: [], faqAt: 0, aiHist: [], aiVoice: true, aiBusy: false
   };
 
   function esc(v) {
@@ -94,6 +95,7 @@
       calc: 'قدّر أرباحك قبل ما تبدأ',
       link: 'رابطك الخاص وأدوات المشاركة',
       catalog: 'المنتجات وعمولة كل منتج',
+      ai: 'مساعدك الذكي — منتجات، عمولات، وترشيح',
       notifs: 'تحديثات الطلبات والعمولات',
       reports: 'التقارير العامة',
       team: 'فريقي والإحالات',
@@ -128,6 +130,10 @@
     if (!code) return '';
     return location.origin + location.pathname.replace(/[^/]*$/, '') + 'index.html?ref=' + encodeURIComponent(code);
   }
+  if ($('#copyShort')) $('#copyShort').addEventListener('click', function () { copyText(shortForStore()); });
+  if ($('#copyCode')) $('#copyCode').addEventListener('click', function () {
+    copyText((ST.profile && ST.profile.ref_code) || '');
+  });
   function paintIdentity() {
     var p = ST.profile || {};
     var u = ST.me || {};
@@ -329,6 +335,45 @@
     return Number(v) || 0;
   }
   function priceOf(p) { return Number(p && p.price) || 0; }
+  function shortBase() {
+    return location.origin + location.pathname.replace(/[^/]*$/, '') + 's.html';
+  }
+  function shortForProduct(p) {
+    var ref = (ST.profile && ST.profile.ref_code) || '';
+    var parts = [];
+    if (p && p.short_code) parts.push('c=' + encodeURIComponent(p.short_code));
+    else if (p && p.uid) parts.push('p=' + encId(p.uid));
+    if (ref) parts.push('r=' + encodeURIComponent(ref));
+    var pr = Math.round(priceOf(p));
+    if (pr > 0) parts.push('pr=' + pr);
+    return shortBase() + (parts.length ? '?' + parts.join('&') : '');
+  }
+  function shortForStore() {
+    var ref = (ST.profile && ST.profile.ref_code) || '';
+    return shortBase() + (ref ? '?r=' + encodeURIComponent(ref) : '');
+  }
+  function paintTrack() {
+    var ref = (ST.profile && ST.profile.ref_code) || '';
+    var el = $('#refCodeBig');
+    if (el) el.textContent = ref || '—';
+    var inp = $('#refShort');
+    if (inp) inp.value = ref ? shortForStore() : '';
+  }
+  function copyText(v) {
+    if (!v) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(function () { toast('اتنسخ ✅'); }).catch(function () { toast(v); });
+    } else toast(v);
+  }
+  /* نسخ أي لينك: قصير (data-scopy = لينك كامل) أو رابط داخلي (data-copy) */
+  document.addEventListener('click', function (e) {
+    var sm = e.target.closest && e.target.closest('[data-scopy]');
+    if (sm) { copyText(sm.getAttribute('data-scopy')); return; }
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var href = b.getAttribute('data-copy');
+    copyText(location.origin + location.pathname.replace(/[^/]*$/, '') + href);
+  });
   function prodHref(p) {
     var ref = (ST.profile && ST.profile.ref_code) || '';
     return 'product.html?p=' + encId(p.uid) + (ref ? '&ref=' + encodeURIComponent(ref) : '');
@@ -400,7 +445,7 @@
         '<div class="mcat-actions">' +
           '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
           '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
-          '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-copy="' + esc(prodHref(p)) + '" title="انسخ رابط الإحالة" aria-label="انسخ رابط الإحالة">🔗</button>' +
+          '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" title="انسخ اللينك القصير" aria-label="انسخ اللينك القصير">🔗</button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -457,7 +502,8 @@
       ['عمولتك على القطعة', comm ? '+' + money(comm) : '—'],
       ['عمولتك على أول قطعة', money(50 + comm)],
       ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
-      ['حالة المنتج', p.name ? 'متاح للتسويق' : '—']
+      ['كود اللينك القصير', p.short_code || 'بيتولد تلقائي'],
+      ['السعر المثبّت', money(price)]
     ];
     body.innerHTML =
       '<div class="pv-top">' +
@@ -471,8 +517,8 @@
       rows.map(function (r) { return '<div class="ov-row"><span>' + esc(r[0]) + '</span><b dir="auto">' + esc(r[1]) + '</b></div>'; }).join('') +
       '<div class="ds-sheet-foot">' +
         '<button type="button" class="btn btn-brand" data-corder="' + esc(p.uid) + '">اطلب الأوردر</button>' +
-        '<a class="btn btn-soft" href="' + esc(href) + '" target="_blank" rel="noopener">صفحة المنتج</a>' +
-        '<button type="button" class="btn btn-soft" data-copy="' + esc(href) + '">انسخ رابط الإحالة</button>' +
+        '<button type="button" class="btn btn-soft" data-scopy="' + esc(shortForProduct(p)) + '">🔗 انسخ اللينك القصير</button>' +
+        '<button type="button" class="btn btn-soft" data-copy="' + esc(href) + '">رابط المنتج</button>' +
       '</div>';
     openModal('prodView');
   }
@@ -764,6 +810,8 @@
         pb.hidden = true; pb.innerHTML = '';
       }
     }
+    paintOrderPicks();
+    if ($('#ofProdSearch')) $('#ofProdSearch').value = '';
     loadShip().then(paintOrdSum);
     paintOrdSum();
     openModal('ordDialog');
@@ -904,6 +952,322 @@
     });
   });
 
+
+  /* ---------------- اختيار المنتج جوه فورم الأوردر (بحث + قائمة) ---------------- */
+  function paintOrderPicks() {
+    var sel = $('#ofProdSel');
+    if (!sel) return;
+    var q = (($('#ofProdSearch') || {}).value || '').trim().toLowerCase();
+    var rows = (ST.products || []).filter(function (p) {
+      if (!q) return true;
+      return (String(p.name || '') + ' ' + String(p.category || '') + ' ' + mcatOf(p).l).toLowerCase().indexOf(q) >= 0;
+    });
+    rows.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
+    var cur = (ST.ordPre && ST.ordPre.uid) || '';
+    var opts = ['<option value="">— اختار منتج من الكتالوج —</option>'];
+    rows.slice(0, 250).forEach(function (p) {
+      var price = priceOf(p), comm = commOf(p);
+      opts.push('<option value="' + esc(p.uid) + '"' + (String(p.uid) === String(cur) ? ' selected' : '') + '>' +
+        esc(p.name || 'منتج') + ' — ' + money(price) + (comm ? ' · عمولة +' + money(comm) : '') + '</option>');
+    });
+    sel.innerHTML = opts.join('');
+  }
+  function pickProduct(uid) {
+    var p = findProduct(uid);
+    if (!p) return;
+    var pre = {
+      uid: p.uid, name: p.name || '', price: priceOf(p), markup: commOf(p),
+      image_url: (p.images && p.images[0]) || p.image_url || ''
+    };
+    ST.ordPre = pre;
+    if ($('#ofName')) $('#ofName').value = pre.name;
+    if ($('#ofPrice')) $('#ofPrice').value = Math.round(pre.price);
+    if ($('#ofMarkup')) $('#ofMarkup').value = Math.round(pre.markup);
+    var pb = $('#ofProd');
+    if (pb) {
+      pb.hidden = false;
+      pb.innerHTML = (pre.image_url ? '<img src="' + esc(pre.image_url) + '" alt="" />' : '') +
+        '<div><b>' + esc(pre.name) + '</b><small>سعر القطعة ' + money(pre.price) +
+        ' · عمولتك/قطعة +' + money(pre.markup) + '</small></div>';
+    }
+    paintOrdSum();
+  }
+  if ($('#ofProdSel')) $('#ofProdSel').addEventListener('change', function () { pickProduct(this.value); });
+  if ($('#ofProdSearch')) $('#ofProdSearch').addEventListener('input', paintOrderPicks);
+
+  /* ---------------- صفحات المعلومات جوه اللوحة (مش بره) ---------------- */
+  var INFO_TITLES = { terms: 'سياسة الاستخدام', returns: 'سياسة الاستبدال والإرجاع', privacy: 'سياسة الخصوصية', affiliate: 'برنامج المسوّقين' };
+  function openInfo(page) {
+    var body = $('#infoBody');
+    if ($('#infoTitle')) $('#infoTitle').textContent = INFO_TITLES[page] || 'تفاصيل';
+    if (body) body.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
+    openModal('infoSheet');
+    fetch(page + '.html', { credentials: 'same-origin' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var m = /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);
+        var inner = m ? m[1] : '';
+        inner = inner.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<nav[\s\S]*?<\/nav>/gi, '');
+        if (body) body.innerHTML = inner.trim() ? '<div class="info-doc">' + inner + '</div>'
+          : '<div class="dash-empty">الصفحة فاضية.</div>';
+      })
+      .catch(function () { if (body) body.innerHTML = '<div class="dash-empty">مقدرناش نحمّل الصفحة — جرّب تاني.</div>'; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-info]');
+    if (b) openInfo(b.getAttribute('data-info'));
+  });
+
+  /* ---------------- المساعد الذكي (شات + صوت + ترشيح) ---------------- */
+  function aiBubble(who, text) {
+    var box = $('#aiChat');
+    if (!box) return;
+    var div = document.createElement('div');
+    div.className = 'ai-msg ' + (who === 'me' ? 'me' : 'bot');
+    div.innerHTML = '<span class="ai-av">' + (who === 'me' ? '🙋' : '🤖') + '</span><div class="ai-tx">' +
+      esc(text).replace(/\n/g, '<br/>') + '</div>';
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    ST.aiHist.push({ who: who, text: text });
+  }
+  function aiSpeak(text) {
+    if (!ST.aiVoice || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      var clean = String(text || '').replace(/[\u2190-\u2BFF\uD800-\uDFFF\u{1F000}-\u{1FAFF}]/gu, '').slice(0, 420);
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'ar-EG'; u.rate = 1; u.pitch = 1;
+      var vs = (window.speechSynthesis.getVoices() || []).filter(function (v) { return /^ar/i.test(v.lang); });
+      if (vs[0]) u.voice = vs[0];
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function aiReply(text) { aiBubble('bot', text); aiSpeak(text); }
+
+  function aiTopPicks(n) {
+    var byName = {};
+    (ST.orders || []).forEach(function (o) {
+      var nm = String(o.pname || '').trim();
+      if (nm) byName[nm] = (byName[nm] || 0) + 1;
+    });
+    var catScore = {};
+    (ST.products || []).forEach(function (p) {
+      var hits = byName[String(p.name || '').trim()] || 0;
+      if (hits) catScore[mcatOf(p).k] = (catScore[mcatOf(p).k] || 0) + hits;
+    });
+    var rows = (ST.products || []).map(function (p) {
+      var c = commOf(p), price = priceOf(p);
+      var stock = p.stock == null ? 1 : Number(p.stock);
+      var score = c * 2.5 + (stock > 0 ? 25 : -40) + (Number(p.rank || 999) < 100 ? 12 : 0) +
+        (catScore[mcatOf(p).k] || 0) * 6 + Math.min(price / 40, 12);
+      return { p: p, score: score, comm: c, stock: stock };
+    });
+    rows.sort(function (a, b) { return b.score - a.score; });
+    return rows.slice(0, n || 4);
+  }
+  function aiPickReason(p) {
+    var bits = [];
+    var c = commOf(p), stock = p.stock == null ? 1 : Number(p.stock);
+    if (c >= 30) bits.push('عمولة عالية');
+    else if (c > 0) bits.push('عمولة كويسة');
+    if (stock > 0) bits.push('متاح ' + stock + ' قطعة');
+    else bits.push('خلص حاليًا');
+    if (Number(p.rank || 999) < 100) bits.push('منتشر');
+    bits.push('قسم ' + mcatOf(p).l);
+    return bits.join(' · ');
+  }
+  function paintAiPicks() {
+    var box = $('#aiPicks');
+    if (!box) return;
+    if (!(ST.products || []).length) {
+      box.innerHTML = '<div class="dash-empty">بنحمّل المنتجات… افتح الصفحة تاني بعد لحظة.</div>';
+      return;
+    }
+    var picks = aiTopPicks(4);
+    box.innerHTML = picks.map(function (r) {
+      var p = r.p;
+      var img = (p.images && p.images[0]) || p.image_url || '';
+      return '<article class="mcat" data-uid="' + esc(p.uid) + '">' +
+        '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">DS</span>') + '</div>' +
+        '<div class="mcat-body">' +
+          '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
+          '<b class="mcat-name">' + esc(p.name || 'منتج') + '</b>' +
+          '<div class="mcat-money">' +
+            '<div><small>سعر البيع</small><b>' + money(priceOf(p)) + '</b></div>' +
+            '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (commOf(p) ? '+' + money(commOf(p)) : '—') + '</b></div>' +
+          '</div>' +
+          '<p class="ai-reason">' + esc(aiPickReason(p)) + '</p>' +
+          '<div class="mcat-actions">' +
+            '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
+            '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" aria-label="لينك قصير">🔗</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function aiFindProducts(q) {
+    var t = String(q || '').toLowerCase().trim();
+    if (t.length < 3) return [];
+    return (ST.products || []).filter(function (p) {
+      return String(p.name || '').toLowerCase().indexOf(t) >= 0;
+    }).slice(0, 3);
+  }
+  function aiFaqMatch(q) {
+    var t = String(q || '').toLowerCase();
+    var best = null, bestScore = 0;
+    (ST.faq || []).forEach(function (f) {
+      var words = (String(f.keywords || '') + ' ' + String(f.q || '')).toLowerCase()
+        .split(/[\s,،.:؛؟!?-]+/).filter(function (w) { return w.length > 2; });
+      var score = 0;
+      words.forEach(function (w) { if (t.indexOf(w) >= 0) score++; });
+      if (score > bestScore) { bestScore = score; best = f; }
+    });
+    return bestScore >= 2 ? best : null;
+  }
+  function aiLocal(q) {
+    var t = String(q || '').toLowerCase();
+    var f = aiFaqMatch(q);
+    if (f) return f.a;
+
+    var hits = aiFindProducts(q);
+    if (hits.length) {
+      return hits.map(function (p) {
+        return '• ' + p.name + ' — سعر ' + money(priceOf(p)) +
+          (commOf(p) ? ' · عمولتك/قطعة +' + money(commOf(p)) : '') +
+          (p.stock != null ? ' · متاح ' + Number(p.stock) + ' قطعة' : '') +
+          ' · لينك قصير: ' + (p.short_code || 'بيتولد لما تفتح المنتج');
+      }).join('\n') + '\nتحب تطلب أي واحد فيهم؟ افتح الكتالوج واضغط «اطلب».';
+    }
+
+    if (/عمول|أرباح|ارباح|مكسب|بكسب/.test(t)) {
+      return 'عمولتك على كل أوردر = 50 ج ثابتة + عمولة المنتج × الكمية.\n' +
+        'مثال: منتج عمولته 30 ج وطلبت قطعتين = 50 + 60 = 110 ج.\n' +
+        'العمولة المعلّقة بتتحوّل لمؤكدة بعد ما الطلب يتسلّم، وتشوفها في تاب «المحفظة والعمولات».';
+    }
+    if (/شحن|توصيل|محافظ/.test(t)) {
+      var govs = Object.keys(SHIP.byGov || {});
+      var avg = govs.length ? Math.round(govs.reduce(function (a, g) { return a + SHIP.byGov[g]; }, 0) / govs.length) : 0;
+      return 'الشحن بيتحسب حسب محافظة العميل قبل تأكيد الأوردر، والشحن مش من عمولتك.\n' +
+        (govs.length ? 'عندنا ' + govs.length + ' محافظة مسجّلة، متوسط الشحن ' + money(avg) + '.' : '');
+    }
+    if (/رابح|أفضل|افضل|رشح|رشّح|مقترح|أنصح|انصح|تحليل/.test(t)) {
+      var picks = aiTopPicks(3);
+      if (!picks.length) return 'لسه محمّلتش المنتجات — حدّث الصفحة وجرب تاني.';
+      return 'أحسن 3 منتجات ليك دلوقتي:\n' + picks.map(function (r, i) {
+        return (i + 1) + ') ' + r.p.name + ' — عمولة +' + money(r.comm) + ' · ' + aiPickReason(r.p);
+      }).join('\n') + '\nالسبب: عمولة أعلى + متوفر + مطلوب في قسمه.';
+    }
+    if (/لينك|رابط|كود|تتبع|referral/.test(t)) {
+      return 'كود التتبع بتاعك: ' + ((ST.profile && ST.profile.ref_code) || '—') +
+        '\nلينك المتجر القصير: ' + shortForStore() +
+        '\nوفي كل منتج زرار 🔗 بينسخ لينك قصير للمنتج بسعر مثبّت. أي أوردر ييجي من اللينكات دي بيتحسب لك.';
+    }
+    if (/قبض|سحب|تحويل|فلوس|دفع/.test(t)) {
+      return 'التحويل بيتم بعد تأكيد العمولات على المحفظة أو الحساب اللي في بياناتك.\n' +
+        'تقدر تشوف المعلّق والمؤكد والمدفوع في تاب «المحفظة والعمولات».';
+    }
+    return null;
+  }
+  function aiContext() {
+    var picks = (ST.products || []).slice().sort(function (a, b) { return commOf(b) - commOf(a); }).slice(0, 25);
+    var lines = picks.map(function (p) {
+      return '- ' + p.name + ' | سعر ' + priceOf(p) + ' | عمولة ' + commOf(p) + ' | مخزون ' + (p.stock == null ? '?' : p.stock) + ' | قسم ' + mcatOf(p).l;
+    });
+    var faq = (ST.faq || []).slice(0, 15).map(function (f) { return 'س: ' + f.q + ' | ج: ' + f.a; });
+    return 'انت مساعد مسوّقين في متجر مصري اسمه ديلي ستور. جاوب بالعربي المصري، بإيجاز وبأرقام.\n' +
+      'عمولة المسوّق = 50 جنيه ثابتة + عمولة المنتج × الكمية.\n' +
+      'المسوّق: ' + ((ST.profile && ST.profile.name) || '—') + ' | كود التتبع: ' + ((ST.profile && ST.profile.ref_code) || '—') + '\n' +
+      'إجمالي طلباته: ' + (ST.orders || []).length + '\n' +
+      (lines.length ? 'منتجات (الأعلى عمولة):\n' + lines.join('\n') + '\n' : '') +
+      (faq.length ? 'أسئلة وأجوبة رسمية من الإدارة:\n' + faq.join('\n') + '\n' : '') +
+      'لو السؤال عن حاجة مش موجودة، قول إنك مش متأكد وسيبه للدعم.';
+  }
+  function aiAsk(text) {
+    var q = String(text || '').trim();
+    if (!q || ST.aiBusy) return;
+    aiBubble('me', q);
+    if ($('#aiInput')) $('#aiInput').value = '';
+    var local = aiLocal(q);
+    if (local) { aiReply(local); return; }
+    var box = $('#aiChat');
+    var wait = document.createElement('div');
+    wait.className = 'ai-msg bot ai-wait';
+    wait.innerHTML = '<span class="ai-av">🤖</span><div class="ai-tx">بفكر…</div>';
+    if (box) { box.appendChild(wait); box.scrollTop = box.scrollHeight; }
+    ST.aiBusy = true;
+    var done = function (txt) {
+      ST.aiBusy = false;
+      if (wait.parentNode) wait.parentNode.removeChild(wait);
+      aiReply(txt || 'مش قادر أوصل للذكاء الاصطناعي دلوقتي — جرّب تاني أو اسأل الدعم.');
+    };
+    if (!window.SB || !SB.aiChat) return done('');
+    SB.aiChat(aiContext() + '\nسؤال المسوّق: ' + q, 500).then(function (t) { done(t); }).catch(function () { done(''); });
+  }
+  function renderAiSugg() {
+    var box = $('#aiSugg');
+    if (!box) return;
+    var S = ['رشّحلي منتج رابح', 'إزاي بتتحسب عمولتي؟', 'الشحن بكام؟', 'إمتى بقبض؟', 'ابعتلي اللينك القصير'];
+    (ST.faq || []).slice(0, 3).forEach(function (f) { if (f.q) S.push(String(f.q).slice(0, 40)); });
+    box.innerHTML = S.map(function (t) {
+      return '<button type="button" class="ai-chip" data-aiq="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-aiq]');
+    if (b) aiAsk(b.getAttribute('data-aiq'));
+  });
+  if ($('#aiForm')) $('#aiForm').onsubmit = function (e) { e.preventDefault(); aiAsk(($('#aiInput') || {}).value || ''); };
+  if ($('#aiClear')) $('#aiClear').addEventListener('click', function () {
+    ST.aiHist = [];
+    if ($('#aiChat')) $('#aiChat').innerHTML = '';
+    aiIntro();
+    toast('اتمسحت المحادثة');
+  });
+  if ($('#aiVoiceToggle')) $('#aiVoiceToggle').addEventListener('click', function () {
+    ST.aiVoice = !ST.aiVoice;
+    this.textContent = ST.aiVoice ? '🔊 الصوت: مفتوح' : '🔇 الصوت: مقفول';
+    if (!ST.aiVoice && window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  });
+  if ($('#aiRefresh')) $('#aiRefresh').addEventListener('click', function () { paintAiPicks(); toast('حدّثنا الترشيح'); });
+  if ($('#aiAdvice')) $('#aiAdvice').addEventListener('click', function () {
+    var picks = aiTopPicks(4);
+    if (!picks.length) return toast('لسه مفيش منتجات');
+    var q = 'حلّللي المنتجات دي وقوللي أنهي واحد أبدأ بيه وليه: ' +
+      picks.map(function (r) { return r.p.name; }).join(' ، ');
+    aiAsk(q);
+  });
+  if ($('#aiMic')) $('#aiMic').addEventListener('click', function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return toast('المتصفح ده مش بيدعم الصوت — استخدم كروم');
+    try {
+      var rec = new SR();
+      rec.lang = 'ar-EG';
+      rec.interimResults = false;
+      rec.onresult = function (ev) {
+        var txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
+        if (txt) aiAsk(txt);
+      };
+      rec.onerror = function () { toast('مش سامعك — جرّب تاني'); };
+      rec.start();
+      toast('اتكلم دلوقتي…');
+    } catch (e) { toast('مقدرناش نفتح الميكروفون'); }
+  });
+  function aiIntro() {
+    var ref = (ST.profile && ST.profile.ref_code) || '';
+    aiBubble('bot', 'أهلاً ' + ((ST.profile && ST.profile.name) || '') + ' 👋\n' +
+      'أنا مساعدك: شايف كل المنتجات وعمولاتها وطلباتك' + (ref ? ' وكود التتبع ' + ref : '') + '.\n' +
+      'اسألني: «رشّحلي منتج رابح»، «إزاي بتتحسب عمولتي؟»، «الشحن بكام؟» — وتقدر تتكلم بالميكروفون وأنا هرد بصوت.');
+  }
+  function loadFaq() {
+    if (!window.SB || !SB.allFaq) { renderAiSugg(); return; }
+    SB.allFaq().then(function (rows) {
+      ST.faq = Array.isArray(rows) ? rows : [];
+      renderAiSugg();
+    }).catch(function () { renderAiSugg(); });
+  }
+
   /* ---------------- الخروج ---------------- */
   function logout() {
     try { SB.signOut(); } catch (e) {}
@@ -926,10 +1290,12 @@
       ST.profile = r[0]; ST.orders = r[1] || []; ST.comms = r[2] || []; ST.notifs = r[3] || [];
     } catch (e) {}
 
-    paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile();
+    paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile(); paintTrack();
     paintReports(); paintTeam(); paintShipping(); paintTopWidgets(); paintRequests();
     loadShip();
     loadCalc();
+    loadFaq(); paintAiPicks(); paintOrderPicks();
+    if (!ST.aiHist.length) aiIntro();
 
     if (window.EG) { fillGov($('#ofGov'), ''); fillCity($('#ofCity'), ''); }
 
@@ -949,7 +1315,7 @@
     try {
       var all = await SB.allProducts();
       ST.products = (all || []).filter(function (p) { return String(p.name || '').trim(); });
-      paintCatalog(); paintReports();
+      paintCatalog(); paintReports(); paintAiPicks(); paintOrderPicks(); paintTrack();
     } catch (e) { paintCatalog(); }
 
     window.addEventListener('hashchange', function () { go((location.hash || '').replace('#', '') || 'overview', true); });

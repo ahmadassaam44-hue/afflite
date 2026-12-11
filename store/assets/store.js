@@ -576,8 +576,11 @@
     if (!uid) { box.innerHTML = '<div class="empty">اختار منتج من <a href="products.html">المنتجات</a>.</div>'; return; }
     box.innerHTML = '<div class="empty">بنحمّل المنتج…</div>';
 
+    var pinned = Number(qs('price')) || 0;
     window.SB.getProduct(uid).then(function (p) {
       if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
+      if (pinned > 0) p.pinned = pinned;
+      var sell = pinned > 0 ? pinned : Number(p.price) || 0;
       document.title = p.name + ' | Daily Store';
       var imgs = (p.images && p.images.length ? p.images : [p.image_url]).filter(Boolean);
       var main = imgs[0] || '';
@@ -588,7 +591,8 @@
           }).join('') + '</div>'
         : '<div class="thumbs"><img src="' + esc(main) + '" class="sel" alt="" /></div>';
       var orderHref = 'order.html?prod=' + encId(p.key) +
-        '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
+        '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(sell) +
+        (refCode() ? '&ref=' + encodeURIComponent(refCode()) : '');
       var stock = Number(p.stock) || 0;
       var specs = [
         ['المتجر', 'ديلي ستور'],
@@ -619,13 +623,13 @@
             '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
             '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
             '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
-              (stock > 0 ? 'متوفر في المخزن · اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
+              (stock > 0 ? 'اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
             (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
             '<div class="buy-box">' +
-              '<div class="pd-price">' + window.SB.money(p.price) + '</div>' +
-              '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها — بيظهر تلقائي في الطلب</div>' +
+              '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
+              (pinned > 0 ? '<div class="pd-pin">سعر مثبّت على لينك المسوّق</div>' : '') +
+              '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها</div>' +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
-              '<div class="pd-meta" style="margin:.4rem 0">✅ دفع عند الاستلام · 🚚 شحن لكل المحافظات · 🔄 استرجاع لو وصلك بايظ</div>' +
               '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
                 '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
                 '<span id="pdQtyVal">1</span>' +
@@ -641,9 +645,9 @@
             '<h3 style="margin:1rem 0 .4rem; font-weight:900">المواصفات</h3>' +
             '<ul class="spec-list">' + specsHtml + '</ul>' +
             '<div class="pd-info-cards">' +
-              '<div class="pd-ic"><b>🚚 الشحن</b><span>لكل محافظات مصر — الشحن بيتحدد حسب المحافظة قبل التأكيد.</span></div>' +
+              '<div class="pd-ic"><b>🚚 الشحن</b><span>لكل محافظات مصر.</span></div>' +
               '<div class="pd-ic"><b>💵 الدفع</b><span>عند الاستلام — بتدفع لما المنتج يوصلك.</span></div>' +
-              '<div class="pd-ic"><b>🔄 الاسترجاع</b><span>لو وصلك بايظ أو مش مطابق، بيرجع والمخزون بيتحدّث تلقائيًا.</span></div>' +
+              '<div class="pd-ic"><b>🔄 الاسترجاع</b><span>لو وصلك بايظ أو مش مطابق، بيرجع.</span></div>' +
               '<div class="pd-ic"><b>📦 التوفر</b><span>' + (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة جاهزة للشحن' : 'نفدت الكمية حاليًا') + '</span></div>' +
             '</div>' +
             '<div id="pdMedia"></div>' +
@@ -669,7 +673,7 @@
         if ($('#pdQtyVal')) $('#pdQtyVal').textContent = qty;
         var lt = $('#pdLineTotal');
         if (lt) {
-          var line = window.SB.qtyLine(p.price, qty);
+          var line = window.SB.qtyLine(sell, qty);
           lt.innerHTML = qty > 1
             ? 'الإجمالي لـ ' + qty.toLocaleString('ar-EG') + ' قطعة: <b>' + window.SB.money(line.total) + '</b>' +
               ' <small>(توفير ' + window.SB.money(line.save) + ')</small>'

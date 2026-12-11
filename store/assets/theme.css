@@ -590,3 +590,10 @@ main > .wrap:last-child{padding-bottom:2.2rem}
 .pwa-steps div{display:flex; align-items:center; gap:.55rem; font-size:.92rem; color:#33384f; font-weight:700}
 .pwa-steps b:first-child{width:26px; height:26px; border-radius:50%; background:#efeaff; color:#5b4bff;
   display:grid; place-items:center; font-size:.85rem; flex:0 0 auto}
+
+/* سعر مثبّت من لينك المسوّق */
+.pd-pin{
+  display:inline-block; margin-top:.35rem; background:#eefbf3; color:#128a54;
+  border:1px solid #cceedd; border-radius:999px; padding:.18rem .6rem;
+  font-size:.74rem; font-weight:800;
+}

@@ -417,8 +417,89 @@
   $('#admTabs').hidden = false;
   showPane((location.hash || '').replace('#', '') || 'orders');
 
+
+  /* ---------------- أسئلة وأجوبة البوت (المساعد الذكي) ---------------- */
+  var FAQ = [];
+  function paintFaq() {
+    var box = $('#faqList');
+    if ($('#faqCount')) $('#faqCount').textContent = FAQ.length;
+    if ($('#faqHint')) $('#faqHint').textContent = FAQ.length ? 'الإجمالي ' + FAQ.length + ' سؤال' : '';
+    if (!box) return;
+    box.innerHTML = FAQ.length ? FAQ.map(function (f) {
+      return '<div class="req-item" style="margin-bottom:.5rem">' +
+        '<div class="req-top"><b>' + esc(f.q) + '</b>' +
+          '<span class="tag ' + (f.active ? 'delivered' : 'cancelled') + '">' + (f.active ? 'مفعّل' : 'موقوف') + '</span></div>' +
+        '<p class="req-note">' + esc(f.a) + '</p>' +
+        (f.keywords ? '<small class="req-date">كلمات: ' + esc(f.keywords) + '</small>' : '') +
+        '<div class="req-act">' +
+          '<button type="button" class="btn btn-soft btn-sm" data-faqedit="' + esc(f.id) + '">تعديل</button>' +
+          '<button type="button" class="btn btn-ghost2 btn-sm" data-faqtoggle="' + esc(f.id) + '" data-on="' + (f.active ? '0' : '1') + '">' +
+            (f.active ? 'إيقاف' : 'تشغيل') + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<div class="dash-empty">مفيش أسئلة لسه — اكتب أول سؤال فوق.</div>';
+  }
+  function loadFaq() {
+    var box = $('#faqList');
+    if (box) box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
+    SB.adminFaqList().then(function (rows) { FAQ = rows || []; paintFaq(); })
+      .catch(function (e) { if (box) box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل الأسئلة') + '</div>'; });
+  }
+  function resetFaqForm() {
+    ['#faqId', '#faqQ', '#faqA', '#faqK'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
+    if ($('#faqS')) $('#faqS').value = 100;
+    if ($('#faqState')) $('#faqState').textContent = '';
+  }
+  $('#faqForm') && ($('#faqForm').onsubmit = function (e) {
+    e.preventDefault();
+    var q = (($('#faqQ') || {}).value || '').trim();
+    var a = (($('#faqA') || {}).value || '').trim();
+    var st = $('#faqState');
+    if (q.length < 3 || a.length < 3) { if (st) st.textContent = 'اكتب السؤال والجواب'; return; }
+    var btn = $('#faqSave');
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    SB.adminSaveFaq({
+      id: (($('#faqId') || {}).value || '') || null,
+      q: q, a: a,
+      keywords: (($('#faqK') || {}).value || '').trim(),
+      sort: Number((($('#faqS') || {}).value) || 100),
+      active: true
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ السؤال'; }
+      if (st) st.textContent = 'اتحفظ ✅';
+      resetFaqForm();
+      loadFaq();
+    }).catch(function (x) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ السؤال'; }
+      if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    });
+  });
+  $('#faqReset') && $('#faqReset').addEventListener('click', resetFaqForm);
+  document.addEventListener('click', function (e) {
+    var ed = e.target.closest && e.target.closest('[data-faqedit]');
+    if (ed) {
+      var f = FAQ.filter(function (x) { return String(x.id) === ed.getAttribute('data-faqedit'); })[0];
+      if (!f) return;
+      if ($('#faqId')) $('#faqId').value = f.id;
+      if ($('#faqQ')) $('#faqQ').value = f.q || '';
+      if ($('#faqA')) $('#faqA').value = f.a || '';
+      if ($('#faqK')) $('#faqK').value = f.keywords || '';
+      if ($('#faqS')) $('#faqS').value = f.sort || 100;
+      if ($('#faqState')) $('#faqState').textContent = 'بتعدّل سؤال موجود';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var tg = e.target.closest && e.target.closest('[data-faqtoggle]');
+    if (tg) {
+      var on = tg.getAttribute('data-on') === '1';
+      SB.adminToggleFaq(tg.getAttribute('data-faqtoggle'), on).then(loadFaq)
+        .catch(function (x) { toast('مقدرناش: ' + (x.message || x)); });
+    }
+  });
+
   loadCats();
   loadOrders();
+  loadFaq();
   loadRequests();
   loadShipping();
   initAI();

@@ -231,7 +231,7 @@
     if (allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num,updated_at' +
+      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num,updated_at,short_code' +
         '&limit=600&order=rank_num.asc.nullslast';
       return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; })
@@ -239,6 +239,7 @@
           allCache = rows.map(function (raw) {
             var p = mapProduct(raw);
             p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
+            p.short_code = raw.short_code || '';
             return p;
           });
           return allCache;
@@ -641,6 +642,28 @@
       }).catch(function () { return ''; });
     });
   }
+  /* ---------------- مساعد المسوّق: أسئلة وأجوبة + لينك قصير ---------------- */
+  function allFaq() {
+    return rpc('bot_faq_all', {}).then(function (v) { return Array.isArray(v) ? v : []; })
+      .catch(function () { return []; });
+  }
+  function adminFaqList() {
+    return rpc('admin_faq_list', {}).then(function (v) { return Array.isArray(v) ? v : []; });
+  }
+  function adminSaveFaq(o) {
+    return rpc('admin_save_faq', {
+      p_q: String((o && o.q) || ''), p_a: String((o && o.a) || ''),
+      p_keywords: String((o && o.keywords) || ''), p_sort: Number((o && o.sort) || 100),
+      p_id: (o && o.id) || null, p_active: (o && o.active) !== false
+    });
+  }
+  function adminToggleFaq(id, active) {
+    return rpc('admin_toggle_faq', { p_id: id, p_active: !!active });
+  }
+  function productByCode(code) {
+    return rpc('product_by_code', { p_code: String(code || '') }).catch(function () { return null; });
+  }
+
   /* ---------------- RPC موحّد ---------------- */
   function rpc(name, body) {
     return ping().then(function (mode) {
@@ -800,6 +823,11 @@
     teamMembers: teamMembers,
     teamStats: teamStats,
     aiChat: aiChat,
+    allFaq: allFaq,
+    adminFaqList: adminFaqList,
+    adminSaveFaq: adminSaveFaq,
+    adminToggleFaq: adminToggleFaq,
+    productByCode: productByCode,
     aiVision: aiVision,
     aiStatus: aiStatus,
     saveAi: saveAi,

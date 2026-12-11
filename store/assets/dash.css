@@ -431,3 +431,82 @@ body.ds-modal-open{overflow:hidden}
 .of-prod img{width:46px; height:46px; flex:0 0 46px; object-fit:contain; border-radius:9px; background:#fff; border:1px solid #eef0f8; padding:2px}
 .of-prod b{display:block; font-size:.84rem; font-weight:900; color:#20263f; line-height:1.5}
 .of-prod small{display:block; color:#5b4bff; font-size:.74rem; font-weight:800; margin-top:.15rem}
+
+/* ============ كود التتبع واللينك القصير ============ */
+.track-grid{display:grid; grid-template-columns:180px 1fr; gap:.7rem; align-items:start}
+.track-code{background:#f5f3ff; border:1px dashed #cfc9ff; border-radius:14px; padding:.7rem .8rem; text-align:center}
+.track-code small{display:block; color:#7b8199; font-size:.72rem; font-weight:800}
+.track-code b{display:block; font-family:'Cairo',sans-serif; font-size:1.3rem; font-weight:900; color:#4b3bff; letter-spacing:2px; direction:ltr; margin-top:.2rem}
+.track-links label{display:flex; flex-direction:column; gap:.3rem; font-size:.78rem; font-weight:800; color:#4a4f68; margin:0 0 .5rem}
+.track-links input{border:1px solid #e2e5f0; background:#fafbff; border-radius:12px; padding:.6rem .7rem; font-family:inherit; font-size:.84rem; font-weight:800; color:#20263f; width:100%}
+@media (max-width:640px){ .track-grid{grid-template-columns:1fr} }
+
+/* ============ اختيار المنتج في فورم الأوردر ============ */
+.of-pick{margin-bottom:.6rem}
+.of-pick input[type=search]{margin-bottom:.35rem}
+.of-pick select{
+  border:1px solid #e2e0ef; border-radius:12px; padding:.35rem; font:inherit; font-size:.86rem;
+  font-weight:700; color:#20263f; background:#fff; width:100%; min-height:132px;
+}
+.of-pick select option{padding:.35rem .4rem; border-radius:8px}
+.of-pick select option:checked{background:#ede9ff; color:#4338ca; font-weight:900}
+
+/* ============ المساعد الذكي ============ */
+.ai-box{display:flex; flex-direction:column}
+.ai-chat{
+  display:flex; flex-direction:column; gap:.55rem; max-height:420px; overflow-y:auto;
+  padding:.2rem .1rem .4rem; margin-bottom:.6rem;
+}
+.ai-msg{display:flex; gap:.45rem; align-items:flex-start}
+.ai-msg .ai-av{
+  width:30px; height:30px; flex:0 0 30px; border-radius:50%; display:grid; place-items:center;
+  background:#f2f0ff; font-size:.9rem;
+}
+.ai-msg.me .ai-av{background:#e9f7ef}
+.ai-tx{
+  background:#f7f8fd; border:1px solid #eef0f8; border-radius:14px; padding:.55rem .7rem;
+  font-size:.86rem; font-weight:700; color:#262c47; line-height:1.9; max-width:min(560px,88%);
+}
+.ai-msg.me{flex-direction:row-reverse}
+.ai-msg.me .ai-tx{background:#5b4bff; border-color:#5b4bff; color:#fff}
+.ai-wait .ai-tx{color:#8b92ab; font-style:italic}
+.ai-sugg{display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.55rem}
+.ai-chip{
+  border:1px solid #e2e5f0; background:#fff; color:#4b3bff; border-radius:999px;
+  padding:.32rem .75rem; font-family:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
+}
+.ai-chip:hover{background:#f5f3ff; border-color:#cfc9ff}
+.ai-form{display:flex; gap:.4rem; align-items:center}
+.ai-form input{
+  flex:1; border:1px solid #e2e0ef; border-radius:12px; padding:.65rem .8rem; font:inherit;
+  font-size:.88rem; font-weight:700; color:#20263f; background:#fafbff;
+}
+.ai-form input:focus{outline:none; border-color:#8b7bff; background:#fff}
+.ai-mic{
+  width:42px; height:42px; flex:0 0 42px; border-radius:50%; border:1px solid #e2e0ef;
+  background:#f7f6ff; cursor:pointer; font-size:1.05rem; display:grid; place-items:center;
+}
+.ai-mic:hover{background:#ede9ff; border-color:#cfc9ff}
+.ai-reason{
+  margin:.1rem 0 .2rem; font-size:.72rem; font-weight:800; color:#128a54;
+  background:#eefbf3; border-radius:10px; padding:.32rem .5rem; line-height:1.7;
+}
+@media (max-width:640px){
+  .ai-chat{max-height:340px}
+  .ai-tx{font-size:.82rem}
+}
+
+/* ============ صفحات المعلومات جوه اللوحة ============ */
+.info-body{max-height:70vh; overflow:auto; padding-inline-end:.2rem}
+.info-doc{font-size:.88rem; font-weight:700; color:#3a4060; line-height:2}
+.info-doc h1,.info-doc h2,.info-doc h3{font-family:'Cairo',sans-serif; color:#15192b; font-weight:900; margin:.8rem 0 .4rem}
+.info-doc h1{font-size:1.05rem}
+.info-doc h2{font-size:.98rem}
+.info-doc p{margin:.4rem 0}
+.info-doc ul,.info-doc ol{padding-inline-start:1.2rem; margin:.4rem 0}
+.info-doc .page-head,.info-doc .crumb{display:none}
+.info-doc a{color:#5b4bff}
+
+.dash-foot .foot-link{
+  background:none; border:0; padding:0; font:inherit; color:#5b4bff; cursor:pointer; font-weight:800;
+}
