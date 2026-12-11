@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:14:09.356Z",
+ "at": "2026-12-11T19:17:40.171Z",
  "base": "https://egytvpro.ct.ws",
  "first_bytes": 841,
  "challenge": true,
@@ -22,7 +22,7 @@
    "هدايا"
   ],
   "cards": 92,
-  "cats": 9,
+  "cats": 0,
   "empty": null,
   "nav": [
    "الرئيسية",
@@ -35,7 +35,7 @@
   "shop_icons": 3,
   "cta_removed": true,
   "banner_hidden": true,
-  "footer_ok": false,
+  "footer_ok": true,
   "manifest": true,
   "install_btn": true,
   "cam_btn": 1,
