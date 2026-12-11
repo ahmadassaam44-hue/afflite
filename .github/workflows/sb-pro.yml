@@ -116,6 +116,21 @@ jobs:
           # 5) تحقق
           out['products_cols']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='products' order by ordinal_position;",'pcols') or [])]
           out['policies']=[(r['tablename'],r['policyname'],r['cmd']) for r in (q("select tablename,policyname,cmd from pg_policies where schemaname='public' order by tablename;",'pol') or [])]
+          out['orders_cols_after']=[r['column_name'] for r in (q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' order by ordinal_position;",'orders_cols_after') or [])]
+
+          # 6) اختبار حقيقي: إدخال طلب فيه صورة وسعر تقريبي ثم حذفه
+          ins=q("""insert into public.orders
+                     (user_email, platform, product_id, pname, qty, unit_price, total,
+                      customer_name, customer_phone, city, note, image_url, market_price, status)
+                   values ('selftest@store','store','','اختبار الصورة والسعر',1,0,0,
+                           'اختبار','01000000000','القاهرة','ملاحظات','https://example.com/x.webp',100,'جديد')
+                   returning id;""",'order_insert_test')
+          if ins:
+              out['order_insert_test']='ok'
+              q("delete from public.orders where user_email='selftest@store';",'order_test_cleanup')
+          else:
+              out['order_insert_test']='failed'
+
           out['counts']=q("select (select count(*) from public.products) products, (select count(*) from public.reviews) reviews, (select count(*) from public.orders) orders;",'counts')
           json.dump(out,open('data/_sb_pro.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps({k:v for k,v in out.items() if k in ('orders_cols','reviews_cols','counts','errors')},ensure_ascii=False)[:1200])
