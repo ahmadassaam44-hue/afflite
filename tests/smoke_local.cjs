@@ -1,0 +1,106 @@
+/* اختبار سريع محلي بدون نت: بيموّك Supabase وبيتأكد إن الصفحات بترسم فعلاً */
+const fs = require('fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const PRODS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => ({
+  uid: 'p#' + i,
+  ext_id: 'SKU' + i,
+  name: 'منتج تجريبي رقم ' + i,
+  price_num: 100 + i * 10,
+  price_text: (100 + i * 10) + ' جنيه',
+  commission_num: 10,
+  stock_num: i === 3 ? 0 : 20 + i,
+  images: ['https://example.com/a' + i + '.webp', 'https://example.com/b' + i + '.webp'],
+  description: 'وصف تجريبي للمنتج',
+  category: i % 3 === 0 ? 'Housewares' : (i % 3 === 1 ? 'إلكترونيات' : 'beauty'),
+  rank_num: i,
+  updated_at: '2026-12-0' + (i % 9 + 1) + 'T00:00:00Z'
+}));
+
+function fakeFetch(url) {
+  const u = String(url);
+  const body = (obj, headers) => Promise.resolve({
+    ok: true,
+    status: 200,
+    headers: { get: (k) => (headers || {})[String(k).toLowerCase()] || null },
+    json: () => Promise.resolve(obj),
+    text: () => Promise.resolve(JSON.stringify(obj))
+  });
+  if (u.includes('/rest/v1/reviews')) return body([]);
+  if (u.includes('/rest/v1/products')) {
+    const m = u.match(/uid=eq\.([^&]+)/);
+    if (m) {
+      const uid = decodeURIComponent(m[1]);
+      const p = PRODS.find((x) => x.uid === uid);
+      return body(p ? [p] : []);
+    }
+    const all = /limit=(\d+)/.test(u) ? Number(u.match(/limit=(\d+)/)[1]) : 24;
+    return body(PRODS.slice(0, Math.min(all, PRODS.length)), { 'content-range': '0-' + (PRODS.length - 1) + '/' + PRODS.length });
+  }
+  return body([]);
+}
+
+function inline(file) {
+  let html = fs.readFileSync(file, 'utf8');
+  html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
+    try { return '<script>' + fs.readFileSync('store/' + src.split('?')[0], 'utf8') + '</script>'; } catch (e) { return ''; }
+  });
+  html = html.replace(/<link[^>]*href="https?:[^"]*"[^>]*>/g, '');
+  return html;
+}
+
+async function open(file, query, wait) {
+  const errs = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errs.push(String(e.message || e)));
+  const dom = new JSDOM(inline(file), {
+    url: 'http://localhost/' + file.replace('store/', '') + (query || ''),
+    runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(w) { w.fetch = fakeFetch; w.AbortController = globalThis.AbortController; }
+  });
+  await new Promise((r) => setTimeout(r, wait || 1500));
+  return { d: dom.window.document, errs };
+}
+
+(async () => {
+  const out = {};
+  const home = await open('store/index.html');
+  out.home = {
+    sections: [...home.d.querySelectorAll('#homeSections .sec-title h2')].map((h) => h.textContent.trim()),
+    cards: home.d.querySelectorAll('#homeSections .card').length,
+    cats: home.d.querySelectorAll('#homeCats .cat-tile').length,
+    errs: home.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+  };
+
+  const prods = await open('store/products.html');
+  out.products = { cards: prods.d.querySelectorAll('#prodGrid .card').length, errs: prods.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3) };
+
+  const cat = await open('store/category.html', '?c=home');
+  out.category = { title: (cat.d.querySelector('#catTitle') || {}).textContent, cards: cat.d.querySelectorAll('#catGrid .card').length };
+
+  const token = Buffer.from('p#5').toString('base64url');
+  const prod = await open('store/product.html', '?p=' + token, 2500);
+  out.product = {
+    title: (prod.d.querySelector('.pd-title') || {}).textContent,
+    buy: !!prod.d.querySelector('#pdOrder'),
+    specs: prod.d.querySelectorAll('.spec-list li').length,
+    info_cards: prod.d.querySelectorAll('.pd-ic').length,
+    review_form: !!prod.d.querySelector('#revForm'),
+    bundle: prod.d.querySelectorAll('.bundle-item').length,
+    related: prod.d.querySelectorAll('#relGrid .card').length,
+    errs: prod.errs.filter((e) => /not defined|is not a function/.test(e)).slice(0, 3)
+  };
+
+  const reg = await open('store/register.html');
+  out.register = {
+    govs: reg.d.querySelectorAll('#regGov option').length,
+    city_before: reg.d.querySelectorAll('#regCity option').length
+  };
+  reg.d.querySelector('#regGov').value = 'القاهرة';
+  reg.d.querySelector('#regGov').dispatchEvent(new reg.d.defaultView.Event('change'));
+  out.register.city_after_cairo = reg.d.querySelectorAll('#regCity option').length;
+
+  console.log(JSON.stringify(out, null, 1));
+  const bad = JSON.stringify(out).match(/not defined|is not a function/g);
+  process.exit(bad ? 1 : 0);
+})();

@@ -1,66 +1,18 @@
 {
- "at": "2026-12-11T13:47:40.241Z",
+ "at": "2026-12-11T15:01:00.052Z",
  "home": {
-  "hero": "١٥٩",
-  "cards": 32,
-  "first": {
-   "name": "Self-wringing microfiber flat floor mop",
-   "price": "٣٤٥ ج",
-   "img": true,
-   "href": "product.html?p=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy"
-  },
+  "hero": "159",
+  "cards": 0,
+  "first": null,
   "empty": null,
-  "sections": [
-   "أحدث المنتجات",
-   "الأكثر مبيعاً",
-   "أفضل المنتجات",
-   "الأكثر مشاهدة"
-  ],
-  "per_section": [
-   8,
-   8,
-   8,
-   8
-  ],
-  "cats": [
-   "المنزل والمطبخ",
-   "إلكترونيات",
-   "الصحة والجمال",
-   "مستلزمات الأطفال",
-   "ألعاب وترفيه",
-   "رياضة",
-   "مستلزمات السيارات",
-   "إكسسوارات وشنط",
-   "هدايا",
-   "منتجات متنوعة"
-  ],
+  "sections": [],
+  "per_section": [],
+  "cats": [],
   "topbar_links": [
    "تسجيل الدخول",
-   "تسجيل",
-   "انضم كمسوّق"
+   "سجّل كمسوق"
   ],
   "leaks": []
- },
- "product": {
-  "title": "Self-wringing microfiber flat floor mop",
-  "price": "٣٤٥ ج",
-  "thumbs": 1,
-  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/a2153a97a3dd2ce3/0.webp",
-  "specs": 6,
-  "order_href": "order.html?prod=c2hvcG1hcnQjYmNmM2ZhOTMtMTE3OS00MGRmLWFkNjEtNmRhMGNjNGEwNjMy&name=Self-wringing%20microfiber%20flat%20floor%20mop&price=345",
-  "related": 8,
-  "qty_stepper": true,
-  "empty": null,
-  "leaks": [],
-  "img_status": 200,
-  "img_host": "hbhuxhphlpgwqynstytw.supabase.co"
- },
- "order": {
-  "name": "Self-wringing microfiber flat floor mop",
-  "price": "٣٤٥ ج للقطعة",
-  "img": true,
-  "readonly": true,
-  "value": "Self-wringing microfiber flat floor mop"
  },
  "login": {
   "mail": true,
@@ -75,16 +27,19 @@
  "reset": {
   "code": true,
   "pass": true,
-  "who": "بعتنالك كود على test@mail.com — اكتبه واختار كلمة السر الجديدة (الكود صالح ساعة)."
+  "who": "اكتب الكود اللي وصلك على الإيميل، واختار كلمة السر الجديدة."
  },
  "register": {
   "fields": [
    "regName",
    "regMail",
    "regPhone",
+   "regWa",
    "regPass",
    "regPass2"
   ],
+  "gov_options": 1,
+  "city_options": 1,
   "btn": true
  },
  "marketer": {

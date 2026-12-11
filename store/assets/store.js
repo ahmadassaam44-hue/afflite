@@ -131,6 +131,31 @@
   }
 
   /* ---------------- صفحة الرئيسية ---------------- */
+  /* ---------- كاتيجوريهات موحّدة (من غير أي اسم متجر) ---------- */
+  var CATS = [
+    { key: 'home',   label: 'المنزل والمطبخ',      m: ['housewares', 'home', 'المنزل', 'مطبخ', 'kitchen', 'أدوات منزلية'] },
+    { key: 'elec',   label: 'إلكترونيات',          m: ['electron', 'إلكترون', 'الكترون', 'تكنولوجيا'] },
+    { key: 'beauty', label: 'الصحة والجمال',       m: ['beauty', 'health', 'العناية', 'تجميل', 'صحة'] },
+    { key: 'kids',   label: 'مستلزمات الأطفال',    m: ['nursing', 'baby', 'أطفال', 'اطفال', 'رضاعة'] },
+    { key: 'fun',    label: 'ألعاب وترفيه',        m: ['entertainment', 'games', 'لعبة', 'ألعاب', 'ترفيه'] },
+    { key: 'sport',  label: 'رياضة',               m: ['sport', 'رياض'] },
+    { key: 'car',    label: 'مستلزمات السيارات',   m: ['car', 'سيار'] },
+    { key: 'acc',    label: 'إكسسوارات وشنط',      m: ['accessor', 'إكسسوار', 'bag', 'شنط', 'حقيب'] },
+    { key: 'gift',   label: 'هدايا',               m: ['gift', 'هدايا'] }
+  ];
+  var CAT_OTHER = { key: 'other', label: 'منتجات متنوعة' };
+
+  function catOf(p) {
+    var raw = String((p && p.category) || '').toLowerCase();
+    if (!raw) return CAT_OTHER;
+    for (var i = 0; i < CATS.length; i++) {
+      for (var j = 0; j < CATS[i].m.length; j++) {
+        if (raw.indexOf(String(CATS[i].m[j]).toLowerCase()) >= 0) return CATS[i];
+      }
+    }
+    return CAT_OTHER;
+  }
+
   function sectionHtml(title, rows, moreHref) {
     if (!rows || !rows.length) return '';
     return '<div class="sec-title"><h2>' + esc(title) + '</h2>' +
@@ -343,6 +368,147 @@
     }).catch(function () { box.innerHTML = ''; });
   }
 
+  function productCard(p) {
+    var href = 'product.html?p=' + encId(p.key);
+    var orderHref = 'order.html?prod=' + encId(p.key) +
+      '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
+    var img = p.image_url
+      ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+      : '<span class="p-ph">🛍️</span>';
+    var stock = Number(p.stock) || 0;
+    return '<article class="card">' +
+      '<a class="card-img" href="' + href + '" aria-label="' + esc(p.name) + '">' + img +
+        (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>' : '') + '</a>' +
+      '<div class="card-body">' +
+        '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
+        '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+        '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
+          (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span></div>' +
+        '<div class="card-actions">' +
+          '<a class="btn-add" href="' + orderHref + '">اطلب الآن</a>' +
+          '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  /* ---------------- صفحة المنتج (زي أمازون/نون) ---------------- */
+  function pageProduct() {
+    var box = $('#productDetail');
+    var uid = decId(qs('p') || '') || qs('id') || qs('uid');
+    if (!box) return;
+    if (!uid) { box.innerHTML = '<div class="empty">اختار منتج من <a href="products.html">المنتجات</a>.</div>'; return; }
+    box.innerHTML = '<div class="empty">بنحمّل المنتج…</div>';
+
+    window.SB.getProduct(uid).then(function (p) {
+      if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
+      document.title = p.name + ' | Daily Store';
+      var imgs = (p.images && p.images.length ? p.images : [p.image_url]).filter(Boolean);
+      var main = imgs[0] || '';
+      var thumbs = imgs.length > 1
+        ? '<div class="thumbs">' + imgs.slice(0, 8).map(function (g, i) {
+            return '<img src="' + esc(g) + '" data-full="' + esc(g) + '"' + (i === 0 ? ' class="sel"' : '') +
+              ' alt="' + esc(p.name) + '" loading="lazy" />';
+          }).join('') + '</div>'
+        : '<div class="thumbs"><img src="' + esc(main) + '" class="sel" alt="" /></div>';
+      var orderHref = 'order.html?prod=' + encId(p.key) +
+        '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
+      var stock = Number(p.stock) || 0;
+      var specs = [
+        ['المتجر', 'ديلي ستور'],
+        ['كود المنتج', p.ext_id || p.key || '—'],
+        ['القسم', catOf(p).label],
+        ['المخزون', stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية'],
+        ['الدفع', 'عند الاستلام'],
+        ['التوصيل', 'لكل محافظات مصر'],
+        ['آخر تحديث', (p.updated_at || '').slice(0, 10) || '—']
+      ];
+      if (p.material) specs.push(['الخامة', p.material]);
+      if (p.warranty) specs.push(['الضمان', p.warranty]);
+      var specsHtml = specs.map(function (r) {
+        return '<li><b>' + esc(r[0]) + '</b><span>' + esc(String(r[1])) + '</span></li>';
+      }).join('');
+
+      box.innerHTML =
+        '<div class="backbar" style="margin-bottom:.6rem"><a class="btn btn-soft btn-sm" href="products.html">‹ كل المنتجات</a> ' +
+          '<a class="btn btn-ghost2 btn-sm" href="category.html?c=' + encodeURIComponent(catOf(p).key) + '">' + esc(catOf(p).label) + '</a></div>' +
+        '<div class="prod-layout">' +
+          '<div class="pd-gallery">' +
+            '<div class="prod-main-wrap"><img class="prod-main-img" id="pdMain" src="' + esc(main) + '" alt="' + esc(p.name) + '" /></div>' + thumbs +
+          '</div>' +
+          '<div class="pd-info">' +
+            '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
+            '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
+            '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
+              (stock > 0 ? 'متوفر في المخزن · اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
+            (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
+            '<div class="buy-box">' +
+              '<div class="pd-price">' + window.SB.money(p.price) + '</div>' +
+              (p.price_text ? '<div class="hint">السعر المسجّل عند المورد: ' + esc(p.price_text) + '</div>' : '') +
+              '<div class="pd-meta" style="margin:.4rem 0">✅ دفع عند الاستلام · 🚚 شحن لكل المحافظات · 🔄 استرجاع لو وصلك بايظ</div>' +
+              '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
+                '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
+                '<span id="pdQtyVal">1</span>' +
+                '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
+              '<div class="pd-actions">' +
+                '<a class="btn-add" id="pdOrder" href="' + orderHref + '">' + (stock > 0 ? 'اطلب الآن' : 'نفدت الكمية') + '</a>' +
+                '<a class="btn btn-soft" href="products.html">كل المنتجات</a>' +
+              '</div>' +
+              '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '" style="margin-top:.5rem">' +
+                (stock > 0 ? 'المتاح: ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+            '</div>' +
+            '<h3 style="margin:1rem 0 .4rem; font-weight:900">المواصفات</h3>' +
+            '<ul class="spec-list">' + specsHtml + '</ul>' +
+            '<div class="pd-info-cards">' +
+              '<div class="pd-ic"><b>🚚 الشحن</b><span>لكل محافظات مصر — الشحن بيتحدد حسب المحافظة قبل التأكيد.</span></div>' +
+              '<div class="pd-ic"><b>💵 الدفع</b><span>عند الاستلام — بتدفع لما المنتج يوصلك.</span></div>' +
+              '<div class="pd-ic"><b>🔄 الاسترجاع</b><span>لو وصلك بايظ أو مش مطابق، بيرجع والمخزون بيتحدّث تلقائيًا.</span></div>' +
+              '<div class="pd-ic"><b>📦 التوفر</b><span>' + (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة جاهزة للشحن' : 'نفدت الكمية حاليًا') + '</span></div>' +
+            '</div>' +
+            '<div id="pdMedia"></div>' +
+            '<div id="pdReviews"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sec-title"><h2>اطلبه مع… (بندل)</h2><span class="hint">وفّر وقت الشحن بطلبهم مع بعض</span></div>' +
+        '<div class="bundle-box" id="pdBundle"><div class="empty">بنحمّل البندل…</div></div>' +
+        '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html">كل المنتجات ‹</a></div>' +
+        '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
+
+      $$('#productDetail .thumbs img').forEach(function (im) {
+        im.onclick = function () {
+          $$('#productDetail .thumbs img').forEach(function (x) { x.classList.remove('sel'); });
+          im.classList.add('sel');
+          if ($('#pdMain')) $('#pdMain').src = im.getAttribute('data-full') || im.src;
+        };
+      });
+
+      var qty = 1;
+      function upd() {
+        var a = $('#pdOrder'); if (a) a.href = orderHref + '&qty=' + qty;
+        if ($('#pdQtyVal')) $('#pdQtyVal').textContent = qty;
+      }
+      function setQty(n) { qty = Math.max(1, Math.min(stock || 1, n)); upd(); }
+      if ($('#pdMinus')) $('#pdMinus').onclick = function () { setQty(qty - 1); };
+      if ($('#pdPlus')) $('#pdPlus').onclick = function () { setQty(qty + 1); };
+      upd();
+      if (stock <= 0 && $('#pdOrder')) $('#pdOrder').removeAttribute('href');
+
+      renderReviews(p);
+      renderMedia(p);
+      renderBundle(p);
+
+      window.SB.listProducts({ limit: 12 }).then(function (r) {
+        var g = $('#relGrid');
+        if (!g) return;
+        var rows = (r.rows || []).filter(function (x) { return x.key !== p.key; }).slice(0, 8);
+        g.innerHTML = rows.length ? rows.map(productCard).join('')
+          : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مشابهة حاليًا.</div>';
+      });
+    }).catch(function (e) {
+      box.innerHTML = '<div class="empty">تعذّر تحميل المنتج: ' + esc(e.message) + '</div>';
+    });
+  }
+
   function pageProducts() {
     var state = { q: qs('q'), cat: qs('cat') };
     var form = $('#prodSearch');
@@ -386,11 +552,86 @@
     }
   }
 
+  /* ---------------- صفحة القسم ---------------- */
+  function pageCategory() {
+    var key = qs('c') || '';
+    var cur = null;
+    if (key) {
+      cur = CATS.filter(function (c) { return c.key === key; })[0] || (key === 'other' ? CAT_OTHER : null);
+    }
+    var grid = $('#catGrid');
+    var tiles = $('#allCats');
+    var chips = $('#catChips');
+    var title = $('#catTitle');
+    var sub = $('#catSub');
+    var cl = $('#catCount');
+
+    if (cur && title) {
+      title.textContent = cur.label;
+      document.title = cur.label + ' | Daily Store — ديلي ستور';
+    }
+
+    window.SB.allProducts().then(function (all) {
+      window.__all = all;
+      var counts = {};
+      all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
+      var list = CATS.filter(function (c) { return counts[c.key]; });
+      if (counts.other) list = list.concat([CAT_OTHER]);
+
+      function tile(c, n) {
+        return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
+          '<b>' + esc(c.label) + '</b><span>' + n.toLocaleString('ar-EG') + ' منتج</span></a>';
+      }
+
+      if (tiles) {
+        tiles.innerHTML = key
+          ? list.map(function (c) { return tile(c, counts[c.key] || 0); }).join('')
+          : '';
+      }
+
+      if (chips) {
+        chips.innerHTML = ['<a class="chip' + (!key ? ' active' : '') + '" href="category.html">كل الأقسام</a>']
+          .concat(list.map(function (c) {
+            return '<a class="chip' + (key === c.key ? ' active' : '') + '" href="category.html?c=' +
+              encodeURIComponent(c.key) + '">' + esc(c.label) + '</a>';
+          })).join('');
+      }
+
+      var rows = key
+        ? all.filter(function (p) { return catOf(p).key === key; })
+        : [];
+
+      if (cl) cl.textContent = key ? (rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج في القسم' : '') : '';
+
+      if (grid) {
+        if (!key) {
+          grid.innerHTML = '';
+        } else {
+          grid.innerHTML = rows.length ? rows.map(productCard).join('')
+            : '<div class="empty" style="grid-column:1/-1">مفيش منتجات في القسم ده حاليًا.</div>';
+        }
+      }
+
+      if (!key && sub) sub.textContent = 'اختار القسم اللي يعجبك — كل منتجات القسم في صفحة واحدة.';
+      else if (sub && cur) sub.textContent = 'كل منتجات ' + cur.label + ' في صفحة واحدة — الأسعار والمخزون متحدّثين.';
+    }).catch(function (e) {
+      if (grid) grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+    });
+  }
+
   /* ---------------- صفحة الطلب ---------------- */
-  var GOVS = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الدقهلية', 'الشرقية', 'المنوفية',
+  var GOVS_FALLBACK = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الدقهلية', 'الشرقية', 'المنوفية',
     'الغربية', 'البحيرة', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء',
     'جنوب سيناء', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان',
     'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
+  function govList() {
+    var eg = window.EG;
+    if (eg && typeof eg === 'object') {
+      var keys = Object.keys(eg);
+      if (keys.length >= 20) return keys;
+    }
+    return GOVS_FALLBACK;
+  }
 
   function pageOrder() {
     var name = qs('name'), price = Number(qs('price')) || 0, key = decId(qs('prod') || '') || qs('svc') || '';
@@ -694,8 +935,8 @@
 
   /* ---------- محافظات ومدن ---------- */
   function fillGovs(sel, current) {
-    if (!sel || !window.EG) return;
-    var govs = Object.keys(window.EG);
+    if (!sel) return;
+    var govs = govList();
     sel.innerHTML = '<option value="">اختار المحافظة</option>' +
       govs.map(function (g) { return '<option' + (g === current ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('');
   }
