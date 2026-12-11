@@ -232,23 +232,33 @@ class CookieLoader extends ResourceLoader {
     dom6.window.close();
   } catch (e) { out.order_form = { error: String(e).slice(0, 140) }; }
 
-  /* فحص ملفات التثبيت (PWA) على السيرفر — مسارات مختلفة عشان نعرف فين المشكلة */
+  /* فحص ملفات التثبيت (PWA) — بعد تخطي حماية الاستضافة (aes.js) بكوكي من جلسة jsdom */
   try {
     const B = 'https://egytvpro.ct.ws/';
-    const paths = ['manifest.webmanifest', 'store/manifest.webmanifest', 'sw.js', 'store/sw.js',
-                   'assets/icons/icon-192.png', 'store/assets/icons/icon-192.png', 'store/index.html'];
-    const rows = {};
+    let ck = '';
+    try {
+      const d0 = new JSDOM(fs.readFileSync('store/index.html', 'utf8'), {
+        url: B, runScripts: 'dangerously', resources: 'usable', pretendToBeVisual: true
+      });
+      await new Promise((r) => setTimeout(r, 6000));
+      ck = d0.window.document.cookie || '';
+      d0.window.close();
+    } catch (e) {}
+    const withCk = (u) => fetch(u, { headers: ck ? { Cookie: ck } : {} });
+    const rows = { cookie: ck ? ck.slice(0, 40) : '' };
+    const paths = ['manifest.webmanifest', 'sw.js', 'assets/icons/icon-192.png'];
     for (const pth of paths) {
       try {
-        const r = await fetch(B + pth, { redirect: 'follow' });
+        const r = await withCk(B + pth);
         const buf = Buffer.from(await r.arrayBuffer());
-        const head = buf.slice(0, 90).toString('utf8').replace(/\s+/g, ' ');
-        rows[pth] = {
-          status: r.status,
-          ctype: r.headers.get('content-type'),
-          bytes: buf.length,
-          head: head.slice(0, 70)
-        };
+        const txt = buf.slice(0, 160).toString('utf8');
+        const row = { status: r.status, ctype: r.headers.get('content-type'), bytes: buf.length };
+        if (/\.(webmanifest)$/.test(pth)) {
+          try { const j = JSON.parse(buf.toString('utf8')); row.name = j.name; row.icons = (j.icons || []).length; row.display = j.display; } catch (e) { row.parse = 'fail'; }
+        }
+        if (pth === 'sw.js') { row.is_js = /addEventListener\('install'/.test(buf.toString('utf8')); }
+        if (pth.endsWith('.png')) { row.png = txt.slice(1, 4) === 'PNG'; }
+        rows[pth] = row;
       } catch (e) { rows[pth] = { error: String(e).slice(0, 90) }; }
     }
     out.pwa_files = rows;
