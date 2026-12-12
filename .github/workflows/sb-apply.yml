@@ -92,17 +92,17 @@ jobs:
                   out['t_admin_products'] = q(claims + " select jsonb_array_length(public.admin_products()) as n;", 't_admin_products')
                   out['t_admin_products_search'] = q(claims + " select jsonb_array_length(public.admin_products('بلا')) as n;", 't_admin_products_search')
                   out['t_admin_payouts'] = q(claims + " select count(*)::int as n from public.admin_payouts();", 't_admin_payouts')
-                  out['t_admin_update_noop'] = q(claims + " select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null,null,null,null,null,null) as ok;", 't_admin_update_noop')
+                  out['t_admin_update_noop'] = q(claims + " select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::numeric, null::numeric, null::text, null::boolean) as ok;", 't_admin_update_noop')
               out['t_ai_vision_empty'] = q("select public.ai_vision('') as v;", 't_ai_vision_empty')
               out['t_comm_trigger'] = q("""
                 do $t$
-                declare uid uuid; oid bigint; amt numeric; n int;
+                declare puid uuid; oid bigint; amt numeric; n int;
                 begin
-                  select uid into uid from public.products where coalesce(cashback_num,0) > 0 order by rank_num nulls last limit 1;
-                  if uid is null then raise notice 'no product'; return; end if;
+                  select p.uid into puid from public.products p where coalesce(p.cashback_num,0) > 0 order by p.rank_num nulls last limit 1;
+                  if puid is null then raise notice 'no product'; return; end if;
                   insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
                                             customer_name, customer_phone, city, status, marketer_ref)
-                  values ('smoke@test.local','store', uid::text, 'SMOKE TEST', 2, 0, 0, 0,
+                  values ('smoke@test.local','store', puid::text, 'SMOKE TEST', 2, 0, 0, 0,
                           'SMOKE', '01000000000', 'القاهرة', 'قيد التأكيد', 'SMOKE')
                   returning id into oid;
                   select amount into amt from public.commissions where order_id = oid;
