@@ -31,6 +31,7 @@ on:
       - 'supabase/migrations/20270106_ai_models_refresh.sql'
       - 'supabase/migrations/20270107_ai_net_timeout.sql'
       - 'supabase/migrations/20270108_ai_google_tokens.sql'
+      - 'supabase/migrations/20270109_ai_fast_fallback.sql'
 
 permissions:
   contents: write
@@ -109,6 +110,7 @@ jobs:
               q(open('supabase/migrations/20270106_ai_models_refresh.sql', encoding='utf-8').read(), 'ai_models_20270106')
               q(open('supabase/migrations/20270107_ai_net_timeout.sql', encoding='utf-8').read(), 'ai_timeout_20270107')
               q(open('supabase/migrations/20270108_ai_google_tokens.sql', encoding='utf-8').read(), 'ai_tokens_20270108')
+              q(open('supabase/migrations/20270109_ai_fast_fallback.sql', encoding='utf-8').read(), 'ai_fallback_20270109')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
               time.sleep(10)
