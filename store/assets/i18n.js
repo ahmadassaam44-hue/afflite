@@ -92,7 +92,13 @@
     'pd.loadrel': ['بنحمّل منتجات مشابهة…', 'Loading similar products…'],
     'pd.norel': ['مفيش منتجات مشابهة حاليًا.', 'No similar products right now.'],
     'foot.tagline': ['منتجات مختارة · دفع عند الاستلام · شحن لكل المحافظات', 'Selected products · Cash on delivery · Shipping everywhere'],
-    'foot.pay': ['الدفع عند الاستلام', 'Cash on delivery']
+    'foot.pay': ['الدفع عند الاستلام', 'Cash on delivery'],
+    'foot.chipShip': ['شحن لكل المحافظات', 'Shipping to all governorates'],
+    'foot.chipReturn': ['استبدال خلال 14 يوم', '14-day exchange'],
+    'foot.pitch': ['منتجات مختارة بعناية، أسعار واضحة، وطلب في دقيقة. الدفع عند الاستلام والشحن لكل المحافظات.', 'Carefully picked products, clear prices, order in a minute. Cash on delivery and shipping to all governorates.'],
+    'foot.affiliate': ['برنامج المسوّقين', 'Marketers program'],
+    'foot.how': ['ازاي أشتغل؟', 'How does it work?'],
+    'foot.join': ['افتح حساب مسوّق', 'Create a marketer account'],
   };
 
   /* --- ترجمة تلقائية للنصوص الثابتة في كل الصفحات (عربي → إنجليزي) --- */

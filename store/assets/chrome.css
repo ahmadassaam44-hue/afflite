@@ -1,0 +1,203 @@
+/* ============================================================================
+   chrome.css — التصميم الجديد للهيدر والفوتر (2027 اشتراك كل صفحات المتجر)
+   هيدر زجاجي فاتح + بحث pill + شيبس للتنقل، وفوتر غامق بحواف مدوّرة.
+   بيتحمّل آخر حاجة في <head> عشان يغلب أي ستايل قديم.
+   ========================================================================== */
+:root{
+  --chrome-ink:#0f172a;
+  --chrome-muted:#64748b;
+  --chrome-line:#e6ebf1;
+  --chrome-brand:#0f766e;
+  --chrome-brand2:#14b8a6;
+  --chrome-soft:#effcf9;
+}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{
+  background:linear-gradient(90deg,#0f766e 0%,#0e7490 55%,#155e75 100%);
+  color:#e6fffb; font-size:.78rem; font-weight:700; text-align:center;
+  padding:.42rem 1rem; display:flex; align-items:center; justify-content:center;
+  gap:.6rem; flex-wrap:wrap; letter-spacing:.1px;
+}
+.topbar b{color:#fff; font-weight:900}
+.topbar .tb-line{opacity:.95}
+.topbar .tb-links{display:inline-flex; align-items:center; gap:.4rem}
+.topbar .tb-links a{
+  color:#e6fffb !important; background:rgba(255,255,255,.16); padding:.18rem .62rem;
+  border-radius:999px; font-size:.74rem; font-weight:800; text-decoration:none !important;
+  border:1px solid rgba(255,255,255,.18); white-space:nowrap;
+}
+.topbar .tb-links a:hover{background:rgba(255,255,255,.3); color:#fff !important}
+.tb-lang{
+  border:1px solid rgba(255,255,255,.35) !important; background:rgba(255,255,255,.12) !important;
+  color:#fff !important; border-radius:999px; padding:.2rem .7rem !important;
+  font-weight:900 !important; font-size:.74rem !important; cursor:pointer; font-family:inherit;
+}
+.tb-lang:hover{background:rgba(255,255,255,.28) !important}
+
+/* ---------- الهيدر ---------- */
+header.site{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  color:var(--chrome-ink);
+  border-bottom:1px solid var(--chrome-line);
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+.header-in{max-width:1240px; margin:0 auto; padding:.55rem 1rem; display:flex; align-items:center; gap:.7rem; flex-wrap:wrap}
+.logo{color:var(--chrome-ink); gap:.6rem; padding:.18rem .28rem; border-radius:14px}
+.logo:hover{color:var(--chrome-ink); text-decoration:none; outline:0; background:#f1f5f9}
+.logo-mark{
+  width:40px; height:40px; border-radius:13px; border:0;
+  background:linear-gradient(135deg,var(--chrome-brand),var(--chrome-brand2));
+  box-shadow:0 8px 18px rgba(13,148,136,.28); font-size:1rem;
+}
+.logo-name{color:var(--chrome-ink); font-size:1.12rem}
+.logo-name span{color:var(--chrome-brand)}
+.logo-sub{color:var(--chrome-muted); font-size:.7rem; font-weight:700}
+
+/* البحث: pill */
+.search{
+  flex:1 1 260px; display:flex; gap:4px; align-items:center;
+  background:#f1f5f9; border:1px solid var(--chrome-line); border-radius:999px;
+  padding:4px; box-shadow:none; overflow:visible; min-width:0;
+}
+.search input{
+  flex:1; min-width:0; background:transparent; border:0; border-radius:999px;
+  min-height:40px; padding:.35rem .9rem; font-size:.92rem; color:var(--chrome-ink);
+}
+.search input:focus{outline:none; box-shadow:none}
+.search input::placeholder{color:#94a3b8}
+.search button, .search .btn-cta{
+  border:0 !important; border-radius:999px !important; min-height:40px;
+  padding:.5rem 1.15rem !important; font-weight:900; font-size:.86rem;
+  background:linear-gradient(135deg,var(--chrome-brand),var(--chrome-brand2)) !important;
+  color:#fff !important; box-shadow:0 6px 14px rgba(13,148,136,.25); white-space:nowrap;
+}
+.search button:hover{filter:brightness(1.06)}
+
+/* أيقونات الهيدر */
+.nav-actions{display:flex; align-items:center; gap:.4rem; flex-wrap:nowrap}
+.nav-actions .ic-btn, .nav-actions .user-chip{
+  width:40px; height:40px; border-radius:13px; background:#fff; border:1px solid var(--chrome-line);
+  display:grid; place-items:center; color:var(--chrome-ink); box-shadow:0 4px 12px rgba(15,23,42,.05);
+  font-size:1.02rem; padding:0; position:relative;
+}
+.nav-actions .ic-btn:hover{background:#f8fafc; color:var(--chrome-brand); text-decoration:none}
+.shop-bar{gap:.4rem}
+.ic-badge{
+  position:absolute; top:-6px; inset-inline-end:-6px; min-width:18px; height:18px; padding:0 4px;
+  border-radius:999px; background:linear-gradient(135deg,var(--chrome-brand),var(--chrome-brand2));
+  color:#fff; font-size:.66rem; font-weight:900; display:none; place-items:center; font-style:normal;
+}
+.ic-badge.on{display:grid}
+
+/* التنقل: شيبس */
+.mainnav{background:transparent; border-top:1px solid var(--chrome-line)}
+.mainnav-in{max-width:1240px; margin:0 auto; padding:.45rem 1rem; display:flex; gap:.3rem; overflow-x:auto; scrollbar-width:none}
+.mainnav-in::-webkit-scrollbar{display:none}
+.navlink{
+  color:#475569 !important; border:0; border-radius:999px; padding:.42rem .9rem;
+  font-size:.88rem; font-weight:800; white-space:nowrap; text-decoration:none !important;
+}
+.navlink:hover{color:var(--chrome-brand) !important; background:var(--chrome-soft)}
+.navlink.active{
+  color:#fff !important; background:linear-gradient(135deg,var(--chrome-brand),var(--chrome-brand2));
+  box-shadow:0 6px 14px rgba(13,148,136,.22);
+}
+
+/* ---------- الفوتر ---------- */
+footer.site-foot, .shop-foot{
+  margin:2.4rem 0 0; padding:0; border:0; border-radius:26px 26px 0 0;
+  background:
+    radial-gradient(1100px 360px at 12% 0%, rgba(20,184,166,.20), transparent 62%),
+    radial-gradient(900px 320px at 95% 10%, rgba(14,116,144,.18), transparent 60%),
+    linear-gradient(180deg,#0b1720 0%,#0a1118 100%);
+  color:#a8b7c2; box-shadow:0 -18px 40px rgba(11,23,32,.18);
+}
+footer.site-foot .foot-top, .shop-foot .foot-top{
+  display:grid; grid-template-columns:1.7fr 1fr 1fr 1fr; gap:1.6rem;
+  max-width:1240px; margin:0 auto; padding:2.1rem 1rem 1.5rem; text-align:start;
+}
+.foot-brand .foot-logo{
+  display:inline-flex; align-items:center; gap:.55rem; color:#fff; font-family:var(--font-head);
+  font-weight:900; font-size:1.05rem; text-decoration:none;
+}
+.foot-brand .foot-logo:hover{color:#fff; text-decoration:none}
+.foot-brand .logo-mark{width:38px; height:38px; border-radius:12px; font-size:.95rem}
+.foot-brand p{color:#93a4b1; font-size:.85rem; line-height:1.95; margin:.75rem 0 0; max-width:34rem}
+.foot-chips{display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.8rem}
+.foot-chips span{
+  font-size:.72rem; font-weight:800; color:#c7f9f0; background:rgba(20,184,166,.14);
+  border:1px solid rgba(20,184,166,.3); padding:.22rem .6rem; border-radius:999px;
+}
+.foot-col h4{color:#fff; font-size:.9rem; margin:0 0 .55rem; letter-spacing:.2px}
+.foot-col a{
+  color:#9fb1bd; display:block; padding:.22rem 0; font-size:.85rem; font-weight:600;
+  text-decoration:none; transition:color .15s ease, transform .15s ease;
+}
+.foot-col a:hover{color:#fff; text-decoration:none; transform:translateX(-3px)}
+[dir="ltr"] .foot-col a:hover{transform:translateX(3px)}
+.foot-bottom{
+  max-width:1240px; margin:0 auto; border-top:1px solid rgba(255,255,255,.08);
+  padding:.9rem 1rem 1.5rem; display:flex; justify-content:space-between; gap:.6rem;
+  flex-wrap:wrap; color:#7e8f9b; font-size:.78rem;
+}
+
+/* ---------- هيدر المتجر (shop / product) ---------- */
+.shop-top{
+  background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--chrome-line); padding:.6rem 0; margin-bottom:.6rem;
+}
+.shop-top.sticky{background:rgba(255,255,255,.92)}
+.shop-brand{color:var(--chrome-ink)}
+.shop-logo{
+  background:linear-gradient(135deg,var(--shop,#0f766e),var(--shop2,#14b8a6));
+  box-shadow:0 8px 18px rgba(13,148,136,.25); border-radius:13px;
+}
+.shop-search{background:#f1f5f9; border:1px solid var(--chrome-line); border-radius:999px; padding:4px}
+.shop-search input{background:transparent; border:0; border-radius:999px; min-height:38px}
+.shop-search input:focus{box-shadow:none}
+.shop-search button{
+  border:0; border-radius:999px; background:linear-gradient(135deg,var(--shop,#0f766e),var(--shop2,#14b8a6));
+  box-shadow:0 6px 14px rgba(13,148,136,.22);
+}
+.shop-ic{width:40px; height:40px; border-radius:13px; border-color:var(--chrome-line)}
+.shop-ic-b{background:linear-gradient(135deg,var(--shop,#0f766e),var(--shop2,#14b8a6))}
+.shop-lang{border:1px solid var(--chrome-line); background:#fff; border-radius:999px}
+
+/* ---------- موبايل ---------- */
+@media (max-width:900px){
+  footer.site-foot .foot-top, .shop-foot .foot-top{grid-template-columns:1fr 1fr; gap:1.2rem}
+}
+@media (max-width:560px){
+  .topbar{font-size:.72rem; padding:.38rem .6rem}
+  .topbar .tb-line{display:none}
+  .header-in{gap:.45rem; padding:.5rem .7rem}
+  .logo-sub{display:none}
+  .logo-name{font-size:1rem}
+  .search{order:3; flex-basis:100%; margin-top:.15rem}
+  .mainnav-in{padding:.4rem .7rem}
+  footer.site-foot .foot-top, .shop-foot .foot-top{grid-template-columns:1fr; padding-top:1.6rem}
+  footer.site-foot, .shop-foot{border-radius:22px 22px 0 0}
+  .foot-bottom{flex-direction:column; gap:.3rem; text-align:center}
+}
+
+/* ---------- دارك مود: نسيب الهيدر فاتح عشان التباين ---------- */
+@media (prefers-color-scheme:dark){
+  header.site{background:rgba(20,27,24,.92); border-bottom-color:#20302a}
+  .logo-name{color:#f1f5f9}
+  .logo-sub{color:#94a3b8}
+  .logo:hover{background:rgba(255,255,255,.06)}
+  .search{background:rgba(255,255,255,.08); border-color:#26352e}
+  .search input{color:#e8f1ec}
+  .nav-actions .ic-btn{background:rgba(255,255,255,.08); border-color:#26352e; color:#e8f1ec}
+  .mainnav{border-top-color:#20302a}
+  .navlink{color:#a7b8ae !important}
+  .shop-top{background:rgba(20,27,24,.92); border-bottom-color:#20302a}
+  .shop-brand{color:#f1f5f9}
+  .shop-search{background:rgba(255,255,255,.08); border-color:#26352e}
+  .shop-search input{color:#e8f1ec}
+  .shop-ic{background:rgba(255,255,255,.08); border-color:#26352e}
+}

@@ -211,9 +211,11 @@
     var u = window.SB.user();
     var nm = (u && u.user_metadata && u.user_metadata.full_name) || (u && u.email) || '';
     bar.innerHTML = u
-      ? '<a href="marketer.html">لوحة المسوّق</a>' +
-        '<a class="tb-join" href="#" id="tbLogout" title="' + esc(nm) + '">خروج</a>'
-      : '<a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a>';
+      ? '<a href="marketer.html">' + esc(T('nav.marketer', 'لوحة المسوّق')) + '</a>' +
+        '<a class="tb-join" href="#" id="tbLogout" title="' + esc(nm) + '">' + esc(T('nav.logout', 'خروج')) + '</a>'
+      : '<a href="login.html">' + esc(T('nav.login', 'تسجيل الدخول')) + '</a><a class="tb-join" href="register.html">' + esc(T('nav.join', 'سجّل كمسوق')) + '</a>';
+    /* زرار اللغة لازم يفضل موجود بعد إعادة الرسم */
+    if (window.I18N && window.I18N.btn && !bar.querySelector('[data-lang-btn]')) bar.appendChild(window.I18N.btn());
     /* لو الحساب أدمن: لينك سريع للوحة الأدمن */
     if (u && window.SB.adminCheck && !document.getElementById('tbAdmin')) {
       window.SB.adminCheck().then(function () {
@@ -297,16 +299,21 @@
             '<a class="foot-logo" href="index.html"><span class="logo-mark">L</span>' +
               '<span><b>لانج-lang</b></span></a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. الدفع عند الاستلام، والشحن لكل المحافظات، وطلب في دقيقة.</p>' +
+            '<div class="foot-chips">' +
+              '<span>' + esc(T('foot.pay', 'الدفع عند الاستلام')) + '</span>' +
+              '<span>' + esc(T('foot.chipShip', 'شحن لكل المحافظات')) + '</span>' +
+              '<span>' + esc(T('foot.chipReturn', 'استبدال خلال 14 يوم')) + '</span>' +
+            '</div>' +
           '</div>' +
-          '<div class="foot-col"><h4>المتجر</h4>' +
+          '<div class="foot-col"><h4>' + esc(T('foot.store', 'المتجر')) + '</h4>' +
             '<a href="index.html">الرئيسية</a><a href="category.html">الأقسام</a>' +
             '<a href="cart.html">سلة التسوق</a><a href="wishlist.html">المفضلة</a></div>' +
-          '<div class="foot-col"><h4>للمسوّقين</h4>' +
+          '<div class="foot-col"><h4>' + esc(T('foot.marketers', 'للمسوّقين')) + '</h4>' +
             '<a href="marketer.html">لوحة المسوّق</a>' +
             '<a href="affiliate.html">برنامج المسوّقين</a>' +
             '<a href="register.html">حساب مسوّق جديد</a>' +
             '<a href="terms.html">شروط العمولة</a></div>' +
-          '<div class="foot-col"><h4>المساعدة</h4>' +
+          '<div class="foot-col"><h4>' + esc(T('foot.help', 'المساعدة')) + '</h4>' +
             '<a href="cash.html">استلام الكاش باك</a>' +
             '<a href="support.html">الدعم والمساعدة</a>' +
             '<a href="#" id="footWa">الدعم على واتساب</a>' +
