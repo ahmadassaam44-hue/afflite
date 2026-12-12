@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:04:13Z",
+ "at": "2026-12-12T00:14:17Z",
  "config": [
   {
    "key": "ai_base",
@@ -12,19 +12,18 @@
   {
    "key": "ai_model",
    "v": "meta/muse-ember-1.1:free"
+  },
+  {
+   "key": "ai_vision_model",
+   "v": "meta/muse-ember-1.1:free"
   }
  ],
- "diag": {
-  "ok": false,
-  "base": "https://openrouter.ai/api/v1",
-  "text": "",
-  "model": "meta/muse-ember-1.1:free",
-  "status": "pending",
-  "has_key": true,
-  "fallback": false,
-  "key_tail": "87f8",
-  "used_model": "meta/muse-ember-1.1:free"
- },
+ "errors": [
+  [
+   "ai_diag",
+   "{\"message\":\"Failed to run sql query: ERROR:  57014: canceling statement due to statement timeout\\nCONTEXT:  SQL statement \\\"SELECT pg_sleep(1)\\\"\\nPL/pgSQL function ai_diag() line 31 at PERFORM\\n\"}"
+  ]
+ ],
  "jobs": [
   {
    "status": "pending",
@@ -44,61 +43,62 @@
   "jobs": 2,
   "model": "meta/muse-ember-1.1:free",
   "pg_net": true,
-  "has_key": false,
+  "has_key": true,
   "net_schema": true
  },
- "errors": [
-  [
-   "start",
-   "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"meta/muse-ember-1.1:free\\\" does not exist\\nLINE 1: select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, \\\"meta/muse-ember-1.1:free\\\") as s;\\n                                                                       ^\\n\"}"
-  ],
-  [
-   "start",
-   "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"google/gemma-4-26b-a4b-it:free\\\" does not exist\\nLINE 1: select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, \\\"google/gemma-4-26b-a4b-it:free\\\") as s;\\n                                                                       ^\\n\"}"
-  ],
-  [
-   "start",
-   "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"meta-llama/llama-3.3-70b-instruct:free\\\" does not exist\\nLINE 1: select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, \\\"meta-llama/llama-3.3-70b-instruct:free\\\") as s;\\n                                                                       ^\\n\"}"
-  ]
- ],
  "trials": [
   {
    "model": "meta/muse-ember-1.1:free",
-   "req": null,
-   "status": null,
-   "text": "",
+   "req": 7,
+   "status": "error",
+   "text": "رد غير متوقع (HTTP 200): \n         \n{\"id\":\"gen-1797034582-K6cr7P6VpbtU10QwhobV\",\"object\":\"chat.completion\",\"created\":1797034582,\"model\":\"meta/muse-ember-1.1:fre",
    "net": {
-    "req": null,
+    "req": 7,
     "queued": {
      "note": "queue table not readable"
     },
-    "response": null
+    "response": {
+     "at": "2026-12-12T00:16:22.355116+00:00",
+     "len": 2463,
+     "code": 200,
+     "head": "\n         \n{\"id\":\"gen-1797034582-K6cr7P6VpbtU10QwhobV\",\"object\":\"chat.completion\",\"created\":1797034582,\"model\":\"meta/muse-ember-1.1:free\",\"provider\":\"Meta\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"length\",\"native_finish_reason\":\"max_ou"
+    }
    }
   },
   {
    "model": "google/gemma-4-26b-a4b-it:free",
-   "req": null,
-   "status": null,
-   "text": "",
+   "req": 8,
+   "status": "error",
+   "text": "Provider returned error",
    "net": {
-    "req": null,
+    "req": 8,
     "queued": {
      "note": "queue table not readable"
     },
-    "response": null
+    "response": {
+     "at": "2026-12-12T00:16:26.608325+00:00",
+     "len": 675,
+     "code": 429,
+     "head": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Google AI Studio"
+    }
    }
   },
   {
    "model": "meta-llama/llama-3.3-70b-instruct:free",
-   "req": null,
-   "status": null,
-   "text": "",
+   "req": 9,
+   "status": "error",
+   "text": "This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct",
    "net": {
-    "req": null,
+    "req": 9,
     "queued": {
      "note": "queue table not readable"
     },
-    "response": null
+    "response": {
+     "at": "2026-12-12T00:16:31.371676+00:00",
+     "len": 208,
+     "code": 404,
+     "head": "{\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct\",\"code\":404},\"user_id\":\"user_3ISVvr6UxG9h9srJ3p6apoChYdA\"}"
+    }
    }
   }
  ],
