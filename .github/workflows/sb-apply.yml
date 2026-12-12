@@ -19,6 +19,8 @@ on:
       - 'supabase/migrations/20261225_orders_crm_store.sql'
       - 'supabase/migrations/20261226_store_products_multi.sql'
       - 'supabase/migrations/20261227_commission_flow.sql'
+      - 'supabase/migrations/20261228_store_views_customers.sql'
+      - 'supabase/migrations/20261229_ai_always.sql'
 
 permissions:
   contents: write
@@ -82,6 +84,8 @@ jobs:
               q(open('supabase/migrations/20261225_orders_crm_store.sql', encoding='utf-8').read(), 'orders_crm_store_20261225')
               q(open('supabase/migrations/20261226_store_products_multi.sql', encoding='utf-8').read(), 'store_products_multi_20261226')
               q(open('supabase/migrations/20261227_commission_flow.sql', encoding='utf-8').read(), 'commission_flow_20261227')
+              q(open('supabase/migrations/20261228_store_views_customers.sql', encoding='utf-8').read(), 'store_views_customers_20261228')
+              q(open('supabase/migrations/20261229_ai_always.sql', encoding='utf-8').read(), 'ai_always_20261229')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -188,6 +192,34 @@ jobs:
                 end $t$;
                 select jsonb_object_agg(k, v) as v from _smoke3;
               """, 't_comm_flow')
+              out['t_store_views'] = q("""
+                create temp table if not exists _smoke4(k text, v numeric);
+                delete from _smoke4;
+                do $t$
+                declare rc text; pid bigint; v jsonb; j jsonb;
+                begin
+                  perform set_config('request.jwt.claims', '{\"email\":\"smoke-view@test.local\"}', false);
+                  select public.my_ensure_marketer() ->> 'ref_code' into rc;
+                  v := public.my_product_save(null, 'منتج مشاهدات', 100, 150, null, 'وصف', '#5b4bff', true,
+                        '[]'::jsonb, 5, '[]'::jsonb, null);
+                  select (v -> 'products' -> 0 ->> 'id')::bigint into pid;
+                  perform public.store_view(rc, 'store', null);
+                  perform public.store_view(rc, 'product', pid);
+                  perform public.store_view(rc, 'product', pid);
+                  j := public.my_store_stats();
+                  insert into _smoke4 values ('store_views', coalesce((j -> 'store' ->> 'views')::numeric, -1));
+                  insert into _smoke4 values ('product_views', coalesce((select (e ->> 'views')::numeric from jsonb_array_elements(j -> 'products') e where (e ->> 'id')::bigint = pid), -1));
+                  insert into _smoke4 values ('stats_products', jsonb_array_length(j -> 'products'));
+                  insert into _smoke4 values ('product_in_store', coalesce((select count(*) from public.my_store() -> 'products' e where (e ->> 'id')::bigint = pid), 0));
+                  delete from public.marketer_products where ref_code = rc;
+                  delete from public.marketer_stores where ref_code = rc;
+                  delete from public.marketers where email = 'smoke-view@test.local';
+                end $t$;
+                select jsonb_object_agg(k, v) as v from _smoke4;
+              """, 't_store_views')
+              out['t_admin_customers'] = q(claims + " select jsonb_array_length(public.admin_customers(null)) as n;", 't_admin_customers') if out.get('admin_email') else None
+              out['t_prod_sig'] = q("select proname, pronargs from pg_proc where proname = 'my_product_save';", 't_prod_sig')
+              out['t_ai_ready'] = q("select jsonb_array_length(public.ai_models_chain()) as models, (public.ai_ready() ->> 'has_key') as has_key;", 't_ai_ready')
               out['t_comm_rpcs'] = q("select proname from pg_proc where pronamespace='public'::regnamespace and proname in ('cust_cb_sync','release_customer_cashback','admin_customer_cashback') order by proname;", 't_comm_rpcs')
               out['t_customers'] = q("""
                 create temp table if not exists _smoke(k text, v numeric);

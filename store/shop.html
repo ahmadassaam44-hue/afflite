@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116b" />
-<link rel="stylesheet" href="assets/store.css?v=20270116b" />
+<link rel="stylesheet" href="assets/style.css?v=20270116c" />
+<link rel="stylesheet" href="assets/store.css?v=20270116c" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270116b" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116c" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -46,6 +46,16 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 .shop-badge{position:absolute; inset-inline-start:.5rem; inset-inline-end:auto; top:.5rem}
+.shop-hero-tag{display:inline-block; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:.18rem .7rem; font-size:.7rem; font-weight:900; margin-bottom:.5rem}
+.shop-trust{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem}
+.shop-trust span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:.25rem .65rem; font-size:.74rem; font-weight:800}
+.shop-off{position:absolute; inset-inline-end:.5rem; top:.5rem; background:#c0244a; color:#fff; border-radius:999px; padding:.16rem .55rem; font-size:.7rem; font-weight:900}
+.shop-card .shop-body b{line-height:1.6}
+.shop-faq{margin:0 0 2.5rem; background:#fff; border:1px solid #eef0fa; border-radius:18px; padding:.9rem 1rem}
+.shop-faq h2{margin:0 0 .5rem; font-family:var(--font-head); font-size:1rem; color:#20263f}
+.shop-faq details{border:1px solid #eef0fa; border-radius:12px; padding:.5rem .7rem; margin-bottom:.4rem; background:#fbfcff}
+.shop-faq summary{font-weight:900; font-size:.85rem; cursor:pointer; line-height:1.8}
+.shop-faq p{margin:.4rem 0 0; font-size:.84rem; color:#5b6480; line-height:1.9}
 .shop-card{position:relative}
 </style>
 </head>
@@ -68,14 +78,26 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 
 <main class="wrap" style="padding:0 1rem">
   <div class="shop-hero">
+    <span class="shop-hero-tag">متجر موثوق · الدفع عند الاستلام</span>
     <h1 id="heroName">متجري</h1>
     <p id="heroTag">منتجات مختارة — اطلب وهدفع عند الاستلام.</p>
+    <div class="shop-trust">
+      <span>🚚 شحن لكل المحافظات</span>
+      <span>💵 دفع عند الاستلام</span>
+      <span>↩️ استبدال خلال 14 يوم</span>
+    </div>
     <div class="shop-cta">
       <a href="#" id="heroWa" target="_blank" rel="noopener" hidden>كلم البائع على واتساب</a>
       <a href="index.html">اتفرج على بقية منتجات لانج-lang</a>
     </div>
   </div>
   <div class="shop-grid" id="shopGrid"><div class="shop-empty">بنحمّل…</div></div>
+  <div class="shop-faq">
+    <h2>أسئلة سريعة</h2>
+    <details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.</p></details>
+    <details><summary>الشحن بكام؟</summary><p>الشحن بيتحدد حسب محافظتك ويظهر في ملخص الطلب قبل التأكيد.</p></details>
+    <details><summary>ممكن أرجّع المنتج؟</summary><p>تقدر ترجّعه أو تستبدله خلال 14 يوم من الاستلام طالما بحالته.</p></details>
+  </div>
 </main>
 
 <div class="ds-modal" id="ordDialog" hidden>
@@ -122,8 +144,8 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270116b"></script>
-<script src="assets/sb.js?v=20270116b"></script>
+<script src="assets/eg-cities.js?v=20270116c"></script>
+<script src="assets/sb.js?v=20270116c"></script>
 <script>
 (function () {
   'use strict';
@@ -164,8 +186,10 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
       var desc = String(p.description || '').replace(/\s+/g, ' ').trim();
       if (desc.length > 70) desc = desc.slice(0, 70).replace(/\s+\S*$/, '') + '…';
       return '<article class="shop-card" data-pid="' + esc(p.id) + '">' +
-        '<a data-pv="' + esc(p.id) + '" style="display:block; cursor:pointer">' +
+        '<a data-pv="' + esc(p.id) + '" style="display:block; cursor:pointer; position:relative">' +
           (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" />' : '<div class="shop-noimg">L</div>') +
+          (p.old_price && Number(p.old_price) > Number(p.price)
+            ? '<span class="shop-off">-' + Math.round((1 - Number(p.price) / Number(p.old_price)) * 100) + '%</span>' : '') +
         '</a>' +
         '<div class="shop-body"><b data-pv="' + esc(p.id) + '" style="cursor:pointer">' + esc(p.name) + '</b>' +
         '<div class="shop-price"><b>' + money(p.price) + '</b>' + (p.old_price ? '<s>' + money(p.old_price) + '</s>' : '') + '</div>' +
@@ -197,6 +221,7 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
   }
   function openProduct(p) {
     CUR = p;
+    if (SB.storeView) SB.storeView(ref, 'product', p.id);
     var imgs = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
     if (p.image_url) imgs = [p.image_url].concat(imgs);
     $('#pvName').textContent = p.name || 'منتج';
@@ -262,7 +287,7 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
     var ship = shipOf(gov);
     var unit = Number(CUR.price) || 0;
     SB.createOrder({
-      key: '', product_id: '', image_url: CUR.image_url || null,
+      key: 'mkp:' + CUR.id, product_id: 'mkp:' + CUR.id, image_url: CUR.image_url || null,
       name: CUR.name, qty: 1, price: unit, total: unit + ship, shipping: ship,
       markup: 0, commission: 0, cashback_mode: 'self',
       customer_name: nm, phone: ph, gov: gov, city: city + (city ? ' — ' + gov : gov),
@@ -279,6 +304,7 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
   };
 
   if (!ref) { paint(null); $('#shopGrid').innerHTML = '<div class="shop-empty">لينك المتجر ناقص — اطلب من صاحب المتجر يبعتلك اللينك الصح.</div>'; return; }
+  if (SB.storeView) SB.storeView(ref, 'store');
   if (SB.shippingRates) {
     SB.shippingRates().then(function (rows) {
       (rows || []).forEach(function (r) { SHIP[r.gov] = Number(r.price) || 0; });

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116b" />
-<link rel="stylesheet" href="assets/store.css?v=20270116b" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270116c" />
+<link rel="stylesheet" href="assets/store.css?v=20270116c" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270116b" />
-<link rel="stylesheet" href="assets/dash.css?v=20270116b" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116c" />
+<link rel="stylesheet" href="assets/dash.css?v=20270116c" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -49,7 +49,6 @@
       <button type="button" class="ds-tab" data-tab="orders" data-title="طلباتي"><span class="ic">🧾</span><span>طلباتي</span><em class="pill-n" id="navOrders">0</em></button>
       <button type="button" class="ds-tab" data-tab="wallet" data-title="المحفظة والعمولات"><span class="ic">💰</span><span>المحفظة والعمولات</span></button>
       <button type="button" class="ds-tab" data-tab="calc" data-title="حاسبة الأرباح"><span class="ic">🧮</span><span>حاسبة الأرباح</span></button>
-      <button type="button" class="ds-tab" data-tab="customers" data-title="عملائي"><span class="ic">👥</span><span>عملائي</span><em class="pill-n" id="navCustomers">0</em></button>
 
       <p class="ds-sec">التسويق</p>
       <button type="button" class="ds-tab" data-tab="ai" data-title="مساعد الشغل"><span class="ic">🤖</span><span>مساعد الشغل</span></button>
@@ -345,32 +344,6 @@
         </div>
       </section>
 
-      <!-- عملائي -->
-      <section class="pane" id="pane-customers">
-        <div class="dash-box">
-          <div class="db-head"><h3>أضف عميل</h3><span class="hint" style="margin:0">رقم العميل بيتحفظ ويتكتبله طلباته</span></div>
-          <form id="custForm" class="of-grid" autocomplete="off">
-            <label>رقم موبايل العميل<input id="cuPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
-            <label>اسم العميل (اختياري)<input id="cuName" type="text" placeholder="اسم العميل" /></label>
-            <label class="full">ملاحظة (اختياري)<input id="cuNote" type="text" placeholder="مثال: بيفضّل التوصيل بعد المغرب" /></label>
-            <div class="full" style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap">
-              <button type="submit" class="btn btn-brand btn-sm" id="cuSave">حفظ العميل</button>
-              <span class="hint" id="cuState" style="margin:0"></span>
-            </div>
-          </form>
-        </div>
-        <div class="dash-box">
-          <div class="db-head"><h3>أرقام العملاء</h3><input type="search" id="custSearch" placeholder="ابحث بالرقم أو الاسم" /></div>
-          <div class="table-wrap">
-            <table class="dash-table">
-              <thead><tr><th>العميل</th><th>الرقم</th><th>طلبات</th><th>اتسلّم</th><th>اتلغى</th><th>مرتجع</th><th>آخر طلب</th></tr></thead>
-              <tbody id="custList"><tr><td colspan="7" class="dash-empty">بنحمّل…</td></tr></tbody>
-            </table>
-          </div>
-          <p class="hint" id="custCount"></p>
-        </div>
-      </section>
-
       <!-- متجري وصفحاتي -->
       <section class="pane" id="pane-store">
         <div class="dash-box">
@@ -399,55 +372,26 @@
         </div>
 
         <div class="dash-box">
-          <div class="db-head"><h3>منتجاتي</h3><span class="hint" style="margin:0">منتجاتك إنت — مش من كتالوج المتجر</span></div>
-          <form id="mpForm" class="of-grid" autocomplete="off">
-            <input id="mpId" type="hidden" />
-            <label>اسم المنتج<input id="mpName" type="text" placeholder="اسم المنتج" /></label>
-            <label>السعر<input id="mpPrice" type="number" min="0" step="1" placeholder="0" /></label>
-            <label>السعر قبل الخصم (اختياري)<input id="mpOld" type="number" min="0" step="1" placeholder="0" /></label>
-            <label>الصورة الأساسية<input id="mpImg" type="url" placeholder="https://…" dir="ltr" /></label>
-            <label>المخزون (اختياري)<input id="mpStock" type="number" min="0" step="1" placeholder="مثال: 7" /></label>
-            <label class="full">صور تانية (كل لينك في سطر)<textarea id="mpImgs" rows="2" placeholder="https://…&#10;https://…" dir="ltr"></textarea></label>
-            <label class="full">تفاصيل إضافية (كل ميزة في سطر)<textarea id="mpBullets" rows="2" placeholder="خامة قوية&#10;ضمان سنة"></textarea></label>
-            <label>لون الكارت
-              <select id="mpColor">
-                <option value="">افتراضي</option>
-                <option value="#5b4bff">بنفسجي</option>
-                <option value="#0d9488">تركواز</option>
-                <option value="#e11d6b">وردي</option>
-                <option value="#b45309">ذهبي</option>
-                <option value="#1e293b">كحلي</option>
-              </select>
-            </label>
-            <label class="full">وصف المنتج<textarea id="mpDesc" rows="2" placeholder="تفاصيل المنتج اللي تهم العميل"></textarea></label>
-            <div class="full" style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap">
-              <button type="submit" class="btn btn-brand btn-sm" id="mpSave">حفظ المنتج</button>
-              <button type="button" class="btn btn-soft btn-sm" id="mpCancel" hidden>إلغاء التعديل</button>
-              <span class="hint" id="mpState" style="margin:0"></span>
+          <div class="db-head">
+            <h3>منتجاتي</h3>
+            <div class="db-actions">
+              <button type="button" class="btn btn-brand btn-sm" id="mpNew">＋ ضيف منتج من كتالوج لانج</button>
             </div>
-          </form>
+          </div>
+          <p class="hint" style="margin:0 0 .6rem">منتجات متجرك بتتاخد <b>من منتجات لانج بس</b> — تختار المنتج، وبعدها تعدّل الاسم والسعر والصور والوصف والتفاصيل براحتك من الديالوج.</p>
+          <div class="shop-stats" id="mpStats"></div>
           <div id="mpList" class="mp-list"><div class="dash-empty">بنحمّل…</div></div>
         </div>
 
         <div class="dash-box">
-          <div class="db-head"><h3>صفحات الهبوط</h3><span class="hint" style="margin:0">صفحة لكل عرض — تعدّل الصورة والاسم والسعر والخصم</span></div>
-          <form id="lpForm" class="of-grid" autocomplete="off">
-            <input id="lpId" type="hidden" />
-            <label>المنتج<input id="lpProd" type="text" list="lpProdList" placeholder="اكتب أو اختار من منتجاتك" /><datalist id="lpProdList"></datalist></label>
-            <label>عنوان الصفحة<input id="lpTitle" type="text" placeholder="مثال: عرض المكنسة" /></label>
-            <label>العنوان الكبير<input id="lpHead" type="text" placeholder="العنوان اللي يشد العميل" /></label>
-            <label>السعر بعد الخصم<input id="lpPrice" type="number" min="0" step="1" placeholder="0" /></label>
-            <label>السعر قبل الخصم<input id="lpOld" type="number" min="0" step="1" placeholder="0" /></label>
-            <label>نسبة الخصم %<input id="lpDiscount" type="number" min="0" max="90" step="1" placeholder="0" /></label>
-            <label class="full">لينك الصورة<input id="lpImg" type="url" placeholder="https://…" dir="ltr" /></label>
-            <label class="full">نص العرض<input id="lpOffer" type="text" placeholder="مثال: الخصم ساري لحد آخر الشهر" /></label>
-            <label class="full">مميزات (كل ميزة في سطر)<textarea id="lpBullets" rows="3" placeholder="خامة ممتازة&#10;توصيل سريع"></textarea></label>
-            <div class="full" style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap">
-              <button type="submit" class="btn btn-brand btn-sm" id="lpSave">حفظ صفحة الهبوط</button>
-              <button type="button" class="btn btn-soft btn-sm" id="lpCancel" hidden>إلغاء التعديل</button>
-              <span class="hint" id="lpState" style="margin:0"></span>
+          <div class="db-head">
+            <h3>صفحات الهبوط</h3>
+            <div class="db-actions">
+              <button type="button" class="btn btn-brand btn-sm" id="lpNew">＋ صفحة عرض جديدة</button>
             </div>
-          </form>
+          </div>
+          <p class="hint" style="margin:0 0 .6rem">صفحة لكل عرض: صورة، سعر، سعر قبل الخصم، خصم، مميزات — والعميل يطلب منها على طول.</p>
+          <div class="shop-stats" id="lpStats"></div>
           <div id="lpList" class="mp-list"><div class="dash-empty">بنحمّل…</div></div>
         </div>
       </section>
@@ -508,6 +452,77 @@
     </main>
 
     <footer class="dash-foot">© 2026 لانج-lang</footer>
+  </div>
+</div>
+
+<div class="ds-modal" id="mpDialog" hidden>
+  <div class="ds-sheet ds-sheet-md">
+    <div class="ds-sheet-head"><h3 id="mpDialogTitle">منتج جديد</h3><button type="button" class="ds-x" data-close="mpDialog" aria-label="إغلاق">✕</button></div>
+    <form id="mpForm" class="of-grid" autocomplete="off">
+      <input id="mpId" type="hidden" />
+      <label class="full">المنتج من كتالوج لانج (مطلوب)
+        <small class="of-hint">بتختار من منتجاتنا إحنا — مش بتضيف منتج من بره.</small>
+        <select id="mpSource"><option value="">— اختار منتج من الكتالوج —</option></select>
+      </label>
+      <label>اسم المنتج<input id="mpName" type="text" placeholder="اسم المنتج" /></label>
+      <label>السعر للعميل<input id="mpPrice" type="number" min="0" step="1" placeholder="0" /></label>
+      <label>السعر قبل الخصم (اختياري)<input id="mpOld" type="number" min="0" step="1" placeholder="0" /></label>
+      <label>المخزون (اختياري)<input id="mpStock" type="number" min="0" step="1" placeholder="مثال: 7" /></label>
+      <label class="full">الصورة الأساسية<input id="mpImg" type="url" placeholder="https://…" dir="ltr" /></label>
+      <label class="full">صور تانية (كل لينك في سطر)<textarea id="mpImgs" rows="2" placeholder="https://…&#10;https://…" dir="ltr"></textarea></label>
+      <label class="full">تفاصيل إضافية (كل ميزة في سطر)<textarea id="mpBullets" rows="2" placeholder="خامة قوية&#10;ضمان سنة"></textarea></label>
+      <label>لون الكارت
+        <select id="mpColor">
+          <option value="">افتراضي</option>
+          <option value="#5b4bff">بنفسجي</option>
+          <option value="#0d9488">تركواز</option>
+          <option value="#e11d6b">وردي</option>
+          <option value="#b45309">ذهبي</option>
+          <option value="#1e293b">كحلي</option>
+        </select>
+      </label>
+      <label>ظاهر في المتجر؟
+        <select id="mpActive">
+          <option value="1">ظاهر</option>
+          <option value="0">مخفي</option>
+        </select>
+      </label>
+      <label class="full">وصف المنتج<textarea id="mpDesc" rows="3" placeholder="تفاصيل المنتج اللي تهم العميل"></textarea></label>
+      <div class="full of-actions">
+        <button type="submit" class="btn btn-brand btn-sm" id="mpSave">حفظ المنتج</button>
+        <button type="button" class="btn btn-ghost2 btn-sm" data-close="mpDialog">إلغاء</button>
+        <span class="hint" id="mpState" style="margin:0"></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="ds-modal" id="lpDialog" hidden>
+  <div class="ds-sheet ds-sheet-md">
+    <div class="ds-sheet-head"><h3 id="lpDialogTitle">صفحة عرض جديدة</h3><button type="button" class="ds-x" data-close="lpDialog" aria-label="إغلاق">✕</button></div>
+    <form id="lpForm" class="of-grid" autocomplete="off">
+      <input id="lpId" type="hidden" />
+      <label class="full">المنتج من متجرك<select id="lpProd"><option value="">— اختار منتج —</option></select></label>
+      <label>عنوان الصفحة<input id="lpTitle" type="text" placeholder="مثال: عرض المكنسة" /></label>
+      <label class="full">العنوان الكبير<input id="lpHead" type="text" placeholder="العنوان اللي يشد العميل" /></label>
+      <label>السعر بعد الخصم<input id="lpPrice" type="number" min="0" step="1" placeholder="0" /></label>
+      <label>السعر قبل الخصم<input id="lpOld" type="number" min="0" step="1" placeholder="0" /></label>
+      <label>نسبة الخصم %<input id="lpDiscount" type="number" min="0" max="90" step="1" placeholder="0" /></label>
+      <label>حالة الصفحة
+        <select id="lpActive">
+          <option value="1">شغالة</option>
+          <option value="0">موقوفة</option>
+        </select>
+      </label>
+      <label class="full">لينك الصورة<input id="lpImg" type="url" placeholder="https://…" dir="ltr" /></label>
+      <label class="full">نص العرض<input id="lpOffer" type="text" placeholder="مثال: الخصم ساري لحد آخر الشهر" /></label>
+      <label class="full">مميزات (كل ميزة في سطر)<textarea id="lpBullets" rows="3" placeholder="خامة ممتازة&#10;توصيل سريع"></textarea></label>
+      <div class="full of-actions">
+        <button type="submit" class="btn btn-brand btn-sm" id="lpSave">حفظ الصفحة</button>
+        <button type="button" class="btn btn-ghost2 btn-sm" data-close="lpDialog">إلغاء</button>
+        <span class="hint" id="lpState" style="margin:0"></span>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -606,8 +621,8 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270116b"></script>
-<script src="assets/sb.js?v=20270116b"></script>
-<script src="assets/dash.js?v=20270116b"></script>
+<script src="assets/eg-cities.js?v=20270116c"></script>
+<script src="assets/sb.js?v=20270116c"></script>
+<script src="assets/dash.js?v=20270116c"></script>
 </body>
 </html>

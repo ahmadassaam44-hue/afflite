@@ -815,10 +815,24 @@
       p_active: o.active == null ? null : !!o.active,
       p_images: Array.isArray(o.images) ? o.images : null,
       p_stock: o.stock == null || o.stock === '' ? null : Number(o.stock),
-      p_bullets: Array.isArray(o.bullets) ? o.bullets : null
+      p_bullets: Array.isArray(o.bullets) ? o.bullets : null,
+      p_source_uid: o.source_uid == null ? null : String(o.source_uid)
     });
   }
   function productDelete(id) { return rpc('my_product_delete', { p_id: Number(id) }); }
+  /* إحصائيات المتجر وصفحات الهبوط: مشاهدات/طلبات/مبيعات */
+  function myStoreStats() { return rpc('my_store_stats', {}).then(function (v) { return v || {}; }).catch(function () { return {}; }); }
+  /* تسجيل مشاهدة — مش بيوقف الصفحة لو فشل */
+  function storeView(ref, kind, id) {
+    var r = String(ref || '').trim();
+    if (!r) return Promise.resolve(null);
+    return rpc('store_view', { p_ref: r, p_kind: kind || 'store', p_id: id == null ? null : Number(id) })
+      .catch(function () { return null; });
+  }
+  function adminCustomers(q) {
+    return rpc('admin_customers', { p_query: q == null || q === '' ? null : String(q) })
+      .then(function (v) { return v || []; }).catch(function () { return []; });
+  }
   function landingSave(o) {
     o = o || {};
     return rpc('my_landing_save', {
@@ -1092,6 +1106,7 @@
     orderDetail: orderDetail, orderMsgSend: orderMsgSend, adminUnreadMsgs: adminUnreadMsgs,
     adminCustomerCashback: adminCustomerCashback,
     myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
+    myStoreStats: myStoreStats, storeView: storeView, adminCustomers: adminCustomers,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,
     myBonus: myBonus,

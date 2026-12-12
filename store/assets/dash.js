@@ -1021,7 +1021,6 @@
       ST.ordItems = [];
       toast('اتسجل الأوردر ✅');
       refreshOrders();
-      if (window.__loadCustomers) window.__loadCustomers();
     }).catch(function (x) {
       btn.disabled = false; btn.textContent = 'حفظ الأوردر';
       err.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
@@ -1385,6 +1384,7 @@
   }
   function aiLocal(q) {
     var t = String(q || '').toLowerCase();
+    var w = ST.wallet || {};
     var f = aiFaqMatch(q);
     if (f) return f.a;
 
@@ -1426,7 +1426,62 @@
       return 'التحويل بيتم بعد تأكيد العمولات على المحفظة أو الحساب اللي في بياناتك.\n' +
         'تقدر تشوف المعلّق والمؤكد والمدفوع في تاب «المحفظة والعمولات».';
     }
-    return null;
+    return aiDeep(q);
+  }
+
+  /* مساعد لانج الذكي — محرّك محلي شغال دايمًا: من غير مفتاح، من غير نت، ومن غير فلوس */
+  function aiDeep(q) {
+    var t = String(q || '').toLowerCase().trim();
+    if (!t) return 'اكتب سؤالك وأنا أجاوبك على طول 🙂';
+    if (/^(اهلا|أهلا|السلام|هاي|hi|hey|صباح|مساء|هلا)/.test(t)) {
+      return 'أهلاً بيك 👋 أنا مساعد لانج الذكي — شغال دايمًا وبدون أي مفتاح.\n' +
+        'اسألني عن: منتج وسعره، عمولتك، الكاش باك، الشحن، البونص، السحب، متجرك، أو صفحات الهبوط.';
+    }
+    if (/شكرا|شكرًا|تسلم|ميرسي|thanks/.test(t)) return 'العفو 🌟 لو حابب أرشحلك منتج رابح قوللي «رشّحلي».';
+    if (/كاش باك|cashback|الكاش/.test(t)) {
+      return 'الكاش باك مبلغ زيادة منفصل عن عمولتك (بيحدده الأدمن لكل قطعة).\n' +
+        'في الأوردر بتختار: يروح لك في المحفظة، أو للعميل (وتكتب له رقم محفظته/انستا باي)، أو يتخصم من إجمالي الأوردر.\n' +
+        'ولو راح لك أو للعميل بيتاح بعد ' + (w.hold_days || 14) + ' يوم من التسليم.';
+    }
+    if (/بونص|bonus/.test(t)) {
+      return 'البونص اليومي 5 ج لكل أوردر متسلّم (10=50 · 100=500 · 200=1000).\n' +
+        'والشهري شرائح أكبر (500=500 · 1000=1500 · 2000=3000 · 4000=5000).\n' +
+        'البونص بيدخل المحفظة كرصيد زيادة، مش جزء من العمولة.';
+    }
+    if (/متجر|صفح|لاندنج|landing|هبوط/.test(t)) {
+      return 'من تاب «متجري وصفحاتي»: تختار منتجك من كتالوج لانج، وتعدّل الاسم/السعر/الصور/الوصف/المميزات من ديالوج التعديل.\n' +
+        'وتعمل صفحة عرض لكل منتج بلينك خاص، وتشوف لكل منتج ولكل صفحة: المشاهدات والطلبات والمبيعات.';
+    }
+    if (/مشاهد|زيارات|تقارير|احصائ|إحصائ|داشبورد/.test(t)) {
+      return 'داشبورد «متجري وصفحاتي» بيوريك لكل منتج ولكل صفحة: 👁 المشاهدات، 🧾 عدد الطلبات، 💰 المبيعات المتسلّمة.\n' +
+        'والأرقام بتتحدث كل ما تفتح التاب.';
+    }
+    if (/طلب|أوردر|اوردر|أوردرات/.test(t)) {
+      var os = ST.orders || [];
+      var del = os.filter(function (o) { return isDelivered(o.status); }).length;
+      return 'عندك ' + os.length + ' أوردر، منهم ' + del + ' متسلّم.\n' +
+        '«أوردر جديد» تسجل طلب العميل بنفسك، وتقدر تضيف أكتر من منتج لنفس الأوردر، وتتابع الحالة من «طلباتي».';
+    }
+    if (/دعم|مشكلة|شكوى|زعلان/.test(t)) {
+      return 'ابعتلنا من تاب «الدعم المباشر» أو كلّمنا على واتساب، واكتب رقم الأوردر لو المشكلة في طلب.\nالرد عادةً خلال 24 ساعة.';
+    }
+    if (/مخزون|متاح|خلص/.test(t)) {
+      var st = (ST.products || []).filter(function (p) { return Number(p.stock) > 0; }).length;
+      return 'عندنا ' + st + ' منتج متوفر دلوقتي في الكتالوج.\nفي الكتالوج بتشوف «متاح X قطعة» جنب كل منتج، ومتعرضش منتج خلص مخزونه.';
+    }
+    if (/حساب|تسجيل|باسورد|كلمة السر|دخول/.test(t)) {
+      return 'بياناتك من تاب «بياناتي»: تعدّل الاسم والموبايل والمحافظة ورقم الاستلام.\nولو نسيت كلمة السر استخدم «نسيت كلمة السر» في صفحة الدخول.';
+    }
+    if (/ازاي|إزاي|شرح|بتشتغل|أبدأ|ابدأ/.test(t)) {
+      return 'الطريق كله 6 خطوات:\n1) خُد كودك ولينك متجرك من «نظرة عامة».\n2) اختار منتج من الكتالوج.\n' +
+        '3) ابعت اللينك القصير أو سجّل الأوردر بنفسك.\n4) العميل يستلم.\n5) عمولتك تتأكد فور التسليم.\n6) اسحب من المحفظة.';
+    }
+    if (/سعر|بكام|كام/.test(t)) {
+      var n = (ST.products || []).length;
+      return 'أسعار المنتجات ظاهرة في الكتالوج (' + n + ' منتج).\nاكتب اسم المنتج وأنا أقولك سعره وعمولته، أو افتح «متحتاج ترشيحات؟» واختار «الأعلى عمولة».';
+    }
+    return 'مش متأكد من السؤال ده 100% — بس أنا معاك في: المنتجات والأسعار، عمولتك وتوقيتها، الكاش باك، الشحن، البونص، السحب، متجرك وصفحات الهبوط.\n' +
+      'اكتب أي حاجة منهم وأنا أجاوبك على طول.';
   }
   function aiContext() {
     var picks = (ST.products || []).slice().sort(function (a, b) { return commOf(b) - commOf(a); }).slice(0, 25);
@@ -1459,15 +1514,16 @@
     var done = function (txt) {
       ST.aiBusy = false;
       if (wait.parentNode) wait.parentNode.removeChild(wait);
-      var t = String(txt || '').trim();
-      aiReply(t || 'مش قادر أوصل للذكاء الاصطناعي دلوقتي — جرّب تاني أو اسأل الدعم.');
+      var t = String(txt || '').trim().replace(/^⚠️\s*/, '');
+      if (!t || /not admin|مفتاح|error|خطأ|مقدرناش|فشل/i.test(t)) t = aiDeep(q);
+      aiReply(t);
     };
     var tick = function (res) {
       var tx = wait.querySelector('.ai-tx');
       if (!tx) return;
       tx.textContent = (res && res.model) ? ('بفكر… (الموديل: ' + String(res.model).split('/').pop() + ')') : 'بفكر…';
     };
-    if (!window.SB || !SB.aiAsk) return done('');
+    if (!window.SB || !SB.aiAsk) { ST.aiBusy = false; if (wait.parentNode) wait.parentNode.removeChild(wait); aiReply(aiDeep(q)); return; }
     SB.aiAsk(aiContext() + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 800, tick)
       .then(function (t) { done(t); })
       .catch(function (e) { done('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')); });
@@ -1527,8 +1583,8 @@
   function aiIntro() {
     var ref = (ST.profile && ST.profile.ref_code) || '';
     aiBubble('bot', 'أهلاً ' + ((ST.profile && ST.profile.name) || '') + ' 👋\n' +
-      'أنا مساعد الشغل بتاعك: عارف كل المنتجات وعمولاتها وطلباتك' + (ref ? ' وكود التتبع ' + ref : '') + '.\n' +
-      'اسألني: «رشّحلي منتج رابح»، «إزاي بتتحسب عمولتي؟»، «الشحن بكام؟» — وتقدر تكتب أو تتكلم بالميكروفون.');
+      'أنا «مساعد لانج» — شغال معاك على طول وبدون أي مفتاح أو تكلفة: عارف المنتجات وعمولاتها وطلباتك' + (ref ? ' وكود التتبع ' + ref : '') + '.\n' +
+      'اسألني: «رشّحلي منتج رابح»، «إزاي بتتحسب عمولتي؟»، «الشحن بكام؟»، «إيه أخبار متجري؟» — وتقدر تكتب أو تتكلم بالميكروفون.');
   }
   function loadFaq() {
     if (!window.SB || !SB.allFaq) { renderAiSugg(); return; }
@@ -1655,7 +1711,18 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var SB = window.SB;
-  var CUST = [], STORE = { store: {}, products: [], landings: [] };
+  var STORE = { store: {}, products: [], landings: [] };
+  function openDlg(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.hidden = false;
+    document.body.classList.add('ds-modal-open');
+  }
+  function closeDlg(id) {
+    var m = document.getElementById(id);
+    if (m) m.hidden = true;
+    if (!$('.ds-modal:not([hidden])')) document.body.classList.remove('ds-modal-open');
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -1682,60 +1749,44 @@
   function baseUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
 
   /* ---------------- عملائي ---------------- */
-  function paintCustomers() {
-    var tb = $('#custList');
-    var q = (($('#custSearch') || {}).value || '').trim().toLowerCase();
-    var rows = CUST.filter(function (c) {
-      if (!q) return true;
-      return (String(c.phone || '') + ' ' + String(c.name || '') + ' ' + String(c.note || '')).toLowerCase().indexOf(q) >= 0;
-    });
-    if (tb) {
-      tb.innerHTML = rows.length ? rows.map(function (c) {
-        return '<tr>' +
-          '<td>' + (esc(c.name) || '—') + (c.note ? '<br><small style="color:#8b92ab">' + esc(c.note) + '</small>' : '') + '</td>' +
-          '<td dir="ltr" style="text-align:right">' + esc(c.phone || '') + '</td>' +
-          '<td><b>' + (Number(c.orders) || 0) + '</b></td>' +
-          '<td class="ok">' + (Number(c.delivered) || 0) + '</td>' +
-          '<td class="bad">' + (Number(c.cancelled) || 0) + '</td>' +
-          '<td>' + (Number(c.returned) || 0) + '</td>' +
-          '<td>' + fmtDate(c.last_order_at) + '</td></tr>';
-      }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش عملاء مسجلين لحد الآن — أي أوردر بتسجله بيتحفظ رقم عميله هنا.</td></tr>';
+  var STATS = { store: {}, products: {}, landings: {} };
+  function num(v) { return (Number(v) || 0).toLocaleString('ar-EG'); }
+  function loadStats() {
+    if (!SB.myStoreStats) return;
+    SB.myStoreStats().then(function (d) {
+      d = d || {};
+      STATS = { store: d.store || {}, products: {}, landings: {} };
+      (d.products || []).forEach(function (r) { STATS.products[String(r.id)] = r; });
+      (d.landings || []).forEach(function (r) { STATS.landings[String(r.id)] = r; });
+      paintStatsStrip();
+      paintProducts();
+      paintLandings();
+    }).catch(function () {});
+  }
+  function paintStatsStrip() {
+    var st = STATS.store || {};
+    var pm = $('#mpStats');
+    if (pm) {
+      pm.innerHTML =
+        '<div class="shop-stat"><span>مشاهدات المتجر</span><b>👁 ' + num(st.views) + '</b></div>' +
+        '<div class="shop-stat"><span>طلبات المتجر</span><b>🧾 ' + num(st.orders) + '</b></div>' +
+        '<div class="shop-stat"><span>مبيعات متسلّمة</span><b>💰 ' + money(st.revenue) + '</b></div>';
     }
-    if ($('#custCount')) $('#custCount').textContent = CUST.length ? ('إجمالي ' + CUST.length + ' عميل') : '';
-    if ($('#navCustomers')) $('#navCustomers').textContent = CUST.length;
-  }
-  function loadCustomers() {
-    if (!SB.myCustomers) return;
-    SB.myCustomers().then(function (rows) {
-      CUST = rows || [];
-      paintCustomers();
-    }).catch(function () { CUST = []; paintCustomers(); });
-  }
-  window.__loadCustomers = loadCustomers;
-
-  $('#custSearch') && $('#custSearch').addEventListener('input', paintCustomers);
-  $('#custForm') && ($('#custForm').onsubmit = function (e) {
-    e.preventDefault();
-    var ph = digits((($('#cuPhone') || {}).value || ''));
-    var st = $('#cuState');
-    if (!/^01[0-9]{9}$/.test(ph)) { if (st) st.textContent = 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01'; return; }
-    var btn = $('#cuSave');
-    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
-    SB.customerSave({ phone: ph, name: (($('#cuName') || {}).value || '').trim(), note: (($('#cuNote') || {}).value || '').trim() })
-      .then(function () {
-        if (btn) { btn.disabled = false; btn.textContent = 'حفظ العميل'; }
-        if (st) st.textContent = 'اتحفظ ✅';
-        if ($('#cuName')) $('#cuName').value = '';
-        if ($('#cuNote')) $('#cuNote').value = '';
-        loadCustomers();
-        toast('العميل اتحفظ');
-      }).catch(function (x) {
-        if (btn) { btn.disabled = false; btn.textContent = 'حفظ العميل'; }
-        if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    var pl = $('#lpStats');
+    if (pl) {
+      var ls = (STORE.landings || []);
+      var v = 0, o = 0, r = 0;
+      ls.forEach(function (l) {
+        var x = STATS.landings[String(l.id)] || {};
+        v += Number(x.views != null ? x.views : l.views) || 0;
+        o += Number(x.orders) || 0; r += Number(x.revenue) || 0;
       });
-  });
-
-  /* ---------------- متجري ---------------- */
+      pl.innerHTML =
+        '<div class="shop-stat"><span>مشاهدات الصفحات</span><b>👁 ' + num(v) + '</b></div>' +
+        '<div class="shop-stat"><span>طلبات من الصفحات</span><b>🧾 ' + num(o) + '</b></div>' +
+        '<div class="shop-stat"><span>مبيعات متسلّمة</span><b>💰 ' + money(r) + '</b></div>';
+    }
+  }
   function fillStore() {
     var s = STORE.store || {};
     if ($('#stName')) $('#stName').value = s.name || '';
@@ -1749,13 +1800,16 @@
   }
   function paintProducts() {
     var box = $('#mpList');
-    var dl = $('#lpProdList');
+    var dl = $('#lpProd');
     var ps = (STORE.products || []);
-    if (dl) dl.innerHTML = ps.map(function (p) { return '<option value="' + esc(p.name) + '"></option>'; }).join('');
+    if (dl) dl.innerHTML = '<option value="">— اختار منتج —</option>' + ps.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+    }).join('');
     if (!box) return;
     box.innerHTML = ps.length ? ps.map(function (p) {
       var imgs = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
       var imgsN = imgs.length + (p.image_url ? 1 : 0);
+      var st = STATS.products[String(p.id)] || {};
       return '<div class="mp-card' + (p.active === false ? ' off' : '') + '" data-pid="' + esc(p.id) + '">' +
         (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" />' : '<span class="mp-noimg">L</span>') +
         '<div class="mp-body"><b>' + esc(p.name) + '</b>' +
@@ -1763,12 +1817,17 @@
           (p.stock != null ? ' · متاح ' + Number(p.stock) : '') +
           (imgsN > 1 ? ' · ' + imgsN + ' صور' : '') +
           (p.active === false ? ' · مخفي' : '') + '</small>' +
+          '<div class="mp-metrics">' +
+            '<span>👁 ' + num(st.views != null ? st.views : p.views) + '</span>' +
+            '<span>🧾 ' + num(st.orders) + '</span>' +
+            '<span>💰 ' + money(st.revenue) + '</span>' +
+          '</div>' +
           (p.description ? '<p>' + esc(String(p.description).slice(0, 90)) + '</p>' : '') + '</div>' +
         '<div class="mp-acts">' +
           '<button type="button" class="btn btn-soft btn-sm" data-mpedit="' + esc(p.id) + '">تعديل</button>' +
           '<button type="button" class="btn btn-ghost2 btn-sm" data-mpdel="' + esc(p.id) + '">حذف</button>' +
         '</div></div>';
-    }).join('') : '<div class="dash-empty">مفيش منتجات لسه — أضف أول منتج في متجرك.</div>';
+    }).join('') : '<div class="dash-empty">مفيش منتجات لسه — اضغط «ضيف منتج من كتالوج لانج».</div>';
   }
   function paintLandings() {
     var box = $('#lpList');
@@ -1776,11 +1835,17 @@
     var ls = (STORE.landings || []);
     box.innerHTML = ls.length ? ls.map(function (l) {
       var url = baseUrl() + 'l.html?c=' + encodeURIComponent(l.code);
+      var st = STATS.landings[String(l.id)] || {};
       return '<div class="mp-card' + (l.active === false ? ' off' : '') + '" data-lid="' + esc(l.id) + '">' +
         '<span class="mp-noimg">🔗</span>' +
         '<div class="mp-body"><b>' + esc(l.title || 'صفحة عرض') + '</b>' +
           '<small dir="ltr" style="display:block; text-align:right">' + esc(l.code) + ' · ' +
-          (Number(l.views) || 0) + ' مشاهدة' + (l.active === false ? ' · متوقفة' : '') + '</small>' +
+          num(st.views != null ? st.views : l.views) + ' مشاهدة' + (l.active === false ? ' · متوقفة' : '') + '</small>' +
+          '<div class="mp-metrics">' +
+            '<span>👁 ' + num(st.views != null ? st.views : l.views) + '</span>' +
+            '<span>🧾 ' + num(st.orders) + '</span>' +
+            '<span>💰 ' + money(st.revenue) + '</span>' +
+          '</div>' +
           (l.headline ? '<p>' + esc(l.headline) + '</p>' : '') + '</div>' +
         '<div class="mp-acts">' +
           '<a class="btn btn-soft btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">فتح</a>' +
@@ -1793,11 +1858,11 @@
   function applyStore(res) {
     if (!res) return;
     STORE = { store: res.store || {}, products: res.products || [], landings: res.landings || [] };
-    fillStore(); paintProducts(); paintLandings();
+    fillStore(); paintStatsStrip(); paintProducts(); paintLandings();
   }
   function loadStore() {
     if (!SB.myStore) return;
-    SB.myStore().then(applyStore).catch(function (x) {
+    SB.myStore().then(function (res) { applyStore(res); loadStats(); }).catch(function (x) {
       var box = $('#mpList');
       if (box) box.innerHTML = '<div class="dash-empty">مقدرناش نحمّل متجرك: ' + esc(x.message || x) + '</div>';
     });
@@ -1827,11 +1892,61 @@
   function resetProductForm() {
     ['#mpId', '#mpName', '#mpPrice', '#mpOld', '#mpImg', '#mpDesc', '#mpStock', '#mpImgs', '#mpBullets'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#mpColor')) $('#mpColor').value = '';
+    if ($('#mpActive')) $('#mpActive').value = '1';
     if ($('#mpState')) $('#mpState').textContent = '';
-    if ($('#mpCancel')) $('#mpCancel').hidden = true;
     if ($('#mpSave')) $('#mpSave').textContent = 'حفظ المنتج';
+    if ($('#mpDialogTitle')) $('#mpDialogTitle').textContent = 'منتج جديد';
   }
   $('#mpCancel') && ($('#mpCancel').onclick = resetProductForm);
+
+  /* كتالوج لانج: المسوّق بيختار منتجاته من عندنا بس */
+  var CATPRODS = [];
+  function loadCatalogPicks() {
+    var sel = $('#mpSource');
+    if (!sel || !SB.allProducts) return;
+    SB.allProducts().then(function (rows) {
+      CATPRODS = rows || [];
+      sel.innerHTML = '<option value="">— اختار منتج من الكتالوج —</option>' +
+        CATPRODS.slice(0, 400).map(function (p) {
+          return '<option value="' + esc(p.uid) + '">' + esc(p.name) +
+            (Number(p.price) ? ' — ' + money(p.price) : '') + '</option>';
+        }).join('');
+    }).catch(function () {});
+  }
+  function fillFromCatalog(uid) {
+    var p = CATPRODS.filter(function (x) { return String(x.uid) === String(uid); })[0];
+    if (!p) return;
+    if ($('#mpName')) $('#mpName').value = p.name || '';
+    if ($('#mpPrice')) $('#mpPrice').value = Number(p.price) || '';
+    if ($('#mpDesc')) $('#mpDesc').value = p.description || '';
+    if ($('#mpStock') && p.stock != null) $('#mpStock').value = Number(p.stock) || 0;
+    if ($('#mpImg')) $('#mpImg').value = (p.images && p.images[0]) || p.image_url || '';
+    if ($('#mpImgs')) $('#mpImgs').value = (Array.isArray(p.images) ? p.images.slice(1) : []).filter(Boolean).join('\n');
+  }
+  $('#mpSource') && $('#mpSource').addEventListener('change', function () { fillFromCatalog(this.value); });
+
+  function openProductDialog(p) {
+    resetProductForm();
+    loadCatalogPicks();
+    if (p) {
+      if ($('#mpId')) $('#mpId').value = p.id;
+      if ($('#mpName')) $('#mpName').value = p.name || '';
+      if ($('#mpPrice')) $('#mpPrice').value = p.price || 0;
+      if ($('#mpOld')) $('#mpOld').value = p.old_price || '';
+      if ($('#mpImg')) $('#mpImg').value = p.image_url || '';
+      if ($('#mpDesc')) $('#mpDesc').value = p.description || '';
+      if ($('#mpColor')) $('#mpColor').value = p.color || '';
+      if ($('#mpStock')) $('#mpStock').value = (p.stock == null ? '' : p.stock);
+      if ($('#mpImgs')) $('#mpImgs').value = (Array.isArray(p.images) ? p.images : []).join('\n');
+      if ($('#mpBullets')) $('#mpBullets').value = (Array.isArray(p.bullets) ? p.bullets : []).join('\n');
+      if ($('#mpActive')) $('#mpActive').value = p.active === false ? '0' : '1';
+      if ($('#mpSave')) $('#mpSave').textContent = 'حفظ التعديل';
+      if ($('#mpDialogTitle')) $('#mpDialogTitle').textContent = 'تعديل: ' + (p.name || 'منتج');
+      if ($('#mpSource') && p.source_uid) $('#mpSource').value = String(p.source_uid);
+    }
+    openDlg('mpDialog');
+  }
+  $('#mpNew') && $('#mpNew').addEventListener('click', function () { openProductDialog(null); });
   $('#mpForm') && ($('#mpForm').onsubmit = function (e) {
     e.preventDefault();
     var btn = $('#mpSave'), st = $('#mpState');
@@ -1840,8 +1955,15 @@
     if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
     var imgLines = (($('#mpImgs') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     var bulletLines = (($('#mpBullets') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    var srcUid = ($('#mpSource') || {}).value || '';
+    if (!(($('#mpId') || {}).value || '') && !srcUid) {
+      if (st) st.textContent = 'اختار المنتج من كتالوج لانج الأول — منتجات المتجر بتتاخد من عندنا بس';
+      return;
+    }
     SB.productSave({
       id: (($('#mpId') || {}).value || '') || null,
+      source_uid: srcUid || null,
+      active: ($('#mpActive') || {}).value === '0' ? false : true,
       name: name,
       price: (($('#mpPrice') || {}).value || ''),
       old_price: (($('#mpOld') || {}).value || ''),
@@ -1856,6 +1978,8 @@
       if (st) st.textContent = 'اتحفظ ✅';
       applyStore(res);
       resetProductForm();
+      closeDlg('mpDialog');
+      loadStats();
       toast('المنتج اتحفظ');
     }).catch(function (x) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ المنتج'; }
@@ -1866,17 +1990,40 @@
   function resetLandingForm() {
     ['#lpId', '#lpProd', '#lpTitle', '#lpHead', '#lpPrice', '#lpOld', '#lpImg', '#lpOffer', '#lpBullets', '#lpDiscount'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#lpState')) $('#lpState').textContent = '';
-    if ($('#lpCancel')) $('#lpCancel').hidden = true;
-    if ($('#lpSave')) $('#lpSave').textContent = 'حفظ صفحة الهبوط';
+    if ($('#lpActive')) $('#lpActive').value = '1';
+    if ($('#lpSave')) $('#lpSave').textContent = 'حفظ الصفحة';
+    if ($('#lpDialogTitle')) $('#lpDialogTitle').textContent = 'صفحة عرض جديدة';
   }
   $('#lpCancel') && ($('#lpCancel').onclick = resetLandingForm);
+  function openLandingDialog(l) {
+    resetLandingForm();
+    if (l) {
+      var pr = (STORE.products || []).filter(function (x) { return String(x.id) === String(l.product_id); })[0];
+      if ($('#lpId')) $('#lpId').value = l.id;
+      if ($('#lpProd')) $('#lpProd').value = l.product_id != null ? String(l.product_id) : '';
+      if ($('#lpTitle')) $('#lpTitle').value = l.title || '';
+      if ($('#lpHead')) $('#lpHead').value = l.headline || '';
+      if ($('#lpPrice')) $('#lpPrice').value = l.price || '';
+      if ($('#lpOld')) $('#lpOld').value = l.old_price || '';
+      if ($('#lpImg')) $('#lpImg').value = l.image_url || '';
+      if ($('#lpOffer')) $('#lpOffer').value = l.offer_text || '';
+      if ($('#lpDiscount')) $('#lpDiscount').value = l.discount_pct || '';
+      if ($('#lpBullets')) $('#lpBullets').value = (Array.isArray(l.bullets) ? l.bullets : []).join('\n');
+      if ($('#lpActive')) $('#lpActive').value = l.active === false ? '0' : '1';
+      if ($('#lpSave')) $('#lpSave').textContent = 'حفظ التعديل';
+      if ($('#lpDialogTitle')) $('#lpDialogTitle').textContent = 'تعديل: ' + (l.title || 'صفحة عرض');
+    }
+    openDlg('lpDialog');
+  }
+  $('#lpNew') && $('#lpNew').addEventListener('click', function () { openLandingDialog(null); });
   $('#lpForm') && ($('#lpForm').onsubmit = function (e) {
     e.preventDefault();
     var btn = $('#lpSave'), st = $('#lpState');
-    var title = (($('#lpTitle') || {}).value || '').trim() || (($('#lpProd') || {}).value || '').trim();
-    if (title.length < 2) { if (st) st.textContent = 'اكتب عنوان الصفحة أو اختار منتج'; return; }
     var pName = (($('#lpProd') || {}).value || '').trim();
-    var prod = (STORE.products || []).filter(function (p) { return String(p.name) === pName; })[0];
+    var prod = pName ? (STORE.products || []).filter(function (p) { return String(p.id) === String(pName); })[0] : null;
+    var title = (($('#lpTitle') || {}).value || '').trim() || (prod ? prod.name : '');
+    if (title.length < 2) { if (st) st.textContent = 'اكتب عنوان الصفحة أو اختار منتج'; return; }
+
     var bullets = (($('#lpBullets') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
     SB.landingSave({
@@ -1890,12 +2037,15 @@
       image_url: (($('#lpImg') || {}).value || '').trim(),
       bullets: bullets,
       offer_text: (($('#lpOffer') || {}).value || '').trim(),
-      discount_pct: (($('#lpDiscount') || {}).value || '')
+      discount_pct: (($('#lpDiscount') || {}).value || ''),
+      active: ($('#lpActive') || {}).value === '0' ? false : true
     }).then(function (res) {
-      if (btn) { btn.disabled = false; btn.textContent = 'حفظ صفحة الهبوط'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ الصفحة'; }
       if (st) st.textContent = 'اتحفظت ✅';
       applyStore(res);
       resetLandingForm();
+      closeDlg('lpDialog');
+      loadStats();
       toast('صفحة الهبوط اتحفظت');
     }).catch(function (x) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ صفحة الهبوط'; }
@@ -1910,19 +2060,7 @@
     if ((p = t.getAttribute('data-mpedit'))) {
       var pr = (STORE.products || []).filter(function (x) { return String(x.id) === String(p); })[0];
       if (!pr) return;
-      if ($('#mpId')) $('#mpId').value = pr.id;
-      if ($('#mpName')) $('#mpName').value = pr.name || '';
-      if ($('#mpPrice')) $('#mpPrice').value = pr.price || 0;
-      if ($('#mpOld')) $('#mpOld').value = pr.old_price || '';
-      if ($('#mpImg')) $('#mpImg').value = pr.image_url || '';
-      if ($('#mpDesc')) $('#mpDesc').value = pr.description || '';
-      if ($('#mpColor')) $('#mpColor').value = pr.color || '';
-      if ($('#mpStock')) $('#mpStock').value = (pr.stock == null ? '' : pr.stock);
-      if ($('#mpImgs')) $('#mpImgs').value = (Array.isArray(pr.images) ? pr.images : []).join('\n');
-      if ($('#mpBullets')) $('#mpBullets').value = (Array.isArray(pr.bullets) ? pr.bullets : []).join('\n');
-      if ($('#mpCancel')) $('#mpCancel').hidden = false;
-      if ($('#mpSave')) $('#mpSave').textContent = 'حفظ التعديل';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      openProductDialog(pr);
       return;
     }
     if ((p = t.getAttribute('data-mpdel'))) {
@@ -1933,20 +2071,7 @@
     if ((p = t.getAttribute('data-lpedit'))) {
       var l = (STORE.landings || []).filter(function (x) { return String(x.id) === String(p); })[0];
       if (!l) return;
-      var pr2 = (STORE.products || []).filter(function (x) { return String(x.id) === String(l.product_id); })[0];
-      if ($('#lpId')) $('#lpId').value = l.id;
-      if ($('#lpProd')) $('#lpProd').value = pr2 ? pr2.name : '';
-      if ($('#lpTitle')) $('#lpTitle').value = l.title || '';
-      if ($('#lpHead')) $('#lpHead').value = l.headline || '';
-      if ($('#lpPrice')) $('#lpPrice').value = l.price || '';
-      if ($('#lpOld')) $('#lpOld').value = l.old_price || '';
-      if ($('#lpImg')) $('#lpImg').value = l.image_url || '';
-      if ($('#lpOffer')) $('#lpOffer').value = l.offer_text || '';
-      if ($('#lpDiscount')) $('#lpDiscount').value = l.discount_pct || '';
-      if ($('#lpBullets')) $('#lpBullets').value = (Array.isArray(l.bullets) ? l.bullets : []).join('\n');
-      if ($('#lpCancel')) $('#lpCancel').hidden = false;
-      if ($('#lpSave')) $('#lpSave').textContent = 'حفظ التعديل';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      openLandingDialog(l);
       return;
     }
     if ((p = t.getAttribute('data-lpdel'))) {
@@ -1961,14 +2086,12 @@
   });
 
   function boot() {
-    loadCustomers();
     loadStore();
   }
   document.addEventListener('click', function (e) {
     var tab = e.target.closest && e.target.closest('.ds-tab[data-tab]');
     if (!tab) return;
     var t = tab.getAttribute('data-tab');
-    if (t === 'customers') loadCustomers();
     if (t === 'store') loadStore();
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

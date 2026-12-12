@@ -52,7 +52,7 @@
 
   /* ---------------- التابات ---------------- */
   var PANE_TITLES = {
-    orders: 'الطلبات', products: 'إضافة منتج', manage: 'إدارة المنتجات والشحن', cashback: 'كاش باك العملاء',
+    orders: 'الطلبات', customers: 'العملاء', products: 'إضافة منتج', manage: 'إدارة المنتجات والشحن', cashback: 'كاش باك العملاء',
     shipping: 'أسعار الشحن', payouts: 'سحب العمولات', requests: 'طلبات المنتجات',
     site: 'بيانات الموقع', faq: 'أسئلة وأجوبة الدعم', ai: 'إعدادات المساعد'
   };
@@ -684,6 +684,37 @@
     });
   });
 
+  /* ---------------- العملاء (مرجع استرشادي للأدمن) ---------------- */
+  function loadCustomers(q) {
+    var tb = $('#admCustRows');
+    if (!tb) return;
+    tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr>';
+    SB.adminCustomers(q || '').then(function (rows) {
+      rows = rows || [];
+      if ($('#admCustCount')) $('#admCustCount').textContent = rows.length ? ('إجمالي ' + rows.length + ' عميل') : '';
+      tb.innerHTML = rows.length ? rows.map(function (c) {
+        return '<tr>' +
+          '<td>' + esc(c.name || '—') + (c.note ? '<br><small style="color:#8b92ab">' + esc(String(c.note).slice(0, 60)) + '</small>' : '') + '</td>' +
+          '<td dir="ltr" style="text-align:right">' + esc(c.phone || '—') + '</td>' +
+          '<td><b>' + (Number(c.orders) || 0) + '</b></td>' +
+          '<td>' + (Number(c.delivered) || 0) + '</td>' +
+          '<td>' + (Number(c.cancelled) || 0) + '</td>' +
+          '<td>' + (Number(c.returned) || 0) + '</td>' +
+          '<td><b>' + money(c.revenue) + '</b></td>' +
+          '<td><small>' + esc(fmtDate(c.last_order)) + '</small></td>' +
+          '<td>' + esc(c.ref || '—') + '</td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش عملاء بالبحث ده.</td></tr>';
+    }).catch(function () {
+      tb.innerHTML = '<tr><td colspan="9" class="dash-empty">مقدرناش نحمّل العملاء.</td></tr>';
+    });
+  }
+  $('#admCustSearch') && $('#admCustSearch').addEventListener('input', function () {
+    clearTimeout(window.__acT);
+    var v = this.value;
+    window.__acT = setTimeout(function () { loadCustomers(v); }, 350);
+  });
+
   /* ---------------- كاش باك العملاء ---------------- */
   function loadCustCashback() {
     var box = $('#admCbList');
@@ -800,6 +831,7 @@
 
   loadCats();
   loadOrders();
+  loadCustomers('');
   loadFaq();
   loadSite();
   loadManage();

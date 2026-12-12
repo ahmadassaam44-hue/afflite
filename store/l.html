@@ -9,57 +9,99 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116b" />
-<link rel="stylesheet" href="assets/store.css?v=20270116b" />
+<link rel="stylesheet" href="assets/style.css?v=20270116c" />
+<link rel="stylesheet" href="assets/store.css?v=20270116c" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270116b" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116c" />
 <style>
-:root{ --lp:#5b4bff; --lp2:#8b5cf6; }
+:root{ --lp:#5b4bff; --lp2:#8b5cf6; --lp-ink:#151a2d; --lp-line:#e9ecf7; }
 body.theme-teal{ --lp:#0d9488; --lp2:#14b8a6; }
 body.theme-rose{ --lp:#e11d6b; --lp2:#f472b6; }
 body.theme-amber{ --lp:#b45309; --lp2:#f59e0b; }
 body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
-.lp-wrap{max-width:1000px; margin:0 auto; padding:1rem}
-.lp-hero{display:grid; grid-template-columns:1.1fr .9fr; gap:1rem; align-items:center; background:#fff; border:1px solid #eef0fa; border-radius:22px; padding:1rem; box-shadow:0 14px 34px rgba(15,20,45,.06)}
-@media (max-width:760px){ .lp-hero{grid-template-columns:1fr} }
-.lp-img{border-radius:18px; overflow:hidden; background:#f3f4fb; min-height:240px}
+body{ background:#f6f7fc; }
+.lp-wrap{max-width:1080px; margin:0 auto; padding:0 1rem 90px}
+.lp-top{display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap; padding:.85rem 0}
+.lp-top .lp-store-name{display:flex; align-items:center; gap:.5rem; font-weight:900; color:var(--lp-ink)}
+.lp-top .lp-store-name i{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(135deg,var(--lp),var(--lp2)); color:#fff; font-style:normal; font-weight:900}
+.lp-trust{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin:.2rem 0 1rem}
+.lp-trust div{background:#fff; border:1px solid var(--lp-line); border-radius:14px; padding:.55rem .4rem; text-align:center; font-size:.74rem; font-weight:800; color:#3b4160; line-height:1.6}
+.lp-trust span{display:block; font-size:1.05rem; margin-bottom:.15rem}
+
+.lp-hero{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; align-items:stretch; background:#fff; border:1px solid var(--lp-line); border-radius:24px; padding:1rem; box-shadow:0 18px 44px rgba(16,22,48,.07)}
+@media (max-width:820px){ .lp-hero{grid-template-columns:1fr} .lp-trust{grid-template-columns:1fr 1fr} }
+.lp-img{border-radius:18px; overflow:hidden; background:#f3f4fb; min-height:300px; position:relative}
 .lp-img img{width:100%; height:100%; object-fit:cover; display:block}
-.lp-noimg{display:grid; place-items:center; min-height:240px; color:#8b92ab; font-weight:900; font-size:2rem}
-.lp-tag{display:inline-block; background:linear-gradient(135deg,var(--lp),var(--lp2)); color:#fff; border-radius:999px; padding:.2rem .7rem; font-size:.72rem; font-weight:900; margin-bottom:.5rem}
-.lp-hero h1{margin:0 0 .4rem; font-family:var(--font-head); font-size:1.7rem; color:#20263f}
-.lp-sub{color:#6b7280; font-size:.92rem; margin:0 0 .7rem}
-.lp-price{display:flex; align-items:center; gap:.55rem; margin:.3rem 0 .8rem}
-.lp-price b{font-size:1.7rem; color:var(--lp); font-weight:900}
-.lp-price s{color:#a0a6bd; font-size:1rem}
-.lp-off{background:#ffe9ee; color:#c0244a; border-radius:10px; padding:.15rem .5rem; font-size:.78rem; font-weight:900}
-.lp-cta{display:flex; gap:.5rem; flex-wrap:wrap}
-.lp-cta .btn{padding:.7rem 1.2rem; font-weight:900}
-.lp-bit{margin-top:1rem; display:grid; gap:.5rem}
-.lp-bit li{list-style:none; background:#f8f9ff; border:1px solid #eef0fa; border-radius:12px; padding:.55rem .7rem; font-size:.88rem; color:#20263f; display:flex; gap:.5rem; align-items:flex-start}
-.lp-bit li::before{content:'✓'; color:var(--lp); font-weight:900}
-.lp-offer{margin-top:.9rem; background:#fff8e8; border:1px solid #ffe3ab; color:#8a5a00; border-radius:12px; padding:.6rem .75rem; font-size:.85rem; font-weight:800}
-.lp-form{margin-top:1rem; background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1rem; box-shadow:0 14px 34px rgba(15,20,45,.06)}
-.lp-form h3{margin:0 0 .7rem; font-family:var(--font-head)}
-.lp-grid{display:grid; grid-template-columns:1fr 1fr; gap:.55rem}
+.lp-noimg{display:grid; place-items:center; min-height:300px; color:#b6bccf; font-weight:900; font-size:2.4rem}
+.lp-img .lp-badge{position:absolute; inset-inline-start:.7rem; top:.7rem; background:#c0244a; color:#fff; border-radius:999px; padding:.25rem .7rem; font-size:.78rem; font-weight:900; box-shadow:0 6px 16px rgba(192,36,74,.35)}
+.lp-tag{display:inline-block; background:linear-gradient(135deg,var(--lp),var(--lp2)); color:#fff; border-radius:999px; padding:.22rem .75rem; font-size:.72rem; font-weight:900; margin-bottom:.55rem}
+.lp-hero h1{margin:0 0 .45rem; font-family:var(--font-head); font-size:1.75rem; line-height:1.4; color:var(--lp-ink)}
+.lp-sub{color:#606a86; font-size:.93rem; margin:0 0 .8rem; line-height:1.9}
+.lp-price{display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; margin:.2rem 0 .4rem}
+.lp-price b{font-size:1.85rem; color:var(--lp); font-weight:900; font-family:var(--font-head)}
+.lp-price s{color:#a7adc2; font-size:1rem}
+.lp-off{background:#ffe9ee; color:#c0244a; border-radius:10px; padding:.16rem .55rem; font-size:.78rem; font-weight:900}
+.lp-cash{font-size:.78rem; font-weight:800; color:#128a54; background:#eafaf1; border:1px solid #c9efda; border-radius:10px; padding:.3rem .6rem; display:inline-block; margin:.1rem 0 .6rem}
+.lp-cta{display:flex; gap:.5rem; flex-wrap:wrap; margin:.4rem 0 .8rem}
+.lp-cta .btn{padding:.8rem 1.35rem; font-weight:900; border-radius:14px}
+.lp-bit{display:grid; gap:.45rem; margin:.4rem 0 0; padding:0}
+.lp-bit li{list-style:none; background:#f8f9ff; border:1px solid var(--lp-line); border-radius:12px; padding:.55rem .7rem; font-size:.87rem; color:#20263f; display:flex; gap:.5rem; align-items:flex-start; line-height:1.75}
+.lp-bit li::before{content:'✓'; color:var(--lp); font-weight:900; flex:0 0 auto}
+.lp-offer{margin-top:.8rem; background:#fff8e8; border:1px solid #ffe3ab; color:#8a5a00; border-radius:12px; padding:.6rem .75rem; font-size:.84rem; font-weight:800; line-height:1.8}
+
+.lp-sec{margin-top:1.1rem; background:#fff; border:1px solid var(--lp-line); border-radius:20px; padding:1rem 1.1rem; box-shadow:0 10px 26px rgba(16,22,48,.04)}
+.lp-sec h2{margin:0 0 .6rem; font-family:var(--font-head); font-size:1.05rem; color:var(--lp-ink)}
+.lp-sec p{margin:.2rem 0; color:#5b6480; font-size:.9rem; line-height:1.95}
+.lp-desc{white-space:pre-line}
+.lp-faq details{border:1px solid var(--lp-line); border-radius:12px; padding:.55rem .7rem; margin-bottom:.45rem; background:#fbfcff}
+.lp-faq summary{font-weight:900; font-size:.88rem; color:#20263f; cursor:pointer}
+.lp-faq p{margin:.45rem 0 0; font-size:.86rem; color:#5b6480; line-height:1.9}
+
+.lp-form{margin-top:1.1rem; background:#fff; border:1px solid var(--lp-line); border-radius:22px; padding:1.1rem; box-shadow:0 18px 44px rgba(16,22,48,.08)}
+.lp-form-head{display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin-bottom:.7rem}
+.lp-form-head h3{margin:0; font-family:var(--font-head); font-size:1.1rem}
+.lp-form-head span{background:#eefaf3; color:#128a54; border:1px solid #c9efda; border-radius:999px; padding:.2rem .6rem; font-size:.72rem; font-weight:900}
+.lp-grid{display:grid; grid-template-columns:1fr 1fr; gap:.6rem}
 @media (max-width:600px){ .lp-grid{grid-template-columns:1fr} }
-.lp-grid label{display:block; font-size:.8rem; font-weight:800; color:#20263f}
-.lp-grid input, .lp-grid select, .lp-grid textarea{width:100%; margin-top:.25rem; border:1px solid #e6e9f5; border-radius:12px; padding:.55rem .6rem; font-family:inherit; font-size:.88rem}
-.lp-total{display:flex; justify-content:space-between; align-items:center; margin-top:.8rem; gap:.6rem; flex-wrap:wrap}
-.lp-err{color:#c0244a; font-weight:800; font-size:.82rem; margin-top:.4rem}
-.lp-store{display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; margin:1rem 0; font-size:.85rem; color:#6b7280}
+.lp-grid label{display:block; font-size:.81rem; font-weight:800; color:#20263f}
+.lp-grid input, .lp-grid select, .lp-grid textarea{width:100%; margin-top:.28rem; border:1px solid #e2e6f3; border-radius:13px; padding:.62rem .7rem; font-family:inherit; font-size:.9rem; background:#fbfcff}
+.lp-grid input:focus, .lp-grid select:focus, .lp-grid textarea:focus{outline:none; border-color:var(--lp); background:#fff}
+.lp-sum{margin-top:.75rem; background:#f8f9ff; border:1px solid var(--lp-line); border-radius:14px; padding:.65rem .8rem}
+.lp-sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; font-size:.86rem; padding:.25rem 0; color:#5b6480; line-height:1.7}
+.lp-sum-row b{color:#20263f}
+.lp-sum-row.tot{font-size:.98rem; font-weight:900; border-top:1px dashed #dcd6ff; margin-top:.3rem; padding-top:.5rem}
+.lp-sum-row.tot b{color:var(--lp); font-size:1.1rem}
+.lp-total{display:flex; justify-content:space-between; align-items:center; margin-top:.85rem; gap:.6rem; flex-wrap:wrap}
+.lp-total small{color:#8b92ab; font-weight:800; font-size:.75rem}
+.lp-err{color:#c0244a; font-weight:800; font-size:.83rem; margin-top:.5rem; line-height:1.7}
+.lp-foot{text-align:center; color:#8b92ab; font-size:.8rem; padding:1.4rem 1rem 0; line-height:1.9}
+
+.lp-sticky{position:fixed; inset-inline:0; bottom:0; z-index:70; background:#fff; border-top:1px solid var(--lp-line); box-shadow:0 -8px 24px rgba(16,22,48,.08); padding:.55rem .9rem calc(.55rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:space-between; gap:.7rem}
+.lp-sticky.on{display:flex}
+.lp-sticky b{font-family:var(--font-head); font-size:1.15rem; color:var(--lp)}
+.lp-sticky small{display:block; color:#8b92ab; font-weight:800; font-size:.7rem; text-align:start}
+.lp-sticky .btn{padding:.65rem 1.2rem; border-radius:13px; font-weight:900}
+@media (max-width:820px){ .lp-sticky{display:flex} }
 </style>
 </head>
 <body data-page="landing">
-<div class="topbar"><span class="tb-line">عرض خاص — الدفع عند الاستلام</span><span class="tb-links"><a href="index.html">متجر لانج</a></span></div>
+<div class="topbar"><span class="tb-line">الدفع عند الاستلام · شحن لكل المحافظات · استبدال خلال 14 يوم</span><span class="tb-links"><a href="index.html">متجر لانج</a></span></div>
 <div class="lp-wrap">
-  <div class="lp-store">
-    <b id="lpStore">—</b>
+
+  <div class="lp-top">
+    <div class="lp-store-name"><i>L</i><span id="lpStore">لانج-lang</span></div>
     <a id="lpWa" class="btn btn-soft btn-sm" target="_blank" rel="noopener" hidden>كلم البائع على واتساب</a>
   </div>
 
+  <div class="lp-trust">
+    <div><span>🚚</span>شحن لكل المحافظات</div>
+    <div><span>💵</span>دفع عند الاستلام</div>
+    <div><span>↩️</span>استبدال خلال 14 يوم</div>
+  </div>
+
   <div class="lp-hero">
-    <div class="lp-img" id="lpImg"><div class="lp-noimg">L</div></div>
+    <div class="lp-img" id="lpImg"><div class="lp-noimg">L</div><span class="lp-badge" id="lpImgOff" hidden></span></div>
     <div>
       <span class="lp-tag" id="lpTag">عرض خاص</span>
       <h1 id="lpTitle">بنحمّل…</h1>
@@ -69,8 +111,9 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
         <s id="lpOld" hidden></s>
         <span class="lp-off" id="lpOff" hidden></span>
       </div>
+      <div class="lp-cash" id="lpCash" hidden></div>
       <div class="lp-cta">
-        <button type="button" class="btn btn-brand" id="lpBuy">اطلب الآن</button>
+        <button type="button" class="btn btn-brand" id="lpBuy">اطلب الآن — الدفع عند الاستلام</button>
         <a class="btn btn-soft" href="index.html">شوف المتجر</a>
       </div>
       <ul class="lp-bit" id="lpBullets"></ul>
@@ -78,35 +121,58 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     </div>
   </div>
 
+  <div class="lp-sec" id="lpDescBox" hidden>
+    <h2>تفاصيل العرض</h2>
+    <p class="lp-desc" id="lpDesc"></p>
+  </div>
+
   <div class="lp-form" id="lpFormBox" hidden>
-    <h3>بيانات الطلب</h3>
+    <div class="lp-form-head">
+      <h3>أكمل بياناتك واطلب</h3>
+      <span>الدفع عند الاستلام</span>
+    </div>
     <form id="lpForm" autocomplete="off">
       <div class="lp-grid">
-        <label>اسمك<input id="fName" type="text" required /></label>
+        <label>اسمك بالكامل<input id="fName" type="text" placeholder="الاسم اللي المندوب يسأل عليه" required /></label>
         <label>موبايلك<input id="fPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
         <label>المحافظة<select id="fGov"></select></label>
         <label>المدينة / المنطقة<select id="fCity"></select></label>
-        <label style="grid-column:1/-1">العنوان بالتفصيل<input id="fAddr" type="text" /></label>
-        <label style="grid-column:1/-1">ملاحظات (اختياري)<textarea id="fNote" rows="2"></textarea></label>
+        <label style="grid-column:1/-1">العنوان بالتفصيل<input id="fAddr" type="text" placeholder="الشارع، رقم العمارة، علامة مميزة" /></label>
+        <label style="grid-column:1/-1">ملاحظات (اختياري)<textarea id="fNote" rows="2" placeholder="وقت مناسب للتوصيل، مقاس، لون…"></textarea></label>
       </div>
-      <div style="background:#f8f9ff; border:1px solid #eef0fa; border-radius:12px; padding:.5rem .7rem; margin-top:.7rem">
-        <div style="display:flex; justify-content:space-between; font-size:.85rem; padding:.2rem 0; color:#6b7280"><span>سعر المنتج</span><b id="fGoods" style="color:#20263f">—</b></div>
-        <div style="display:flex; justify-content:space-between; font-size:.85rem; padding:.2rem 0; color:#6b7280"><span>الشحن</span><b id="fShip" style="color:#20263f">اختار المحافظة</b></div>
-        <div style="display:flex; justify-content:space-between; font-size:.95rem; padding:.2rem 0; font-weight:900"><span>الإجمالي</span><b id="fTotal" style="color:var(--lp)">—</b></div>
+      <div class="lp-sum">
+        <div class="lp-sum-row"><span>سعر المنتج</span><b id="fGoods">—</b></div>
+        <div class="lp-sum-row"><span>الشحن</span><b id="fShip">اختار المحافظة</b></div>
+        <div class="lp-sum-row tot"><span>الإجمالي المستحق عند الاستلام</span><b id="fTotal">—</b></div>
       </div>
       <div class="lp-total">
-        <small style="color:#8b92ab; font-weight:800">الدفع عند الاستلام</small>
+        <small>السعر النهائي بنأكده معاك على التليفون قبل الشحن.</small>
         <button type="submit" class="btn btn-brand" id="fSave">تأكيد الطلب</button>
       </div>
       <div class="lp-err" id="fErr"></div>
     </form>
   </div>
+
+  <div class="lp-sec lp-faq">
+    <h2>أسئلة شائعة</h2>
+    <details open><summary>الدفع بيتم إزاي؟</summary><p>الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك في إيدك، بعد ما تتأكد منه.</p></details>
+    <details><summary>الشحن بياخد قد إيه؟</summary><p>من يوم لـ 3 أيام عمل حسب المحافظة، وبنكلمك على رقمك لتأكيد الطلب قبل الشحن.</p></details>
+    <details><summary>لو المنتج مش عاجبني؟</summary><p>تقدر ترجّعه أو تستبدله خلال 14 يوم من الاستلام، طالما بحالته ومعاه كل حاجته.</p></details>
+    <details><summary>البيانات بتاعتك بتستخدم في إيه؟</summary><p>بس لتوصيل الطلب والتواصل معاك بخصوصه. مش بنشاركها مع أي حد تاني.</p></details>
+  </div>
+
+  <div class="lp-foot">لانج-lang — منتجات مختارة، أسعار واضحة، وطلب في دقيقة.<br>لو محتاج مساعدة كلّم دعم المتجر من الزرار فوق.</div>
+</div>
+
+<div class="lp-sticky" id="lpSticky">
+  <div><small>الإجمالي</small><b id="lpStickyPrice">—</b></div>
+  <button type="button" class="btn btn-brand" id="lpStickyBuy">اطلب الآن</button>
 </div>
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270116b"></script>
-<script src="assets/sb.js?v=20270116b"></script>
+<script src="assets/eg-cities.js?v=20270116c"></script>
+<script src="assets/sb.js?v=20270116c"></script>
 <script>
 (function () {
   'use strict';
@@ -138,14 +204,23 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     $('#lpTag').textContent = LP.offer_text || 'عرض خاص';
     var price = Number(LP.price) || 0;
     $('#lpPrice').textContent = money(price);
+    $('#lpStickyPrice').textContent = money(price);
     if (LP.old_price && Number(LP.old_price) > price) {
       $('#lpOld').hidden = false; $('#lpOld').textContent = money(LP.old_price);
     }
-    if (LP.discount_pct) { $('#lpOff').hidden = false; $('#lpOff').textContent = 'خصم ' + Math.round(Number(LP.discount_pct)) + '%'; }
-    if (LP.image_url) $('#lpImg').innerHTML = '<img src="' + esc(LP.image_url) + '" alt="' + esc(LP.title || '') + '" />';
+    if (LP.discount_pct) {
+      var off = 'خصم ' + Math.round(Number(LP.discount_pct)) + '%';
+      $('#lpOff').hidden = false; $('#lpOff').textContent = off;
+      if ($('#lpImgOff')) { $('#lpImgOff').hidden = false; $('#lpImgOff').textContent = off; }
+    }
+    if (LP.image_url) $('#lpImg').innerHTML = '<img src="' + esc(LP.image_url) + '" alt="' + esc(LP.title || '') + '" />' +
+      (LP.discount_pct ? '<span class="lp-badge">خصم ' + Math.round(Number(LP.discount_pct)) + '%</span>' : '');
     var bl = Array.isArray(LP.bullets) ? LP.bullets : [];
     $('#lpBullets').innerHTML = bl.filter(Boolean).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
     if (LP.offer_text) { $('#lpOffer').hidden = false; $('#lpOffer').textContent = LP.offer_text; }
+    if (Number(LP.cashback) > 0) { $('#lpCash').hidden = false; $('#lpCash').textContent = '💚 كاش باك ' + money(LP.cashback) + ' على القطعة'; }
+    var desc = String(LP.product_desc || LP.sub || '').trim();
+    if (desc && $('#lpDescBox')) { $('#lpDescBox').hidden = false; $('#lpDesc').textContent = desc; }
     var wa = String(LP.support_wa || LP.support_phone || '').replace(/\D/g, '');
     if (wa) {
       $('#lpWa').hidden = false;
@@ -154,6 +229,8 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     fillGov($('#fGov'));
     fillCity($('#fCity'), '');
     recalc();
+    if ($('#lpSticky')) $('#lpSticky').classList.add('on');
+    /* عدّاد المشاهدات بيتسجل تلقائي في landing_public على السيرفر */
   }
 
   function shipOf(gov) { return Number(SHIP[gov]) || 0; }
@@ -166,10 +243,14 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     $('#fTotal').textContent = money(unit + ship);
   }
 
-  $('#lpBuy').onclick = function () {
+  function openForm() {
     $('#lpFormBox').hidden = false;
-    $('#lpFormBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+    var box = $('#lpFormBox');
+    if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    if ($('#fName') && !$('#fName').value) $('#fName').focus();
+  }
+  $('#lpBuy').onclick = openForm;
+  if ($('#lpStickyBuy')) $('#lpStickyBuy').onclick = openForm;
   $('#fGov').onchange = function () { fillCity($('#fCity'), this.value); recalc(); };
 
   $('#lpForm').onsubmit = function (e) {
@@ -179,7 +260,7 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     var nm = $('#fName').value.trim();
     var ph = ($('#fPhone').value || '').replace(/\D/g, '');
     var gov = $('#fGov').value, city = $('#fCity').value;
-    if (nm.length < 3) { err.textContent = 'اكتب اسمك'; return; }
+    if (nm.length < 3) { err.textContent = 'اكتب اسمك بالكامل'; return; }
     if (!/^01[0-9]{9}$/.test(ph)) { err.textContent = 'الموبايل لازم 11 رقم ويبدأ بـ 01'; return; }
     if (!gov) { err.textContent = 'اختار المحافظة'; return; }
     var btn = $('#fSave');
@@ -187,21 +268,23 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     var price = Number(LP.price) || 0;
     var ship = shipOf(gov);
     SB.createOrder({
-      key: '', product_id: '', image_url: LP.image_url || null,
+      key: '', product_id: 'lp:' + (LP.code || LP.id || ''), image_url: LP.image_url || null,
       name: LP.product_name || LP.title || 'عرض', qty: 1, price: price, total: price + ship, shipping: ship,
       markup: 0, commission: 0, cashback_mode: 'self',
       customer_name: nm, phone: ph, gov: gov, city: city ? (city + ' — ' + gov) : gov,
       address: $('#fAddr').value.trim(), note: $('#fNote').value.trim(), ref: LP.ref_code || null
     }).then(function () {
       btn.disabled = false; btn.textContent = 'تأكيد الطلب';
-      $('#lpFormBox').innerHTML = '<h3>تم استلام طلبك ✅</h3><p style="color:#6b7280; font-size:.9rem">هنكلمك على ' + esc(ph) + ' لتأكيد الطلب قبل الشحن.</p>';
+      $('#lpFormBox').innerHTML = '<div class="lp-form-head"><h3>تم استلام طلبك ✅</h3><span>الدفع عند الاستلام</span></div>' +
+        '<p style="color:#5b6480; font-size:.92rem; line-height:1.95; margin:0">هنكلمك على <b>' + esc(ph) + '</b> خلال 24 ساعة لتأكيد الطلب وميعاد التوصيل. خلي رقمك معاك.</p>';
+      if ($('#lpSticky')) $('#lpSticky').classList.remove('on');
     }).catch(function (x) {
       btn.disabled = false; btn.textContent = 'تأكيد الطلب';
-      err.textContent = 'مقدرناش نسجل الطلب: ' + (x.message || x);
+      err.textContent = 'مقدرناش نسجل الطلب: ' + (x.message || x) + ' — جرّب تاني أو كلّم الدعم.';
     });
   };
 
-  if (!code) { $('#lpTitle').textContent = 'لينك العرض ناقص'; return; }
+  if (!code) { $('#lpTitle').textContent = 'لينك العرض ناقص'; $('#lpSub').textContent = 'اطلب من صاحب المتجر يبعتلك اللينك الصح.'; return; }
   if (SB.shippingRates) {
     SB.shippingRates().then(function (rows) {
       (rows || []).forEach(function (r) { SHIP[r.gov] = Number(r.price) || 0; });
