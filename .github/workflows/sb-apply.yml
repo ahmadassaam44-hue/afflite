@@ -180,6 +180,15 @@ jobs:
               except Exception as _ee3:
                   out['signup_probe'] = {'ok': False, 'error': str(_ee3)[:200]}
 
+              try:
+                  _pr = q("select email from auth.users where email like 'probe_%' order by created_at desc limit 1", 'probe_email')
+                  _pe = (_pr or [{}])[0].get('email')
+                  out['probe_email'] = _pe
+                  if _pe:
+                      out['login_probe'] = _login(_pe, 'Probe123456!')
+              except Exception as _e4:
+                  out['login_probe'] = {'ok': False, 'error': str(_e4)[:200]}
+
               out['login_admin_new'] = _login('admin@lang.com', 'ahmed01061959129')
               out['login_admin_old'] = _login('admin@lang.com', 'ahmed123456')
               out['login_amdin'] = _login('amdin@lang.com', 'ahmed123456')
