@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/sb-ai.yml'
       - 'supabase/migrations/20261214_ai_fix.sql'
+      - 'supabase/migrations/20261215_ai_diag.sql'
 
 permissions:
   contents: write
@@ -65,6 +66,33 @@ jobs:
               print('diag:', json.dumps(out.get('diag'), ensure_ascii=False)[:800])
 
               out['jobs'] = q("select status, mi, left(coalesce(error,''),160) as err, left(coalesce(answer,''),120) as ans from public.ai_jobs order by created_at desc limit 3;", 'jobs')
+
+              # 2ب) تشخيص شبكة pg_net + تجربة كل موديل لوحده
+              try:
+                  q(open('supabase/migrations/20261215_ai_diag.sql', encoding='utf-8').read(), 'migration_diag')
+                  out['env'] = (q("select public.ai_env() as e;", 'ai_env') or [{}])[0].get('e')
+                  print('env:', json.dumps(out.get('env'), ensure_ascii=False))
+                  trials = []
+                  for mdl in ['meta/muse-ember-1.1:free', 'google/gemma-4-26b-a4b-it:free',
+                              'meta-llama/llama-3.3-70b-instruct:free']:
+                      st = (q("select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, %s) as s;" % json.dumps(mdl), 'start') or [{}])[0].get('s') or {}
+                      if st.get('error'):
+                          trials.append({'model': mdl, 'error': st.get('error')}); continue
+                      jid = st.get('id'); req = st.get('req')
+                      res = {}
+                      for _ in range(30):
+                          time.sleep(2)
+                          res = (q("select public.ai_chat_poll(%s) as r;" % json.dumps(jid), 'poll') or [{}])[0].get('r') or {}
+                          if res.get('status') in ('done', 'error'):
+                              break
+                      trials.append({'model': mdl, 'req': req, 'status': res.get('status'),
+                                     'text': (res.get('text') or '')[:160],
+                                     'net': (q("select public.ai_net_state(%s) as n;" % json.dumps(req), 'net') or [{}])[0].get('n')})
+                      print('trial', mdl, '->', res.get('status'), str(res.get('text'))[:120])
+                  out['trials'] = trials
+              except Exception as e:
+                  out['diag_error'] = str(e)[:200]
+                  print('diag error', str(e)[:200])
 
               # 3) هل الموديل المكتوب موجود فعلًا على OpenRouter؟ (قائمة الموديلات عامة)
               try:
