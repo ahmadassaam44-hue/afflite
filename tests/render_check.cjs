@@ -5,7 +5,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 function inline(file) {
   let html = fs.readFileSync(file, 'utf8');
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
-    try { return '<script>' + fs.readFileSync('store/' + src, 'utf8') + '</script>'; } catch (e) { return ''; }
+    try { return '<script>' + fs.readFileSync('store/' + src.split('?')[0], 'utf8') + '</script>'; } catch (e) { return ''; }
   });
   html = html.replace(/<link[^>]*href="https?:[^"]*"[^>]*>/g, '');
   return html;
