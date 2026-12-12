@@ -84,6 +84,39 @@ jobs:
               out['policies'] = q("select tablename, policyname from pg_policies where schemaname='public' order by tablename;", 'policies')
               out['orders_columns'] = q("select column_name, data_type, is_nullable from information_schema.columns where table_schema='public' and table_name='orders' order by ordinal_position;", 'orders_columns')
 
+              # ---------- اختبار وظيفي للـRPCs الجديدة ----------
+              adm = q("select email from public.app_admins order by email limit 1;", 'admin_email')
+              out['admin_email'] = ((adm or [{}])[0] or {}).get('email')
+              if out['admin_email']:
+                  claims = "select set_config('request.jwt.claims', '{\"email\":\"%s\"}', false);" % out['admin_email']
+                  out['t_admin_products'] = q(claims + " select jsonb_array_length(public.admin_products()) as n;", 't_admin_products')
+                  out['t_admin_products_search'] = q(claims + " select jsonb_array_length(public.admin_products('بلا')) as n;", 't_admin_products_search')
+                  out['t_admin_payouts'] = q(claims + " select count(*)::int as n from public.admin_payouts();", 't_admin_payouts')
+                  out['t_admin_update_noop'] = q(claims + " select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null,null,null,null,null,null) as ok;", 't_admin_update_noop')
+              out['t_ai_vision_empty'] = q("select public.ai_vision('') as v;", 't_ai_vision_empty')
+              out['t_comm_trigger'] = q("""
+                do $t$
+                declare uid uuid; oid bigint; amt numeric; n int;
+                begin
+                  select uid into uid from public.products where coalesce(cashback_num,0) > 0 order by rank_num nulls last limit 1;
+                  if uid is null then raise notice 'no product'; return; end if;
+                  insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
+                                            customer_name, customer_phone, city, status, marketer_ref)
+                  values ('smoke@test.local','store', uid::text, 'SMOKE TEST', 2, 0, 0, 0,
+                          'SMOKE', '01000000000', 'القاهرة', 'قيد التأكيد', 'SMOKE')
+                  returning id into oid;
+                  select amount into amt from public.commissions where order_id = oid;
+                  update public.orders set status = 'تم التسليم' where id = oid;
+                  select count(*) into n from public.commissions where order_id = oid and status = 'confirmed';
+                  update public.orders set status = 'ملغي' where id = oid;
+                  select count(*) into n from public.commissions where order_id = oid;
+                  raise notice 'confirmed_then_left=%', n;
+                  delete from public.orders where id = oid;
+                  delete from public.commissions where order_id = oid;
+                end $t$;
+                select 1 as done;
+              """, 't_comm_trigger')
+
           os.makedirs('data', exist_ok=True)
           json.dump(out, open('data/_sb_apply.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           PY
