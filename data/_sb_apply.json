@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:21:57Z",
+ "at": "2026-12-12T12:43:42Z",
  "steps": [
   {
    "step": "migration",
@@ -39,6 +39,10 @@
   },
   {
    "step": "commission_cashback_20261224",
+   "ok": true
+  },
+  {
+   "step": "orders_crm_store_20261225",
    "ok": true
   },
   {
@@ -155,6 +159,27 @@
   },
   {
    "step": "hold_days",
+   "ok": true
+  },
+  {
+   "step": "new_tables",
+   "ok": true
+  },
+  {
+   "step": "orders_new_cols",
+   "ok": true
+  },
+  {
+   "step": "t_customers",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42601: query has no destination for result data\\nHINT:  If you want to discard the results of a SELECT, use PERFORM instead.\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
+  },
+  {
+   "step": "t_store",
+   "ok": true
+  },
+  {
+   "step": "t_bonus_grant",
    "ok": true
   },
   {
@@ -365,6 +390,10 @@
    "policyname": "commissions_own_read"
   },
   {
+   "tablename": "customers",
+   "policyname": "customers_own_read"
+  },
+  {
    "tablename": "homepage_slides",
    "policyname": "public read"
   },
@@ -374,11 +403,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
@@ -391,10 +424,6 @@
   {
    "tablename": "orders",
    "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
@@ -422,11 +451,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
@@ -434,7 +463,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
@@ -446,7 +475,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -609,6 +638,16 @@
    "column_name": "cashback_amount",
    "data_type": "numeric",
    "is_nullable": "NO"
+  },
+  {
+   "column_name": "order_group",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "items",
+   "data_type": "jsonb",
+   "is_nullable": "NO"
   }
  ],
  "admin_email": "admin@lang.com",
@@ -674,9 +713,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "81AA25F",
+    "ref_code": "5B58AA6",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T12:22:41.864784+00:00",
+    "created_at": "2026-12-12T12:44:27.469202+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -717,6 +756,45 @@
  "hold_days": [
   {
    "d": 14
+  }
+ ],
+ "new_tables": [
+  {
+   "table_name": "bonus_grants"
+  },
+  {
+   "table_name": "customers"
+  },
+  {
+   "table_name": "landing_pages"
+  },
+  {
+   "table_name": "marketer_products"
+  },
+  {
+   "table_name": "marketer_stores"
+  },
+  {
+   "table_name": "order_messages"
+  }
+ ],
+ "orders_new_cols": [
+  {
+   "column_name": "items"
+  },
+  {
+   "column_name": "order_group"
+  }
+ ],
+ "t_customers": null,
+ "t_store": [
+  {
+   "done": 1
+  }
+ ],
+ "t_bonus_grant": [
+  {
+   "done": 1
   }
  ],
  "prod_money_cols": [
@@ -794,7 +872,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "79741EA"
+   "rc": "D2C4B0F"
   }
  ],
  "t_cleanup_smoke": [
