@@ -742,6 +742,37 @@
       if (pinned > 0) p.pinned = pinned;
       var sell = pinned > 0 ? pinned : Number(p.price) || 0;
       document.title = p.name + ' | لانج-lang';
+      (function () {
+        function setMeta(attr, key, val) {
+          if (!val) return;
+          var el = document.querySelector('meta[' + attr + '="' + key + '"]');
+          if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+          el.setAttribute('content', val);
+        }
+        var imgsSeo = (p.images && p.images.length ? p.images : [p.image_url]).filter(Boolean);
+        var descSeo = ((p.description || p.name) + ' — السعر ' + sell + ' ج.م، الدفع عند الاستلام وشحن لكل محافظات مصر من لانج-lang.').slice(0, 160);
+        setMeta('name', 'description', descSeo);
+        setMeta('property', 'og:type', 'product');
+        setMeta('property', 'og:title', p.name + ' | لانج-lang');
+        setMeta('property', 'og:description', descSeo);
+        setMeta('property', 'og:url', location.href.split('&ref=')[0].split('?ref=')[0]);
+        if (imgsSeo[0]) setMeta('property', 'og:image', imgsSeo[0]);
+        var ld = document.getElementById('ldProduct');
+        if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ldProduct'; document.head.appendChild(ld); }
+        ld.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: p.name,
+          description: descSeo,
+          image: imgsSeo.slice(0, 4),
+          offers: {
+            '@type': 'Offer',
+            price: Number(sell) || 0,
+            priceCurrency: 'EGP',
+            availability: (Number(p.stock) || 0) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+          }
+        });
+      })();
       var imgs = (p.images && p.images.length ? p.images : [p.image_url]).filter(Boolean);
       var main = imgs[0] || '';
       var thumbs = imgs.length > 1
