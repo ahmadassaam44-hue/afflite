@@ -66,6 +66,27 @@ jobs:
 
               out['jobs'] = q("select status, mi, left(coalesce(error,''),160) as err, left(coalesce(answer,''),120) as ans from public.ai_jobs order by created_at desc limit 3;", 'jobs')
 
+              # 3) هل الموديل المكتوب موجود فعلًا على OpenRouter؟ (قائمة الموديلات عامة)
+              try:
+                  with urllib.request.urlopen('https://openrouter.ai/api/v1/models', timeout=90) as r:
+                      models = json.loads(r.read().decode()).get('data', [])
+                  ids = [m.get('id', '') for m in models]
+                  cfg_model = ''
+                  for row in (out.get('config') or []):
+                      if isinstance(row, dict) and row.get('key') == 'ai_model':
+                          cfg_model = row.get('v') or ''
+                  out['models_total'] = len(ids)
+                  out['model_exists'] = cfg_model in ids if cfg_model else None
+                  out['model_configured'] = cfg_model
+                  near = [i for i in ids if 'muse' in i.lower() or 'ember' in i.lower()]
+                  out['model_similar'] = near[:10]
+                  free = [i for i in ids if i.endswith(':free')]
+                  out['free_examples'] = free[:15]
+                  print('models:', len(ids), 'cfg:', cfg_model, 'exists:', out['model_exists'], 'similar:', near[:5])
+              except Exception as e:
+                  out['models_error'] = str(e)[:200]
+                  print('models list error:', str(e)[:200])
+
           os.makedirs('data', exist_ok=True)
           json.dump(out, open('data/_ai_test.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           PY
