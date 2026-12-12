@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:35:37Z",
+ "at": "2026-12-12T10:57:40Z",
  "steps": [
   {
    "step": "migration",
@@ -31,6 +31,10 @@
   },
   {
    "step": "cashback_bonus_20261222",
+   "ok": true
+  },
+  {
+   "step": "profile_edit_20261223",
    "ok": true
   },
   {
@@ -123,6 +127,18 @@
   },
   {
    "step": "auth_users_total",
+   "ok": true
+  },
+  {
+   "step": "mk_profile_cols",
+   "ok": true
+  },
+  {
+   "step": "t_profile_save",
+   "ok": true
+  },
+  {
+   "step": "t_profile_clean",
    "ok": true
   },
   {
@@ -334,11 +350,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "orders",
@@ -358,11 +374,11 @@
   },
   {
    "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -378,7 +394,7 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
@@ -386,7 +402,7 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public update"
   },
   {
    "tablename": "products",
@@ -394,7 +410,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "public read"
   },
   {
    "tablename": "reviews",
@@ -402,11 +418,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
-   "policyname": "public read"
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -609,6 +625,42 @@
    "n": 3
   }
  ],
+ "mk_profile_cols": [
+  {
+   "column_name": "city"
+  },
+  {
+   "column_name": "gov"
+  },
+  {
+   "column_name": "whatsapp"
+  }
+ ],
+ "t_profile_save": [
+  {
+   "v": {
+    "gov": "القاهرة",
+    "city": "المعادي",
+    "name": "محمود",
+    "email": "smoke-prof@test.local",
+    "phone": "01011112222",
+    "status": "approved",
+    "ref_code": "7E2FF0F",
+    "whatsapp": "01011112222",
+    "created_at": "2026-12-12T10:58:24.016207+00:00",
+    "clicks_count": 0,
+    "orders_count": 0,
+    "paid_commission": 0,
+    "pending_commission": 0,
+    "confirmed_commission": 0
+   }
+  }
+ ],
+ "t_profile_clean": [
+  {
+   "ok": 1
+  }
+ ],
  "bonus_tiers": [
   {
    "period": "daily",
@@ -650,7 +702,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "4A5F569"
+   "rc": "1525280"
   }
  ],
  "t_cleanup_smoke": [
