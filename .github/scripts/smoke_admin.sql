@@ -28,6 +28,17 @@ begin
   exception when others then r := r || jsonb_build_object('admin_landings_err', sqlerrm); end;
   begin v := public.admin_users_list(null); r := r || jsonb_build_object('admin_users_list', coalesce(jsonb_array_length(v),0));
   exception when others then r := r || jsonb_build_object('admin_users_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('counts', jsonb_build_object(
+      'orders', (select count(*) from public.orders),
+      'customer_cashback', (select count(*) from public.customer_cashback),
+      'products', (select count(*) from public.products),
+      'marketers', (select count(*) from public.marketers),
+      'payouts', (select count(*) from public.payouts),
+      'bot_faq', (select count(*) from public.bot_faq),
+      'settings', (select count(*) from public.app_settings)));
+  exception when others then r := r || jsonb_build_object('counts_err', sqlerrm); end;
+  begin v := public.admin_cashback_stats(); r := r || jsonb_build_object('cashback_stats', v);
+  exception when others then r := r || jsonb_build_object('cashback_stats_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;
