@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:51:15Z",
+ "at": "2026-12-12T00:54:36Z",
  "steps": [
   {
    "step": "migration",
@@ -100,7 +100,7 @@
   {
    "step": "t_admin_update_noop",
    "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, unknown, unknown, unknown, unknown, unknown, unknown) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null,null,null,null,null,null) as ok;\\"
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::numeric, nu"
   },
   {
    "step": "t_ai_vision_empty",
@@ -109,7 +109,7 @@
   {
    "step": "t_comm_trigger",
    "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42702: column reference \\\"uid\\\" is ambiguous\\nDETAIL:  It could refer to either a PL/pgSQL variable or a table column.\\nQUERY:  select uid          from public.products where coalesce(cashback_num,0) > 0 order by rank_num nulls last limit 1\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  22P02: invalid input syntax for type uuid: \\\"shopmart#19e40b98-c46a-49e8-91ed-b8f7073e910d\\\"\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
   }
  ],
  "short_codes": [
