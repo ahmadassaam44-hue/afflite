@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T14:45:34Z",
+ "at": "2026-12-12T14:48:28Z",
  "steps": [
   {
    "step": "migration",
@@ -227,8 +227,7 @@
   },
   {
    "step": "t_admin_product_flow",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  23503: insert or update on table \\\"products\\\" violates foreign key constraint \\\"products_platform_fkey\\\"\\nDETAIL:  Key (platform)=(lang) is not present in table \\\"platforms\\\".\\nCONTEXT:  SQL statement \\\"insert into public.products (cashback_num, category, colors, commission_num, details, ext_id, images, is_active, name, notes, platform, price_num, price"
+   "ok": true
   },
   {
    "step": "t_admin_lists",
@@ -794,9 +793,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "2D30006",
+    "ref_code": "7FA873D",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T14:46:29.969924+00:00",
+    "created_at": "2026-12-12T14:49:24.6468+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -960,7 +959,21 @@
    "has_key": "true"
   }
  ],
- "t_admin_product_flow": null,
+ "t_admin_product_flow": [
+  {
+   "v": {
+    "price": 321,
+    "sizes": 2,
+    "colors": 1,
+    "deleted": 1,
+    "name_ok": 1,
+    "notes_ok": 1,
+    "commission": 44,
+    "details_ok": 1,
+    "price_after": 400
+   }
+  }
+ ],
  "t_admin_lists": [
   {
    "marketers": 2,
@@ -1073,7 +1086,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "B2D6B6C"
+   "rc": "D1D3607"
   }
  ],
  "t_cleanup_smoke": [
