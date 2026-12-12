@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T13:57:11Z",
+ "at": "2026-12-12T14:26:51Z",
  "steps": [
   {
    "step": "migration",
@@ -59,6 +59,10 @@
   },
   {
    "step": "ai_always_20261229",
+   "ok": true
+  },
+  {
+   "step": "store_banner_20261230",
    "ok": true
   },
   {
@@ -199,6 +203,10 @@
   },
   {
    "step": "t_store_views",
+   "ok": true
+  },
+  {
+   "step": "t_store_media",
    "ok": true
   },
   {
@@ -458,11 +466,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
@@ -470,15 +474,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "policyname": "orders_guest_insert"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -514,7 +522,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
@@ -522,7 +530,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -770,9 +778,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "A3A365F",
+    "ref_code": "8314796",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T13:57:39.501453+00:00",
+    "created_at": "2026-12-12T14:27:46.169436+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -909,6 +917,16 @@
    }
   }
  ],
+ "t_store_media": [
+  {
+   "v": {
+    "banner": 1,
+    "images": 2,
+    "pub_banner": 1,
+    "pub_images": 2
+   }
+  }
+ ],
  "t_admin_customers": [
   {
    "n": 0
@@ -1031,7 +1049,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "601B9A9"
+   "rc": "62FE2C9"
   }
  ],
  "t_cleanup_smoke": [
