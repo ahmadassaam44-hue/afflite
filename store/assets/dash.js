@@ -275,7 +275,7 @@
     tb.innerHTML = ST.comms.length ? ST.comms.map(function (c) {
       var cls = c.status === 'confirmed' ? 'ok' : (c.status === 'paid' ? 'info' : (c.status === 'cancelled' ? 'bad' : 'warn'));
       return '<tr><td dir="ltr" style="text-align:right">' + esc(c.order_id || '—') + '</td>' +
-        '<td>' + esc(c.type || 'عمولة طلب') + '</td>' +
+        '<td>' + esc(c.type === 'cashback' ? 'كاش باك' : (c.type === 'direct' ? 'عمولة طلب' : (c.type || 'عمولة طلب'))) + '</td>' +
         '<td><b>' + money(c.amount) + '</b></td>' +
         '<td><span class="tag ' + cls + '">' + esc(c.status_ar || c.status) + '</span></td>' +
         '<td>' + fmtDate(c.created_at) + '</td></tr>';
@@ -366,10 +366,12 @@
   }
   function commOf(p) {
     if (!p) return 0;
-    if (p.cashback != null) return Number(p.cashback) || 0;
     var v = (p.commission != null) ? p.commission : p.commission_num;
-    return Number(v) || 0;
+    if (v != null && !isNaN(Number(v))) return Number(v) || 0;
+    return Number(p.commission_num) || 0;
   }
+  /* الكاش باك حاجة زيادة ومنفصلة عن العمولة */
+  function cbOf(p) { return Number(p && p.cashback) || 0; }
   function priceOf(p) { return Number(p && p.price) || 0; }
   function shortBase() {
     return location.origin + location.pathname.replace(/[^/]*$/, '') + 's.html';
@@ -481,6 +483,7 @@
         '<div class="mcat-money">' +
           '<div><small>سعر البيع</small><b>' + money(price) + '</b></div>' +
           '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div>' +
+          (cbOf(p) ? '<div class="mcat-comm"><small>كاش باك/قطعة</small><b>+' + money(cbOf(p)) + '</b></div>' : '') +
         '</div>' +
         '<div class="mcat-actions">' +
           '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
@@ -509,7 +512,7 @@
     if ($('#catMore')) $('#catMore').hidden = rows.length <= limit;
     if ($('#catCount')) {
       $('#catCount').textContent = rows.length
-        ? 'بنعرض ' + shown.length + ' من ' + rows.length + ' منتج — الكاش باك ده بيتحسب لك على كل قطعة في الأوردر.'
+        ? 'بنعرض ' + shown.length + ' من ' + rows.length + ' منتج — العمولة بتتحسب لك على كل قطعة، والكاش باك حاجة زيادة لو اختارته.'
         : '';
     }
   }
@@ -539,8 +542,9 @@
     var rows = [
       ['القسم', mcatOf(p).l],
       ['سعر البيع', money(price)],
-      ['كاش باك القطعة', comm ? '+' + money(comm) : '—'],
-      ['كاش باك كامل بعد التسليم', money(comm)],
+      ['عمولة القطعة', comm ? '+' + money(comm) : '—'],
+      ['عمولة الأوردر بعد التسليم', money(comm)],
+      ['كاش باك القطعة (زيادة)', cbOf(p) ? '+' + money(cbOf(p)) : '—'],
       ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
       ['كود اللينك القصير', p.short_code || 'بيتولد تلقائي'],
       ['السعر المثبّت', money(price)]
@@ -567,7 +571,9 @@
     var p = findProduct(uid);
     if (!p) return;
     closeModal('prodView');
-    openOrderDialog({ name: p.name || '', price: priceOf(p), markup: commOf(p), uid: p.uid, image_url: (p.images && p.images[0]) || p.image_url || '' });
+    openOrderDialog({ name: p.name || '', price: priceOf(p), markup: 0, uid: p.uid,
+      commission: commOf(p), cashback: cbOf(p),
+      image_url: (p.images && p.images[0]) || p.image_url || '' });
   }
   document.addEventListener('click', function (e) {
     var o = e.target.closest && e.target.closest('[data-corder]');
@@ -808,14 +814,19 @@
     var line;
     try { line = SB.qtyLine(unit, qty); } catch (e) { line = { total: unit * qty, save: 0 }; }
     var goods = Number(line.total) || 0;
-    var markup = mk * qty;
+    var pre = ST.ordPre || {};
+    var base = Number(pre.commission) || 0;      /* عمولة المنتج من الأدمن */
+    var cbUnit = Number(pre.cashback) || 0;      /* الكاش باك من الأدمن (حاجة زيادة) */
+    var markup = mk * qty;                        /* إضافة المسوّق */
     var mode = (($('#ofCashMode') || {}).value || 'self');
-    var comm = markup;
-    var discount = mode === 'discount' ? markup : 0;   /* يتخصم من قيمة الأوردر */
-    if (mode !== 'self') comm = 0;                      /* مش بتضاف للمسوّق */
-    return { qty: qty, unit: unit, mk: mk, ship: ship, goods: goods, save: Number(line.save) || 0,
-             markup: markup, comm: comm, mode: mode, discount: discount,
-             total: Math.max(0, goods + (mode === 'self' ? markup : 0) + ship - discount) };
+    /* العمولة = عمولة المنتج + الإضافة، وبتتحسب للمسوّق في كل الأوضاع */
+    var comm = (base + mk) * qty;
+    var cb = cbUnit * qty;
+    var discount = mode === 'discount' ? cb : 0;  /* الكاش باك بيتخصم من قيمة الأوردر */
+    return { qty: qty, unit: unit, mk: mk, base: base, cbUnit: cbUnit, ship: ship,
+             goods: goods, save: Number(line.save) || 0,
+             markup: markup, comm: comm, cb: cb, mode: mode, discount: discount,
+             total: Math.max(0, goods + markup + ship - discount) };
   }
   function paintOrdSum() {
     var box = $('#ofSum');
@@ -823,12 +834,17 @@
     var t = ordTotals();
     box.innerHTML =
       '<div class="of-sum-row"><span>قيمة المنتج' + (t.qty > 1 ? ' <small>(بعد خصم ' + money(t.save) + ' للكمية)</small>' : '') + '</span><b>' + money(t.goods) + '</b></div>' +
+      (t.base ? '<div class="of-sum-row"><span>عمولة المنتج <small>(' + money(t.base) + ' × ' + t.qty + ')</small></span><b class="ok">+' + money(t.base * t.qty) + '</b></div>' : '') +
+      (t.markup ? '<div class="of-sum-row"><span>إضافتك على الأوردر <small>(بتتضاف لسعر العميل)</small></span><b class="ok">+' + money(t.markup) + '</b></div>' : '') +
       '<div class="of-sum-row"><span>سعر الشحن' + (t.ship ? '' : ' <small>(اختار المحافظة)</small>') + '</span><b>' + money(t.ship) + '</b></div>' +
-      (t.mode === 'discount'
-        ? '<div class="of-sum-row"><span>خصم كاش باك للأوردر</span><b class="ok">-' + money(t.discount) + '</b></div>'
-        : (t.mode === 'customer'
-            ? '<div class="of-sum-row"><span>كاش باك بيروح للعميل</span><b class="ok">' + money(t.mk * t.qty) + '</b></div>'
-            : '<div class="of-sum-row"><span>كاش باك المنتج <small>(بيتحسب لك بعد فترة الاستبدال)</small></span><b class="ok">' + money(t.comm) + '</b></div>')) +
+      '<div class="of-sum-row"><span>عمولتك الكلية <small>(بتتأكد بعد فترة الاستبدال)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
+      (t.cb
+        ? (t.mode === 'discount'
+            ? '<div class="of-sum-row"><span>خصم كاش باك على الأوردر</span><b class="ok">-' + money(t.discount) + '</b></div>'
+            : (t.mode === 'customer'
+                ? '<div class="of-sum-row"><span>كاش باك بيروح للعميل <small>(زيادة منفصلة)</small></span><b class="ok">' + money(t.cb) + '</b></div>'
+                : '<div class="of-sum-row"><span>كاش باك ليك في المحفظة <small>(زيادة منفصلة)</small></span><b class="ok">+' + money(t.cb) + '</b></div>'))
+        : '<div class="of-sum-row"><span>كاش باك المنتج</span><b>—</b></div>') +
       '<div class="of-sum-row total"><span>الإجمالي</span><b>' + money(t.total) + '</b></div>';
   }
   function openOrderDialog(pre) {
@@ -853,7 +869,8 @@
         pb.hidden = false;
         pb.innerHTML = (pre.image_url ? '<img src="' + esc(pre.image_url) + '" alt="" />' : '') +
           '<div><b>' + esc(pre.name) + '</b><small>سعر القطعة ' + money(pre.price) +
-          ' · عمولتك/قطعة +' + money(pre.markup) + '</small></div>';
+          (Number(pre.commission) ? ' · عمولة المنتج/قطعة +' + money(pre.commission) : '') +
+          (Number(pre.cashback) ? ' · كاش باك/قطعة +' + money(pre.cashback) : '') + '</small></div>';
       } else {
         pb.hidden = true; pb.innerHTML = '';
       }
@@ -878,6 +895,7 @@
     fillCity($('#ofCity'), this.value, '');
     paintOrdSum();
   });
+  $('#ofCashMode') && $('#ofCashMode').addEventListener('change', paintOrdSum);
   $('#ordForm') && ($('#ordForm').onsubmit = function (e) {
     e.preventDefault();
     var err = $('#ofErr');
@@ -901,7 +919,8 @@
     SB.createOrder({
       key: pre.uid || '', product_id: pre.uid || '', image_url: pre.image_url || null,
       name: name, qty: t.qty, price: t.unit, total: t.total, shipping: t.ship,
-      markup: t.mk, commission: t.comm, cashback_mode: (($('#ofCashMode') || {}).value || 'self'),
+      markup: t.mk, commission: t.markup, cashback_amount: t.cb,
+      cashback_mode: (($('#ofCashMode') || {}).value || 'self'),
       customer_name: cust, phone: phone, gov: gov, city: city,
       address: addr, note: note, ref: (ST.profile && ST.profile.ref_code) || ''
     }).then(function () {
@@ -1025,7 +1044,8 @@
     var p = findProduct(uid);
     if (!p) return;
     var pre = {
-      uid: p.uid, name: p.name || '', price: priceOf(p), markup: commOf(p),
+      uid: p.uid, name: p.name || '', price: priceOf(p), markup: 0,
+      commission: commOf(p), cashback: cbOf(p),
       image_url: (p.images && p.images[0]) || p.image_url || ''
     };
     ST.ordPre = pre;
@@ -1037,7 +1057,8 @@
       pb.hidden = false;
       pb.innerHTML = (pre.image_url ? '<img src="' + esc(pre.image_url) + '" alt="" />' : '') +
         '<div><b>' + esc(pre.name) + '</b><small>سعر القطعة ' + money(pre.price) +
-        ' · عمولتك/قطعة +' + money(pre.markup) + '</small></div>';
+        ' · عمولة المنتج/قطعة +' + money(commOf(p)) +
+        (cbOf(p) ? ' · كاش باك/قطعة +' + money(cbOf(p)) : '') + '</small></div>';
     }
     paintOrdSum();
   }
@@ -1078,7 +1099,7 @@
       set('#wPaid', w.paid); set('#wAvailable', w.available);
       if ($('#payAmount')) $('#payAmount').max = Math.max(0, Math.round(w.available || 0));
       if ($('#bonusHold') && w.hold_days != null) {
-        $('#bonusHold').textContent = 'الكاش باك بيتأكد بعد ' + w.hold_days + ' يوم من التسليم (فترة الاستبدال)';
+        $('#bonusHold').textContent = 'عمولتك والكاش باك بيتأكدوا بعد ' + w.hold_days + ' يوم من التسليم (فترة الاستبدال)';
       }
     }).catch(function () {});
     paintPayouts();
@@ -1206,8 +1227,8 @@
   function aiPickReason(p) {
     var bits = [];
     var c = commOf(p), stock = p.stock == null ? 1 : Number(p.stock);
-    if (c >= 30) bits.push('كاش باك عالي');
-    else if (c > 0) bits.push('كاش باك كويس');
+    if (c >= 30) bits.push('عمولة عالية');
+    else if (c > 0) bits.push('عمولة كويسة');
     if (stock > 0) bits.push('متاح ' + stock + ' قطعة');
     else bits.push('خلص حاليًا');
     if (Number(p.rank || 999) < 100) bits.push('منتشر');
@@ -1280,9 +1301,10 @@
     }
 
     if (/عمول|أرباح|ارباح|مكسب|بكسب/.test(t)) {
-      return 'عمولتك = كاش باك المنتج × الكمية (الكاش باك بيحدده الأدمن لكل منتج).\n' +
-        'مثال: منتج كاش باكه 30 ج وطلبت قطعتين = 60 ج.\n' +
-        'الكاش باك بيتحوّل لمؤكد بعد ما الطلب يتسلّم، ولو الطلب اتلغي أو رجع الكاش باك بيتشال تلقائي.';
+      return 'عمولتك = عمولة المنتج (بيحددها الأدمن لكل قطعة) + أي إضافة بتحطها انت على القطعة، × الكمية.\n' +
+        'مثال: منتج عمولته 30 ج، حطيت إضافة 10 ج، وطلبت قطعتين = (30 + 10) × 2 = 80 ج.\n' +
+        'والكاش باك حاجة زيادة لوحده (بتختار يروح لك أو للعميل أو خصم على الأوردر)، والبونص اليومي والشهري زيادة كمان.\n' +
+        'العمولة بتتحوّل لمؤكد بعد التسليم وفترة الاستبدال، ولو الطلب اتلغي أو رجع بتتشال تلقائي.';
     }
     if (/شحن|توصيل|محافظ/.test(t)) {
       var govs = Object.keys(SHIP.byGov || {});
@@ -1315,7 +1337,8 @@
     });
     var faq = (ST.faq || []).slice(0, 15).map(function (f) { return 'س: ' + f.q + ' | ج: ' + f.a; });
     return 'انت مساعد مسوّقين في متجر مصري اسمه لانج. جاوب بالعربي المصري، بإيجاز وبأرقام.\n' +
-      'عمولة المسوّق = كاش باك المنتج × الكمية (بدون أي مبلغ ثابت).\n' +
+      'عمولة المسوّق = عمولة المنتج × الكمية + إضافة المسوّق × الكمية (العمولة بتحددها الإدارة لكل منتج).\n' +
+      'الكاش باك مبلغ زيادة منفصل عن العمولة، والبونص اليومي/الشهري زيادة كمان.\n' +
       'المسوّق: ' + ((ST.profile && ST.profile.name) || '—') + ' | كود التتبع: ' + ((ST.profile && ST.profile.ref_code) || '—') + '\n' +
       'إجمالي طلباته: ' + (ST.orders || []).length + '\n' +
       (lines.length ? 'منتجات (الأعلى عمولة):\n' + lines.join('\n') + '\n' : '') +

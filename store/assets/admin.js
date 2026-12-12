@@ -507,22 +507,23 @@
         '<td style="min-width:180px">' + esc(p.name || '—') + '</td>' +
         '<td><input class="ship-inp" data-f="price" type="number" min="0" step="1" value="' + (Number(p.price) || 0) + '" /></td>' +
         '<td><input class="ship-inp" data-f="stock" type="number" min="0" step="1" value="' + (Number(p.stock) || 0) + '" /></td>' +
+        '<td><input class="ship-inp" data-f="commission" type="number" min="0" step="1" value="' + (Number(p.commission) || 0) + '" /></td>' +
         '<td><input class="ship-inp" data-f="cashback" type="number" min="0" step="1" value="' + (Number(p.cashback) || 0) + '" /></td>' +
         '<td><input class="ship-inp" data-f="category" type="text" style="width:130px" value="' + esc(p.category || '') + '" /></td>' +
         '<td><button type="button" class="btn btn-soft btn-sm" data-toggle="' + esc(p.uid) + '" data-active="' + (p.active ? '1' : '0') + '">' +
           (p.active ? 'ظاهر' : 'مخفي') + '</button></td>' +
         '<td><button type="button" class="btn btn-brand btn-sm" data-save="' + esc(p.uid) + '">حفظ</button></td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش منتجات مطابقة.</td></tr>';
+    }).join('') : '<tr><td colspan="8" class="dash-empty">مفيش منتجات مطابقة.</td></tr>';
   }
   function loadManage() {
     var tb = $('#mgTable tbody');
-    if (tb) tb.innerHTML = '<tr><td colspan="7" class="dash-empty">بنحمّل…</td></tr>';
+    if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">بنحمّل…</td></tr>';
     SB.adminProducts((($('#mgSearch') || {}).value || '').trim()).then(function (rows) {
       MPRODS = rows || [];
       paintManage();
     }).catch(function (e) {
-      if (tb) tb.innerHTML = '<tr><td colspan="7" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل المنتجات') + '</td></tr>';
+      if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل المنتجات') + '</td></tr>';
     });
   }
   $('#mgSearch') && $('#mgSearch').addEventListener('input', function () {
@@ -538,7 +539,7 @@
       sv.disabled = true; sv.textContent = '…';
       SB.adminUpdateProduct({
         uid: uid, price: get('price'), stock: get('stock'),
-        cashback: get('cashback'), category: get('category')
+        commission: get('commission'), cashback: get('cashback'), category: get('category')
       }).then(function () {
         sv.disabled = false; sv.textContent = 'حفظ';
         toast('اتحفظ ✅');
@@ -728,10 +729,6 @@
       if (st) st.textContent = 'اتحفظ ✅';
       resetFaqForm();
       loadFaq();
-  loadSite();
-  loadManage();
-  loadPayouts();
-  loadCatTable();
     }).catch(function (x) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ السؤال'; }
       if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
@@ -763,6 +760,10 @@
   loadCats();
   loadOrders();
   loadFaq();
+  loadSite();
+  loadManage();
+  loadPayouts();
+  loadCatTable();
   loadRequests();
   loadShipping();
   initAI();

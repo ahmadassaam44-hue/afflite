@@ -230,7 +230,9 @@
       stock: p.stock_num,
       image_url: imgs[0] || '',
       description: p.description || '',
-      commission: p.commission_num,
+      commission: (p.commission_num == null ? (Number(p.cashback_num) || 0) : (Number(p.commission_num) || 0)),
+      /* الكاش باك حاجة زيادة ومنفصلة تمامًا عن العمولة */
+      cashback: (p.cashback_extra_num == null ? 0 : (Number(p.cashback_extra_num) || 0)),
       category: p.category || '',
       rank: p.rank_num,
       updated_at: p.updated_at || '',
@@ -265,7 +267,7 @@
     var limit = o.limit || 24, offset = o.offset || 0;
     return ping().then(function (mode) {
       if (mode === 'demo') return { rows: [], total: 0, demo: true };
-      var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,stock_num,images,description,category,rank_num,is_active',
+      var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,is_active',
         'order=rank_num.asc.nullslast,updated_at.desc'];
       if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
       return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
@@ -277,7 +279,6 @@
           rows = rows.filter(function (r) { return r.is_active !== false; });
           return { rows: rows.map(function (raw) {
             var p = mapProduct(raw);
-            p.cashback = (raw.cashback_num == null ? (Number(raw.commission_num) || 0) : Number(raw.cashback_num) || 0);
             p.active = true;
             return p;
           }), total: total, demo: false };
@@ -292,7 +293,7 @@
     if (allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active' +
+      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active' +
         '&limit=600&order=rank_num.asc.nullslast';
       return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; })
@@ -302,7 +303,6 @@
             var p = mapProduct(raw);
             p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
             p.short_code = raw.short_code || '';
-            p.cashback = (raw.cashback_num == null ? (Number(raw.commission_num) || 0) : Number(raw.cashback_num) || 0);
             p.active = raw.is_active !== false;
             return p;
           });
@@ -501,6 +501,7 @@
       markup: o.markup || 0,
       commission: o.commission || 0,
       cashback_mode: o.cashback_mode || 'self',
+      cashback_amount: Number(o.cashback_amount) || 0,
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
       status: 'جديد'
@@ -797,6 +798,7 @@
       p_uid: o.uid, p_name: o.name == null ? null : String(o.name),
       p_price: o.price == null ? null : Number(o.price),
       p_stock: o.stock == null ? null : Number(o.stock),
+      p_commission: o.commission == null ? null : Number(o.commission),
       p_cashback: o.cashback == null ? null : Number(o.cashback),
       p_category: o.category == null ? null : String(o.category),
       p_active: o.active == null ? null : !!o.active

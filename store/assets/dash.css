@@ -644,3 +644,9 @@ body.adm-body a{text-decoration:none}
 }
 .prof-field input:focus{outline:0; border-color:#5b4bff; box-shadow:0 0 0 3px rgba(91,75,255,.1)}
 .prof-save{grid-column:1/-1; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-top:.2rem}
+
+/* ---------------- عمولة المسوّق منفصلة عن الكاش باك ---------------- */
+.of-hint{display:block; color:#8b92ab; font-size:.72rem; font-weight:700; line-height:1.7; margin-top:.3rem}
+.of-grid label small{color:#8b92ab; font-weight:700; font-size:.7rem}
+.mcat-money{flex-wrap:wrap; row-gap:.35rem}
+.mcat-money > div{flex:1 1 45%}
