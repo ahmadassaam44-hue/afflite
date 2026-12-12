@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:30:59Z",
+ "at": "2026-12-12T15:41:45Z",
  "steps": [
   {
    "step": "migration",
@@ -91,6 +91,18 @@
   },
   {
    "step": "admin_accounts_seed_20270103",
+   "ok": true
+  },
+  {
+   "step": "ai_assistant_20270104",
+   "ok": true
+  },
+  {
+   "step": "ai_cfg",
+   "ok": true
+  },
+  {
+   "step": "ai_jobs_last",
    "ok": true
   },
   {
@@ -361,6 +373,44 @@
    "proname": "admin_users_list"
   }
  ],
+ "ai_cfg": [
+  {
+   "key": "ai_base",
+   "v": "https://generativelanguage.googleapis.com"
+  },
+  {
+   "key": "ai_key",
+   "v": "***9cCQ"
+  },
+  {
+   "key": "ai_model",
+   "v": "gemini-3.8-flash"
+  },
+  {
+   "key": "ai_vision_model",
+   "v": "gemini-3.8-flash"
+  }
+ ],
+ "ai_jobs_last": [
+  {
+   "status": "done",
+   "err": "",
+   "model": "meta/muse-ember-1.1:free",
+   "created_at": "2026-12-12 15:24:54.569013+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "meta/muse-ember-1.1:free",
+   "created_at": "2026-12-12 14:25:46.19387+00"
+  },
+  {
+   "status": "pending",
+   "err": "",
+   "model": "meta/muse-ember-1.1:free",
+   "created_at": "2026-12-12 12:11:31.640055+00"
+  }
+ ],
  "admin_accounts": [
   {
    "email": "admin@lang.com",
@@ -375,14 +425,14 @@
  ],
  "auth_insert": [
   {
-   "id": "afd0f6ec-f089-4037-b22d-8b55f3865a6b",
+   "id": "87f64699-581b-47af-91f3-f3e4f042da5e",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "afd0f6ec-f089-4037-b22d-8b55f3865a6b"
+   "user_id": "87f64699-581b-47af-91f3-f3e4f042da5e"
   }
  ],
  "short_codes": [
@@ -568,11 +618,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -580,23 +634,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -616,19 +666,15 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -637,6 +683,10 @@
   {
    "tablename": "reviews",
    "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -899,9 +949,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "B1D1E8E",
+    "ref_code": "013A0A0",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T15:31:40.163337+00:00",
+    "created_at": "2026-12-12T15:42:59.864998+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1192,7 +1242,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "B87CE45"
+   "rc": "CB5A624"
   }
  ],
  "t_cleanup_smoke": [
