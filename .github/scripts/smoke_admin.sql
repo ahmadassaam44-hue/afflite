@@ -58,6 +58,9 @@ begin
              join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'auth' and not t.tgisinternal)) as q) z));
   exception when others then r := r || jsonb_build_object('auth_diag_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('emails', (select jsonb_agg(x) from (
+      select lower(u.email) as e, count(*) as n from auth.users u group by 1) x));
+  exception when others then r := r || jsonb_build_object('emails_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;

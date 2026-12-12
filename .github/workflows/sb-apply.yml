@@ -151,6 +151,24 @@ jobs:
                   print('admin_pw_sync FAIL', str(_e)[:200])
 
               # اختبار حقيقي: هل الحساب admin@lang.com بيدخل بالباسورد؟
+              def _login(email, pw):
+                  try:
+                      _b = json.dumps({'email': email, 'password': pw}).encode()
+                      _rq = urllib.request.Request(
+                          'https://%s.supabase.co/auth/v1/token?grant_type=password' % REF,
+                          data=_b, headers={'apikey': ANON, 'Content-Type': 'application/json'}, method='POST')
+                      with urllib.request.urlopen(_rq, timeout=60) as _rw:
+                          _d2 = json.loads(_rw.read().decode())
+                          return {'ok': bool(_d2.get('access_token')), 'user': (_d2.get('user') or {}).get('email')}
+                  except urllib.error.HTTPError as _he:
+                      return {'ok': False, 'code': _he.code, 'body': _he.read().decode()[:400]}
+                  except Exception as _ee:
+                      return {'ok': False, 'error': str(_ee)[:200]}
+
+              out['login_admin_new'] = _login('admin@lang.com', 'ahmed01061959129')
+              out['login_admin_old'] = _login('admin@lang.com', 'ahmed123456')
+              out['login_amdin'] = _login('amdin@lang.com', 'ahmed123456')
+
               try:
                   _body = json.dumps({'email': 'admin@lang.com', 'password': 'ahmed01061959129'}).encode()
                   _req = urllib.request.Request(
