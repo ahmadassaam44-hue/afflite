@@ -1209,7 +1209,7 @@
       tx.textContent = (res && res.model) ? ('بفكر… (الموديل: ' + String(res.model).split('/').pop() + ')') : 'بفكر…';
     };
     if (!window.SB || !SB.aiAsk) return done('');
-    SB.aiAsk(aiContext() + '\nسؤال المسوّق: ' + q, 500, tick)
+    SB.aiAsk(aiContext() + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 800, tick)
       .then(function (t) { done(t); })
       .catch(function (e) { done('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')); });
   }
