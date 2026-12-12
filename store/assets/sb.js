@@ -441,6 +441,19 @@
   }
 
   function clearProfileCache() { profileCache = null; }
+  function saveProfile(o) {
+    o = o || {};
+    return rpc('my_save_profile', {
+      p_name: o.name == null ? null : String(o.name),
+      p_phone: o.phone == null ? null : String(o.phone),
+      p_whatsapp: o.whatsapp == null ? null : String(o.whatsapp),
+      p_gov: o.gov == null ? null : String(o.gov),
+      p_city: o.city == null ? null : String(o.city)
+    }).then(function (row) {
+      profileCache = row || profileCache;
+      return row;
+    });
+  }
 
   /* ---------------- بيانات الموقع (دعم/تواصل) ---------------- */
   var siteCache = null;
@@ -984,6 +997,7 @@
     platName: platName,
     myProfile: myProfile,
     clearProfileCache: clearProfileCache,
+    saveProfile: saveProfile,
     siteInfo: siteInfo,
     adminSaveSite: adminSaveSite,
     refCode: refCode,

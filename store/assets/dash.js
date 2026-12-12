@@ -299,19 +299,46 @@
     if (!box) return;
     var p = ST.profile || {}, u = ST.me || {};
     var md = u.user_metadata || {};
-    var rows = [
-      ['الاسم', p.name || md.full_name || '—'],
-      ['البريد الإلكتروني', p.email || u.email || '—'],
-      ['الموبايل', p.phone || md.phone || '—'],
-      ['الواتساب', p.whatsapp || md.whatsapp || '—'],
-      ['المحافظة', p.gov || md.gov || '—'],
-      ['المدينة / المنطقة', p.city || md.city || '—'],
-      ['كود الإحالة', p.ref_code || '—'],
-      ['حالة الحساب', p.status === 'approved' ? 'مفعّل' : (p.status || 'قيد المراجعة')]
-    ];
-    box.innerHTML = rows.map(function (r) {
-      return '<div class="prof-item"><span>' + esc(r[0]) + '</span><b dir="auto">' + esc(r[1] || '—') + '</b></div>';
-    }).join('');
+    var nm = p.name || md.full_name || '';
+    var ph = p.phone || md.phone || '';
+    var wa = p.whatsapp || md.whatsapp || '';
+    var gov = p.gov || md.gov || '';
+    var city = p.city || md.city || '';
+    box.className = 'prof-edit';
+    box.innerHTML =
+      '<div class="prof-item"><span>البريد الإلكتروني</span><b dir="auto">' + esc(p.email || u.email || '—') + '</b></div>' +
+      '<div class="prof-item"><span>كود الإحالة</span><b dir="ltr">' + esc(p.ref_code || '—') + '</b></div>' +
+      '<div class="prof-item"><span>حالة الحساب</span><b>' + (p.status === 'approved' ? 'مفعّل' : esc(p.status || 'قيد المراجعة')) + '</b></div>' +
+      '<label class="prof-field">الاسم بالكامل<input id="pfName" type="text" value="' + esc(nm) + '" placeholder="اسمك زي ما تحب يظهر" /></label>' +
+      '<label class="prof-field">رقم الموبايل<input id="pfPhone" type="tel" inputmode="numeric" dir="ltr" value="' + esc(ph) + '" placeholder="01xxxxxxxxx" /></label>' +
+      '<label class="prof-field">رقم الواتساب<input id="pfWa" type="tel" inputmode="numeric" dir="ltr" value="' + esc(wa) + '" placeholder="01xxxxxxxxx (لو مختلف)" /></label>' +
+      '<label class="prof-field">المحافظة<input id="pfGov" type="text" value="' + esc(gov) + '" placeholder="القاهرة" /></label>' +
+      '<label class="prof-field">المدينة / المنطقة<input id="pfCity" type="text" value="' + esc(city) + '" placeholder="المعادي" /></label>' +
+      '<div class="prof-save"><button type="button" class="btn btn-brand btn-sm" id="pfSave">حفظ بياناتي</button>' +
+        '<span class="hint" id="pfState" style="margin:0"></span></div>';
+
+    var btn = $('#pfSave');
+    if (btn) btn.onclick = function () {
+      var st = $('#pfState');
+      var nmV = ($('#pfName') || {}).value || '';
+      var phV = (($('#pfPhone') || {}).value || '').replace(/\D/g, '');
+      var waV = (($('#pfWa') || {}).value || '').replace(/\D/g, '');
+      if (phV && !/^01[0-9]{9}$/.test(phV)) { if (st) st.textContent = 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01'; return; }
+      if (waV && !/^01[0-9]{9}$/.test(waV)) { if (st) st.textContent = 'رقم الواتساب لازم 11 رقم ويبدأ بـ 01'; return; }
+      btn.disabled = true; btn.textContent = 'بنحفظ…';
+      if (st) st.textContent = '';
+      SB.saveProfile({ name: nmV, phone: phV, whatsapp: waV, gov: ($('#pfGov') || {}).value || '', city: ($('#pfCity') || {}).value || '' })
+        .then(function (row) {
+          btn.disabled = false; btn.textContent = 'حفظ بياناتي';
+          if (row) { ST.profile = row; paintIdentity(); paintProfile(); }
+          if ($('#pfState')) $('#pfState').textContent = 'اتحفظت ✅';
+          toast('بياناتك اتحدثت');
+        }).catch(function (x) {
+          btn.disabled = false; btn.textContent = 'حفظ بياناتي';
+          if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+          toast('مقدرناش نحفظ: ' + (x.message || x));
+        });
+    };
   }
 
   /* ---------------- الكتالوج (منتجات بعمولتها + طلب مباشر) ---------------- */

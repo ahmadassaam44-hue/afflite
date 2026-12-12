@@ -631,3 +631,16 @@ body.adm-body a{text-decoration:none}
 .vid-card small{display:block; color:#7b8199; font-size:.76rem; font-weight:700}
 /* أي عنصر مخفي لازم يختفي فعلًا */
 .dash-side[hidden], .adm-side[hidden], .dash-top-actions[hidden]{display:none !important}
+
+/* ============ بيانات المسوّق قابلة للتعديل ============ */
+.prof-edit{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem}
+.prof-edit .prof-item{background:#fafbff; border:1px solid #e9ebf4; border-radius:12px; padding:.6rem .75rem}
+.prof-edit .prof-item span{display:block; color:#7b8199; font-size:.76rem; font-weight:800}
+.prof-edit .prof-item b{display:block; font-size:.9rem; margin-top:.15rem; word-break:break-word}
+.prof-field{display:flex; flex-direction:column; gap:.3rem; font-size:.8rem; font-weight:800; color:#4a4f68}
+.prof-field input{
+  border:1px solid #e2e5f0; border-radius:12px; padding:.55rem .7rem; font:inherit; font-size:.88rem;
+  background:#fff; color:#20263f;
+}
+.prof-field input:focus{outline:0; border-color:#5b4bff; box-shadow:0 0 0 3px rgba(91,75,255,.1)}
+.prof-save{grid-column:1/-1; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-top:.2rem}

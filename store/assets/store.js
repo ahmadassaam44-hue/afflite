@@ -874,7 +874,7 @@
     if (u) {
       window.SB.myProfile().then(function (pr) {
         if ($('#coName') && !$('#coName').value) $('#coName').value = (pr && pr.name) || meta.full_name || '';
-        if ($('#coPhone') && !$('#coPhone').value) $('#coPhone').value = String((pr && pr.phone) || meta.phone || '').replace(/\D/g, '').slice(-11);
+        /* رقم الموبايل مبيتملاش أوتوماتيك — العميل هو اللي يكتب رقمه بإيده */
         if ($('#coGov') && meta.gov) { $('#coGov').value = meta.gov; fillCities($('#coCity'), meta.gov, meta.city || ''); }
         paint();
       }).catch(function () {});
@@ -898,6 +898,7 @@
       document.body.style.overflow = 'hidden';
       paint();
       if ($('#coName') && !$('#coName').value) $('#coName').focus();
+      else if ($('#coPhone') && !$('#coPhone').value) $('#coPhone').focus();
     };
     var close = function () { modal.hidden = true; document.body.style.overflow = ''; };
 

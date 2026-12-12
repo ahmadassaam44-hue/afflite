@@ -14,6 +14,7 @@ on:
       - 'supabase/migrations/20261220_site_ref.sql'
       - 'supabase/migrations/20261221_brand.sql'
       - 'supabase/migrations/20261222_cashback_bonus.sql'
+      - 'supabase/migrations/20261223_profile_edit.sql'
 
 permissions:
   contents: write
@@ -72,6 +73,7 @@ jobs:
               q(open('supabase/migrations/20261220_site_ref.sql', encoding='utf-8').read(), 'site_ref_20261220')
               q(open('supabase/migrations/20261221_brand.sql', encoding='utf-8').read(), 'brand_20261221')
               q(open('supabase/migrations/20261222_cashback_bonus.sql', encoding='utf-8').read(), 'cashback_bonus_20261222')
+              q(open('supabase/migrations/20261223_profile_edit.sql', encoding='utf-8').read(), 'profile_edit_20261223')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -102,6 +104,9 @@ jobs:
               out['app_admins'] = q("select email, created_at from public.app_admins order by created_at;", 'app_admins_list')
               out['admin_auth_user'] = q("select u.email, (coalesce(u.encrypted_password,'') <> '') as has_password, (u.email_confirmed_at is not null) as confirmed, u.last_sign_in_at, (u.banned_until is not null and u.banned_until > now()) as banned from auth.users u where lower(u.email) in (select lower(email) from public.app_admins);", 'admin_auth_user')
               out['auth_users_total'] = q("select count(*)::int as n from auth.users;", 'auth_users_total')
+              out['mk_profile_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='marketers' and column_name in ('whatsapp','gov','city') order by column_name;", 'mk_profile_cols')
+              out['t_profile_save'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-prof@test.local\"}', false); select public.my_ensure_marketer() ->> 'ref_code' as rc; select public.my_save_profile('محمود', '01011112222', '01011112222', 'القاهرة', 'المعادي') as v;", 't_profile_save')
+              out['t_profile_clean'] = q("delete from public.marketers where email = 'smoke-prof@test.local'; select 1 as ok;", 't_profile_clean')
               out['bonus_tiers'] = q("select period, count(*)::int as n from public.bonus_tiers group by period;", 'bonus_tiers')
               out['t_my_bonus'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-bonus@test.local\"}', false); select public.my_bonus() as v;", 't_my_bonus')
               out['hold_days'] = q("select public.cashback_hold_days() as d;", 'hold_days')
