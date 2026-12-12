@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:54:36Z",
+ "at": "2026-12-12T00:58:14Z",
  "steps": [
   {
    "step": "migration",
@@ -99,8 +99,7 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::numeric, nu"
+   "ok": true
   },
   {
    "step": "t_ai_vision_empty",
@@ -109,7 +108,7 @@
   {
    "step": "t_comm_trigger",
    "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  22P02: invalid input syntax for type uuid: \\\"shopmart#19e40b98-c46a-49e8-91ed-b8f7073e910d\\\"\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  22P02: invalid input syntax for type uuid: \\\"shopmart#2040eda4-fccd-45e4-a1f7-27e25e73cfb4\\\"\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
   }
  ],
  "short_codes": [
@@ -288,11 +287,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
@@ -307,16 +310,12 @@
    "policyname": "orders_public_insert"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -531,7 +530,13 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": null,
+ "t_admin_update_noop": [
+  {
+   "ok": {
+    "ok": true
+   }
+  }
+ ],
  "t_ai_vision_empty": [
   {
    "v": "⚠️ الصورة كبيرة أو مش موجودة"
