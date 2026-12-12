@@ -165,6 +165,19 @@ jobs:
                   except Exception as _ee:
                       return {'ok': False, 'error': str(_ee)[:200]}
 
+              # هل التسجيل الجديد شغّال؟ (للتأكد إن المشكلة في مسار الباسورد بس)
+              try:
+                  _b3 = json.dumps({'email': 'probe_%d@example.com' % int(time.time()), 'password': 'Probe123456!'}).encode()
+                  _rq3 = urllib.request.Request('https://%s.supabase.co/auth/v1/signup' % REF, data=_b3,
+                      headers={'apikey': ANON, 'Content-Type': 'application/json'}, method='POST')
+                  with urllib.request.urlopen(_rq3, timeout=60) as _rw3:
+                      _d3 = json.loads(_rw3.read().decode())
+                      out['signup_probe'] = {'ok': bool(_d3.get('access_token') or _d3.get('id')), 'keys': list(_d3.keys())[:6]}
+              except urllib.error.HTTPError as _he3:
+                  out['signup_probe'] = {'ok': False, 'code': _he3.code, 'body': _he3.read().decode()[:300]}
+              except Exception as _ee3:
+                  out['signup_probe'] = {'ok': False, 'error': str(_ee3)[:200]}
+
               out['login_admin_new'] = _login('admin@lang.com', 'ahmed01061959129')
               out['login_admin_old'] = _login('admin@lang.com', 'ahmed123456')
               out['login_amdin'] = _login('amdin@lang.com', 'ahmed123456')

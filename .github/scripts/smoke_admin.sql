@@ -61,6 +61,18 @@ begin
   begin r := r || jsonb_build_object('emails', (select jsonb_agg(x) from (
       select lower(u.email) as e, count(*) as n from auth.users u group by 1) x));
   exception when others then r := r || jsonb_build_object('emails_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('pgcrypto', (
+      select jsonb_build_object('schema', e.extnamespace::regnamespace::text, 'version', e.extversion)
+        from pg_extension e where e.extname = 'pgcrypto'));
+  exception when others then r := r || jsonb_build_object('pgcrypto_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('auth_role_cfg', (
+      select coalesce(jsonb_agg(rolname || '=' || coalesce(array_to_string(rolconfig, ';'), '')), '[]'::jsonb)
+        from pg_roles where rolname in ('supabase_auth_admin', 'authenticator', 'service_role')));
+  exception when others then r := r || jsonb_build_object('rolecfg_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('auth_funcs', (
+      select coalesce(jsonb_agg(p.proname), '[]'::jsonb) from pg_proc p
+        join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'auth'));
+  exception when others then r := r || jsonb_build_object('authfuncs_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;
