@@ -43,6 +43,14 @@ begin
   exception when others then r := r || jsonb_build_object('cust_cb_lookup_err', sqlerrm); end;
   begin r := r || jsonb_build_object('admins', (select coalesce(jsonb_agg(email), '[]'::jsonb) from public.app_admins));
   exception when others then r := r || jsonb_build_object('admins_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('admin_user', (
+      select jsonb_build_object('id', u.id::text, 'aud', u.aud, 'role', u.role,
+             'instance_ok', u.instance_id::text = '00000000-0000-0000-0000-000000000000',
+             'confirmed', u.email_confirmed_at is not null, 'confirmed_at', u.confirmed_at is not null,
+             'has_pw', u.encrypted_password is not null,
+             'identities', (select count(*) from auth.identities i where i.user_id = u.id))
+        from auth.users u where lower(u.email) = 'admin@lang.com' limit 1));
+  exception when others then r := r || jsonb_build_object('admin_user_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;
