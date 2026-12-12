@@ -59,6 +59,7 @@ async function open(file, query) {
     errors: home.__consoleErrors || [],
     wish_buttons: home.querySelectorAll('.card-actions .btn-wish').length,
     card_order_dialog: [...home.querySelectorAll('.card-actions .btn-add')].slice(0, 1).map((a) => a.getAttribute('href')),
+    bot: !!(home.querySelector('#botFab') && home.querySelector('#shopBot')),
     footer_cols: home.querySelectorAll('#siteFoot .foot-col').length,
     wa_fab: !!home.querySelector('#waFab'),
     brand_title: home.title,
@@ -157,6 +158,11 @@ async function open(file, query) {
     catalog_h3: !!mk.querySelector('#pane-catalog h3'),
     voice_label: (mk.querySelector('#aiVoiceToggle') || {}).textContent,
     support_tab: !!mk.querySelector('#supportTab'),
+    gate_or_side: mk.querySelector('#dashSide') ? (mk.querySelector('#dashSide').hidden ? 'gate' : 'side') : 'none',
+    guide: !!mk.querySelector('#pane-guide'),
+    videos: mk.querySelectorAll('#pane-guide .vid-card').length,
+    cash_mode: !!mk.querySelector('#ofCashMode'),
+    bonus_table: !!mk.querySelector('#bonusTable'),
     errors: mk.__consoleErrors || []
   };
 
@@ -181,6 +187,8 @@ async function open(file, query) {
     cats: !!ad.querySelector('#ctTable'),
     pdf: !!ad.querySelector('a[href="files/hosting-compare-2026-11.pdf"]'),
     site_fields: ['stName', 'stWa', 'stMail', 'stPhone'].filter((id) => !ad.querySelector('#' + id)),
+    shell: !!ad.querySelector('.adm-shell') && !!ad.querySelector('.adm-side'),
+    side_tabs: ad.querySelectorAll('.adm-side .adm-tab').length,
     errors: ad.__consoleErrors || []
   };
 
