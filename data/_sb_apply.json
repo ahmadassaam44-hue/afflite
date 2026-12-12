@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T14:33:42Z",
+ "at": "2026-12-12T14:37:56Z",
  "steps": [
   {
    "step": "migration",
@@ -135,13 +135,11 @@
   },
   {
    "step": "t_admin_products",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"commission\\\" does not exist\\nQUERY:  coalesce((\\n    select jsonb_agg(jsonb_build_object(\\n             'uid', uid, 'name', name, 'price', price_num, 'stock', stock_num,\\n             'commission', coalesce(commission_num, commission, 0),\\n             'cashback', coalesce(cashback_num, 0),\\n             'category', category, 'active', c"
+   "ok": true
   },
   {
    "step": "t_admin_products_search",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"commission\\\" does not exist\\nQUERY:  coalesce((\\n    select jsonb_agg(jsonb_build_object(\\n             'uid', uid, 'name', name, 'price', price_num, 'stock', stock_num,\\n             'commission', coalesce(commission_num, commission, 0),\\n             'cashback', coalesce(cashback_num, 0),\\n             'category', category, 'active', c"
+   "ok": true
   },
   {
    "step": "t_admin_payouts",
@@ -230,7 +228,7 @@
   {
    "step": "t_admin_product_flow",
    "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"plat\\\" of relation \\\"products\\\" does not exist\\nQUERY:  insert into public.products(\\n      uid, plat, id, name, category, price_num, price_text, orig_suggested,\\n      commission, commission_num, cashback_num, cashback_extra_num,\\n      stock, stock_num, image_url, images, description, details, notes,\\n      sizes, colors, material, war"
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  23502: null value in column \\\"platform\\\" of relation \\\"products\\\" violates not-null constraint\\nDETAIL:  Failing row contains (adm-1efedd194f8c, null, null, منتج أدمن تجربة, , 321, 321 جنيه, 44, 7, [\\\"https://x/1.jpg\\\"], [], [], , , [\\\"M\\\", \\\"L\\\"], [\\\"أسود\\\"], , {}, 2026-12-12 14:38:38.019668+00, 0, مصر, تجربة, t, null, null, {}, null, null, null, null,"
   },
   {
    "step": "t_admin_lists",
@@ -476,11 +474,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
@@ -493,10 +495,6 @@
   {
    "tablename": "orders",
    "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
@@ -524,19 +522,15 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
@@ -549,6 +543,10 @@
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -734,8 +732,16 @@
   }
  ],
  "admin_email": "admin@lang.com",
- "t_admin_products": null,
- "t_admin_products_search": null,
+ "t_admin_products": [
+  {
+   "n": 159
+  }
+ ],
+ "t_admin_products_search": [
+  {
+   "n": 1
+  }
+ ],
  "t_admin_payouts": [
   {
    "n": 1
@@ -788,9 +794,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "0937A20",
+    "ref_code": "85EEBE0",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T14:34:15.374677+00:00",
+    "created_at": "2026-12-12T14:38:27.581162+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1067,7 +1073,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "A4CF5F6"
+   "rc": "EB9C923"
   }
  ],
  "t_cleanup_smoke": [
