@@ -16,6 +16,7 @@ on:
       - 'supabase/migrations/20261222_cashback_bonus.sql'
       - 'supabase/migrations/20261223_profile_edit.sql'
       - 'supabase/migrations/20261224_commission_cashback.sql'
+      - 'supabase/migrations/20261225_orders_crm_store.sql'
 
 permissions:
   contents: write
@@ -76,6 +77,7 @@ jobs:
               q(open('supabase/migrations/20261222_cashback_bonus.sql', encoding='utf-8').read(), 'cashback_bonus_20261222')
               q(open('supabase/migrations/20261223_profile_edit.sql', encoding='utf-8').read(), 'profile_edit_20261223')
               q(open('supabase/migrations/20261224_commission_cashback.sql', encoding='utf-8').read(), 'commission_cashback_20261224')
+              q(open('supabase/migrations/20261225_orders_crm_store.sql', encoding='utf-8').read(), 'orders_crm_store_20261225')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -112,6 +114,67 @@ jobs:
               out['bonus_tiers'] = q("select period, count(*)::int as n from public.bonus_tiers group by period;", 'bonus_tiers')
               out['t_my_bonus'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-bonus@test.local\"}', false); select public.my_bonus() as v;", 't_my_bonus')
               out['hold_days'] = q("select public.cashback_hold_days() as d;", 'hold_days')
+              out['new_tables'] = q("select table_name from information_schema.tables where table_schema='public' and table_name in ('customers','order_messages','bonus_grants','marketer_stores','marketer_products','landing_pages') order by table_name;", 'new_tables')
+              out['orders_new_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('order_group','items') order by column_name;", 'orders_new_cols')
+              out['t_customers'] = q("""
+                do $t$
+                declare rc text; n int; j jsonb;
+                begin
+                  select set_config('request.jwt.claims', '{\"email\":\"smoke-cust@test.local\"}', false);
+                  select public.my_ensure_marketer() ->> 'ref_code' into rc;
+                  perform public.my_customer_save('01099998888', 'عميل تجربة', 'ملاحظة');
+                  insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
+                                            customer_name, customer_phone, city, status, marketer_ref)
+                  values ('x@test.local','store','', 'SMOKE CUST', 1, 100, 0, 100, 'عميل تجربة', '01099998888', 'القاهرة', 'تم التسليم', rc);
+                  j := public.my_customers();
+                  select count(*) into n from public.orders where marketer_ref = rc;
+                  raise notice 'orders=%', n;
+                  delete from public.orders where marketer_ref = rc;
+                  delete from public.customers where ref_code = rc;
+                  delete from public.marketers where email = 'smoke-cust@test.local';
+                  perform set_config('smoke.customers', j::text, false);
+                end $t$;
+                select 1 as done;
+              """, 't_customers')
+              out['t_store'] = q("""
+                do $t$
+                declare v jsonb; pid bigint;
+                begin
+                  perform set_config('request.jwt.claims', '{\"email\":\"smoke-shop@test.local\"}', false);
+                  perform public.my_ensure_marketer();
+                  v := public.my_store_save('متجر تجربة', 'جملة', '01011112222', '01011112222', 'teal');
+                  v := public.my_product_save(null, 'منتج تجربة', 150, 200, null, 'وصف', '#5b4bff', true);
+                  select (v -> 'products' -> 0 ->> 'id')::bigint into pid;
+                  v := public.my_landing_save(null, pid, 'صفحة تجربة', 'عنوان', 'نص', 120, 200, null, '["ميزة"]'::jsonb, 'عرض', 20, true);
+                  raise notice 'landing=%', (v -> 'landings' -> 0 ->> 'code');
+                  perform public.my_product_delete(pid);
+                  delete from public.landing_pages where ref_code = public.my_ref_code();
+                  delete from public.marketer_products where ref_code = public.my_ref_code();
+                  delete from public.marketer_stores where ref_code = public.my_ref_code();
+                  delete from public.marketers where email = 'smoke-shop@test.local';
+                end $t$;
+                select 1 as done;
+              """, 't_store')
+              out['t_bonus_grant'] = q("""
+                do $t$
+                declare rc text; v jsonb;
+                begin
+                  perform set_config('request.jwt.claims', '{\"email\":\"smoke-bonus2@test.local\"}', false);
+                  select public.my_ensure_marketer() ->> 'ref_code' into rc;
+                  insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
+                                            customer_name, customer_phone, city, status, marketer_ref)
+                  select 'x@test.local','store','', 'B' || g, 1, 10, 0, 10, 'C', '0100000000' || g, 'القاهرة', 'تم التسليم', rc
+                    from generate_series(0, 9) g;
+                  v := public.my_wallet();
+                  raise notice 'granted=%', (v ->> 'bonus_confirmed');
+                  delete from public.orders where marketer_ref = rc;
+                  delete from public.commissions where marketer_ref = rc and type = 'bonus';
+                  delete from public.bonus_grants where marketer_ref = rc;
+                  delete from public.customers where ref_code = rc;
+                  delete from public.marketers where email = 'smoke-bonus2@test.local';
+                end $t$;
+                select 1 as done;
+              """, 't_bonus_grant')
               out['prod_money_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='products' and column_name in ('commission_num','cashback_num','cashback_extra_num') order by column_name;", 'prod_money_cols')
               out['orders_money_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('markup','commission','cashback_mode','cashback_amount') order by column_name;", 'orders_money_cols')
               out['t_product_money'] = q("select public.product_money((select uid from public.products order by rank_num nulls last limit 1)) as v;", 't_product_money')
