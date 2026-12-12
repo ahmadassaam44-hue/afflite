@@ -117,6 +117,7 @@
 
   function shopBarHtml() {
     return '<div class="shop-bar">' +
+      '<a class="ic-btn" id="hdSupport" href="index.html" aria-label="الدعم" title="الدعم" hidden>💬</a>' +
       '<a class="ic-btn" href="cart.html" aria-label="سلة التسوق" title="سلة التسوق">🛒' +
         '<em class="ic-badge" id="cartBadge"></em></a>' +
       '<a class="ic-btn" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️' +
@@ -214,6 +215,11 @@
     if (window.SB.siteInfo && !document.getElementById('tbSupport')) {
       window.SB.siteInfo().then(function (si) {
         var wa = String((si && si.support_wa) || '').replace(/\D/g, '');
+        var hd = document.getElementById('hdSupport');
+        if (hd) {
+          if (wa) { hd.hidden = false; hd.href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة'); hd.target = '_blank'; }
+          else if (String(si && si.support_email || '').trim()) { hd.hidden = false; hd.href = 'mailto:' + String(si.support_email).trim(); }
+        }
         var line = document.querySelector('.topbar .tb-line');
         if (!line || !wa) return;
         var a = document.createElement('a');
@@ -280,10 +286,9 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><span class="logo-mark">DS</span>' +
-              '<span><b>Daily Store</b><small>ديلي ستور — منتجات بيتها</small></span></a>' +
+            '<a class="foot-logo" href="index.html"><span class="logo-mark">L</span>' +
+              '<span><b>لانج-lang</b></span></a>' +
             '<p>منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. الدفع عند الاستلام، والشحن لكل المحافظات، وطلب في دقيقة.</p>' +
-            '<div class="foot-pay"><span>الدفع عند الاستلام</span><span>فودافون كاش</span><span>انستا باي</span><span>تحويل بنكي</span></div>' +
           '</div>' +
           '<div class="foot-col"><h4>المتجر</h4>' +
             '<a href="index.html">الرئيسية</a><a href="category.html">الأقسام</a>' +
@@ -300,8 +305,27 @@
             '<a href="privacy.html">الخصوصية</a>' +
             '<a href="terms.html">سياسة الاستخدام</a></div>' +
         '</div>' +
-        '<div class="foot-bottom wrap"><span>© 2026 Daily Store — كل الحقوق محفوظة</span>' +
-          '<span class="foot-note">أسعار واضحة · دفع عند الاستلام · شحن لكل المحافظات</span></div>';
+        '<div class="foot-bottom wrap"><span>© 2026 لانج-lang — كل الحقوق محفوظة</span></div>';
+      if (window.SB.siteInfo) {
+        window.SB.siteInfo().then(function (si) {
+          si = si || {};
+          var waNum = String(si.support_wa || '').replace(/\D/g, '');
+          var mailAddr = String(si.support_email || '').trim();
+          if ((waNum || mailAddr) && !document.getElementById('waFab')) {
+            var fab = document.createElement('a');
+            fab.id = 'waFab';
+            fab.className = 'wa-fab';
+            fab.target = '_blank';
+            fab.rel = 'noopener';
+            fab.href = waNum
+              ? 'https://wa.me/' + (waNum.charAt(0) === '0' ? '2' + waNum : waNum) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة')
+              : 'mailto:' + mailAddr;
+            fab.innerHTML = '<span class="wa-ic">💬</span><span class="wa-tx">الدعم</span>';
+            fab.setAttribute('aria-label', 'الدعم على واتساب');
+            document.body.appendChild(fab);
+          }
+        }).catch(function () {});
+      }
       if (window.SB.siteInfo) {
         window.SB.siteInfo().then(function (si) {
           si = si || {};
@@ -551,7 +575,7 @@
               [5, 4, 3, 2, 1].map(function (n) { return '<option value="' + n + '">' + n + ' نجوم</option>'; }).join('') +
             '</select>' +
           '</div>' +
-          '<textarea id="revText" rows="3" placeholder="إيه اللي عجبك أو ماعجبكش في المنتج؟" required></textarea>' +
+          '<textarea id="revText" rows="3" placeholder="إيه اللي عجبك أو ماعجبكش؟ (اختياري)"></textarea>' +
           '<div class="err-line" id="revErr"></div>' +
           '<button class="btn btn-brand" type="submit">انشر التقييم</button>' +
         '</form>';
@@ -563,7 +587,7 @@
         var nm = ($('#revName').value || '').trim();
         var tx = ($('#revText').value || '').trim();
         if (nm.length < 2) return (err.textContent = 'اكتب اسمك');
-        if (tx.length < 4) return (err.textContent = 'اكتب تقييمك بالتفصيل شوية');
+        /* التعليق اختياري — كفاية النجوم */
         var btn = f.querySelector('button');
         btn.disabled = true; btn.textContent = 'بننشر…';
         window.SB.addReview(p.key, nm, $('#revStars').value, tx).then(function () {
@@ -681,7 +705,7 @@
       if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
       if (pinned > 0) p.pinned = pinned;
       var sell = pinned > 0 ? pinned : Number(p.price) || 0;
-      document.title = p.name + ' | Daily Store';
+      document.title = p.name + ' | لانج-lang';
       var imgs = (p.images && p.images.length ? p.images : [p.image_url]).filter(Boolean);
       var main = imgs[0] || '';
       var thumbs = imgs.length > 1
@@ -695,7 +719,7 @@
         (refCode() ? '&ref=' + encodeURIComponent(refCode()) : '');
       var stock = Number(p.stock) || 0;
       var specs = [
-        ['المتجر', 'ديلي ستور'],
+        ['المتجر', 'لانج'],
         ['كود المنتج', p.ext_id || p.key || '—'],
         ['القسم', catOf(p).label],
         ['المخزون', stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية'],
@@ -1004,7 +1028,7 @@
     if (cur && title) {
       title.textContent = cur.label;
       if (crumb) crumb.textContent = cur.label;
-      document.title = cur.label + ' | Daily Store — ديلي ستور';
+      document.title = cur.label + ' | لانج-lang';
     } else if (crumb) {
       crumb.textContent = 'الأقسام';
     }

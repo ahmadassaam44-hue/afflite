@@ -12,6 +12,7 @@ on:
       - 'supabase/migrations/20261218_full_admin.sql'
       - 'supabase/migrations/20261219_fixes.sql'
       - 'supabase/migrations/20261220_site_ref.sql'
+      - 'supabase/migrations/20261221_brand.sql'
 
 permissions:
   contents: write
@@ -68,6 +69,7 @@ jobs:
               q(open('supabase/migrations/20261218_full_admin.sql', encoding='utf-8').read(), 'full_admin')
               q(open('supabase/migrations/20261219_fixes.sql', encoding='utf-8').read(), 'fixes_20261219')
               q(open('supabase/migrations/20261220_site_ref.sql', encoding='utf-8').read(), 'site_ref_20261220')
+              q(open('supabase/migrations/20261221_brand.sql', encoding='utf-8').read(), 'brand_20261221')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),

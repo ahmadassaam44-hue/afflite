@@ -146,7 +146,7 @@
       var el = $(sel); if (el) el.value = link || 'سجّل دخولك تاني لتحميل كود الإحالة';
     });
     if ($('#refCodeBig')) $('#refCodeBig').textContent = p.ref_code || '—';
-    var txt = 'جرّب المنتجات دي من Daily Store: ' + (link || '');
+    var txt = 'جرّب المنتجات دي من لانج-lang: ' + (link || '');
     if ($('#shareWa')) $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     if ($('#shareFb')) $('#shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link || location.origin);
     if ($('#openStore')) $('#openStore').href = link || 'index.html';
@@ -439,7 +439,7 @@
     var stock = p.stock == null ? null : Number(p.stock);
     var inStock = stock == null ? null : stock > 0;
     return '<article class="mcat" data-uid="' + esc(p.uid) + '">' +
-      '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">DS</span>') +
+      '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">L</span>') +
         (inStock === false ? '<em class="mcat-out">خلص</em>' : '') + '</div>' +
       '<div class="mcat-body">' +
         '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
@@ -513,7 +513,7 @@
     ];
     body.innerHTML =
       '<div class="pv-top">' +
-        '<div class="pv-img">' + (img ? '<img src="' + esc(img) + '" alt="" />' : '<span class="mcat-noimg">DS</span>') + '</div>' +
+        '<div class="pv-img">' + (img ? '<img src="' + esc(img) + '" alt="" />' : '<span class="mcat-noimg">L</span>') + '</div>' +
         '<div class="pv-head"><h4>' + esc(p.name || 'منتج') + '</h4><span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
           '<div class="pv-money"><div><small>سعر البيع</small><b>' + money(price) + '</b></div>' +
           '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div></div>' +
@@ -1052,33 +1052,8 @@
       tb.innerHTML = '<tr><td colspan="6" class="dash-empty">مقدرناش نحمّل السحوبات.</td></tr>';
     });
   }
-  function paintPaymentMethods() {
-    var p = ST.profile || {};
-    if ($('#pmWallet')) $('#pmWallet').value = p.pay_wallet || '';
-    if ($('#pmInsta')) $('#pmInsta').value = p.pay_instapay || '';
-    if ($('#pmBank')) $('#pmBank').value = p.pay_bank || '';
-    if ($('#pmBankName')) $('#pmBankName').value = p.pay_bank_name || '';
-    if ($('#pmHolder')) $('#pmHolder').value = p.pay_holder || '';
-  }
-  if ($('#pmForm')) $('#pmForm').onsubmit = function (e) {
-    e.preventDefault();
-    var st = $('#pmState');
-    var btn = $('#pmSave');
-    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
-    SB.savePayment({
-      wallet: ($('#pmWallet') || {}).value, instapay: ($('#pmInsta') || {}).value,
-      bank: ($('#pmBank') || {}).value, bankName: ($('#pmBankName') || {}).value,
-      holder: ($('#pmHolder') || {}).value
-    }).then(function () {
-      if (btn) { btn.disabled = false; btn.textContent = 'حفظ طرق الاستلام'; }
-      if (st) st.textContent = 'اتحفظت ✅';
-      (SB.clearProfileCache ? (SB.clearProfileCache(), SB.myProfile()) : SB.myProfile())
-        .then(function (pr) { if (pr) { ST.profile = pr; paintPaymentMethods(); } }).catch(function () {});
-    }).catch(function (x) {
-      if (btn) { btn.disabled = false; btn.textContent = 'حفظ طرق الاستلام'; }
-      if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
-    });
-  };
+  function paintPaymentMethods() { /* اتشال فورم طرق الاستلام */ }
+
   if ($('#payForm')) $('#payForm').onsubmit = function (e) {
     e.preventDefault();
     var err = $('#payErr'), st = $('#payState');
@@ -1172,7 +1147,7 @@
       var p = r.p;
       var img = (p.images && p.images[0]) || p.image_url || '';
       return '<article class="mcat" data-uid="' + esc(p.uid) + '">' +
-        '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">DS</span>') + '</div>' +
+        '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">L</span>') + '</div>' +
         '<div class="mcat-body">' +
           '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
           '<b class="mcat-name">' + esc(p.name || 'منتج') + '</b>' +
@@ -1260,7 +1235,7 @@
       return '- ' + p.name + ' | سعر ' + priceOf(p) + ' | عمولة ' + commOf(p) + ' | مخزون ' + (p.stock == null ? '?' : p.stock) + ' | قسم ' + mcatOf(p).l;
     });
     var faq = (ST.faq || []).slice(0, 15).map(function (f) { return 'س: ' + f.q + ' | ج: ' + f.a; });
-    return 'انت مساعد مسوّقين في متجر مصري اسمه ديلي ستور. جاوب بالعربي المصري، بإيجاز وبأرقام.\n' +
+    return 'انت مساعد مسوّقين في متجر مصري اسمه لانج. جاوب بالعربي المصري، بإيجاز وبأرقام.\n' +
       'عمولة المسوّق = كاش باك المنتج × الكمية (بدون أي مبلغ ثابت).\n' +
       'المسوّق: ' + ((ST.profile && ST.profile.name) || '—') + ' | كود التتبع: ' + ((ST.profile && ST.profile.ref_code) || '—') + '\n' +
       'إجمالي طلباته: ' + (ST.orders || []).length + '\n' +
@@ -1389,7 +1364,7 @@
     paintReports(); paintTeam(); paintShipping(); paintTopWidgets(); paintRequests();
     loadShip();
     loadCalc();
-    loadFaq(); paintAiPicks(); paintOrderPicks(); paintWallet(); paintPaymentMethods();
+    loadFaq(); paintAiPicks(); paintOrderPicks(); paintWallet();
     if (!ST.aiHist.length) aiIntro();
 
     if (window.EG) { fillGov($('#ofGov'), ''); fillCity($('#ofCity'), ''); }

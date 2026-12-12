@@ -56,6 +56,56 @@
     profileCache = null;
   }
 
+  /* ---------------- تجديد الجلسة (JWT expired) ---------------- */
+  var refreshing = null;
+  function sessionExpired() {
+    var s = getSession();
+    if (!s || !s.access_token) return false;
+    if (!s.expires_at) return false;
+    return (Date.now() / 1000) > (Number(s.expires_at) - 30);
+  }
+  function refreshSession() {
+    var s = getSession();
+    if (!s || !s.refresh_token) return Promise.reject(new Error('الجلسة انتهت — سجّل دخول تاني'));
+    if (refreshing) return refreshing;
+    refreshing = fetch(CONFIG.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { apikey: CONFIG.anon, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null;
+        try { d = JSON.parse(t); } catch (e) { d = null; }
+        if (!r.ok || !d || !d.access_token) throw new Error('الجلسة انتهت — سجّل دخول تاني');
+        var ns = {
+          access_token: d.access_token,
+          refresh_token: d.refresh_token || s.refresh_token,
+          expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)),
+          user: d.user || s.user
+        };
+        setSession(ns);
+        profileCache = null;
+        return ns;
+      });
+    }).catch(function (e) {
+      try { localStorage.removeItem(SESSION_KEY); } catch (x) {}
+      throw (e && e.message ? e : new Error('الجلسة انتهت — سجّل دخول تاني'));
+    });
+    refreshing.then(function () { refreshing = null; }, function () { refreshing = null; });
+    return refreshing;
+  }
+  function ensureToken() {
+    if (!sessionExpired()) return Promise.resolve(getSession());
+    return refreshSession().then(function (s) { return s; }).catch(function () { return getSession(); });
+  }
+  /* fetch بيجدد التوكن لو السيرفر رجّع 401 (JWT expired) ويعيد المحاولة مرة واحدة */
+  function apiFetch(url, build) {
+    return ensureToken().then(function () { return fetch(url, build()); }).then(function (r) {
+      if (r.status !== 401) return r;
+      return refreshSession().then(function () { return fetch(url, build()); });
+    });
+  }
+
   /* ---------------- REST ---------------- */
   function headers(extra) {
     var s = getSession();
@@ -66,16 +116,21 @@
 
   function rest(path, opts) {
     opts = opts || {};
-    return fetch(CONFIG.url + '/rest/v1/' + path, {
-      method: opts.method || 'GET',
-      headers: headers(opts.headers),
-      body: opts.body ? JSON.stringify(opts.body) : undefined
+    return apiFetch(CONFIG.url + '/rest/v1/' + path, function () {
+      return {
+        method: opts.method || 'GET',
+        headers: headers(opts.headers),
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      };
     }).then(function (r) {
       return r.text().then(function (t) {
         var data = null;
         try { data = t ? JSON.parse(t) : null; } catch (e) { data = t; }
         if (!r.ok) {
           var msg = (data && (data.message || data.hint || data.error_description || data.details)) || ('HTTP ' + r.status);
+          if (r.status === 401 || /jwt|expired|invalid claim|token/i.test(String(msg))) {
+            msg = 'الجلسة انتهت — سجّل دخول تاني';
+          }
           var err = new Error(msg); err.status = r.status; err.data = data; throw err;
         }
         return data;
@@ -334,7 +389,7 @@
           if (/expired|invalid/i.test(m)) m = 'الكود غلط أو انتهت صلاحيته — اطلب كود جديد واكتب آخر كود وصلك';
           throw new Error(m);
         }
-        if (d && d.access_token) setSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
+        if (d && d.access_token) setSession({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user });
         return d;
       });
     });
@@ -391,14 +446,14 @@
   var siteCache = null;
   function siteInfo() {
     if (siteCache) return Promise.resolve(siteCache);
-    if (state.mode === 'demo') { siteCache = { site_name: 'Daily Store', support_wa: '', support_email: '', site_phone: '' }; return Promise.resolve(siteCache); }
+    if (state.mode === 'demo') { siteCache = { site_name: 'لانج-lang', support_wa: '', support_email: '', site_phone: '' }; return Promise.resolve(siteCache); }
     return fetch(CONFIG.url + '/rest/v1/rpc/site_info', {
       method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
     }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (v) {
-        siteCache = v || { site_name: 'Daily Store' };
+        siteCache = v || { site_name: 'لانج-lang' };
         return siteCache;
-      }).catch(function () { return { site_name: 'Daily Store' }; });
+      }).catch(function () { return { site_name: 'لانج-lang' }; });
   }
   function adminSaveSite(key, value) {
     return rpc('admin_save_site', { p_key: key, p_value: value == null ? '' : String(value) })
@@ -593,7 +648,7 @@
         return getSession();
       }
       return authCall('token?grant_type=password', { email: email, password: pass }).then(function (d) {
-        var s = { access_token: d.access_token, refresh_token: d.refresh_token, user: d.user };
+        var s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user };
         setSession(s);
         return s;
       });
@@ -613,7 +668,7 @@
         parent_ref: extra.parent_ref || '' } })
         .then(function (d) {
           if (d && d.access_token) {
-            setSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
+            setSession({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user });
           }
           return d;
         });
@@ -782,10 +837,12 @@
   function rpc(name, body) {
     return ping().then(function (mode) {
       if (mode === 'demo') return null;
-      return fetch(CONFIG.url + '/rest/v1/rpc/' + name, {
-        method: 'POST',
-        headers: headers({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(body || {})
+      return apiFetch(CONFIG.url + '/rest/v1/rpc/' + name, function () {
+        return {
+          method: 'POST',
+          headers: headers({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(body || {})
+        };
       }).then(function (r) {
         return r.text().then(function (t) {
           var v = null;

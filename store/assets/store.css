@@ -381,3 +381,18 @@ header.site .search .btn-cta{border-radius:11px; padding:.45rem .9rem; font-size
   .mainnav-in{gap:.1rem}
   .navlink{padding:.45rem .6rem; font-size:.85rem}
 }
+
+/* ============ زرار الدعم العائم (واتساب) ============ */
+.wa-fab{
+  position:fixed; inset-inline-start:16px; inset-block-end:16px; z-index:90;
+  display:inline-flex; align-items:center; gap:.45rem;
+  background:#25d366; color:#08331a; text-decoration:none; font-weight:900; font-size:.9rem;
+  padding:.6rem .9rem; border-radius:999px; box-shadow:0 12px 28px rgba(37,211,102,.35);
+  transition:.16s;
+}
+.wa-fab:hover{transform:translateY(-2px); box-shadow:0 16px 34px rgba(37,211,102,.45)}
+.wa-fab .wa-ic{font-size:1.05rem}
+@media (max-width:520px){
+  .wa-fab{padding:.55rem; inset-inline-start:12px; inset-block-end:12px}
+  .wa-fab .wa-tx{display:none}
+}

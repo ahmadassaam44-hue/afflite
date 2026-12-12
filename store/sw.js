@@ -1,4 +1,4 @@
-/* Service Worker — ديلي ستور
+/* Service Worker — لانج
    استراتيجية: network-first لكل حاجة (عشان التحديثات تظهر فورًا)، وكاش للطوارئ + صور/أيقونات من الكاش. */
 var V = 'ds-v2';
 var SHELL = [
