@@ -100,6 +100,12 @@ jobs:
               out['import_rpcs'] = q("select proname from pg_proc where pronamespace='public'::regnamespace and proname in ('admin_products_import','admin_users_list','admin_user_save','admin_user_delete') order by proname;", 'import_rpcs')
               q(open('supabase/migrations/20270103_admin_accounts_seed.sql', encoding='utf-8').read(), 'admin_accounts_seed_20270103')
               out['admin_accounts'] = q("select email, (coalesce(encrypted_password,'') <> '') as has_pw, (email_confirmed_at is not null) as confirmed from auth.users where lower(email) in ('admin@lang.com','amdin@lang.com') order by email;", 'admin_accounts')
+              # اختبار إنشاء حساب من لوحة الأدمن (نفس الاستعلامات) وبعدها حذفه
+              q("delete from auth.users where lower(email) = 'smoke-user@test.local';", 'auth_smoke_clean')
+              out['auth_insert'] = q("insert into auth.users (instance_id, id, aud, role, email, phone, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated', 'smoke-user@test.local', '01000000009', crypt('smoke123456', gen_salt('bf')), now(), '{\"provider\":\"email\",\"providers\":[\"email\"]}'::jsonb, '{}'::jsonb, now(), now()) returning id, email, (crypt('smoke123456', encrypted_password) = encrypted_password) as pw_ok;", 'auth_insert')
+              out['auth_identity'] = q("insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at) select u.id::text, u.id, jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true), 'email', now(), now(), now() from auth.users u where lower(u.email) = 'smoke-user@test.local' returning user_id;", 'auth_identity')
+              q("delete from auth.identities i using auth.users u where i.user_id = u.id and lower(u.email) = 'smoke-user@test.local';", 'auth_identity_clean')
+              q("delete from auth.users where lower(email) = 'smoke-user@test.local';", 'auth_smoke_clean2')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
