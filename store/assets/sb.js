@@ -329,6 +329,10 @@
           p.video_url = raw.video_url || '';
           p.drive_url = raw.drive_url || '';
           p.specs = raw.specs || null;
+          p.sizes = (Array.isArray(raw.sizes) ? raw.sizes : []).filter(Boolean);
+          p.colors = (Array.isArray(raw.colors) ? raw.colors : []).filter(Boolean);
+          p.details = raw.details || '';
+          p.notes = raw.notes || '';
           p.material = raw.material || '';
           p.warranty = raw.warranty || '';
           p.bundle_uids = raw.bundle_uids || [];
@@ -839,6 +843,21 @@
     return rpc('admin_customers', { p_query: q == null || q === '' ? null : String(q) })
       .then(function (v) { return v || []; }).catch(function () { return []; });
   }
+  /* ---------------- الأدمن: تحكّم كامل ---------------- */
+  function amIAdmin() {
+    return rpc('am_i_admin').then(function (v) { return v === true || v === 'true'; }).catch(function () { return false; });
+  }
+  function adminProduct(uid) { return rpc('admin_product', { p_uid: uid }); }
+  function adminProductSave(uid, data) {
+    return rpc('admin_product_save', { p_uid: uid || null, p: data || {} });
+  }
+  function adminProductDelete(uid) { return rpc('admin_product_delete', { p_uid: uid }); }
+  function adminMarketers(q) {
+    return rpc('admin_marketers', { p_query: q == null || q === '' ? null : String(q) }).catch(function () { return []; });
+  }
+  function adminMarketerDelete(email) { return rpc('admin_marketer_delete', { p_email: email }); }
+  function adminOrderDelete(id) { return rpc('admin_order_delete', { p_id: Number(id) }); }
+
   function landingSave(o) {
     o = o || {};
     return rpc('my_landing_save', {
@@ -1113,6 +1132,9 @@
     adminCustomerCashback: adminCustomerCashback,
     myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
+    amIAdmin: amIAdmin, adminProduct: adminProduct, adminProductSave: adminProductSave,
+    adminProductDelete: adminProductDelete, adminMarketers: adminMarketers,
+    adminMarketerDelete: adminMarketerDelete, adminOrderDelete: adminOrderDelete,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,
     myBonus: myBonus,

@@ -751,6 +751,12 @@
             '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
               (stock > 0 ? 'اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
             (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
+            ((p.sizes && p.sizes.length) ? '<div class="pd-opts"><b>المقاسات:</b>' + p.sizes.map(function (x) {
+              return '<span class="pd-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+            ((p.colors && p.colors.length) ? '<div class="pd-opts"><b>الألوان:</b>' + p.colors.map(function (x) {
+              return '<span class="pd-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+            (p.details ? '<div class="pd-note"><b>تفاصيل المنتج</b><p>' + esc(p.details) + '</p></div>' : '') +
+            (p.notes ? '<div class="pd-note"><b>ملاحظات</b><p>' + esc(p.notes) + '</p></div>' : '') +
             '<div class="buy-box">' +
               '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
               '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها</div>' +

@@ -721,3 +721,11 @@ html,body{overflow-x:clip}
 .admin-side button{color:#cfe8dc}
 .admin-side button.active{background:#f7ca00 !important; color:#0f1111 !important}
 @media (hover:none),(pointer:coarse){.tab-slider .tab-arrow{display:none}}
+
+/* مقاسات/ألوان/ملاحظات المنتج (بيتملوا من لوحة الأدمن) */
+.pd-opts{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.45rem 0}
+.pd-opts b{font-size:.84rem; color:#20263f; margin-inline-end:.2rem}
+.pd-chip{background:#f2f3fb; border:1px solid #e6e9f5; color:#3b4160; border-radius:999px; padding:.18rem .6rem; font-size:.78rem; font-weight:800}
+.pd-note{margin:.5rem 0; background:#fbfcff; border:1px solid #eef0fa; border-radius:14px; padding:.6rem .8rem}
+.pd-note b{display:block; font-size:.85rem; color:#20263f; margin-bottom:.2rem}
+.pd-note p{margin:0; font-size:.86rem; color:#5b6480; line-height:1.95; white-space:pre-line}

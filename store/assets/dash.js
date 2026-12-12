@@ -1624,6 +1624,27 @@
       '</div>';
   }
 
+  function showAdminOnly() {
+    var side = $('#dashSide');
+    if (side) side.hidden = true;
+    var top = document.querySelector('.dash-top-actions');
+    if (top) top.hidden = true;
+    var c = $('#dashContent');
+    if (!c) return;
+    Array.prototype.forEach.call(c.querySelectorAll('.pane'), function (p) { p.classList.remove('on'); });
+    c.innerHTML =
+      '<div class="dash-box" style="max-width:540px; margin:2rem auto; text-align:center">' +
+        '<span style="font-size:2rem">🛡️</span>' +
+        '<h2 style="margin:.4rem 0 .4rem; font-family:var(--font-head)">الأدمن أدمن فقط</h2>' +
+        '<p style="margin:0 0 1rem; color:#7b8199; line-height:1.9">حسابك حساب إدارة، ولوحة المسوّق للحسابات التانية بس.<br>كل التحكّم في الموقع (منتجات، مسوّقين، طلبات، عمولات) من لوحة الأدمن.</p>' +
+        '<div style="display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap">' +
+          '<a class="btn btn-brand" href="admin.html">افتح لوحة الأدمن</a>' +
+          '<a class="btn btn-soft" href="index.html">المتجر</a>' +
+        '</div>' +
+      '</div>';
+    window.__adminOnly = true;
+  }
+
   function showCrash(msg) {
     var c = $('#dashContent');
     if (!c) return;
@@ -1642,6 +1663,9 @@
    try {
     ST.me = SB.user();
     if (!ST.me) { showGate(); return; }
+    var isAdm = false;
+    try { if (SB.amIAdmin) isAdm = await SB.amIAdmin(); } catch (e) {}
+    if (isAdm) { showAdminOnly(); return; }
     var initial = (location.hash || '').replace('#', '') || 'overview';
     go(initial, true);
 
@@ -2131,6 +2155,14 @@
   });
 
   function boot() {
+    if (window.__adminOnly) return;
+    if (SB.amIAdmin) {
+      SB.amIAdmin().then(function (isA) {
+        if (isA) { window.__adminOnly = true; return; }
+        loadStore();
+      }).catch(function () { loadStore(); });
+      return;
+    }
     loadStore();
   }
   document.addEventListener('click', function (e) {
