@@ -282,6 +282,8 @@
   function renderBottomNav() {
     if (document.querySelector('.shop-bottom-nav')) return;
     if (document.body.getAttribute('data-page') === 'landing') return;
+    /* بس صفحات المتجر اللي فيها الهيدر — مش لوحة الأدمن/المسوّق */
+    if (!document.querySelector('header.site')) return;
     var u = window.SB && window.SB.user ? window.SB.user() : null;
     var nav = document.createElement('nav');
     nav.className = 'shop-bottom-nav';
