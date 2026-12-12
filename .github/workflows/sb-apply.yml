@@ -117,24 +117,26 @@ jobs:
               out['new_tables'] = q("select table_name from information_schema.tables where table_schema='public' and table_name in ('customers','order_messages','bonus_grants','marketer_stores','marketer_products','landing_pages') order by table_name;", 'new_tables')
               out['orders_new_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('order_group','items') order by column_name;", 'orders_new_cols')
               out['t_customers'] = q("""
+                create temp table if not exists _smoke(k text, v numeric);
+                delete from _smoke;
                 do $t$
                 declare rc text; n int; j jsonb;
                 begin
-                  select set_config('request.jwt.claims', '{\"email\":\"smoke-cust@test.local\"}', false);
+                  perform set_config('request.jwt.claims', '{\"email\":\"smoke-cust@test.local\"}', false);
                   select public.my_ensure_marketer() ->> 'ref_code' into rc;
                   perform public.my_customer_save('01099998888', 'عميل تجربة', 'ملاحظة');
                   insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
                                             customer_name, customer_phone, city, status, marketer_ref)
                   values ('x@test.local','store','', 'SMOKE CUST', 1, 100, 0, 100, 'عميل تجربة', '01099998888', 'القاهرة', 'تم التسليم', rc);
                   j := public.my_customers();
-                  select count(*) into n from public.orders where marketer_ref = rc;
-                  raise notice 'orders=%', n;
+                  insert into _smoke(k, v) values ('customers_rows', jsonb_array_length(j));
+                  insert into _smoke(k, v) values ('customer_orders', coalesce((j -> 0 ->> 'orders')::numeric, 0));
+                  insert into _smoke(k, v) values ('customer_delivered', coalesce((j -> 0 ->> 'delivered')::numeric, 0));
                   delete from public.orders where marketer_ref = rc;
                   delete from public.customers where ref_code = rc;
                   delete from public.marketers where email = 'smoke-cust@test.local';
-                  perform set_config('smoke.customers', j::text, false);
                 end $t$;
-                select 1 as done;
+                select jsonb_object_agg(k, v) as v from _smoke;
               """, 't_customers')
               out['t_store'] = q("""
                 do $t$
