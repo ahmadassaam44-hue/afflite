@@ -65,6 +65,7 @@ jobs:
           checks={}
           for rel in ['index.html','products.html','product.html','order.html','login.html','register.html',
                       'forgot.html','reset.html','marketer.html','.htaccess',
+                      'cash.html','admin.html','shop.html','assets/admin.js','assets/shop.js','assets/dash.js',
                       'assets/store.js','assets/store.css','assets/sb.js','assets/theme.css','assets/style.css',
                       'manifest.webmanifest','sw.js','assets/icons/icon-192.png']:
               local='store/'+rel
