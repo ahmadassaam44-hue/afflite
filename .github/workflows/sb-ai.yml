@@ -103,6 +103,27 @@ jobs:
                   out['diag_error'] = str(e)[:200]
                   print('diag error', str(e)[:200])
 
+              # 2ج) نفس مسار المساعد في اللوحة بالظبط (ai_chat_start + poll + 500 توكن)
+              try:
+                  def lit2(t):
+                      return "'" + str(t).replace("'", "''") + "'"
+                  pr = 'رشّحلي منتج رابح من الكتالوج في سطر واحد'
+                  st = (q("select public.ai_chat_start(%s, 500) as s;" % lit2(pr), 'client_start') or [{}])[0].get('s') or {}
+                  cl = {'start': st.get('model'), 'id': st.get('id')}
+                  res = {}
+                  if st.get('id'):
+                      for _ in range(40):
+                          time.sleep(2)
+                          res = (q("select public.ai_chat_poll(%s) as r;" % lit2(st.get('id')), 'client_poll') or [{}])[0].get('r') or {}
+                          if res.get('status') in ('done', 'error'):
+                              break
+                  cl.update({'status': res.get('status'), 'text': (res.get('text') or '')[:300],
+                             'model_used': res.get('model'), 'fallback': res.get('fallback')})
+                  out['client_path'] = cl
+                  print('client_path:', json.dumps(cl, ensure_ascii=False)[:400])
+              except Exception as e:
+                  out['client_path'] = 'err:' + str(e)[:150]
+
               # 3) هل الموديل المكتوب موجود فعلًا على OpenRouter؟ (قائمة الموديلات عامة)
               try:
                   with urllib.request.urlopen('https://openrouter.ai/api/v1/models', timeout=90) as r:
