@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T23:21:55Z",
+ "at": "2026-12-12T23:38:15Z",
  "steps": [
   {
    "step": "migration",
@@ -159,6 +159,10 @@
   },
   {
    "step": "product_discounts_20270212",
+   "ok": true
+  },
+  {
+   "step": "landing_rich_20270213",
    "ok": true
   },
   {
@@ -427,7 +431,8 @@
   },
   {
    "step": "t_store",
-   "ok": true
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42725: function public.my_landing_save(unknown, bigint, unknown, unknown, unknown, integer, integer, unknown, jsonb, unknown, integer, boolean) is not unique\\nHINT:  Could not choose a best candidate function. You might need to add explicit type casts.\\nQUERY:  v := public.my_landing_save(null, pid, 'صفحة تجربة', 'عنوان', 'نص', 120, 200, null, '[\\\"ميزة\\"
   },
   {
    "step": "t_bonus_grant",
@@ -641,8 +646,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "27af237f-ff14-498d-9943-337559ecb928",
-    "req": 104,
+    "id": "8731e000-fa86-44c7-a228-8ba441b7b390",
+    "req": 107,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -680,6 +685,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "8731e000-fa86-44c7-a228-8ba441b7b390",
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "req_id": 109,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
    "id": "27af237f-ff14-498d-9943-337559ecb928",
    "status": "done",
    "err": "Request contains an invalid argument.",
@@ -692,28 +704,21 @@
    "err": "Request contains an invalid argument.",
    "req_id": 102,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "5785c3ec-ea95-4b62-aa43-b7fdb37f0832",
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "req_id": 99,
-   "model": "gemini-3.5-flash-lite"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 106,
+   "id": 109,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3tcn3a3H06ikFApIBmDgmidkxdDIyFqhi8TcDBKpjJCtSN1Vsbf81igz9R+P1ndxBBU4vP8eGJ+xGyQX3zucEOOolb"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3u0myrSN9SJ6ehrBkhDuAsE2VH4y7KKfdKemUm2qBkTz7A3GuVlTEYjQR2CtxBU8KDh2G00l/e7vj9vSrhNRpBCFBt"
   },
   {
-   "id": 105,
+   "id": 108,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 104,
+   "id": 107,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -756,17 +761,17 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 106,
+   "id": 109,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3tcn3a3H06ikFApIBmDgmidkxdDIyFqhi8TcDBKpjJCtSN1Vsbf81igz9R+P1ndxBBU4vP8eGJ+xGyQX3zucEOOolb"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3u0myrSN9SJ6ehrBkhDuAsE2VH4y7KKfdKemUm2qBkTz7A3GuVlTEYjQR2CtxBU8KDh2G00l/e7vj9vSrhNRpBCFBt"
   },
   {
-   "id": 105,
+   "id": 108,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 104,
+   "id": 107,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -794,6 +799,12 @@
    "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
+   "created_at": "2026-12-12 23:39:12.681263+00"
+  },
+  {
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 23:22:51.970486+00"
   },
   {
@@ -801,12 +812,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 21:46:47.61649+00"
-  },
-  {
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "model": "gemini-3.5-flash-lite",
-   "created_at": "2026-12-12 21:36:07.55684+00"
   }
  ],
  "admin_accounts": [
@@ -823,14 +828,14 @@
  ],
  "auth_insert": [
   {
-   "id": "48b5d35b-30dc-4f75-b721-99e8c45439ec",
+   "id": "d0965f46-2d25-4559-8744-9a4cce33d694",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "48b5d35b-30dc-4f75-b721-99e8c45439ec"
+   "user_id": "d0965f46-2d25-4559-8744-9a4cce33d694"
   }
  ],
  "short_codes": [
@@ -1000,11 +1005,11 @@
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read"
+   "policyname": "cat_read"
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read"
+   "policyname": "categories_public_read"
   },
   {
    "tablename": "commissions",
@@ -1036,10 +1041,6 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_public_insert"
   },
   {
@@ -1047,12 +1048,16 @@
    "policyname": "orders_guest_insert"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -1060,19 +1065,19 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
-  },
-  {
-   "tablename": "product_requests",
    "policyname": "pr_select"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public read"
+   "tablename": "product_requests",
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_views",
    "policyname": "public write"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
@@ -1088,11 +1093,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
@@ -1348,9 +1353,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "55BCC79",
+    "ref_code": "368F5DF",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T23:24:38.677188+00:00",
+    "created_at": "2026-12-12T23:40:56.705158+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1556,11 +1561,7 @@
    }
   }
  ],
- "t_store": [
-  {
-   "done": 1
-  }
- ],
+ "t_store": null,
  "t_bonus_grant": [
   {
    "done": 1
@@ -1640,13 +1641,14 @@
     "hero_title": "منتجات بيتية وإلكترونيات بأسعار واضحة",
     "site_phone": "",
     "support_wa": "01507778077",
+    "free_ship_min": "0",
     "support_email": "wafferlyx@gmail.com"
    }
   }
  ],
  "t_ensure_marketer": [
   {
-   "rc": "DC481C0"
+   "rc": "C89AD34"
   }
  ],
  "t_cleanup_smoke": [
