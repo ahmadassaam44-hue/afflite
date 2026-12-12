@@ -510,3 +510,37 @@ body.ds-modal-open{overflow:hidden}
 .dash-foot .foot-link{
   background:none; border:0; padding:0; font:inherit; color:#5b4bff; cursor:pointer; font-weight:800;
 }
+
+/* ============ سايد بار كامل وواضح (20270110) ============ */
+.dash-side{
+  height:100vh; height:100dvh; max-height:100vh; max-height:100dvh;
+  overflow:hidden; padding:.75rem .6rem .55rem;
+  display:flex; flex-direction:column;
+}
+.dash-side .ds-brand{flex:0 0 auto; padding:.15rem .3rem .6rem}
+.dash-side .ds-user{flex:0 0 auto}
+.dash-side .ds-nav{
+  flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-gutter:stable; padding:.15rem .05rem .35rem; margin-inline-end:-.2rem;
+  display:flex; flex-direction:column; gap:.08rem;
+}
+.dash-side .ds-nav::-webkit-scrollbar{width:7px}
+.dash-side .ds-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22); border-radius:99px}
+.dash-side .ds-nav::-webkit-scrollbar-track{background:transparent}
+.dash-side .ds-sec{margin:.5rem .5rem .18rem; font-size:.68rem; letter-spacing:.2px}
+.dash-side .ds-tab{padding:.5rem .6rem; font-size:.86rem; border-radius:11px}
+.dash-side .ds-tab .ic{font-size:.95rem}
+.dash-side .ds-logout{flex:0 0 auto; margin-top:.25rem}
+
+/* موبايل: الدرج يبان كامل وبيتمرّر */
+@media (max-width:900px){
+  .dash-side{
+    width:min(86vw,320px); flex:0 0 auto;
+    height:100dvh; max-height:100dvh;
+    padding:.8rem .7rem calc(.8rem + env(safe-area-inset-bottom));
+    border-radius:0 0 0 0;
+  }
+  .dash-side .ds-nav{padding-bottom:.6rem}
+  .dash-mask.on{backdrop-filter:blur(2px)}
+}
+body.ds-open{overflow:hidden}

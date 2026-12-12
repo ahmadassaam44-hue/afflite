@@ -119,8 +119,13 @@
   $('#dashBurger') && $('#dashBurger').addEventListener('click', function () {
     $('#dashSide').classList.add('open');
     $('#dashMask').classList.add('on');
+    document.body.classList.add('ds-open');
   });
-  function closeSide() { $('#dashSide').classList.remove('open'); $('#dashMask').classList.remove('on'); }
+  function closeSide() {
+    $('#dashSide').classList.remove('open');
+    $('#dashMask').classList.remove('on');
+    document.body.classList.remove('ds-open');
+  }
   $('#dsClose') && $('#dsClose').addEventListener('click', closeSide);
   $('#dashMask') && $('#dashMask').addEventListener('click', closeSide);
 
