@@ -60,7 +60,8 @@ async function open(file, query) {
     wish_buttons: home.querySelectorAll('.card-actions .btn-wish').length,
     card_order_dialog: [...home.querySelectorAll('.card-actions .btn-add')].slice(0, 1).map((a) => a.getAttribute('href')),
     footer_cols: home.querySelectorAll('#siteFoot .foot-col').length,
-    footer_pay: home.querySelectorAll('#siteFoot .foot-pay span').length,
+    wa_fab: !!home.querySelector('#waFab'),
+    brand_title: home.title,
     top_links: [...home.querySelectorAll('.topbar .tb-links a')].map((a) => a.textContent.trim())
   };
 
@@ -145,7 +146,9 @@ async function open(file, query) {
     tabs: [...mk.querySelectorAll('#dashTabs .tab')].map((b) => b.textContent.trim()),
     side: !!mk.querySelector('.dash-side'),
     panes: mk.querySelectorAll('.tabpane').length,
-    wallet: ['payForm', 'pmForm', 'payoutRows', 'commRows', 'wAvailable'].map((id) => !!mk.querySelector('#' + id)),
+    wallet: ['payForm', 'payoutRows', 'commRows', 'wAvailable'].map((id) => !!mk.querySelector('#' + id)),
+    pm_form: !!mk.querySelector('#pmForm'),
+    dash_foot: (mk.querySelector('.dash-foot') || {}).textContent,
     pay_methods: mk.querySelectorAll('#payMethod option').length,
     admin_link: mk.querySelectorAll('a[href="admin.html"]').length,
     overview_kpis: mk.querySelectorAll('#kpis .kpi').length,
@@ -155,6 +158,18 @@ async function open(file, query) {
     voice_label: (mk.querySelector('#aiVoiceToggle') || {}).textContent,
     support_tab: !!mk.querySelector('#supportTab'),
     errors: mk.__consoleErrors || []
+  };
+
+  const sp = await open('store/support.html', '');
+  out.support = {
+    title: (sp.querySelector('.page-title') || {}).textContent,
+    cards: sp.querySelectorAll('.sup-card').length,
+    faq: sp.querySelectorAll('.faq details').length,
+    wa_btn: !!sp.querySelector('#supWa'),
+    mail_btn: !!sp.querySelector('#supMail'),
+    fab: !!sp.querySelector('#waFab'),
+    footer_support_link: !!sp.querySelector('a[href="support.html"]'),
+    errors: sp.__consoleErrors || []
   };
 
   const ad = await open('store/admin.html', '');

@@ -396,3 +396,15 @@ header.site .search .btn-cta{border-radius:11px; padding:.45rem .9rem; font-size
   .wa-fab{padding:.55rem; inset-inline-start:12px; inset-block-end:12px}
   .wa-fab .wa-tx{display:none}
 }
+
+/* ============ صفحة الدعم ============ */
+.support-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.9rem}
+.sup-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:1.1rem;
+  box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:.45rem;
+}
+.sup-ic{font-size:1.5rem; line-height:1}
+.sup-card h3{margin:0; font-family:var(--font-head); font-size:1.02rem}
+.sup-card p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.9; flex:1}
+.sup-card .btn{align-self:flex-start}
+.sup-note{color:var(--muted); font-size:.76rem; font-weight:700}

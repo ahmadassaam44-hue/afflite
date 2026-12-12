@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#5b4bff" />
+<meta name="description" content="الدعم — كلمنا على واتساب أو ابعتلنا رسالة، وردنا سريع." />
+<title>الدعم والمساعدة | لانج-lang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270109a" />
+<link rel="stylesheet" href="assets/store.css?v=20270109a" />  <link rel="manifest" href="manifest.css" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="لانج" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+
+<link rel="stylesheet" href="assets/theme.css?v=20270109a" />
+</head>
+<body data-page="support">
+<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — أسعار واضحة وطلب في دقيقة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html" aria-label="لانج-lang — الرئيسية">
+      <span class="logo-mark">L</span>
+      <span><span class="logo-name">لانج<span>-lang</span></span><br /><span class="logo-sub">متجر منتجات</span></span>
+    </a>
+    <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
+      <input name="q" type="search" placeholder="دوّر على منتج…" aria-label="بحث في المنتجات" />
+      <button class="btn btn-cta" type="submit">بحث</button>
+    </form>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+  <nav class="mainnav" aria-label="أقسام الموقع"><div class="mainnav-in" id="mainNav"></div></nav>
+</header>
+
+<div class="sb-banner" id="sbBanner" hidden></div>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>الدعم</b></div>
+      <div class="page-head-row">
+        <div>
+          <h1 class="page-title">الدعم والمساعدة</h1>
+          <p class="page-sub">عندك سؤال عن منتج أو أوردر أو عمولة؟ إحنا معاك — اختار الطريقة اللي تريحك.</p>
+        </div>
+        <div class="page-actions"><a class="btn btn-soft btn-sm" href="index.html">رجوع للمتجر</a></div>
+      </div>
+    </div>
+
+    <div class="support-grid">
+      <div class="sup-card" id="supWaCard">
+        <span class="sup-ic">💬</span>
+        <h3>دعم واتساب</h3>
+        <p>أسرع طريقة — ابعتلنا رقم الأوردر أو اسم المنتج وهنرد عليك في نفس اليوم.</p>
+        <a class="btn btn-brand" id="supWa" href="#" target="_blank" rel="noopener">ابدأ محادثة واتساب</a>
+        <small class="sup-note" id="supWaNote">هنرد عليك من 10 ص لـ 10 م.</small>
+      </div>
+
+      <div class="sup-card" id="supMailCard">
+        <span class="sup-ic">✉️</span>
+        <h3>إيميل الدعم</h3>
+        <p>لو مشكلتك محتاجة تفاصيل أو صور، ابعتلنا إيميل وهنراجعها ونرد عليك.</p>
+        <a class="btn btn-soft" id="supMail" href="#">راسلنا بالإيميل</a>
+        <small class="sup-note">متوسط الرد خلال 24 ساعة.</small>
+      </div>
+
+      <div class="sup-card">
+        <span class="sup-ic">📦</span>
+        <h3>متابعة الأوردر</h3>
+        <p>تابع حالة طلبك من حسابك، أو اسألنا على واتساب برقم الأوردر.</p>
+        <a class="btn btn-soft" href="marketer.html#orders">طلباتي</a>
+        <small class="sup-note">الحالات: قيد التأكيد → مؤكد → تم الشحن → تم التسليم.</small>
+      </div>
+
+      <div class="sup-card">
+        <span class="sup-ic">💸</span>
+        <h3>عمولات المسوّقين</h3>
+        <p>سحب العمولة، كود التتبع، واللينك القصير — كله من لوحة المسوّق.</p>
+        <a class="btn btn-soft" href="marketer.html">لوحة المسوّق</a>
+        <small class="sup-note">السحب بيتراجع من الأدمن ويتم التحويل بعد الموافقة.</small>
+      </div>
+    </div>
+
+    <div class="dash-box" style="margin-top:1rem">
+      <h3 style="margin:0 0 .6rem; font-family:var(--font-head)">أسئلة شائعة</h3>
+      <div class="faq">
+        <details open><summary>الشحن بيوصل في كام يوم؟</summary><p>من يوم لـ 3 أيام عمل حسب المحافظة، وبيتصلك اتصال للتأكيد قبل الشحن.</p></details>
+        <details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.</p></details>
+        <details><summary>الاستبدال والاسترجاع؟</summary><p>لو وصلك بايظ أو مش مطابق، رجّعه مع المندوب أو كلّمنا على واتساب وهنظبطها في <a href="returns.html">سياسة الاستبدال</a>.</p></details>
+        <details><summary>عمولة المسوّق بتتحسب إزاي؟</summary><p>كاش باك لكل قطعة بيحدده الأدمن لكل منتج، وبتتأكد بعد تسليم الطلب. لو الطلب اتلغي أو اترجع، العمولة بتتشال نهائي.</p></details>
+        <details><summary>إمتى بقبض العمولة؟</summary><p>لما تطلب سحب من لوحة المسوّق ويوافق عليه الأدمن — بتحوّل على المحفظة أو الحساب اللي بتكتبه في طلب السحب.</p></details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+<div id="toast2" class="toast2"></div>
+
+<script src="assets/eg-cities.js?v=20270109a"></script>
+<script src="assets/sb.js?v=20270109a"></script>
+<script src="assets/store.js?v=20270109a"></script>
+</body>
+</html>

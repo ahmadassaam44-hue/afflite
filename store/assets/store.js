@@ -299,6 +299,7 @@
             '<a href="register.html">حساب مسوّق جديد</a>' +
             '<a href="terms.html">شروط العمولة</a></div>' +
           '<div class="foot-col"><h4>المساعدة</h4>' +
+            '<a href="support.html">الدعم والمساعدة</a>' +
             '<a href="#" id="footWa">الدعم على واتساب</a>' +
             '<a href="#" id="footMail">راسلنا بالإيميل</a>' +
             '<a href="returns.html">الاستبدال والاسترجاع</a>' +
@@ -311,17 +312,23 @@
           si = si || {};
           var waNum = String(si.support_wa || '').replace(/\D/g, '');
           var mailAddr = String(si.support_email || '').trim();
-          if ((waNum || mailAddr) && !document.getElementById('waFab')) {
+          if (!document.getElementById('waFab') && document.body.getAttribute('data-page') !== 'support') {
             var fab = document.createElement('a');
             fab.id = 'waFab';
             fab.className = 'wa-fab';
-            fab.target = '_blank';
-            fab.rel = 'noopener';
-            fab.href = waNum
-              ? 'https://wa.me/' + (waNum.charAt(0) === '0' ? '2' + waNum : waNum) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة')
-              : 'mailto:' + mailAddr;
             fab.innerHTML = '<span class="wa-ic">💬</span><span class="wa-tx">الدعم</span>';
-            fab.setAttribute('aria-label', 'الدعم على واتساب');
+            if (waNum) {
+              fab.href = 'https://wa.me/' + (waNum.charAt(0) === '0' ? '2' + waNum : waNum) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة');
+              fab.target = '_blank';
+              fab.rel = 'noopener';
+              fab.setAttribute('aria-label', 'الدعم على واتساب');
+            } else if (mailAddr) {
+              fab.href = 'mailto:' + mailAddr;
+              fab.setAttribute('aria-label', 'راسل الدعم');
+            } else {
+              fab.href = 'support.html';
+              fab.setAttribute('aria-label', 'صفحة الدعم');
+            }
             document.body.appendChild(fab);
           }
         }).catch(function () {});
@@ -1514,6 +1521,32 @@
       : '<option value="">اختار المحافظة الأول</option>';
   }
 
+  /* ---------------- صفحة الدعم ---------------- */
+  function pageSupport() {
+    if (!window.SB.siteInfo) return;
+    window.SB.siteInfo().then(function (si) {
+      si = si || {};
+      var wa = String(si.support_wa || '').replace(/\D/g, '');
+      var mail = String(si.support_email || '').trim();
+      var waBtn = $('#supWa');
+      if (waBtn) {
+        if (wa) {
+          waBtn.href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة');
+        } else {
+          waBtn.removeAttribute('href');
+          waBtn.textContent = 'واتساب هيتفتح لما الأدمن يسجل الرقم';
+          waBtn.classList.add('is-off');
+          if ($('#supWaNote')) $('#supWaNote').textContent = 'الأدمن لسه مبيضفش رقم الدعم — استخدم الإيميل أو لوحة المسوّق.';
+        }
+      }
+      var mBtn = $('#supMail');
+      if (mBtn) {
+        if (mail) mBtn.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('استفسار من موقع لانج-lang');
+        else { mBtn.removeAttribute('href'); mBtn.textContent = 'الإيميل هيتفتح لما الأدمن يسجله'; mBtn.classList.add('is-off'); }
+      }
+    }).catch(function () {});
+  }
+
   function pageRegister() {
     var f = $('#regForm');
     if (!f) return;
@@ -1744,5 +1777,6 @@
     else if (page === 'reset') pageReset();
     else if (page === 'product') pageProduct();
     else if (page === 'register') pageRegister();
+    else if (page === 'support') pageSupport();
   }
 })();
