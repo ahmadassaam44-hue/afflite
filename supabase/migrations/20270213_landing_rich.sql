@@ -46,7 +46,18 @@ end $fn$;
 grant execute on function public.admin_save_site(text, text) to authenticated;
 
 -- (3) حفظ صفحة الهبوط بالحقول الجديدة (معرض/فيديو/مميزات/عروض كمية)
-drop function if exists public.my_landing_save(bigint, bigint, text, text, text, numeric, numeric, text, jsonb, text, numeric, boolean, text);
+-- نشيل أي نسخة قديمة من الدالة (أي عدد باراميترات) عشان ميبقاش فيه overload ملتبس
+do $$
+declare r record;
+begin
+  for r in select p.oid, pg_get_function_identity_arguments(p.oid) a
+             from pg_proc p
+            where p.pronamespace = 'public'::regnamespace
+              and p.proname = 'my_landing_save'
+  loop
+    execute format('drop function if exists public.my_landing_save(%s)', r.a);
+  end loop;
+end $$;
 
 create or replace function public.my_landing_save(
   p_id bigint default null, p_product_id bigint default null, p_title text default null,
