@@ -51,6 +51,13 @@ begin
              'identities', (select count(*) from auth.identities i where i.user_id = u.id))
         from auth.users u where lower(u.email) = 'admin@lang.com' limit 1));
   exception when others then r := r || jsonb_build_object('admin_user_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('auth_diag', (select q from (
+      select jsonb_build_object('users', (select count(*) from auth.users),
+        'identities', (select count(*) from auth.identities),
+        'auth_triggers', (select coalesce(jsonb_agg(distinct t.tgname), '[]'::jsonb) from pg_trigger t
+             join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'auth' and not t.tgisinternal)) as q) z));
+  exception when others then r := r || jsonb_build_object('auth_diag_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;
