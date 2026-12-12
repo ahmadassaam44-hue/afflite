@@ -44,3 +44,5 @@ end $fn$;
 grant execute on function public.admin_save_site(text, text) to authenticated;
 
 select 'ok: site texts' as done;
+
+-- تحديث: تشغيل تلقائي للتحقق من الصفحات (20270122)
