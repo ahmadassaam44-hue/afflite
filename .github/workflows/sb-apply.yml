@@ -210,7 +210,7 @@ jobs:
                   insert into _smoke4 values ('store_views', coalesce((j -> 'store' ->> 'views')::numeric, -1));
                   insert into _smoke4 values ('product_views', coalesce((select (e ->> 'views')::numeric from jsonb_array_elements(j -> 'products') e where (e ->> 'id')::bigint = pid), -1));
                   insert into _smoke4 values ('stats_products', jsonb_array_length(j -> 'products'));
-                  insert into _smoke4 values ('product_in_store', coalesce((select count(*) from public.my_store() -> 'products' e where (e ->> 'id')::bigint = pid), 0));
+                  insert into _smoke4 values ('product_in_store', coalesce((select count(*) from jsonb_array_elements(coalesce(public.my_store() -> 'products', '[]'::jsonb)) e where (e ->> 'id')::bigint = pid), 0));
                   delete from public.marketer_products where ref_code = rc;
                   delete from public.marketer_stores where ref_code = rc;
                   delete from public.marketers where email = 'smoke-view@test.local';
