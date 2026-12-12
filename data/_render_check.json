@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:01:00.052Z",
+ "at": "2026-12-12T01:05:21.299Z",
  "home": {
   "hero": "159",
   "cards": 0,
@@ -12,7 +12,13 @@
    "تسجيل الدخول",
    "سجّل كمسوق"
   ],
-  "leaks": []
+  "leaks": [],
+  "nav": [],
+  "hero_cta": [
+   "سجّل كمسوّق"
+  ],
+  "banned": [],
+  "errors": []
  },
  "login": {
   "mail": true,
@@ -43,14 +49,45 @@
   "btn": true
  },
  "marketer": {
-  "tabs": [
-   "نظرة عامة",
-   "طلباتي",
-   "عمولاتي",
-   "رابط الإحالة",
-   "الإشعارات"
-  ],
+  "tabs": [],
   "side": true,
-  "panes": 5
+  "panes": 0,
+  "wallet": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "pay_methods": 6,
+  "admin_link": 0,
+  "errors": []
+ },
+ "admin": {
+  "tabs": [
+   "🧾 الطلبات",
+   "🛍️ إدارة المنتجات",
+   "💸 سحب العمولات 0",
+   "➕ إضافة منتج",
+   "📦 طلبات المنتجات 0",
+   "🚚 أسعار الشحن",
+   "🤖 الذكاء الاصطناعي",
+   "💬 أسئلة وأجوبة البوت 0"
+  ],
+  "panes": [
+   "ap-orders",
+   "ap-products",
+   "ap-requests",
+   "ap-shipping",
+   "ap-ai",
+   "ap-manage",
+   "ap-payouts",
+   "ap-faq"
+  ],
+  "manage": true,
+  "payouts": true,
+  "cats": true,
+  "pdf": true,
+  "errors": []
  }
 }
