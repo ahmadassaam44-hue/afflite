@@ -529,7 +529,22 @@
         jset('ds_demo_orders', db);
         return { row: row, demo: true };
       }
-      return rest('orders?select=*', { method: 'POST', body: row, headers: { Prefer: 'return=representation' } })
+      /* لو السكيما ناقصة عمود، منخليش الأوردر يضيع: نشيل العمود ونجرّب تاني */
+      var attempt = function (r, left) {
+        return rest('orders?select=*', { method: 'POST', body: r, headers: { Prefer: 'return=representation' } })
+          .catch(function (e) {
+            var msg = String((e && e.message) || e || '');
+            var m = msg.match(/['"]([a-zA-Z_][a-zA-Z0-9_]*)['"]\s+column/i) ||
+                    msg.match(/column\s+['"]?([a-zA-Z_][a-zA-Z0-9_]*)['"]?\s+does not exist/i) ||
+                    msg.match(/Could not find the '([a-zA-Z_][a-zA-Z0-9_]*)' column/i);
+            if (m && left > 0 && Object.prototype.hasOwnProperty.call(r, m[1])) {
+              delete r[m[1]];
+              return attempt(r, left - 1);
+            }
+            throw e;
+          });
+      };
+      return attempt(row, 6)
         .then(function (res) {
           var saved = (res && res[0]) || row;
           // تسجيل الحدث في نظام التحليلات القديم (اختياري — لو فشل مش بيوقف الطلب)
