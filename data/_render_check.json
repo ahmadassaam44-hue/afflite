@@ -1,13 +1,13 @@
 {
- "at": "2026-12-12T01:36:49.927Z",
+ "at": "2026-12-12T02:09:50.726Z",
  "home": {
   "hero": "١٥٩",
   "cards": 92,
   "first": {
-   "name": "Digital wrist blood pressure monitor with a display screen",
-   "price": "٥٠٠ ج",
+   "name": "Sensory squishy toy",
+   "price": "٣٢٥ ج",
    "img": true,
-   "href": "product.html?p=c2hvcG1hcnQjMjE5MzVhNWYtM2UwZi00OWRmLWIxOWMtZmEwZDM5Yjc4OWEw"
+   "href": "product.html?p=c2hvcG1hcnQjMjRkNzA2MWMtODk4NC00YTQ1LWEyZDItNDg2MGJkYWI3Yzk3"
   },
   "empty": null,
   "sections": [
@@ -43,20 +43,21 @@
   "errors": [],
   "wish_buttons": 92,
   "card_order_dialog": [
-   "product.html?p=c2hvcG1hcnQjMjE5MzVhNWYtM2UwZi00OWRmLWIxOWMtZmEwZDM5Yjc4OWEw&order=1"
+   "product.html?p=c2hvcG1hcnQjMjRkNzA2MWMtODk4NC00YTQ1LWEyZDItNDg2MGJkYWI3Yzk3&order=1"
   ],
   "footer_cols": 3,
-  "footer_pay": 4,
+  "wa_fab": true,
+  "brand_title": "لانج-lang | منتجات بأسعار معلنة",
   "top_links": [
    "تسجيل الدخول",
    "سجّل كمسوق"
   ]
  },
  "product": {
-  "title": "Digital wrist blood pressure monitor with a display screen",
-  "price": "٥٠٠ ج",
+  "title": "Sensory squishy toy",
+  "price": "٣٢٥ ج",
   "thumbs": 1,
-  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/78cc2cb394f7514c/0.webp",
+  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/484d2f18fcadc9f3/0.webp",
   "specs": 7,
   "order_href": "",
   "related": 8,
@@ -80,8 +81,8 @@
   "img_host": "hbhuxhphlpgwqynstytw.supabase.co"
  },
  "order": {
-  "name": "Digital wrist blood pressure monitor with a display screen",
-  "price": "٥٠٠ ج تقريبًا",
+  "name": "Sensory squishy toy",
+  "price": "٣٢٥ ج تقريبًا",
   "img": true,
   "readonly": null
  },
@@ -121,9 +122,10 @@
    true,
    true,
    true,
-   true,
    true
   ],
+  "pm_form": false,
+  "dash_foot": "© 2026 لانج-lang",
   "pay_methods": 6,
   "admin_link": 0,
   "overview_kpis": 0,
@@ -140,6 +142,16 @@
   "errors": [
    "Not implemented: navigation (except hash changes)"
   ]
+ },
+ "support": {
+  "title": "الدعم والمساعدة",
+  "cards": 4,
+  "faq": 5,
+  "wa_btn": true,
+  "mail_btn": true,
+  "fab": false,
+  "footer_support_link": true,
+  "errors": []
  },
  "admin": {
   "tabs": [
