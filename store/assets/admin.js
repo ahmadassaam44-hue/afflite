@@ -52,7 +52,7 @@
 
   /* ---------------- التابات ---------------- */
   var PANE_TITLES = {
-    orders: 'الطلبات', products: 'إضافة منتج', manage: 'إدارة المنتجات والشحن',
+    orders: 'الطلبات', products: 'إضافة منتج', manage: 'إدارة المنتجات والشحن', cashback: 'كاش باك العملاء',
     shipping: 'أسعار الشحن', payouts: 'سحب العمولات', requests: 'طلبات المنتجات',
     site: 'بيانات الموقع', faq: 'أسئلة وأجوبة الدعم', ai: 'إعدادات المساعد'
   };
@@ -117,7 +117,12 @@
         '<td>' + esc(o.pname || '—') + '<br><small style="color:#8b92ab">' + esc(fmtDate(o.created_at)) + '</small></td>' +
         '<td>' + esc(o.customer_name || '—') + '<br><small style="color:#8b92ab">' + esc(o.customer_phone || '') + '</small></td>' +
         '<td>' + esc(o.city || '—') + '</td>' +
-        '<td><b>' + money(o.total) + '</b></td>' +
+        '<td><b>' + money(o.total) + '</b>' +
+          (Number(o.cashback_amount) > 0
+            ? '<br><small style="color:#8b92ab">كاش باك ' + money(o.cashback_amount) +
+              (o.cashback_mode === 'customer' ? ' — للعميل' : (o.cashback_mode === 'discount' ? ' — خصم' : ' — للمسوّق')) +
+              (o.cb_pay_info ? ' · ' + esc(o.cb_pay_info) : '') + '</small>'
+            : '') + '</td>' +
         '<td><span class="tag ' + cls(st) + '">' + esc(st) + '</span></td>' +
         '<td>' +
           '<select class="adm-row-sel" data-sel="' + esc(o.id) + '">' +
@@ -679,6 +684,33 @@
     });
   });
 
+  /* ---------------- كاش باك العملاء ---------------- */
+  function loadCustCashback() {
+    var box = $('#admCbList');
+    if (!box) return;
+    box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
+    SB.adminCustomerCashback('').then(function (rows) {
+      rows = rows || [];
+      box.innerHTML = rows.length ? rows.map(function (r) {
+        var st = r.status === 'available' ? 'متاح' : (r.status === 'paid' ? 'مدفوع' :
+          (r.status === 'applied' ? 'اتخصم من الأوردر' : 'منتظر'));
+        var cls = (r.status === 'available' || r.status === 'paid') ? 'delivered' :
+          (r.status === 'applied' ? 'pending' : 'pending');
+        return '<div class="req-item" style="margin-bottom:.5rem">' +
+          '<div class="req-top"><b>' + money(r.amount) + ' — ' + esc(r.customer_name || 'عميل') + '</b>' +
+            '<span class="tag ' + cls + '">' + st + '</span></div>' +
+          '<p class="req-note">' + (r.phone ? '<span dir="ltr">' + esc(r.phone) + '</span>' : '—') +
+            (r.pay_info ? ' · يستلم على: <span dir="ltr">' + esc(r.pay_info) + '</span>' : '') +
+            (r.order_no ? ' · طلب DS-' + esc(r.order_no) : '') +
+            (r.marketer_ref ? ' · كود ' + esc(r.marketer_ref) : '') + '</p>' +
+          '<small class="req-date">' + (r.due_at ? ('بيتاح: ' + fmtDate(r.due_at)) : fmtDate(r.created_at)) + '</small>' +
+          '</div>';
+      }).join('') : '<div class="dash-empty">مفيش كاش باك عملاء لحد الآن.</div>';
+    }).catch(function (e) {
+      box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل كاش باك العملاء') + '</div>';
+    });
+  }
+
   /* ---------------- أسئلة وأجوبة البوت (المساعد الذكي) ---------------- */
   var FAQ = [];
   function paintFaq() {
@@ -772,6 +804,7 @@
   loadSite();
   loadManage();
   loadPayouts();
+  loadCustCashback();
   loadCatTable();
   loadRequests();
   loadShipping();

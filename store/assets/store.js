@@ -843,6 +843,21 @@
     if (!modal) return;
     var curName = p.name, curPrice = sell, curImg = p.image_url || ((p.images && p.images[0]) || '');
     var isBundle = false;
+    var cbUnit = Math.max(0, Number(p.cashback) || 0);
+    if ($('#coCbBox')) {
+      $('#coCbBox').hidden = !(cbUnit > 0);
+      if ($('#coCbVal')) $('#coCbVal').textContent = window.SB.money(cbUnit);
+    }
+    var cashMode = function () {
+      var r = document.querySelector('input[name="coCashMode"]:checked');
+      return (r && r.value) || 'discount';
+    };
+    var payBox = function () {
+      var b = $('#coPayBox');
+      if (!b) return;
+      b.style.display = cashMode() === 'customer' ? '' : 'none';
+      if (cashMode() !== 'customer' && $('#coPayInfo')) $('#coPayInfo').value = '';
+    };
     var SHIP = {};
     var shipOf = function (g) { return Number(SHIP[g]) || 0; };
     if (window.SB.shippingRates) {
@@ -864,6 +879,9 @@
       paint();
     };
     if ($('#coQty')) $('#coQty').oninput = paint;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="coCashMode"]'), function (r) {
+      r.onchange = function () { payBox(); paint(); };
+    });
 
     var u = window.SB.user();
     var meta = (u && u.user_metadata) || {};
@@ -882,16 +900,22 @@
       var qty = Math.max(1, Number(($('#coQty') || {}).value) || 1);
       var line = window.SB.qtyLine(curPrice, qty);
       var ship = shipOf((($('#coGov') || {}).value) || '');
-      var total = line.total + ship;
+      var mode = cashMode();
+      var cbTotal = isBundle ? 0 : cbUnit * qty;
+      var disc = mode === 'discount' ? cbTotal : 0;
+      var total = Math.max(0, line.total + ship - disc);
       box.innerHTML = 'سعر القطعة: <b>' + window.SB.money(curPrice) + '</b> × ' + qty +
         (line.save ? ' · خصم 7% على القطعة التانية: <b>-' + window.SB.money(line.save) + '</b>' : '') +
         '<br>الشحن: <b>' + (ship ? window.SB.money(ship) : 'بيتحدد بالمحافظة') + '</b>' +
+        (disc ? '<br>خصم كاش باك المنتج: <b>-' + window.SB.money(disc) + '</b>' : '') +
         '<br>الإجمالي: <b>' + window.SB.money(total) + '</b>';
+      box.setAttribute('data-total', String(total));
     }
 
     var open = function () {
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      payBox();
       paint();
       if ($('#coName') && !$('#coName').value) $('#coName').focus();
       else if ($('#coPhone') && !$('#coPhone').value) $('#coPhone').focus();
@@ -939,14 +963,24 @@
       if (!gov) return fail('اختار المحافظة');
       if (!city) return fail('اختار المدينة / المنطقة');
       if (!isBundle && qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
+      var payInfo = ($('#coPayInfo') ? ($('#coPayInfo').value || '').trim() : '');
+      if (cbUnit > 0 && cashMode() === 'customer' && !isBundle && payInfo.length < 4) {
+        return fail('اكتب رقم المحفظة أو انستا باي اللي تستلم عليه الكاش باك');
+      }
       var line = window.SB.qtyLine(curPrice, qty);
       var ship = shipOf(gov);
+      var mode = cashMode();
+      var cbTotal = isBundle ? 0 : cbUnit * qty;
+      var disc = mode === 'discount' ? cbTotal : 0;
+      var grand = Math.max(0, line.total + ship - disc);
       if (btn) { btn.disabled = true; btn.textContent = 'بنأكد الطلب…'; }
       window.SB.createOrder({
         key: p.key, name: curName, qty: qty, price: curPrice, shipping: ship,
-        total: line.total + ship, customer_name: nm.trim(), phone: ph,
+        total: grand, customer_name: nm.trim(), phone: ph,
         gov: gov, city: gov + ' — ' + city, address: addr, note: note,
         image_url: p.image_url || '', markup: 0, commission: 0,
+        cashback_amount: cbTotal, cashback_mode: cbTotal > 0 ? mode : 'self',
+        cb_pay_info: (mode === 'customer' ? payInfo : null),
         ref: refCode() || null
       }).then(function (o) {
         modal.hidden = true; document.body.style.overflow = '';
@@ -955,7 +989,12 @@
           box.insertAdjacentHTML('afterbegin',
             '<div class="ok-box">تم إرسال طلبك ✅ رقم الطلب: <b>#' +
             esc((o && (o.order_no || o.id)) || '') + '</b><br>هنتواصل معاك على ' +
-            esc(ph) + ' لتأكيد الطلب قبل الشحن.</div>');
+            esc(ph) + ' لتأكيد الطلب قبل الشحن.' +
+            (cbTotal > 0
+              ? (mode === 'discount'
+                  ? '<br>كاش باك المنتج اتخصم من قيمة الأوردر ✅'
+                  : '<br>كاش باك المنتج <b>' + window.SB.money(cbTotal) + '</b> بيتاح في محفظتك بعد 14 يوم من التسليم.')
+              : '') + '</div>');
           box.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         if (window.SB.notify) { try { window.SB.notify('اتسجل طلبك ✅'); } catch (x) {} }
@@ -1739,7 +1778,7 @@
       { k: ['شحن', 'توصيل', 'بيوصل', 'كام يوم'], a: 'الشحن لكل محافظات مصر، وبيوصل من يوم لـ 3 أيام عمل حسب المحافظة. بنكلم العميل للتأكيد قبل الشحن.' },
       { k: ['دفع', 'فلوس', 'استلام'], a: 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك في إيدك.' },
       { k: ['استرجاع', 'استبدال', 'مرتجع', 'بايظ'], a: 'لو وصلك بايظ أو مش مطابق، رجّعه مع المندوب أو كلّمنا وهنستبدله. التفاصيل في صفحة الاستبدال.' },
-      { k: ['عمولة', 'مسوق', 'مسوّق'], a: 'عمولة المسوّق = عمولة المنتج لكل قطعة (بيحددها الأدمن) + أي إضافة بيحطها المسوّق، وبتتأكد بعد التسليم وفترة الاستبدال. والكاش باك والبونص اليومي والشهري حاجات زيادة منفصلة. التفاصيل في لوحة المسوّق.' },
+      { k: ['عمولة', 'مسوق', 'مسوّق'], a: 'الإدارة بتحط عمولة استرشادية لكل قطعة، والمسوّق بيغيّرها قبل حفظ الطلب (يزوّد أو يقلّل). عمولته بتتأكد فور تسليم الأوردر، والكاش باك بيتاح بعد 14 يوم من التسليم. والبونص اليومي والشهري حاجات زيادة منفصلة.' },
       { k: ['سحب', 'قبض', 'تحويل'], a: 'السحب من لوحة المسوّق: اكتب المبلغ والوسيلة (فودافون/أورنج/وي/اتصالات كاش، انستا باي، تحويل بنكي)، والأدمن بيراجع ويحوّل.' }
     ];
     for (var i = 0; i < rules.length; i++) {

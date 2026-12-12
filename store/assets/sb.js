@@ -332,7 +332,8 @@
           p.material = raw.material || '';
           p.warranty = raw.warranty || '';
           p.bundle_uids = raw.bundle_uids || [];
-          p.cashback = (raw.cashback_num == null ? (Number(raw.commission_num) || 0) : Number(raw.cashback_num) || 0);
+          /* الكاش باك الحقيقي = كاش باك القطعة الإضافي (منفصل عن العمولة) */
+          p.cashback = (raw.cashback_extra_num == null ? 0 : Number(raw.cashback_extra_num) || 0);
           p.active = raw.is_active !== false;
           return p;
         });
@@ -500,8 +501,10 @@
       market_price: o.market_price != null ? o.market_price : null,
       markup: o.markup || 0,
       commission: o.commission || 0,
+      comm_unit: o.comm_unit == null || o.comm_unit === '' ? null : (Number(o.comm_unit) || 0),
       cashback_mode: o.cashback_mode || 'self',
       cashback_amount: Number(o.cashback_amount) || 0,
+      cb_pay_info: o.cb_pay_info ? String(o.cb_pay_info).trim() : null,
       order_group: o.order_group || null,
       items: Array.isArray(o.items) ? o.items : [],
       marketer_ref: o.ref || refCode() || null,
@@ -546,6 +549,8 @@
       order_group: o.order_group || '',
       cashback_mode: o.cashback_mode || 'self',
       cashback_amount: o.cashback_amount || 0,
+      cb_pay_info: o.cb_pay_info || '',
+      comm_unit: o.comm_unit == null ? null : (Number(o.comm_unit) || 0),
       pname: o.pname || '',
       qty: o.qty || 1,
       unit_price: o.unit_price || 0,
@@ -1012,6 +1017,7 @@
 
   /* ---------------- الأوردرات (أدمن) ---------------- */
   function adminOrders() { return rpc('admin_orders', {}).then(function (v) { return v || []; }); }
+  function adminCustomerCashback(q) { return rpc('admin_customer_cashback', { p_query: q == null ? null : String(q) }).then(function (v) { return v || []; }); }
   function setOrderStatus(id, status, reason) {
     return rpc('admin_set_order_status', { p_id: id, p_status: status, p_reason: reason || null });
   }
@@ -1084,6 +1090,7 @@
     myWallet: myWallet,
     myCustomers: myCustomers, customerSave: customerSave,
     orderDetail: orderDetail, orderMsgSend: orderMsgSend, adminUnreadMsgs: adminUnreadMsgs,
+    adminCustomerCashback: adminCustomerCashback,
     myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,

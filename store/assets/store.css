@@ -458,3 +458,41 @@ header.site .search .btn-cta{border-radius:11px; padding:.45rem .9rem; font-size
 .pd-cash{background:#eafaf1; border:1px solid #bff0d4; color:#0f7a4a; border-radius:12px;
   padding:.45rem .6rem; font-weight:800; font-size:.85rem; margin:.35rem 0}
 .pd-cash b{color:#128a54}
+
+/* ============================================================================
+   كاش باك العميل في ديالوج الطلب + ضبط مسافات النصوص (منع التلاصق)
+   ========================================================================== */
+.of-cash{
+  margin:.7rem 0 .2rem; padding:.65rem .75rem; border-radius:12px;
+  background:#f3fbf5; border:1px solid #cdebd7;
+}
+.of-cash[hidden]{display:none}
+.of-cash > b{display:block; font-size:.9rem; font-weight:900; color:#15803d}
+.of-cash > small{display:block; margin:.15rem 0 .45rem; color:#4b5563; font-weight:700; font-size:.76rem; line-height:1.8}
+.co-cash-opt{
+  display:flex; align-items:flex-start; gap:.45rem; padding:.22rem 0;
+  font-size:.85rem; font-weight:800; color:#3b4160; line-height:1.7; cursor:pointer;
+}
+.co-cash-opt input{width:18px; height:18px; margin:.15rem 0 0; accent-color:var(--shop, #5b4bff); flex:0 0 auto}
+
+/* مسافات موحّدة للنصوص الصغيرة جنب الكلام — عشان متبقاش لازقة في بعضها */
+small{line-height:1.8}
+.hint, .page-sub, .of-hint{line-height:1.9}
+b + small, span + small, small + b{margin-inline-start:.25rem}
+.shop-card .shop-body small{display:block; line-height:1.8; color:#6b7280}
+.shop-price b + s{margin-inline-start:.4rem}
+.pv-list li{line-height:1.9; margin-bottom:.25rem}
+
+/* ============================================================================
+   ضبط عام للنصوص: مسافاة أريح بين السطور وبين الفقرات (مفيش كلام لازق في بعضه)
+   ========================================================================== */
+body{line-height:1.85}
+main p, main li, .panel p, .panel li, .dash-box p, .dash-box li{line-height:1.95}
+h1,h2,h3,h4{line-height:1.45}
+.page-sub, .page-title + p, .hint{line-height:1.95}
+details > p{margin:.55rem 0 .3rem; line-height:1.95}
+details > summary{padding:.35rem 0; line-height:1.7; cursor:pointer}
+.faq p, .faq li{line-height:1.95}
+.guide-notes span, .guide-steps span{line-height:1.95 !important}
+.of-sum .of-sum-row, .sum-row{row-gap:.15rem}
+footer .site-foot p, .site-foot li{line-height:1.95}

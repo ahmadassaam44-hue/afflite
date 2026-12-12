@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116a" />
-<link rel="stylesheet" href="assets/store.css?v=20270116a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270116a" />
+<link rel="stylesheet" href="assets/style.css?v=20270116b" />
+<link rel="stylesheet" href="assets/store.css?v=20270116b" />
+<link rel="stylesheet" href="assets/dash.css?v=20270116b" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270116a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116b" />
 <style>
 .ov-wrap{max-width:900px; margin:1.2rem auto 3rem; padding:0 1rem}
 .ov-card{background:#fff; border:1px solid #eef0fa; border-radius:18px; padding:1rem; margin-bottom:1rem; box-shadow:0 10px 28px rgba(15,20,45,.05)}
@@ -57,8 +57,8 @@
 </div>
 
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270116a"></script>
-<script src="assets/sb.js?v=20270116a"></script>
+<script src="assets/eg-cities.js?v=20270116b"></script>
+<script src="assets/sb.js?v=20270116b"></script>
 <script>
 (function () {
   'use strict';
@@ -100,10 +100,17 @@
     rows.push(['سعر المنتجات', money(o.unit_price ? Number(o.unit_price) * (Number(o.qty) || 1) : o.total)]);
     rows.push(['الشحن', money(o.ship_fee || 0)]);
     rows.push(['الإجمالي', money(o.total || 0)]);
-    rows.push(['عمولتك', money(o.commission || 0)]);
-    rows.push(['إضافتك', money(o.markup || 0)]);
-    var cbMode = o.cashback_mode === 'customer' ? ' (للعميل)' : (o.cashback_mode === 'discount' ? ' (خصم)' : ' (لك)');
+    rows.push(['عمولتك', money(o.commission || 0) + ' (بتتأكد بعد التسليم)']);
+    if (Number(o.comm_unit) > 0) rows.push(['عمولة القطعة', money(o.comm_unit)]);
+    if (Number(o.markup) > 0) rows.push(['زيادة على سعر العميل', money(o.markup)]);
+    var cbMode = o.cashback_mode === 'customer' ? ' (للعميل)' : (o.cashback_mode === 'discount' ? ' (خصم على الأوردر)' : ' (لك في المحفظة)');
     rows.push(['الكاش باك', money(o.cashback_amount || 0) + cbMode]);
+    if (Number(o.cashback_amount) > 0 && o.cashback_mode !== 'discount') {
+      rows.push(['ميعاد الكاش باك', 'بيتاح بعد 14 يوم من التسليم']);
+    }
+    if (o.cashback_mode === 'customer' && o.cb_pay_info) {
+      rows.push(['رقم استلام الكاش باك', o.cb_pay_info]);
+    }
     if (o.status_reason) rows.push(['سبب الحالة', o.status_reason]);
     rows.push(['آخر تحديث', fmt(o.updated_at || o.status_changed_at || o.created_at)]);
 

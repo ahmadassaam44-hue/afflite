@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116a" />
-<link rel="stylesheet" href="assets/store.css?v=20270116a" />
+<link rel="stylesheet" href="assets/style.css?v=20270116b" />
+<link rel="stylesheet" href="assets/store.css?v=20270116b" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270116a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116b" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -43,7 +43,7 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 .pv-main{width:100%; max-height:280px; object-fit:cover; border-radius:14px; background:#f3f4fb}
 .pv-list li{list-style:none; padding:.3rem 0; font-size:.86rem; color:#20263f}
 .pv-list li::before{content:'✓'; color:var(--shop); font-weight:900; margin-inline-end:.4rem}
-.sum-row{display:flex; justify-content:space-between; font-size:.85rem; padding:.25rem 0; color:#6b7280}
+.sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 .shop-badge{position:absolute; inset-inline-start:.5rem; inset-inline-end:auto; top:.5rem}
 .shop-card{position:relative}
@@ -122,8 +122,8 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270116a"></script>
-<script src="assets/sb.js?v=20270116a"></script>
+<script src="assets/eg-cities.js?v=20270116b"></script>
+<script src="assets/sb.js?v=20270116b"></script>
 <script>
 (function () {
   'use strict';
@@ -161,13 +161,15 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
     var ps = (STORE.products || []);
     $('#shopGrid').innerHTML = ps.length ? ps.map(function (p) {
       var landing = p.landing ? ('l.html?c=' + encodeURIComponent(p.landing)) : '';
+      var desc = String(p.description || '').replace(/\s+/g, ' ').trim();
+      if (desc.length > 70) desc = desc.slice(0, 70).replace(/\s+\S*$/, '') + '…';
       return '<article class="shop-card" data-pid="' + esc(p.id) + '">' +
         '<a data-pv="' + esc(p.id) + '" style="display:block; cursor:pointer">' +
           (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" />' : '<div class="shop-noimg">L</div>') +
         '</a>' +
         '<div class="shop-body"><b data-pv="' + esc(p.id) + '" style="cursor:pointer">' + esc(p.name) + '</b>' +
         '<div class="shop-price"><b>' + money(p.price) + '</b>' + (p.old_price ? '<s>' + money(p.old_price) + '</s>' : '') + '</div>' +
-        (p.description ? '<small>' + esc(String(p.description).slice(0, 70)) + '</small>' : '') +
+        (desc ? '<small>' + esc(desc) + '</small>' : '') +
         '<div class="shop-acts">' +
           '<button type="button" class="btn btn-brand btn-sm" data-order="' + esc(p.id) + '">اطلب</button>' +
           (landing ? '<a class="btn btn-soft btn-sm" href="' + esc(landing) + '">صفحة العرض</a>' : '') +

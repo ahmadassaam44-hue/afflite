@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116a" />
-<link rel="stylesheet" href="assets/store.css?v=20270116a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270116b" />
+<link rel="stylesheet" href="assets/store.css?v=20270116b" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270116a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270116a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116b" />
+<link rel="stylesheet" href="assets/dash.css?v=20270116b" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -43,6 +43,7 @@
 
       <p class="ds-sec">المسوّقون</p>
       <button type="button" class="adm-tab" data-t="payouts"><span class="ic">💸</span><span>سحب العمولات</span><em class="pill-n" id="payCount">0</em></button>
+      <button type="button" class="adm-tab" data-t="cashback"><span class="ic">💚</span><span>كاش باك العملاء</span></button>
       <button type="button" class="adm-tab" data-t="requests"><span class="ic">📦</span><span>طلبات المنتجات</span><em class="pill-n" id="reqCount">0</em></button>
 
       <p class="ds-sec">الإعدادات</p>
@@ -220,10 +221,10 @@
           <h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">إدارة المنتجات</h3>
           <div class="db-actions"><input type="search" id="mgSearch" placeholder="ابحث باسم المنتج أو القسم" /></div>
         </div>
-        <p class="hint" style="margin:0 0 .6rem">تقدر تعدّل الاسم والسعر والمخزون وعمولة المسوّق لكل قطعة وكاش باك القطعة والقسم، وتخفي/تظهر المنتج. التعديل بيتحفظ فورًا.</p>
+        <p class="hint" style="margin:0 0 .6rem">تقدر تعدّل الاسم والسعر والمخزون وعمولة القطعة الاسترشادية وكاش باك القطعة والقسم، وتخفي/تظهر المنتج. العمولة الاسترشادية هي الرقم اللي بيظهر للمسوّق أول ما يفتح الطلب — ويقدر يزوّد عليه أو يقلّل منه براحته قبل الحفظ. التعديل بيتحفظ فورًا.</p>
         <div class="table-wrap">
           <table class="dash-table" id="mgTable">
-            <thead><tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>عمولة/قطعة</th><th>كاش باك/قطعة</th><th>القسم</th><th>ظاهر</th><th></th></tr></thead>
+            <thead><tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>عمولة استرشادية/قطعة</th><th>كاش باك/قطعة</th><th>القسم</th><th>ظاهر</th><th></th></tr></thead>
             <tbody><tr><td colspan="8" class="dash-empty">بنحمّل…</td></tr></tbody>
           </table>
         </div>
@@ -235,6 +236,14 @@
       <div class="panel">
         <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">طلبات سحب العمولة</h3></div>
         <div id="admPayList"><div class="dash-empty">بنحمّل…</div></div>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-cashback" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">كاش باك العملاء</h3><span class="hint" style="margin:0">بيتاح بعد 14 يوم من التسليم</span></div>
+        <p class="hint" style="margin:.2rem 0 .6rem">الكاش باك اللي العميل اختاره في محفظته، أو اللي المسوّق كتب له رقم محفظته/انستا باي عشان يستلم عليه. الخصم على الأوردر بيظهر بحالة «اتخصم من الأوردر».</p>
+        <div id="admCbList"><div class="dash-empty">بنحمّل…</div></div>
       </div>
     </section>
 
@@ -277,9 +286,9 @@
 </p>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270116a"></script>
-<script src="assets/sb.js?v=20270116a"></script>
-<script src="assets/store.js?v=20270116a"></script>
-<script src="assets/admin.js?v=20270116a"></script>
+<script src="assets/eg-cities.js?v=20270116b"></script>
+<script src="assets/sb.js?v=20270116b"></script>
+<script src="assets/store.js?v=20270116b"></script>
+<script src="assets/admin.js?v=20270116b"></script>
 </body>
 </html>

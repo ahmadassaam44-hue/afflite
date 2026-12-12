@@ -675,3 +675,28 @@ body.adm-body a{text-decoration:none}
 .mp-acts .btn{padding-inline:.5rem}
 .dash-table td.ok{color:#128a54; font-weight:900}
 .dash-table td.bad{color:#c0244a; font-weight:900}
+
+/* ============================================================================
+   ضبط نصوص الأوردر والمودالات: مسافات واضحة ومنع تلاصق الكلام
+   ========================================================================== */
+.of-grid label{line-height:1.65}
+.of-grid label[hidden], .ds-sheet label[hidden]{display:none !important}
+.of-grid label small{
+  display:block; margin-top:.18rem; line-height:1.75;
+  color:#8b92ab; font-weight:700; font-size:.7rem;
+}
+.of-hint{line-height:1.85}
+.of-sum-row{gap:.6rem; flex-wrap:wrap; line-height:1.75}
+.of-sum-row > span{min-width:0}
+.of-sum-row small{color:#8b92ab; font-weight:700; font-size:.72rem; margin-inline-start:.2rem}
+.of-prod small{line-height:1.75; font-weight:700}
+.of-items .of-item span{line-height:1.7}
+.ds-sheet label small{display:block; line-height:1.75; font-weight:700; color:#8b92ab; font-size:.72rem}
+
+/* ضبط عام لنصوص اللوحة — سطور أريح ومنع التلاصق */
+.dash-body{line-height:1.85}
+.pane p, .pane li, .pane label, .dash-box p, .dash-box li{line-height:1.95}
+.pane h3, .pane h4{line-height:1.5}
+.hint{line-height:1.9}
+details > summary{line-height:1.8; padding:.3rem 0}
+details > p{line-height:1.95; margin:.5rem 0 .25rem}
