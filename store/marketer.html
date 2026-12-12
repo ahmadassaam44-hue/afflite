@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116c" />
-<link rel="stylesheet" href="assets/store.css?v=20270116c" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270116d" />
+<link rel="stylesheet" href="assets/store.css?v=20270116d" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270116c" />
-<link rel="stylesheet" href="assets/dash.css?v=20270116c" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116d" />
+<link rel="stylesheet" href="assets/dash.css?v=20270116d" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -371,6 +371,41 @@
           </form>
         </div>
 
+        <div class="dash-box" id="stMediaBox">
+          <div class="db-head">
+            <h3>صور المتجر والبانر</h3>
+            <span class="hint" style="margin:0">3 عناصر في البانر — منتجات من متجرك أو صور</span>
+          </div>
+          <p class="hint" style="margin:0 0 .6rem">البانر أول حاجة العميل بيشوفها في متجرك. حطّ فيه <b>منتج من منتجاتك</b> أو <b>لينك صورة</b> (إعلان، عرض، صورة المتجر).</p>
+          <div class="of-grid">
+            <label class="full">صور المتجر (لينك صورة في كل سطر — بتظهر تحت البانر)
+              <textarea id="stImgs" rows="2" dir="ltr" placeholder="https://example.com/store-1.jpg"></textarea>
+            </label>
+          </div>
+          <div class="st-banner-grid">
+            <div class="st-banner-slot">
+              <b>1</b>
+              <select id="stBn1"></select>
+              <input id="stBnImg1" type="text" dir="ltr" placeholder="أو لينك صورة" />
+            </div>
+            <div class="st-banner-slot">
+              <b>2</b>
+              <select id="stBn2"></select>
+              <input id="stBnImg2" type="text" dir="ltr" placeholder="أو لينك صورة" />
+            </div>
+            <div class="st-banner-slot">
+              <b>3</b>
+              <select id="stBn3"></select>
+              <input id="stBnImg3" type="text" dir="ltr" placeholder="أو لينك صورة" />
+            </div>
+          </div>
+          <div class="of-actions">
+            <button type="button" class="btn btn-brand btn-sm" id="stMediaSave">حفظ الصور والبانر</button>
+            <a class="btn btn-soft btn-sm" id="stMediaOpen" target="_blank" rel="noopener" href="#">معاينة المتجر</a>
+            <span class="hint" id="stMediaState" style="margin:0"></span>
+          </div>
+        </div>
+
         <div class="dash-box">
           <div class="db-head">
             <h3>منتجاتي</h3>
@@ -621,8 +656,8 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270116c"></script>
-<script src="assets/sb.js?v=20270116c"></script>
-<script src="assets/dash.js?v=20270116c"></script>
+<script src="assets/eg-cities.js?v=20270116d"></script>
+<script src="assets/sb.js?v=20270116d"></script>
+<script src="assets/dash.js?v=20270116d"></script>
 </body>
 </html>

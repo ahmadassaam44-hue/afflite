@@ -21,6 +21,7 @@ on:
       - 'supabase/migrations/20261227_commission_flow.sql'
       - 'supabase/migrations/20261228_store_views_customers.sql'
       - 'supabase/migrations/20261229_ai_always.sql'
+      - 'supabase/migrations/20261230_store_banner_categories.sql'
 
 permissions:
   contents: write
@@ -86,6 +87,7 @@ jobs:
               q(open('supabase/migrations/20261227_commission_flow.sql', encoding='utf-8').read(), 'commission_flow_20261227')
               q(open('supabase/migrations/20261228_store_views_customers.sql', encoding='utf-8').read(), 'store_views_customers_20261228')
               q(open('supabase/migrations/20261229_ai_always.sql', encoding='utf-8').read(), 'ai_always_20261229')
+              q(open('supabase/migrations/20261230_store_banner_categories.sql', encoding='utf-8').read(), 'store_banner_20261230')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -217,6 +219,26 @@ jobs:
                 end $t$;
                 select jsonb_object_agg(k, v) as v from _smoke4;
               """, 't_store_views')
+              out['t_store_media'] = q("""
+                create temp table if not exists _smoke5(k text, v numeric);
+                delete from _smoke5;
+                do $t$
+                declare rc text; v jsonb; pubs jsonb;
+                begin
+                  perform set_config('request.jwt.claims', '{\"email\":\"smoke-media@test.local\"}', false);
+                  select public.my_ensure_marketer() ->> 'ref_code' into rc;
+                  v := public.my_store_media('["https://x/a.jpg","https://x/b.jpg"]'::jsonb,
+                        '[{"kind":"image","url":"https://x/banner.jpg"}]'::jsonb);
+                  insert into _smoke5 values ('images', jsonb_array_length(v -> 'store' -> 'images'));
+                  insert into _smoke5 values ('banner', jsonb_array_length(v -> 'store' -> 'banner'));
+                  pubs := public.shop_public(rc);
+                  insert into _smoke5 values ('pub_images', jsonb_array_length(pubs -> 'images'));
+                  insert into _smoke5 values ('pub_banner', jsonb_array_length(pubs -> 'banner'));
+                  delete from public.marketer_stores where ref_code = rc;
+                  delete from public.marketers where email = 'smoke-media@test.local';
+                end $t$;
+                select jsonb_object_agg(k, v) as v from _smoke5;
+              """, 't_store_media')
               out['t_admin_customers'] = q(claims + " select jsonb_array_length(public.admin_customers(null)) as n;", 't_admin_customers') if out.get('admin_email') else None
               out['t_prod_sig'] = q("select proname, pronargs from pg_proc where proname = 'my_product_save';", 't_prod_sig')
               out['t_ai_ready'] = q("select jsonb_array_length(public.ai_models_chain()) as models, (public.ai_ready() ->> 'has_key') as has_key;", 't_ai_ready')

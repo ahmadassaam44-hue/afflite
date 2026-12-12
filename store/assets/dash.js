@@ -1797,8 +1797,30 @@
     var link = s.ref_code ? (baseUrl() + 'shop.html?r=' + encodeURIComponent(s.ref_code)) : '';
     if ($('#stLink')) $('#stLink').value = link;
     if ($('#stOpen')) $('#stOpen').href = link || '#';
+    if ($('#stMediaOpen')) $('#stMediaOpen').href = link || '#';
+    if ($('#stImgs')) $('#stImgs').value = (Array.isArray(s.images) ? s.images : []).filter(Boolean).join('\n');
+    var bn = Array.isArray(s.banner) ? s.banner : [];
+    for (var i = 1; i <= 3; i++) {
+      var item = bn[i - 1] || {};
+      var sel = $('#stBn' + i), img = $('#stBnImg' + i);
+      if (sel) sel.value = item.kind === 'product' && item.id != null ? ('p:' + item.id) : '';
+      if (img) img.value = item.kind === 'image' ? String(item.url || '') : '';
+    }
+  }
+  function paintBannerPicks() {
+    var opts = '<option value="">— فاضي —</option>' + (STORE.products || []).map(function (p) {
+      return '<option value="p:' + esc(p.id) + '">منتج: ' + esc(p.name) + '</option>';
+    }).join('');
+    for (var i = 1; i <= 3; i++) {
+      var sel = $('#stBn' + i);
+      if (!sel) continue;
+      var cur = sel.value;
+      sel.innerHTML = opts;
+      sel.value = cur;
+    }
   }
   function paintProducts() {
+    paintBannerPicks();
     var box = $('#mpList');
     var dl = $('#lpProd');
     var ps = (STORE.products || []);
@@ -1898,6 +1920,29 @@
     if ($('#mpDialogTitle')) $('#mpDialogTitle').textContent = 'منتج جديد';
   }
   $('#mpCancel') && ($('#mpCancel').onclick = resetProductForm);
+
+  $('#stMediaSave') && ($('#stMediaSave').onclick = function () {
+    var btn = $('#stMediaSave'), st = $('#stMediaState');
+    var imgs = (($('#stImgs') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12);
+    var banner = [];
+    for (var i = 1; i <= 3; i++) {
+      var v = (($('#stBn' + i) || {}).value || '').trim();
+      var u = (($('#stBnImg' + i) || {}).value || '').trim();
+      if (v.indexOf('p:') === 0) banner.push({ kind: 'product', id: Number(v.slice(2)) });
+      else if (u) banner.push({ kind: 'image', url: u });
+    }
+    if (!banner.length && !imgs.length) { if (st) st.textContent = 'ضيف منتج للبانر أو لينك صورة الأول'; return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    if (st) st.textContent = '';
+    SB.storeMedia(imgs, banner).then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ الصور والبانر'; }
+      applyStore(res);
+      toast('صور المتجر والبانر اتحفظوا ✅');
+    }).catch(function (x) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ الصور والبانر'; }
+      if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    });
+  });
 
   /* كتالوج لانج: المسوّق بيختار منتجاته من عندنا بس */
   var CATPRODS = [];

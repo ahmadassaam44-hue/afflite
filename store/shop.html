@@ -9,35 +9,76 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116c" />
-<link rel="stylesheet" href="assets/store.css?v=20270116c" />
+<link rel="stylesheet" href="assets/style.css?v=20270116d" />
+<link rel="stylesheet" href="assets/store.css?v=20270116d" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270116c" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116d" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
 body.theme-rose{ --shop:#e11d6b; --shop2:#f472b6; }
 body.theme-amber{ --shop:#b45309; --shop2:#f59e0b; }
 body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
-.shop-hero{background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; border-radius:20px; padding:1.5rem 1.2rem; margin:1rem 0}
-.shop-hero h1{margin:0 0 .35rem; font-family:var(--font-head); font-size:1.6rem}
-.shop-hero p{margin:0; opacity:.92; font-size:.92rem}
-.shop-hero .shop-cta{display:flex; gap:.5rem; margin-top:.9rem; flex-wrap:wrap}
-.shop-hero .shop-cta a{background:#fff; color:#20263f; border-radius:12px; padding:.5rem .9rem; font-weight:900; font-size:.85rem}
-.shop-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.9rem; margin:1rem 0 2.5rem}
-.shop-card{background:#fff; border:1px solid #eef0fa; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 10px 26px rgba(15,20,45,.05)}
+body{ background:#f6f7fc; }
+.shop-wrap{max-width:1120px; margin:0 auto; padding:.8rem 1rem 2.5rem}
+.shop-top{display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; justify-content:space-between; margin-bottom:.7rem}
+.shop-brand{display:flex; align-items:center; gap:.55rem; font-family:var(--font-head); font-weight:900; font-size:1.05rem; color:#20263f; text-decoration:none}
+.shop-logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; font-weight:900; font-size:1.05rem; box-shadow:0 8px 18px rgba(91,75,255,.28)}
+.shop-search{display:flex; gap:.4rem; align-items:center; flex:1; min-width:220px; max-width:420px}
+.shop-search input{flex:1; border:1px solid #e6e9f5; background:#fff; border-radius:12px; padding:.55rem .75rem; font-family:inherit; font-size:.88rem}
+.shop-search input:focus{outline:none; border-color:var(--shop)}
+.shop-search button{border:0; background:var(--shop); color:#fff; border-radius:12px; padding:.55rem .9rem; font-weight:900; font-family:inherit; cursor:pointer}
+
+.shop-hero{background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; border-radius:20px; padding:1.15rem 1.2rem; margin:0 0 .8rem; display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap}
+.shop-hero h1{margin:0; font-family:var(--font-head); font-size:1.45rem; line-height:1.4}
+.shop-hero p{margin:.35rem 0 0; opacity:.94; font-size:.9rem; line-height:1.8}
+.shop-hero a{background:#fff; color:#20263f; border-radius:12px; padding:.5rem .9rem; font-weight:900; font-size:.83rem; text-decoration:none; white-space:nowrap}
+
+.shop-banner{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-bottom:.9rem}
+@media (max-width:760px){ .shop-banner{grid-template-columns:1fr} }
+.shop-bn{position:relative; border-radius:16px; overflow:hidden; background:#fff; border:1px solid #eef0fa; box-shadow:0 10px 26px rgba(15,20,45,.06); min-height:150px; display:flex; flex-direction:column}
+.shop-bn img{width:100%; height:150px; object-fit:cover; display:block}
+.shop-bn .shop-bn-cap{padding:.5rem .6rem; display:flex; align-items:center; justify-content:space-between; gap:.4rem}
+.shop-bn .shop-bn-cap b{font-size:.84rem; color:#20263f; line-height:1.5}
+.shop-bn .shop-bn-cap small{color:var(--shop); font-weight:900; font-size:.82rem}
+.shop-bn button{border:0; background:var(--shop); color:#fff; border-radius:10px; padding:.35rem .6rem; font-weight:900; font-size:.76rem; font-family:inherit; cursor:pointer}
+.shop-bn .shop-bn-full{display:block; padding:0}
+.shop-bn .shop-bn-full img{height:190px}
+
+.shop-gallery{display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.4rem; margin-bottom:.9rem; scrollbar-width:thin}
+.shop-gallery a{flex:0 0 auto}
+.shop-gallery img{width:170px; height:110px; object-fit:cover; border-radius:14px; border:1px solid #eef0fa; background:#fff}
+
+.shop-cats{display:flex; gap:.4rem; overflow-x:auto; padding:.1rem 0 .6rem; margin-bottom:.4rem}
+.shop-cats button{flex:0 0 auto; border:1px solid #e6e9f5; background:#fff; color:#3b4160; border-radius:999px; padding:.4rem .8rem; font-weight:800; font-size:.8rem; font-family:inherit; cursor:pointer}
+.shop-cats button.on{background:var(--shop); border-color:var(--shop); color:#fff}
+.shop-cats small{color:inherit; opacity:.75; font-weight:700}
+
+.shop-sec-h{display:flex; align-items:center; gap:.5rem; margin:.6rem 0 .55rem; font-family:var(--font-head); font-size:1rem; color:#20263f}
+.shop-sec-h::after{content:''; flex:1; height:1px; background:#e6e9f5}
+.shop-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.85rem}
+.shop-card{background:#fff; border:1px solid #eef0fa; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 10px 26px rgba(15,20,45,.05); position:relative}
 .shop-card img{width:100%; height:170px; object-fit:cover; background:#f3f4fb}
-.shop-noimg{height:170px; display:grid; place-items:center; background:#f3f4fb; color:#8b92ab; font-weight:900; font-size:1.5rem}
+.shop-noimg{height:170px; display:grid; place-items:center; background:#f3f4fb; color:#b6bccf; font-weight:900; font-size:1.5rem}
 .shop-body{padding:.7rem .8rem; display:flex; flex-direction:column; gap:.35rem; flex:1}
-.shop-body b{font-size:.95rem; color:#20263f}
+.shop-body b{font-size:.95rem; color:#20263f; line-height:1.6}
 .shop-body small{color:#8b92ab; font-weight:800; font-size:.74rem}
+.shop-cat-tag{display:inline-block; background:#f2f3fb; color:#5b6480; border-radius:999px; padding:.1rem .5rem; font-size:.68rem; font-weight:800; width:fit-content}
 .shop-price{display:flex; align-items:center; gap:.4rem}
 .shop-price b{color:var(--shop); font-size:1.05rem}
 .shop-price s{color:#a0a6bd; font-size:.8rem}
 .shop-acts{display:flex; gap:.35rem; margin-top:auto; padding-top:.4rem}
 .shop-acts .btn{flex:1}
-.shop-empty{text-align:center; padding:2.5rem 1rem; color:#8b92ab}
+.shop-off{position:absolute; inset-inline-end:.5rem; top:.5rem; background:#c0244a; color:#fff; border-radius:999px; padding:.16rem .55rem; font-size:.7rem; font-weight:900}
+.shop-sold{position:absolute; inset-inline-start:.5rem; top:.5rem; background:rgba(16,22,48,.72); color:#fff; border-radius:999px; padding:.16rem .5rem; font-size:.68rem; font-weight:900}
+.shop-empty{text-align:center; padding:2.2rem 1rem; color:#8b92ab; background:#fff; border:1px dashed #e2e6f3; border-radius:18px}
+.shop-faq{margin:1.2rem 0 0; background:#fff; border:1px solid #eef0fa; border-radius:18px; padding:.9rem 1rem}
+.shop-faq h2{margin:0 0 .5rem; font-family:var(--font-head); font-size:1rem; color:#20263f}
+.shop-faq details{border:1px solid #eef0fa; border-radius:12px; padding:.5rem .7rem; margin-bottom:.4rem; background:#fbfcff}
+.shop-faq summary{font-weight:900; font-size:.85rem; cursor:pointer; line-height:1.8}
+.shop-faq p{margin:.4rem 0 0; font-size:.84rem; color:#5b6480; line-height:1.9}
+
 .pv-grid{display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0}
 .pv-grid img{width:64px; height:64px; object-fit:cover; border-radius:10px; border:1px solid #eef0fa; cursor:pointer}
 .pv-main{width:100%; max-height:280px; object-fit:cover; border-radius:14px; background:#f3f4fb}
@@ -45,53 +86,41 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 .pv-list li::before{content:'✓'; color:var(--shop); font-weight:900; margin-inline-end:.4rem}
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
-.shop-badge{position:absolute; inset-inline-start:.5rem; inset-inline-end:auto; top:.5rem}
-.shop-hero-tag{display:inline-block; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:.18rem .7rem; font-size:.7rem; font-weight:900; margin-bottom:.5rem}
-.shop-trust{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem}
-.shop-trust span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:.25rem .65rem; font-size:.74rem; font-weight:800}
-.shop-off{position:absolute; inset-inline-end:.5rem; top:.5rem; background:#c0244a; color:#fff; border-radius:999px; padding:.16rem .55rem; font-size:.7rem; font-weight:900}
-.shop-card .shop-body b{line-height:1.6}
-.shop-faq{margin:0 0 2.5rem; background:#fff; border:1px solid #eef0fa; border-radius:18px; padding:.9rem 1rem}
-.shop-faq h2{margin:0 0 .5rem; font-family:var(--font-head); font-size:1rem; color:#20263f}
-.shop-faq details{border:1px solid #eef0fa; border-radius:12px; padding:.5rem .7rem; margin-bottom:.4rem; background:#fbfcff}
-.shop-faq summary{font-weight:900; font-size:.85rem; cursor:pointer; line-height:1.8}
-.shop-faq p{margin:.4rem 0 0; font-size:.84rem; color:#5b6480; line-height:1.9}
-.shop-card{position:relative}
 </style>
 </head>
 <body data-page="shop">
-<div class="topbar"><span class="tb-line">متجر المسوّق — اطلب في دقيقة</span><span class="tb-links"><a href="index.html">متجر لانج</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
 
-<header class="site">
-  <div class="header-in">
-    <a class="logo" href="index.html" aria-label="لانج-lang — الرئيسية">
-      <span class="logo-mark">L</span>
-      <span><span class="logo-name" id="shopName">متجري</span><br /><span class="logo-sub">على منصة لانج-lang</span></span>
-    </a>
-    <form class="search" role="search" onsubmit="return false;">
+<main class="shop-wrap">
+  <div class="shop-top">
+    <a class="shop-brand" href="#" id="shopBrand"><span class="shop-logo">L</span><span id="shopName">متجري</span></a>
+    <form class="shop-search" role="search" onsubmit="return false;">
       <input name="q" type="search" id="shopSearch" placeholder="دوّر على منتج…" aria-label="بحث في منتجات المتجر" />
-      <button class="btn btn-cta" type="submit">بحث</button>
+      <button type="submit">بحث</button>
     </form>
-    <div class="nav-actions" id="navActions"></div>
   </div>
-</header>
 
-<main class="wrap" style="padding:0 1rem">
   <div class="shop-hero">
-    <span class="shop-hero-tag">متجر موثوق · الدفع عند الاستلام</span>
-    <h1 id="heroName">متجري</h1>
-    <p id="heroTag">منتجات مختارة — اطلب وهدفع عند الاستلام.</p>
-    <div class="shop-trust">
-      <span>🚚 شحن لكل المحافظات</span>
-      <span>💵 دفع عند الاستلام</span>
-      <span>↩️ استبدال خلال 14 يوم</span>
+    <div>
+      <h1 id="heroName">متجري</h1>
+      <p id="heroTag" hidden></p>
     </div>
-    <div class="shop-cta">
-      <a href="#" id="heroWa" target="_blank" rel="noopener" hidden>كلم البائع على واتساب</a>
-      <a href="index.html">اتفرج على بقية منتجات لانج-lang</a>
-    </div>
+    <a href="#" id="heroWa" target="_blank" rel="noopener" hidden>كلم البائع</a>
   </div>
-  <div class="shop-grid" id="shopGrid"><div class="shop-empty">بنحمّل…</div></div>
+
+  <div class="shop-banner" id="shopBanner" hidden></div>
+  <div class="shop-gallery" id="shopGallery" hidden></div>
+  <div class="shop-cats" id="shopCats"></div>
+
+  <section id="bestSec" hidden>
+    <h2 class="shop-sec-h">الأكثر مبيعًا</h2>
+    <div class="shop-grid" id="bestGrid"></div>
+  </section>
+
+  <section>
+    <h2 class="shop-sec-h" id="latestHead">أحدث المنتجات</h2>
+    <div class="shop-grid" id="shopGrid"><div class="shop-empty">بنحمّل…</div></div>
+  </section>
+
   <div class="shop-faq">
     <h2>أسئلة سريعة</h2>
     <details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.</p></details>
@@ -144,8 +173,8 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270116c"></script>
-<script src="assets/sb.js?v=20270116c"></script>
+<script src="assets/eg-cities.js?v=20270116d"></script>
+<script src="assets/sb.js?v=20270116d"></script>
 <script>
 (function () {
   'use strict';
@@ -156,7 +185,7 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
   var qs = new URLSearchParams(location.search);
   var ref = (qs.get('r') || qs.get('ref') || qs.get('store') || '').toUpperCase();
   if (!ref) { try { ref = (localStorage.getItem('ds_ref') || '').toUpperCase(); } catch (e) {} }
-  var STORE = null, CUR = null, SHIP = {};
+  var STORE = null, CUR = null, SHIP = {}, CAT = '';
 
   function fillGov(sel, current) {
     var g = Object.keys(window.EG || {});
@@ -168,37 +197,124 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
       : '<option value="">اختار المحافظة الأول</option>';
   }
 
-  function paint(data) {
-    STORE = data || { products: [] };
-    document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (STORE.theme || 'violet');
-    $('#shopName').textContent = STORE.name || 'متجري';
-    $('#heroName').textContent = STORE.name || 'متجري';
-    $('#heroTag').textContent = STORE.tagline || 'منتجات مختارة — اطلب وهدفع عند الاستلام.';
-    document.title = (STORE.name || 'متجري') + ' | لانج-lang';
-    var wa = String(STORE.support_wa || STORE.support_phone || '').replace(/\D/g, '');
-    if (wa) {
-      $('#heroWa').hidden = false;
-      $('#heroWa').href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، جاي من متجرك');
-    }
-    var ps = (STORE.products || []);
-    $('#shopGrid').innerHTML = ps.length ? ps.map(function (p) {
-      var landing = p.landing ? ('l.html?c=' + encodeURIComponent(p.landing)) : '';
-      var desc = String(p.description || '').replace(/\s+/g, ' ').trim();
-      if (desc.length > 70) desc = desc.slice(0, 70).replace(/\s+\S*$/, '') + '…';
-      return '<article class="shop-card" data-pid="' + esc(p.id) + '">' +
-        '<a data-pv="' + esc(p.id) + '" style="display:block; cursor:pointer; position:relative">' +
-          (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" />' : '<div class="shop-noimg">L</div>') +
-          (p.old_price && Number(p.old_price) > Number(p.price)
-            ? '<span class="shop-off">-' + Math.round((1 - Number(p.price) / Number(p.old_price)) * 100) + '%</span>' : '') +
-        '</a>' +
-        '<div class="shop-body"><b data-pv="' + esc(p.id) + '" style="cursor:pointer">' + esc(p.name) + '</b>' +
+  function card(p) {
+    var landing = p.landing ? ('l.html?c=' + encodeURIComponent(p.landing)) : '';
+    var desc = String(p.description || '').replace(/\s+/g, ' ').trim();
+    if (desc.length > 70) desc = desc.slice(0, 70).replace(/\s+\S*$/, '') + '…';
+    var off = (p.old_price && Number(p.old_price) > Number(p.price))
+      ? Math.round((1 - Number(p.price) / Number(p.old_price)) * 100) : 0;
+    return '<article class="shop-card" data-pid="' + esc(p.id) + '" data-cat="' + esc(p.category || 'منتجات') + '" data-name="' + esc(String(p.name || '').toLowerCase()) + '">' +
+      '<a data-pv="' + esc(p.id) + '" style="display:block; cursor:pointer; position:relative">' +
+        (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name || '') + '" loading="lazy" />' : '<div class="shop-noimg">L</div>') +
+        (off > 0 ? '<span class="shop-off">-' + off + '%</span>' : '') +
+        (Number(p.sold) > 0 ? '<span class="shop-sold">اتطلب ' + Number(p.sold) + '</span>' : '') +
+      '</a>' +
+      '<div class="shop-body">' +
+        (p.category ? '<span class="shop-cat-tag">' + esc(p.category) + '</span>' : '') +
+        '<b data-pv="' + esc(p.id) + '" style="cursor:pointer">' + esc(p.name) + '</b>' +
         '<div class="shop-price"><b>' + money(p.price) + '</b>' + (p.old_price ? '<s>' + money(p.old_price) + '</s>' : '') + '</div>' +
         (desc ? '<small>' + esc(desc) + '</small>' : '') +
         '<div class="shop-acts">' +
           '<button type="button" class="btn btn-brand btn-sm" data-order="' + esc(p.id) + '">اطلب</button>' +
           (landing ? '<a class="btn btn-soft btn-sm" href="' + esc(landing) + '">صفحة العرض</a>' : '') +
-        '</div></div></article>';
-    }).join('') : '<div class="shop-empty">المتجر لسه فاضي — صاحبه بيضيف منتجاته قريب.</div>';
+        '</div>' +
+      '</div></article>';
+  }
+
+  function paintBanner(bn, products) {
+    var box = $('#shopBanner');
+    if (!box) return;
+    var items = (Array.isArray(bn) ? bn : []).filter(function (x) { return x && (x.kind === 'image' ? x.url : x.id != null); }).slice(0, 3);
+    if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = items.map(function (it) {
+      if (it.kind === 'product') {
+        var p = products.filter(function (x) { return String(x.id) === String(it.id); })[0];
+        if (!p) return '';
+        return '<div class="shop-bn">' +
+          (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />' : '<div class="shop-noimg" style="height:150px">L</div>') +
+          '<div class="shop-bn-cap"><b>' + esc(p.name) + '</b><small>' + money(p.price) + '</small></div>' +
+          '<div style="padding:0 .6rem .6rem"><button type="button" data-order="' + esc(p.id) + '" style="width:100%">اطلبه الآن</button></div>' +
+        '</div>';
+      }
+      return '<div class="shop-bn"><a class="shop-bn-full" href="' + esc(it.url) + '" target="_blank" rel="noopener"><img src="' + esc(it.url) + '" alt="" loading="lazy" /></a></div>';
+    }).join('');
+    box.hidden = !box.innerHTML.trim();
+  }
+
+  function paintGallery(imgs) {
+    var box = $('#shopGallery');
+    if (!box) return;
+    var list = (Array.isArray(imgs) ? imgs : []).filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 12);
+    box.innerHTML = list.map(function (u) {
+      return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="" loading="lazy" /></a>';
+    }).join('');
+    box.hidden = !list.length;
+  }
+
+  function paintCats(products) {
+    var box = $('#shopCats');
+    if (!box) return;
+    var counts = {};
+    products.forEach(function (p) { var c = p.category || 'منتجات'; counts[c] = (counts[c] || 0) + 1; });
+    var cats = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    if (cats.length < 2) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<button type="button" data-filter="" class="on">كل المنتجات <small>(' + products.length + ')</small></button>' +
+      cats.map(function (c) {
+        return '<button type="button" data-filter="' + esc(c) + '">' + esc(c) + ' <small>(' + counts[c] + ')</small></button>';
+      }).join('');
+  }
+
+  function applyFilter() {
+    var q = (($('#shopSearch') || {}).value || '').trim().toLowerCase();
+    var boxes = [$('#shopGrid'), $('#bestGrid')];
+    boxes.forEach(function (grid) {
+      if (!grid) return;
+      Array.prototype.forEach.call(grid.querySelectorAll('.shop-card'), function (c) {
+        var okCat = !CAT || c.getAttribute('data-cat') === CAT;
+        var okQ = !q || (c.getAttribute('data-name') || '').indexOf(q) >= 0;
+        c.style.display = okCat && okQ ? '' : 'none';
+      });
+    });
+    var head = $('#latestHead');
+    if (head) head.textContent = CAT ? ('أحدث المنتجات في «' + CAT + '»') : 'أحدث المنتجات';
+  }
+
+  function paint(data) {
+    STORE = data || { products: [] };
+    document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (STORE.theme || 'violet');
+    document.title = (STORE.name || 'متجري') + ' | لانج-lang';
+    if ($('#shopName')) $('#shopName').textContent = STORE.name || 'متجري';
+    $('#heroName').textContent = STORE.name || 'متجري';
+    var tag = String(STORE.tagline || '').trim();
+    $('#heroTag').textContent = tag;
+    $('#heroTag').hidden = !tag;
+    if ($('#shopBrand')) $('#shopBrand').setAttribute('href', 'shop.html?r=' + encodeURIComponent(STORE.ref_code || ref));
+
+    var wa = String(STORE.support_wa || STORE.support_phone || '').replace(/\D/g, '');
+    if (wa) {
+      $('#heroWa').hidden = false;
+      $('#heroWa').href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، جاي من متجرك');
+    }
+
+    var ps = (STORE.products || []).slice();
+    paintBanner(STORE.banner, ps);
+    paintGallery(STORE.images);
+    paintCats(ps);
+
+    var best = ps.filter(function (p) { return Number(p.sold) > 0; })
+      .sort(function (a, b) { return Number(b.sold) - Number(a.sold); }).slice(0, 4);
+    if (best.length) {
+      $('#bestGrid').innerHTML = best.map(card).join('');
+      $('#bestSec').hidden = false;
+    } else {
+      $('#bestSec').hidden = true;
+    }
+
+    var latest = ps.slice().sort(function (a, b) { return Number(b.id) - Number(a.id); });
+    $('#shopGrid').innerHTML = latest.length ? latest.map(card).join('')
+      : '<div class="shop-empty">المتجر لسه فاضي — صاحبه بيضيف منتجاته قريب.</div>';
+    if ($('#shopCats').hidden) { /* no-op */ }
   }
 
   function shipOf(gov) { return Number(SHIP[gov]) || 0; }
@@ -242,6 +358,13 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
   document.addEventListener('click', function (e) {
     var th = e.target.closest && e.target.closest('[data-pvimg]');
     if (th) { var m = $('#pvMain'); if (m) m.src = th.getAttribute('data-pvimg'); return; }
+    var cat = e.target.closest && e.target.closest('[data-filter]');
+    if (cat) {
+      CAT = cat.getAttribute('data-filter') || '';
+      Array.prototype.forEach.call(document.querySelectorAll('#shopCats button'), function (b) { b.classList.toggle('on', b === cat); });
+      applyFilter();
+      return;
+    }
     var b = e.target.closest && e.target.closest('[data-order]');
     if (b) {
       var id = b.getAttribute('data-order');
@@ -263,14 +386,7 @@ body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
     if (CUR) openOrder(CUR);
   });
   $('#oGov').addEventListener('change', function () { fillCity($('#oCity'), this.value); recalc(); });
-  $('#shopSearch').addEventListener('input', function () {
-    var q = this.value.trim().toLowerCase();
-    var cards = document.querySelectorAll('.shop-card');
-    cards.forEach(function (c) {
-      var name = (c.querySelector('.shop-body b') || {}).textContent || '';
-      c.style.display = !q || name.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
-    });
-  });
+  $('#shopSearch').addEventListener('input', applyFilter);
 
   $('#ordForm').onsubmit = function (e) {
     e.preventDefault();

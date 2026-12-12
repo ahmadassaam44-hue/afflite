@@ -829,6 +829,12 @@
     return rpc('store_view', { p_ref: r, p_kind: kind || 'store', p_id: id == null ? null : Number(id) })
       .catch(function () { return null; });
   }
+  function storeMedia(images, banner) {
+    return rpc('my_store_media', {
+      p_images: images == null ? null : images,
+      p_banner: banner == null ? null : banner
+    });
+  }
   function adminCustomers(q) {
     return rpc('admin_customers', { p_query: q == null || q === '' ? null : String(q) })
       .then(function (v) { return v || []; }).catch(function () { return []; });
@@ -1106,7 +1112,7 @@
     orderDetail: orderDetail, orderMsgSend: orderMsgSend, adminUnreadMsgs: adminUnreadMsgs,
     adminCustomerCashback: adminCustomerCashback,
     myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
-    myStoreStats: myStoreStats, storeView: storeView, adminCustomers: adminCustomers,
+    myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,
     myBonus: myBonus,
