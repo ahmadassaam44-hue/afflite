@@ -875,6 +875,18 @@
       if (tb) tb.innerHTML = '<tr><td colspan="6" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل الحسابات') + '</td></tr>';
     });
   }
+  $('#acExport') && $('#acExport').addEventListener('click', function () {
+    if (!xlReady()) return;
+    var head = ['الإيميل', 'الموبايل', 'الاسم', 'أدمن؟', 'مسوّق؟', 'مفعّل؟', 'اتعمل', 'آخر دخول'];
+    var rows = [head].concat(USERS.map(function (u) {
+      return [u.email || '', u.phone || '', u.name || '', u.is_admin ? 1 : 0,
+        u.is_marketer ? 1 : 0, u.confirmed ? 1 : 0,
+        u.created_at ? String(u.created_at).slice(0, 10) : '',
+        u.last_sign_in ? String(u.last_sign_in).slice(0, 16).replace('T', ' ') : ''];
+    }));
+    xlSave(rows, 'حسابات-الموقع-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+    toast('اتحمّل شيت الحسابات ✅');
+  });
   $('#acReload') && $('#acReload').addEventListener('click', loadAccounts);
   $('#acSearch') && $('#acSearch').addEventListener('input', function () {
     clearTimeout(window.__acT);

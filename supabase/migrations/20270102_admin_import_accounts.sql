@@ -160,13 +160,17 @@ begin
   if existed then
     update auth.users u
        set phone = coalesce(ph, u.phone),
-           phone_confirmed_at = case when ph is not null then coalesce(u.phone_confirmed_at, now()) else u.phone_confirmed_at end,
            encrypted_password = case when pw is not null then crypt(pw, gen_salt('bf')) else u.encrypted_password end,
            email_confirmed_at = coalesce(u.email_confirmed_at, now()),
            raw_user_meta_data = coalesce(u.raw_user_meta_data, '{}'::jsonb)
                                 || case when nm is not null then jsonb_build_object('full_name', nm) else '{}'::jsonb end,
            updated_at = now()
      where u.id = uid;
+    if ph is not null and exists (select 1 from information_schema.columns c
+                                   where c.table_schema = 'auth' and c.table_name = 'users'
+                                     and c.column_name = 'phone_confirmed_at') then
+      update auth.users u set phone_confirmed_at = coalesce(u.phone_confirmed_at, now()) where u.id = uid;
+    end if;
   else
     uid := gen_random_uuid();
     begin
