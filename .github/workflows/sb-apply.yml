@@ -117,28 +117,44 @@ jobs:
               out['t_product_money'] = q("select public.product_money((select uid from public.products order by rank_num nulls last limit 1)) as v;", 't_product_money')
               out['bonus_daily_200'] = q("select orders_needed, amount from public.bonus_tiers where period='daily' and orders_needed in (10,100,150,200) order by orders_needed;", 'bonus_daily_200')
               out['t_comm_split'] = q("""
+                create temp table if not exists _smoke(k text, v numeric);
+                delete from _smoke;
                 do $t$
-                declare puid text; oid bigint; csum numeric; n int;
+                declare puid text; oid bigint; base numeric; csum numeric; n int; cbn numeric;
                 begin
                   select p.uid into puid from public.products p where coalesce(p.commission_num, p.cashback_num, 0) > 0
                    order by p.rank_num nulls last limit 1;
-                  if puid is null then raise notice 'no product'; return; end if;
+                  if puid is null then return; end if;
+                  select coalesce(p.commission_num, p.cashback_num, 0) into base from public.products p where p.uid::text = puid::text;
+
                   insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
                                             customer_name, customer_phone, city, status, marketer_ref, markup,
                                             commission, cashback_mode, cashback_amount)
                   values ('smoke@test.local','store', puid::text, 'SMOKE SPLIT', 2, 100, 0, 220,
                           'SMOKE', '01000000000', 'القاهرة', 'قيد التأكيد', 'SMOKE2', 10, 20, 'customer', 30)
                   returning id into oid;
+
                   select coalesce(sum(amount),0) into csum from public.commissions where order_id = oid and type = 'direct';
                   select count(*) into n from public.commissions where order_id = oid and type = 'cashback';
-                  raise notice 'customer_mode -> commission=% cashback_rows=%', csum, n;
+                  insert into _smoke values ('base_per_piece', base), ('commission_customer_mode', csum), ('cashback_rows_customer_mode', n);
+
                   update public.orders set cashback_mode = 'self' where id = oid;
-                  select coalesce(sum(amount),0) into csum from public.commissions where order_id = oid and type = 'cashback';
-                  raise notice 'self_mode -> cashback_amount=%', csum;
+                  select coalesce(sum(amount),0) into cbn from public.commissions where order_id = oid and type = 'cashback';
+                  insert into _smoke values ('cashback_self_mode', cbn);
+
+                  update public.orders set status = 'تم التسليم' where id = oid;
+                  select count(*) into n from public.commissions where order_id = oid and status = 'confirmed' and hold_until is not null;
+                  insert into _smoke values ('rows_with_hold_when_delivered', n);
+
+                  update public.orders set status = 'ملغي' where id = oid;
+                  select count(*) into n from public.commissions where order_id = oid;
+                  insert into _smoke values ('rows_after_cancel', n);
+
                   delete from public.orders where id = oid;
                   delete from public.commissions where order_id = oid;
                 end $t$;
-                select 1 as done;
+                select jsonb_object_agg(k, v) as v from _smoke;
+                drop table if exists _smoke;
               """, 't_comm_split')
               out['t_site_info'] = q("select public.site_info() as v;", 't_site_info')
               out['t_ensure_marketer'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-marketer@test.local\"}', false); select public.my_ensure_marketer() ->> 'ref_code' as rc;", 't_ensure_marketer')
