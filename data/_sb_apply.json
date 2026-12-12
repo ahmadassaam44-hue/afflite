@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T18:44:05Z",
+ "at": "2026-12-12T18:48:59Z",
  "steps": [
   {
    "step": "migration",
@@ -470,6 +470,21 @@
   "ok": false,
   "error": "HTTP Error 500: Internal Server Error"
  },
+ "login_admin_new": {
+  "ok": false,
+  "code": 500,
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26b96-fb23-7eeb-b2f0-d89ce5f10031\"}"
+ },
+ "login_admin_old": {
+  "ok": false,
+  "code": 500,
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26b96-fd4d-78d5-b24e-dfa49a918656\"}"
+ },
+ "login_amdin": {
+  "ok": false,
+  "code": 500,
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26b96-ff78-737d-adff-6fa56a5bb572\"}"
+ },
  "admin_login": {
   "ok": false,
   "error": "HTTP Error 500: Internal Server Error"
@@ -489,6 +504,24 @@
      "marketers": 2,
      "customer_cashback": 0
     },
+    "emails": [
+     {
+      "e": "asd@gmail.com",
+      "n": 1
+     },
+     {
+      "e": "amdin@lang.com",
+      "n": 1
+     },
+     {
+      "e": "admin@lang.com",
+      "n": 1
+     },
+     {
+      "e": "ahmadassaam44@gmail.com",
+      "n": 1
+     }
+    ],
     "auth_diag": {
      "users": 4,
      "identities": 4,
@@ -532,8 +565,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "e0e36c68-668b-449e-b90a-5528a28501c6",
-    "req": 67,
+    "id": "3132fc48-4f05-4aea-890b-52acc3cc8f64",
+    "req": 68,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -570,6 +603,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "3132fc48-4f05-4aea-890b-52acc3cc8f64",
+   "status": "done",
+   "err": "",
+   "req_id": 68,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "e0e36c68-668b-449e-b90a-5528a28501c6",
    "status": "done",
    "err": "",
@@ -582,16 +622,14 @@
    "err": "",
    "req_id": 66,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "5650e968-c4ed-44f7-844c-a5c4a13a851d",
-   "status": "done",
-   "err": "",
-   "req_id": 65,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 68,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3scXJXGP6ZVG79DYpZxzWNWD2Qfeta+PsE1CLw4wIRYAOlSxOffchD5JSE1WQdnEWOvYgMhizbqhv+Fy2kRCHbZvmy"
+  },
   {
    "id": 67,
    "status_code": 200,
@@ -601,11 +639,6 @@
    "id": 66,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3t5l/A59vKTqLUgc3QhY9Nfx3M1vr6qx+Qz+nPZhmugcy1vwXZIpFOXLly02P9zQ8QWNrmq1XeI53iSrJyF8XvGkIh"
-  },
-  {
-   "id": 65,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3uSbwBzU6ly1dBtEpyJ5H2TmgYg7QpI4oGDeATMFxDckuZ7t2Rr7zqpX09OaKHHoGvLq7c2S7zEA2qayuOMoqkRXAM"
   }
  ],
  "ai_live_poll4": [
@@ -646,6 +679,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 68,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3scXJXGP6ZVG79DYpZxzWNWD2Qfeta+PsE1CLw4wIRYAOlSxOffchD5JSE1WQdnEWOvYgMhizbqhv+Fy2kRCHbZvmy"
+  },
+  {
    "id": 67,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3teYeHnvLO0jBC2s+NNjfnrLmxNhoCC3Ri9ghreyQ5YoiGs3g4jeG4Do7SFBKPhniL3/G95f3kRh0fCABDqAOTkFJg"
@@ -654,11 +692,6 @@
    "id": 66,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3t5l/A59vKTqLUgc3QhY9Nfx3M1vr6qx+Qz+nPZhmugcy1vwXZIpFOXLly02P9zQ8QWNrmq1XeI53iSrJyF8XvGkIh"
-  },
-  {
-   "id": 65,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3uSbwBzU6ly1dBtEpyJ5H2TmgYg7QpI4oGDeATMFxDckuZ7t2Rr7zqpX09OaKHHoGvLq7c2S7zEA2qayuOMoqkRXAM"
   }
  ],
  "ai_cfg": [
@@ -684,6 +717,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 18:49:51.198803+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 18:44:57.674581+00"
   },
   {
@@ -691,12 +730,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 18:39:47.707183+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 18:33:35.168766+00"
   }
  ],
  "admin_accounts": [
@@ -713,14 +746,14 @@
  ],
  "auth_insert": [
   {
-   "id": "0f4481b4-3c0d-4515-8886-bfa36c01df15",
+   "id": "3500ff49-459e-4d84-a481-9d5734824571",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "0f4481b4-3c0d-4515-8886-bfa36c01df15"
+   "user_id": "3500ff49-459e-4d84-a481-9d5734824571"
   }
  ],
  "short_codes": [
@@ -966,19 +999,19 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
    "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1226,9 +1259,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "2EB8E53",
+    "ref_code": "256CB44",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T18:47:26.41421+00:00",
+    "created_at": "2026-12-12T18:52:20.416534+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1524,7 +1557,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "6C068BF"
+   "rc": "0411894"
   }
  ],
  "t_cleanup_smoke": [
