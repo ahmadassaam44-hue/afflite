@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T23:21:54Z",
+ "at": "2026-12-12T23:38:17Z",
  "uploaded": 98,
  "failed": [],
  "removed_stale": [],
@@ -37,8 +37,8 @@
    "remote": 4535
   },
   "marketer.html": {
-   "local": 46673,
-   "remote": 46673
+   "local": 47845,
+   "remote": 47845
   },
   ".htaccess": {
    "local": 1556,
@@ -49,36 +49,36 @@
    "remote": 11471
   },
   "admin.html": {
-   "local": 37201,
-   "remote": 37201
+   "local": 38866,
+   "remote": 38866
   },
   "shop.html": {
    "local": 37365,
    "remote": 37365
   },
   "assets/admin.js": {
-   "local": 104492,
-   "remote": 104492
+   "local": 107337,
+   "remote": 107337
   },
   "assets/shop.js": {
    "local": 12548,
    "remote": 12548
   },
   "assets/dash.js": {
-   "local": 118278,
-   "remote": 118278
+   "local": 119665,
+   "remote": 119665
   },
   "assets/store.js": {
-   "local": 116933,
-   "remote": 116933
+   "local": 120426,
+   "remote": 120426
   },
   "assets/store.css": {
    "local": 33023,
    "remote": 33023
   },
   "assets/sb.js": {
-   "local": 57333,
-   "remote": 57333
+   "local": 57976,
+   "remote": 57976
   },
   "assets/theme.css": {
    "local": 34951,
