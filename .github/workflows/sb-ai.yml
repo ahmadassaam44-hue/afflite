@@ -10,6 +10,7 @@ on:
       - 'supabase/migrations/20261214_ai_fix.sql'
       - 'supabase/migrations/20261215_ai_diag.sql'
       - 'supabase/migrations/20261216_ai_keep_key.sql'
+      - 'supabase/migrations/20261217_ai_parse.sql'
 
 permissions:
   contents: write
@@ -58,6 +59,7 @@ jobs:
           else:
               q(open('supabase/migrations/20261214_ai_fix.sql', encoding='utf-8').read(), 'migration_ai')
               q(open('supabase/migrations/20261216_ai_keep_key.sql', encoding='utf-8').read(), 'migration_keep_key')
+              q(open('supabase/migrations/20261217_ai_parse.sql', encoding='utf-8').read(), 'migration_parse')
               out['config'] = q("select key, case when key='ai_key' then (case when coalesce(value,'')='' then '' else '***' || right(value,4) end) else value end as v from public.app_settings where key in ('ai_base','ai_model','ai_key','ai_vision_model') order by key;", 'config')
               print('config:', out['config'])
 
@@ -79,7 +81,7 @@ jobs:
                       trials = []
                       for mdl in ['meta/muse-ember-1.1:free', 'google/gemma-4-26b-a4b-it:free',
                                   'meta-llama/llama-3.3-70b-instruct:free']:
-                          st = (q("select public.ai_chat_start_model(%s, 16, %s) as s;" % (lit('اكتب كلمة واحدة: تمام'), lit(mdl)), 'start') or [{}])[0].get('s') or {}
+                          st = (q("select public.ai_chat_start_model(%s, 300, %s) as s;" % (lit('اكتب كلمة واحدة: تمام'), lit(mdl)), 'start') or [{}])[0].get('s') or {}
                           if st.get('error'):
                               trials.append({'model': mdl, 'error': st.get('error')})
                               continue
