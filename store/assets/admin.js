@@ -425,7 +425,7 @@
           var prompt = 'أنت خبير تجارة إلكترونية. المنتج الأساسي: "' + p.name + '" (قسم: ' + (p.category || 'عام') + ').\n' +
             'اختار 3 منتجات من القائمة دي تكون مرتبطة أو مكمّلة للمنتج الأساسي (نفس الاستخدام أو بتتحتاج معاه).\n' +
             'رد بأرقامهم فقط مفصولة بفاصلة، من غير أي كلام تاني.\n\nالقائمة:\n' + list;
-          SB.aiChat(prompt, 60).then(function (txt) {
+          (SB.aiAsk ? SB.aiAsk(prompt, 300) : SB.aiChat(prompt, 60)).then(function (txt) {
             var idx = pickFrom(txt, cands.length).slice(0, 3);
             if (!idx.length) { log('— ' + p.name.slice(0, 34) + ': مفيش اقتراح، اتخطّى'); return next(); }
             var uids = idx.map(function (k) { return cands[k - 1].key; });

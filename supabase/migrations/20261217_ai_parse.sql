@@ -118,16 +118,15 @@ begin
 end $fn$;
 grant execute on function public.ai_chat_poll(uuid) to anon, authenticated;
 
--- أرضية أدنى للتوكنز (الموديلات Reasoning بتحتاج مساحة للتفكير)
+-- أرضية أدنى للتوكنز + موديلات بديلة متاحة فعليًا
 create or replace function public.ai_chat_start(p_prompt text, p_max int default 400)
 returns jsonb language plpgsql security definer as $fn$
 declare
   b text; k text; m text; models jsonb := '[]'::jsonb; mm text; req bigint; jid uuid; n int; mx int;
   arr text[] := array[
-    'meta/muse-ember-1.1:free',
-    'google/gemma-4-26b-a4b-it:free',
-    'meta-llama/llama-3.3-70b-instruct:free',
-    'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'
+    'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
+    'google/gemma-4-31b-it:free',
+    'liquid/lfm-3-1.7b:free'
   ];
 begin
   if length(coalesce(trim(p_prompt), '')) < 1 then
@@ -170,68 +169,20 @@ begin
 end $fn$;
 grant execute on function public.ai_chat_start(text, int) to anon, authenticated;
 
--- تشخيص أدمن: بيجرب الموديل المحفوظ + بدائل ويورّي نص الرد أو الخطأ
-create or replace function public.ai_diag()
-returns jsonb language plpgsql security definer as $fn$
-declare
-  me text; b text; k text; m text; st jsonb; res jsonb; i int; jid uuid;
-  tries jsonb := '[]'::jsonb; mm text; ok_any boolean := false;
-  arr text[] := array['meta/muse-ember-1.1:free', 'google/gemma-4-26b-a4b-it:free',
-                      'meta-llama/llama-3.3-70b-instruct:free'];
+-- النسخة المتزامنة (للتوافق القديم): بتستنى 15 ثانية وبترجع رسالة واضحة
+create or replace function public.ai_chat(p_prompt text, p_max int default 400)
+returns text language plpgsql security definer as $fn$
+declare st jsonb; jid uuid; i int; res jsonb;
 begin
-  me := lower(coalesce(auth.jwt() ->> 'email', ''));
-  if auth.jwt() is not null and not exists (select 1 from public.app_admins where lower(email) = me) then
-    raise exception 'not admin';
-  end if;
-  select value into b from public.app_settings where key = 'ai_base';
-  select value into k from public.app_settings where key = 'ai_key';
-  select value into m from public.app_settings where key = 'ai_model';
-  if coalesce(k, '') = '' then
-    return jsonb_build_object('ok', false, 'base', coalesce(b, ''), 'model', coalesce(m, ''),
-                              'has_key', false, 'error', 'المفتاح مش محفوظ في قاعدة البيانات');
-  end if;
-
-  foreach mm in array arr loop
-    st := public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 300, mm);
-    if st ? 'error' then
-      tries := tries || jsonb_build_array(jsonb_build_object('model', mm, 'status', 'error',
-                                                              'text', st ->> 'error'));
-      continue;
-    end if;
-    jid := (st ->> 'id')::uuid;
-    res := '{}'::jsonb;
-    for i in 1 .. 45 loop
-      perform pg_sleep(1);
-      res := public.ai_chat_poll(jid);
-      if (res ->> 'status') in ('done', 'error') then exit; end if;
-    end loop;
-    tries := tries || jsonb_build_array(jsonb_build_object(
-      'model', mm, 'status', coalesce(res ->> 'status', 'timeout'),
-      'text', left(coalesce(res ->> 'text', ''), 200),
-      'net', public.ai_net_state((st ->> 'req')::bigint)));
-    if (res ->> 'status') = 'done' then ok_any := true; exit; end if;
+  st := public.ai_chat_start(p_prompt, p_max);
+  if st ? 'error' then return '⚠️ ' || (st ->> 'error'); end if;
+  jid := (st ->> 'id')::uuid;
+  for i in 1 .. 15 loop
+    perform pg_sleep(1);
+    res := public.ai_chat_poll(jid);
+    if (res ->> 'status') = 'done' then return res ->> 'text'; end if;
+    if (res ->> 'status') = 'error' then return '⚠️ ' || (res ->> 'text'); end if;
   end loop;
-
-  return jsonb_build_object('ok', ok_any, 'base', coalesce(b, ''), 'model', coalesce(m, ''),
-                            'has_key', true, 'key_tail', right(coalesce(k, ''), 4), 'tries', tries);
+  return '';
 end $fn$;
-grant execute on function public.ai_diag() to authenticated;
-
--- جسم الرد كامل (للأدمن فقط) عشان لو محتاجين نشوف شكل الـJSON
-create or replace function public.ai_net_state(p_req bigint)
-returns jsonb language plpgsql security definer as $fn$
-declare resp jsonb;
-begin
-  if auth.jwt() is not null and not exists (
-       select 1 from public.app_admins where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))) then
-    raise exception 'not admin';
-  end if;
-  begin
-    execute 'select jsonb_build_object(''code'', status_code, ''len'', length(coalesce(content,'''')),
-             ''head'', left(coalesce(content,''''), 1200), ''at'', created)
-             from net._http_response where id = $1 limit 1'
-      into resp using p_req;
-  exception when others then resp := jsonb_build_object('note', 'response table not readable'); end;
-  return jsonb_build_object('req', p_req, 'response', resp);
-end $fn$;
-grant execute on function public.ai_net_state(bigint) to authenticated;
+grant execute on function public.ai_chat(text, int) to anon, authenticated;
