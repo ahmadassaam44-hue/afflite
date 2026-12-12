@@ -1644,6 +1644,134 @@
     });
   }
 
+  /* ---------------- شات بوت العميل (المساعدة السريعة) ---------------- */
+  var BOT = { open: false, busy: false, hist: [] };
+
+  function botShell() {
+    if ($('#shopBot')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'bot-wrap';
+    wrap.innerHTML =
+      '<section class="bot-panel" id="shopBot" hidden aria-label="مساعد المتجر">' +
+        '<header class="bot-head">' +
+          '<span class="bot-av">L</span>' +
+          '<div><b>مساعد لانج</b><small>اسأل عن منتج، شحن، أو أوردر</small></div>' +
+          '<button type="button" class="bot-x" id="botX" aria-label="إغلاق">✕</button>' +
+        '</header>' +
+        '<div class="bot-msgs" id="botMsgs"></div>' +
+        '<div class="bot-chips" id="botChips">' +
+          '<button type="button" data-botq="الشحن بياخد كام يوم؟">الشحن</button>' +
+          '<button type="button" data-botq="الدفع إزاي؟">الدفع</button>' +
+          '<button type="button" data-botq="عندكم استرجاع؟">الاسترجاع</button>' +
+          '<button type="button" data-botq="عايز أرشحلي منتج">رشّحلي منتج</button>' +
+        '</div>' +
+        '<form class="bot-form" id="botForm" autocomplete="off">' +
+          '<input id="botInput" type="text" placeholder="اكتب سؤالك…" aria-label="سؤالك" />' +
+          '<button type="submit" class="bot-send" aria-label="إرسال">إرسال</button>' +
+        '</form>' +
+      '</section>' +
+      '<button type="button" class="bot-fab" id="botFab" aria-label="مساعد المتجر">' +
+        '<span class="bot-fab-ic">💬</span><span class="bot-fab-tx">مساعد المتجر</span>' +
+      '</button>';
+    document.body.appendChild(wrap);
+
+    var panel = $('#shopBot');
+    $('#botFab').onclick = function () { BOT.open = !BOT.open; panel.hidden = !BOT.open; if (BOT.open) { $('#botInput').focus(); botHello(); } };
+    $('#botX').onclick = function () { BOT.open = false; panel.hidden = true; };
+    $('#botForm').onsubmit = function (e) { e.preventDefault(); var v = ($('#botInput').value || '').trim(); $('#botInput').value = ''; if (v) botAsk(v); };
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('[data-botq]');
+      if (c) botAsk(c.getAttribute('data-botq'));
+    });
+  }
+
+  function botPush(who, text) {
+    var box = $('#botMsgs');
+    if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'bot-msg ' + (who === 'me' ? 'me' : 'bot');
+    el.innerHTML = '<span class="bot-tx">' + esc(text).replace(/\n/g, '<br/>') + '</span>';
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+    BOT.hist.push({ who: who, text: text });
+  }
+  function botHello() {
+    if (BOT.hist.length) return;
+    botPush('bot', 'أهلاً بيك في لانج-lang 👋\nاسألني عن أي منتج أو عن الشحن والدفع، وأنا أجاوبك على طول.');
+  }
+  function botAsk(q) {
+    if (!q || BOT.busy) return;
+    botPush('me', q);
+    BOT.busy = true;
+    var box = $('#botMsgs');
+    var dice = document.createElement('div');
+    dice.className = 'bot-msg bot typing';
+    dice.innerHTML = '<span class="bot-tx">بيكتب…</span>';
+    if (box) { box.appendChild(dice); box.scrollTop = box.scrollHeight; }
+
+    var done = function (txt) {
+      BOT.busy = false;
+      if (dice && dice.parentNode) dice.parentNode.removeChild(dice);
+      botPush('bot', txt);
+    };
+
+    /* 1) أسئلة وأجوبة الأدمن — أسرع وأدق */
+    var local = botLocalAnswer(q);
+    if (local) { setTimeout(function () { done(local); }, 250); return; }
+
+    /* 2) المنتجات */
+    var hit = botProduct(q);
+    if (hit) { setTimeout(function () { done(hit); }, 250); return; }
+
+    /* 3) المساعد الذكي */
+    if (!window.SB.aiAsk) { done('مقدرناش نجاوب دلوقتي — كلّمنا من صفحة الدعم.'); return; }
+    var prompt = 'إنت مساعد متجر «لانج-lang» للعملاء في مصر. جوابك بالعربي المصري، قصير (سطرين بالكتير)، ' +
+      'ودود ومحترم، ومتذكرش إنك ذكاء اصطناعي ولا موديل. ماتخترعش أسعار أو مواعيد مش متأكد منها، ولو محتاج تفاصيل ' +
+      'قول للعميل يفتح صفحة الدعم أو يكتب رقم الأوردر.\nسؤال العميل: ' + q;
+    window.SB.aiAsk(prompt, 400).then(function (txt) {
+      txt = String(txt || '').replace(/^⚠️\s*/, '').trim();
+      done(txt || 'مقدرناش نجاوب — جرّب صيغة تانية أو كلّمنا من صفحة الدعم.');
+    }).catch(function () {
+      done('الخط وقع لحظة — جرّب تاني، أو كلّمنا من صفحة الدعم.');
+    });
+  }
+
+  function botLocalAnswer(q) {
+    var t = String(q || '').toLowerCase();
+    var rules = [
+      { k: ['شحن', 'توصيل', 'بيوصل', 'كام يوم'], a: 'الشحن لكل محافظات مصر، وبيوصل من يوم لـ 3 أيام عمل حسب المحافظة. بنكلم العميل للتأكيد قبل الشحن.' },
+      { k: ['دفع', 'فلوس', 'استلام'], a: 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك في إيدك.' },
+      { k: ['استرجاع', 'استبدال', 'مرتجع', 'بايظ'], a: 'لو وصلك بايظ أو مش مطابق، رجّعه مع المندوب أو كلّمنا وهنستبدله. التفاصيل في صفحة الاستبدال.' },
+      { k: ['عمولة', 'مسوق', 'مسوّق'], a: 'عمولة المسوّق كاش باك لكل قطعة بيحدده الأدمن لكل منتج، وبتتأكد بعد التسليم وفترة الاستبدال. التفاصيل في لوحة المسوّق.' },
+      { k: ['سحب', 'قبض', 'تحويل'], a: 'السحب من لوحة المسوّق: اكتب المبلغ والوسيلة (فودافون/أورنج/وي/اتصالات كاش، انستا باي، تحويل بنكي)، والأدمن بيراجع ويحوّل.' }
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      for (var j = 0; j < rules[i].k.length; j++) if (t.indexOf(rules[i].k[j]) >= 0) return rules[i].a;
+    }
+    return '';
+  }
+
+  function botProduct(q) {
+    var all = window.__all || [];
+    if (!all.length) return '';
+    var terms = String(q || '').toLowerCase().split(/\s+/).filter(function (w) { return w.length > 2; });
+    if (!terms.length) return '';
+    var hits = all.filter(function (p) {
+      var hay = (String(p.name || '') + ' ' + String(p.category || '')).toLowerCase();
+      return terms.some(function (t) { return hay.indexOf(t) >= 0; });
+    }).slice(0, 2);
+    if (!hits.length) return '';
+    return 'لقيتلك: ' + hits.map(function (p) { return p.name + ' — ' + window.SB.money(p.price); }).join(' | ') +
+      '\nافتح المنتج من البحث وشوف التفاصيل.';
+  }
+
+  /* تشغيل البوت في صفحات المتجر فقط */
+  document.addEventListener('DOMContentLoaded', function () {
+    var pg = document.body.getAttribute('data-page');
+    if (pg === 'marketer' || pg === 'admin') return;
+    botShell();
+  });
+
   /* ---------------- تثبيت التطبيق (أندرويد / آيفون / كمبيوتر) ---------------- */
   var installEvt = null;
   /* تسجيل مبكر للـService Worker — شرط أساسي إن زرار التثبيت يشتغل فورًا */
@@ -1761,6 +1889,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderChrome();
     initPWA();
+    if (window.SB && window.SB.allProducts) {
+      window.SB.allProducts().then(function (rows) { window.__all = rows || []; }).catch(function () {});
+    }
     var page = document.body.getAttribute('data-page');
     var run = function () { bootPage(page); };
     loadCats().then(run).catch(run);

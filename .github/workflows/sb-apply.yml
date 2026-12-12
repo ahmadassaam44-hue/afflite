@@ -13,6 +13,7 @@ on:
       - 'supabase/migrations/20261219_fixes.sql'
       - 'supabase/migrations/20261220_site_ref.sql'
       - 'supabase/migrations/20261221_brand.sql'
+      - 'supabase/migrations/20261222_cashback_bonus.sql'
 
 permissions:
   contents: write
@@ -70,6 +71,7 @@ jobs:
               q(open('supabase/migrations/20261219_fixes.sql', encoding='utf-8').read(), 'fixes_20261219')
               q(open('supabase/migrations/20261220_site_ref.sql', encoding='utf-8').read(), 'site_ref_20261220')
               q(open('supabase/migrations/20261221_brand.sql', encoding='utf-8').read(), 'brand_20261221')
+              q(open('supabase/migrations/20261222_cashback_bonus.sql', encoding='utf-8').read(), 'cashback_bonus_20261222')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -100,6 +102,9 @@ jobs:
               out['app_admins'] = q("select email, created_at from public.app_admins order by created_at;", 'app_admins_list')
               out['admin_auth_user'] = q("select u.email, (coalesce(u.encrypted_password,'') <> '') as has_password, (u.email_confirmed_at is not null) as confirmed, u.last_sign_in_at, (u.banned_until is not null and u.banned_until > now()) as banned from auth.users u where lower(u.email) in (select lower(email) from public.app_admins);", 'admin_auth_user')
               out['auth_users_total'] = q("select count(*)::int as n from auth.users;", 'auth_users_total')
+              out['bonus_tiers'] = q("select period, count(*)::int as n from public.bonus_tiers group by period;", 'bonus_tiers')
+              out['t_my_bonus'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-bonus@test.local\"}', false); select public.my_bonus() as v;", 't_my_bonus')
+              out['hold_days'] = q("select public.cashback_hold_days() as d;", 'hold_days')
               out['t_site_info'] = q("select public.site_info() as v;", 't_site_info')
               out['t_ensure_marketer'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-marketer@test.local\"}', false); select public.my_ensure_marketer() ->> 'ref_code' as rc;", 't_ensure_marketer')
               out['t_cleanup_smoke'] = q("delete from public.marketers where email = 'smoke-marketer@test.local'; select 1 as ok;", 't_cleanup_smoke')

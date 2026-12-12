@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270110b" />
-<link rel="stylesheet" href="assets/store.css?v=20270110b" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270111a" />
+<link rel="stylesheet" href="assets/store.css?v=20270111a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270110b" />
-<link rel="stylesheet" href="assets/dash.css?v=20270110b" />
+<link rel="stylesheet" href="assets/theme.css?v=20270111a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270111a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -54,6 +54,7 @@
       <button type="button" class="ds-tab" data-tab="ai" data-title="المساعد الذكي"><span class="ic">🤖</span><span>المساعد الذكي</span></button>
       <button type="button" class="ds-tab" data-tab="catalog" data-title="كتالوج المنتجات"><span class="ic">🗂️</span><span>كتالوج المنتجات</span><em class="pill-n" id="navCatalog">0</em></button>
       <button type="button" class="ds-tab" data-tab="requests" data-title="طلبات المنتجات"><span class="ic">📦</span><span>طلبات المنتجات</span></button>
+      <button type="button" class="ds-tab" data-tab="guide" data-title="ازاي تشتغل"><span class="ic">📘</span><span>ازاي تشتغل</span></button>
       <button type="button" class="ds-tab" data-tab="team" data-title="فريقي والإحالات"><span class="ic">👥</span><span>فريقي والإحالات</span></button>
 
       <p class="ds-sec">الحساب</p>
@@ -186,6 +187,21 @@
             </div>
           </form>
           <p class="hint">الأدمن بيمر على الطلبات ويقبلها أو يرفضها بسبب واضح. أول ما الطلب يتقبل بيتحوّل المبلغ على الوسيلة اللي اخترتها.</p>
+        </div>
+
+        <div class="dash-box" id="bonusBox">
+          <div class="db-head"><h3>البونص</h3><span class="hint" style="margin:0" id="bonusHold">بيتأكد بعد فترة الاستبدال</span></div>
+          <div class="kpi-grid">
+            <div class="kpi"><span>بونص اليوم</span><b id="bnDaily">—</b><small id="bnDailyNext">—</small></div>
+            <div class="kpi"><span>بونص الشهر</span><b id="bnMonthly">—</b><small id="bnMonthlyNext">—</small></div>
+          </div>
+          <p class="hint" style="margin:.2rem 0 .6rem">البونص بيتحسب على <b>الطلبات المتسلّمة</b> في اليوم/الشهر — كل ما توصل شريحة أعلى، البونص بيزيد. جدول الشرائح:</p>
+          <div class="table-wrap">
+            <table class="dash-table" id="bonusTable">
+              <thead><tr><th>الفترة</th><th>طلبات متسلّمة</th><th>البونص</th></tr></thead>
+              <tbody><tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="dash-box">
@@ -328,6 +344,49 @@
         </div>
       </section>
 
+      <!-- ازاي تشتغل -->
+      <section class="pane" id="pane-guide">
+        <div class="dash-box">
+          <div class="db-head"><h3>الشغل بيمشي إزاي؟</h3><span class="hint" style="margin:0">6 خطوات وبس</span></div>
+          <ol class="guide-steps">
+            <li><b>1) خُد كودك ولينكك</b><span>من «نظرة عامة» هتلاقي كود التتبع واللينك القصير. انسخهم وابعتهم لأي حد.</span></li>
+            <li><b>2) اختار المنتج</b><span>من «كتالوج المنتجات» شوف كاش باك كل منتج وسعره وتوفره، ورتّب بالأعلى عمولة.</span></li>
+            <li><b>3) ابعت اللينك</b><span>زرار 🔗 جنب أي منتج بينسخ لينك قصير للمنتج بكودك — العميل يفتح ويطلب على طول.</span></li>
+            <li><b>4) سجّل الأوردر</b><span>لو العميل كلّمك مباشرة، اضغط «أوردر جديد» وسجّل بياناته — الأوردر بيتحسب لك.</span></li>
+            <li><b>5) تابع الحالة</b><span>من «طلباتي» بتشوف كل مرحلة: قيد التأكيد → مؤكد → تم الشحن → تم التسليم.</span></li>
+            <li><b>6) اقبض</b><span>الكاش باك بيتأكد بعد فترة الاستبدال، وبعدها تطلب سحب من المحفظة والأدمن يحوّل.</span></li>
+          </ol>
+          <div class="guide-notes">
+            <div><b>الكاش باك</b><span>بيتحسب لكل قطعة من المنتج، وبيتأكد بعد ما فترة الاستبدال تخلص عشان نضمن إن الأوردر مارجعش.</span></div>
+            <div><b>البونص</b><span>بونص يومي وشهري على عدد الطلبات المتسلّمة — الشرائح في تبويب «المحفظة».</span></div>
+            <div><b>الأوردر الملغي</b><span>لو الأوردر اتلغي أو اترجع أو العميل ماردش، الكاش باك بيتشال نهائي.</span></div>
+          </div>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>فيديوهات شرح</h3><span class="hint" style="margin:0">شرح التسويق بالعمولة من يوتيوب</span></div>
+          <div class="vid-grid">
+            <a class="vid-card" href="https://www.youtube.com/watch?v=MzQCHD8yL3s" target="_blank" rel="noopener">
+              <span class="vid-ic">▶</span>
+              <div><b>ابدأ التسويق بالعمولة في 30 دقيقة</b><small>شرح للمبتدئين من الصفر</small></div>
+            </a>
+            <a class="vid-card" href="https://www.youtube.com/watch?v=jFE6lrOa83E" target="_blank" rel="noopener">
+              <span class="vid-ic">▶</span>
+              <div><b>إزاي تبدأ وتكسب من الأفلييت</b><small>أساسيات اختيار المنتج والجمهور</small></div>
+            </a>
+            <a class="vid-card" href="https://www.youtube.com/watch?v=3vKGLWzSXCA" target="_blank" rel="noopener">
+              <span class="vid-ic">▶</span>
+              <div><b>روابط الأفلييت خطوة بخطوة</b><small>طريقة عمل اللينك ومتابعة الطلبات</small></div>
+            </a>
+            <a class="vid-card" href="https://www.youtube.com/watch?v=oqqHK4wTADc" target="_blank" rel="noopener">
+              <span class="vid-ic">▶</span>
+              <div><b>شرح برنامج عمولة كامل</b><small>من التسجيل لحد أول تحويل</small></div>
+            </a>
+          </div>
+          <p class="hint" style="margin:.6rem 0 0">الفيديوهات دي محتوى تعليمي على يوتيوب من قنوات تانية، مش تابعة للمتجر.</p>
+        </div>
+      </section>
+
       <!-- الدعم -->
       <section class="pane" id="pane-support">
         <div class="dash-box">
@@ -367,7 +426,14 @@
       <div class="of-grid">
         <label class="full">اسم المنتج<input id="ofName" type="text" placeholder="اسم المنتج" required /></label>
         <label>الكمية<input id="ofQty" type="number" min="1" step="1" value="1" /></label>
-        <label>عمولتك<input id="ofMarkup" type="number" min="0" step="1" placeholder="0" /></label>
+        <label>عمولتك (كاش باك القطعة)<input id="ofMarkup" type="number" min="0" step="1" placeholder="0" /></label>
+        <label class="full">الكاش باك ده يروح فين؟
+          <select id="ofCashMode">
+            <option value="self">يضاف ليّا في المحفظة</option>
+            <option value="customer">أبعته للعميل (هدية منه للمحفظة)</option>
+            <option value="discount">يتخصم من قيمة الأوردر</option>
+          </select>
+        </label>
       </div>
       <p class="of-sec">بيانات العميل والتوصيل</p>
       <div class="of-grid">
@@ -428,8 +494,8 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270110b"></script>
-<script src="assets/sb.js?v=20270110b"></script>
-<script src="assets/dash.js?v=20270110b"></script>
+<script src="assets/eg-cities.js?v=20270111a"></script>
+<script src="assets/sb.js?v=20270111a"></script>
+<script src="assets/dash.js?v=20270111a"></script>
 </body>
 </html>

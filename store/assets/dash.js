@@ -98,9 +98,11 @@
       ai: 'مساعدك الذكي — منتجات، عمولات، وترشيح',
       notifs: 'تحديثات الطلبات والعمولات',
       reports: 'التقارير العامة',
+      guide: 'ازاي تشتغل — دليل وخطوات',
       team: 'فريقي والإحالات',
       profile: 'بيانات حساب المسوّق',
-      support: 'مساعدتك في أي مشكلة'
+      support: 'مساعدتك في أي مشكلة',
+      guide: 'دليل الشغل خطوة بخطوة'
     };
     if ($('#topSub')) $('#topSub').textContent = subs[tab] || '';
     document.body.classList.remove('ds-open');
@@ -780,9 +782,13 @@
     try { line = SB.qtyLine(unit, qty); } catch (e) { line = { total: unit * qty, save: 0 }; }
     var goods = Number(line.total) || 0;
     var markup = mk * qty;
+    var mode = (($('#ofCashMode') || {}).value || 'self');
     var comm = markup;
+    var discount = mode === 'discount' ? markup : 0;   /* يتخصم من قيمة الأوردر */
+    if (mode !== 'self') comm = 0;                      /* مش بتضاف للمسوّق */
     return { qty: qty, unit: unit, mk: mk, ship: ship, goods: goods, save: Number(line.save) || 0,
-             markup: markup, comm: comm, total: goods + markup + ship };
+             markup: markup, comm: comm, mode: mode, discount: discount,
+             total: Math.max(0, goods + (mode === 'self' ? markup : 0) + ship - discount) };
   }
   function paintOrdSum() {
     var box = $('#ofSum');
@@ -791,7 +797,11 @@
     box.innerHTML =
       '<div class="of-sum-row"><span>قيمة المنتج' + (t.qty > 1 ? ' <small>(بعد خصم ' + money(t.save) + ' للكمية)</small>' : '') + '</span><b>' + money(t.goods) + '</b></div>' +
       '<div class="of-sum-row"><span>سعر الشحن' + (t.ship ? '' : ' <small>(اختار المحافظة)</small>') + '</span><b>' + money(t.ship) + '</b></div>' +
-      '<div class="of-sum-row"><span>كاش باك المنتج <small>(بيتحسب لك على الأوردر)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
+      (t.mode === 'discount'
+        ? '<div class="of-sum-row"><span>خصم كاش باك للأوردر</span><b class="ok">-' + money(t.discount) + '</b></div>'
+        : (t.mode === 'customer'
+            ? '<div class="of-sum-row"><span>كاش باك بيروح للعميل</span><b class="ok">' + money(t.mk * t.qty) + '</b></div>'
+            : '<div class="of-sum-row"><span>كاش باك المنتج <small>(بيتحسب لك بعد فترة الاستبدال)</small></span><b class="ok">' + money(t.comm) + '</b></div>')) +
       '<div class="of-sum-row total"><span>الإجمالي</span><b>' + money(t.total) + '</b></div>';
   }
   function openOrderDialog(pre) {
@@ -864,7 +874,8 @@
     SB.createOrder({
       key: pre.uid || '', product_id: pre.uid || '', image_url: pre.image_url || null,
       name: name, qty: t.qty, price: t.unit, total: t.total, shipping: t.ship,
-      markup: t.mk, commission: t.comm, customer_name: cust, phone: phone, gov: gov, city: city,
+      markup: t.mk, commission: t.comm, cashback_mode: (($('#ofCashMode') || {}).value || 'self'),
+      customer_name: cust, phone: phone, gov: gov, city: city,
       address: addr, note: note, ref: (ST.profile && ST.profile.ref_code) || ''
     }).then(function () {
       btn.disabled = false; btn.textContent = 'حفظ الأوردر';
@@ -1039,9 +1050,45 @@
       set('#wPending', w.pending); set('#wConfirmed', w.confirmed);
       set('#wPaid', w.paid); set('#wAvailable', w.available);
       if ($('#payAmount')) $('#payAmount').max = Math.max(0, Math.round(w.available || 0));
+      if ($('#bonusHold') && w.hold_days != null) {
+        $('#bonusHold').textContent = 'الكاش باك بيتأكد بعد ' + w.hold_days + ' يوم من التسليم (فترة الاستبدال)';
+      }
     }).catch(function () {});
     paintPayouts();
+    paintBonus();
   }
+  function paintBonus() {
+    if (!SB.myBonus) return;
+    SB.myBonus().then(function (b) {
+      if (!b) return;
+      var d = b.daily || {}, m = b.monthly || {};
+      if ($('#bnDaily')) $('#bnDaily').textContent = money(d.amount || 0);
+      if ($('#bnMonthly')) $('#bnMonthly').textContent = money(m.amount || 0);
+      if ($('#bnDailyNext')) {
+        $('#bnDailyNext').textContent = d.next_orders
+          ? (d.count + ' متسلّم — فاضل ' + (d.next_orders - d.count) + ' للـ' + money(d.next_amount))
+          : (d.count + ' متسلّم — وصلت أعلى شريحة 👏');
+      }
+      if ($('#bnMonthlyNext')) {
+        $('#bnMonthlyNext').textContent = m.next_orders
+          ? (m.count + ' متسلّم — فاضل ' + (m.next_orders - m.count) + ' للـ' + money(m.next_amount))
+          : (m.count + ' متسلّم — وصلت أعلى شريحة 👏');
+      }
+    }).catch(function () {});
+    if (SB.bonusTiers && $('#bonusTable tbody')) {
+      SB.bonusTiers().then(function (rows) {
+        rows = (rows || []).slice();
+        if (!rows.length) { $('#bonusTable tbody').innerHTML = '<tr><td colspan="3" class="dash-empty">مفيش شرائح متسجلة.</td></tr>'; return; }
+        rows.sort(function (a, b) { return a.period === b.period ? a.orders - b.orders : (a.period === 'daily' ? -1 : 1); });
+        $('#bonusTable tbody').innerHTML = rows.map(function (r) {
+          return '<tr><td>' + (r.period === 'daily' ? 'يومي' : 'شهري') + '</td>' +
+            '<td>' + Number(r.orders).toLocaleString('ar-EG') + '</td>' +
+            '<td>' + money(r.amount) + '</td></tr>';
+        }).join('');
+      }).catch(function () {});
+    }
+  }
+
   function paintPayouts() {
     var tb = $('#payoutRows');
     if (!tb || !window.SB || !SB.myPayouts) return;
@@ -1351,12 +1398,46 @@
   ['#dsLogout', '#profLogout'].forEach(function (s) { $(s) && $(s).addEventListener('click', logout); });
 
   /* ---------------- تشغيل ---------------- */
+  /* شاشة دخول جوّه اللوحة بدل التحويل — مفيش شاشة بيضا في أي حالة */
+  function showGate() {
+    var side = $('#dashSide');
+    if (side) side.hidden = true;
+    var top = document.querySelector('.dash-top-actions');
+    if (top) top.hidden = true;
+    var c = $('#dashContent');
+    if (!c) return;
+    Array.prototype.forEach.call(c.querySelectorAll('.pane'), function (p) { p.classList.remove('on'); });
+    c.innerHTML =
+      '<div class="dash-box" style="max-width:520px; margin:2rem auto; text-align:center">' +
+        '<span class="logo-mark" style="margin:0 auto .8rem; display:grid">L</span>' +
+        '<h2 style="margin:0 0 .4rem; font-family:var(--font-head)">لوحة المسوّق</h2>' +
+        '<p style="margin:0 0 1rem; color:#7b8199; line-height:1.9">سجّل دخولك بحسابك عشان تشوف طلباتك، عمولاتك، وكود التتبع بتاعك.</p>' +
+        '<div style="display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap">' +
+          '<a class="btn btn-brand" href="login.html?next=marketer.html">تسجيل الدخول</a>' +
+          '<a class="btn btn-soft" href="register.html">حساب مسوّق جديد</a>' +
+          '<a class="btn btn-ghost2" href="index.html">المتجر</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function showCrash(msg) {
+    var c = $('#dashContent');
+    if (!c) return;
+    c.innerHTML = '<div class="dash-box" style="max-width:560px; margin:2rem auto">' +
+      '<h3 style="margin:0 0 .5rem">حصلت مشكلة في تحميل اللوحة</h3>' +
+      '<p style="margin:0 0 .8rem; color:#7b8199">جرّب تحديث الصفحة، ولو المشكلة كملت ابعتلنا الرسالة دي للدعم.</p>' +
+      '<pre style="white-space:pre-wrap; background:#fafbff; border:1px solid #e6e8f2; border-radius:12px; padding:.6rem; font-size:.78rem; direction:ltr; text-align:left">' +
+        esc(String(msg || '').slice(0, 300)) + '</pre>' +
+      '<div style="display:flex; gap:.5rem; margin-top:.7rem">' +
+        '<button class="btn btn-brand" onclick="location.reload()">تحديث الصفحة</button>' +
+        '<a class="btn btn-soft" href="support.html">الدعم</a>' +
+      '</div></div>';
+  }
+
   (async function boot() {
+   try {
     ST.me = SB.user();
-    if (!ST.me) {
-      location.replace('login.html?next=marketer.html');
-      return;
-    }
+    if (!ST.me) { showGate(); return; }
     var initial = (location.hash || '').replace('#', '') || 'overview';
     go(initial, true);
 
@@ -1403,7 +1484,6 @@
       ST.stats = stats || null;
       paintKpis();
     } catch (e) {}
-
     try {
       var all = await SB.allProducts();
       ST.products = (all || []).filter(function (p) { return String(p.name || '').trim(); });
@@ -1411,5 +1491,8 @@
     } catch (e) { paintCatalog(); }
 
     window.addEventListener('hashchange', function () { go((location.hash || '').replace('#', '') || 'overview', true); });
+   } catch (err) {
+     showCrash(err && (err.message || err));
+   }
   })();
 })();

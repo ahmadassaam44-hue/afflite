@@ -51,11 +51,39 @@
   function cls(s) { return STATUS_CLASS[s] || 'pending'; }
 
   /* ---------------- التابات ---------------- */
+  var PANE_TITLES = {
+    orders: 'الطلبات', products: 'إضافة منتج', manage: 'إدارة المنتجات والشحن',
+    shipping: 'أسعار الشحن', payouts: 'سحب العمولات', requests: 'طلبات المنتجات',
+    site: 'بيانات الموقع', faq: 'أسئلة وأجوبة البوت', ai: 'الذكاء الاصطناعي'
+  };
   function showPane(t) {
+    if (!PANE_TITLES[t]) t = 'orders';
     $$('.adm-tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
     $$('.adm-pane').forEach(function (p) { p.hidden = p.id !== 'ap-' + t; });
-    location.hash = t;
+    if ($('#admTitle')) $('#admTitle').textContent = 'لوحة الأدمن — ' + (PANE_TITLES[t] || '');
+    try { history.replaceState(null, '', '#' + t); } catch (e) { location.hash = t; }
+    closeAdmSide();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  /* سايد بار الأدمن (موبايل) */
+  function openAdmSide() {
+    if ($('#admSide')) $('#admSide').classList.add('open');
+    if ($('#admMask')) $('#admMask').classList.add('on');
+    document.body.classList.add('ds-open');
+  }
+  function closeAdmSide() {
+    if ($('#admSide')) $('#admSide').classList.remove('open');
+    if ($('#admMask')) $('#admMask').classList.remove('on');
+    document.body.classList.remove('ds-open');
+  }
+  $('#admBurger') && $('#admBurger').addEventListener('click', openAdmSide);
+  $('#admClose') && $('#admClose').addEventListener('click', closeAdmSide);
+  $('#admMask') && $('#admMask').addEventListener('click', closeAdmSide);
+  $('#admOut') && $('#admOut').addEventListener('click', function () {
+    try { SB.signOut(); } catch (e) {}
+    location.replace('login.html');
+  });
   $$('.adm-tab').forEach(function (b) {
     b.addEventListener('click', function () { showPane(b.getAttribute('data-t')); });
   });
@@ -447,8 +475,8 @@
   /* ---------------- تشغيل ---------------- */
   var me = SB.user();
   if (!me) {
-    $('#admGuard') && ($('#admGuard').hidden = false);
-    $('#admTabs') && ($('#admTabs').hidden = true);
+    /* صفحة الأدمن مش ظاهرة — أي حد يفتح اللينك بدون جلسة بيتبعت لتسجيل الدخول */
+    location.replace('login.html?next=admin.html');
     return;
   }
 

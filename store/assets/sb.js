@@ -487,6 +487,7 @@
       market_price: o.market_price != null ? o.market_price : null,
       markup: o.markup || 0,
       commission: o.commission || 0,
+      cashback_mode: o.cashback_mode || 'self',
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
       status: 'جديد'
@@ -757,6 +758,8 @@
 
   /* ---------------- المحفظة والسحوبات ---------------- */
   function myWallet() { return rpc('my_wallet', {}).catch(function () { return null; }); }
+  function myBonus() { return rpc('my_bonus', {}).catch(function () { return null; }); }
+  function bonusTiers() { return rpc('bonus_tiers_list', {}).catch(function () { return []; }); }
   function requestPayout(amount, method, account, accountName) {
     return rpc('request_payout', { p_amount: Number(amount) || 0, p_method: method || '',
                                    p_account: account || '', p_account_name: accountName || null });
@@ -999,6 +1002,8 @@
     teamMembers: teamMembers,
     teamStats: teamStats,
     myWallet: myWallet,
+    myBonus: myBonus,
+    bonusTiers: bonusTiers,
     requestPayout: requestPayout,
     myPayouts: myPayouts,
     savePayment: savePayment,

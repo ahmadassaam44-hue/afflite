@@ -408,3 +408,46 @@ header.site .search .btn-cta{border-radius:11px; padding:.45rem .9rem; font-size
 .sup-card p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.9; flex:1}
 .sup-card .btn{align-self:flex-start}
 .sup-note{color:var(--muted); font-size:.76rem; font-weight:700}
+
+/* ============ شات بوت العميل ============ */
+.bot-wrap{position:fixed; inset-inline-end:16px; inset-block-end:16px; z-index:95; display:flex; flex-direction:column; align-items:flex-end; gap:.5rem}
+.bot-fab{
+  display:inline-flex; align-items:center; gap:.45rem; background:linear-gradient(135deg,#5b4bff,#8b5cf6);
+  color:#fff; border:0; border-radius:999px; padding:.62rem .95rem; font-family:inherit; font-weight:900;
+  font-size:.88rem; cursor:pointer; box-shadow:0 14px 30px rgba(91,75,255,.35);
+}
+.bot-fab:hover{transform:translateY(-2px)}
+.bot-panel{
+  width:min(92vw,340px); background:#fff; border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 24px 60px rgba(15,20,45,.22); overflow:hidden; display:flex; flex-direction:column;
+}
+.bot-panel[hidden]{display:none}
+.bot-head{display:flex; align-items:center; gap:.5rem; padding:.7rem .8rem; background:#131a2b; color:#fff}
+.bot-av{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,#5b4bff,#8b5cf6); font-weight:900}
+.bot-head b{display:block; font-size:.9rem}
+.bot-head small{display:block; color:#9aa3bd; font-size:.7rem; font-weight:700}
+.bot-x{margin-inline-start:auto; background:none; border:0; color:#c9d0e2; font-size:.95rem; cursor:pointer}
+.bot-msgs{padding:.8rem; display:flex; flex-direction:column; gap:.5rem; max-height:min(52vh,340px); overflow-y:auto; background:#fafbff}
+.bot-msg{display:flex}
+.bot-msg.me{justify-content:flex-start; flex-direction:row-reverse}
+.bot-tx{
+  max-width:85%; padding:.55rem .7rem; border-radius:14px; font-size:.86rem; line-height:1.85;
+  background:#fff; border:1px solid #e9ebf4; color:#28304a;
+}
+.bot-msg.me .bot-tx{background:var(--brand); border-color:var(--brand); color:#fff}
+.bot-msg.typing .bot-tx{color:#8b90a8; font-style:italic}
+.bot-chips{display:flex; gap:.3rem; flex-wrap:wrap; padding:.5rem .7rem; border-top:1px solid #f0f1f7}
+.bot-chips button{
+  border:1px solid var(--line); background:#f7f8fd; border-radius:999px; padding:.25rem .6rem;
+  font-family:inherit; font-size:.74rem; font-weight:800; color:#4a4f68; cursor:pointer;
+}
+.bot-chips button:hover{border-color:var(--brand); color:var(--brand)}
+.bot-form{display:flex; gap:.4rem; padding:.6rem .7rem .75rem; border-top:1px solid #f0f1f7}
+.bot-form input{flex:1; border:1px solid var(--line); border-radius:12px; padding:.55rem .7rem; font-family:inherit; font-size:.86rem; outline:0}
+.bot-form input:focus{border-color:var(--brand)}
+.bot-send{border:0; border-radius:12px; background:var(--brand); color:#fff; font-family:inherit; font-weight:900; font-size:.82rem; padding:.55rem .9rem; cursor:pointer}
+@media (max-width:520px){
+  .bot-wrap{inset-inline-end:12px; inset-block-end:12px}
+  .bot-fab-tx{display:none}
+  .bot-fab{padding:.6rem; border-radius:50%}
+}
