@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T14:48:28Z",
+ "at": "2026-12-12T15:07:23Z",
  "steps": [
   {
    "step": "migration",
@@ -67,6 +67,18 @@
   },
   {
    "step": "admin_full_20261231",
+   "ok": true
+  },
+  {
+   "step": "admin_overview_20270101",
+   "ok": true
+  },
+  {
+   "step": "ov_smoke",
+   "ok": true
+  },
+  {
+   "step": "am_i_marketer_smoke",
    "ok": true
   },
   {
@@ -290,6 +302,15 @@
    "ok": true
   }
  ],
+ "ov_smoke": [
+  {
+   "s": {
+    "users": 3,
+    "stores": 1,
+    "landings": 0
+   }
+  }
+ ],
  "short_codes": [
   {
    "with_code": 159
@@ -481,19 +502,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
@@ -533,10 +554,6 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "reviews_public_read"
   },
   {
@@ -546,6 +563,10 @@
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -793,9 +814,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "7FA873D",
+    "ref_code": "B2795D4",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T14:49:24.6468+00:00",
+    "created_at": "2026-12-12T15:07:56.527699+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1086,7 +1107,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "D1D3607"
+   "rc": "7990898"
   }
  ],
  "t_cleanup_smoke": [
