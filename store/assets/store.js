@@ -761,6 +761,7 @@
               '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
               '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها</div>' +
               (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 كاش باك <b>' + window.SB.money(p.cashback) + '</b> على القطعة</div>' : '') +
+              '<div class="pd-comm" id="pdComm" hidden></div>' +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
               '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
                 '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
@@ -784,6 +785,19 @@
         '<div class="bundle-box" id="pdBundle"><div class="empty">بنحمّل البندل…</div></div>' +
         '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html">كل المنتجات ‹</a></div>' +
         '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
+
+      /* العمولة بتظهر للمسوّق بس — الزائر غير المسجّل مش بيشوفها */
+      if (window.SB.isMarketer) {
+        window.SB.isMarketer().then(function (yes) {
+          var el = $('#pdComm');
+          if (!yes || !el) return;
+          var c = Number(p.commission) || 0, cb = Number(p.cashback) || 0;
+          if (!c && !cb) return;
+          el.innerHTML = '🧑‍💼 عمولتك: <b>' + window.SB.money(c) + '</b> للقطعة' +
+            (cb ? ' · كاش باك العميل <b>' + window.SB.money(cb) + '</b>' : '');
+          el.hidden = false;
+        }).catch(function () {});
+      }
 
       $$('#productDetail .thumbs img').forEach(function (im) {
         im.onclick = function () {

@@ -729,3 +729,8 @@ html,body{overflow-x:clip}
 .pd-note{margin:.5rem 0; background:#fbfcff; border:1px solid #eef0fa; border-radius:14px; padding:.6rem .8rem}
 .pd-note b{display:block; font-size:.85rem; color:#20263f; margin-bottom:.2rem}
 .pd-note p{margin:0; font-size:.86rem; color:#5b6480; line-height:1.95; white-space:pre-line}
+
+/* عمولة المسوّق — بتظهر للمسوّق بس */
+.pd-comm{background:#f3f0ff; border:1px solid #e2dbff; color:#4b3bff; border-radius:12px;
+  padding:.5rem .7rem; font-weight:800; margin:.5rem 0 0; font-size:.92rem}
+.pd-comm b{font-weight:900}

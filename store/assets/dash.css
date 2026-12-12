@@ -722,3 +722,13 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 .st-banner-slot{background:#f8f9ff; border:1px solid #eef0fa; border-radius:14px; padding:.55rem}
 .st-banner-slot b{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:8px; background:#5b4bff; color:#fff; font-size:.75rem; margin-bottom:.35rem}
 .st-banner-slot select, .st-banner-slot input{width:100%; border:1px solid #e6e9f5; border-radius:10px; padding:.42rem .5rem; font-family:inherit; font-size:.8rem; margin-top:.3rem}
+
+/* شبكة أرقام الأدمن */
+.adm-stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.5rem}
+.adm-stat{background:#f7f8ff; border:1px solid #e9ecf9; border-radius:14px; padding:.6rem .7rem}
+.adm-stat span{display:block; color:#8b92ab; font-size:.72rem; font-weight:800; margin-bottom:.2rem}
+.adm-stat b{font-family:var(--font-head); font-size:1.15rem; color:#20263f; font-weight:900}
+.adm-stat.tone-brand{background:#f3f0ff; border-color:#e2dbff}
+.adm-stat.tone-brand b{color:#5b4bff}
+.adm-stat.tone-teal{background:#eefaf7; border-color:#cdeee7}
+.adm-stat.tone-teal b{color:#0d9488}

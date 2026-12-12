@@ -289,8 +289,8 @@
 
   /* ---------------- منتج واحد + منتجات مشابهة ---------------- */
   var allCache = null;
-  function allProducts() {
-    if (allCache) return Promise.resolve(allCache);
+  function allProducts(force) {
+    if (!force && allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
       var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active' +
@@ -852,6 +852,14 @@
     return rpc('admin_product_save', { p_uid: uid || null, p: data || {} });
   }
   function adminProductDelete(uid) { return rpc('admin_product_delete', { p_uid: uid }); }
+  function isMarketer() {
+    return rpc('am_i_marketer').then(function (v) { return v === true || v === 'true'; }).catch(function () { return false; });
+  }
+  /* بنبعت الخطأ للوحة عشان تعرضه بدل ما الصفحة تفضل فاضية */
+  function adminOverview() { return rpc('admin_overview', {}).then(function (v) { return v || {}; }); }
+  function adminStores() { return rpc('admin_stores', {}).then(function (v) { return v || []; }); }
+  function adminLandings() { return rpc('admin_landings', {}).then(function (v) { return v || []; }); }
+  function adminOrdersFull() { return rpc('admin_orders_full', {}).then(function (v) { return v || []; }); }
   function adminMarketers(q) {
     return rpc('admin_marketers', { p_query: q == null || q === '' ? null : String(q) }).catch(function () { return []; });
   }
@@ -1132,7 +1140,9 @@
     adminCustomerCashback: adminCustomerCashback,
     myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
-    amIAdmin: amIAdmin, adminProduct: adminProduct, adminProductSave: adminProductSave,
+    amIAdmin: amIAdmin, isMarketer: isMarketer, adminOverview: adminOverview,
+    adminStores: adminStores, adminLandings: adminLandings, adminOrdersFull: adminOrdersFull,
+    adminProduct: adminProduct, adminProductSave: adminProductSave,
     adminProductDelete: adminProductDelete, adminMarketers: adminMarketers,
     adminMarketerDelete: adminMarketerDelete, adminOrderDelete: adminOrderDelete,
     landingSave: landingSave, landingDelete: landingDelete,

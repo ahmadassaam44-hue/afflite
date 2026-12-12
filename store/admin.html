@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270116e" />
-<link rel="stylesheet" href="assets/store.css?v=20270116e" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270117a" />
+<link rel="stylesheet" href="assets/store.css?v=20270117a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270116e" />
-<link rel="stylesheet" href="assets/dash.css?v=20270116e" />
+<link rel="stylesheet" href="assets/theme.css?v=20270117a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270117a" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -36,9 +36,12 @@
 
     <nav class="adm-nav" id="admTabs" hidden>
       <p class="ds-sec">المتجر</p>
-      <button type="button" class="adm-tab on" data-t="orders"><span class="ic">🧾</span><span>الطلبات</span><em class="pill-n" id="admMsgBadge" hidden></em></button>
+      <button type="button" class="adm-tab on" data-t="overview"><span class="ic">📊</span><span>نظرة عامة</span></button>
+      <button type="button" class="adm-tab" data-t="orders"><span class="ic">🧾</span><span>الطلبات</span><em class="pill-n" id="admMsgBadge" hidden></em></button>
       <button type="button" class="adm-tab" data-t="customers"><span class="ic">👥</span><span>العملاء</span></button>
       <button type="button" class="adm-tab" data-t="marketers"><span class="ic">🧑‍💼</span><span>المسوّقين</span></button>
+      <button type="button" class="adm-tab" data-t="stores"><span class="ic">🏪</span><span>المتاجر</span></button>
+      <button type="button" class="adm-tab" data-t="landings"><span class="ic">🔗</span><span>صفحات الهبوط</span></button>
       <button type="button" class="adm-tab" data-t="products"><span class="ic">➕</span><span>إضافة منتج</span></button>
       <button type="button" class="adm-tab" data-t="manage"><span class="ic">🛍️</span><span>إدارة المنتجات</span></button>
       <button type="button" class="adm-tab" data-t="shipping"><span class="ic">🚚</span><span>أسعار الشحن</span></button>
@@ -91,6 +94,48 @@
       <button class="btn btn-brand" id="claimBtn" type="button">خلّي حسابي أدمن</button>
     </div>
 
+    <section class="adm-pane" id="ap-overview" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">نظرة عامة على الموقع</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="ovRefresh">تحديث الأرقام</button></div>
+        <div id="ovGrid" class="adm-stat-grid"><div class="dash-empty">بنحمّل…</div></div>
+      </div>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">الطلبات حسب المصدر</h3></div>
+        <div id="ovSrc" class="adm-stat-grid"><div class="dash-empty">بنحمّل…</div></div>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-stores" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">متاجر المسوّقين</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="stReload">تحديث</button></div>
+        <p class="hint" style="margin:.2rem 0 .6rem">كل متجر اتعمل: صاحبه، مشاهدات، منتجات، صفحات هبوط، طلبات ومبيعات.</p>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>المتجر</th><th>المسوّق</th><th>مشاهدات</th><th>منتجات</th><th>صفحات</th><th>طلبات</th><th>مبيعات</th><th>اتعمل</th><th></th></tr></thead>
+            <tbody id="admStRows"><tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint" id="admStCount"></p>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-landings" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">صفحات الهبوط</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="lpReload">تحديث</button></div>
+        <p class="hint" style="margin:.2rem 0 .6rem">كل صفحة عرض اتعملت: صاحبها، مشاهدات، طلبات، مبيعات، وحالتها.</p>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>الصفحة</th><th>الكود</th><th>المسوّق</th><th>السعر</th><th>مشاهدات</th><th>طلبات</th><th>مبيعات</th><th>حالة</th><th></th></tr></thead>
+            <tbody id="admLpRows"><tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint" id="admLpCount"></p>
+      </div>
+    </section>
+
     <section class="adm-pane on" id="ap-orders" hidden>
       <div class="panel">
         <div class="db-head"><h3>كل الطلبات</h3><input type="search" id="admOrdSearch" placeholder="ابحث برقم الطلب أو اسم العميل" /></div>
@@ -108,11 +153,13 @@
       <form class="panel form2" id="prodForm" autocomplete="off">
         <h2 id="prTitle" style="grid-column:1/-1; margin:0 0 .4rem; font-family:var(--font-head); font-size:1.1rem">إضافة منتج جديد</h2>
         <input id="prUid" type="hidden" />
+        <label class="full">اختار منتج من منتجات الموقع لتعديله بكل تفاصيله
+          <select id="prPick"><option value="">— منتج جديد (إضافة) —</option></select>
+        </label>
         <label>اسم المنتج<input id="prName" type="text" required placeholder="اسم المنتج" /></label>
         <label>السعر (جنيه)<input id="prPrice" type="number" min="0" step="1" placeholder="0" /></label>
         <label>عمولة القطعة الاسترشادية (جنيه)<input id="prComm" type="number" min="0" step="1" placeholder="0" /></label>
         <label>كاش باك القطعة (جنيه)<input id="prCash" type="number" min="0" step="1" placeholder="0" /></label>
-        <label>كاش باك إضافي (جنيه)<input id="prCashExtra" type="number" min="0" step="1" placeholder="0" /></label>
         <label>المخزون<input id="prStock" type="number" min="0" step="1" placeholder="100" /></label>
         <label class="full">لينك الصورة الرئيسية<input id="prImage" type="text" dir="ltr" placeholder="https://…" /></label>
         <label class="full">صور إضافية (لينك في كل سطر)<textarea id="prImages" rows="2" dir="ltr" placeholder="https://…"></textarea></label>
@@ -339,14 +386,11 @@
     </main>
   </div>
 </div>
-<p class="hint" style="text-align:center; margin:1rem auto 2rem; max-width:900px">
-  مقارنة الاستضافة الكاملة: <a href="files/hosting-compare-2026-11.pdf" download>تحميل تقرير مقارنة الاستضافة (PDF)</a>
-</p>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270116e"></script>
-<script src="assets/sb.js?v=20270116e"></script>
-<script src="assets/store.js?v=20270116e"></script>
-<script src="assets/admin.js?v=20270116e"></script>
+<script src="assets/eg-cities.js?v=20270117a"></script>
+<script src="assets/sb.js?v=20270117a"></script>
+<script src="assets/store.js?v=20270117a"></script>
+<script src="assets/admin.js?v=20270117a"></script>
 </body>
 </html>

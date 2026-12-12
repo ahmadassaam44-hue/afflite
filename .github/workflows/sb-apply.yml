@@ -23,6 +23,7 @@ on:
       - 'supabase/migrations/20261229_ai_always.sql'
       - 'supabase/migrations/20261230_store_banner_categories.sql'
       - 'supabase/migrations/20261231_admin_full.sql'
+      - 'supabase/migrations/20270101_admin_overview_roles.sql'
 
 permissions:
   contents: write
@@ -90,6 +91,9 @@ jobs:
               q(open('supabase/migrations/20261229_ai_always.sql', encoding='utf-8').read(), 'ai_always_20261229')
               q(open('supabase/migrations/20261230_store_banner_categories.sql', encoding='utf-8').read(), 'store_banner_20261230')
               q(open('supabase/migrations/20261231_admin_full.sql', encoding='utf-8').read(), 'admin_full_20261231')
+              q(open('supabase/migrations/20270101_admin_overview_roles.sql', encoding='utf-8').read(), 'admin_overview_20270101')
+              out['ov_smoke'] = q("select jsonb_build_object('users', (select count(*)::int from auth.users), 'stores', (select count(*)::int from public.marketer_stores), 'landings', (select count(*)::int from public.landing_pages)) as s;", 'ov_smoke')
+              q("select public.am_i_marketer();", 'am_i_marketer_smoke')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
