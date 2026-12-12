@@ -2,7 +2,8 @@
 -- 20261231_admin_full.sql
 -- تحكّم كامل للأدمن: إضافة/تعديل/حذف منتج بكل تفاصيله، حذف مسوّق، حذف طلب.
 -- + الأدمن أدمن فقط: ممنوع يدخل لوحة المسوّق.
--- آمن: إضافات فقط (add column if not exists / create or replace).
+-- آمن: إضافات فقط. الكتابة على products بتبني الأعمدة من السكيما الحقيقية
+--       (information_schema) عشان تشتغل مهما اختلفت أعمدة الجدول.
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -13,8 +14,17 @@ alter table public.products add column if not exists colors  jsonb not null defa
 alter table public.products add column if not exists details text;
 alter table public.products add column if not exists notes   text;
 
+-- مساعد: أعمدة جدول المنتجات الحقيقية
+create or replace function public._prod_cols()
+returns text[] language sql stable security definer set search_path = public as $fn$
+  select coalesce(array_agg(column_name::text), array[]::text[])
+    from information_schema.columns
+   where table_schema = 'public' and table_name = 'products'
+$fn$;
+grant execute on function public._prod_cols() to authenticated;
+
 -- ---------------------------------------------------------------------------
--- 2) هل أنا أدمن؟ (بترجع false عادي مش raise — عشان الصفحات تعرف تخفي/تظهر)
+-- 2) هل أنا أدمن؟
 -- ---------------------------------------------------------------------------
 create or replace function public.am_i_admin()
 returns boolean language sql stable security definer set search_path = public as $fn$
@@ -71,112 +81,142 @@ grant execute on function public.my_ensure_marketer() to authenticated;
 -- ---------------------------------------------------------------------------
 create or replace function public.admin_product(p_uid text)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
-declare me text; p public.products;
+declare me text; v jsonb;
 begin
   me := lower(coalesce(auth.jwt() ->> 'email', ''));
   if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;
-  select * into p from public.products where uid = p_uid;
-  if p.uid is null then return null; end if;
+  select to_jsonb(x) into v from public.products x where x.uid = p_uid;
+  if v is null then return null; end if;
   return jsonb_build_object(
-    'uid', p.uid, 'name', p.name, 'category', p.category,
-    'price', p.price_num, 'price_text', p.price_text,
-    'commission', coalesce(p.commission_num, p.commission, 0),
-    'cashback', coalesce(p.cashback_num, 0),
-    'cashback_extra', coalesce(p.cashback_extra_num, 0),
-    'stock', p.stock_num, 'image_url', p.image_url,
-    'images', coalesce(p.images, '[]'::jsonb),
-    'description', p.description, 'details', p.details, 'notes', p.notes,
-    'sizes', coalesce(p.sizes, '[]'::jsonb), 'colors', coalesce(p.colors, '[]'::jsonb),
-    'material', p.material, 'warranty', p.warranty, 'specs', p.specs,
-    'video_url', p.video_url, 'drive_url', p.drive_url,
-    'active', coalesce(p.is_active, true), 'hot', coalesce(p.hot, false),
-    'rank', p.rank_num, 'short_code', p.short_code, 'updated_at', p.updated_at);
+    'uid', v ->> 'uid', 'name', v ->> 'name', 'category', v ->> 'category',
+    'price', coalesce((v ->> 'price_num')::numeric, 0), 'price_text', v ->> 'price_text',
+    'commission', coalesce((v ->> 'commission_num')::numeric, (v ->> 'commission')::numeric, 0),
+    'cashback', coalesce((v ->> 'cashback_num')::numeric, 0),
+    'cashback_extra', coalesce((v ->> 'cashback_extra_num')::numeric, 0),
+    'stock', coalesce((v ->> 'stock_num')::numeric, (v ->> 'stock')::numeric, 0),
+    'image_url', coalesce(v ->> 'image_url', v -> 'images' ->> 0),
+    'images', coalesce(v -> 'images', '[]'::jsonb),
+    'description', v ->> 'description', 'details', v ->> 'details', 'notes', v ->> 'notes',
+    'sizes', coalesce(v -> 'sizes', '[]'::jsonb), 'colors', coalesce(v -> 'colors', '[]'::jsonb),
+    'material', v ->> 'material', 'warranty', v ->> 'warranty', 'specs', v -> 'specs',
+    'video_url', v ->> 'video_url', 'drive_url', v ->> 'drive_url',
+    'active', coalesce((v ->> 'is_active')::boolean, true),
+    'hot', coalesce((v ->> 'hot')::boolean, false),
+    'rank', coalesce((v ->> 'rank_num')::numeric, 999),
+    'short_code', v ->> 'short_code', 'updated_at', v ->> 'updated_at');
 end $fn$;
 grant execute on function public.admin_product(text) to authenticated;
 
 -- ---------------------------------------------------------------------------
--- 5) حفظ منتج كامل (إضافة أو تعديل) — كل الحقول اللي الموقع بيعرضها
+-- 5) حفظ منتج كامل (إضافة أو تعديل) — بيبني الأعمدة من السكيما الحقيقية
 -- ---------------------------------------------------------------------------
 create or replace function public.admin_product_save(p_uid text default null, p jsonb default '{}'::jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
-declare me text; uid2 text; nm text; prc numeric; sc text;
+declare
+  me text; uid2 text; newp boolean;
+  pairs jsonb := '{}'::jsonb;
+  c_list text; v_list text; set_list text; v_sql text;
+  v_num numeric; v_txt text;
 begin
   me := lower(coalesce(auth.jwt() ->> 'email', ''));
   if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;
   if p is null or jsonb_typeof(p) <> 'object' then raise exception 'bad payload'; end if;
 
-  nm := nullif(trim(coalesce(p ->> 'name', '')), '');
-  prc := nullif(p ->> 'price', '')::numeric;
+  newp := coalesce(trim(coalesce(p_uid, '')), '') = '';
+  uid2 := case when newp
+               then coalesce(nullif(trim(coalesce(p ->> 'uid', '')), ''),
+                             'adm-' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 12))
+               else p_uid end;
 
-  if coalesce(trim(coalesce(p_uid, '')), '') = '' then
-    /* إضافة منتج جديد */
-    if nm is null then raise exception 'اسم المنتج مطلوب'; end if;
-    uid2 := coalesce(nullif(trim(coalesce(p ->> 'uid', '')), ''), 'adm-' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 12));
-    sc := upper(substr(md5(uid2 || clock_timestamp()::text), 1, 6));
-    while exists (select 1 from public.products x where x.short_code = sc) loop
-      sc := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 6));
-    end loop;
-
-    insert into public.products(
-      uid, plat, id, name, category, price_num, price_text, orig_suggested,
-      commission, commission_num, cashback_num, cashback_extra_num,
-      stock, stock_num, image_url, images, description, details, notes,
-      sizes, colors, material, warranty, specs, video_url, drive_url,
-      is_active, hot, rank_num, short_code, updated_at)
-    values (
-      uid2, 'lang', uid2, nm, nullif(trim(coalesce(p ->> 'category', '')), ''),
-      coalesce(prc, 0), trim(to_char(coalesce(prc, 0), 'FM999999990')) || ' جنيه', coalesce(prc, 0),
-      coalesce(nullif(p ->> 'commission', '')::numeric, 0), coalesce(nullif(p ->> 'commission', '')::numeric, 0),
-      coalesce(nullif(p ->> 'cashback', '')::numeric, 0), coalesce(nullif(p ->> 'cashback_extra', '')::numeric, 0),
-      coalesce(nullif(p ->> 'stock', '')::numeric, 100)::int, coalesce(nullif(p ->> 'stock', '')::numeric, 100)::int,
-      nullif(trim(coalesce(p ->> 'image_url', '')), ''),
-      coalesce(case when jsonb_typeof(p -> 'images') = 'array' then p -> 'images' end, '[]'::jsonb),
-      p ->> 'description', p ->> 'details', p ->> 'notes',
-      coalesce(case when jsonb_typeof(p -> 'sizes') = 'array' then p -> 'sizes' end, '[]'::jsonb),
-      coalesce(case when jsonb_typeof(p -> 'colors') = 'array' then p -> 'colors' end, '[]'::jsonb),
-      nullif(trim(coalesce(p ->> 'material', '')), ''),
-      nullif(trim(coalesce(p ->> 'warranty', '')), ''),
-      case when jsonb_typeof(p -> 'specs') = 'object' then p -> 'specs'
-           when jsonb_typeof(p -> 'specs') = 'array' then p -> 'specs' end,
-      nullif(trim(coalesce(p ->> 'video_url', '')), ''),
-      nullif(trim(coalesce(p ->> 'drive_url', '')), ''),
-      coalesce((p ->> 'active')::boolean, true), coalesce((p ->> 'hot')::boolean, false),
-      coalesce(nullif(p ->> 'rank', '')::numeric, 999), sc, now());
-    return public.admin_product(uid2);
+  if newp then
+    if coalesce(trim(coalesce(p ->> 'name', '')), '') = '' then raise exception 'اسم المنتج مطلوب'; end if;
+    pairs := pairs || jsonb_build_object('uid', quote_literal(uid2));
+    /* لو الأعمدة دي موجودة في السكيما الحقيقية بتتملى، ولو مش موجودة بتتشال تلقائي */
+    pairs := pairs || jsonb_build_object('id', quote_literal(uid2));
+    pairs := pairs || jsonb_build_object('plat', quote_literal('lang'));
+    pairs := pairs || jsonb_build_object('source_status', quote_literal('active'));
+    pairs := pairs || jsonb_build_object('name', quote_literal(trim(p ->> 'name')));
+  elsif p ? 'name' then
+    pairs := pairs || jsonb_build_object('name', coalesce(quote_literal(nullif(trim(coalesce(p ->> 'name', '')), '')), 'null'));
   end if;
 
-  /* تعديل منتج موجود */
-  update public.products set
-    name = coalesce(nm, name),
-    category = case when p ? 'category' then nullif(trim(coalesce(p ->> 'category', '')), '') else category end,
-    price_num = coalesce(prc, price_num),
-    price_text = case when prc is null then price_text else trim(to_char(prc, 'FM999999990')) || ' جنيه' end,
-    commission_num = case when p ? 'commission' then coalesce(nullif(p ->> 'commission', '')::numeric, 0) else commission_num end,
-    commission = case when p ? 'commission' then coalesce(nullif(p ->> 'commission', '')::numeric, 0) else commission end,
-    cashback_num = case when p ? 'cashback' then coalesce(nullif(p ->> 'cashback', '')::numeric, 0) else cashback_num end,
-    cashback_extra_num = case when p ? 'cashback_extra' then coalesce(nullif(p ->> 'cashback_extra', '')::numeric, 0) else cashback_extra_num end,
-    stock_num = case when p ? 'stock' then coalesce(nullif(p ->> 'stock', '')::numeric, 0)::int else stock_num end,
-    stock = case when p ? 'stock' then coalesce(nullif(p ->> 'stock', '')::numeric, 0)::int else stock end,
-    image_url = case when p ? 'image_url' then nullif(trim(coalesce(p ->> 'image_url', '')), '') else image_url end,
-    images = case when jsonb_typeof(p -> 'images') = 'array' then p -> 'images' else images end,
-    description = case when p ? 'description' then p ->> 'description' else description end,
-    details = case when p ? 'details' then p ->> 'details' else details end,
-    notes = case when p ? 'notes' then p ->> 'notes' else notes end,
-    sizes = case when jsonb_typeof(p -> 'sizes') = 'array' then p -> 'sizes' else sizes end,
-    colors = case when jsonb_typeof(p -> 'colors') = 'array' then p -> 'colors' else colors end,
-    material = case when p ? 'material' then nullif(trim(coalesce(p ->> 'material', '')), '') else material end,
-    warranty = case when p ? 'warranty' then nullif(trim(coalesce(p ->> 'warranty', '')), '') else warranty end,
-    specs = case when p ? 'specs' then nullif(p -> 'specs', 'null'::jsonb) else specs end,
-    video_url = case when p ? 'video_url' then nullif(trim(coalesce(p ->> 'video_url', '')), '') else video_url end,
-    drive_url = case when p ? 'drive_url' then nullif(trim(coalesce(p ->> 'drive_url', '')), '') else drive_url end,
-    is_active = case when p ? 'active' then coalesce((p ->> 'active')::boolean, true) else is_active end,
-    hot = case when p ? 'hot' then coalesce((p ->> 'hot')::boolean, false) else hot end,
-    rank_num = case when p ? 'rank' then coalesce(nullif(p ->> 'rank', '')::numeric, 999) else rank_num end,
-    updated_at = now()
-  where uid = p_uid;
+  -- نصوص
+  foreach v_txt in array array['category','description','details','notes','material','warranty','video_url','drive_url','image_url'] loop
+    if p ? v_txt then
+      pairs := pairs || jsonb_build_object(v_txt, coalesce(quote_literal(nullif(trim(coalesce(p ->> v_txt, '')), '')), 'null'));
+    end if;
+  end loop;
 
-  if not found then raise exception 'product not found'; end if;
-  return public.admin_product(p_uid);
+  -- أرقام
+  foreach v_txt in array array['price','commission','cashback','cashback_extra','stock','rank'] loop
+    if p ? v_txt and nullif(trim(coalesce(p ->> v_txt, '')), '') is not null then
+      v_num := (p ->> v_txt)::numeric;
+      pairs := pairs || jsonb_build_object(v_txt, coalesce(quote_literal(v_num), '0'));
+      if v_txt = 'price' then
+        pairs := pairs || jsonb_build_object('price_num', quote_literal(v_num));
+        pairs := pairs || jsonb_build_object('price_text', quote_literal(trim(to_char(v_num, 'FM999999990')) || ' جنيه'));
+      end if;
+      if v_txt = 'commission' then
+        pairs := pairs || jsonb_build_object('commission_num', quote_literal(v_num));
+        pairs := pairs || jsonb_build_object('commission', quote_literal(v_num));
+      end if;
+      if v_txt = 'cashback' then
+        pairs := pairs || jsonb_build_object('cashback_num', quote_literal(v_num));
+      end if;
+      if v_txt = 'cashback_extra' then
+        pairs := pairs || jsonb_build_object('cashback_extra_num', quote_literal(v_num));
+      end if;
+      if v_txt = 'stock' then
+        pairs := pairs || jsonb_build_object('stock_num', quote_literal(v_num));
+        pairs := pairs || jsonb_build_object('stock', quote_literal(v_num::int));
+      end if;
+      if v_txt = 'rank' then
+        pairs := pairs || jsonb_build_object('rank_num', quote_literal(v_num));
+      end if;
+    end if;
+  end loop;
+
+  -- مصفوفات
+  foreach v_txt in array array['images','sizes','colors'] loop
+    if jsonb_typeof(p -> v_txt) = 'array' then
+      pairs := pairs || jsonb_build_object(v_txt, quote_literal((p -> v_txt)::text) || '::jsonb');
+    end if;
+  end loop;
+
+  -- منطقي
+  if p ? 'active' then
+    pairs := pairs || jsonb_build_object('is_active', case when (p ->> 'active')::boolean then 'true' else 'false' end);
+  end if;
+  if p ? 'hot' then
+    pairs := pairs || jsonb_build_object('hot', case when (p ->> 'hot')::boolean then 'true' else 'false' end);
+  end if;
+
+  -- كود اللينك القصير لو موجود العمود
+  if newp then
+    pairs := pairs || jsonb_build_object('short_code', quote_literal(upper(substr(md5(uid2), 1, 6))));
+  end if;
+  pairs := pairs || jsonb_build_object('updated_at', 'now()');
+
+  if newp then
+    select string_agg(format('%I', e.key), ', ' order by e.key),
+           string_agg(e.value, ', ' order by e.key)
+      into c_list, v_list
+      from jsonb_each_text(pairs) e
+     where e.key = any (public._prod_cols());
+    if coalesce(c_list, '') = '' then raise exception 'products table has no writable columns'; end if;
+    v_sql := format('insert into public.products (%s) values (%s)', c_list, v_list);
+    execute v_sql;
+  else
+    select string_agg(format('%I = %s', e.key, e.value), ', ' order by e.key)
+      into set_list
+      from jsonb_each_text(pairs) e
+     where e.key = any (public._prod_cols());
+    if coalesce(set_list, '') = '' then raise exception 'nothing to update'; end if;
+    execute format('update public.products set %s where uid = %L', set_list, uid2);
+    if not found then raise exception 'product not found'; end if;
+  end if;
+
+  return public.admin_product(uid2);
 end $fn$;
 grant execute on function public.admin_product_save(text, jsonb) to authenticated;
 
@@ -191,18 +231,27 @@ begin
   me := lower(coalesce(auth.jwt() ->> 'email', ''));
   if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;
   if coalesce(trim(p_uid), '') = '' then raise exception 'uid required'; end if;
+  if not exists (select 1 from public.products where uid = p_uid) then raise exception 'product not found'; end if;
 
-  delete from public.landing_pages l
-   where l.product_id in (select id from public.marketer_products where source_uid = p_uid);
-  get diagnostics n_lp = row_count;
+  if to_regclass('public.landing_pages') is not null then
+    delete from public.landing_pages l
+     where l.product_id in (select id from public.marketer_products where source_uid = p_uid);
+    get diagnostics n_lp = row_count;
+  end if;
 
-  delete from public.marketer_products where source_uid = p_uid;
-  get diagnostics mk = row_count;
+  if to_regclass('public.marketer_products') is not null then
+    delete from public.marketer_products where source_uid = p_uid;
+    get diagnostics mk = row_count;
+  end if;
 
-  delete from public.reviews where product_uid = p_uid;
-  delete from public.likes where product_id = p_uid;
+  if to_regclass('public.reviews') is not null then
+    execute 'delete from public.reviews where product_uid = $1' using p_uid;
+  end if;
+  if to_regclass('public.likes') is not null then
+    execute 'delete from public.likes where product_id = $1' using p_uid;
+  end if;
+
   delete from public.products where uid = p_uid;
-  if not found then raise exception 'product not found'; end if;
 
   return jsonb_build_object('ok', true, 'marketer_copies', mk, 'landing_pages', n_lp);
 end $fn$;
@@ -256,13 +305,23 @@ begin
   select ref_code into rc from public.marketers where lower(email) = lower(trim(coalesce(p_email, '')));
   if rc is null then raise exception 'marketer not found'; end if;
 
-  delete from public.landing_pages where ref_code = rc;
-  get diagnostics n_lp = row_count;
-  delete from public.marketer_products where ref_code = rc;
-  get diagnostics n_pr = row_count;
-  delete from public.marketer_stores where ref_code = rc;
-  delete from public.notifications where lower(user_email) = lower(trim(p_email));
-  delete from public.customers where ref_code = rc;
+  if to_regclass('public.landing_pages') is not null then
+    delete from public.landing_pages where ref_code = rc;
+    get diagnostics n_lp = row_count;
+  end if;
+  if to_regclass('public.marketer_products') is not null then
+    delete from public.marketer_products where ref_code = rc;
+    get diagnostics n_pr = row_count;
+  end if;
+  if to_regclass('public.marketer_stores') is not null then
+    delete from public.marketer_stores where ref_code = rc;
+  end if;
+  if to_regclass('public.customers') is not null then
+    delete from public.customers where ref_code = rc;
+  end if;
+  if to_regclass('public.notifications') is not null then
+    delete from public.notifications where lower(user_email) = lower(trim(p_email));
+  end if;
   delete from public.marketers where ref_code = rc;
 
   return jsonb_build_object('ok', true, 'ref_code', rc, 'products', n_pr, 'landing_pages', n_lp);
@@ -270,7 +329,7 @@ end $fn$;
 grant execute on function public.admin_marketer_delete(text) to authenticated;
 
 -- ---------------------------------------------------------------------------
--- 8) حذف طلب (مع عمولته وإشعاراته) — للطلبات الوهمية/المكررة
+-- 8) حذف طلب (مع عمولته وكاش باكه وإشعاراته) — للطلبات الوهمية/المكررة
 -- ---------------------------------------------------------------------------
 create or replace function public.admin_order_delete(p_id bigint)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -278,18 +337,25 @@ declare me text;
 begin
   me := lower(coalesce(auth.jwt() ->> 'email', ''));
   if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;
+  if not exists (select 1 from public.orders where id = p_id) then raise exception 'order not found'; end if;
 
-  delete from public.order_messages where order_id = p_id;
-  delete from public.commissions where order_id = p_id;
-  delete from public.customer_cashback where order_id = p_id;
+  if to_regclass('public.order_messages') is not null then
+    delete from public.order_messages where order_id = p_id;
+  end if;
+  if to_regclass('public.commissions') is not null then
+    delete from public.commissions where order_id = p_id;
+  end if;
+  if to_regclass('public.customer_cashback') is not null then
+    delete from public.customer_cashback where order_id = p_id;
+  end if;
   delete from public.orders where id = p_id;
-  if not found then raise exception 'order not found'; end if;
+
   return jsonb_build_object('ok', true);
 end $fn$;
 grant execute on function public.admin_order_delete(bigint) to authenticated;
 
 -- ---------------------------------------------------------------------------
--- 9) admin_products: بيرجّع العمولة كمان (كانت ناقصة → الجدول كان بيظهر 0)
+-- 9) admin_products: بيرجّع العمولة والمقاسات/الألوان (للجدول في لوحة الأدمن)
 -- ---------------------------------------------------------------------------
 create or replace function public.admin_products(p_query text default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -300,18 +366,21 @@ begin
   q := lower(nullif(trim(coalesce(p_query, '')), ''));
   return coalesce((
     select jsonb_agg(jsonb_build_object(
-             'uid', uid, 'name', name, 'price', price_num, 'stock', stock_num,
-             'commission', coalesce(commission_num, commission, 0),
-             'cashback', coalesce(cashback_num, 0),
-             'category', category, 'active', coalesce(is_active, true), 'updated_at', updated_at,
-             'sizes', coalesce(jsonb_array_length(sizes), 0),
-             'colors', coalesce(jsonb_array_length(colors), 0),
-             'image', (case when jsonb_typeof(images) = 'array' and jsonb_array_length(images) > 0
-                            then images ->> 0 else image_url end))
-           order by coalesce(rank_num, 999), name)
-      from public.products
-     where q is null or lower(coalesce(name, '')) like '%' || q || '%'
-            or lower(coalesce(category, '')) like '%' || q || '%'
+             'uid', v ->> 'uid', 'name', v ->> 'name',
+             'price', coalesce((v ->> 'price_num')::numeric, 0),
+             'stock', coalesce((v ->> 'stock_num')::numeric, (v ->> 'stock')::numeric, 0),
+             'commission', coalesce((v ->> 'commission_num')::numeric, (v ->> 'commission')::numeric, 0),
+             'cashback', coalesce((v ->> 'cashback_num')::numeric, 0),
+             'category', v ->> 'category',
+             'active', coalesce((v ->> 'is_active')::boolean, true),
+             'updated_at', v ->> 'updated_at',
+             'sizes', jsonb_array_length(coalesce(v -> 'sizes', '[]'::jsonb)),
+             'colors', jsonb_array_length(coalesce(v -> 'colors', '[]'::jsonb)),
+             'image', coalesce(v ->> 'image_url', v -> 'images' ->> 0))
+           order by coalesce((v ->> 'rank_num')::numeric, 999), v ->> 'name')
+      from (select to_jsonb(x) as v from public.products x) s
+     where q is null or lower(coalesce(v ->> 'name', '')) like '%' || q || '%'
+            or lower(coalesce(v ->> 'category', '')) like '%' || q || '%'
      limit 400), '[]'::jsonb);
 end $fn$;
 grant execute on function public.admin_products(text) to authenticated;
@@ -327,23 +396,44 @@ create or replace function public.admin_update_product(
   p_cashback numeric default null, p_category text default null, p_active boolean default null,
   p_commission numeric default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
-declare me text;
+declare me text; pairs jsonb := '{}'::jsonb; set_list text;
 begin
   me := lower(coalesce(auth.jwt() ->> 'email', ''));
   if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;
-  update public.products
-     set name = coalesce(nullif(trim(p_name), ''), name),
-         price_num = coalesce(p_price, price_num),
-         price_text = case when p_price is null then price_text else trim(to_char(p_price, 'FM999999990')) || ' جنيه' end,
-         stock_num = coalesce(p_stock, stock_num),
-         stock = coalesce(p_stock::int, stock),
-         commission_num = coalesce(p_commission, commission_num),
-         commission = coalesce(p_commission, commission),
-         cashback_num = coalesce(p_cashback, cashback_num),
-         category = coalesce(nullif(trim(p_category), ''), category),
-         is_active = coalesce(p_active, is_active),
-         updated_at = now()
-   where uid = p_uid;
+
+  if coalesce(trim(coalesce(p_name, '')), '') <> '' then
+    pairs := pairs || jsonb_build_object('name', quote_literal(trim(p_name)));
+  end if;
+  if p_price is not null then
+    pairs := pairs || jsonb_build_object('price_num', quote_literal(p_price));
+    pairs := pairs || jsonb_build_object('price_text', quote_literal(trim(to_char(p_price, 'FM999999990')) || ' جنيه'));
+  end if;
+  if p_stock is not null then
+    pairs := pairs || jsonb_build_object('stock_num', quote_literal(p_stock));
+    pairs := pairs || jsonb_build_object('stock', quote_literal(p_stock::int));
+  end if;
+  if p_commission is not null then
+    pairs := pairs || jsonb_build_object('commission_num', quote_literal(p_commission));
+    pairs := pairs || jsonb_build_object('commission', quote_literal(p_commission));
+  end if;
+  if p_cashback is not null then
+    pairs := pairs || jsonb_build_object('cashback_num', quote_literal(p_cashback));
+  end if;
+  if coalesce(trim(coalesce(p_category, '')), '') <> '' then
+    pairs := pairs || jsonb_build_object('category', quote_literal(trim(p_category)));
+  end if;
+  if p_active is not null then
+    pairs := pairs || jsonb_build_object('is_active', case when p_active then 'true' else 'false' end);
+  end if;
+  pairs := pairs || jsonb_build_object('updated_at', 'now()');
+
+  select string_agg(format('%I = %s', e.key, e.value), ', ' order by e.key)
+    into set_list
+    from jsonb_each_text(pairs) e
+   where e.key = any (public._prod_cols());
+  if coalesce(set_list, '') = '' then raise exception 'nothing to update'; end if;
+  execute format('update public.products set %s where uid = %L', set_list, p_uid);
+
   return jsonb_build_object('ok', true);
 end $fn$;
 grant execute on function public.admin_update_product(text, text, numeric, numeric, numeric, text, boolean, numeric) to authenticated;
