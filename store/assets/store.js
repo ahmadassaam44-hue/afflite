@@ -236,6 +236,9 @@
 
   function paintActions() {
     paintTopLinks();
+    var u0 = window.SB.user();
+    var heroJoin = document.querySelector('.hero-cta a[href="register.html"]');
+    if (heroJoin) heroJoin.hidden = !!u0;
     var acts = $('#navActions');
     if (!acts) return;
     var u = window.SB.user();
