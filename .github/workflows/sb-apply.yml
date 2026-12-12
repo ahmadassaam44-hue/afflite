@@ -40,6 +40,7 @@ on:
       - 'supabase/migrations/20270115_auth_search_path.sql'
       - 'supabase/migrations/20270116_auth_users_fix.sql'
       - 'supabase/migrations/20270117_cleanup_probe.sql'
+      - 'supabase/migrations/20270118_security_hardening.sql'
       - 'supabase/migrations/20270118_landing_wa.sql'
       - 'supabase/migrations/20270119_landing_wa_fix.sql'
       - '.github/scripts/smoke_admin.sql'
@@ -60,6 +61,7 @@ jobs:
       - name: التنفيذ
         env:
           SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.request, urllib.error
@@ -131,90 +133,38 @@ jobs:
               q(open('supabase/migrations/20270115_auth_search_path.sql', encoding='utf-8').read(), 'auth_path_20270115')
               q(open('supabase/migrations/20270116_auth_users_fix.sql', encoding='utf-8').read(), 'auth_users_20270116')
               q(open('supabase/migrations/20270117_cleanup_probe.sql', encoding='utf-8').read(), 'cleanup_20270117')
+              q(open('supabase/migrations/20270118_security_hardening.sql', encoding='utf-8').read(), 'security_hardening_20270118')
               q(open('supabase/migrations/20270118_landing_wa.sql', encoding='utf-8').read(), 'landing_wa_20270118')
               q(open('supabase/migrations/20270119_landing_wa_fix.sql', encoding='utf-8').read(), 'landing_wa_fix_20270119')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
-              # ضبط باسورد الأدمن من GoTrue نفسه (أضمن من التحديث المباشر)
-              try:
-                  _req = urllib.request.Request('https://api.supabase.com/v1/projects/%s/api-keys' % REF,
-                                                headers={'Authorization': 'Bearer ' + TOKEN})
-                  with urllib.request.urlopen(_req, timeout=60) as _r:
-                      _keys = json.loads(_r.read().decode())
-                  _svc = next((k.get('api_key') for k in _keys if k.get('name') == 'service_role'), None)
-                  _rows = q("select id::text as id, email from auth.users where lower(email)='admin@lang.com'", 'admin_uid')
-                  _uid = (_rows or [{}])[0].get('id')
-                  out['admin_uid'] = _uid
-                  if _svc and _uid:
-                      _body = json.dumps({'password': 'ahmed01061959129', 'email_confirm': True}).encode()
-                      _req = urllib.request.Request(
-                          'https://%s.supabase.co/auth/v1/admin/users/%s' % (REF, _uid),
-                          data=_body,
-                          headers={'apikey': _svc, 'Authorization': 'Bearer ' + _svc, 'Content-Type': 'application/json'},
-                          method='PUT')
-                      with urllib.request.urlopen(_req, timeout=60) as _r:
-                          out['admin_pw_sync'] = {'ok': True, 'status': _r.status}
-                      print('admin_pw_sync OK')
-                  else:
-                      out['admin_pw_sync'] = {'ok': False, 'reason': 'no service key or uid'}
-              except Exception as _e:
-                  out['admin_pw_sync'] = {'ok': False, 'error': str(_e)[:300]}
-                  print('admin_pw_sync FAIL', str(_e)[:200])
-
-              # اختبار حقيقي: هل الحساب admin@lang.com بيدخل بالباسورد؟
-              def _login(email, pw):
+              # تحديث باسورد الأدمن فقط لو ADMIN_PASS متعرف في GitHub Secrets (بدون كلمات سر مكتوبة في الكود)
+              _admin_pw = (os.environ.get('ADMIN_PASS') or '').strip()
+              if _admin_pw:
                   try:
-                      _b = json.dumps({'email': email, 'password': pw}).encode()
-                      _rq = urllib.request.Request(
-                          'https://%s.supabase.co/auth/v1/token?grant_type=password' % REF,
-                          data=_b, headers={'apikey': ANON, 'Content-Type': 'application/json'}, method='POST')
-                      with urllib.request.urlopen(_rq, timeout=60) as _rw:
-                          _d2 = json.loads(_rw.read().decode())
-                          return {'ok': bool(_d2.get('access_token')), 'user': (_d2.get('user') or {}).get('email')}
-                  except urllib.error.HTTPError as _he:
-                      return {'ok': False, 'code': _he.code, 'body': _he.read().decode()[:400]}
-                  except Exception as _ee:
-                      return {'ok': False, 'error': str(_ee)[:200]}
-
-              # هل التسجيل الجديد شغّال؟ (للتأكد إن المشكلة في مسار الباسورد بس)
-              try:
-                  _b3 = json.dumps({'email': 'probe_%d@example.com' % int(time.time()), 'password': 'Probe123456!'}).encode()
-                  _rq3 = urllib.request.Request('https://%s.supabase.co/auth/v1/signup' % REF, data=_b3,
-                      headers={'apikey': ANON, 'Content-Type': 'application/json'}, method='POST')
-                  with urllib.request.urlopen(_rq3, timeout=60) as _rw3:
-                      _d3 = json.loads(_rw3.read().decode())
-                      out['signup_probe'] = {'ok': bool(_d3.get('access_token') or _d3.get('id')), 'keys': list(_d3.keys())[:6]}
-              except urllib.error.HTTPError as _he3:
-                  out['signup_probe'] = {'ok': False, 'code': _he3.code, 'body': _he3.read().decode()[:300]}
-              except Exception as _ee3:
-                  out['signup_probe'] = {'ok': False, 'error': str(_ee3)[:200]}
-
-              try:
-                  _pr = q("select email from auth.users where email like 'probe_%' order by created_at desc limit 1", 'probe_email')
-                  _pe = (_pr or [{}])[0].get('email')
-                  out['probe_email'] = _pe
-                  if _pe:
-                      out['login_probe'] = _login(_pe, 'Probe123456!')
-              except Exception as _e4:
-                  out['login_probe'] = {'ok': False, 'error': str(_e4)[:200]}
-
-              out['login_admin_new'] = _login('admin@lang.com', 'ahmed01061959129')
-              out['login_admin_old'] = _login('admin@lang.com', 'ahmed123456')
-              out['login_amdin'] = _login('amdin@lang.com', 'ahmed123456')
-
-              try:
-                  _body = json.dumps({'email': 'admin@lang.com', 'password': 'ahmed01061959129'}).encode()
-                  _req = urllib.request.Request(
-                      'https://%s.supabase.co/auth/v1/token?grant_type=password' % REF,
-                      data=_body,
-                      headers={'apikey': ANON, 'Content-Type': 'application/json'},
-                      method='POST')
-                  with urllib.request.urlopen(_req, timeout=60) as _r:
-                      _d = json.loads(_r.read().decode())
-                      out['admin_login'] = {'ok': bool(_d.get('access_token')), 'user': (_d.get('user') or {}).get('email')}
-                  print('admin_login OK')
-              except Exception as _e:
-                  out['admin_login'] = {'ok': False, 'error': str(_e)[:200]}
-                  print('admin_login FAIL', str(_e)[:200])
+                      _req = urllib.request.Request('https://api.supabase.com/v1/projects/%s/api-keys' % REF,
+                                                    headers={'Authorization': 'Bearer ' + TOKEN})
+                      with urllib.request.urlopen(_req, timeout=60) as _r:
+                          _keys = json.loads(_r.read().decode())
+                      _svc = next((k.get('api_key') for k in _keys if k.get('name') == 'service_role'), None)
+                      _rows = q("select id::text as id, email from auth.users where lower(email)='admin@lang.com'", 'admin_uid')
+                      _uid = (_rows or [{}])[0].get('id')
+                      out['admin_uid'] = _uid
+                      if _svc and _uid:
+                          _body = json.dumps({'password': _admin_pw, 'email_confirm': True}).encode()
+                          _req = urllib.request.Request(
+                              'https://%s.supabase.co/auth/v1/admin/users/%s' % (REF, _uid),
+                              data=_body,
+                              headers={'apikey': _svc, 'Authorization': 'Bearer ' + _svc, 'Content-Type': 'application/json'},
+                              method='PUT')
+                          with urllib.request.urlopen(_req, timeout=60) as _r:
+                              out['admin_pw_sync'] = {'ok': True, 'status': _r.status}
+                          print('admin_pw_sync OK')
+                      else:
+                          out['admin_pw_sync'] = {'ok': False, 'reason': 'no service key or uid'}
+                  except Exception as _e:
+                      out['admin_pw_sync'] = {'ok': False, 'error': str(_e)[:300]}
+              else:
+                  out['admin_pw_sync'] = {'ok': True, 'skipped': 'ADMIN_PASS secret not set'}
               out['admin_rpc_smoke'] = q(open('.github/scripts/smoke_admin.sql', encoding='utf-8').read(), 'admin_rpc_smoke')
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
               time.sleep(10)
