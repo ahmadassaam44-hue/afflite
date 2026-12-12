@@ -134,7 +134,11 @@ begin
     /* لو الأعمدة دي موجودة في السكيما الحقيقية بتتملى، ولو مش موجودة بتتشال تلقائي */
     pairs := pairs || jsonb_build_object('id', quote_literal(uid2));
     pairs := pairs || jsonb_build_object('plat', quote_literal('lang'));
-    pairs := pairs || jsonb_build_object('platform', quote_literal('lang'));
+    /* platform مرتبط بجدول platforms — بناخد قيمة موجودة فعلًا */
+    pairs := pairs || jsonb_build_object('platform',
+      coalesce((select quote_literal(x.platform) from public.products x
+                 where nullif(trim(coalesce(x.platform, '')), '') is not null limit 1),
+               quote_literal('store')));
     pairs := pairs || jsonb_build_object('ext_id', quote_literal(uid2));
     pairs := pairs || jsonb_build_object('source_status', quote_literal('active'));
     pairs := pairs || jsonb_build_object('name', quote_literal(trim(p ->> 'name')));
