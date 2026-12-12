@@ -134,6 +134,7 @@ begin
     /* لو الأعمدة دي موجودة في السكيما الحقيقية بتتملى، ولو مش موجودة بتتشال تلقائي */
     pairs := pairs || jsonb_build_object('id', quote_literal(uid2));
     pairs := pairs || jsonb_build_object('plat', quote_literal('lang'));
+    pairs := pairs || jsonb_build_object('platform', quote_literal('lang'));
     pairs := pairs || jsonb_build_object('source_status', quote_literal('active'));
     pairs := pairs || jsonb_build_object('name', quote_literal(trim(p ->> 'name')));
   elsif p ? 'name' then
