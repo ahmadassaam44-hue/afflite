@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T14:41:04Z",
+ "at": "2026-12-12T14:45:34Z",
  "steps": [
   {
    "step": "migration",
@@ -228,7 +228,7 @@
   {
    "step": "t_admin_product_flow",
    "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  23502: null value in column \\\"ext_id\\\" of relation \\\"products\\\" violates not-null constraint\\nDETAIL:  Failing row contains (adm-2f7f71c0e19f, lang, null, منتج أدمن تجربة, , 321, 321 جنيه, 44, 7, [\\\"https://x/1.jpg\\\"], [], [], , , [\\\"M\\\", \\\"L\\\"], [\\\"أسود\\\"], , {}, 2026-12-12 14:41:43.344201+00, 0, مصر, تجربة, t, null, null, {}, null, null, null, null, ["
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  23503: insert or update on table \\\"products\\\" violates foreign key constraint \\\"products_platform_fkey\\\"\\nDETAIL:  Key (platform)=(lang) is not present in table \\\"platforms\\\".\\nCONTEXT:  SQL statement \\\"insert into public.products (cashback_num, category, colors, commission_num, details, ext_id, images, is_active, name, notes, platform, price_num, price"
   },
   {
    "step": "t_admin_lists",
@@ -482,19 +482,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
+   "policyname": "orders_guest_insert"
+  },
+  {
+   "tablename": "orders",
    "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "payouts",
@@ -534,6 +534,10 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "reviews_public_read"
   },
   {
@@ -543,10 +547,6 @@
   {
    "tablename": "reviews",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -794,9 +794,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "62C1623",
+    "ref_code": "2D30006",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T14:41:33.157424+00:00",
+    "created_at": "2026-12-12T14:46:29.969924+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1073,7 +1073,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "49EDAC8"
+   "rc": "B2D6B6C"
   }
  ],
  "t_cleanup_smoke": [
