@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T01:33:12Z",
+ "at": "2026-12-12T02:01:29Z",
  "steps": [
   {
    "step": "migration",
@@ -23,6 +23,10 @@
   },
   {
    "step": "site_ref_20261220",
+   "ok": true
+  },
+  {
+   "step": "brand_20261221",
    "ok": true
   },
   {
@@ -149,7 +153,7 @@
   ],
   "marketers": [
    {
-    "n": 0
+    "n": 1
    }
   ],
   "profiles": [
@@ -555,7 +559,7 @@
  "t_site_info": [
   {
    "v": {
-    "site_name": "Daily Store",
+    "site_name": "لانج-lang",
     "site_phone": "",
     "support_wa": "",
     "support_email": ""
@@ -564,7 +568,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "7313818"
+   "rc": "9A2E7CE"
   }
  ],
  "t_cleanup_smoke": [
