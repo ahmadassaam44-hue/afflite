@@ -206,6 +206,8 @@
     'الكمية المتاحة': 'Available quantity',
     'كلم البائع': 'Contact seller',
     'كلم البائع على واتساب': 'Chat with the seller on WhatsApp',
+    'لانج-lang — منتجات مختارة، أسعار واضحة، وطلب في دقيقة.': 'Lang-lang — selected products, clear prices, order in a minute.',
+    'لو محتاج مساعدة كلّم البائع من الزرار فوق.': 'Need help? Message the seller using the button above.',
     'الدفع عند الاستلام · شحن لكل المحافظات · استبدال خلال 14 يوم': 'Cash on delivery · Shipping to all governorates · 14-day exchange',
     'اطلب الآن — الدفع عند الاستلام': 'Order now — pay on delivery',
     'تفاصيل العرض': 'Offer details',
