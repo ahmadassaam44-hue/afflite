@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:07:23Z",
+ "at": "2026-12-12T15:24:38Z",
  "steps": [
   {
    "step": "migration",
@@ -79,6 +79,22 @@
   },
   {
    "step": "am_i_marketer_smoke",
+   "ok": true
+  },
+  {
+   "step": "import_accounts_20270102",
+   "ok": true
+  },
+  {
+   "step": "import_rpcs",
+   "ok": true
+  },
+  {
+   "step": "admin_accounts_seed_20270103",
+   "ok": true
+  },
+  {
+   "step": "admin_accounts",
    "ok": true
   },
   {
@@ -311,6 +327,32 @@
    }
   }
  ],
+ "import_rpcs": [
+  {
+   "proname": "admin_products_import"
+  },
+  {
+   "proname": "admin_user_delete"
+  },
+  {
+   "proname": "admin_user_save"
+  },
+  {
+   "proname": "admin_users_list"
+  }
+ ],
+ "admin_accounts": [
+  {
+   "email": "admin@lang.com",
+   "has_pw": true,
+   "confirmed": true
+  },
+  {
+   "email": "amdin@lang.com",
+   "has_pw": true,
+   "confirmed": true
+  }
+ ],
  "short_codes": [
   {
    "with_code": 159
@@ -339,7 +381,7 @@
   ],
   "profiles": [
    {
-    "n": 1
+    "n": 3
    }
   ],
   "shipping": [
@@ -778,9 +820,20 @@
   {
    "email": "admin@lang.com",
    "created_at": "2026-12-11 23:18:28.186432+00"
+  },
+  {
+   "email": "amdin@lang.com",
+   "created_at": "2026-12-12 15:24:56.326966+00"
   }
  ],
  "admin_auth_user": [
+  {
+   "email": "amdin@lang.com",
+   "has_password": true,
+   "confirmed": true,
+   "last_sign_in_at": null,
+   "banned": false
+  },
   {
    "email": "admin@lang.com",
    "has_password": true,
@@ -791,7 +844,7 @@
  ],
  "auth_users_total": [
   {
-   "n": 3
+   "n": 4
   }
  ],
  "mk_profile_cols": [
@@ -814,9 +867,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "B2795D4",
+    "ref_code": "8A0081E",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T15:07:56.527699+00:00",
+    "created_at": "2026-12-12T15:25:14.929422+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1107,7 +1160,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "7990898"
+   "rc": "50CC0DF"
   }
  ],
  "t_cleanup_smoke": [
