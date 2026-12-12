@@ -35,6 +35,7 @@ on:
       - 'supabase/migrations/20270110_ai_default_model.sql'
       - 'supabase/migrations/20270111_site_texts.sql'
       - 'supabase/migrations/20270112_cashback_orders_fix.sql'
+      - 'supabase/migrations/20270113_cashback_fix2.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -118,6 +119,7 @@ jobs:
               q(open('supabase/migrations/20270110_ai_default_model.sql', encoding='utf-8').read(), 'ai_model_20270110')
               q(open('supabase/migrations/20270111_site_texts.sql', encoding='utf-8').read(), 'site_texts_20270111')
               q(open('supabase/migrations/20270112_cashback_orders_fix.sql', encoding='utf-8').read(), 'cashback_fix_20270112')
+              q(open('supabase/migrations/20270113_cashback_fix2.sql', encoding='utf-8').read(), 'cashback_fix_20270113')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               out['admin_rpc_smoke'] = q(open('.github/scripts/smoke_admin.sql', encoding='utf-8').read(), 'admin_rpc_smoke')
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
