@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T21:35:12Z",
+ "at": "2026-12-12T21:45:26Z",
  "steps": [
   {
    "step": "migration",
@@ -151,6 +151,10 @@
   },
   {
    "step": "security_hardening_20270118",
+   "ok": true
+  },
+  {
+   "step": "admin_products_cashback_20270119",
    "ok": true
   },
   {
@@ -633,8 +637,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "5785c3ec-ea95-4b62-aa43-b7fdb37f0832",
-    "req": 97,
+    "id": "d5715742-0202-4b81-9d27-e2bfe5e4655c",
+    "req": 100,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -672,6 +676,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "d5715742-0202-4b81-9d27-e2bfe5e4655c",
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "req_id": 102,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
    "id": "5785c3ec-ea95-4b62-aa43-b7fdb37f0832",
    "status": "done",
    "err": "Request contains an invalid argument.",
@@ -684,28 +695,21 @@
    "err": "Request contains an invalid argument.",
    "req_id": 96,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "916bef1e-5044-4c3c-bf1f-55a1b82e18cd",
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "req_id": 93,
-   "model": "gemini-3.5-flash-lite"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 99,
+   "id": 102,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3v1mR0wphO2y2478l09jqeD2sxjQzZVcXQSvYYLo8wKRlULh0TsLgo9DI3S0l/v6cMYh+D6FFCulFUQR5sf+sg1Ndt"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3v50N0C8vAfasFWkfoyi1CkajeN2nHI8do8zlfhOevYPL154B/EwD8IaXvziVgyiTSoC131qZgivIfEKQlrL1GJ5JM"
   },
   {
-   "id": 98,
+   "id": 101,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 97,
+   "id": 100,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -748,17 +752,17 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 99,
+   "id": 102,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3v1mR0wphO2y2478l09jqeD2sxjQzZVcXQSvYYLo8wKRlULh0TsLgo9DI3S0l/v6cMYh+D6FFCulFUQR5sf+sg1Ndt"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3v50N0C8vAfasFWkfoyi1CkajeN2nHI8do8zlfhOevYPL154B/EwD8IaXvziVgyiTSoC131qZgivIfEKQlrL1GJ5JM"
   },
   {
-   "id": 98,
+   "id": 101,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 97,
+   "id": 100,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -786,6 +790,12 @@
    "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
+   "created_at": "2026-12-12 21:46:47.61649+00"
+  },
+  {
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 21:36:07.55684+00"
   },
   {
@@ -793,12 +803,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 21:26:24.991718+00"
-  },
-  {
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "model": "gemini-3.5-flash-lite",
-   "created_at": "2026-12-12 20:43:33.468514+00"
   }
  ],
  "admin_accounts": [
@@ -815,14 +819,14 @@
  ],
  "auth_insert": [
   {
-   "id": "6a1778cc-f3a0-48b8-ba57-a1350e1b3540",
+   "id": "ed135963-30cd-44b4-ac14-1f6027d79cf0",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "6a1778cc-f3a0-48b8-ba57-a1350e1b3540"
+   "user_id": "ed135963-30cd-44b4-ac14-1f6027d79cf0"
   }
  ],
  "short_codes": [
@@ -1024,15 +1028,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
    "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -1052,11 +1056,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_views",
@@ -1080,15 +1084,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
    "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -1340,9 +1344,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "E617157",
+    "ref_code": "C541C4E",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T21:37:50.34763+00:00",
+    "created_at": "2026-12-12T21:48:54.33812+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1638,7 +1642,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "7CC8226"
+   "rc": "11610BB"
   }
  ],
  "t_cleanup_smoke": [
