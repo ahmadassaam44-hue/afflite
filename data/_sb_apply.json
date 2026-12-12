@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:58:14Z",
+ "at": "2026-12-12T01:01:36Z",
  "steps": [
   {
    "step": "migration",
@@ -107,8 +107,7 @@
   },
   {
    "step": "t_comm_trigger",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  22P02: invalid input syntax for type uuid: \\\"shopmart#2040eda4-fccd-45e4-a1f7-27e25e73cfb4\\\"\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
+   "ok": true
   }
  ],
  "short_codes": [
@@ -295,11 +294,11 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
@@ -307,7 +306,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
@@ -335,11 +334,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "products",
@@ -351,15 +350,15 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "services",
@@ -542,5 +541,9 @@
    "v": "⚠️ الصورة كبيرة أو مش موجودة"
   }
  ],
- "t_comm_trigger": null
+ "t_comm_trigger": [
+  {
+   "done": 1
+  }
+ ]
 }
