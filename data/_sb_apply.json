@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:27:47Z",
+ "at": "2026-12-12T15:30:59Z",
  "steps": [
   {
    "step": "migration",
@@ -375,14 +375,14 @@
  ],
  "auth_insert": [
   {
-   "id": "4b3f6e16-0d8d-46a8-bbac-b5de561a4fb5",
+   "id": "afd0f6ec-f089-4037-b22d-8b55f3865a6b",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "4b3f6e16-0d8d-46a8-bbac-b5de561a4fb5"
+   "user_id": "afd0f6ec-f089-4037-b22d-8b55f3865a6b"
   }
  ],
  "short_codes": [
@@ -580,11 +580,11 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
@@ -616,11 +616,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "products",
@@ -628,19 +628,19 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
-   "policyname": "public read"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
    "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -899,9 +899,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "43F7F83",
+    "ref_code": "B1D1E8E",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T15:28:27.161985+00:00",
+    "created_at": "2026-12-12T15:31:40.163337+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1192,7 +1192,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "1F6A16C"
+   "rc": "B87CE45"
   }
  ],
  "t_cleanup_smoke": [
