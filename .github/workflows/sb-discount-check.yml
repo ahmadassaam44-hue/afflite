@@ -41,6 +41,13 @@ jobs:
           q("select column_name, data_type from information_schema.columns "
             "where table_schema='public' and table_name='products' and column_name='old_price';",'col')
           q("select count(*)::int n, count(old_price)::int with_old from public.products;",'counts')
+          q("select column_name from information_schema.columns where table_schema='public' "
+            "and table_name='landing_pages' and column_name in ('gallery','video_url','features','qty_offers') "
+            "order by column_name;",'landing_cols')
+          q("select proname, pg_get_function_identity_arguments(oid) args from pg_proc "
+            "where pronamespace='public'::regnamespace and proname in "
+            "('admin_set_qty_offers','admin_set_discount','my_landing_save','landing_public','admin_save_site') "
+            "order by proname;",'fns')
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps(out,ensure_ascii=False)[:1200])
           PYEOF
