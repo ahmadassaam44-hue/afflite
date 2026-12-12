@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T16:50:21Z",
+ "at": "2026-12-12T17:12:59Z",
  "steps": [
   {
    "step": "migration",
@@ -122,9 +122,12 @@
    "ok": true
   },
   {
+   "step": "site_texts_20270111",
+   "ok": true
+  },
+  {
    "step": "admin_rpc_smoke",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42601: syntax error at or near \\\"v\\\"\\nLINE 9:   begin v; perform public.admin_faq_list(); r := r || jsonb_build_object('admin_faq_list', 1);\\n                ^\\n\"}"
+   "ok": true
   },
   {
    "step": "ai_live_start",
@@ -426,7 +429,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 4,
+    "users": 3,
     "stores": 2,
     "landings": 0
    }
@@ -446,12 +449,31 @@
    "proname": "admin_users_list"
   }
  ],
- "admin_rpc_smoke": null,
+ "admin_rpc_smoke": [
+  {
+   "smoke": {
+    "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة\", \"pay_note\"",
+    "admin_orders": 0,
+    "admin_stores": 2,
+    "ai_status_ok": true,
+    "cashback_err": "column o.order_no does not exist",
+    "admin_payouts": 0,
+    "admin_faq_list": 0,
+    "admin_landings": 0,
+    "admin_products": 159,
+    "categories_all": 9,
+    "admin_customers": 0,
+    "admin_marketers": 2,
+    "admin_users_list": 4,
+    "admin_overview_products": 159
+   }
+  }
+ ],
  "ai_live_start": [
   {
    "r": {
-    "id": "3e5c3f8f-e6f5-4bfd-8127-1b59a8f0dbdb",
-    "req": 58,
+    "id": "98e4b847-40fd-404b-bcae-62f05a2e481c",
+    "req": 59,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -488,6 +510,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "98e4b847-40fd-404b-bcae-62f05a2e481c",
+   "status": "done",
+   "err": "",
+   "req_id": 59,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "3e5c3f8f-e6f5-4bfd-8127-1b59a8f0dbdb",
    "status": "done",
    "err": "",
@@ -500,16 +529,14 @@
    "err": "",
    "req_id": 57,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "2833b6ad-3d16-42c5-89ac-28a714ce02b3",
-   "status": "done",
-   "err": "",
-   "req_id": 56,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 59,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sd8UwsSYk7/OroxfZWLu8mZKbgZgdniz3TUzAVDRugQGY4rMM0hV+INlg2B8X4Q6OUPYVfZQEvHCt8fYG82ZLlsyp"
+  },
   {
    "id": 58,
    "status_code": 200,
@@ -519,11 +546,6 @@
    "id": 57,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تسلم! عشان أكمل لك الطلب، ممكن تبعتلنا الاسم بالكامل، رقم الموبايل، والعنوان بالتفصيل؟\\nأو تقدر تطلبها بنفسك مباشرة من صفحة المنتج على الموقع.\\"
-  },
-  {
-   "id": 56,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"شوكة مساج الرأس عاملا ٤٣٠ ج فقط ✨ \\nوالشحن بيوصلك لحد باب البيت في خلال ١–٣ أيام عمل لأي محافظة في مصر، والدفع عند الاستلام. \\nتحب أساعدك تطلبه"
   }
  ],
  "ai_live_poll4": [
@@ -564,6 +586,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 59,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sd8UwsSYk7/OroxfZWLu8mZKbgZgdniz3TUzAVDRugQGY4rMM0hV+INlg2B8X4Q6OUPYVfZQEvHCt8fYG82ZLlsyp"
+  },
+  {
    "id": 58,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tZmG0e0oTcWe4c+MJSTFOvGPDrMYUgb6V+H5ZNHO9AlQ4HzAzT9ri0Ker5yZ0xO0TFpscA3NuULFBDophHwI5DWBq"
@@ -572,11 +599,6 @@
    "id": 57,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تسلم! عشان أكمل لك الطلب، ممكن تبعتلنا الاسم بالكامل، رقم الموبايل، والعنوان بالتفصيل؟\\nأو تقدر تطلبها بنفسك مباشرة من صفحة المنتج على الموقع.\\"
-  },
-  {
-   "id": 56,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"شوكة مساج الرأس عاملا ٤٣٠ ج فقط ✨ \\nوالشحن بيوصلك لحد باب البيت في خلال ١–٣ أيام عمل لأي محافظة في مصر، والدفع عند الاستلام. \\nتحب أساعدك تطلبه"
   }
  ],
  "ai_cfg": [
@@ -602,6 +624,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 17:13:44.442332+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 16:51:09.146101+00"
   },
   {
@@ -609,12 +637,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 16:42:42.208703+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 16:42:33.361897+00"
   }
  ],
  "admin_accounts": [
@@ -631,14 +653,14 @@
  ],
  "auth_insert": [
   {
-   "id": "7ce62922-7c9c-4ecb-98de-8e1032f12808",
+   "id": "e294d0a1-daed-41af-a32e-1b033690ede1",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "7ce62922-7c9c-4ecb-98de-8e1032f12808"
+   "user_id": "e294d0a1-daed-41af-a32e-1b033690ede1"
   }
  ],
  "short_codes": [
@@ -824,15 +846,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -840,11 +858,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
    "policyname": "orders_guest_insert"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
@@ -860,11 +882,15 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
@@ -875,16 +901,12 @@
    "policyname": "public write"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public read"
-  },
-  {
    "tablename": "products",
    "policyname": "public read"
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -892,11 +914,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public read"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1116,17 +1138,17 @@
  ],
  "admin_auth_user": [
   {
-   "email": "amdin@lang.com",
+   "email": "admin@lang.com",
    "has_password": true,
    "confirmed": true,
    "last_sign_in_at": null,
    "banned": false
   },
   {
-   "email": "admin@lang.com",
+   "email": "amdin@lang.com",
    "has_password": true,
    "confirmed": true,
-   "last_sign_in_at": "2026-12-12 12:12:23.833408+00",
+   "last_sign_in_at": null,
    "banned": false
   }
  ],
@@ -1155,9 +1177,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "D4732A0",
+    "ref_code": "ECE14FB",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T16:53:38.282556+00:00",
+    "created_at": "2026-12-12T17:16:15.341305+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1439,7 +1461,12 @@
  "t_site_info": [
   {
    "v": {
+    "hero_sub": "الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة",
+    "pay_note": "الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.",
+    "foot_note": "شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة",
+    "ship_note": "الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.",
     "site_name": "لانج-lang",
+    "hero_title": "منتجات بيتية وإلكترونيات بأسعار واضحة",
     "site_phone": "",
     "support_wa": "",
     "support_email": ""
@@ -1448,7 +1475,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "22BC2E1"
+   "rc": "5AD843E"
   }
  ],
  "t_cleanup_smoke": [
