@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T21:45:26Z",
+ "at": "2026-12-12T23:21:55Z",
  "steps": [
   {
    "step": "migration",
@@ -155,6 +155,10 @@
   },
   {
    "step": "admin_products_cashback_20270119",
+   "ok": true
+  },
+  {
+   "step": "product_discounts_20270212",
    "ok": true
   },
   {
@@ -540,7 +544,7 @@
      "auth_triggers": []
     },
     "null_diff": null,
-    "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة\", \"pay_note\"",
+    "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات \", \"pay_note\": \"الدفع عند ا",
     "admin_user": {
      "id": "e991ec8f-93fb-4ecb-85b7-f57c6708dc60",
      "aud": "authenticated",
@@ -637,8 +641,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "d5715742-0202-4b81-9d27-e2bfe5e4655c",
-    "req": 100,
+    "id": "27af237f-ff14-498d-9943-337559ecb928",
+    "req": 104,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -676,6 +680,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "27af237f-ff14-498d-9943-337559ecb928",
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "req_id": 106,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
    "id": "d5715742-0202-4b81-9d27-e2bfe5e4655c",
    "status": "done",
    "err": "Request contains an invalid argument.",
@@ -688,28 +699,21 @@
    "err": "Request contains an invalid argument.",
    "req_id": 99,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "d71c57d0-2afb-4c9c-8122-4f49b3ec5f0f",
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "req_id": 96,
-   "model": "gemini-3.5-flash-lite"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 102,
+   "id": 106,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3v50N0C8vAfasFWkfoyi1CkajeN2nHI8do8zlfhOevYPL154B/EwD8IaXvziVgyiTSoC131qZgivIfEKQlrL1GJ5JM"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3tcn3a3H06ikFApIBmDgmidkxdDIyFqhi8TcDBKpjJCtSN1Vsbf81igz9R+P1ndxBBU4vP8eGJ+xGyQX3zucEOOolb"
   },
   {
-   "id": 101,
+   "id": 105,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 100,
+   "id": 104,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -752,17 +756,17 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 102,
+   "id": 106,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3v50N0C8vAfasFWkfoyi1CkajeN2nHI8do8zlfhOevYPL154B/EwD8IaXvziVgyiTSoC131qZgivIfEKQlrL1GJ5JM"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3tcn3a3H06ikFApIBmDgmidkxdDIyFqhi8TcDBKpjJCtSN1Vsbf81igz9R+P1ndxBBU4vP8eGJ+xGyQX3zucEOOolb"
   },
   {
-   "id": 101,
+   "id": 105,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 100,
+   "id": 104,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -790,6 +794,12 @@
    "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
+   "created_at": "2026-12-12 23:22:51.970486+00"
+  },
+  {
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 21:46:47.61649+00"
   },
   {
@@ -797,12 +807,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 21:36:07.55684+00"
-  },
-  {
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "model": "gemini-3.5-flash-lite",
-   "created_at": "2026-12-12 21:26:24.991718+00"
   }
  ],
  "admin_accounts": [
@@ -819,14 +823,14 @@
  ],
  "auth_insert": [
   {
-   "id": "ed135963-30cd-44b4-ac14-1f6027d79cf0",
+   "id": "48b5d35b-30dc-4f75-b721-99e8c45439ec",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "ed135963-30cd-44b4-ac14-1f6027d79cf0"
+   "user_id": "48b5d35b-30dc-4f75-b721-99e8c45439ec"
   }
  ],
  "short_codes": [
@@ -996,11 +1000,11 @@
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read"
+   "policyname": "categories_public_read"
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read"
+   "policyname": "cat_read"
   },
   {
    "tablename": "commissions",
@@ -1028,15 +1032,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
    "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
@@ -1068,11 +1072,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public update"
   },
   {
    "tablename": "products",
@@ -1084,7 +1088,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
@@ -1092,7 +1096,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -1104,11 +1108,11 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read"
+   "policyname": "shipping_rates_public_read"
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read"
+   "policyname": "ship_read"
   },
   {
    "tablename": "site_news",
@@ -1315,7 +1319,7 @@
    "email": "admin@lang.com",
    "has_password": true,
    "confirmed": true,
-   "last_sign_in_at": "2026-12-12 20:43:08.369777+00",
+   "last_sign_in_at": "2026-12-12 22:23:02.903858+00",
    "banned": false
   }
  ],
@@ -1344,9 +1348,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "C541C4E",
+    "ref_code": "55BCC79",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T21:48:54.33812+00:00",
+    "created_at": "2026-12-12T23:24:38.677188+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1628,21 +1632,21 @@
  "t_site_info": [
   {
    "v": {
-    "hero_sub": "الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة",
+    "hero_sub": "الدفع عند الاستلام — شحن لكل المحافظات ",
     "pay_note": "الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.",
-    "foot_note": "شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة",
+    "foot_note": "شحن لكل المحافظات — دفع عند الاستلام",
     "ship_note": "الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.",
     "site_name": "لانج-lang",
     "hero_title": "منتجات بيتية وإلكترونيات بأسعار واضحة",
     "site_phone": "",
-    "support_wa": "",
-    "support_email": ""
+    "support_wa": "01507778077",
+    "support_email": "wafferlyx@gmail.com"
    }
   }
  ],
  "t_ensure_marketer": [
   {
-   "rc": "11610BB"
+   "rc": "DC481C0"
   }
  ],
  "t_cleanup_smoke": [
