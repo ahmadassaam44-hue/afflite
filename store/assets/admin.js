@@ -452,8 +452,20 @@
     return;
   }
 
-  $('#admTabs').hidden = false;
-  showPane((location.hash || '').replace('#', '') || 'orders');
+  /* تأكيد صلاحية الأدمن قبل عرض اللوحة */
+  if (SB.adminCheck) {
+    SB.adminCheck().then(function () {
+      $('#admTabs').hidden = false;
+      showPane((location.hash || '').replace('#', '') || 'orders');
+    }).catch(function (e) {
+      $('#admTabs').hidden = true;
+      if ($('#admNoAdmin')) $('#admNoAdmin').hidden = false;
+      console.warn('admin check failed:', e && e.message);
+    });
+  } else {
+    $('#admTabs').hidden = false;
+    showPane((location.hash || '').replace('#', '') || 'orders');
+  }
 
 
   /* ---------------- إدارة المنتجات (كاش باك/سعر/مخزون/إظهار) ---------------- */

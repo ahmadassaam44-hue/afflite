@@ -773,6 +773,7 @@
   }
 
   /* ---------------- إدارة المنتجات والأقسام (أدمن) ---------------- */
+  function adminCheck() { return rpc('admin_products', { p_query: null }); }
   function adminProducts(q) { return rpc('admin_products', { p_query: q || null }).catch(function () { return []; }); }
   function adminUpdateProduct(o) {
     o = o || {};
@@ -1003,6 +1004,7 @@
     savePayment: savePayment,
     adminPayouts: adminPayouts,
     adminSetPayout: adminSetPayout,
+    adminCheck: adminCheck,
     adminProducts: adminProducts,
     adminUpdateProduct: adminUpdateProduct,
     adminDeleteCategory: adminDeleteCategory,
