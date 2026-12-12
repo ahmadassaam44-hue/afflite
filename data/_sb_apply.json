@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:41:45Z",
+ "at": "2026-12-12T15:49:18Z",
  "steps": [
   {
    "step": "migration",
@@ -95,6 +95,26 @@
   },
   {
    "step": "ai_assistant_20270104",
+   "ok": true
+  },
+  {
+   "step": "ai_google_20270105",
+   "ok": true
+  },
+  {
+   "step": "ai_live_start",
+   "ok": true
+  },
+  {
+   "step": "ai_live_poll1",
+   "ok": true
+  },
+  {
+   "step": "ai_live_poll2",
+   "ok": true
+  },
+  {
+   "step": "ai_live_poll3",
    "ok": true
   },
   {
@@ -373,6 +393,40 @@
    "proname": "admin_users_list"
   }
  ],
+ "ai_live_start": [
+  {
+   "r": {
+    "id": "1445845c-bd5a-4dd2-9ab2-518393e44bde",
+    "req": 37,
+    "model": "gemini-3.8-flash",
+    "provider": "google"
+   }
+  }
+ ],
+ "ai_live_poll1": [
+  {
+   "r": {
+    "model": "gemini-3.8-flash",
+    "status": "pending"
+   }
+  }
+ ],
+ "ai_live_poll2": [
+  {
+   "r": {
+    "model": "gemini-3.8-flash",
+    "status": "pending"
+   }
+  }
+ ],
+ "ai_live_poll3": [
+  {
+   "r": {
+    "model": "gemini-3.8-flash",
+    "status": "pending"
+   }
+  }
+ ],
  "ai_cfg": [
   {
    "key": "ai_base",
@@ -393,6 +447,12 @@
  ],
  "ai_jobs_last": [
   {
+   "status": "pending",
+   "err": "",
+   "model": "gemini-3.8-flash",
+   "created_at": "2026-12-12 15:49:52.966097+00"
+  },
+  {
    "status": "done",
    "err": "",
    "model": "meta/muse-ember-1.1:free",
@@ -403,12 +463,6 @@
    "err": "",
    "model": "meta/muse-ember-1.1:free",
    "created_at": "2026-12-12 14:25:46.19387+00"
-  },
-  {
-   "status": "pending",
-   "err": "",
-   "model": "meta/muse-ember-1.1:free",
-   "created_at": "2026-12-12 12:11:31.640055+00"
   }
  ],
  "admin_accounts": [
@@ -425,14 +479,14 @@
  ],
  "auth_insert": [
   {
-   "id": "87f64699-581b-47af-91f3-f3e4f042da5e",
+   "id": "2e499cf1-8c81-4163-bd82-1c0ca120a487",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "87f64699-581b-47af-91f3-f3e4f042da5e"
+   "user_id": "2e499cf1-8c81-4163-bd82-1c0ca120a487"
   }
  ],
  "short_codes": [
@@ -618,15 +672,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -641,12 +691,16 @@
    "policyname": "orders_owner_select"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -682,15 +736,15 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -949,9 +1003,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "013A0A0",
+    "ref_code": "624B2D2",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T15:42:59.864998+00:00",
+    "created_at": "2026-12-12T15:51:07.44109+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1242,7 +1296,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "CB5A624"
+   "rc": "A8C9B84"
   }
  ],
  "t_cleanup_smoke": [
