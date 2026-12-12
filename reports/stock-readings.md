@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-11T08:17:13+00:00** · منتجات: **2,267** · اتصرف في القراءة دي: **6,473** قطعة
+> آخر قراءة: **2026-12-12T01:49:16+00:00** · منتجات: **2,264** · اتصرف في القراءة دي: **10,377** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-12T01:49:16+00:00 | 2,264 | 10,377 | 5,014 | 1,386,215 |
 | 2026-12-11T08:17:13+00:00 | 2,267 | 6,473 | 7,910 | 1,391,962 |
 | 2026-12-10T14:48:08+00:00 | 2,263 | 7,696 | 4,389 | 1,389,804 |
 | 2026-12-09T23:41:07+00:00 | 2,262 | 18,225 | 11,296 | 1,390,027 |
@@ -15,23 +16,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 274 |
-| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 240 |
-| Vendoor | 6375 | 158 |
-| Vendoor | 6386 | 157 |
-| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 132 |
-| Shopmart | 2040eda4-fccd-45e4-a1f7-27e25e73cfb4 | 113 |
-| Vendoor | 6117 | 101 |
-| Shopmart | ca62e84b-f072-4054-b2ec-a4bc36f676e4 | 101 |
-| Safqa | 69eca6f7d84fc7e3c9c80ea4 | 96 |
-| Safqa | 6b100cfb7dfcc4203a828e48 | 95 |
-| Safqa | 688e725bb4f2089d481185f8 | 88 |
-| Shopmart | 67259348-a048-40c7-be30-a61c78845b29 | 81 |
-| Vendoor | 6139 | 75 |
-| Shopmart | f5ddbfa4-bddc-4907-9636-9f5188d4403d | 73 |
-| Shopmart | 21935a5f-3e0f-49df-b19c-fa0d39b789a0 | 69 |
-| Shopmart | 2c9c1f7a-9313-4670-9dab-9a70fbc3d599 | 64 |
-| Time Hand | soyt-shyrt-aokland-DcpHNY | 61 |
-| Shopmart | 065f740c-7c45-470e-8c3d-c65de3e6cc21 | 60 |
-| Shopmart | c59f52de-7138-46ab-8201-cd3ebef18d76 | 59 |
-| Shopmart | aab1dbd7-1100-4d9b-9103-b4f69ab01300 | 58 |
+| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 1091 |
+| Time Hand | gakt-gld-bdgat-o33k8l | 385 |
+| Time Hand | gakt-gld-astndr-MU0eL9 | 273 |
+| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 262 |
+| Safqa | 66d2071a96739cf4e4be600f | 242 |
+| Time Hand | gakt-gld-kabtsho-pSUKJ6 | 191 |
+| Time Hand | trng-r12-F55tZV | 186 |
+| Safqa | 68a8e1ea189d18298d0e571f | 175 |
+| Time Hand | trng-boks-fyt-oayd-lyg-tjHo4W | 175 |
+| Safqa | 6ae60dc038452a28213d9cad | 151 |
+| Shopmart | 8b7c4173-806e-450f-9685-faf0163df252 | 133 |
+| Vendoor | 5878 | 129 |
+| Time Hand | gakt-gld-QRhHL8 | 122 |
+| Angazny | 3018 | 110 |
+| Safqa | 6824674fcbb435de1235deaf | 108 |
+| Safqa | 689288cc8402b3f8826891fd | 102 |
+| Shopmart | 0d30b303-c8a7-4a98-b228-aea183eae55c | 95 |
+| Time Hand | trng-v11-shtoy-mAC4xk | 88 |
+| Safqa | 673a81b81548cec72da55125 | 84 |
+| Safqa | 693333f7635aba1b6bf60669 | 82 |
