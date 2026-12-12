@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T18:38:56Z",
+ "at": "2026-12-12T18:44:05Z",
  "steps": [
   {
    "step": "migration",
@@ -489,6 +489,11 @@
      "marketers": 2,
      "customer_cashback": 0
     },
+    "auth_diag": {
+     "users": 4,
+     "identities": 4,
+     "auth_triggers": []
+    },
     "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة\", \"pay_note\"",
     "admin_user": {
      "id": "e991ec8f-93fb-4ecb-85b7-f57c6708dc60",
@@ -527,8 +532,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "fdc09a31-5d8f-4bd9-931c-dc121b166d3b",
-    "req": 66,
+    "id": "e0e36c68-668b-449e-b90a-5528a28501c6",
+    "req": 67,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -565,6 +570,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "e0e36c68-668b-449e-b90a-5528a28501c6",
+   "status": "done",
+   "err": "",
+   "req_id": 67,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "fdc09a31-5d8f-4bd9-931c-dc121b166d3b",
    "status": "done",
    "err": "",
@@ -577,16 +589,14 @@
    "err": "",
    "req_id": 65,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "8ad23d39-ae1b-40b0-950e-4cc3eb53438e",
-   "status": "done",
-   "err": "",
-   "req_id": 64,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 67,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3teYeHnvLO0jBC2s+NNjfnrLmxNhoCC3Ri9ghreyQ5YoiGs3g4jeG4Do7SFBKPhniL3/G95f3kRh0fCABDqAOTkFJg"
+  },
   {
    "id": 66,
    "status_code": 200,
@@ -596,11 +606,6 @@
    "id": 65,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3uSbwBzU6ly1dBtEpyJ5H2TmgYg7QpI4oGDeATMFxDckuZ7t2Rr7zqpX09OaKHHoGvLq7c2S7zEA2qayuOMoqkRXAM"
-  },
-  {
-   "id": 64,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد عامِل 200 جنيه. \\n\\nولو حابب تطلبه، الشحن بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام مع إمكانية الاستبدال خلال 1"
   }
  ],
  "ai_live_poll4": [
@@ -641,6 +646,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 67,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3teYeHnvLO0jBC2s+NNjfnrLmxNhoCC3Ri9ghreyQ5YoiGs3g4jeG4Do7SFBKPhniL3/G95f3kRh0fCABDqAOTkFJg"
+  },
+  {
    "id": 66,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3t5l/A59vKTqLUgc3QhY9Nfx3M1vr6qx+Qz+nPZhmugcy1vwXZIpFOXLly02P9zQ8QWNrmq1XeI53iSrJyF8XvGkIh"
@@ -649,11 +659,6 @@
    "id": 65,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3uSbwBzU6ly1dBtEpyJ5H2TmgYg7QpI4oGDeATMFxDckuZ7t2Rr7zqpX09OaKHHoGvLq7c2S7zEA2qayuOMoqkRXAM"
-  },
-  {
-   "id": 64,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد عامِل 200 جنيه. \\n\\nولو حابب تطلبه، الشحن بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام مع إمكانية الاستبدال خلال 1"
   }
  ],
  "ai_cfg": [
@@ -679,6 +684,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 18:44:57.674581+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 18:39:47.707183+00"
   },
   {
@@ -686,12 +697,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 18:33:35.168766+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 17:57:57.012756+00"
   }
  ],
  "admin_accounts": [
@@ -708,14 +713,14 @@
  ],
  "auth_insert": [
   {
-   "id": "fd2b43db-2df4-4002-a37f-1e8d240942e7",
+   "id": "0f4481b4-3c0d-4515-8886-bfa36c01df15",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "fd2b43db-2df4-4002-a37f-1e8d240942e7"
+   "user_id": "0f4481b4-3c0d-4515-8886-bfa36c01df15"
   }
  ],
  "short_codes": [
@@ -925,11 +930,11 @@
   },
   {
    "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -937,15 +942,15 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
-  },
-  {
-   "tablename": "product_requests",
    "policyname": "pr_insert"
   },
   {
+   "tablename": "product_requests",
+   "policyname": "pr_select"
+  },
+  {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public update"
   },
   {
    "tablename": "product_views",
@@ -953,10 +958,18 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public read"
   },
   {
@@ -965,15 +978,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1221,9 +1226,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "49E0DB3",
+    "ref_code": "2EB8E53",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T18:42:18.17548+00:00",
+    "created_at": "2026-12-12T18:47:26.41421+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1519,7 +1524,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "5CD8574"
+   "rc": "6C068BF"
   }
  ],
  "t_cleanup_smoke": [
