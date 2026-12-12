@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:43:42Z",
+ "at": "2026-12-12T12:46:54Z",
  "steps": [
   {
    "step": "migration",
@@ -171,8 +171,7 @@
   },
   {
    "step": "t_customers",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42601: query has no destination for result data\\nHINT:  If you want to discard the results of a SELECT, use PERFORM instead.\\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at SQL statement\\n\"}"
+   "ok": true
   },
   {
    "step": "t_store",
@@ -403,11 +402,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -422,16 +425,12 @@
    "policyname": "orders_owner_select"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -467,15 +466,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -713,9 +712,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "5B58AA6",
+    "ref_code": "01C9575",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T12:44:27.469202+00:00",
+    "created_at": "2026-12-12T12:47:40.695188+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -786,7 +785,15 @@
    "column_name": "order_group"
   }
  ],
- "t_customers": null,
+ "t_customers": [
+  {
+   "v": {
+    "customers_rows": 1,
+    "customer_orders": 1,
+    "customer_delivered": 1
+   }
+  }
+ ],
  "t_store": [
   {
    "done": 1
@@ -872,7 +879,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "D2C4B0F"
+   "rc": "260B9F6"
   }
  ],
  "t_cleanup_smoke": [
