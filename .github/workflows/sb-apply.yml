@@ -27,6 +27,7 @@ on:
       - 'supabase/migrations/20270102_admin_import_accounts.sql'
       - 'supabase/migrations/20270103_admin_accounts_seed.sql'
       - 'supabase/migrations/20270104_ai_assistant_live.sql'
+      - 'supabase/migrations/20270105_ai_provider_google.sql'
 
 permissions:
   contents: write
@@ -101,6 +102,15 @@ jobs:
               out['import_rpcs'] = q("select proname from pg_proc where pronamespace='public'::regnamespace and proname in ('admin_products_import','admin_users_list','admin_user_save','admin_user_delete') order by proname;", 'import_rpcs')
               q(open('supabase/migrations/20270103_admin_accounts_seed.sql', encoding='utf-8').read(), 'admin_accounts_seed_20270103')
               q(open('supabase/migrations/20270104_ai_assistant_live.sql', encoding='utf-8').read(), 'ai_assistant_20270104')
+              q(open('supabase/migrations/20270105_ai_provider_google.sql', encoding='utf-8').read(), 'ai_google_20270105')
+              # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
+              out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
+              time.sleep(10)
+              out['ai_live_poll1'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll1')
+              time.sleep(10)
+              out['ai_live_poll2'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll2')
+              time.sleep(10)
+              out['ai_live_poll3'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll3')
               out['ai_cfg'] = q("select key, case when key = 'ai_key' then '***' || right(value, 4) else value end as v from public.app_settings where key in ('ai_base','ai_key','ai_model','ai_vision_model') order by key;", 'ai_cfg')
               out['ai_jobs_last'] = q("select status, left(coalesce(error,''),120) as err, models ->> mi as model, created_at from public.ai_jobs order by created_at desc limit 3;", 'ai_jobs_last')
               out['admin_accounts'] = q("select email, (coalesce(encrypted_password,'') <> '') as has_pw, (email_confirmed_at is not null) as confirmed from auth.users where lower(email) in ('admin@lang.com','amdin@lang.com') order by email;", 'admin_accounts')
