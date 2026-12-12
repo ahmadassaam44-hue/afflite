@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:14:17Z",
+ "at": "2026-12-12T00:18:53Z",
  "config": [
   {
    "key": "ai_base",
@@ -21,26 +21,32 @@
  "errors": [
   [
    "ai_diag",
-   "{\"message\":\"Failed to run sql query: ERROR:  57014: canceling statement due to statement timeout\\nCONTEXT:  SQL statement \\\"SELECT pg_sleep(1)\\\"\\nPL/pgSQL function ai_diag() line 31 at PERFORM\\n\"}"
+   "{\"message\":\"Failed to run sql query: ERROR:  57014: canceling statement due to statement timeout\\nCONTEXT:  SQL statement \\\"SELECT pg_sleep(1)\\\"\\nPL/pgSQL function ai_diag() line 30 at PERFORM\\n\"}"
   ]
  ],
  "jobs": [
   {
-   "status": "pending",
+   "status": "error",
    "mi": 0,
-   "err": "",
+   "err": "This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct",
    "ans": ""
   },
   {
-   "status": "pending",
+   "status": "error",
    "mi": 0,
-   "err": "",
+   "err": "Provider returned error",
+   "ans": ""
+  },
+  {
+   "status": "error",
+   "mi": 0,
+   "err": "رد غير متوقع (HTTP 200): \n         \n{\"id\":\"gen-1797034582-K6cr7P6VpbtU10QwhobV\",\"object\":\"chat.completion\",\"created\":1797034582,\"model\":\"meta/muse-ember-1.1:fre",
    "ans": ""
   }
  ],
  "env": {
   "base": "https://openrouter.ai/api/v1",
-  "jobs": 2,
+  "jobs": 5,
   "model": "meta/muse-ember-1.1:free",
   "pg_net": true,
   "has_key": true,
@@ -49,52 +55,43 @@
  "trials": [
   {
    "model": "meta/muse-ember-1.1:free",
-   "req": 7,
-   "status": "error",
-   "text": "رد غير متوقع (HTTP 200): \n         \n{\"id\":\"gen-1797034582-K6cr7P6VpbtU10QwhobV\",\"object\":\"chat.completion\",\"created\":1797034582,\"model\":\"meta/muse-ember-1.1:fre",
+   "req": 13,
+   "status": "done",
+   "text": "تمام",
    "net": {
-    "req": 7,
-    "queued": {
-     "note": "queue table not readable"
-    },
+    "req": 13,
     "response": {
-     "at": "2026-12-12T00:16:22.355116+00:00",
-     "len": 2463,
+     "at": "2026-12-12T00:21:03.43501+00:00",
+     "len": 3823,
      "code": 200,
-     "head": "\n         \n{\"id\":\"gen-1797034582-K6cr7P6VpbtU10QwhobV\",\"object\":\"chat.completion\",\"created\":1797034582,\"model\":\"meta/muse-ember-1.1:free\",\"provider\":\"Meta\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"length\",\"native_finish_reason\":\"max_ou"
+     "head": "\n         \n{\"id\":\"gen-1797034863-qOZWikiv4aCrjRxrOlMG\",\"object\":\"chat.completion\",\"created\":1797034863,\"model\":\"meta/muse-ember-1.1:free\",\"provider\":\"Meta\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"completed\",\"message\":{\"role\":\"assistant\",\"content\":\"تمام\",\"refusal\":null,\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"Q-PaDgFfI3mmwT4qA1q0F97jYNy5tADGi_BotFQw9KZL-9Om_CA9-N0JAyYYDCzdvKRke4t5himpzy69e0PeltM_W6ZrsVMo_v4DpPYQnSRi1sr8O70PLM1Y9fbXH8q5viFjc72CAP3qtMHPLuxLnQlXh4pAm-_Z3xe3nhp0rsXRBwWxLZhG4K2RgoUC2664mN9s05J69C0c7T6NKH84efmNEposjQ5hTxbcucCieEVh3ldgLuRo2RnCh8XKPXNjc4pALwmsvPF5f0GuGvvVxqzJKQkTSaxIaWJjBIF4NumR5fLx89m2xwl0x2yCMaAkscSatgOySisHE-1Hoq8rxzZ53lk1OjP612zESsrbGGuthEgjKwH1MZxf6e4P6TCZa2nrQh3lwZ-fN0Go6-50cJWp8GEYjd9e7gSeyFr0nVpRclGR2x3ftjMYsGC8wYEPRBpnHjRSUESKj8-gb6f35l4U8aW27SYvptDRLJ9WcoZyUtyHy7ffxZEuXQ_dAyezadQqFHCfV8RZ060tIEGknyUD8SoA8RZ7jlbuDsY-QENZVbhNcX2ZyeASRxwlr7-8WWWqkmO4BHKATZc4cs9Qc7Uw_IMDLC96jXMSz5qnutRW9oCPYAiWe6_kr_AUdx1LNfb5uujsgJo6W_X1sQNiJ-JhOrLPnwrdhjvl4n2ZwDvKh8Vhmp1AdUihUWNZzOe-a755nWWCkmiCg0sSKcoVGfp5YjLlJ9CaPFGan9xkoDCKVHEy85s9O6i"
     }
    }
   },
   {
    "model": "google/gemma-4-26b-a4b-it:free",
-   "req": 8,
+   "req": 14,
    "status": "error",
    "text": "Provider returned error",
    "net": {
-    "req": 8,
-    "queued": {
-     "note": "queue table not readable"
-    },
+    "req": 14,
     "response": {
-     "at": "2026-12-12T00:16:26.608325+00:00",
+     "at": "2026-12-12T00:21:09.256857+00:00",
      "len": 675,
      "code": 429,
-     "head": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Google AI Studio"
+     "head": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false,\"provider_error_code\":\"429\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\"}},\"user_id\":\"user_3ISVvr6UxG9h9srJ3p6apoChYdA\"}"
     }
    }
   },
   {
    "model": "meta-llama/llama-3.3-70b-instruct:free",
-   "req": 9,
+   "req": 15,
    "status": "error",
    "text": "This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct",
    "net": {
-    "req": 9,
-    "queued": {
-     "note": "queue table not readable"
-    },
+    "req": 15,
     "response": {
-     "at": "2026-12-12T00:16:31.371676+00:00",
+     "at": "2026-12-12T00:21:14.905595+00:00",
      "len": 208,
      "code": 404,
      "head": "{\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct\",\"code\":404},\"user_id\":\"user_3ISVvr6UxG9h9srJ3p6apoChYdA\"}"
