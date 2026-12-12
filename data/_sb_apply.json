@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:24:38Z",
+ "at": "2026-12-12T15:27:47Z",
  "steps": [
   {
    "step": "migration",
@@ -95,6 +95,26 @@
   },
   {
    "step": "admin_accounts",
+   "ok": true
+  },
+  {
+   "step": "auth_smoke_clean",
+   "ok": true
+  },
+  {
+   "step": "auth_insert",
+   "ok": true
+  },
+  {
+   "step": "auth_identity",
+   "ok": true
+  },
+  {
+   "step": "auth_identity_clean",
+   "ok": true
+  },
+  {
+   "step": "auth_smoke_clean2",
    "ok": true
   },
   {
@@ -321,7 +341,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 3,
+    "users": 4,
     "stores": 1,
     "landings": 0
    }
@@ -351,6 +371,18 @@
    "email": "amdin@lang.com",
    "has_pw": true,
    "confirmed": true
+  }
+ ],
+ "auth_insert": [
+  {
+   "id": "4b3f6e16-0d8d-46a8-bbac-b5de561a4fb5",
+   "email": "smoke-user@test.local",
+   "pw_ok": true
+  }
+ ],
+ "auth_identity": [
+  {
+   "user_id": "4b3f6e16-0d8d-46a8-bbac-b5de561a4fb5"
   }
  ],
  "short_codes": [
@@ -867,9 +899,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "8A0081E",
+    "ref_code": "43F7F83",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T15:25:14.929422+00:00",
+    "created_at": "2026-12-12T15:28:27.161985+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1160,7 +1192,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "50CC0DF"
+   "rc": "1F6A16C"
   }
  ],
  "t_cleanup_smoke": [
