@@ -15,6 +15,7 @@ on:
       - 'supabase/migrations/20261221_brand.sql'
       - 'supabase/migrations/20261222_cashback_bonus.sql'
       - 'supabase/migrations/20261223_profile_edit.sql'
+      - 'supabase/migrations/20261224_commission_cashback.sql'
 
 permissions:
   contents: write
@@ -74,6 +75,7 @@ jobs:
               q(open('supabase/migrations/20261221_brand.sql', encoding='utf-8').read(), 'brand_20261221')
               q(open('supabase/migrations/20261222_cashback_bonus.sql', encoding='utf-8').read(), 'cashback_bonus_20261222')
               q(open('supabase/migrations/20261223_profile_edit.sql', encoding='utf-8').read(), 'profile_edit_20261223')
+              q(open('supabase/migrations/20261224_commission_cashback.sql', encoding='utf-8').read(), 'commission_cashback_20261224')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -100,7 +102,7 @@ jobs:
                   out['t_admin_products'] = q(claims + " select jsonb_array_length(public.admin_products()) as n;", 't_admin_products')
                   out['t_admin_products_search'] = q(claims + " select jsonb_array_length(public.admin_products('بلا')) as n;", 't_admin_products_search')
                   out['t_admin_payouts'] = q(claims + " select count(*)::int as n from public.admin_payouts();", 't_admin_payouts')
-                  out['t_admin_update_noop'] = q(claims + " select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::numeric, null::numeric, null::text, null::boolean) as ok;", 't_admin_update_noop')
+                  out['t_admin_update_noop'] = q(claims + " select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::numeric, null::numeric, null::numeric, null::text, null::boolean) as ok;", 't_admin_update_noop')
               out['app_admins'] = q("select email, created_at from public.app_admins order by created_at;", 'app_admins_list')
               out['admin_auth_user'] = q("select u.email, (coalesce(u.encrypted_password,'') <> '') as has_password, (u.email_confirmed_at is not null) as confirmed, u.last_sign_in_at, (u.banned_until is not null and u.banned_until > now()) as banned from auth.users u where lower(u.email) in (select lower(email) from public.app_admins);", 'admin_auth_user')
               out['auth_users_total'] = q("select count(*)::int as n from auth.users;", 'auth_users_total')
@@ -110,6 +112,34 @@ jobs:
               out['bonus_tiers'] = q("select period, count(*)::int as n from public.bonus_tiers group by period;", 'bonus_tiers')
               out['t_my_bonus'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-bonus@test.local\"}', false); select public.my_bonus() as v;", 't_my_bonus')
               out['hold_days'] = q("select public.cashback_hold_days() as d;", 'hold_days')
+              out['prod_money_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='products' and column_name in ('commission_num','cashback_num','cashback_extra_num') order by column_name;", 'prod_money_cols')
+              out['orders_money_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('markup','commission','cashback_mode','cashback_amount') order by column_name;", 'orders_money_cols')
+              out['t_product_money'] = q("select public.product_money((select uid from public.products order by rank_num nulls last limit 1)) as v;", 't_product_money')
+              out['bonus_daily_200'] = q("select orders_needed, amount from public.bonus_tiers where period='daily' and orders_needed in (10,100,150,200) order by orders_needed;", 'bonus_daily_200')
+              out['t_comm_split'] = q("""
+                do $t$
+                declare puid text; oid bigint; csum numeric; n int;
+                begin
+                  select p.uid into puid from public.products p where coalesce(p.commission_num, p.cashback_num, 0) > 0
+                   order by p.rank_num nulls last limit 1;
+                  if puid is null then raise notice 'no product'; return; end if;
+                  insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, ship_fee, total,
+                                            customer_name, customer_phone, city, status, marketer_ref, markup,
+                                            commission, cashback_mode, cashback_amount)
+                  values ('smoke@test.local','store', puid::text, 'SMOKE SPLIT', 2, 100, 0, 220,
+                          'SMOKE', '01000000000', 'القاهرة', 'قيد التأكيد', 'SMOKE2', 10, 20, 'customer', 30)
+                  returning id into oid;
+                  select coalesce(sum(amount),0) into csum from public.commissions where order_id = oid and type = 'direct';
+                  select count(*) into n from public.commissions where order_id = oid and type = 'cashback';
+                  raise notice 'customer_mode -> commission=% cashback_rows=%', csum, n;
+                  update public.orders set cashback_mode = 'self' where id = oid;
+                  select coalesce(sum(amount),0) into csum from public.commissions where order_id = oid and type = 'cashback';
+                  raise notice 'self_mode -> cashback_amount=%', csum;
+                  delete from public.orders where id = oid;
+                  delete from public.commissions where order_id = oid;
+                end $t$;
+                select 1 as done;
+              """, 't_comm_split')
               out['t_site_info'] = q("select public.site_info() as v;", 't_site_info')
               out['t_ensure_marketer'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-marketer@test.local\"}', false); select public.my_ensure_marketer() ->> 'ref_code' as rc;", 't_ensure_marketer')
               out['t_cleanup_smoke'] = q("delete from public.marketers where email = 'smoke-marketer@test.local'; select 1 as ok;", 't_cleanup_smoke')
