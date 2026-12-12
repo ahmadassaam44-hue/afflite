@@ -41,6 +41,7 @@ on:
       - 'supabase/migrations/20270116_auth_users_fix.sql'
       - 'supabase/migrations/20270117_cleanup_probe.sql'
       - 'supabase/migrations/20270118_security_hardening.sql'
+      - 'supabase/migrations/20270119_admin_products_cashback_fix.sql'
       - 'supabase/migrations/20270118_landing_wa.sql'
       - 'supabase/migrations/20270119_landing_wa_fix.sql'
       - 'supabase/migrations/20270120_store_specs.sql'
@@ -135,6 +136,7 @@ jobs:
               q(open('supabase/migrations/20270116_auth_users_fix.sql', encoding='utf-8').read(), 'auth_users_20270116')
               q(open('supabase/migrations/20270117_cleanup_probe.sql', encoding='utf-8').read(), 'cleanup_20270117')
               q(open('supabase/migrations/20270118_security_hardening.sql', encoding='utf-8').read(), 'security_hardening_20270118')
+              q(open('supabase/migrations/20270119_admin_products_cashback_fix.sql', encoding='utf-8').read(), 'admin_products_cashback_20270119')
               q(open('supabase/migrations/20270118_landing_wa.sql', encoding='utf-8').read(), 'landing_wa_20270118')
               q(open('supabase/migrations/20270119_landing_wa_fix.sql', encoding='utf-8').read(), 'landing_wa_fix_20270119')
               q(open('supabase/migrations/20270120_store_specs.sql', encoding='utf-8').read(), 'store_specs_20270120')

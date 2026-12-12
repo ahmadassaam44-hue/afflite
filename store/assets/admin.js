@@ -1121,7 +1121,7 @@
       var msg = String((e && e.message) || '');
       console.warn('admin check failed:', msg);
       /* خطأ شبكة/سيرفر مؤقت ≠ حساب مش أدمن: منقفلش اللوحة، بنطلب محاولة تانية */
-      var notAdmin = /not admin|أدمن بس|admin only/i.test(msg);
+      var notAdmin = /not admin|أدمن بس|admin only|jwt|401|unauth|login|انتهت/i.test(msg);
       if (notAdmin) { admErr(msg); denyAdmin(); return; }
       /* أي خطأ تاني (شبكة/سيرفر) مش معناه إنه مش أدمن — بندخل ونبين التنبيه */
       admErr('تحذير: تعذر التحقق من الصلاحية (' + msg + ') — بنحاول نحمّل البيانات.');
