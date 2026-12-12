@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T13:12:02Z",
+ "at": "2026-12-12T13:32:50Z",
  "steps": [
   {
    "step": "migration",
@@ -47,6 +47,10 @@
   },
   {
    "step": "store_products_multi_20261226",
+   "ok": true
+  },
+  {
+   "step": "commission_flow_20261227",
    "ok": true
   },
   {
@@ -179,6 +183,14 @@
   },
   {
    "step": "orders_new_cols",
+   "ok": true
+  },
+  {
+   "step": "t_comm_flow",
+   "ok": true
+  },
+  {
+   "step": "t_comm_rpcs",
    "ok": true
   },
   {
@@ -414,19 +426,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_update"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
+   "tablename": "notifications",
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -434,7 +442,11 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_public_insert"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
@@ -458,7 +470,7 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
@@ -466,10 +478,14 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public update"
   },
   {
    "tablename": "products",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public read"
   },
   {
@@ -478,15 +494,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -659,6 +671,16 @@
    "column_name": "items",
    "data_type": "jsonb",
    "is_nullable": "NO"
+  },
+  {
+   "column_name": "comm_unit",
+   "data_type": "numeric",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "cb_pay_info",
+   "data_type": "text",
+   "is_nullable": "YES"
   }
  ],
  "admin_email": "admin@lang.com",
@@ -724,9 +746,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "B3F3C99",
+    "ref_code": "89EA04E",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T13:12:30.630506+00:00",
+    "created_at": "2026-12-12T13:33:37.228552+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -805,6 +827,9 @@
    "table_name": "bonus_grants"
   },
   {
+   "table_name": "customer_cashback"
+  },
+  {
    "table_name": "customers"
   },
   {
@@ -822,10 +847,43 @@
  ],
  "orders_new_cols": [
   {
+   "column_name": "cb_pay_info"
+  },
+  {
+   "column_name": "comm_unit"
+  },
+  {
    "column_name": "items"
   },
   {
    "column_name": "order_group"
+  }
+ ],
+ "t_comm_flow": [
+  {
+   "v": {
+    "pending_amt": 50,
+    "delivered_amt": 50,
+    "cust_cb_due_days": 14,
+    "after_cancel_comm": 0,
+    "cust_cb_pay_saved": 1,
+    "cashback_hold_days": 14,
+    "delivered_confirmed": 1,
+    "no_marketer_cb_left": 0,
+    "after_cancel_cust_cb": 0,
+    "cust_cb_status_pending": 1
+   }
+  }
+ ],
+ "t_comm_rpcs": [
+  {
+   "proname": "admin_customer_cashback"
+  },
+  {
+   "proname": "cust_cb_sync"
+  },
+  {
+   "proname": "release_customer_cashback"
   }
  ],
  "t_customers": [
@@ -906,7 +964,7 @@
     "cashback_self_mode": 30,
     "commission_customer_mode": 160,
     "cashback_rows_customer_mode": 0,
-    "rows_with_hold_when_delivered": 0
+    "rows_with_hold_when_delivered": 1
    }
   }
  ],
@@ -922,7 +980,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "C22ED5E"
+   "rc": "096C9D0"
   }
  ],
  "t_cleanup_smoke": [
