@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:31:20Z",
+ "at": "2026-12-12T20:36:26Z",
  "steps": [
   {
    "step": "migration",
@@ -147,6 +147,10 @@
   },
   {
    "step": "cleanup_20270117",
+   "ok": true
+  },
+  {
+   "step": "landing_wa_20270118",
    "ok": true
   },
   {
@@ -411,7 +415,8 @@
   },
   {
    "step": "t_store",
-   "ok": true
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42725: function public.my_landing_save(unknown, bigint, unknown, unknown, unknown, integer, integer, unknown, jsonb, unknown, integer, boolean) is not unique\\nHINT:  Could not choose a best candidate function. You might need to add explicit type casts.\\nQUERY:  v := public.my_landing_save(null, pid, 'صفحة تجربة', 'عنوان', 'نص', 120, 200, null, '[\\\"ميزة\\"
   },
   {
    "step": "t_bonus_grant",
@@ -461,9 +466,9 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 11,
+    "users": 5,
     "stores": 2,
-    "landings": 0
+    "landings": 1
    }
   }
  ],
@@ -497,10 +502,10 @@
    "user"
   ]
  },
- "probe_email": "probe_1797103911@example.com",
+ "probe_email": "probe_1797107840@example.com",
  "login_probe": {
   "ok": true,
-  "user": "probe_1797103911@example.com"
+  "user": "probe_1797107840@example.com"
  },
  "login_admin_new": {
   "ok": true,
@@ -540,11 +545,11 @@
       "n": 1
      },
      {
-      "e": "amdin@lang.com",
+      "e": "probe_1797107840@example.com",
       "n": 1
      },
      {
-      "e": "probe_1797103911@example.com",
+      "e": "amdin@lang.com",
       "n": 1
      },
      {
@@ -593,7 +598,7 @@
      "supabase_auth_admin=search_path=auth;idle_in_transaction_session_timeout=60000;log_statement=none"
     ],
     "admin_faq_list": 0,
-    "admin_landings": 0,
+    "admin_landings": 1,
     "admin_products": 159,
     "cashback_stats": {
      "paid": 0,
@@ -663,8 +668,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "f4e2cf6e-02ea-4a36-8148-99bedcfc94c9",
-    "req": 82,
+    "id": "25c688b0-527b-4c55-b05f-6ad50860d5fa",
+    "req": 88,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -702,6 +707,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "25c688b0-527b-4c55-b05f-6ad50860d5fa",
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "req_id": 90,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
    "id": "f4e2cf6e-02ea-4a36-8148-99bedcfc94c9",
    "status": "done",
    "err": "Request contains an invalid argument.",
@@ -714,28 +726,21 @@
    "err": "Request contains an invalid argument.",
    "req_id": 81,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "c1e8cdcd-1637-4145-bf02-e667935646d2",
-   "status": "done",
-   "err": "",
-   "req_id": 78,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 84,
+   "id": 90,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3urWRLUlFq9NiS0KBf8nCvNlKJOxB2EVzCSUtj7d95esSU4cBRmTrl9nfuPlFS4g/SgKtbshsJ14xW7spSVX4J6tmQ"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3uC/2+SS7D3YPmhX8UM5WH+ofhxG6yXPteUCVp8BemgzalXc56gBJr4uGkUM4cBmnYTuSxau6Iof/4UBxYsl3PMNZf"
   },
   {
-   "id": 83,
+   "id": 89,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 82,
+   "id": 88,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -778,17 +783,17 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 84,
+   "id": 90,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3urWRLUlFq9NiS0KBf8nCvNlKJOxB2EVzCSUtj7d95esSU4cBRmTrl9nfuPlFS4g/SgKtbshsJ14xW7spSVX4J6tmQ"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3uC/2+SS7D3YPmhX8UM5WH+ofhxG6yXPteUCVp8BemgzalXc56gBJr4uGkUM4cBmnYTuSxau6Iof/4UBxYsl3PMNZf"
   },
   {
-   "id": 83,
+   "id": 89,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 82,
+   "id": 88,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -816,6 +821,12 @@
    "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
+   "created_at": "2026-12-12 20:37:50.077582+00"
+  },
+  {
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 19:32:17.767159+00"
   },
   {
@@ -823,12 +834,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 19:26:51.787332+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 19:20:57.111346+00"
   }
  ],
  "admin_accounts": [
@@ -845,14 +850,14 @@
  ],
  "auth_insert": [
   {
-   "id": "e0a32f6f-291b-4649-a2fd-96c9b4a761ed",
+   "id": "6a3af238-ef08-411c-8391-afc28f895771",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "e0a32f6f-291b-4649-a2fd-96c9b4a761ed"
+   "user_id": "6a3af238-ef08-411c-8391-afc28f895771"
   }
  ],
  "short_codes": [
@@ -1038,19 +1043,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_update"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "tablename": "notifications",
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -1058,15 +1059,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_public_insert"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -1082,7 +1087,7 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public update"
   },
   {
    "tablename": "product_views",
@@ -1090,11 +1095,19 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
@@ -1103,14 +1116,6 @@
   {
    "tablename": "reviews",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_read"
   },
   {
    "tablename": "services",
@@ -1329,7 +1334,7 @@
    "email": "admin@lang.com",
    "has_password": true,
    "confirmed": true,
-   "last_sign_in_at": "2026-12-12 19:31:54.609439+00",
+   "last_sign_in_at": "2026-12-12 20:37:24.879144+00",
    "banned": false
   }
  ],
@@ -1358,9 +1363,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "CE58A50",
+    "ref_code": "3E12707",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T19:33:59.994086+00:00",
+    "created_at": "2026-12-12T20:39:55.855478+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1566,11 +1571,7 @@
    }
   }
  ],
- "t_store": [
-  {
-   "done": 1
-  }
- ],
+ "t_store": null,
  "t_bonus_grant": [
   {
    "done": 1
@@ -1656,7 +1657,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "73E7C25"
+   "rc": "3FF7574"
   }
  ],
  "t_cleanup_smoke": [
