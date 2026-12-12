@@ -39,13 +39,15 @@ update auth.users
     or raw_user_meta_data is null;
 
 -- تأكيد إن الحسابات عندها identity من نوع email (مطلوب لبعض عمليات GoTrue)
-insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at, email)
+insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
 select u.id::text, u.id,
        jsonb_build_object('sub', u.id::text, 'email', lower(u.email), 'email_verified', true),
-       'email', now(), now(), now(), lower(u.email)
+       'email', now(), now(), now()
   from auth.users u
  where coalesce(u.email, '') <> ''
    and not exists (select 1 from auth.identities i where i.user_id = u.id)
 on conflict do nothing;
 
 select 'ok: auth users normalized' as done;
+
+-- تحديث: تشغيل تاني بعد إزالة عمود email المولّد
