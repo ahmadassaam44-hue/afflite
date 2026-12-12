@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#5b4bff" />
+<meta name="description" content="عرض خاص — اطلب الآن والدفع عند الاستلام." />
+<title>عرض خاص | لانج-lang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270115a" />
+<link rel="stylesheet" href="assets/store.css?v=20270115a" />
+<link rel="manifest" href="manifest.css" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+<link rel="stylesheet" href="assets/theme.css?v=20270115a" />
+<style>
+:root{ --lp:#5b4bff; --lp2:#8b5cf6; }
+body.theme-teal{ --lp:#0d9488; --lp2:#14b8a6; }
+body.theme-rose{ --lp:#e11d6b; --lp2:#f472b6; }
+body.theme-amber{ --lp:#b45309; --lp2:#f59e0b; }
+body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
+.lp-wrap{max-width:1000px; margin:0 auto; padding:1rem}
+.lp-hero{display:grid; grid-template-columns:1.1fr .9fr; gap:1rem; align-items:center; background:#fff; border:1px solid #eef0fa; border-radius:22px; padding:1rem; box-shadow:0 14px 34px rgba(15,20,45,.06)}
+@media (max-width:760px){ .lp-hero{grid-template-columns:1fr} }
+.lp-img{border-radius:18px; overflow:hidden; background:#f3f4fb; min-height:240px}
+.lp-img img{width:100%; height:100%; object-fit:cover; display:block}
+.lp-noimg{display:grid; place-items:center; min-height:240px; color:#8b92ab; font-weight:900; font-size:2rem}
+.lp-tag{display:inline-block; background:linear-gradient(135deg,var(--lp),var(--lp2)); color:#fff; border-radius:999px; padding:.2rem .7rem; font-size:.72rem; font-weight:900; margin-bottom:.5rem}
+.lp-hero h1{margin:0 0 .4rem; font-family:var(--font-head); font-size:1.7rem; color:#20263f}
+.lp-sub{color:#6b7280; font-size:.92rem; margin:0 0 .7rem}
+.lp-price{display:flex; align-items:center; gap:.55rem; margin:.3rem 0 .8rem}
+.lp-price b{font-size:1.7rem; color:var(--lp); font-weight:900}
+.lp-price s{color:#a0a6bd; font-size:1rem}
+.lp-off{background:#ffe9ee; color:#c0244a; border-radius:10px; padding:.15rem .5rem; font-size:.78rem; font-weight:900}
+.lp-cta{display:flex; gap:.5rem; flex-wrap:wrap}
+.lp-cta .btn{padding:.7rem 1.2rem; font-weight:900}
+.lp-bit{margin-top:1rem; display:grid; gap:.5rem}
+.lp-bit li{list-style:none; background:#f8f9ff; border:1px solid #eef0fa; border-radius:12px; padding:.55rem .7rem; font-size:.88rem; color:#20263f; display:flex; gap:.5rem; align-items:flex-start}
+.lp-bit li::before{content:'✓'; color:var(--lp); font-weight:900}
+.lp-offer{margin-top:.9rem; background:#fff8e8; border:1px solid #ffe3ab; color:#8a5a00; border-radius:12px; padding:.6rem .75rem; font-size:.85rem; font-weight:800}
+.lp-form{margin-top:1rem; background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1rem; box-shadow:0 14px 34px rgba(15,20,45,.06)}
+.lp-form h3{margin:0 0 .7rem; font-family:var(--font-head)}
+.lp-grid{display:grid; grid-template-columns:1fr 1fr; gap:.55rem}
+@media (max-width:600px){ .lp-grid{grid-template-columns:1fr} }
+.lp-grid label{display:block; font-size:.8rem; font-weight:800; color:#20263f}
+.lp-grid input, .lp-grid select, .lp-grid textarea{width:100%; margin-top:.25rem; border:1px solid #e6e9f5; border-radius:12px; padding:.55rem .6rem; font-family:inherit; font-size:.88rem}
+.lp-total{display:flex; justify-content:space-between; align-items:center; margin-top:.8rem; gap:.6rem; flex-wrap:wrap}
+.lp-err{color:#c0244a; font-weight:800; font-size:.82rem; margin-top:.4rem}
+.lp-store{display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; margin:1rem 0; font-size:.85rem; color:#6b7280}
+</style>
+</head>
+<body data-page="landing">
+<div class="topbar"><span class="tb-line">عرض خاص — الدفع عند الاستلام</span><span class="tb-links"><a href="index.html">متجر لانج</a></span></div>
+<div class="lp-wrap">
+  <div class="lp-store">
+    <b id="lpStore">—</b>
+    <a id="lpWa" class="btn btn-soft btn-sm" target="_blank" rel="noopener" hidden>كلم البائع على واتساب</a>
+  </div>
+
+  <div class="lp-hero">
+    <div class="lp-img" id="lpImg"><div class="lp-noimg">L</div></div>
+    <div>
+      <span class="lp-tag" id="lpTag">عرض خاص</span>
+      <h1 id="lpTitle">بنحمّل…</h1>
+      <p class="lp-sub" id="lpSub"></p>
+      <div class="lp-price">
+        <b id="lpPrice">—</b>
+        <s id="lpOld" hidden></s>
+        <span class="lp-off" id="lpOff" hidden></span>
+      </div>
+      <div class="lp-cta">
+        <button type="button" class="btn btn-brand" id="lpBuy">اطلب الآن</button>
+        <a class="btn btn-soft" href="index.html">شوف المتجر</a>
+      </div>
+      <ul class="lp-bit" id="lpBullets"></ul>
+      <div class="lp-offer" id="lpOffer" hidden></div>
+    </div>
+  </div>
+
+  <div class="lp-form" id="lpFormBox" hidden>
+    <h3>بيانات الطلب</h3>
+    <form id="lpForm" autocomplete="off">
+      <div class="lp-grid">
+        <label>اسمك<input id="fName" type="text" required /></label>
+        <label>موبايلك<input id="fPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+        <label>المحافظة<select id="fGov"></select></label>
+        <label>المدينة / المنطقة<select id="fCity"></select></label>
+        <label style="grid-column:1/-1">العنوان بالتفصيل<input id="fAddr" type="text" /></label>
+        <label style="grid-column:1/-1">ملاحظات (اختياري)<textarea id="fNote" rows="2"></textarea></label>
+      </div>
+      <div class="lp-total">
+        <b id="fTotal" style="color:var(--lp); font-size:1.1rem">—</b>
+        <button type="submit" class="btn btn-brand" id="fSave">تأكيد الطلب</button>
+      </div>
+      <div class="lp-err" id="fErr"></div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-foot" id="siteFoot"></footer>
+<div id="toast2" class="toast2"></div>
+<script src="assets/eg-cities.js?v=20270115a"></script>
+<script src="assets/sb.js?v=20270115a"></script>
+<script>
+(function () {
+  'use strict';
+  var SB = window.SB;
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  var qs = new URLSearchParams(location.search);
+  var code = (qs.get('c') || qs.get('code') || '').toUpperCase();
+  var LP = null;
+
+  function fillGov(sel) {
+    var g = Object.keys(window.EG || {});
+    sel.innerHTML = '<option value="">اختار المحافظة</option>' + g.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+  }
+  function fillCity(sel, gov) {
+    var list = (window.EG && window.EG[gov]) || [];
+    sel.innerHTML = list.length ? '<option value="">اختار المدينة</option>' + list.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('')
+      : '<option value="">اختار المحافظة الأول</option>';
+  }
+
+  function paint(d) {
+    LP = d || {};
+    document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (LP.theme || 'violet');
+    document.title = (LP.title || 'عرض خاص') + ' | لانج-lang';
+    $('#lpStore').textContent = LP.store_name || 'لانج-lang';
+    $('#lpTitle').textContent = LP.title || LP.product_name || 'عرض خاص';
+    $('#lpSub').textContent = LP.headline || LP.product_desc || '';
+    $('#lpTag').textContent = LP.offer_text || 'عرض خاص';
+    var price = Number(LP.price) || 0;
+    $('#lpPrice').textContent = money(price);
+    if (LP.old_price && Number(LP.old_price) > price) {
+      $('#lpOld').hidden = false; $('#lpOld').textContent = money(LP.old_price);
+    }
+    if (LP.discount_pct) { $('#lpOff').hidden = false; $('#lpOff').textContent = 'خصم ' + Math.round(Number(LP.discount_pct)) + '%'; }
+    if (LP.image_url) $('#lpImg').innerHTML = '<img src="' + esc(LP.image_url) + '" alt="' + esc(LP.title || '') + '" />';
+    var bl = Array.isArray(LP.bullets) ? LP.bullets : [];
+    $('#lpBullets').innerHTML = bl.filter(Boolean).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+    if (LP.offer_text) { $('#lpOffer').hidden = false; $('#lpOffer').textContent = LP.offer_text; }
+    var wa = String(LP.support_wa || LP.support_phone || '').replace(/\D/g, '');
+    if (wa) {
+      $('#lpWa').hidden = false;
+      $('#lpWa').href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، بخصوص ' + (LP.title || 'العرض'));
+    }
+    $('#fTotal').textContent = money(price);
+    fillGov($('#fGov'));
+    fillCity($('#fCity'), '');
+  }
+
+  $('#lpBuy').onclick = function () {
+    $('#lpFormBox').hidden = false;
+    $('#lpFormBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('#fGov').onchange = function () { fillCity($('#fCity'), this.value); };
+
+  $('#lpForm').onsubmit = function (e) {
+    e.preventDefault();
+    var err = $('#fErr');
+    err.textContent = '';
+    var nm = $('#fName').value.trim();
+    var ph = ($('#fPhone').value || '').replace(/\D/g, '');
+    var gov = $('#fGov').value, city = $('#fCity').value;
+    if (nm.length < 3) { err.textContent = 'اكتب اسمك'; return; }
+    if (!/^01[0-9]{9}$/.test(ph)) { err.textContent = 'الموبايل لازم 11 رقم ويبدأ بـ 01'; return; }
+    if (!gov) { err.textContent = 'اختار المحافظة'; return; }
+    var btn = $('#fSave');
+    btn.disabled = true; btn.textContent = 'بنحفظ…';
+    var price = Number(LP.price) || 0;
+    SB.createOrder({
+      key: '', product_id: '', image_url: LP.image_url || null,
+      name: LP.product_name || LP.title || 'عرض', qty: 1, price: price, total: price, shipping: 0,
+      markup: 0, commission: 0, cashback_mode: 'self',
+      customer_name: nm, phone: ph, gov: gov, city: city ? (city + ' — ' + gov) : gov,
+      address: $('#fAddr').value.trim(), note: $('#fNote').value.trim(), ref: LP.ref_code || null
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'تأكيد الطلب';
+      $('#lpFormBox').innerHTML = '<h3>تم استلام طلبك ✅</h3><p style="color:#6b7280; font-size:.9rem">هنكلمك على ' + esc(ph) + ' لتأكيد الطلب قبل الشحن.</p>';
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'تأكيد الطلب';
+      err.textContent = 'مقدرناش نسجل الطلب: ' + (x.message || x);
+    });
+  };
+
+  if (!code) { $('#lpTitle').textContent = 'لينك العرض ناقص'; return; }
+  SB.landingPublic(code).then(function (d) {
+    if (!d) { $('#lpTitle').textContent = 'العرض مش متاح'; $('#lpSub').textContent = 'يمكن صاحبه وقفه أو اللينك قديم.'; return; }
+    paint(d);
+  }).catch(function () { $('#lpTitle').textContent = 'مقدرناش نفتح العرض'; });
+})();
+</script>
+</body>
+</html>

@@ -650,3 +650,28 @@ body.adm-body a{text-decoration:none}
 .of-grid label small{color:#8b92ab; font-weight:700; font-size:.7rem}
 .mcat-money{flex-wrap:wrap; row-gap:.35rem}
 .mcat-money > div{flex:1 1 45%}
+
+/* ---------------- منتجات الأوردر المتعدد ---------------- */
+.of-items{display:flex; flex-direction:column; gap:.35rem; margin:.2rem 0 .5rem}
+.of-item{display:flex; align-items:center; gap:.5rem; background:#f8f9ff; border:1px solid #eef0fa;
+  border-radius:12px; padding:.45rem .6rem; font-size:.85rem}
+.of-item span{flex:1; font-weight:800; color:#20263f}
+.of-item b{color:#128a54; font-weight:900}
+.of-item button{border:0; background:#ffe9ee; color:#c0244a; border-radius:8px; width:26px; height:26px; cursor:pointer; font-weight:900}
+
+/* ---------------- متجري: منتجات وصفحات ---------------- */
+.mp-list{display:flex; flex-direction:column; gap:.5rem; margin-top:.7rem}
+.mp-card{display:flex; gap:.6rem; align-items:center; background:#fff; border:1px solid #eef0fa;
+  border-radius:14px; padding:.55rem .6rem}
+.mp-card.off{opacity:.6}
+.mp-card img{width:54px; height:54px; object-fit:cover; border-radius:10px; background:#f3f4fb}
+.mp-noimg{width:54px; height:54px; display:grid; place-items:center; border-radius:10px;
+  background:#f3f4fb; color:#8b92ab; font-weight:900; flex:0 0 auto}
+.mp-body{flex:1; min-width:0}
+.mp-body b{display:block; font-size:.9rem; color:#20263f}
+.mp-body small{display:block; color:#8b92ab; font-weight:800; font-size:.72rem}
+.mp-body p{margin:.15rem 0 0; font-size:.75rem; color:#6b7280}
+.mp-acts{display:flex; gap:.3rem; flex-wrap:wrap; justify-content:flex-end}
+.mp-acts .btn{padding-inline:.5rem}
+.dash-table td.ok{color:#128a54; font-weight:900}
+.dash-table td.bad{color:#c0244a; font-weight:900}

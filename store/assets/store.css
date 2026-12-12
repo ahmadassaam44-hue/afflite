@@ -451,3 +451,10 @@ header.site .search .btn-cta{border-radius:11px; padding:.45rem .9rem; font-size
   .bot-fab-tx{display:none}
   .bot-fab{padding:.6rem; border-radius:50%}
 }
+
+/* كاش باك المنتج على كارت المنتج */
+.badge-cash{background:#eafaf1; color:#128a54; border:1px solid #bff0d4; border-radius:999px;
+  padding:.12rem .5rem; font-size:.68rem; font-weight:900; margin-inline-start:.4rem; white-space:nowrap}
+.pd-cash{background:#eafaf1; border:1px solid #bff0d4; color:#0f7a4a; border-radius:12px;
+  padding:.45rem .6rem; font-weight:800; font-size:.85rem; margin:.35rem 0}
+.pd-cash b{color:#128a54}

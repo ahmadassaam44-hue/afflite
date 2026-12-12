@@ -125,6 +125,7 @@
           '</select>' +
           '<input class="adm-reason" data-rsn="' + esc(o.id) + '" placeholder="' + (st === 'مرتجع' ? 'سبب المرتجع' : 'سبب الإلغاء') + '" value="' + esc(o.status_reason || '') + '"' + (needReason ? '' : ' hidden') + ' />' +
           '<button type="button" class="btn btn-soft btn-sm adm-save" data-save="' + esc(o.id) + '">حفظ</button>' +
+          '<a class="btn btn-soft btn-sm" href="order-view.html?id=' + encodeURIComponent(o.id) + '" target="_blank" rel="noopener">تفاصيل وشات</a>' +
         '</td></tr>';
     }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش طلبات مطابقة.</td></tr>';
   }
@@ -756,6 +757,14 @@
         .catch(function (x) { toast('مقدرناش: ' + (x.message || x)); });
     }
   });
+
+  if (SB.adminUnreadMsgs) {
+    SB.adminUnreadMsgs().then(function (n) {
+      n = Number(n) || 0;
+      var b = $('#admMsgBadge');
+      if (b) { b.textContent = n || ''; b.hidden = !n; }
+    }).catch(function () {});
+  }
 
   loadCats();
   loadOrders();

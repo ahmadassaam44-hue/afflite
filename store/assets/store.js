@@ -117,7 +117,6 @@
 
   function shopBarHtml() {
     return '<div class="shop-bar">' +
-      '<a class="ic-btn" id="hdSupport" href="index.html" aria-label="الدعم" title="الدعم" hidden>💬</a>' +
       '<a class="ic-btn" href="cart.html" aria-label="سلة التسوق" title="سلة التسوق">🛒' +
         '<em class="ic-badge" id="cartBadge"></em></a>' +
       '<a class="ic-btn" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️' +
@@ -215,11 +214,6 @@
     if (window.SB.siteInfo && !document.getElementById('tbSupport')) {
       window.SB.siteInfo().then(function (si) {
         var wa = String((si && si.support_wa) || '').replace(/\D/g, '');
-        var hd = document.getElementById('hdSupport');
-        if (hd) {
-          if (wa) { hd.hidden = false; hd.href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة'); hd.target = '_blank'; }
-          else if (String(si && si.support_email || '').trim()) { hd.hidden = false; hd.href = 'mailto:' + String(si.support_email).trim(); }
-        }
         var line = document.querySelector('.topbar .tb-line');
         if (!line || !wa) return;
         var a = document.createElement('a');
@@ -689,7 +683,8 @@
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
         '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
           (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
-        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span></div>' +
+        '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
+          (Number(p.cashback) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(p.cashback) + '</span>' : '') + '</div>' +
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + href + (stock > 0 ? '&order=1' : '') + '">اطلب الآن</a>' +
           '<button type="button" class="btn-wish" data-wish="' + esc(p.key) + '" aria-label="أضف للمفضلة" title="المفضلة">' +
@@ -759,6 +754,7 @@
             '<div class="buy-box">' +
               '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
               '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها</div>' +
+              (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 كاش باك <b>' + window.SB.money(p.cashback) + '</b> على القطعة</div>' : '') +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
               '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
                 '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +

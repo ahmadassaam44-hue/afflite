@@ -502,6 +502,8 @@
       commission: o.commission || 0,
       cashback_mode: o.cashback_mode || 'self',
       cashback_amount: Number(o.cashback_amount) || 0,
+      order_group: o.order_group || null,
+      items: Array.isArray(o.items) ? o.items : [],
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
       status: 'جديد'
@@ -540,7 +542,10 @@
       total: o.total,
       status: o.status,
       created_at: o.created_at,
-      items: [{ name: o.pname, qty: o.qty, price: o.unit_price }],
+      items: (Array.isArray(o.items) && o.items.length) ? o.items : [{ name: o.pname, qty: o.qty, price: o.unit_price }],
+      order_group: o.order_group || '',
+      cashback_mode: o.cashback_mode || 'self',
+      cashback_amount: o.cashback_amount || 0,
       pname: o.pname || '',
       qty: o.qty || 1,
       unit_price: o.unit_price || 0,
@@ -771,6 +776,62 @@
   }
 
   /* ---------------- المحفظة والسحوبات ---------------- */
+  /* ---------------- عملاء المسوّق + تفاصيل الأوردر والشات ---------------- */
+  function myCustomers() { return rpc('my_customers', {}).catch(function () { return []; }); }
+  function customerSave(o) {
+    o = o || {};
+    return rpc('my_customer_save', { p_phone: String(o.phone || ''), p_name: o.name == null ? null : String(o.name),
+      p_note: o.note == null ? null : String(o.note) });
+  }
+  function orderDetail(id) { return rpc('order_detail', { p_id: Number(id) }); }
+  function orderMsgSend(id, body) { return rpc('order_message_send', { p_id: Number(id), p_body: String(body || '') }); }
+  function adminUnreadMsgs() { return rpc('admin_unread_msgs', {}).catch(function () { return 0; }); }
+
+  /* ---------------- متجر المسوّق + صفحات الهبوط ---------------- */
+  function myStore() { return rpc('my_store', {}); }
+  function storeSave(o) {
+    o = o || {};
+    return rpc('my_store_save', { p_name: o.name == null ? null : String(o.name),
+      p_tagline: o.tagline == null ? null : String(o.tagline),
+      p_support_phone: o.support_phone == null ? null : String(o.support_phone),
+      p_support_wa: o.support_wa == null ? null : String(o.support_wa),
+      p_theme: o.theme == null ? null : String(o.theme) });
+  }
+  function productSave(o) {
+    o = o || {};
+    return rpc('my_product_save', {
+      p_id: o.id ? Number(o.id) : null,
+      p_name: o.name == null ? null : String(o.name),
+      p_price: o.price == null || o.price === '' ? null : Number(o.price),
+      p_old_price: o.old_price == null || o.old_price === '' ? null : Number(o.old_price),
+      p_image_url: o.image_url == null ? null : String(o.image_url),
+      p_description: o.description == null ? null : String(o.description),
+      p_color: o.color == null ? null : String(o.color),
+      p_active: o.active == null ? null : !!o.active
+    });
+  }
+  function productDelete(id) { return rpc('my_product_delete', { p_id: Number(id) }); }
+  function landingSave(o) {
+    o = o || {};
+    return rpc('my_landing_save', {
+      p_id: o.id ? Number(o.id) : null,
+      p_product_id: o.product_id ? Number(o.product_id) : null,
+      p_title: o.title == null ? null : String(o.title),
+      p_headline: o.headline == null ? null : String(o.headline),
+      p_sub: o.sub == null ? null : String(o.sub),
+      p_price: o.price == null || o.price === '' ? null : Number(o.price),
+      p_old_price: o.old_price == null || o.old_price === '' ? null : Number(o.old_price),
+      p_image_url: o.image_url == null ? null : String(o.image_url),
+      p_bullets: Array.isArray(o.bullets) ? o.bullets : null,
+      p_offer_text: o.offer_text == null ? null : String(o.offer_text),
+      p_discount_pct: o.discount_pct == null || o.discount_pct === '' ? null : Number(o.discount_pct),
+      p_active: o.active == null ? null : !!o.active
+    });
+  }
+  function landingDelete(id) { return rpc('my_landing_delete', { p_id: Number(id) }); }
+  function shopPublic(code) { return rpc('shop_public', { p_code: String(code || '') }); }
+  function landingPublic(code) { return rpc('landing_public', { p_code: String(code || '') }); }
+
   function myWallet() { return rpc('my_wallet', {}).catch(function () { return null; }); }
   function myBonus() { return rpc('my_bonus', {}).catch(function () { return null; }); }
   function bonusTiers() { return rpc('bonus_tiers_list', {}).catch(function () { return []; }); }
@@ -1018,6 +1079,11 @@
     teamMembers: teamMembers,
     teamStats: teamStats,
     myWallet: myWallet,
+    myCustomers: myCustomers, customerSave: customerSave,
+    orderDetail: orderDetail, orderMsgSend: orderMsgSend, adminUnreadMsgs: adminUnreadMsgs,
+    myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
+    landingSave: landingSave, landingDelete: landingDelete,
+    shopPublic: shopPublic, landingPublic: landingPublic,
     myBonus: myBonus,
     bonusTiers: bonusTiers,
     requestPayout: requestPayout,
