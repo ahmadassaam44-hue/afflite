@@ -807,7 +807,10 @@
       p_image_url: o.image_url == null ? null : String(o.image_url),
       p_description: o.description == null ? null : String(o.description),
       p_color: o.color == null ? null : String(o.color),
-      p_active: o.active == null ? null : !!o.active
+      p_active: o.active == null ? null : !!o.active,
+      p_images: Array.isArray(o.images) ? o.images : null,
+      p_stock: o.stock == null || o.stock === '' ? null : Number(o.stock),
+      p_bullets: Array.isArray(o.bullets) ? o.bullets : null
     });
   }
   function productDelete(id) { return rpc('my_product_delete', { p_id: Number(id) }); }

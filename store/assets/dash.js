@@ -1732,10 +1732,14 @@
     if (dl) dl.innerHTML = ps.map(function (p) { return '<option value="' + esc(p.name) + '"></option>'; }).join('');
     if (!box) return;
     box.innerHTML = ps.length ? ps.map(function (p) {
+      var imgs = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
+      var imgsN = imgs.length + (p.image_url ? 1 : 0);
       return '<div class="mp-card' + (p.active === false ? ' off' : '') + '" data-pid="' + esc(p.id) + '">' +
         (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" />' : '<span class="mp-noimg">L</span>') +
         '<div class="mp-body"><b>' + esc(p.name) + '</b>' +
           '<small>' + money(p.price) + (p.old_price ? ' <s>' + money(p.old_price) + '</s>' : '') +
+          (p.stock != null ? ' · متاح ' + Number(p.stock) : '') +
+          (imgsN > 1 ? ' · ' + imgsN + ' صور' : '') +
           (p.active === false ? ' · مخفي' : '') + '</small>' +
           (p.description ? '<p>' + esc(String(p.description).slice(0, 90)) + '</p>' : '') + '</div>' +
         '<div class="mp-acts">' +
@@ -1799,7 +1803,7 @@
   });
 
   function resetProductForm() {
-    ['#mpId', '#mpName', '#mpPrice', '#mpOld', '#mpImg', '#mpDesc'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
+    ['#mpId', '#mpName', '#mpPrice', '#mpOld', '#mpImg', '#mpDesc', '#mpStock', '#mpImgs', '#mpBullets'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#mpColor')) $('#mpColor').value = '';
     if ($('#mpState')) $('#mpState').textContent = '';
     if ($('#mpCancel')) $('#mpCancel').hidden = true;
@@ -1812,6 +1816,8 @@
     var name = (($('#mpName') || {}).value || '').trim();
     if (name.length < 2) { if (st) st.textContent = 'اكتب اسم المنتج'; return; }
     if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    var imgLines = (($('#mpImgs') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    var bulletLines = (($('#mpBullets') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     SB.productSave({
       id: (($('#mpId') || {}).value || '') || null,
       name: name,
@@ -1819,7 +1825,10 @@
       old_price: (($('#mpOld') || {}).value || ''),
       image_url: (($('#mpImg') || {}).value || '').trim(),
       description: (($('#mpDesc') || {}).value || '').trim(),
-      color: ($('#mpColor') || {}).value || ''
+      color: ($('#mpColor') || {}).value || '',
+      stock: (($('#mpStock') || {}).value || ''),
+      images: imgLines,
+      bullets: bulletLines
     }).then(function (res) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ المنتج'; }
       if (st) st.textContent = 'اتحفظ ✅';
@@ -1886,6 +1895,9 @@
       if ($('#mpImg')) $('#mpImg').value = pr.image_url || '';
       if ($('#mpDesc')) $('#mpDesc').value = pr.description || '';
       if ($('#mpColor')) $('#mpColor').value = pr.color || '';
+      if ($('#mpStock')) $('#mpStock').value = (pr.stock == null ? '' : pr.stock);
+      if ($('#mpImgs')) $('#mpImgs').value = (Array.isArray(pr.images) ? pr.images : []).join('\n');
+      if ($('#mpBullets')) $('#mpBullets').value = (Array.isArray(pr.bullets) ? pr.bullets : []).join('\n');
       if ($('#mpCancel')) $('#mpCancel').hidden = false;
       if ($('#mpSave')) $('#mpSave').textContent = 'حفظ التعديل';
       window.scrollTo({ top: 0, behavior: 'smooth' });

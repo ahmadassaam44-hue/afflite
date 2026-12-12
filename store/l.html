@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270115a" />
-<link rel="stylesheet" href="assets/store.css?v=20270115a" />
+<link rel="stylesheet" href="assets/style.css?v=20270116a" />
+<link rel="stylesheet" href="assets/store.css?v=20270116a" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270115a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270116a" />
 <style>
 :root{ --lp:#5b4bff; --lp2:#8b5cf6; }
 body.theme-teal{ --lp:#0d9488; --lp2:#14b8a6; }
@@ -89,8 +89,13 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
         <label style="grid-column:1/-1">العنوان بالتفصيل<input id="fAddr" type="text" /></label>
         <label style="grid-column:1/-1">ملاحظات (اختياري)<textarea id="fNote" rows="2"></textarea></label>
       </div>
+      <div style="background:#f8f9ff; border:1px solid #eef0fa; border-radius:12px; padding:.5rem .7rem; margin-top:.7rem">
+        <div style="display:flex; justify-content:space-between; font-size:.85rem; padding:.2rem 0; color:#6b7280"><span>سعر المنتج</span><b id="fGoods" style="color:#20263f">—</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:.85rem; padding:.2rem 0; color:#6b7280"><span>الشحن</span><b id="fShip" style="color:#20263f">اختار المحافظة</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:.95rem; padding:.2rem 0; font-weight:900"><span>الإجمالي</span><b id="fTotal" style="color:var(--lp)">—</b></div>
+      </div>
       <div class="lp-total">
-        <b id="fTotal" style="color:var(--lp); font-size:1.1rem">—</b>
+        <small style="color:#8b92ab; font-weight:800">الدفع عند الاستلام</small>
         <button type="submit" class="btn btn-brand" id="fSave">تأكيد الطلب</button>
       </div>
       <div class="lp-err" id="fErr"></div>
@@ -100,8 +105,8 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270115a"></script>
-<script src="assets/sb.js?v=20270115a"></script>
+<script src="assets/eg-cities.js?v=20270116a"></script>
+<script src="assets/sb.js?v=20270116a"></script>
 <script>
 (function () {
   'use strict';
@@ -111,7 +116,7 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
   function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
   var qs = new URLSearchParams(location.search);
   var code = (qs.get('c') || qs.get('code') || '').toUpperCase();
-  var LP = null;
+  var LP = null, SHIP = {};
 
   function fillGov(sel) {
     var g = Object.keys(window.EG || {});
@@ -146,16 +151,26 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
       $('#lpWa').hidden = false;
       $('#lpWa').href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، بخصوص ' + (LP.title || 'العرض'));
     }
-    $('#fTotal').textContent = money(price);
     fillGov($('#fGov'));
     fillCity($('#fCity'), '');
+    recalc();
+  }
+
+  function shipOf(gov) { return Number(SHIP[gov]) || 0; }
+  function recalc() {
+    var unit = Number(LP && LP.price) || 0;
+    var gov = $('#fGov').value || '';
+    var ship = shipOf(gov);
+    $('#fGoods').textContent = money(unit);
+    $('#fShip').textContent = gov ? (ship ? money(ship) : 'مجاني') : 'اختار المحافظة';
+    $('#fTotal').textContent = money(unit + ship);
   }
 
   $('#lpBuy').onclick = function () {
     $('#lpFormBox').hidden = false;
     $('#lpFormBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  $('#fGov').onchange = function () { fillCity($('#fCity'), this.value); };
+  $('#fGov').onchange = function () { fillCity($('#fCity'), this.value); recalc(); };
 
   $('#lpForm').onsubmit = function (e) {
     e.preventDefault();
@@ -170,9 +185,10 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
     var btn = $('#fSave');
     btn.disabled = true; btn.textContent = 'بنحفظ…';
     var price = Number(LP.price) || 0;
+    var ship = shipOf(gov);
     SB.createOrder({
       key: '', product_id: '', image_url: LP.image_url || null,
-      name: LP.product_name || LP.title || 'عرض', qty: 1, price: price, total: price, shipping: 0,
+      name: LP.product_name || LP.title || 'عرض', qty: 1, price: price, total: price + ship, shipping: ship,
       markup: 0, commission: 0, cashback_mode: 'self',
       customer_name: nm, phone: ph, gov: gov, city: city ? (city + ' — ' + gov) : gov,
       address: $('#fAddr').value.trim(), note: $('#fNote').value.trim(), ref: LP.ref_code || null
@@ -186,6 +202,13 @@ body.theme-navy{ --lp:#1e293b; --lp2:#475569; }
   };
 
   if (!code) { $('#lpTitle').textContent = 'لينك العرض ناقص'; return; }
+  if (SB.shippingRates) {
+    SB.shippingRates().then(function (rows) {
+      (rows || []).forEach(function (r) { SHIP[r.gov] = Number(r.price) || 0; });
+      recalc();
+    }).catch(function () {});
+  }
+
   SB.landingPublic(code).then(function (d) {
     if (!d) { $('#lpTitle').textContent = 'العرض مش متاح'; $('#lpSub').textContent = 'يمكن صاحبه وقفه أو اللينك قديم.'; return; }
     paint(d);
