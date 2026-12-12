@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T23:40:02Z",
+ "at": "2026-12-12T00:43:25Z",
  "steps": [
   {
    "step": "migration",
@@ -11,6 +11,10 @@
   },
   {
    "step": "bot_faq_shortcodes",
+   "ok": true
+  },
+  {
+   "step": "full_admin",
    "ok": true
   },
   {
@@ -39,6 +43,26 @@
   },
   {
    "step": "n_shipping",
+   "ok": true
+  },
+  {
+   "step": "cashback",
+   "ok": true
+  },
+  {
+   "step": "payouts_cols",
+   "ok": true
+  },
+  {
+   "step": "pay_cols",
+   "ok": true
+  },
+  {
+   "step": "new_rpcs",
+   "ok": true
+  },
+  {
+   "step": "trg_comm",
    "ok": true
   },
   {
@@ -87,6 +111,113 @@
    }
   ]
  },
+ "cashback": [
+  {
+   "n": 159,
+   "s": 17668
+  }
+ ],
+ "payouts_cols": [
+  {
+   "column_name": "id"
+  },
+  {
+   "column_name": "marketer_email"
+  },
+  {
+   "column_name": "marketer_ref"
+  },
+  {
+   "column_name": "amount"
+  },
+  {
+   "column_name": "method"
+  },
+  {
+   "column_name": "account_number"
+  },
+  {
+   "column_name": "status"
+  },
+  {
+   "column_name": "created_at"
+  },
+  {
+   "column_name": "processed_at"
+  },
+  {
+   "column_name": "marketer_name"
+  },
+  {
+   "column_name": "account_name"
+  },
+  {
+   "column_name": "admin_note"
+  },
+  {
+   "column_name": "updated_at"
+  }
+ ],
+ "pay_cols": [
+  {
+   "column_name": "pay_bank"
+  },
+  {
+   "column_name": "pay_bank_name"
+  },
+  {
+   "column_name": "pay_holder"
+  },
+  {
+   "column_name": "pay_instapay"
+  },
+  {
+   "column_name": "pay_wallet"
+  }
+ ],
+ "new_rpcs": [
+  {
+   "proname": "admin_delete_category"
+  },
+  {
+   "proname": "admin_payouts"
+  },
+  {
+   "proname": "admin_products"
+  },
+  {
+   "proname": "admin_rename_category"
+  },
+  {
+   "proname": "admin_set_payout"
+  },
+  {
+   "proname": "admin_update_product"
+  },
+  {
+   "proname": "ai_vision"
+  },
+  {
+   "proname": "comm_sync"
+  },
+  {
+   "proname": "my_payouts"
+  },
+  {
+   "proname": "my_save_payment"
+  },
+  {
+   "proname": "my_wallet"
+  },
+  {
+   "proname": "request_payout"
+  }
+ ],
+ "trg_comm": [
+  {
+   "tgname": "trg_comm_sync"
+  }
+ ],
  "policies": [
   {
    "tablename": "app_admins",
@@ -114,19 +245,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
@@ -134,15 +261,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
+   "policyname": "orders_owner_select"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -162,11 +293,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
@@ -178,11 +309,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "public read"
   },
   {
    "tablename": "reviews",
-   "policyname": "public read"
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
