@@ -1412,6 +1412,7 @@
         stab.parentNode.replaceChild(fresh, stab);
         fresh.onclick = function (e) {
           e.preventDefault();
+          if (!wnum && !mail) return toast('رقم الدعم لسه مش متسجل — الأدمن يضيفه من «بيانات الموقع»');
           window.open(href, '_blank', 'noopener');
         };
       }
