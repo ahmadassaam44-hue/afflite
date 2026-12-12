@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:15:21Z",
+ "at": "2026-12-12T19:20:22Z",
  "steps": [
   {
    "step": "migration",
@@ -140,6 +140,11 @@
   {
    "step": "auth_path_20270115",
    "ok": true
+  },
+  {
+   "step": "auth_users_20270116",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  428C9: cannot insert a non-DEFAULT value into column \\\"email\\\"\\nDETAIL:  Column \\\"email\\\" is a generated column.\\n\"}"
   },
   {
    "step": "admin_uid",
@@ -453,7 +458,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 8,
+    "users": 9,
     "stores": 2,
     "landings": 0
    }
@@ -489,25 +494,25 @@
    "user"
   ]
  },
- "probe_email": "probe_1797102971@example.com",
+ "probe_email": "probe_1797103252@example.com",
  "login_probe": {
   "ok": true,
-  "user": "probe_1797102971@example.com"
+  "user": "probe_1797103252@example.com"
  },
  "login_admin_new": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26baf-3801-7578-9fbb-c745f4a1d16f\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26bb3-7abb-74d6-b893-809d4eb7cf20\"}"
  },
  "login_admin_old": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26baf-3a0d-7437-97d8-157a99f5a641\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26bb3-7c53-7d76-86db-b592fb8c1916\"}"
  },
  "login_amdin": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26baf-3c0d-79b5-8d06-29ed64b02f49\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26bb3-7e1c-71ef-9144-5d7c68ac4d55\"}"
  },
  "admin_login": {
   "ok": false,
@@ -542,6 +547,10 @@
       "n": 1
      },
      {
+      "e": "probe_1797103252@example.com",
+      "n": 1
+     },
+     {
       "e": "probe_1797102971@example.com",
       "n": 1
      },
@@ -571,8 +580,8 @@
      "version": "1.3"
     },
     "auth_diag": {
-     "users": 9,
-     "identities": 9,
+     "users": 10,
+     "identities": 10,
      "auth_triggers": []
     },
     "null_diff": [
@@ -659,7 +668,7 @@
      "deleted_at:timestamp with time zone",
      "is_anonymous:boolean"
     ],
-    "admin_users_list": 9,
+    "admin_users_list": 10,
     "auth_identities_cols": [
      "provider_id:text",
      "user_id:uuid",
@@ -679,8 +688,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "182e49d0-33da-491f-a6ee-d876ee80bc8b",
-    "req": 75,
+    "id": "c1e8cdcd-1637-4145-bf02-e667935646d2",
+    "req": 78,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -689,34 +698,40 @@
  "ai_live_poll1": [
   {
    "r": {
-    "note": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
-    "model": "gemini-3.5-flash-lite",
-    "status": "pending"
+    "http": 200,
+    "text": "تمام",
+    "model": "gemini-3.5-flash",
+    "status": "done",
+    "fallback": false
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "note": "Request contains an invalid argument.",
-    "model": "gemini-3.5-flash-lite",
-    "status": "pending",
-    "nothink": true
+    "text": "تمام",
+    "model": "gemini-3.5-flash",
+    "status": "done"
    }
   }
  ],
  "ai_live_poll3": [
   {
    "r": {
-    "http": 200,
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
-    "status": "done",
-    "fallback": true
+    "model": "gemini-3.5-flash",
+    "status": "done"
    }
   }
  ],
  "ai_dbg_jobs": [
+  {
+   "id": "c1e8cdcd-1637-4145-bf02-e667935646d2",
+   "status": "done",
+   "err": "",
+   "req_id": 78,
+   "model": "gemini-3.5-flash"
+  },
   {
    "id": "182e49d0-33da-491f-a6ee-d876ee80bc8b",
    "status": "done",
@@ -730,16 +745,14 @@
    "err": "Request contains an invalid argument.",
    "req_id": 74,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "bc8dc6c2-441b-4fef-824d-a5dcad5d9e8b",
-   "status": "done",
-   "err": "",
-   "req_id": 71,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 78,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tW268/HCHde6jQP9Dt9GfLvwauODjpQXAKKP6Qq9M2AjnuLycqs9FFdWTyW/tl1NLaRjk5VXsvQk37Ap19kt/AVb4"
+  },
   {
    "id": 77,
    "status_code": 200,
@@ -749,18 +762,13 @@
    "id": 76,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
-  },
-  {
-   "id": 75,
-   "status_code": 429,
-   "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
  ],
  "ai_live_poll4": [
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
@@ -769,7 +777,7 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
@@ -778,7 +786,7 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
@@ -787,12 +795,17 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
  ],
  "ai_dbg_resp2": [
+  {
+   "id": 78,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tW268/HCHde6jQP9Dt9GfLvwauODjpQXAKKP6Qq9M2AjnuLycqs9FFdWTyW/tl1NLaRjk5VXsvQk37Ap19kt/AVb4"
+  },
   {
    "id": 77,
    "status_code": 200,
@@ -802,11 +815,6 @@
    "id": 76,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
-  },
-  {
-   "id": 75,
-   "status_code": 429,
-   "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
  ],
  "ai_cfg": [
@@ -830,6 +838,12 @@
  "ai_jobs_last": [
   {
    "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 19:20:57.111346+00"
+  },
+  {
+   "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 19:16:42.343924+00"
@@ -839,12 +853,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 19:11:09.137716+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 19:05:55.237025+00"
   }
  ],
  "admin_accounts": [
@@ -861,14 +869,14 @@
  ],
  "auth_insert": [
   {
-   "id": "36fd4510-f10c-4edf-9732-197ea9ae4ef6",
+   "id": "27e3b337-f5ec-472c-9620-bb33335affba",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "36fd4510-f10c-4edf-9732-197ea9ae4ef6"
+   "user_id": "27e3b337-f5ec-472c-9620-bb33335affba"
   }
  ],
  "short_codes": [
@@ -1054,11 +1062,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -1066,7 +1074,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
@@ -1074,15 +1082,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -1118,15 +1126,15 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -1351,7 +1359,7 @@
  ],
  "auth_users_total": [
   {
-   "n": 9
+   "n": 10
   }
  ],
  "mk_profile_cols": [
@@ -1374,9 +1382,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "B18CDC2",
+    "ref_code": "59C8EF8",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T19:18:49.08025+00:00",
+    "created_at": "2026-12-12T19:23:04.630539+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1672,7 +1680,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "4E160FB"
+   "rc": "9F5D533"
   }
  ],
  "t_cleanup_smoke": [
