@@ -43,3 +43,4 @@ self.addEventListener('fetch', function (e) {
     return caches.match(req).then(function (hit) { return hit || caches.match('./index.html'); });
   }));
 });
+/* build: 2026-11-11 i18n corps */
