@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270117b" />
-<link rel="stylesheet" href="assets/store.css?v=20270117b" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270118a" />
+<link rel="stylesheet" href="assets/store.css?v=20270118a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270117b" />
-<link rel="stylesheet" href="assets/dash.css?v=20270117b" />
+<link rel="stylesheet" href="assets/theme.css?v=20270118a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270118a" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -39,6 +39,7 @@
       <button type="button" class="adm-tab on" data-t="overview"><span class="ic">📊</span><span>نظرة عامة</span></button>
       <button type="button" class="adm-tab" data-t="orders"><span class="ic">🧾</span><span>الطلبات</span><em class="pill-n" id="admMsgBadge" hidden></em></button>
       <button type="button" class="adm-tab" data-t="customers"><span class="ic">👥</span><span>العملاء</span></button>
+      <button type="button" class="adm-tab" data-t="accounts"><span class="ic">🔑</span><span>الحسابات والأرقام</span></button>
       <button type="button" class="adm-tab" data-t="marketers"><span class="ic">🧑‍💼</span><span>المسوّقين</span></button>
       <button type="button" class="adm-tab" data-t="stores"><span class="ic">🏪</span><span>المتاجر</span></button>
       <button type="button" class="adm-tab" data-t="landings"><span class="ic">🔗</span><span>صفحات الهبوط</span></button>
@@ -106,6 +107,40 @@
       </div>
     </section>
 
+    <section class="adm-pane" id="ap-accounts" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">إضافة حساب / تعديل إيميل وموبايل</h3></div>
+        <p class="hint" style="margin:.2rem 0 .7rem">اكتب الإيميل والموبايل والاسم، وحدد لو الحساب أدمن. لو الإيميل موجود بيتحدّث (الموبايل/الاسم/الباسورد لو كتبته)، ولو جديد بيتعمل حساب باسورد.</p>
+        <form class="form2" id="acForm" autocomplete="off">
+          <label>الإيميل<input id="acEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
+          <label>الموبايل<input id="acPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" /></label>
+          <label>الاسم<input id="acName" type="text" placeholder="اسم صاحب الحساب" /></label>
+          <label>الباسورد (لو حساب جديد أو عايز تغيّره)<input id="acPass" type="text" dir="ltr" placeholder="8 حروف على الأقل" /></label>
+          <label>الصلاحية
+            <select id="acRole"><option value="user">حساب عادي</option><option value="admin">أدمن</option></select>
+          </label>
+          <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
+            <button class="btn btn-brand" type="submit" id="acSave">حفظ الحساب</button>
+            <button class="btn btn-soft" type="reset" id="acReset">تفريغ</button>
+            <span id="acState" style="font-weight:800; color:var(--muted)"></span>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">كل الحسابات (إيميلات وأرقام)</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="acReload">تحديث</button></div>
+        <label class="full">بحث بالإيميل أو الموبايل أو الاسم
+          <input id="acSearch" type="search" placeholder="اكتب للبحث…" /></label>
+        <div class="table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>الإيميل</th><th>الموبايل</th><th>الاسم</th><th>الصلاحية</th><th>آخر دخول</th><th></th></tr></thead>
+            <tbody id="admUsRows"><tr><td colspan="6" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint" id="admUsCount"></p>
+      </div>
+    </section>
+
     <section class="adm-pane" id="ap-stores" hidden>
       <div class="panel">
         <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">متاجر المسوّقين</h3>
@@ -150,6 +185,18 @@
     </section>
 
     <section class="adm-pane" id="ap-products" hidden>
+      <div class="panel" id="xlPanel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">إضافة/تعديل منتجات من شيت إكسل</h3></div>
+        <p class="hint" style="margin:.2rem 0 .7rem">حمّل القالب، املا الصفوف، وبعدين ارفع الشيت — كل صف بيتضاف كمنتج بكل تفاصيله، ولو الصف فيه «الكود» (uid) لمنتج موجود بيتعدّل بدل ما يتكرر.</p>
+        <div class="xl-actions">
+          <button type="button" class="btn btn-brand btn-sm" id="xlTpl">⬇️ تحميل شيت الإكسل (قالب)</button>
+          <button type="button" class="btn btn-soft btn-sm" id="xlExport">📤 تحميل منتجاتي في شيت</button>
+          <label class="btn btn-cta btn-sm" for="xlFile" style="cursor:pointer">📥 استيراد شيت إكسل</label>
+          <input id="xlFile" type="file" accept=".xlsx,.xls,.csv" hidden />
+        </div>
+        <div id="xlLog" class="xl-log" hidden></div>
+      </div>
+
       <form class="panel form2" id="prodForm" autocomplete="off">
         <h2 id="prTitle" style="grid-column:1/-1; margin:0 0 .4rem; font-family:var(--font-head); font-size:1.1rem">إضافة منتج جديد</h2>
         <input id="prUid" type="hidden" />
@@ -388,9 +435,10 @@
 </div>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270117b"></script>
-<script src="assets/sb.js?v=20270117b"></script>
-<script src="assets/store.js?v=20270117b"></script>
-<script src="assets/admin.js?v=20270117b"></script>
+<script src="assets/eg-cities.js?v=20270118a"></script>
+<script src="assets/sb.js?v=20270118a"></script>
+<script src="assets/store.js?v=20270118a"></script>
+<script src="assets/xlsx.full.min.js?v=20270118a"></script>
+<script src="assets/admin.js?v=20270118a"></script>
 </body>
 </html>

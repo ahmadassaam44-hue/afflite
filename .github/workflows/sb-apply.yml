@@ -24,6 +24,8 @@ on:
       - 'supabase/migrations/20261230_store_banner_categories.sql'
       - 'supabase/migrations/20261231_admin_full.sql'
       - 'supabase/migrations/20270101_admin_overview_roles.sql'
+      - 'supabase/migrations/20270102_admin_import_accounts.sql'
+      - 'supabase/migrations/20270103_admin_accounts_seed.sql'
 
 permissions:
   contents: write
@@ -94,6 +96,10 @@ jobs:
               q(open('supabase/migrations/20270101_admin_overview_roles.sql', encoding='utf-8').read(), 'admin_overview_20270101')
               out['ov_smoke'] = q("select jsonb_build_object('users', (select count(*)::int from auth.users), 'stores', (select count(*)::int from public.marketer_stores), 'landings', (select count(*)::int from public.landing_pages)) as s;", 'ov_smoke')
               q("select public.am_i_marketer();", 'am_i_marketer_smoke')
+              q(open('supabase/migrations/20270102_admin_import_accounts.sql', encoding='utf-8').read(), 'import_accounts_20270102')
+              out['import_rpcs'] = q("select proname from pg_proc where pronamespace='public'::regnamespace and proname in ('admin_products_import','admin_users_list','admin_user_save','admin_user_delete') order by proname;", 'import_rpcs')
+              q(open('supabase/migrations/20270103_admin_accounts_seed.sql', encoding='utf-8').read(), 'admin_accounts_seed_20270103')
+              out['admin_accounts'] = q("select email, (coalesce(encrypted_password,'') <> '') as has_pw, (email_confirmed_at is not null) as confirmed from auth.users where lower(email) in ('admin@lang.com','amdin@lang.com') order by email;", 'admin_accounts')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),

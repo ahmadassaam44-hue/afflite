@@ -53,6 +53,7 @@
   /* ---------------- التابات ---------------- */
   var PANE_TITLES = {
     overview: 'نظرة عامة', stores: 'المتاجر', landings: 'صفحات الهبوط',
+    accounts: 'الحسابات والأرقام',
     orders: 'الطلبات', customers: 'العملاء', marketers: 'المسوّقين', products: 'إضافة/تعديل منتج', manage: 'إدارة كل منتجات الموقع', cashback: 'كاش باك العملاء',
     shipping: 'أسعار الشحن', payouts: 'سحب العمولات', requests: 'طلبات المنتجات',
     site: 'بيانات الموقع', faq: 'أسئلة وأجوبة الدعم', ai: 'إعدادات المساعد'
@@ -107,6 +108,7 @@
       if (t === 'cashback') loadCustCashback();
       if (t === 'requests') loadRequests();
       if (t === 'customers') loadCustomers((($('#admCustSearch') || {}).value || ''));
+      if (t === 'accounts') loadAccounts();
   }
 
   /* ---------------- الطلبات ---------------- */
@@ -617,6 +619,318 @@
       });
     });
   }
+
+  /* ================= استيراد/تصدير إكسل ================= */
+  var XL_COLS = [
+    ['uid', 'الكود (uid)'], ['name', 'اسم المنتج'], ['price', 'السعر'],
+    ['commission', 'العمولة'], ['cashback', 'الكاش باك'], ['stock', 'المخزون'],
+    ['category', 'القسم'], ['image_url', 'رابط الصورة'], ['images', 'صور إضافية'],
+    ['description', 'وصف مختصر'], ['details', 'التفاصيل'], ['notes', 'الملاحظات'],
+    ['sizes', 'المقاسات'], ['colors', 'الألوان'], ['material', 'الخامة'],
+    ['warranty', 'الضمان'], ['video_url', 'رابط فيديو'], ['drive_url', 'رابط درايف'],
+    ['rank', 'ترتيب الظهور'], ['active', 'ظاهر (1/0)'], ['hot', 'مميز (1/0)']
+  ];
+  var XL_ALIAS = {
+    'uid': 'uid', 'code': 'uid', 'id': 'uid', 'الكود': 'uid', 'كود': 'uid', 'كود المنتج': 'uid',
+    'name': 'name', 'product': 'name', 'اسم المنتج': 'name', 'الاسم': 'name', 'المنتج': 'name',
+    'price': 'price', 'السعر': 'price', 'سعر': 'price',
+    'commission': 'commission', 'عمولة': 'commission', 'العمولة': 'commission', 'عمولة القطعة': 'commission',
+    'cashback': 'cashback', 'كاش باك': 'cashback', 'الكاش باك': 'cashback', 'كاش باك القطعة': 'cashback',
+    'stock': 'stock', 'المخزون': 'stock', 'مخزون': 'stock', 'الكمية': 'stock',
+    'category': 'category', 'القسم': 'category', 'قسم': 'category', 'التصنيف': 'category',
+    'image_url': 'image_url', 'image': 'image_url', 'صورة': 'image_url', 'رابط الصورة': 'image_url', 'الصورة': 'image_url',
+    'images': 'images', 'صور': 'images', 'صور إضافية': 'images',
+    'description': 'description', 'وصف': 'description', 'الوصف': 'description', 'وصف مختصر': 'description',
+    'details': 'details', 'تفاصيل': 'details', 'التفاصيل': 'details', 'تفاصيل المنتج': 'details',
+    'notes': 'notes', 'ملاحظات': 'notes', 'الملاحظات': 'notes',
+    'sizes': 'sizes', 'مقاسات': 'sizes', 'المقاسات': 'sizes',
+    'colors': 'colors', 'ألوان': 'colors', 'الوان': 'colors', 'الألوان': 'colors',
+    'material': 'material', 'الخامة': 'material', 'خامة': 'material',
+    'warranty': 'warranty', 'الضمان': 'warranty', 'ضمان': 'warranty',
+    'video_url': 'video_url', 'فيديو': 'video_url', 'رابط فيديو': 'video_url',
+    'drive_url': 'drive_url', 'درايف': 'drive_url', 'رابط درايف': 'drive_url',
+    'rank': 'rank', 'ترتيب': 'rank', 'ترتيب الظهور': 'rank',
+    'active': 'active', 'ظاهر': 'active', 'ظاهر (1/0)': 'active', 'مفعل': 'active',
+    'hot': 'hot', 'مميز': 'hot', 'مميز (1/0)': 'hot'
+  };
+  function xlReady() {
+    if (window.XLSX) return true;
+    toast('مكتبة الإكسل لسه بتحمّل — جرّب تاني بعد لحظة');
+    return false;
+  }
+  function xlLog(msg, cls) {
+    var box = $('#xlLog');
+    if (!box) return;
+    box.hidden = false;
+    box.innerHTML = (box.innerHTML || '') + '<div class="xl-line ' + (cls || '') + '">' + esc(msg) + '</div>';
+    box.scrollTop = box.scrollHeight;
+  }
+  function xlSave(rows, name) {
+    var ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = rows[0].map(function (h) {
+      return { wch: Math.max(12, Math.min(42, String(h).length + 6)) };
+    });
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'المنتجات');
+    XLSX.writeFile(wb, name);
+  }
+  function splitXl(v) {
+    if (Array.isArray(v)) return v.filter(Boolean);
+    return String(v == null ? '' : v).split(/[,;\n،|\/]+/).map(function (x) { return String(x).trim(); }).filter(Boolean);
+  }
+  function boolXl(v, dflt) {
+    var t = String(v == null ? '' : v).trim().toLowerCase();
+    if (!t) return dflt;
+    if (['1', 'true', 'yes', 'y', 'ظاهر', 'مفعل', 'نعم', 'مميز'].indexOf(t) >= 0) return true;
+    if (['0', 'false', 'no', 'n', 'مخفي', 'موقوف', 'لا', 'عادي'].indexOf(t) >= 0) return false;
+    return dflt;
+  }
+  $('#xlTpl') && $('#xlTpl').addEventListener('click', function () {
+    if (!xlReady()) return;
+    var head = XL_COLS.map(function (c) { return c[1]; });
+    var sample = ['', 'تيشيرت قطن', 350, 45, 15, 120, 'ملابس',
+      'https://example.com/tee.jpg', 'https://example.com/tee-2.jpg',
+      'تيشيرت قطن 100%', 'خامة قطنية مريحة — متاح مقاسات من S لـ XL', 'الاستبدال خلال 14 يوم',
+      'S, M, L, XL', 'أسود, أبيض, بيج', 'قطن 100%', 'ضمان 6 شهور', '', '', 1, 1, 0];
+    var ws = XLSX.utils.aoa_to_sheet([head, sample]);
+    ws['!cols'] = head.map(function (h) { return { wch: Math.max(14, Math.min(40, String(h).length + 6)) }; });
+    var help = [
+      ['شرح شيت المنتجات'],
+      ['1) أول صف هو العناوين — ما تغيّرهوش.'],
+      ['2) كل صف بعده = منتج واحد.'],
+      ['3) اسم المنتج والسعر مطلوبين — أي صف من غيرهم بيتخطى.'],
+      ['4) الكود (uid): سيبه فاضي لمنتج جديد، ولو عايز تعدّل منتج موجود حط كوده.'],
+      ['5) المقاسات والألوان والصور: افصل بينهم بفاصلة (,) أو سطر جديد.'],
+      ['6) ظاهر: 1 = ظاهر في الموقع، 0 = مخفي. مميز: 1 = مميز (Hot).'],
+      ['7) ترتيب الظهور: أصغر رقم يظهر الأول (سيبه فاضي = 999).'],
+      ['8) العمولة والكاش باك بالأرقام الجنيه.'],
+      ['9) بعد التحميل تقدر ترفع نفس الشيت من «استيراد شيت إكسل».']
+    ];
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'المنتجات');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(help), 'شرح');
+    XLSX.writeFile(wb, 'قالب-منتجات-لانج.xlsx');
+    toast('القالب اتحمّل ✅ املا الصفوف وارفعه');
+  });
+
+  $('#xlExport') && $('#xlExport').addEventListener('click', function () {
+    if (!xlReady()) return;
+    var b = this; b.disabled = true; b.textContent = 'بنحمّل المنتجات…';
+    SB.adminProducts('').then(function (rows) {
+      rows = rows || [];
+      var head = XL_COLS.map(function (c) { return c[1]; });
+      var body = rows.map(function (p) {
+        return XL_COLS.map(function (c) {
+          var k = c[0], v = p[k];
+          if (k === 'images' || k === 'sizes' || k === 'colors') return splitXl(v).join(', ');
+          if (k === 'active') return p.active === false ? 0 : 1;
+          if (k === 'hot') return p.hot ? 1 : 0;
+          if (k === 'uid') return p.uid || '';
+          if (v == null) return '';
+          return v;
+        });
+      });
+      xlSave([head].concat(body), 'منتجات-الموقع-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+      b.disabled = false; b.textContent = '📤 تحميل منتجاتي في شيت';
+      xlLog('اتحمّل شيت فيه ' + rows.length + ' منتج — عدّل وارفعه تاني عادي.', 'ok');
+    }).catch(function (e) {
+      b.disabled = false; b.textContent = '📤 تحميل منتجاتي في شيت';
+      xlLog('مقدرناش نحمّل المنتجات: ' + (e.message || e), 'bad');
+    });
+  });
+
+  var XL_BUSY = false;
+  function xlHandleFile(file) {
+    if (!file || XL_BUSY) return;
+    if (!xlReady()) return;
+    var inp = $('#xlFile');
+    XL_BUSY = true;
+    xlLog('بنقرا الملف: ' + file.name + ' …');
+    var done = function (data, kind) {
+      var wb;
+      try { wb = XLSX.read(data, { type: kind }); }
+      catch (e) { XL_BUSY = false; xlLog('الملف مش مقروء — اتأكد إنه إكسل/CSV صح', 'bad'); return; }
+      var ws = wb.Sheets[wb.SheetNames[0]];
+      var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, blankrows: false, defval: '' });
+      if (!aoa.length) { XL_BUSY = false; xlLog('الشيت فاضي', 'bad'); return; }
+
+      /* نلاقي صف العناوين */
+      var headIdx = 0, best = 0, map = null;
+      aoa.slice(0, 8).forEach(function (row, i) {
+        var m = {}, hits = 0;
+        (row || []).forEach(function (cell, ci) {
+          var key = XL_ALIAS[String(cell == null ? '' : cell).trim().toLowerCase()];
+          if (key && !m[key]) { m[key] = ci; hits++; }
+        });
+        if (hits > best) { best = hits; headIdx = i; map = m; }
+      });
+      if (!map || !('name' in map)) { XL_BUSY = false; xlLog('مفيش صف عناوين واضح — حمّل القالب واستخدمه', 'bad'); return; }
+      xlLog('العناوين اتقرأت (' + best + ' عمود) من صف رقم ' + (headIdx + 1));
+
+      var rows = [], skipped = 0;
+      aoa.slice(headIdx + 1).forEach(function (row) {
+        function cell(k) { var ci = map[k]; return ci == null ? '' : (row[ci] == null ? '' : row[ci]); }
+        var name = String(cell('name')).trim();
+        var price = Number(String(cell('price')).replace(/[^\d.]/g, '')) || 0;
+        if (!name || name.length < 2 || !price) { if (name || price) skipped++; return; }
+        var o = {
+          name: name, price: price,
+          commission: Number(String(cell('commission')).replace(/[^\d.]/g, '')) || 0,
+          cashback: Number(String(cell('cashback')).replace(/[^\d.]/g, '')) || 0,
+          stock: Number(String(cell('stock')).replace(/[^\d.]/g, '')) || 0,
+          category: String(cell('category')).trim(),
+          image_url: String(cell('image_url')).trim(),
+          images: splitXl(cell('images')),
+          description: String(cell('description')).trim(),
+          details: String(cell('details')).trim(),
+          notes: String(cell('notes')).trim(),
+          sizes: splitXl(cell('sizes')),
+          colors: splitXl(cell('colors')),
+          material: String(cell('material')).trim(),
+          warranty: String(cell('warranty')).trim(),
+          video_url: String(cell('video_url')).trim(),
+          drive_url: String(cell('drive_url')).trim(),
+          rank: Number(String(cell('rank')).replace(/[^\d.]/g, '')) || 999,
+          active: boolXl(cell('active'), true),
+          hot: boolXl(cell('hot'), false)
+        };
+        var uid = String(cell('uid')).trim();
+        if (uid) o.uid = uid;
+        rows.push(o);
+      });
+
+      if (!rows.length) { XL_BUSY = false; xlLog('مفيش صفوف صالحة — لازم اسم وسعر لكل منتج', 'bad'); return; }
+      xlLog('اتقرأ ' + rows.length + ' منتج' + (skipped ? (' · اتخطى ' + skipped + ' صف ناقص') : '') + ' — بنحفظ…');
+
+      var i = 0, added = 0, updated = 0, failed = 0, errs = [];
+      var chunks = [];
+      for (var c = 0; c < rows.length; c += 25) chunks.push(rows.slice(c, c + 25));
+      function next() {
+        if (i >= chunks.length) {
+          XL_BUSY = false;
+          xlLog('خلصنا ✅ اتضاف ' + added + ' · اتعدّل ' + updated + (failed ? (' · فشل ' + failed) : ''), failed ? 'warn' : 'ok');
+          errs.slice(0, 8).forEach(function (x) { xlLog('• ' + x, 'bad'); });
+          if ($('#xlFile')) $('#xlFile').value = '';
+          loadManage(); loadPrPick(); loadOverview();
+          toast('استيراد الإكسل خلص ✅');
+          return;
+        }
+        SB.adminProductsImport(chunks[i++]).then(function (r) {
+          r = r || {};
+          added += Number(r.added) || 0;
+          updated += Number(r.updated) || 0;
+          failed += Number(r.failed) || 0;
+          (r.errors || []).forEach(function (e) {
+            errs.push('صف ' + e.row + (e.name ? (' (' + e.name + ')') : '') + ': ' + e.error);
+          });
+          xlLog('بنحفظ… ' + Math.min(i * 25, rows.length) + ' / ' + rows.length);
+          next();
+        }).catch(function (e) {
+          XL_BUSY = false;
+          xlLog('وقفنا عند الحفظ: ' + (e.message || e), 'bad');
+          if ($('#xlFile')) $('#xlFile').value = '';
+        });
+      }
+      next();
+    };
+    var fr = new FileReader();
+    var isCsv = /\.csv$/i.test(file.name);
+    fr.onload = function () { done(fr.result, isCsv ? 'string' : 'array'); };
+    fr.onerror = function () { XL_BUSY = false; xlLog('مقدرناش نقرا الملف', 'bad'); };
+    if (isCsv) fr.readAsText(file, 'utf-8'); else fr.readAsArrayBuffer(file);
+  }
+  $('#xlFile') && $('#xlFile').addEventListener('change', function () {
+    xlHandleFile(this.files && this.files[0]);
+  });
+
+  /* ================= الحسابات (إيميلات وأرقام) ================= */
+  var USERS = [];
+  function paintAccounts() {
+    var tb = $('#admUsRows');
+    if (!tb) return;
+    if ($('#admUsCount')) $('#admUsCount').textContent = USERS.length ? ('إجمالي ' + USERS.length + ' حساب') : '';
+    tb.innerHTML = USERS.length ? USERS.map(function (u) {
+      var role = u.is_admin ? '<span class="tag ok">أدمن</span>'
+        : (u.is_marketer ? '<span class="tag info">مسوّق</span>' : '<span class="tag">عميل</span>');
+      return '<tr>' +
+        '<td dir="ltr" style="text-align:right">' + esc(u.email || '—') + '</td>' +
+        '<td dir="ltr" style="text-align:right">' + esc(u.phone || '—') + '</td>' +
+        '<td>' + esc(u.name || '—') + '</td>' +
+        '<td>' + role + (u.confirmed ? '' : ' <small>(مش مفعّل)</small>') + '</td>' +
+        '<td><small>' + (u.last_sign_in ? esc(fmtDate(u.last_sign_in)) : 'لسه مادخلش') + '</small></td>' +
+        '<td style="white-space:nowrap">' +
+          '<button type="button" class="btn btn-soft btn-sm" data-uedit="' + esc(u.email) + '">تعديل</button> ' +
+          '<button type="button" class="btn btn-ghost2 btn-sm" data-udel="' + esc(u.email) + '">حذف</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('') : '<tr><td colspan="6" class="dash-empty">مفيش حسابات مطابقة.</td></tr>';
+  }
+  function loadAccounts() {
+    var tb = $('#admUsRows');
+    if (tb) tb.innerHTML = '<tr><td colspan="6" class="dash-empty">بنحمّل…</td></tr>';
+    SB.adminUsersList((($('#acSearch') || {}).value || '').trim()).then(function (rows) {
+      USERS = rows || [];
+      paintAccounts();
+    }).catch(function (e) {
+      if (tb) tb.innerHTML = '<tr><td colspan="6" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل الحسابات') + '</td></tr>';
+    });
+  }
+  $('#acReload') && $('#acReload').addEventListener('click', loadAccounts);
+  $('#acSearch') && $('#acSearch').addEventListener('input', function () {
+    clearTimeout(window.__acT);
+    window.__acT = setTimeout(loadAccounts, 350);
+  });
+  $('#acForm') && ($('#acForm').onsubmit = function (e) {
+    e.preventDefault();
+    var mail = (($('#acEmail') || {}).value || '').trim().toLowerCase();
+    var phone = (($('#acPhone') || {}).value || '').replace(/\D/g, '');
+    var name = (($('#acName') || {}).value || '').trim();
+    var pass = (($('#acPass') || {}).value || '').trim();
+    var isAdmin = (($('#acRole') || {}).value || 'user') === 'admin';
+    var st = $('#acState'), b = $('#acSave');
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(mail)) { if (st) st.textContent = 'اكتب إيميل صح'; return; }
+    if (phone && phone.length < 10) { if (st) st.textContent = 'رقم الموبايل ناقص'; return; }
+    if (pass && pass.length < 8) { if (st) st.textContent = 'الباسورد لازم 8 حروف على الأقل'; return; }
+    if (b) { b.disabled = true; b.textContent = 'بنحفظ…'; }
+    SB.adminUserSave({ email: mail, phone: phone, name: name, password: pass, is_admin: isAdmin })
+      .then(function (r) {
+        if (b) { b.disabled = false; b.textContent = 'حفظ الحساب'; }
+        if (st) st.textContent = (r && r.created ? 'اتعمل حساب جديد ✅' : 'اتحدّث الحساب ✅');
+        toast(r && r.created ? 'الحساب اتعمل ✅' : 'الحساب اتحدّث ✅');
+        $('#acForm').reset();
+        loadAccounts();
+      }).catch(function (x) {
+        if (b) { b.disabled = false; b.textContent = 'حفظ الحساب'; }
+        if (st) st.textContent = '';
+        toast('مقدرناش نحفظ: ' + (x.message || x));
+      });
+  });
+  document.addEventListener('click', function (e) {
+    var ed = e.target.closest && e.target.closest('[data-uedit]');
+    if (ed) {
+      var mail = ed.getAttribute('data-uedit');
+      var u = USERS.filter(function (x) { return x.email === mail; })[0] || { email: mail };
+      if ($('#acEmail')) $('#acEmail').value = u.email || '';
+      if ($('#acPhone')) $('#acPhone').value = u.phone || '';
+      if ($('#acName')) $('#acName').value = u.name || '';
+      if ($('#acPass')) $('#acPass').value = '';
+      if ($('#acRole')) $('#acRole').value = u.is_admin ? 'admin' : 'user';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var dl = e.target.closest && e.target.closest('[data-udel]');
+    if (dl) {
+      var em = dl.getAttribute('data-udel');
+      if (!confirm('تحذف حساب ' + em + '؟ الطلبات القديمة بتفضل زي ما هي.')) return;
+      dl.disabled = true;
+      SB.adminUserDelete(em).then(function () {
+        toast('الحساب اتحذف'); loadAccounts();
+      }).catch(function (x) {
+        dl.disabled = false;
+        toast('مقدرناش نحذف: ' + (x.message || x));
+      });
+    }
+  });
 
   /* ---------------- تشغيل ---------------- */
   var me = SB.user();
@@ -1164,6 +1478,7 @@
   }
 
   loadOverview();
+  loadAccounts();
   loadStores();
   loadLandings();
   loadCats();

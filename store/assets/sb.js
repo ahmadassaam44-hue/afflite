@@ -860,6 +860,17 @@
   function adminStores() { return rpc('admin_stores', {}).then(function (v) { return v || []; }); }
   function adminLandings() { return rpc('admin_landings', {}).then(function (v) { return v || []; }); }
   function adminOrdersFull() { return rpc('admin_orders_full', {}).then(function (v) { return v || []; }); }
+  function adminProductsImport(rows) { return rpc('admin_products_import', { p_rows: rows || [] }); }
+  function adminUsersList(q) { return rpc('admin_users_list', { p_query: q == null || q === '' ? null : String(q) }).then(function (v) { return v || []; }); }
+  function adminUserSave(o) {
+    o = o || {};
+    return rpc('admin_user_save', {
+      p_email: o.email || '', p_phone: o.phone || '', p_name: o.name || '',
+      p_password: o.password || '', p_is_admin: !!o.is_admin
+    });
+  }
+  function adminUserDelete(email) { return rpc('admin_user_delete', { p_email: email }); }
+
   function adminMarketers(q) {
     return rpc('admin_marketers', { p_query: q == null || q === '' ? null : String(q) }).catch(function () { return []; });
   }
@@ -1145,6 +1156,8 @@
     adminProduct: adminProduct, adminProductSave: adminProductSave,
     adminProductDelete: adminProductDelete, adminMarketers: adminMarketers,
     adminMarketerDelete: adminMarketerDelete, adminOrderDelete: adminOrderDelete,
+    adminProductsImport: adminProductsImport, adminUsersList: adminUsersList,
+    adminUserSave: adminUserSave, adminUserDelete: adminUserDelete,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,
     myBonus: myBonus,

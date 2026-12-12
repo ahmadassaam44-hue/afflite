@@ -732,3 +732,13 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 .adm-stat.tone-brand b{color:#5b4bff}
 .adm-stat.tone-teal{background:#eefaf7; border-color:#cdeee7}
 .adm-stat.tone-teal b{color:#0d9488}
+
+/* استيراد / تصدير إكسل */
+.xl-actions{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.2rem}
+.xl-actions .btn{cursor:pointer}
+.xl-log{margin-top:.7rem; background:#0f1222; color:#d9e0ff; border-radius:12px; padding:.6rem .8rem;
+  font-size:.82rem; line-height:1.8; max-height:240px; overflow:auto; font-family:var(--font-body)}
+.xl-log .xl-line{padding:.05rem 0}
+.xl-log .ok{color:#7ee2a8}
+.xl-log .bad{color:#ff9b9b}
+.xl-log .warn{color:#ffd479}
