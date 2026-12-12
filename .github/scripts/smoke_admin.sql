@@ -81,6 +81,14 @@ begin
       select coalesce(jsonb_agg(c.column_name || ':' || c.data_type order by c.ordinal_position), '[]'::jsonb)
         from information_schema.columns c where c.table_schema = 'auth' and c.table_name = 'identities'));
   exception when others then r := r || jsonb_build_object('ident_cols_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('null_diff', (
+      select jsonb_agg(k order by k) from (
+        select key as k
+          from jsonb_each(to_jsonb((select u from auth.users u where lower(u.email) = 'admin@lang.com' limit 1))) a
+         where a.value = 'null'::jsonb
+           and (select p.value from jsonb_each(to_jsonb((select u2 from auth.users u2 where u2.email like 'probe_%' limit 1))) p
+                 where p.key = a.key limit 1) <> 'null'::jsonb) z));
+  exception when others then r := r || jsonb_build_object('null_diff_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;
