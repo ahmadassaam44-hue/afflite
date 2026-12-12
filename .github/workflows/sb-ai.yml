@@ -9,6 +9,7 @@ on:
       - '.github/workflows/sb-ai.yml'
       - 'supabase/migrations/20261214_ai_fix.sql'
       - 'supabase/migrations/20261215_ai_diag.sql'
+      - 'supabase/migrations/20261216_ai_keep_key.sql'
 
 permissions:
   contents: write
@@ -56,6 +57,7 @@ jobs:
               out['error'] = 'SUPABASE_ACCESS_TOKEN مش موجود'
           else:
               q(open('supabase/migrations/20261214_ai_fix.sql', encoding='utf-8').read(), 'migration_ai')
+              q(open('supabase/migrations/20261216_ai_keep_key.sql', encoding='utf-8').read(), 'migration_keep_key')
               out['config'] = q("select key, case when key='ai_key' then (case when coalesce(value,'')='' then '' else '***' || right(value,4) end) else value end as v from public.app_settings where key in ('ai_base','ai_model','ai_key','ai_vision_model') order by key;", 'config')
               print('config:', out['config'])
 
@@ -67,29 +69,34 @@ jobs:
 
               out['jobs'] = q("select status, mi, left(coalesce(error,''),160) as err, left(coalesce(answer,''),120) as ans from public.ai_jobs order by created_at desc limit 3;", 'jobs')
 
-              # 2ب) تشخيص شبكة pg_net + تجربة كل موديل لوحده
+              # 2ب) تشخيص شبكة pg_net + تجربة الموديلات (لو فيه مفتاح محفوظ)
               try:
-                  q(open('supabase/migrations/20261215_ai_diag.sql', encoding='utf-8').read(), 'migration_diag')
+                  def lit(t):
+                      return "'" + str(t).replace("'", "''") + "'"
                   out['env'] = (q("select public.ai_env() as e;", 'ai_env') or [{}])[0].get('e')
                   print('env:', json.dumps(out.get('env'), ensure_ascii=False))
-                  trials = []
-                  for mdl in ['meta/muse-ember-1.1:free', 'google/gemma-4-26b-a4b-it:free',
-                              'meta-llama/llama-3.3-70b-instruct:free']:
-                      st = (q("select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, %s) as s;" % json.dumps(mdl), 'start') or [{}])[0].get('s') or {}
-                      if st.get('error'):
-                          trials.append({'model': mdl, 'error': st.get('error')}); continue
-                      jid = st.get('id'); req = st.get('req')
-                      res = {}
-                      for _ in range(30):
-                          time.sleep(2)
-                          res = (q("select public.ai_chat_poll(%s) as r;" % json.dumps(jid), 'poll') or [{}])[0].get('r') or {}
-                          if res.get('status') in ('done', 'error'):
-                              break
-                      trials.append({'model': mdl, 'req': req, 'status': res.get('status'),
-                                     'text': (res.get('text') or '')[:160],
-                                     'net': (q("select public.ai_net_state(%s) as n;" % json.dumps(req), 'net') or [{}])[0].get('n')})
-                      print('trial', mdl, '->', res.get('status'), str(res.get('text'))[:120])
-                  out['trials'] = trials
+                  if out['env'] and out['env'].get('has_key'):
+                      trials = []
+                      for mdl in ['meta/muse-ember-1.1:free', 'google/gemma-4-26b-a4b-it:free',
+                                  'meta-llama/llama-3.3-70b-instruct:free']:
+                          st = (q("select public.ai_chat_start_model(%s, 16, %s) as s;" % (lit('اكتب كلمة واحدة: تمام'), lit(mdl)), 'start') or [{}])[0].get('s') or {}
+                          if st.get('error'):
+                              trials.append({'model': mdl, 'error': st.get('error')})
+                              continue
+                          jid, req = st.get('id'), st.get('req')
+                          res = {}
+                          for _ in range(30):
+                              time.sleep(2)
+                              res = (q("select public.ai_chat_poll(%s) as r;" % lit(jid), 'poll') or [{}])[0].get('r') or {}
+                              if res.get('status') in ('done', 'error'):
+                                  break
+                          trials.append({'model': mdl, 'req': req, 'status': res.get('status'),
+                                         'text': (res.get('text') or '')[:160],
+                                         'net': (q("select public.ai_net_state(%s) as n;" % (req if req is not None else 'null'), 'net') or [{}])[0].get('n')})
+                          print('trial', mdl, '->', res.get('status'), str(res.get('text'))[:120])
+                      out['trials'] = trials
+                  else:
+                      out['trials'] = 'no_key'
               except Exception as e:
                   out['diag_error'] = str(e)[:200]
                   print('diag error', str(e)[:200])

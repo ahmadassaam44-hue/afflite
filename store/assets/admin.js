@@ -365,6 +365,32 @@
       });
     });
 
+    $('#aiDiagBtn') && $('#aiDiagBtn').addEventListener('click', function () {
+      var btn = this;
+      btn.disabled = true; btn.textContent = 'بنجرب الموديلات…';
+      state('تشخيص: بنجرب الموديل المحفوظ + بدائل (ممكن ياخد دقيقة)…');
+      log('— تشخيص متقدم —');
+      SB.aiDiag().then(function (d) {
+        btn.disabled = false; btn.textContent = 'تشخيص متقدم';
+        if (!d) return state('مفيش رد من السيرفر', true);
+        if (d.has_key === false) {
+          state('المفتاح مش محفوظ — الصقه واحفظ الأول', true);
+          return log('السبب: ' + (d.error || 'مفيش مفتاح'));
+        }
+        state(d.ok ? 'الموديل شغّال ✅'
+                   : 'مفيش موديل رد — شوف التفاصيل', !d.ok);
+        log('base: ' + (d.base || '—') + ' · model: ' + (d.model || '—') + ' · key: …' + (d.key_tail || ''));
+        (d.tries || []).forEach(function (t) {
+          log('• ' + t.model + ' → ' + (t.status || t.error || '؟') + (t.text ? (' | ' + String(t.text).slice(0, 90)) : ''));
+          if (t.net && t.net.response) log('   net: HTTP ' + t.net.response.code + ' · ' + String(t.net.response.head || '').slice(0, 120));
+        });
+      }).catch(function (e) {
+        btn.disabled = false; btn.textContent = 'تشخيص متقدم';
+        state('فشل التشخيص', true);
+        log('خطأ: ' + String((e && e.message) || e).slice(0, 200));
+      });
+    });
+
     function pickFrom(text, n) {
       var nums = String(text || '').match(/\d+/g) || [];
       var out = [];
