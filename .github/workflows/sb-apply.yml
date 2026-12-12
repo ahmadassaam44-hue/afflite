@@ -17,6 +17,7 @@ on:
       - 'supabase/migrations/20261223_profile_edit.sql'
       - 'supabase/migrations/20261224_commission_cashback.sql'
       - 'supabase/migrations/20261225_orders_crm_store.sql'
+      - 'supabase/migrations/20261226_store_products_multi.sql'
 
 permissions:
   contents: write
@@ -78,6 +79,7 @@ jobs:
               q(open('supabase/migrations/20261223_profile_edit.sql', encoding='utf-8').read(), 'profile_edit_20261223')
               q(open('supabase/migrations/20261224_commission_cashback.sql', encoding='utf-8').read(), 'commission_cashback_20261224')
               q(open('supabase/migrations/20261225_orders_crm_store.sql', encoding='utf-8').read(), 'orders_crm_store_20261225')
+              q(open('supabase/migrations/20261226_store_products_multi.sql', encoding='utf-8').read(), 'store_products_multi_20261226')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -114,6 +116,36 @@ jobs:
               out['bonus_tiers'] = q("select period, count(*)::int as n from public.bonus_tiers group by period;", 'bonus_tiers')
               out['t_my_bonus'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-bonus@test.local\"}', false); select public.my_bonus() as v;", 't_my_bonus')
               out['hold_days'] = q("select public.cashback_hold_days() as d;", 'hold_days')
+              out['mov_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='marketer_products' and column_name in ('images','bullets','stock','color','old_price') order by column_name;", 'mov_cols')
+              out['t_product_multi'] = q("""
+                create temp table if not exists _smoke2(k text, v numeric);
+                delete from _smoke2;
+                do $t$
+                declare v jsonb; pid bigint; pr jsonb;
+                begin
+                  perform set_config('request.jwt.claims', '{\"email\":\"smoke-multi@test.local\"}', false);
+                  perform public.my_ensure_marketer();
+                  v := public.my_product_save(null, 'منتج متعدد', 150, 200, null, 'وصف', '#5b4bff', true,
+                        '[\"https://x/1.jpg\",\"https://x/2.jpg\"]'::jsonb, 7, '[\"ميزة 1\",\"ميزة 2\"]'::jsonb);
+                  select (v -> 'products' -> 0 ->> 'id')::bigint into pid;
+                  pr := v -> 'products' -> 0;
+                  insert into _smoke2 values ('images', jsonb_array_length(pr -> 'images'));
+                  insert into _smoke2 values ('bullets', jsonb_array_length(pr -> 'bullets'));
+                  insert into _smoke2 values ('stock', coalesce((pr ->> 'stock')::numeric, -1));
+                  v := public.my_product_save(pid, 'اسم جديد', 99, 0, null, 'وصف جديد', null, null,
+                        '[\"https://x/9.jpg\"]'::jsonb, 3, '[]'::jsonb);
+                  pr := v -> 'products' -> 0;
+                  insert into _smoke2 values ('name_changed', case when pr ->> 'name' = 'اسم جديد' then 1 else 0 end);
+                  insert into _smoke2 values ('price_changed', coalesce((pr ->> 'price')::numeric, -1));
+                  insert into _smoke2 values ('old_price_cleared', case when pr -> 'old_price' = 'null'::jsonb then 1 else 0 end);
+                  insert into _smoke2 values ('images_after', jsonb_array_length(pr -> 'images'));
+                  insert into _smoke2 values ('bullets_after', jsonb_array_length(pr -> 'bullets'));
+                  delete from public.marketer_products where ref_code = public.my_ref_code();
+                  delete from public.marketer_stores where ref_code = public.my_ref_code();
+                  delete from public.marketers where email = 'smoke-multi@test.local';
+                end $t$;
+                select jsonb_object_agg(k, v) as v from _smoke2;
+              """, 't_product_multi')
               out['new_tables'] = q("select table_name from information_schema.tables where table_schema='public' and table_name in ('customers','order_messages','bonus_grants','marketer_stores','marketer_products','landing_pages') order by table_name;", 'new_tables')
               out['orders_new_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('order_group','items') order by column_name;", 'orders_new_cols')
               out['t_customers'] = q("""
