@@ -1153,6 +1153,10 @@
       return '<tr data-uid="' + esc(p.uid) + '">' +
         '<td style="min-width:180px">' + esc(p.name || '—') + '</td>' +
         '<td><input class="ship-inp" data-f="price" type="number" min="0" step="1" value="' + (Number(p.price) || 0) + '" /></td>' +
+        '<td style="white-space:nowrap"><input class="ship-inp" data-f="old_price" type="number" min="0" step="1" style="width:92px" placeholder="بدون" value="' +
+          (Number(p.oldPrice) > 0 ? Number(p.oldPrice) : '') + '" /> <span class="off-pill" data-off="' + esc(p.uid) + '">' +
+          (Number(p.oldPrice) > Number(p.price) && Number(p.price) > 0
+            ? '-' + Math.round(100 * (1 - Number(p.price) / Number(p.oldPrice))) + '%' : '') + '</span></td>' +
         '<td><input class="ship-inp" data-f="stock" type="number" min="0" step="1" value="' + (Number(p.stock) || 0) + '" /></td>' +
         '<td><input class="ship-inp" data-f="commission" type="number" min="0" step="1" value="' + (Number(p.commission) || 0) + '" /></td>' +
         '<td><input class="ship-inp" data-f="cashback" type="number" min="0" step="1" value="' + (Number(p.cashback) || 0) + '" /></td>' +
@@ -1165,7 +1169,7 @@
           '<button type="button" class="btn btn-ghost2 btn-sm" data-pdel="' + esc(p.uid) + '">حذف</button>' +
         '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="8" class="dash-empty">مفيش منتجات مطابقة.</td></tr>';
+    }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش منتجات مطابقة.</td></tr>';
   }
   /* بنعرض المنتجات من الكتالوج العام فورًا (أسرع وأضمن)، وبعدين نستبدلها ببيانات الأدمن */
   function paintFromCatalog(q) {
@@ -1193,7 +1197,7 @@
     var q = (($('#mgSearch') || {}).value || '').trim().toLowerCase();
     return paintFromCatalog(q).then(function (ok) {
       if (ok) return;
-      if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">' +
+      if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">' +
         esc((err && err.message) || 'مفيش منتجات') +
         ' — <button type="button" class="btn btn-soft btn-sm" id="mgRetry">حاول تاني</button></td></tr>';
       if ($('#mgRetry')) $('#mgRetry').onclick = loadManage;
@@ -1201,7 +1205,7 @@
   }
   function loadManage() {
     var tb = $('#mgTable tbody');
-    if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">بنحمّل منتجات الموقع…</td></tr>';
+    if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل منتجات الموقع…</td></tr>';
     var q = (($('#mgSearch') || {}).value || '').trim();
 
     /* 1) الكتالوج العام أولًا: الصفحة مبقتش فاضية أبدًا */
@@ -1268,6 +1272,15 @@
     clearTimeout(window.__mgT);
     window.__mgT = setTimeout(loadManage, 350);
   });
+  document.addEventListener('input', function (e) {
+    var f = e.target;
+    if (!f || !f.getAttribute || !/price/.test(f.getAttribute('data-f') || '')) return;
+    var tr = f.closest('tr'); if (!tr) return;
+    var pill = tr.querySelector('[data-off]'); if (!pill) return;
+    var np = Number((tr.querySelector('[data-f="price"]') || {}).value) || 0;
+    var op = Number((tr.querySelector('[data-f="old_price"]') || {}).value) || 0;
+    pill.textContent = (op > np && np > 0) ? '-' + Math.round(100 * (1 - np / op)) + '%' : '';
+  });
   document.addEventListener('click', function (e) {
     var sv = e.target.closest && e.target.closest('[data-save]');
     if (sv) {
@@ -1275,12 +1288,24 @@
       var uid = sv.getAttribute('data-save');
       var get = function (f) { var el = tr.querySelector('[data-f="' + f + '"]'); return el ? el.value : null; };
       sv.disabled = true; sv.textContent = '…';
-      SB.adminUpdateProduct({
-        uid: uid, price: get('price'), stock: get('stock'),
-        commission: get('commission'), cashback: get('cashback'), category: get('category')
+      var newPrice = get('price');
+      var oldPrice = get('old_price');
+      var offPill = tr.querySelector('[data-off]');
+      var priceP = (window.SB.adminSetDiscount && (newPrice !== null || oldPrice !== null))
+        ? SB.adminSetDiscount({ uid: uid, price: newPrice === '' ? null : newPrice,
+            old_price: oldPrice === '' ? 0 : oldPrice }).catch(function (e) {
+              toast('الخصم مش اتحفظ: ' + (e.message || e)); return null; })
+        : Promise.resolve(null);
+      priceP.then(function () {
+        return SB.adminUpdateProduct({
+          uid: uid, price: newPrice, stock: get('stock'),
+          commission: get('commission'), cashback: get('cashback'), category: get('category')
+        });
       }).then(function () {
         sv.disabled = false; sv.textContent = 'حفظ';
-        toast('اتحفظ ✅');
+        var np = Number(newPrice) || 0, op = Number(oldPrice) || 0;
+        if (offPill) offPill.textContent = (op > np && np > 0) ? '-' + Math.round(100 * (1 - np / op)) + '%' : '';
+        toast((op > np && np > 0) ? ('اتحفظ ✅ — خصم ' + Math.round(100 * (1 - np / op)) + '%') : 'اتحفظ ✅');
       }).catch(function (x) {
         sv.disabled = false; sv.textContent = 'حفظ';
         toast('مقدرناش نحفظ: ' + (x.message || x));

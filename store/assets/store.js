@@ -277,9 +277,58 @@
     } catch (e) {}
   })();
 
+  /* شريط متحرك فوق الهيدر (زي المتاجر الكبيرة) */
+  function renderTicker() {
+    if (document.querySelector('.eo-ticker')) return;
+    var hdr = document.querySelector('header.site');
+    if (!hdr || !hdr.parentNode) return;
+    var msg = T('ticker.line', 'شحن لكل المحافظات · الدفع عند الاستلام · استبدال خلال 14 يوم · طلب في دقيقة');
+    var one = '<span>' + esc(msg) + '</span>';
+    var bar = document.createElement('div');
+    bar.className = 'eo-ticker';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<div class="eo-track">' + one + one + one + one + one + one + '</div>';
+    hdr.parentNode.insertBefore(bar, hdr);
+    if (window.SB && window.SB.siteInfo) {
+      window.SB.siteInfo().then(function (si) {
+        si = si || {};
+        var txt = String(si.foot_note || '').trim();
+        if (!txt) return;
+        var parts = txt.split(/[—·|,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!parts.length) return;
+        var line = parts.join(' · ');
+        bar.querySelectorAll('span').forEach(function (sp) { sp.textContent = line; });
+      }).catch(function () {});
+    }
+  }
+
+  /* آراء العملاء في الصفحة الرئيسية (بتقييمات حقيقية من السيرفر) */
+  function renderHomeRevs() {
+    var box = $('#homeRevs');
+    if (!box) return;
+    if (!window.SB || !window.SB.latestReviews) { box.parentNode && (box.parentNode.hidden = true); return; }
+    window.SB.latestReviews(9).then(function (rows) {
+      rows = (rows || []).filter(function (r) { return String(r.comment || '').trim(); });
+      if (!rows.length) { var wrap = $('#homeRevsWrap'); if (wrap) wrap.hidden = true; return; }
+      var wrap2 = $('#homeRevsWrap'); if (wrap2) wrap2.hidden = false;
+      box.innerHTML = rows.slice(0, 6).map(function (r) {
+        var nm = String(r.user_name || 'عميل').trim() || 'عميل';
+        var st = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+        return '<div class="eo-rev">' +
+          '<div class="eo-rev-top"><span class="eo-ava">' + esc(nm.slice(0, 1)) + '</span>' +
+            '<div><b>' + esc(nm) + '</b><div class="eo-stars">' + '★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st) + '</div></div>' +
+          '</div>' +
+          '<p>' + esc(String(r.comment).slice(0, 220)) + '</p>' +
+          '<small>' + esc(String(r.created_at || '').slice(0, 10)) + ' · شراء موثّق</small>' +
+        '</div>';
+      }).join('');
+    }).catch(function () { var wrap3 = $('#homeRevsWrap'); if (wrap3) wrap3.hidden = true; });
+  }
+
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
+    renderTicker();
 
     var here = (location.pathname.split('/').pop() || 'index.html');
     var nav = $('#mainNav');
@@ -535,6 +584,7 @@
       }).join('');
 
       wireSliders(box);
+      renderHomeRevs();
 
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
@@ -762,6 +812,14 @@
     return '<div class="card-specs">' + rows.map(function (r) { return '<div class="card-spec-row">' + r + '</div>'; }).join('') + '</div>';
   }
 
+  /* نسبة الخصم: من old_price أو من discount_pct الجاي من السيرفر */
+  function offOf(p) {
+    var price = Number(p && p.price) || 0;
+    var oldp = Number(p && p.old_price) || 0;
+    if (price > 0 && oldp > price) return Math.round(100 * (1 - price / oldp));
+    var pct = Number(p && p.discount_pct) || 0;
+    return (pct > 0 && pct < 100) ? Math.round(pct) : 0;
+  }
   function productCard(p) {
     var href = 'product.html?p=' + encId(p.key);
     var orderHref = 'order.html?prod=' + encId(p.key) +
@@ -770,9 +828,12 @@
       ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />'
       : '<span class="p-ph">🛍️</span>';
     var stock = Number(p.stock) || 0;
+    var offPct = offOf(p);
     return '<article class="card">' +
       '<a class="card-img" href="' + href + '" aria-label="' + esc(p.name) + '">' + img +
-        (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>' : '') + '</a>' +
+        (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>'
+          : (offPct ? '<span class="badge-off">-' + offPct + '%</span>' : '')) +
+        '<span class="card-quick">عرض سريع</span></a>' +
       '<div class="card-body">' +
         '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
@@ -780,6 +841,7 @@
         '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
           (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
+          (offPct ? '<s class="price-old">' + window.SB.money(p.old_price) + '</s>' : '') +
           (Number(p.cashback) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(p.cashback) + '</span>' : '') + '</div>' +
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + href + (stock > 0 ? '&order=1' : '') + '">اطلب الآن</a>' +
@@ -917,7 +979,9 @@
             (p.details ? '<div class="pd-note"><b>' + T('pd.details','تفاصيل المنتج') + '</b><p>' + esc(p.details) + '</p></div>' : '') +
             (p.notes ? '<div class="pd-note"><b>' + T('pd.notes','ملاحظات') + '</b><p>' + esc(p.notes) + '</p></div>' : '') +
             '<div class="buy-box">' +
-              '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
+              '<div class="pd-price">' + window.SB.money(sell) +
+                (offOf(p) ? '<s class="pd-old">' + window.SB.money(p.old_price) + '</s>' +
+                  '<span class="pd-off">-' + offOf(p) + '%</span>' : '') + '</div>' +
               '<div class="pd-disc">🔥 ' + T('pd.disc','خصم') + ' <b>7%</b> ' + T('pd.discOn','على القطعة التانية وكل اللي بعدها') + '</div>' +
               (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(p.cashback) + '</b> ' + T('pd.perUnit','على القطعة') + '</div>' : '') +
               '<div class="pd-comm" id="pdComm" hidden></div>' +

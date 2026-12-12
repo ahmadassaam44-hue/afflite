@@ -226,7 +226,9 @@
       plat: '',
       price: p.price_num,
       price_text: p.price_text,
-      old_price: null,
+      old_price: (Number(p.old_price) > 0 ? Number(p.old_price) : null),
+      discount_pct: (Number(p.old_price) > Number(p.price_num) && Number(p.price_num) > 0
+        ? Math.round(100 * (1 - Number(p.price_num) / Number(p.old_price))) : null),
       stock: p.stock_num,
       image_url: imgs[0] || '',
       description: p.description || '',
@@ -293,7 +295,7 @@
     if (!force && allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
+      var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
         '&limit=600&order=rank_num.asc.nullslast';
       return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; })
@@ -355,6 +357,16 @@
       if (mode === 'demo') return [];
       return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at' +
         '&product_uid=eq.' + encodeURIComponent(uid) + '&order=created_at.desc&limit=60', { headers: headers() })
+        .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    });
+  }
+
+  /* أحدث التقييمات في كل المتجر — بتظهر في «آراء العملاء» بالصفحة الرئيسية */
+  function latestReviews(n) {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at' +
+        '&order=created_at.desc&limit=' + (Number(n) || 9), { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
     });
   }
@@ -951,6 +963,15 @@
       p_active: o.active == null ? null : !!o.active
     });
   }
+  /* خصم على منتج: السعر الجديد + السعر قبل الخصم (0 = شيل الخصم) */
+  function adminSetDiscount(o) {
+    o = o || {};
+    return rpc('admin_set_discount', {
+      p_uid: o.uid,
+      p_price: o.price == null || o.price === '' ? null : Number(o.price),
+      p_old_price: o.old_price == null || o.old_price === '' ? null : Number(o.old_price)
+    });
+  }
   function adminDeleteCategory(key) { return rpc('admin_delete_category', { p_key: key }); }
   function adminRenameCategory(key, label) { return rpc('admin_rename_category', { p_key: key, p_label: label }); }
 
@@ -1133,6 +1154,7 @@
     allProducts: allProducts,
     relatedProducts: relatedProducts,
     productReviews: productReviews,
+    latestReviews: latestReviews,
     addReview: addReview,
     resetPassword: resetPassword,
     verifyRecovery: verifyRecovery,
@@ -1188,6 +1210,7 @@
     adminCheck: adminCheck,
     adminProducts: adminProducts,
     adminUpdateProduct: adminUpdateProduct,
+    adminSetDiscount: adminSetDiscount,
     adminDeleteCategory: adminDeleteCategory,
     adminRenameCategory: adminRenameCategory,
     aiChat: aiChat,
