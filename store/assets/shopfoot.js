@@ -15,11 +15,6 @@
         '<div class="foot-brand">' +
           '<a class="foot-logo" href="index.html"><span class="logo-mark">L</span><span><b>' + esc(brand) + '</b></span></a>' +
           '<p>' + esc(T('foot.pitch', 'منتجات مختارة بعناية، أسعار واضحة، وطلب في دقيقة. الدفع عند الاستلام والشحن لكل المحافظات.')) + '</p>' +
-          '<div class="foot-chips">' +
-            '<span>' + esc(T('foot.pay', 'الدفع عند الاستلام')) + '</span>' +
-            '<span>' + esc(T('foot.chipShip', 'شحن لكل المحافظات')) + '</span>' +
-            '<span>' + esc(T('foot.chipReturn', 'استبدال خلال 14 يوم')) + '</span>' +
-          '</div>' +
         '</div>' +
         '<div class="foot-col"><h4>' + esc(T('foot.store', 'المتجر')) + '</h4>' +
           '<a href="index.html">' + esc(T('nav.home', 'الرئيسية')) + '</a>' +
@@ -40,8 +35,7 @@
           '<a href="privacy.html">' + esc(T('foot.privacy', 'الخصوصية')) + '</a>' +
         '</div>' +
       '</div>' +
-      '<div class="foot-bottom wrap"><span>' + esc(T('foot.rights', '© 2026 لانج-lang — كل الحقوق محفوظة')) + '</span>' +
-        '<span>' + esc(T('foot.pay', 'الدفع عند الاستلام')) + ' · ' + esc(T('foot.chipShip', 'شحن لكل المحافظات')) + '</span></div>';
+      '<div class="foot-bottom wrap"><span>' + esc(T('foot.rights', '© 2026 لانج-lang — كل الحقوق محفوظة')) + '</span></div>';
   }
 
   function paint() {
