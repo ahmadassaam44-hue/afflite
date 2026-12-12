@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:12:59Z",
+ "at": "2026-12-12T17:18:19Z",
  "steps": [
   {
    "step": "migration",
@@ -123,6 +123,10 @@
   },
   {
    "step": "site_texts_20270111",
+   "ok": true
+  },
+  {
+   "step": "cashback_fix_20270112",
    "ok": true
   },
   {
@@ -429,7 +433,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 3,
+    "users": 4,
     "stores": 2,
     "landings": 0
    }
@@ -452,15 +456,31 @@
  "admin_rpc_smoke": [
   {
    "smoke": {
+    "counts": {
+     "orders": 0,
+     "bot_faq": 0,
+     "payouts": 0,
+     "products": 159,
+     "settings": 14,
+     "marketers": 2,
+     "customer_cashback": 0
+    },
     "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة\", \"pay_note\"",
     "admin_orders": 0,
     "admin_stores": 2,
     "ai_status_ok": true,
-    "cashback_err": "column o.order_no does not exist",
+    "cashback_err": "operator does not exist: orders ->> unknown",
     "admin_payouts": 0,
     "admin_faq_list": 0,
     "admin_landings": 0,
     "admin_products": 159,
+    "cashback_stats": {
+     "paid": 0,
+     "rows": 0,
+     "pending": 0,
+     "available": 0,
+     "products_cb": 0
+    },
     "categories_all": 9,
     "admin_customers": 0,
     "admin_marketers": 2,
@@ -472,8 +492,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "98e4b847-40fd-404b-bcae-62f05a2e481c",
-    "req": 59,
+    "id": "e2503c59-0611-4aa1-ac31-7a8f5699d8ea",
+    "req": 60,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -510,6 +530,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "e2503c59-0611-4aa1-ac31-7a8f5699d8ea",
+   "status": "done",
+   "err": "",
+   "req_id": 60,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "98e4b847-40fd-404b-bcae-62f05a2e481c",
    "status": "done",
    "err": "",
@@ -522,16 +549,14 @@
    "err": "",
    "req_id": 58,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "4fffb8a0-6d37-481f-902f-f44415011a28",
-   "status": "done",
-   "err": "",
-   "req_id": 57,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 60,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sI2ziPdGmaWPte8KI/qpSzDmkYp8gemfIBOA4EgaFoJ3M3dDfsqoh58iL7PfVQyUrgOBHfUiGkdssWswsrJibTYuT"
+  },
   {
    "id": 59,
    "status_code": 200,
@@ -541,11 +566,6 @@
    "id": 58,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tZmG0e0oTcWe4c+MJSTFOvGPDrMYUgb6V+H5ZNHO9AlQ4HzAzT9ri0Ker5yZ0xO0TFpscA3NuULFBDophHwI5DWBq"
-  },
-  {
-   "id": 57,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تسلم! عشان أكمل لك الطلب، ممكن تبعتلنا الاسم بالكامل، رقم الموبايل، والعنوان بالتفصيل؟\\nأو تقدر تطلبها بنفسك مباشرة من صفحة المنتج على الموقع.\\"
   }
  ],
  "ai_live_poll4": [
@@ -586,6 +606,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 60,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sI2ziPdGmaWPte8KI/qpSzDmkYp8gemfIBOA4EgaFoJ3M3dDfsqoh58iL7PfVQyUrgOBHfUiGkdssWswsrJibTYuT"
+  },
+  {
    "id": 59,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sd8UwsSYk7/OroxfZWLu8mZKbgZgdniz3TUzAVDRugQGY4rMM0hV+INlg2B8X4Q6OUPYVfZQEvHCt8fYG82ZLlsyp"
@@ -594,11 +619,6 @@
    "id": 58,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tZmG0e0oTcWe4c+MJSTFOvGPDrMYUgb6V+H5ZNHO9AlQ4HzAzT9ri0Ker5yZ0xO0TFpscA3NuULFBDophHwI5DWBq"
-  },
-  {
-   "id": 57,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تسلم! عشان أكمل لك الطلب، ممكن تبعتلنا الاسم بالكامل، رقم الموبايل، والعنوان بالتفصيل؟\\nأو تقدر تطلبها بنفسك مباشرة من صفحة المنتج على الموقع.\\"
   }
  ],
  "ai_cfg": [
@@ -624,6 +644,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 17:18:43.54206+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 17:13:44.442332+00"
   },
   {
@@ -631,12 +657,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 16:51:09.146101+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 16:42:42.208703+00"
   }
  ],
  "admin_accounts": [
@@ -653,14 +673,14 @@
  ],
  "auth_insert": [
   {
-   "id": "e294d0a1-daed-41af-a32e-1b033690ede1",
+   "id": "42d2ee72-514e-46e2-ba87-78f3b199d699",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "e294d0a1-daed-41af-a32e-1b033690ede1"
+   "user_id": "42d2ee72-514e-46e2-ba87-78f3b199d699"
   }
  ],
  "short_codes": [
@@ -846,11 +866,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -858,23 +882,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -890,15 +910,15 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "product_views",
    "policyname": "public update"
   },
   {
    "tablename": "product_views",
    "policyname": "public write"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read"
   },
   {
    "tablename": "products",
@@ -910,15 +930,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
    "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1177,9 +1197,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "ECE14FB",
+    "ref_code": "6B0B983",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T17:16:15.341305+00:00",
+    "created_at": "2026-12-12T17:20:49.463853+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1475,7 +1495,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "5AD843E"
+   "rc": "B5EE7A6"
   }
  ],
  "t_cleanup_smoke": [
