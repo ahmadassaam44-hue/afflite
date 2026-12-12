@@ -13,7 +13,7 @@
     comms: [], notifs: [], products: [],
     ordFilter: 'all', ordQuery: '',
     catKey: 'all', catLimit: 36, ordPre: null,
-    faq: [], faqAt: 0, aiHist: [], aiVoice: true, aiBusy: false
+    faq: [], faqAt: 0, aiHist: [], aiVoice: false, aiBusy: false
   };
 
   function esc(v) {
@@ -1072,7 +1072,8 @@
     }).then(function () {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ طرق الاستلام'; }
       if (st) st.textContent = 'اتحفظت ✅';
-      SB.myProfile().then(function (pr) { if (pr) { ST.profile = pr; paintPaymentMethods(); } }).catch(function () {});
+      (SB.clearProfileCache ? (SB.clearProfileCache(), SB.myProfile()) : SB.myProfile())
+        .then(function (pr) { if (pr) { ST.profile = pr; paintPaymentMethods(); } }).catch(function () {});
     }).catch(function (x) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ طرق الاستلام'; }
       if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
@@ -1125,7 +1126,7 @@
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
-  function aiReply(text) { aiBubble('bot', text); aiSpeak(text); }
+  function aiReply(text) { aiBubble('bot', text); if (ST.aiVoice) aiSpeak(text); }
 
   function aiTopPicks(n) {
     var byName = {};
@@ -1316,6 +1317,9 @@
     aiIntro();
     toast('اتمسحت المحادثة');
   });
+  if ($('#aiVoiceToggle')) {
+    $('#aiVoiceToggle').textContent = ST.aiVoice ? '🔊 الصوت: مفتوح' : '🔇 الصوت: مقفول';
+  }
   if ($('#aiVoiceToggle')) $('#aiVoiceToggle').addEventListener('click', function () {
     ST.aiVoice = !ST.aiVoice;
     this.textContent = ST.aiVoice ? '🔊 الصوت: مفتوح' : '🔇 الصوت: مقفول';
@@ -1390,12 +1394,28 @@
 
     if (window.EG) { fillGov($('#ofGov'), ''); fillCity($('#ofCity'), ''); }
 
-    if ($('#supportWa')) {
-      var wnum = ((ST.profile && (ST.profile.whatsapp || ST.profile.phone)) || '').replace(/\D/g, '');
-      $('#supportWa').href = wnum ? ('https://wa.me/' + (wnum.charAt(0) === '0' ? '2' + wnum : wnum))
-        : 'mailto:' + (ST.profile && ST.profile.email ? ST.profile.email : '');
-      if (!$('#supportWa').href || $('#supportWa').href.indexOf('mailto:') === 0) $('#supportWa').textContent = 'راسل الدعم';
-    }
+    /* الدعم المباشر: بيتفتح في تاب جديد (واتساب المتجر من إعدادات الأدمن) */
+    SB.siteInfo().then(function (si) {
+      si = si || {};
+      var wnum = String(si.support_wa || '').replace(/\D/g, '');
+      var mail = String(si.support_email || '').trim();
+      var href = wnum ? ('https://wa.me/' + (wnum.charAt(0) === '0' ? '2' + wnum : wnum) + '?text=' + encodeURIComponent('مرحبًا، محتاج مساعدة في لوحة المسوّق'))
+        : (mail ? 'mailto:' + mail : 'mailto:');
+      ST.supportHref = href;
+      if ($('#supportWa')) {
+        $('#supportWa').href = href;
+        $('#supportWa').textContent = wnum ? 'كلمنا على واتساب' : 'راسل الدعم';
+      }
+      var stab = $('#supportTab');
+      if (stab) {
+        var fresh = stab.cloneNode(true);   /* بنشيل أي مستمع قديم */
+        stab.parentNode.replaceChild(fresh, stab);
+        fresh.onclick = function (e) {
+          e.preventDefault();
+          window.open(href, '_blank', 'noopener');
+        };
+      }
+    }).catch(function () {});
 
     try {
       var stats = await SB.myStats();

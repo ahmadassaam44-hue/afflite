@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270107a" />
-<link rel="stylesheet" href="assets/store.css?v=20270107a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270108a" />
+<link rel="stylesheet" href="assets/store.css?v=20270108a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270107a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270107a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270108a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270108a" />
 </head>
 <body data-page="admin">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — أسعار واضحة وطلب في دقيقة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -68,6 +68,7 @@
 
     <div class="adm-tabs" id="admTabs" hidden>
       <button type="button" class="adm-tab on" data-t="orders">🧾 الطلبات</button>
+      <button type="button" class="adm-tab" data-t="site">⚙️ بيانات الموقع</button>
       <button type="button" class="adm-tab" data-t="manage">🛍️ إدارة المنتجات</button>
       <button type="button" class="adm-tab" data-t="payouts">💸 سحب العمولات <em class="pill-n" id="payCount">0</em></button>
       <button type="button" class="adm-tab" data-t="products">➕ إضافة منتج</button>
@@ -176,6 +177,23 @@
         <pre id="genLog" style="margin-top:.8rem; background:#0f1424; color:#c9d3ff; padding:.8rem; border-radius:12px; font-size:.8rem; max-height:280px; overflow:auto; direction:rtl; text-align:right; white-space:pre-wrap"></pre>
       </div>
 
+    <section class="adm-pane" id="ap-site" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">بيانات الموقع والدعم</h3></div>
+        <p class="hint" style="margin:0 0 .7rem">البيانات دي بتظهر في الهيدر والفوتر وفي زرار «الدعم المباشر» في لوحة المسوّق.</p>
+        <div class="ask-grid">
+          <label>اسم المتجر<input id="stName" type="text" placeholder="Daily Store" /></label>
+          <label>رقم واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+          <label>إيميل الدعم<input id="stMail" type="email" placeholder="support@example.com" dir="ltr" /></label>
+          <label>رقم التليفون (اختياري)<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+        </div>
+        <div class="db-actions" style="margin-top:.7rem">
+          <button type="button" class="btn btn-brand btn-sm" id="stSave">حفظ البيانات</button>
+          <small id="stState"></small>
+        </div>
+      </div>
+    </section>
+
     <section class="adm-pane" id="ap-manage" hidden>
       <div class="panel">
         <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">الأقسام</h3></div>
@@ -250,9 +268,9 @@
 </p>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270107a"></script>
-<script src="assets/sb.js?v=20270107a"></script>
-<script src="assets/store.js?v=20270107a"></script>
-<script src="assets/admin.js?v=20270107a"></script>
+<script src="assets/eg-cities.js?v=20270108a"></script>
+<script src="assets/sb.js?v=20270108a"></script>
+<script src="assets/store.js?v=20270108a"></script>
+<script src="assets/admin.js?v=20270108a"></script>
 </body>
 </html>

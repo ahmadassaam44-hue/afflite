@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270107a" />
-<link rel="stylesheet" href="assets/store.css?v=20270107a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270108a" />
+<link rel="stylesheet" href="assets/store.css?v=20270108a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270107a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270107a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270108a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270108a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -58,7 +58,7 @@
 
       <p class="ds-sec">الحساب</p>
       <button type="button" class="ds-tab" data-tab="profile" data-title="بياناتي"><span class="ic">👤</span><span>بياناتي وإعداداتي</span></button>
-      <button type="button" class="ds-tab" data-tab="support" data-title="الدعم"><span class="ic">💬</span><span>الدعم المباشر</span></button>
+      <button type="button" class="ds-tab" data-tab="support" data-title="الدعم" id="supportTab"><span class="ic">💬</span><span>الدعم المباشر</span></button>
       <a class="ds-tab ds-link" href="index.html"><span class="ic">🏠</span><span>الرجوع للمتجر</span></a>
       <button type="button" class="ds-tab ds-logout" id="dsLogout"><span class="ic">🚪</span><span>تسجيل الخروج</span></button>
     </nav>
@@ -85,13 +85,6 @@
 
       <!-- نظرة عامة (فيها التقارير العامة) -->
       <section class="pane on" id="pane-overview">
-        <div class="kpi-grid" id="kpis">
-          <div class="kpi"><span>طلباتي</span><b id="kOrders">0</b><small>إجمالي الطلبات من رابطك</small></div>
-          <div class="kpi"><span>إجمالي المبيعات</span><b id="kSales">0 ج</b><small>قيمة الطلبات المسجلة</small></div>
-          <div class="kpi"><span>عمولة معلّقة</span><b id="kPending">0 ج</b><small>بتتأكد بعد التسليم</small></div>
-          <div class="kpi"><span>عمولة مؤكدة</span><b id="kEarned">0 ج</b><small>جاهزة للتحويل</small></div>
-        </div>
-
         <div class="dash-box" id="trackBox">
           <div class="db-head"><h3>كود التتبع واللينك القصير</h3><span class="tag info">مهم جدًا</span></div>
           <div class="track-grid">
@@ -110,12 +103,15 @@
         <div class="dash-box">
           <div class="db-head"><h3>التقارير العامة</h3><span class="hint" style="margin:0">أرقامك لحظة بلحظة</span></div>
           <div class="kpi-grid sm" id="repKpis">
+            <div class="kpi"><span>طلباتي</span><b id="kOrders">0</b><small>إجمالي الطلبات من رابطك</small></div>
+            <div class="kpi"><span>إجمالي المبيعات</span><b id="kSales">0 ج</b><small>قيمة الطلبات المسجلة</small></div>
+            <div class="kpi"><span>عمولة معلّقة</span><b id="kPending">0 ج</b><small>بتتأكد بعد التسليم</small></div>
+            <div class="kpi"><span>عمولة مؤكدة</span><b id="kEarned">0 ج</b><small>جاهزة للتحويل</small></div>
             <div class="kpi"><span>طلبات اليوم</span><b id="rToday">0</b><small>أوردرات النهاردة</small></div>
             <div class="kpi"><span>طلبات الأسبوع</span><b id="rWeek">0</b><small>آخر 7 أيام</small></div>
             <div class="kpi"><span>طلبات الشهر</span><b id="rMonth">0</b><small>آخر 30 يوم</small></div>
             <div class="kpi"><span>إجمالي الطلبات</span><b id="rAll">0</b><small>كل الطلبات</small></div>
             <div class="kpi"><span>أرباح تم سحبها</span><b id="rPaid">0 ج</b><small>مدفوعة لك</small></div>
-            <div class="kpi"><span>إجمالي المبيعات</span><b id="rSales">0 ج</b><small>قيمة الطلبات</small></div>
             <div class="kpi"><span>إجمالي الأرباح</span><b id="rProfit">0 ج</b><small>مؤكدة + مدفوعة</small></div>
             <div class="kpi"><span>نسبة التسليم</span><b id="rDeliv">0%</b><small>من إجمالي الطلبات</small></div>
             <div class="kpi"><span>نسبة التأكيد</span><b id="rConf">0%</b><small>مؤكد وما بعده</small></div>
@@ -274,7 +270,7 @@
           <div class="db-head">
             <h3>المساعد الذكي</h3>
             <div class="db-actions">
-              <button type="button" class="btn btn-soft btn-sm" id="aiVoiceToggle">🔊 الصوت: مفتوح</button>
+              <button type="button" class="btn btn-soft btn-sm" id="aiVoiceToggle">🔇 الصوت: مقفول</button>
               <button type="button" class="btn btn-ghost2 btn-sm" id="aiClear">مسح المحادثة</button>
             </div>
           </div>
@@ -303,16 +299,8 @@
 
       <!-- الكتالوج -->
       <section class="pane" id="pane-catalog">
-        <div class="kpi-grid sm">
-          <div class="kpi"><span>منتجات الكتالوج</span><b id="mcTotal">0</b><small>كل المنتجات المتاحة للتسويق</small></div>
-          <div class="kpi"><span>أعلى عمولة للقطعة</span><b id="mcTop">0 ج</b><small>أحسن منتج تكسب منه</small></div>
-          <div class="kpi"><span>متوسط عمولة القطعة</span><b id="mcAvg">0 ج</b><small>على المنتجات المعروضة</small></div>
-          <div class="kpi"><span>وسيط الكاش باك</span><b id="mcFixed">—</b><small>لكل قطعة في الكتالوج</small></div>
-        </div>
-
         <div class="dash-box">
           <div class="db-head">
-            <h3>كتالوج المنتجات والعمولات</h3>
             <div class="db-actions">
               <input type="search" id="catSearch" placeholder="ابحث باسم المنتج أو القسم" />
               <select id="catSort" class="db-select" aria-label="ترتيب الكتالوج">
@@ -455,8 +443,8 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270107a"></script>
-<script src="assets/sb.js?v=20270107a"></script>
-<script src="assets/dash.js?v=20270107a"></script>
+<script src="assets/eg-cities.js?v=20270108a"></script>
+<script src="assets/sb.js?v=20270108a"></script>
+<script src="assets/dash.js?v=20270108a"></script>
 </body>
 </html>

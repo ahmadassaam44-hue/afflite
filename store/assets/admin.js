@@ -519,6 +519,38 @@
     }
   });
 
+  /* ---------------- بيانات الموقع (دعم/تواصل) ---------------- */
+  function loadSite() {
+    if (!window.SB.siteInfo) return;
+    SB.siteInfo().then(function (si) {
+      si = si || {};
+      if ($('#stName')) $('#stName').value = si.site_name || '';
+      if ($('#stWa')) $('#stWa').value = si.support_wa || '';
+      if ($('#stMail')) $('#stMail').value = si.support_email || '';
+      if ($('#stPhone')) $('#stPhone').value = si.site_phone || '';
+    }).catch(function () {});
+  }
+  if ($('#stSave')) $('#stSave').addEventListener('click', function () {
+    var b = this, st = $('#stState');
+    b.disabled = true; b.textContent = 'بنحفظ…';
+    var pairs = [
+      ['site_name', ($('#stName') || {}).value],
+      ['support_wa', (($('#stWa') || {}).value || '').replace(/\D/g, '')],
+      ['support_email', ($('#stMail') || {}).value],
+      ['site_phone', (($('#stPhone') || {}).value || '').replace(/\D/g, '')]
+    ];
+    Promise.all(pairs.map(function (p) { return SB.adminSaveSite(p[0], p[1] || ''); }))
+      .then(function () {
+        b.disabled = false; b.textContent = 'حفظ البيانات';
+        if (st) st.textContent = 'اتحفظ ✅';
+        toast('بيانات الموقع اتحفظت ✅');
+      }).catch(function (x) {
+        b.disabled = false; b.textContent = 'حفظ البيانات';
+        if (st) st.textContent = '';
+        toast('مقدرناش نحفظ: ' + (x.message || x));
+      });
+  });
+
   /* ---------------- الأقسام: إعادة تسمية/حذف ---------------- */
   function loadCatTable() {
     var tb = $('#ctTable tbody');
@@ -656,6 +688,7 @@
       if (st) st.textContent = 'اتحفظ ✅';
       resetFaqForm();
       loadFaq();
+  loadSite();
   loadManage();
   loadPayouts();
   loadCatTable();

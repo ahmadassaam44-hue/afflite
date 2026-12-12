@@ -169,7 +169,73 @@
     }
   }
 
+  /* مفضلة بكود المنتج (للكروت) */
+  function wishToggleKey(id) {
+    if (!id) return false;
+    var a = wishRead();
+    var i = a.indexOf(id);
+    if (i >= 0) { a.splice(i, 1); toast2('اتشال من المفضلة'); }
+    else { a.push(id); toast2('اتضاف للمفضلة ❤️'); }
+    writeJSON(WISH_KEY, a);
+    paintShopBadges();
+    return i < 0;
+  }
+
+  /* أي زرار في الموقع: البندل بيفتح ديالوج الطلب، والقلب بيضيف للمفضلة */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-bundle-order]');
+    if (b) {
+      e.preventDefault();
+      if (CUST && CUST.open) CUST.open({ name: b.getAttribute('data-bundle-order'), total: Number(b.getAttribute('data-bundle-total')) || 0 });
+      else toast2('افتح صفحة المنتج الأول عشان تطلب البندل');
+      return;
+    }
+    var w = t.closest('[data-wish]');
+    if (w) {
+      e.preventDefault();
+      var on = wishToggleKey(w.getAttribute('data-wish'));
+      w.textContent = on ? '❤️' : '🤍';
+      return;
+    }
+  });
+
+  /* روابط الهيدر العلوي: بتختفي أزرار الدخول والتسجيل لما العميل يكون داخل بحسابه */
+  function paintTopLinks() {
+    var bar = document.querySelector('.topbar .tb-links');
+    if (!bar) return;
+    var u = window.SB.user();
+    var nm = (u && u.user_metadata && u.user_metadata.full_name) || (u && u.email) || '';
+    bar.innerHTML = u
+      ? '<a href="marketer.html">لوحة المسوّق</a>' +
+        '<a class="tb-join" href="#" id="tbLogout" title="' + esc(nm) + '">خروج</a>'
+      : '<a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a>';
+    if (window.SB.siteInfo && !document.getElementById('tbSupport')) {
+      window.SB.siteInfo().then(function (si) {
+        var wa = String((si && si.support_wa) || '').replace(/\D/g, '');
+        var line = document.querySelector('.topbar .tb-line');
+        if (!line || !wa) return;
+        var a = document.createElement('a');
+        a.id = 'tbSupport';
+        a.className = 'tb-support';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa);
+        a.textContent = '💬 كلمنا واتساب';
+        line.appendChild(a);
+      }).catch(function () {});
+    }
+    var out = document.getElementById('tbLogout');
+    if (out) out.onclick = function (ev) {
+      ev.preventDefault();
+      window.SB.signOut();
+      location.reload();
+    };
+  }
+
   function paintActions() {
+    paintTopLinks();
     var acts = $('#navActions');
     if (!acts) return;
     var u = window.SB.user();
@@ -180,6 +246,17 @@
     wireShop();
     wireImgSearch();
   }
+
+  /* حفظ كود الإحالة اللي جاي في اللينك — شغال دايم (مش 30 يوم) */
+  (function captureRef() {
+    try {
+      var r = (qs('ref') || qs('r') || '').toUpperCase();
+      if (r && /^[A-Z0-9-]{4,20}$/.test(r)) {
+        localStorage.setItem('ds_ref', r);
+        document.cookie = 'ds_ref=' + encodeURIComponent(r) + ';path=/;max-age=' + (400 * 86400);
+      }
+    } catch (e) {}
+  })();
 
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
@@ -198,23 +275,44 @@
     var foot = $('#siteFoot');
     if (foot) {
       foot.innerHTML =
-        '<div class="wrap">' +
-          '<div><h4>Daily Store — ديلي ستور</h4>' +
-            '<p style="color:#b9c7d0; font-size:.9rem; line-height:1.9; margin:0">' +
-            'منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة — الدفع عند الاستلام وشحن لكل المحافظات، وطلب في دقيقة.</p></div>' +
-          '<div><h4>الموقع</h4>' +
-            NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + '</a>'; }).join('') +
+        '<div class="foot-top wrap">' +
+          '<div class="foot-brand">' +
+            '<a class="foot-logo" href="index.html"><span class="logo-mark">DS</span>' +
+              '<span><b>Daily Store</b><small>ديلي ستور — منتجات بيتها</small></span></a>' +
+            '<p>منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. الدفع عند الاستلام، والشحن لكل المحافظات، وطلب في دقيقة.</p>' +
+            '<div class="foot-pay"><span>الدفع عند الاستلام</span><span>فودافون كاش</span><span>انستا باي</span><span>تحويل بنكي</span></div>' +
+          '</div>' +
+          '<div class="foot-col"><h4>المتجر</h4>' +
+            '<a href="index.html">الرئيسية</a><a href="category.html">الأقسام</a>' +
             '<a href="cart.html">سلة التسوق</a><a href="wishlist.html">المفضلة</a></div>' +
-          '<div><h4>للمسوّقين</h4>' +
+          '<div class="foot-col"><h4>للمسوّقين</h4>' +
+            '<a href="marketer.html">لوحة المسوّق</a>' +
             '<a href="affiliate.html">برنامج المسوّقين</a>' +
             '<a href="register.html">حساب مسوّق جديد</a>' +
             '<a href="terms.html">شروط العمولة</a></div>' +
-          '<div><h4>السياسات</h4>' +
+          '<div class="foot-col"><h4>المساعدة</h4>' +
+            '<a href="#" id="footWa">الدعم على واتساب</a>' +
+            '<a href="#" id="footMail">راسلنا بالإيميل</a>' +
             '<a href="returns.html">الاستبدال والاسترجاع</a>' +
-            '<a href="terms.html">سياسة الاستخدام</a>' +
-            '<a href="privacy.html">الخصوصية</a></div>' +
+            '<a href="privacy.html">الخصوصية</a>' +
+            '<a href="terms.html">سياسة الاستخدام</a></div>' +
         '</div>' +
-        '<div class="copy">© 2026 Daily Store — كل الحقوق محفوظة</div>';
+        '<div class="foot-bottom wrap"><span>© 2026 Daily Store — كل الحقوق محفوظة</span>' +
+          '<span class="foot-note">أسعار واضحة · دفع عند الاستلام · شحن لكل المحافظات</span></div>';
+      if (window.SB.siteInfo) {
+        window.SB.siteInfo().then(function (si) {
+          si = si || {};
+          var wa = String(si.support_wa || '').replace(/\D/g, '');
+          var mail = String(si.support_email || '').trim();
+          var a = document.getElementById('footWa');
+          if (a) {
+            if (wa) a.href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa);
+            else a.remove();
+          }
+          var m = document.getElementById('footMail');
+          if (m) { if (mail) m.href = 'mailto:' + mail; else m.remove(); }
+        }).catch(function () {});
+      }
     }
 
     window.SB.ping().then(function () {
@@ -536,8 +634,7 @@
         '</div>' +
         '<div class="bundle-foot">' +
           '<div><small>إجمالي البندل</small><b>' + window.SB.money(total) + '</b></div>' +
-          '<a class="btn-add" href="order.html?bundle=1&prod=' + encId(p.key) +
-            '&name=' + encodeURIComponent(note) + '&price=' + encodeURIComponent(total) + '">اطلب البندل كله</a>' +
+          '<button type="button" class="btn-add" data-bundle-order="' + esc(note) + '" data-bundle-total="' + total + '">اطلب البندل كله</button>' +
         '</div>';
     }).catch(function () { box.innerHTML = ''; });
   }
@@ -560,7 +657,9 @@
           (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span></div>' +
         '<div class="card-actions">' +
-          '<a class="btn-add" href="' + orderHref + '">اطلب الآن</a>' +
+          '<a class="btn-add" href="' + href + (stock > 0 ? '&order=1' : '') + '">اطلب الآن</a>' +
+          '<button type="button" class="btn-wish" data-wish="' + esc(p.key) + '" aria-label="أضف للمفضلة" title="المفضلة">' +
+            (wishHas(p.key) ? '❤️' : '🤍') + '</button>' +
           '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
         '</div>' +
       '</div></article>';
@@ -641,12 +740,6 @@
             '</div>' +
             '<h3 style="margin:1rem 0 .4rem; font-weight:900">المواصفات</h3>' +
             '<ul class="spec-list">' + specsHtml + '</ul>' +
-            '<div class="pd-info-cards">' +
-              '<div class="pd-ic"><b>🚚 الشحن</b><span>لكل محافظات مصر.</span></div>' +
-              '<div class="pd-ic"><b>💵 الدفع</b><span>عند الاستلام — بتدفع لما المنتج يوصلك.</span></div>' +
-              '<div class="pd-ic"><b>🔄 الاسترجاع</b><span>لو وصلك بايظ أو مش مطابق، بيرجع.</span></div>' +
-              '<div class="pd-ic"><b>📦 التوفر</b><span>' + (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة جاهزة للشحن' : 'نفدت الكمية حاليًا') + '</span></div>' +
-            '</div>' +
             '<div id="pdMedia"></div>' +
             '<div id="pdReviews"></div>' +
           '</div>' +
@@ -695,6 +788,9 @@
       renderMedia(p);
       renderBundle(p);
       initCustOrder(p, sell, stock);
+      if (qs('order') === '1' && stock > 0 && CUST.open) {
+        setTimeout(function () { CUST.open(null); }, 400);
+      }
 
       window.SB.listProducts({ limit: 12 }).then(function (r) {
         var g = $('#relGrid');
@@ -710,9 +806,13 @@
 
 
   /* ---------------- ديالوج طلب المنتج للعميل (زي ديالوج المسوّق) ---------------- */
+  var CUST = { open: null, setBundle: null };
+
   function initCustOrder(p, sell, stock) {
     var modal = $('#custOrd');
     if (!modal) return;
+    var curName = p.name, curPrice = sell, curImg = p.image_url || ((p.images && p.images[0]) || '');
+    var isBundle = false;
     var SHIP = {};
     var shipOf = function (g) { return Number(SHIP[g]) || 0; };
     if (window.SB.shippingRates) {
@@ -721,11 +821,12 @@
         paint();
       }).catch(function () {});
     }
-    var thumb = (p.images && p.images[0]) || p.image_url || '';
-    if ($('#coProd')) {
-      $('#coProd').innerHTML = (thumb ? '<img src="' + esc(thumb) + '" alt="" />' : '') +
-        '<div><b>' + esc(p.name) + '</b><small>' + window.SB.money(sell) + ' · الدفع عند الاستلام</small></div>';
+    function paintProd() {
+      if (!$('#coProd')) return;
+      $('#coProd').innerHTML = (curImg ? '<img src="' + esc(curImg) + '" alt="" />' : '') +
+        '<div><b>' + esc(curName) + '</b><small>' + window.SB.money(curPrice) + ' · الدفع عند الاستلام</small></div>';
     }
+    paintProd();
     fillGovs($('#coGov'));
     if ($('#coCity')) fillCities($('#coCity'), '');
     if ($('#coGov')) $('#coGov').onchange = function () {
@@ -749,10 +850,10 @@
       var box = $('#coSum');
       if (!box) return;
       var qty = Math.max(1, Number(($('#coQty') || {}).value) || 1);
-      var line = window.SB.qtyLine(sell, qty);
+      var line = window.SB.qtyLine(curPrice, qty);
       var ship = shipOf((($('#coGov') || {}).value) || '');
       var total = line.total + ship;
-      box.innerHTML = 'سعر القطعة: <b>' + window.SB.money(sell) + '</b> × ' + qty +
+      box.innerHTML = 'سعر القطعة: <b>' + window.SB.money(curPrice) + '</b> × ' + qty +
         (line.save ? ' · خصم 7% على القطعة التانية: <b>-' + window.SB.money(line.save) + '</b>' : '') +
         '<br>الشحن: <b>' + (ship ? window.SB.money(ship) : 'بيتحدد بالمحافظة') + '</b>' +
         '<br>الإجمالي: <b>' + window.SB.money(total) + '</b>';
@@ -766,11 +867,24 @@
     };
     var close = function () { modal.hidden = true; document.body.style.overflow = ''; };
 
+    if ($('#pdQtyVal') && $('#coQty')) $('#coQty').value = ($('#pdQtyVal') || {}).textContent || 1;
+    CUST.open = function (bundle) {
+      if (bundle && bundle.name) {
+        curName = bundle.name; curPrice = Number(bundle.total) || curPrice;
+        isBundle = true; paintProd();
+        if ($('#coQty')) { $('#coQty').value = 1; $('#coQty').disabled = true; }
+      } else {
+        isBundle = false;
+        if ($('#coQty')) $('#coQty').disabled = false;
+      }
+      paint();
+      open();
+    };
     if ($('#pdOrder')) $('#pdOrder').onclick = function (e) {
       e.preventDefault();
-      var q = ($('#pdQty') || {}).value;
-      if (q && $('#coQty')) $('#coQty').value = q;
-      open();
+      var q = ($('#pdQtyVal') || {}).textContent;
+      if (q && $('#coQty')) $('#coQty').value = Number(q) || 1;
+      CUST.open(null);
     };
     modal.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = close; });
     modal.onclick = function (e) { if (e.target === modal) close(); };
@@ -793,12 +907,12 @@
       if (!/^01[0-9]{9}$/.test(ph)) return fail('رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
       if (!gov) return fail('اختار المحافظة');
       if (!city) return fail('اختار المدينة / المنطقة');
-      if (qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
-      var line = window.SB.qtyLine(sell, qty);
+      if (!isBundle && qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
+      var line = window.SB.qtyLine(curPrice, qty);
       var ship = shipOf(gov);
       if (btn) { btn.disabled = true; btn.textContent = 'بنأكد الطلب…'; }
       window.SB.createOrder({
-        key: p.key, name: p.name, qty: qty, price: sell, shipping: ship,
+        key: p.key, name: curName, qty: qty, price: curPrice, shipping: ship,
         total: line.total + ship, customer_name: nm.trim(), phone: ph,
         gov: gov, city: gov + ' — ' + city, address: addr, note: note,
         image_url: p.image_url || '', markup: 0, commission: 0,

@@ -56,7 +56,12 @@ async function open(file, query) {
     nav: [...home.querySelectorAll('#mainNav a')].map((a) => a.textContent.trim()),
     hero_cta: [...home.querySelectorAll('.hero-cta a')].map((a) => a.textContent.trim()),
     banned: (home.body.textContent.match(/وفر وقت فلوس الشحن|تصفح المنتجات|سعر مثبّت على لينك المسوّق/g) || []).slice(0, 5),
-    errors: home.__consoleErrors || []
+    errors: home.__consoleErrors || [],
+    wish_buttons: home.querySelectorAll('.card-actions .btn-wish').length,
+    card_order_dialog: [...home.querySelectorAll('.card-actions .btn-add')].slice(0, 1).map((a) => a.getAttribute('href')),
+    footer_cols: home.querySelectorAll('#siteFoot .foot-col').length,
+    footer_pay: home.querySelectorAll('#siteFoot .foot-pay span').length,
+    top_links: [...home.querySelectorAll('.topbar .tb-links a')].map((a) => a.textContent.trim())
   };
 
   if (out.home.first && out.home.first.href) {
@@ -82,6 +87,9 @@ async function open(file, query) {
       cust_fields: ['coName', 'coPhone', 'coGov', 'coCity', 'coQty', 'coAddr', 'coNote', 'coSum', 'coSave'].filter((id) => !d.querySelector('#' + id)),
       bundle_title: (d.querySelector('#pdBundle .sec-title h2') || {}).textContent || null,
       pin_text: (d.body.textContent.match(/سعر مثبّت على لينك المسوّق/g) || []).length,
+      info_cards: d.querySelectorAll('.pd-info-cards').length,
+      bundle_btn: (d.querySelector('#pdBundle [data-bundle-order]') || {}).tagName || null,
+      bundle_order_anchor: d.querySelectorAll('#pdBundle a[href*="order.html"]').length,
       errors: d.__consoleErrors || [],
       leaks: (d.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
     };
@@ -140,6 +148,12 @@ async function open(file, query) {
     wallet: ['payForm', 'pmForm', 'payoutRows', 'commRows', 'wAvailable'].map((id) => !!mk.querySelector('#' + id)),
     pay_methods: mk.querySelectorAll('#payMethod option').length,
     admin_link: mk.querySelectorAll('a[href="admin.html"]').length,
+    overview_kpis: mk.querySelectorAll('#kpis .kpi').length,
+    reports_has: ['kOrders', 'kSales', 'kPending', 'kEarned'].map((id) => !!mk.querySelector('#' + id)),
+    catalog_kpis: mk.querySelectorAll('#pane-catalog > .kpi-grid .kpi').length,
+    catalog_h3: !!mk.querySelector('#pane-catalog h3'),
+    voice_label: (mk.querySelector('#aiVoiceToggle') || {}).textContent,
+    support_tab: !!mk.querySelector('#supportTab'),
     errors: mk.__consoleErrors || []
   };
 
@@ -151,6 +165,7 @@ async function open(file, query) {
     payouts: !!ad.querySelector('#admPayList'),
     cats: !!ad.querySelector('#ctTable'),
     pdf: !!ad.querySelector('a[href="files/hosting-compare-2026-11.pdf"]'),
+    site_fields: ['stName', 'stWa', 'stMail', 'stPhone'].filter((id) => !ad.querySelector('#' + id)),
     errors: ad.__consoleErrors || []
   };
 

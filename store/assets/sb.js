@@ -375,9 +375,34 @@
       }
       return rest('marketers?select=*&email=eq.' + encodeURIComponent(u.email)).then(function (rows) {
         profileCache = (rows && rows[0]) || null;
-        return profileCache;
+        if (profileCache && profileCache.ref_code) return profileCache;
+        /* مفيش صف مسوّق؟ نعمله صف + كود تتبع تلقائي (مفيش حذف أي بيانات) */
+        return rpc('my_ensure_marketer', {}).then(function (row) {
+          if (row && row.ref_code) profileCache = row;
+          return profileCache;
+        }).catch(function () { return profileCache; });
       }).catch(function () { return null; });
     });
+  }
+
+  function clearProfileCache() { profileCache = null; }
+
+  /* ---------------- بيانات الموقع (دعم/تواصل) ---------------- */
+  var siteCache = null;
+  function siteInfo() {
+    if (siteCache) return Promise.resolve(siteCache);
+    if (state.mode === 'demo') { siteCache = { site_name: 'Daily Store', support_wa: '', support_email: '', site_phone: '' }; return Promise.resolve(siteCache); }
+    return fetch(CONFIG.url + '/rest/v1/rpc/site_info', {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        siteCache = v || { site_name: 'Daily Store' };
+        return siteCache;
+      }).catch(function () { return { site_name: 'Daily Store' }; });
+  }
+  function adminSaveSite(key, value) {
+    return rpc('admin_save_site', { p_key: key, p_value: value == null ? '' : String(value) })
+      .then(function (v) { siteCache = null; return v; });
   }
 
   function refCode() {
@@ -897,6 +922,9 @@
     productPlats: productPlats,
     platName: platName,
     myProfile: myProfile,
+    clearProfileCache: clearProfileCache,
+    siteInfo: siteInfo,
+    adminSaveSite: adminSaveSite,
     refCode: refCode,
     createOrder: createOrder,
     myOrders: myOrders,

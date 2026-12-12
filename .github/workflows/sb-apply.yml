@@ -11,6 +11,7 @@ on:
       - 'supabase/migrations/20261213_bot_faq_shortcodes.sql'
       - 'supabase/migrations/20261218_full_admin.sql'
       - 'supabase/migrations/20261219_fixes.sql'
+      - 'supabase/migrations/20261220_site_ref.sql'
 
 permissions:
   contents: write
@@ -66,6 +67,7 @@ jobs:
               q(open('supabase/migrations/20261213_bot_faq_shortcodes.sql', encoding='utf-8').read(), 'bot_faq_shortcodes')
               q(open('supabase/migrations/20261218_full_admin.sql', encoding='utf-8').read(), 'full_admin')
               q(open('supabase/migrations/20261219_fixes.sql', encoding='utf-8').read(), 'fixes_20261219')
+              q(open('supabase/migrations/20261220_site_ref.sql', encoding='utf-8').read(), 'site_ref_20261220')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -93,6 +95,9 @@ jobs:
                   out['t_admin_products_search'] = q(claims + " select jsonb_array_length(public.admin_products('بلا')) as n;", 't_admin_products_search')
                   out['t_admin_payouts'] = q(claims + " select count(*)::int as n from public.admin_payouts();", 't_admin_payouts')
                   out['t_admin_update_noop'] = q(claims + " select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::numeric, null::numeric, null::text, null::boolean) as ok;", 't_admin_update_noop')
+              out['t_site_info'] = q("select public.site_info() as v;", 't_site_info')
+              out['t_ensure_marketer'] = q("select set_config('request.jwt.claims', '{\"email\":\"smoke-marketer@test.local\"}', false); select public.my_ensure_marketer() ->> 'ref_code' as rc;", 't_ensure_marketer')
+              out['t_cleanup_smoke'] = q("delete from public.marketers where email = 'smoke-marketer@test.local'; select 1 as ok;", 't_cleanup_smoke')
               out['t_ai_vision_empty'] = q("select public.ai_vision('') as v;", 't_ai_vision_empty')
               out['t_comm_trigger'] = q("""
                 do $t$
