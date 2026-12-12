@@ -96,7 +96,7 @@ jobs:
               out['t_ai_vision_empty'] = q("select public.ai_vision('') as v;", 't_ai_vision_empty')
               out['t_comm_trigger'] = q("""
                 do $t$
-                declare puid uuid; oid bigint; amt numeric; n int;
+                declare puid text; oid bigint; amt numeric; n int;
                 begin
                   select p.uid into puid from public.products p where coalesce(p.cashback_num,0) > 0 order by p.rank_num nulls last limit 1;
                   if puid is null then raise notice 'no product'; return; end if;
