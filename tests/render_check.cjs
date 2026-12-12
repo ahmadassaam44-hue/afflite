@@ -12,16 +12,23 @@ function inline(file) {
 }
 
 async function open(file, query) {
+  const errs = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errs.push(String(e.message || e).slice(0, 160)));
+  vc.on('error', (m) => errs.push(String(m).slice(0, 160)));
   const dom = new JSDOM(inline(file), {
     url: 'http://localhost/' + file.replace('store/', '') + (query || ''),
     runScripts: 'dangerously',
     pretendToBeVisual: true,
-    virtualConsole: new VirtualConsole()
+    virtualConsole: vc
   });
+  dom.window.__errs = errs;
   dom.window.fetch = (...a) => globalThis.fetch(...a);
   dom.window.AbortController = globalThis.AbortController;
   await new Promise((r) => setTimeout(r, 8000));
-  return dom.window.document;
+  const d = dom.window.document;
+  d.__consoleErrors = errs;
+  return d;
 }
 
 (async () => {
@@ -45,7 +52,11 @@ async function open(file, query) {
     per_section: [...home.querySelectorAll('#homeSections .grid')].map((g) => g.querySelectorAll('.card').length),
     cats: [...home.querySelectorAll('#homeCats .cat-tile b')].map((b) => b.textContent.trim()),
     topbar_links: [...home.querySelectorAll('.topbar .tb-links a')].map((a) => a.textContent.trim()),
-    leaks: (home.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
+    leaks: (home.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5),
+    nav: [...home.querySelectorAll('#mainNav a')].map((a) => a.textContent.trim()),
+    hero_cta: [...home.querySelectorAll('.hero-cta a')].map((a) => a.textContent.trim()),
+    banned: (home.body.textContent.match(/وفر وقت فلوس الشحن|تصفح المنتجات|سعر مثبّت على لينك المسوّق/g) || []).slice(0, 5),
+    errors: home.__consoleErrors || []
   };
 
   if (out.home.first && out.home.first.href) {
@@ -66,6 +77,12 @@ async function open(file, query) {
       review_form: !!d.querySelector('#revForm'),
       bundle: !!d.querySelector('#pdBundle .bundle-items'),
       media_box: !!d.querySelector('#pdMedia'),
+      order_is_button: orderBtn ? orderBtn.tagName : null,
+      cust_dialog: !!d.querySelector('#custOrd'),
+      cust_fields: ['coName', 'coPhone', 'coGov', 'coCity', 'coQty', 'coAddr', 'coNote', 'coSum', 'coSave'].filter((id) => !d.querySelector('#' + id)),
+      bundle_title: (d.querySelector('#pdBundle .sec-title h2') || {}).textContent || null,
+      pin_text: (d.body.textContent.match(/سعر مثبّت على لينك المسوّق/g) || []).length,
+      errors: d.__consoleErrors || [],
       leaks: (d.body.textContent.match(/صفقة|شوب مارت|أنجزني|فين-دور|تايم هاند/g) || []).slice(0, 5)
     };
   }
@@ -119,7 +136,22 @@ async function open(file, query) {
   out.marketer = {
     tabs: [...mk.querySelectorAll('#dashTabs .tab')].map((b) => b.textContent.trim()),
     side: !!mk.querySelector('.dash-side'),
-    panes: mk.querySelectorAll('.tabpane').length
+    panes: mk.querySelectorAll('.tabpane').length,
+    wallet: ['payForm', 'pmForm', 'payoutRows', 'commRows', 'wAvailable'].map((id) => !!mk.querySelector('#' + id)),
+    pay_methods: mk.querySelectorAll('#payMethod option').length,
+    admin_link: mk.querySelectorAll('a[href="admin.html"]').length,
+    errors: mk.__consoleErrors || []
+  };
+
+  const ad = await open('store/admin.html', '');
+  out.admin = {
+    tabs: [...ad.querySelectorAll('.adm-tab')].map((b) => b.textContent.trim()),
+    panes: [...ad.querySelectorAll('.adm-pane')].map((p) => p.id),
+    manage: !!ad.querySelector('#mgTable'),
+    payouts: !!ad.querySelector('#admPayList'),
+    cats: !!ad.querySelector('#ctTable'),
+    pdf: !!ad.querySelector('a[href="files/hosting-compare-2026-11.pdf"]'),
+    errors: ad.__consoleErrors || []
   };
 
   fs.writeFileSync('data/_render_check.json', JSON.stringify(out, null, 1));

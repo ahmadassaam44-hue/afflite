@@ -651,7 +651,7 @@
             '<div id="pdReviews"></div>' +
           '</div>' +
         '</div>' +
-        '<div class="sec-title"><h2>وفّر وقت وفلوس الشحن واطلبهم مع بعض</h2></div>' +
+        '<div class="sec-title"><h2>اطلبهم مع بعض (بندل)</h2></div>' +
         '<div class="bundle-box" id="pdBundle"><div class="empty">بنحمّل البندل…</div></div>' +
         '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html">كل المنتجات ‹</a></div>' +
         '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
