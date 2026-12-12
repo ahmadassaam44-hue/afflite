@@ -496,3 +496,11 @@ details > summary{padding:.35rem 0; line-height:1.7; cursor:pointer}
 .guide-notes span, .guide-steps span{line-height:1.95 !important}
 .of-sum .of-sum-row, .sum-row{row-gap:.15rem}
 footer .site-foot p, .site-foot li{line-height:1.95}
+
+/* زر صورة المنتج جوه المساعد (20270122) */
+.bot-cam{
+  border:1px solid #e6e9f5; background:#f7f8fc; color:#3b4360;
+  border-radius:12px; width:42px; min-width:42px; font-size:1.05rem; cursor:pointer;
+}
+.bot-cam:hover{background:#eef0fb}
+.bot-cam:active{transform:scale(.96)}

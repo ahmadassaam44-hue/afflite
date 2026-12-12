@@ -179,7 +179,11 @@
           '<a class="btn btn-soft btn-sm" href="order-view.html?id=' + encodeURIComponent(o.id) + '" target="_blank" rel="noopener">تفاصيل وشات</a>' +
           '<button type="button" class="btn btn-ghost2 btn-sm" data-ordel="' + esc(o.id) + '">حذف</button>' +
         '</td></tr>';
-    }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش طلبات مطابقة.</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="dash-empty">' +
+      (q ? 'مفيش طلبات مطابقة للبحث.' :
+        'مفيش طلبات لحد الآن — أي عميل يطلب من المتجر أو صفحة هبوط هيظهر هنا فورًا مع حالته وشات المتابعة.<br/>' +
+        '<a class="btn btn-soft btn-sm" href="index.html" target="_blank" rel="noopener" style="margin-top:.5rem">افتح المتجر واطلب تجربة</a>') +
+      '</td></tr>';
   }
   $('#admOrdSearch') && $('#admOrdSearch').addEventListener('input', paintOrders);
 
@@ -477,6 +481,29 @@
   });
 
   /* ---------------- الذكاء الاصطناعي ---------------- */
+  function loadAiStatus() {
+    var box = $('#aiStGrid');
+    if (!box) return;
+    box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
+    SB.aiStatus().then(function (st) {
+      st = st || {};
+      var okLast = (st.last_status === 'done');
+      var card = function (label, value, tone) {
+        return '<div class="adm-stat ' + (tone || '') + '"><span>' + esc(label) + '</span><b style="font-size:.95rem">' + esc(String(value)) + '</b></div>';
+      };
+      box.innerHTML =
+        card('المفتاح', st.has_key ? 'محفوظ ✅' : 'مش محفوظ ❌', st.has_key ? 'tone-teal' : 'tone-brand') +
+        card('الموديل المختار', st.model ? st.model : 'افتراضي (سلسلة تلقائية)') +
+        card('آخر محاولة', st.last_status === 'done' ? 'نجحت ✅' : (st.last_status === 'error' ? 'فشلت ❌' : (st.last_status === 'pending' ? 'لسه شغالة…' : 'لسه مفيش')) +
+          (st.last_at ? ' · ' + String(st.last_at).slice(0, 16).replace('T', ' ') : ''), okLast ? 'tone-teal' : '') +
+        card('نجاح آخر 24 ساعة', (st.ok_24h || 0) + ' / ' + (st.jobs_24h || 0)) +
+        card('آخر رد', st.last_answer ? String(st.last_answer).slice(0, 70) : '—') +
+        card('آخر خطأ', st.last_error ? String(st.last_error).slice(0, 90) : 'مفيش ✅', st.last_error ? 'tone-brand' : 'tone-teal');
+    }).catch(function (e) {
+      box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نقرا حالة المساعد') + '</div>';
+    });
+  }
+
   function initAI() {
     SB.aiStatus().then(function (st) {
       if (st && st.base !== undefined) {
@@ -530,28 +557,6 @@
       });
     });
 
-    function loadAiStatus() {
-      var box = $('#aiStGrid');
-      if (!box) return;
-      box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
-      SB.aiStatus().then(function (st) {
-        st = st || {};
-        var okLast = (st.last_status === 'done');
-        var card = function (label, value, tone) {
-          return '<div class="adm-stat ' + (tone || '') + '"><span>' + esc(label) + '</span><b style="font-size:.95rem">' + esc(String(value)) + '</b></div>';
-        };
-        box.innerHTML =
-          card('المفتاح', st.has_key ? 'محفوظ ✅' : 'مش محفوظ ❌', st.has_key ? 'tone-teal' : 'tone-brand') +
-          card('الموديل المختار', st.model ? st.model : 'افتراضي (سلسلة تلقائية)') +
-          card('آخر محاولة', st.last_status === 'done' ? 'نجحت ✅' : (st.last_status === 'error' ? 'فشلت ❌' : (st.last_status === 'pending' ? 'لسه شغالة…' : 'لسه مفيش')) +
-            (st.last_at ? ' · ' + String(st.last_at).slice(0, 16).replace('T', ' ') : ''), okLast ? 'tone-teal' : '') +
-          card('نجاح آخر 24 ساعة', (st.ok_24h || 0) + ' / ' + (st.jobs_24h || 0)) +
-          card('آخر رد', st.last_answer ? String(st.last_answer).slice(0, 70) : '—') +
-          card('آخر خطأ', st.last_error ? String(st.last_error).slice(0, 90) : 'مفيش ✅', st.last_error ? 'tone-brand' : 'tone-teal');
-      }).catch(function (e) {
-        box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نقرا حالة المساعد') + '</div>';
-      });
-    }
     loadAiStatus();
     $('#aiStRefresh') && $('#aiStRefresh').addEventListener('click', loadAiStatus);
 
@@ -904,7 +909,7 @@
           '<button type="button" class="btn btn-ghost2 btn-sm" data-udel="' + esc(u.email) + '">حذف</button>' +
         '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="6" class="dash-empty">مفيش حسابات مطابقة.</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="dash-empty">مفيش حسابات مطابقة — اكتب الإيميل والموبايل فوق واضغط «إضافة/تحديث».</td></tr>';
   }
   function loadAccounts() {
     var tb = $('#admUsRows');
@@ -1402,7 +1407,10 @@
           '<td><small>' + esc(fmtDate(c.last_order)) + '</small></td>' +
           '<td>' + esc(c.ref || '—') + '</td>' +
         '</tr>';
-      }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش عملاء بالبحث ده.</td></tr>';
+      }).join('') : '<tr><td colspan="9" class="dash-empty">' +
+        (q ? 'مفيش عميل بالبحث ده.' :
+          'مفيش عملاء لحد الآن — أول ما يجيلك طلب، بيانات العميل (رقمه وطلباته وتسليمه وإجمالي اللي دفعه) بتظهر هنا.') +
+        '</td></tr>';
     }).catch(function () {
       tb.innerHTML = '<tr><td colspan="9" class="dash-empty">مقدرناش نحمّل العملاء.</td></tr>';
     });
@@ -1468,7 +1476,7 @@
           '<td><small>' + esc(fmtDate(s.created_at)) + '</small></td>' +
           '<td><a class="btn btn-soft btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">فتح</a></td>' +
         '</tr>';
-      }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش متاجر لسه.</td></tr>';
+      }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش متاجر لسه — أول ما مسوّق يضيف منتجات لمتجره هيظهر هنا بكل أرقامه.</td></tr>';
     }).catch(function (e) {
       if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل المتاجر') + '</td></tr>';
     });
@@ -1496,7 +1504,7 @@
           '<td><span class="tag ' + (l.active ? 'ok' : 'warn') + '">' + (l.active ? 'شغالة' : 'متوقفة') + '</span></td>' +
           '<td><a class="btn btn-soft btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">فتح</a></td>' +
         '</tr>';
-      }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش صفحات هبوط لسه.</td></tr>';
+      }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش صفحات هبوط لسه — المسوّق بيولّدها من لوحته (صفحة عرض لكل منتج) وهتظهر هنا.</td></tr>';
     }).catch(function (e) {
       if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل الصفحات') + '</td></tr>';
     });
@@ -1523,7 +1531,10 @@
         '<td>' + money(m.paid_commission) + '</td>' +
         '<td><button type="button" class="btn btn-ghost2 btn-sm" data-mkdel="' + esc(m.email || '') + '">حذف</button></td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="9" class="dash-empty">مفيش مسوّقين بالبحث ده.</td></tr>';
+    }).join('') : '<tr><td colspan="9" class="dash-empty">' +
+      (q ? 'مفيش مسوّق بالبحث ده.' :
+        'مفيش مسوّقين لحد الآن — أي حساب يسجّل من صفحة «انضم كمسوّق» بيظهر هنا بأرقامه وعمولاته.') +
+      '</td></tr>';
   }
   function split(email) { return String(email || '').split('@')[0]; }
   function loadMarketers(q) {

@@ -1007,7 +1007,7 @@
 
   function aiVision(dataUrl) {
     return ping().then(function (mode) {
-      if (mode === 'demo') throw new Error('بحث الصور مش متاح في وضع العرض');
+      if (mode === 'demo') throw new Error('قراءة الصور في المساعد مش متاحة في وضع العرض');
       return fetch(CONFIG.url + '/rest/v1/rpc/ai_vision', {
         method: 'POST',
         headers: headers({ 'Content-Type': 'application/json' }),
@@ -1016,7 +1016,7 @@
         var v;
         try { v = JSON.parse(t); } catch (e) { v = ''; }
         if (typeof v !== 'string' || !v.trim()) throw new Error('مقدرناش نقرا الصورة — جرّب صورة أوضح');
-        if (v.indexOf('⚠️') === 0) throw new Error(v.replace('⚠️', '').trim() || 'بحث الصور مش متاح');
+        if (v.indexOf('⚠️') === 0) throw new Error(v.replace('⚠️', '').trim() || 'قراءة الصور مش متاحة');
         return v;
       });
     });
