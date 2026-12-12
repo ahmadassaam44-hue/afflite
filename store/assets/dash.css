@@ -713,3 +713,5 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 .of-actions{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-top:.2rem}
 .ds-sheet .of-grid{grid-template-columns:1fr 1fr}
 @media (max-width:560px){ .ds-sheet .of-grid{grid-template-columns:1fr} }
+
+/* 20261229 — إحصائيات المتجر وصفحات الهبوط + ديالوجات التعديل */
