@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T16:21:18Z",
+ "at": "2026-12-12T16:50:21Z",
  "steps": [
   {
    "step": "migration",
@@ -120,6 +120,11 @@
   {
    "step": "ai_model_20270110",
    "ok": true
+  },
+  {
+   "step": "admin_rpc_smoke",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42601: syntax error at or near \\\"v\\\"\\nLINE 9:   begin v; perform public.admin_faq_list(); r := r || jsonb_build_object('admin_faq_list', 1);\\n                ^\\n\"}"
   },
   {
    "step": "ai_live_start",
@@ -422,7 +427,7 @@
   {
    "s": {
     "users": 4,
-    "stores": 1,
+    "stores": 2,
     "landings": 0
    }
   }
@@ -441,11 +446,12 @@
    "proname": "admin_users_list"
   }
  ],
+ "admin_rpc_smoke": null,
  "ai_live_start": [
   {
    "r": {
-    "id": "0d648863-5a29-47c1-8709-acf9f6820bf4",
-    "req": 53,
+    "id": "3e5c3f8f-e6f5-4bfd-8127-1b59a8f0dbdb",
+    "req": 58,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -482,42 +488,42 @@
  ],
  "ai_dbg_jobs": [
   {
-   "id": "0d648863-5a29-47c1-8709-acf9f6820bf4",
+   "id": "3e5c3f8f-e6f5-4bfd-8127-1b59a8f0dbdb",
    "status": "done",
    "err": "",
-   "req_id": 53,
+   "req_id": 58,
    "model": "gemini-3.5-flash"
   },
   {
-   "id": "ce4eadab-59f1-47a7-8c6f-64a42d00b38a",
+   "id": "4fffb8a0-6d37-481f-902f-f44415011a28",
    "status": "done",
-   "err": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "req_id": 52,
+   "err": "",
+   "req_id": 57,
    "model": "gemini-3.5-flash"
   },
   {
-   "id": "31cbc0bd-9ee1-4735-8d38-d97fde003f4b",
-   "status": "error",
-   "err": "الموديل ماردّش في الوقت المناسب",
-   "req_id": 48,
-   "model": "gemini-3.8-flash"
+   "id": "2833b6ad-3d16-42c5-89ac-28a714ce02b3",
+   "status": "done",
+   "err": "",
+   "req_id": 56,
+   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 53,
+   "id": 58,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tFwZIv4rQsA7V8fVl5RYl7T3T9gk7Jrk93dvttL0WFeJXi7srq0hDeeB9llRgorbWcJ2MKJ7KFJjVV8jO8X32ZyXp"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tZmG0e0oTcWe4c+MJSTFOvGPDrMYUgb6V+H5ZNHO9AlQ4HzAzT9ri0Ker5yZ0xO0TFpscA3NuULFBDophHwI5DWBq"
   },
   {
-   "id": 52,
+   "id": 57,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3t1qIQJZL1//PwcnrEiedFUwImVkTfH9mEbOGxr/f/u5eJlbXZhJ3x2CAXU9qCW7OE5O2o0+GKqQWoLCJJizyvAUJv"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تسلم! عشان أكمل لك الطلب، ممكن تبعتلنا الاسم بالكامل، رقم الموبايل، والعنوان بالتفصيل؟\\nأو تقدر تطلبها بنفسك مباشرة من صفحة المنتج على الموقع.\\"
   },
   {
-   "id": 51,
-   "status_code": 503,
-   "c": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "id": 56,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"شوكة مساج الرأس عاملا ٤٣٠ ج فقط ✨ \\nوالشحن بيوصلك لحد باب البيت في خلال ١–٣ أيام عمل لأي محافظة في مصر، والدفع عند الاستلام. \\nتحب أساعدك تطلبه"
   }
  ],
  "ai_live_poll4": [
@@ -558,19 +564,19 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 53,
+   "id": 58,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tFwZIv4rQsA7V8fVl5RYl7T3T9gk7Jrk93dvttL0WFeJXi7srq0hDeeB9llRgorbWcJ2MKJ7KFJjVV8jO8X32ZyXp"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tZmG0e0oTcWe4c+MJSTFOvGPDrMYUgb6V+H5ZNHO9AlQ4HzAzT9ri0Ker5yZ0xO0TFpscA3NuULFBDophHwI5DWBq"
   },
   {
-   "id": 52,
+   "id": 57,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3t1qIQJZL1//PwcnrEiedFUwImVkTfH9mEbOGxr/f/u5eJlbXZhJ3x2CAXU9qCW7OE5O2o0+GKqQWoLCJJizyvAUJv"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تسلم! عشان أكمل لك الطلب، ممكن تبعتلنا الاسم بالكامل، رقم الموبايل، والعنوان بالتفصيل؟\\nأو تقدر تطلبها بنفسك مباشرة من صفحة المنتج على الموقع.\\"
   },
   {
-   "id": 51,
-   "status_code": 503,
-   "c": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "id": 56,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"شوكة مساج الرأس عاملا ٤٣٠ ج فقط ✨ \\nوالشحن بيوصلك لحد باب البيت في خلال ١–٣ أيام عمل لأي محافظة في مصر، والدفع عند الاستلام. \\nتحب أساعدك تطلبه"
   }
  ],
  "ai_cfg": [
@@ -596,19 +602,19 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 16:21:42.799848+00"
+   "created_at": "2026-12-12 16:51:09.146101+00"
   },
   {
    "status": "done",
-   "err": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 16:16:20.118992+00"
+   "created_at": "2026-12-12 16:42:42.208703+00"
   },
   {
-   "status": "error",
-   "err": "الموديل ماردّش في الوقت المناسب",
-   "model": "gemini-3.8-flash",
-   "created_at": "2026-12-12 16:10:09.409758+00"
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 16:42:33.361897+00"
   }
  ],
  "admin_accounts": [
@@ -625,14 +631,14 @@
  ],
  "auth_insert": [
   {
-   "id": "f70212f8-02b8-4c77-96ef-6e658100b8ae",
+   "id": "7ce62922-7c9c-4ecb-98de-8e1032f12808",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "f70212f8-02b8-4c77-96ef-6e658100b8ae"
+   "user_id": "7ce62922-7c9c-4ecb-98de-8e1032f12808"
   }
  ],
  "short_codes": [
@@ -826,11 +832,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
@@ -838,15 +840,19 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_own_read"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -854,11 +860,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_views",
@@ -866,11 +872,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "products",
@@ -878,19 +884,19 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -1149,9 +1155,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "0C6FBBF",
+    "ref_code": "D4732A0",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T16:23:47.154432+00:00",
+    "created_at": "2026-12-12T16:53:38.282556+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1442,7 +1448,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "3F8388F"
+   "rc": "22BC2E1"
   }
  ],
  "t_cleanup_smoke": [
