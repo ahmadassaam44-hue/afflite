@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T13:52:38Z",
+ "at": "2026-12-12T13:57:11Z",
  "steps": [
   {
    "step": "migration",
@@ -199,8 +199,7 @@
   },
   {
    "step": "t_store_views",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42601: syntax error at or near \\\"->\\\"\\nLINE 19:         insert into _smoke4 values ('product_in_store', coalesce((select count(*) from public.my_store() -> 'products' e where (e ->> 'id')::bigint = pid), 0));\\n                                                                                                                  ^\\n\"}"
+   "ok": true
   },
   {
    "step": "t_admin_customers",
@@ -459,27 +458,27 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
    "policyname": "orders_guest_insert"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -487,11 +486,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_views",
@@ -511,15 +510,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_read"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
@@ -771,9 +770,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "864AC0D",
+    "ref_code": "A3A365F",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T13:53:29.766157+00:00",
+    "created_at": "2026-12-12T13:57:39.501453+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -900,7 +899,16 @@
    }
   }
  ],
- "t_store_views": null,
+ "t_store_views": [
+  {
+   "v": {
+    "store_views": 1,
+    "product_views": 2,
+    "stats_products": 1,
+    "product_in_store": 1
+   }
+  }
+ ],
  "t_admin_customers": [
   {
    "n": 0
@@ -1023,7 +1031,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "635C249"
+   "rc": "601B9A9"
   }
  ],
  "t_cleanup_smoke": [
