@@ -530,3 +530,14 @@ footer .site-foot p, .site-foot li{line-height:1.95}
 .shop-foot-col a:hover{color:var(--shop,#5b4bff)}
 .shop-foot-bot{margin-top:1rem; padding-top:.8rem; border-top:1px solid #eef0fa; display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; font-size:.78rem; color:#8b92ab}
 @media (max-width:560px){ .shop-search{order:3; flex-basis:100%; max-width:none} .shop-top{gap:.5rem} .shop-ic{width:38px; height:38px} }
+
+/* ===== شيبس مواصفات المنتج في الكارت (ألوان / مقاسات / خامة) ===== */
+.card-specs{display:flex; flex-direction:column; gap:.22rem; margin:.15rem 0 .25rem}
+.card-spec-row{display:flex; align-items:center; gap:.22rem; flex-wrap:wrap}
+.card-chip{display:inline-flex; align-items:center; gap:.25rem; border:1px solid #e6e9f5; background:#f8f9ff; color:#3b4360; border-radius:999px; padding:.1rem .45rem; font-size:.68rem; font-weight:800; line-height:1.5; max-width:9.5rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.card-chip.lbl{border:0; background:transparent; color:#8b92ab; padding:0 .1rem 0 0; font-size:.66rem}
+.card-chip.soft{background:#fff; color:#5b6480; border-color:#eceffa}
+.card-chip.more{background:#fff; color:#8b92ab; border-style:dashed}
+.card-chip.dot::before{content:''; width:9px; height:9px; border-radius:50%; background:var(--c,#ccc); box-shadow:inset 0 0 0 1px rgba(15,20,45,.18); flex:none}
+.shop-card .card-specs{margin:.1rem 0 .2rem}
+.shop-card .card-chip{font-size:.66rem; padding:.08rem .4rem}

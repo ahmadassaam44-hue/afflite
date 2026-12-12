@@ -704,6 +704,61 @@
     }).catch(function () { box.innerHTML = ''; });
   }
 
+
+  /* ---------------- شيبس مواصفات المنتج في الكارت (ألوان / مقاسات / خامة / ضمان) ---------------- */
+  var COLOR_HEX = {
+    'اسود': '#111827', 'أسود': '#111827', 'black': '#111827',
+    'ابيض': '#f8fafc', 'أبيض': '#f8fafc', 'white': '#f8fafc',
+    'احمر': '#e11d48', 'أحمر': '#e11d48', 'red': '#e11d48',
+    'ازرق': '#2563eb', 'أزرق': '#2563eb', 'blue': '#2563eb',
+    'اخضر': '#16a34a', 'أخضر': '#16a34a', 'green': '#16a34a',
+    'اصفر': '#eab308', 'أصفر': '#eab308', 'yellow': '#eab308',
+    'رمادي': '#6b7280', 'gray': '#6b7280', 'grey': '#6b7280',
+    'بني': '#92400e', 'brown': '#92400e',
+    'بيج': '#e7d3b3', 'beige': '#e7d3b3',
+    'وردي': '#ec4899', 'pink': '#ec4899',
+    'بنفسجي': '#8b5cf6', 'purple': '#8b5cf6',
+    'تركواز': '#14b8a6', 'teal': '#14b8a6',
+    'ذهبي': '#d4af37', 'gold': '#d4af37',
+    'فضي': '#c0c4cc', 'silver': '#c0c4cc',
+    'كحلي': '#1e293b', 'nabi': '#1e293b', 'navy': '#1e293b',
+    'برتقالي': '#f97316', 'orange': '#f97316'
+  };
+  function colorHex(v) {
+    var k = String(v == null ? '' : v).replace(/[ًٌٍَُِّْـ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return COLOR_HEX[k] || '';
+  }
+  function chipsOf(list, max, withDot) {
+    var arr = (Array.isArray(list) ? list : []).map(function (x) { return String(x == null ? '' : x).trim(); }).filter(Boolean);
+    if (!arr.length) return '';
+    var seen = {}, out = [];
+    for (var i = 0; i < arr.length; i++) { var k = arr[i].toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(arr[i]); } }
+    var head = out.slice(0, max || 3);
+    var rest = out.length - head.length;
+    var cls = withDot ? 'card-chip dot' : 'card-chip';
+    return head.map(function (x) {
+      var hex = withDot ? colorHex(x) : '';
+      return '<span class="' + cls + '"' + (hex ? ' style="--c:' + hex + '"' : '') + '>' + esc(x) + '</span>';
+    }).join('') + (rest > 0 ? '<span class="card-chip more">+' + rest + '</span>' : '');
+  }
+  function cardSpecs(p) {
+    if (!p) return '';
+    var rows = [];
+    var colors = chipsOf(p.colors, 3, true);
+    if (colors) rows.push('<span class="card-chip lbl">' + T('pd.colors', 'الألوان') + '</span>' + colors);
+    var sizes = chipsOf(p.sizes, 4, false);
+    if (sizes) rows.push('<span class="card-chip lbl">' + T('pd.sizes', 'المقاسات') + '</span>' + sizes);
+    if (p.material && String(p.material).trim()) {
+      rows.push('<span class="card-chip lbl">' + T('pd.material', 'الخامة') + '</span><span class="card-chip soft">' + esc(String(p.material).trim()) + '</span>');
+    }
+    if (p.warranty && String(p.warranty).trim()) {
+      rows.push('<span class="card-chip lbl">' + T('pd.warranty', 'الضمان') + '</span><span class="card-chip soft">' + esc(String(p.warranty).trim()) + '</span>');
+    }
+    if (!rows.length) return '';
+    rows = rows.slice(0, 3);
+    return '<div class="card-specs">' + rows.map(function (r) { return '<div class="card-spec-row">' + r + '</div>'; }).join('') + '</div>';
+  }
+
   function productCard(p) {
     var href = 'product.html?p=' + encId(p.key);
     var orderHref = 'order.html?prod=' + encId(p.key) +
@@ -718,6 +773,7 @@
       '<div class="card-body">' +
         '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
+        cardSpecs(p) +
         '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
           (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
@@ -756,6 +812,9 @@
             description: hit.description, details: hit.details, bullets: hit.bullets,
             category: hit.category || '', stock: hit.stock,
             cashback: hit.cashback || 0, commission: 0,
+            colors: Array.isArray(hit.colors) ? hit.colors : (hit.color ? [hit.color] : []),
+            sizes: Array.isArray(hit.sizes) ? hit.sizes : [],
+            material: hit.material || '', warranty: hit.warranty || '',
             _storeName: (st && st.name) || ''
           };
         })

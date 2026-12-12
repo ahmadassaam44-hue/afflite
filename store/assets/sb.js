@@ -293,7 +293,7 @@
     if (!force && allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active' +
+      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
         '&limit=600&order=rank_num.asc.nullslast';
       return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; })
@@ -303,6 +303,10 @@
             var p = mapProduct(raw);
             p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
             p.short_code = raw.short_code || '';
+            p.colors = (Array.isArray(raw.colors) ? raw.colors : []).filter(Boolean);
+            p.sizes = (Array.isArray(raw.sizes) ? raw.sizes : []).filter(Boolean);
+            p.material = raw.material || '';
+            p.warranty = raw.warranty || '';
             p.active = raw.is_active !== false;
             return p;
           });
