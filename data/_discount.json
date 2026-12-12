@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-12T23:32:05Z",
+ "fn": [
+  {
+   "proname": "admin_set_discount",
+   "args": "p_uid text, p_price numeric, p_old_price numeric"
+  }
+ ],
+ "col": [
+  {
+   "column_name": "old_price",
+   "data_type": "numeric"
+  }
+ ],
+ "counts": [
+  {
+   "n": 159,
+   "with_old": 0
+  }
+ ]
+}
