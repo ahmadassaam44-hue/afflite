@@ -37,6 +37,7 @@ on:
       - 'supabase/migrations/20270112_cashback_orders_fix.sql'
       - 'supabase/migrations/20270113_cashback_fix2.sql'
       - 'supabase/migrations/20270114_admin_only_cashback_claim.sql'
+      - 'supabase/migrations/20270115_auth_search_path.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -123,6 +124,7 @@ jobs:
               q(open('supabase/migrations/20270112_cashback_orders_fix.sql', encoding='utf-8').read(), 'cashback_fix_20270112')
               q(open('supabase/migrations/20270113_cashback_fix2.sql', encoding='utf-8').read(), 'cashback_fix_20270113')
               q(open('supabase/migrations/20270114_admin_only_cashback_claim.sql', encoding='utf-8').read(), 'admin_only_20270114')
+              q(open('supabase/migrations/20270115_auth_search_path.sql', encoding='utf-8').read(), 'auth_path_20270115')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               # ضبط باسورد الأدمن من GoTrue نفسه (أضمن من التحديث المباشر)
               try:
