@@ -10,6 +10,7 @@ on:
       - 'supabase/migrations/20261211_live_additions.sql'
       - 'supabase/migrations/20261213_bot_faq_shortcodes.sql'
       - 'supabase/migrations/20261218_full_admin.sql'
+      - 'supabase/migrations/20261219_fixes.sql'
 
 permissions:
   contents: write
@@ -64,6 +65,7 @@ jobs:
               q(open('supabase/seed_services.sql', encoding='utf-8').read(), 'seed_services')
               q(open('supabase/migrations/20261213_bot_faq_shortcodes.sql', encoding='utf-8').read(), 'bot_faq_shortcodes')
               q(open('supabase/migrations/20261218_full_admin.sql', encoding='utf-8').read(), 'full_admin')
+              q(open('supabase/migrations/20261219_fixes.sql', encoding='utf-8').read(), 'fixes_20261219')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -77,6 +79,7 @@ jobs:
               out['payouts_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='payouts' order by ordinal_position;", 'payouts_cols')
               out['pay_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='marketers' and column_name like 'pay_%' order by column_name;", 'pay_cols')
               out['new_rpcs'] = q("select proname from pg_proc where pronamespace='public'::regnamespace and proname in ('my_wallet','request_payout','my_payouts','admin_payouts','admin_set_payout','admin_products','admin_update_product','admin_delete_category','admin_rename_category','my_save_payment','ai_vision','comm_sync') order by proname;", 'new_rpcs')
+              out['mk_updated'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='marketers' and column_name='updated_at';", 'mk_updated')
               out['trg_comm'] = q("select tgname from pg_trigger where tgname = 'trg_comm_sync';", 'trg_comm')
               out['policies'] = q("select tablename, policyname from pg_policies where schemaname='public' order by tablename;", 'policies')
               out['orders_columns'] = q("select column_name, data_type, is_nullable from information_schema.columns where table_schema='public' and table_name='orders' order by ordinal_position;", 'orders_columns')

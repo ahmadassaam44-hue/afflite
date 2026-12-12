@@ -210,7 +210,7 @@
     var limit = o.limit || 24, offset = o.offset || 0;
     return ping().then(function (mode) {
       if (mode === 'demo') return { rows: [], total: 0, demo: true };
-      var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num',
+      var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,stock_num,images,description,category,rank_num,is_active',
         'order=rank_num.asc.nullslast,updated_at.desc'];
       if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
       return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
@@ -219,7 +219,13 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         var total = totalFrom(r);
         return r.json().then(function (rows) {
-          return { rows: rows.map(mapProduct), total: total, demo: false };
+          rows = rows.filter(function (r) { return r.is_active !== false; });
+          return { rows: rows.map(function (raw) {
+            var p = mapProduct(raw);
+            p.cashback = (raw.cashback_num == null ? (Number(raw.commission_num) || 0) : Number(raw.cashback_num) || 0);
+            p.active = true;
+            return p;
+          }), total: total, demo: false };
         });
       });
     });
@@ -271,6 +277,8 @@
           p.material = raw.material || '';
           p.warranty = raw.warranty || '';
           p.bundle_uids = raw.bundle_uids || [];
+          p.cashback = (raw.cashback_num == null ? (Number(raw.commission_num) || 0) : Number(raw.cashback_num) || 0);
+          p.active = raw.is_active !== false;
           return p;
         });
     });
