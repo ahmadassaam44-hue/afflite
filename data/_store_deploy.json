@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T13:53:34Z",
+ "at": "2026-12-12T14:26:47Z",
  "uploaded": 86,
  "failed": [],
  "removed_stale": [],
@@ -37,8 +37,8 @@
    "remote": 4372
   },
   "marketer.html": {
-   "local": 44356,
-   "remote": 44356
+   "local": 46321,
+   "remote": 46321
   },
   ".htaccess": {
    "local": 1556,
@@ -53,8 +53,8 @@
    "remote": 28619
   },
   "assets/sb.js": {
-   "local": 51915,
-   "remote": 51915
+   "local": 52121,
+   "remote": 52121
   },
   "assets/theme.css": {
    "local": 33439,
