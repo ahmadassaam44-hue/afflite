@@ -239,3 +239,34 @@ footer.site-foot, .shop-foot{
   header.site .logo-name{color:#f1f5f9 !important}
   header.site .logo-sub{color:#94a3b8 !important}
 }
+
+/* ============================================================================
+   تصليح: نص أبيض على خلفية بيضا في أزرار ghost
+   الأزرار دي اتولدت بتصميم الهيدر الغامق القديم (نص أبيض + خلفية شفافة)،
+   فلما بتيجي جوه بانل/شيت/جدول أبيض كان النص بيختفي تمامًا.
+   الافتراضي بقى: نص غامق على خلفية فاتحة. والأبيض بيتفعّل بس على الخلفيات الغامقة.
+   ========================================================================== */
+.btn-ghost2, .btn-ghost{
+  color:#0f172a !important;
+  background:#fff !important;
+  border:1px solid #dbe3ec !important;
+  box-shadow:none !important;
+}
+.btn-ghost2:hover, .btn-ghost:hover{
+  color:#0f172a !important; background:#eef2f7 !important; border-color:#c8d3e0 !important;
+}
+.btn-ghost2:disabled, .btn-ghost:disabled{
+  color:#94a3b8 !important; background:#f4f6f9 !important; border-color:#e2e8f0 !important;
+}
+/* الخلفيات الغامقة: يفضل أبيض زي الأصل */
+header.site .btn-ghost2, .topbar .btn-ghost2, .topbar .btn-ghost,
+footer .btn-ghost2, footer .btn-ghost, .site-foot .btn-ghost2,
+.hero-cta .btn-ghost2, .slide-in .btn-ghost2, .shop-hero .btn-ghost2,
+.lp-hero .btn-ghost2, .lp-cta .btn-ghost2, .bot-head .btn-ghost2,
+.bundle-foot .btn-ghost2, .pd-hero .btn-ghost2{
+  color:#fff !important;
+  background:rgba(255,255,255,.14) !important;
+  border-color:rgba(255,255,255,.55) !important;
+}
+.hero-cta .btn-ghost2{color:var(--brand,#5b4bff) !important; background:#fff !important; border-color:#ded9ff !important}
+.hero-cta .btn-ghost2:hover{background:var(--brand-soft,#f1eeff) !important}
