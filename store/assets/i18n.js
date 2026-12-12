@@ -55,7 +55,7 @@
     'prod.out': ['نفدت الكمية', 'Out of stock'],
     'bot.title': ['مساعد لانج', 'Lang assistant'],
     'bot.sub': ['اسأل عن منتج، شحن، أو أوردر', 'Ask about a product, shipping or an order'],
-    'bot.ph': ['اكتب سؤالك أو ارفع صورة…', 'Type your question or upload a photo…'],
+    'bot.ph': ['اكتب سؤالك…', 'Type your question…'],
     'bot.send': ['إرسال', 'Send'],
     'bot.fab': ['مساعد المتجر', 'Store assistant'],
     'lang.switch': ['English', 'العربية'],
@@ -626,6 +626,20 @@
       pending = setTimeout(function () { autoPass(document.body); }, 120);
     }).observe(document.body, { childList: true, subtree: true });
   }
+
+  /* أسماء الألوان عربي ↔ إنجليزي (بتُستخدم في شيبس الكارت) */
+  var COLORS_EN = {
+    'اسود':'Black','أسود':'Black','ابيض':'White','أبيض':'White','احمر':'Red','أحمر':'Red',
+    'ازرق':'Blue','أزرق':'Blue','اخضر':'Green','أخضر':'Green','اصفر':'Yellow','أصفر':'Yellow',
+    'رمادي':'Gray','بني':'Brown','بيج':'Beige','وردي':'Pink','بنفسجي':'Purple','تركواز':'Teal',
+    'ذهبي':'Gold','فضي':'Silver','كحلي':'Navy','برتقالي':'Orange','سماوي':'Sky blue',
+    'موف':'Mauve','نبيتي':'Burgundy','زيتي':'Olive','لبني':'Light blue','كريمي':'Cream'
+  };
+  function color(v) {
+    var k = String(v == null ? '' : v).trim();
+    if (lang !== 'en') return k;
+    return COLORS_EN[k] || k;
+  }
   function readLang() {
     try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; }
   }
@@ -696,7 +710,7 @@
     }
     apply();
   }
-  window.I18N = { t: t, apply: apply, set: set, toggle: toggle, lang: function () { return lang; }, btn: btn, mount: mount, auto: autoPass, watch: watch };
+  window.I18N = { t: t, apply: apply, set: set, toggle: toggle, lang: function () { return lang; }, btn: btn, mount: mount, auto: autoPass, watch: watch, color: color };
   function boot() { mount(); watch(); setTimeout(function () { autoPass(document.body); }, 400); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

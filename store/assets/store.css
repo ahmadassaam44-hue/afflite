@@ -497,14 +497,6 @@ details > summary{padding:.35rem 0; line-height:1.7; cursor:pointer}
 .of-sum .of-sum-row, .sum-row{row-gap:.15rem}
 footer .site-foot p, .site-foot li{line-height:1.95}
 
-/* زر صورة المنتج جوه المساعد (20270122) */
-.bot-cam{
-  border:1px solid #e6e9f5; background:#f7f8fc; color:#3b4360;
-  border-radius:12px; width:42px; min-width:42px; font-size:1.05rem; cursor:pointer;
-}
-.bot-cam:hover{background:#eef0fb}
-.bot-cam:active{transform:scale(.96)}
-
 /* ===== هيدر/فوتر على شكل متجر المسوّق (مشترك بين shop.html و product.html) ===== */
 .shop-top{display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; justify-content:space-between; padding:.7rem .2rem; margin-bottom:.2rem}
 .shop-top.sticky{position:sticky; top:0; z-index:45; background:rgba(246,247,252,.92); backdrop-filter:blur(10px); border-bottom:1px solid #eceffa}

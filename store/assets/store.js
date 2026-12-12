@@ -738,7 +738,8 @@
     var cls = withDot ? 'card-chip dot' : 'card-chip';
     return head.map(function (x) {
       var hex = withDot ? colorHex(x) : '';
-      return '<span class="' + cls + '"' + (hex ? ' style="--c:' + hex + '"' : '') + '>' + esc(x) + '</span>';
+      var label = withDot && window.I18N && window.I18N.color ? window.I18N.color(x) : x;
+      return '<span class="' + cls + '"' + (hex ? ' style="--c:' + hex + '"' : '') + '>' + esc(label) + '</span>';
     }).join('') + (rest > 0 ? '<span class="card-chip more">+' + rest + '</span>' : '');
   }
   function cardSpecs(p) {
@@ -1804,25 +1805,6 @@
     };
   }
 
-  /* ---------------- صور المساعد (كانت بحث بالصور في الهيدر — بقت جوه البوت) ---------------- */
-  function shrinkImage(file, maxSide, cb) {
-    var url = URL.createObjectURL(file);
-    var im = new Image();
-    im.onload = function () {
-      var w = im.width, h = im.height, k = Math.min(1, maxSide / Math.max(w, h));
-      var c = document.createElement('canvas');
-      c.width = Math.round(w * k); c.height = Math.round(h * k);
-      var ctx = c.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(im, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      cb(c.toDataURL('image/jpeg', 0.72));
-    };
-    im.onerror = function () { URL.revokeObjectURL(url); cb(''); };
-    im.src = url;
-  }
-
   /* ---------------- شات بوت العميل (المساعدة السريعة) ---------------- */
   var BOT = { open: false, busy: false, hist: [] };
 
@@ -1876,11 +1858,9 @@
           '<button type="button" data-botq="عايز أرشحلي منتج">رشّحلي منتج</button>' +
         '</div>' +
         '<form class="bot-form" id="botForm" autocomplete="off">' +
-          '<button type="button" class="bot-cam" id="botCam" title="ابعت صورة المنتج" aria-label="ابعت صورة">📷</button>' +
-          '<input id="botInput" type="text" placeholder="اكتب سؤالك أو ارفع صورة…" aria-label="سؤالك" />' +
+          '<input id="botInput" type="text" placeholder="' + T('bot.ph','اكتب سؤالك…') + '" aria-label="سؤالك" />' +
           '<button type="submit" class="bot-send" aria-label="إرسال">إرسال</button>' +
         '</form>' +
-        '<input type="file" id="botFile" accept="image/*" hidden />' +
       '</section>' +
       '<button type="button" class="bot-fab" id="botFab" aria-label="مساعد المتجر">' +
         '<span class="bot-fab-ic">💬</span><span class="bot-fab-tx">مساعد المتجر</span>' +
@@ -1893,12 +1873,6 @@
     var panel = $('#shopBot');
     $('#botFab').onclick = function () { BOT.open = !BOT.open; panel.hidden = !BOT.open; if (BOT.open) { $('#botInput').focus(); botHello(); } };
     $('#botX').onclick = function () { BOT.open = false; panel.hidden = true; };
-    $('#botCam').onclick = function () { $('#botFile').click(); };
-    $('#botFile').onchange = function () {
-      var f = this.files && this.files[0];
-      this.value = '';
-      if (f) botImage(f);
-    };
     $('#botClear').onclick = function () {
       if (!confirm('تمسح المحادثة المحفوظة بتاعتك؟')) return;
       BOT.hist = [];
@@ -1931,47 +1905,6 @@
     if (BOT.hist.length) return;
     botPush('bot', 'أهلاً بيك في لانج-lang 👋\nاسألني عن أي منتج أو عن الشحن والدفع، وأنا أجاوبك على طول.');
   }
-  /* المستخدم بيبعت صورة → المساعد يتعرف على المنتج ويقترح اللي عندنا */
-  function botImage(file) {
-    if (BOT.busy) return;
-    botPush('me', '📷 صورة: ' + (file.name || 'صورة'));
-    BOT.busy = true;
-    var box = $('#botMsgs');
-    var dice = document.createElement('div');
-    dice.className = 'bot-msg bot typing';
-    dice.innerHTML = '<span class="bot-tx">ببص على الصورة…</span>';
-    if (box) { box.appendChild(dice); box.scrollTop = box.scrollHeight; }
-    var finish = function (txt) {
-      BOT.busy = false;
-      if (dice && dice.parentNode) dice.parentNode.removeChild(dice);
-      botPush('bot', txt);
-    };
-    shrinkImage(file, 512, function (dataUrl) {
-      if (!dataUrl) return finish('الصورة مش مقروءة — جرّب صورة تانية أوضح.');
-      if (!window.SB || !window.SB.aiVision) return finish('التعرف على الصور مش متاح دلوقتي — جرّب تكتب اسم المنتج.');
-      window.SB.aiVision(dataUrl).then(function (words) {
-        words = String(words || '').replace(/[\r\n]+/g, ' ').trim();
-        var keys = words.replace(/[^\u0600-\u06FFA-Za-z0-9\s]/g, ' ').split(/\s+/)
-          .filter(function (w) { return w.length > 2 && w !== 'المنتج' && w !== 'منتج' && w !== 'صورة'; }).slice(0, 8);
-        if (!keys.length) return finish('مقدرتش أحدد المنتج في الصورة — جرّب صورة أوضح أو اكتب اسمه.');
-        var all = window.__all || [];
-        var hits = all.filter(function (p) {
-          var nm = String(p.name || '');
-          return keys.some(function (k) { return nm.indexOf(k) >= 0; });
-        }).slice(0, 5);
-        if (!hits.length) {
-          return finish('شكله "' + keys.slice(0, 3).join(' ') + '" — مش لاقيه بنفس الاسم عندنا.\n' +
-            'دوس هنا تشوف الأقرب: products.html?q=' + encodeURIComponent(keys.slice(0, 2).join(' ')));
-        }
-        finish('لقيت ' + hits.length + ' منتج قريب من الصورة:\n' + hits.map(function (p) {
-          return '• ' + p.name + ' — ' + (Number(p.price) || 0) + ' ج';
-        }).join('\n') + '\nتشوفهم كلهم: products.html?q=' + encodeURIComponent(keys[0]));
-      }).catch(function (x) {
-        finish('مقدرتش أقرا الصورة (' + ((x && x.message) || 'حاول تاني') + ').\nاكتب اسم المنتج وأنا ألاقيه لك.');
-      });
-    });
-  }
-
   function botAsk(q) {
     if (!q || BOT.busy) return;
     botPush('me', q);
