@@ -58,7 +58,41 @@
     'bot.ph': ['اكتب سؤالك أو ارفع صورة…', 'Type your question or upload a photo…'],
     'bot.send': ['إرسال', 'Send'],
     'bot.fab': ['مساعد المتجر', 'Store assistant'],
-    'lang.switch': ['English', 'العربية']
+    'lang.switch': ['English', 'العربية'],
+    'site.brand': ['لانج-lang', 'Lang-lang'],
+    'pd.media': ['فيديو وتفاصيل المنتج', 'Video & product details'],
+    'pd.drive': ['تفاصيل المنتج وفيديوهاته على درايف', 'Product details & videos on Drive'],
+    'pd.reviews': ['تقييمات العملاء', 'Customer reviews'],
+    'pd.loading': ['بنحمّل…', 'Loading…'],
+    'pd.noreviews': ['لسه مفيش تقييمات — كن أول واحد يقيّم المنتج.', 'No reviews yet — be the first to review.'],
+    'pd.stock': ['المخزون', 'Stock'],
+    'pd.pcs': ['قطعة', 'units'],
+    'pd.pay': ['الدفع', 'Payment'],
+    'pd.cod': ['عند الاستلام', 'On delivery'],
+    'pd.ship': ['التوصيل', 'Delivery'],
+    'pd.allgov': ['لكل محافظات مصر', 'To all Egyptian governorates'],
+    'pd.updated': ['آخر تحديث', 'Last updated'],
+    'pd.material': ['الخامة', 'Material'],
+    'pd.warranty': ['الضمان', 'Warranty'],
+    'pd.orderNow': ['اطلب دلوقتي', 'Order now'],
+    'pd.zero': ['المنتج خلص من المخزن', 'Out of stock'],
+    'pd.sizes': ['المقاسات', 'Sizes'],
+    'pd.colors': ['الألوان', 'Colors'],
+    'pd.details': ['تفاصيل المنتج', 'Product details'],
+    'pd.notes': ['ملاحظات', 'Notes'],
+    'pd.disc': ['خصم', 'Discount'],
+    'pd.discOn': ['على القطعة التانية وكل اللي بعدها', 'on the second unit and beyond'],
+    'pd.cashback': ['كاش باك', 'Cashback'],
+    'pd.perUnit': ['على القطعة', 'per unit'],
+    'pd.qty': ['الكمية', 'Qty'],
+    'pd.inWish': ['في المفضلة', 'In wishlist'],
+    'pd.specs': ['المواصفات', 'Specifications'],
+    'pd.bundle': ['اطلبهم مع بعض (بندل)', 'Buy them together (bundle)'],
+    'pd.loadbundle': ['بنحمّل البندل…', 'Loading bundle…'],
+    'pd.loadrel': ['بنحمّل منتجات مشابهة…', 'Loading similar products…'],
+    'pd.norel': ['مفيش منتجات مشابهة حاليًا.', 'No similar products right now.'],
+    'foot.tagline': ['منتجات مختارة · دفع عند الاستلام · شحن لكل المحافظات', 'Selected products · Cash on delivery · Shipping everywhere'],
+    'foot.pay': ['الدفع عند الاستلام', 'Cash on delivery']
   };
 
   /* --- ترجمة تلقائية للنصوص الثابتة في كل الصفحات (عربي → إنجليزي) --- */
@@ -617,6 +651,11 @@
       if (!v) return;
       if (!el.getAttribute('data-ar-ph')) el.setAttribute('data-ar-ph', el.getAttribute('placeholder') || '');
       el.setAttribute('placeholder', v[lang === 'en' ? 1 : 0]);
+    });
+    Array.prototype.forEach.call(r.querySelectorAll('[data-i18n-aria]'), function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      var v = D[k];
+      if (v) { el.setAttribute('aria-label', v[lang === 'en' ? 1 : 0]); el.setAttribute('title', v[lang === 'en' ? 1 : 0]); }
     });
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');

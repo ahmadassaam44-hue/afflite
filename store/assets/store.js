@@ -113,9 +113,9 @@
   }
 
   function paintShopBadges() {
-    var c = $('#cartBadge'), w = $('#wishBadge');
-    if (c) { var n = cartCount(); c.textContent = n ? n.toLocaleString('ar-EG') : ''; c.classList.toggle('on', n > 0); }
-    if (w) { var m = wishRead().length; w.textContent = m ? m.toLocaleString('ar-EG') : ''; w.classList.toggle('on', m > 0); }
+    var c = $('#cartBadge') || $('#shopCartN'), w = $('#wishBadge') || $('#shopWishN');
+    if (c) { var n = cartCount(); c.textContent = n ? n.toLocaleString('ar-EG') : '0'; c.classList.toggle('on', n > 0); }
+    if (w) { var m = wishRead().length; w.textContent = m ? m.toLocaleString('ar-EG') : '0'; w.classList.toggle('on', m > 0); }
   }
 
   function shopBarHtml() {
@@ -255,7 +255,7 @@
     var heroJoin = document.querySelector('.hero-cta a[href="register.html"]');
     if (heroJoin) heroJoin.hidden = !!u0;
     var acts = $('#navActions');
-    if (!acts) return;
+    if (!acts) { paintShopBadges(); return; }
     var u = window.SB.user();
     acts.innerHTML = shopBarHtml() + (u
       ? '<a class="ic-btn" href="marketer.html" aria-label="حسابي" title="' +
@@ -575,7 +575,7 @@
   function renderReviews(p) {
     var box = $('#pdReviews');
     if (!box) return;
-    box.innerHTML = '<div class="rev-head"><h3>تقييمات العملاء</h3><span class="hint">بنحمّل…</span></div>';
+    box.innerHTML = '<div class="rev-head"><h3>' + T('pd.reviews','تقييمات العملاء') + '</h3><span class="hint">' + T('pd.loading','بنحمّل…') + '</span></div>';
     window.SB.productReviews(p.key).then(function (rows) {
       var count = rows.length;
       var avg = count ? rows.reduce(function (a, r) { return a + (Number(r.rating) || 0); }, 0) / count : 0;
@@ -596,7 +596,7 @@
       }).join('');
 
       box.innerHTML =
-        '<div class="rev-head"><h3>تقييمات العملاء</h3></div>' +
+        '<div class="rev-head"><h3>' + T('pd.reviews','تقييمات العملاء') + '</h3></div>' +
         '<div class="rev-summary">' +
           '<div class="rev-avg"><b>' + (count ? avg.toFixed(1) : '—') + '</b>' +
             '<span class="rev-stars">' + starsHtml(avg) + '</span>' +
@@ -604,7 +604,7 @@
           '<div class="rev-dist">' + dist + '</div>' +
         '</div>' +
         (count ? '<div class="rev-list">' + list + '</div>'
-               : '<div class="empty">لسه مفيش تقييمات — كن أول واحد يقيّم المنتج.</div>') +
+               : '<div class="empty">' + T('pd.noreviews','لسه مفيش تقييمات — كن أول واحد يقيّم المنتج.') + '</div>') +
         '<form class="rev-form" id="revForm">' +
           '<h4>اكتب تقييمك</h4>' +
           '<div class="rev-form-row">' +
@@ -655,9 +655,9 @@
       if (y) return 'https://www.youtube.com/embed/' + y[1];
       return u;
     };
-    box.innerHTML = '<div class="pd-media"><h3>فيديو وتفاصيل المنتج</h3>' +
+    box.innerHTML = '<div class="pd-media"><h3>' + T('pd.media','فيديو وتفاصيل المنتج') + '</h3>' +
       (video ? '<div class="pd-video"><iframe src="' + esc(embed(video)) + '" title="فيديو المنتج" loading="lazy" allowfullscreen></iframe></div>' : '') +
-      (drive ? '<a class="btn btn-soft" target="_blank" rel="noopener" href="' + esc(drive) + '">📁 تفاصيل المنتج وفيديوهاته على درايف ›</a>' : '') +
+      (drive ? '<a class="btn btn-soft" target="_blank" rel="noopener" href="' + esc(drive) + '">📁 ' + T('pd.drive','تفاصيل المنتج وفيديوهاته على درايف') + ' ›</a>' : '') +
       '</div>';
   }
 
@@ -737,7 +737,7 @@
     var uid = decId(qs('p') || '') || qs('id') || qs('uid');
     if (!box) return;
     if (!uid) { box.innerHTML = '<div class="empty">اختار منتج من <a href="products.html">المنتجات</a>.</div>'; return; }
-    box.innerHTML = '<div class="empty">بنحمّل المنتج…</div>';
+    box.innerHTML = '<div class="empty">' + T('pd.loading','بنحمّل المنتج…') + '</div>';
 
     var pinned = Number(qs('price')) || 0;
     /* متجر المسوّق: نفس صفحة المنتج بالظبط، بس المنتج بيتجاب من متجر المسوّق */
@@ -767,8 +767,12 @@
       var siteLabel = p._storeName || 'لانج-lang';
       document.title = p.name + ' | ' + siteLabel;
       if (p._storeName && qs('ref')) {
-        var ln = document.querySelector('.logo-name');
-        if (ln) ln.textContent = p._storeName;
+        var sn = document.getElementById('shopName');
+        if (sn) sn.textContent = p._storeName;
+        var br = document.getElementById('prdBrand');
+        if (br) br.setAttribute('href', 'shop.html?ref=' + encodeURIComponent(qs('ref')));
+        var sf = document.getElementById('shopFoot');
+        if (sf) { sf.setAttribute('data-store', p._storeName); if (window.ShopFoot) window.ShopFoot.paint(); }
       }
       (function () {
         function setMeta(attr, key, val) {
@@ -817,21 +821,21 @@
         ['المتجر', 'لانج'],
         ['كود المنتج', p.ext_id || p.key || '—'],
         ['القسم', catOf(p).label],
-        ['المخزون', stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية'],
-        ['الدفع', 'عند الاستلام'],
-        ['التوصيل', 'لكل محافظات مصر'],
-        ['آخر تحديث', (p.updated_at || '').slice(0, 10) || '—']
+        [T('pd.stock','المخزون'), stock > 0 ? stock.toLocaleString('ar-EG') + ' ' + T('pd.pcs','قطعة') : T('prod.out','نفدت الكمية')],
+        [T('pd.pay','الدفع'), T('pd.cod','عند الاستلام')],
+        [T('pd.ship','التوصيل'), T('pd.allgov','لكل محافظات مصر')],
+        [T('pd.updated','آخر تحديث'), (p.updated_at || '').slice(0, 10) || '—']
       ];
-      if (p.material) specs.push(['الخامة', p.material]);
-      if (p.warranty) specs.push(['الضمان', p.warranty]);
+      if (p.material) specs.push([T('pd.material','الخامة'), p.material]);
+      if (p.warranty) specs.push([T('pd.warranty','الضمان'), p.warranty]);
       var specsHtml = specs.map(function (r) {
         return '<li><b>' + esc(r[0]) + '</b><span>' + esc(String(r[1])) + '</span></li>';
       }).join('');
 
       box.innerHTML =
         '<div class="page-head" style="margin-top:.2rem"><div class="crumb">' +
-          '<a href="index.html">الرئيسية</a><i>‹</i>' +
-          '<a href="products.html">المنتجات</a><i>‹</i>' +
+          '<a href="index.html">' + T('nav.home','الرئيسية') + '</a><i>‹</i>' +
+          '<a href="products.html">' + T('nav.products','المنتجات') + '</a><i>‹</i>' +
           '<a href="category.html?c=' + encodeURIComponent(catOf(p).key) + '">' + esc(catOf(p).label) + '</a>' +
           '<i>‹</i><b>' + esc(p.name) + '</b></div></div>' +
         '<div class="prod-layout">' +
@@ -842,42 +846,42 @@
             '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
             '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
             '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
-              (stock > 0 ? 'اطلب دلوقتي' : 'المنتج خلص من المخزن') + '</span></div>' +
+              (stock > 0 ? T('pd.orderNow','اطلب دلوقتي') : T('pd.zero','المنتج خلص من المخزن')) + '</span></div>' +
             (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
-            ((p.sizes && p.sizes.length) ? '<div class="pd-opts"><b>المقاسات:</b>' + p.sizes.map(function (x) {
+            ((p.sizes && p.sizes.length) ? '<div class="pd-opts"><b>' + T('pd.sizes','المقاسات') + ':</b>' + p.sizes.map(function (x) {
               return '<span class="pd-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-            ((p.colors && p.colors.length) ? '<div class="pd-opts"><b>الألوان:</b>' + p.colors.map(function (x) {
+            ((p.colors && p.colors.length) ? '<div class="pd-opts"><b>' + T('pd.colors','الألوان') + ':</b>' + p.colors.map(function (x) {
               return '<span class="pd-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-            (p.details ? '<div class="pd-note"><b>تفاصيل المنتج</b><p>' + esc(p.details) + '</p></div>' : '') +
-            (p.notes ? '<div class="pd-note"><b>ملاحظات</b><p>' + esc(p.notes) + '</p></div>' : '') +
+            (p.details ? '<div class="pd-note"><b>' + T('pd.details','تفاصيل المنتج') + '</b><p>' + esc(p.details) + '</p></div>' : '') +
+            (p.notes ? '<div class="pd-note"><b>' + T('pd.notes','ملاحظات') + '</b><p>' + esc(p.notes) + '</p></div>' : '') +
             '<div class="buy-box">' +
               '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
-              '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها</div>' +
-              (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 كاش باك <b>' + window.SB.money(p.cashback) + '</b> على القطعة</div>' : '') +
+              '<div class="pd-disc">🔥 ' + T('pd.disc','خصم') + ' <b>7%</b> ' + T('pd.discOn','على القطعة التانية وكل اللي بعدها') + '</div>' +
+              (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(p.cashback) + '</b> ' + T('pd.perUnit','على القطعة') + '</div>' : '') +
               '<div class="pd-comm" id="pdComm" hidden></div>' +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
-              '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
+              '<div class="pd-qty">' + T('pd.qty','الكمية') + ': <span class="qty-stepper">' +
                 '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
                 '<span id="pdQtyVal">1</span>' +
                 '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
               '<div class="pd-actions">' +
-                '<button type="button" class="btn-add" id="pdOrder"' + (stock > 0 ? '' : ' disabled') + '>' + (stock > 0 ? 'اطلب الآن' : 'نفدت الكمية') + '</button>' +
-                '<button type="button" class="btn btn-soft" id="pdCart">🛒 أضف للسلة</button>' +
-                '<button type="button" class="btn btn-ghost2" id="pdWish">' + (wishHas(p.key) ? '❤️ في المفضلة' : '🤍 المفضلة') + '</button>' +
+                '<button type="button" class="btn-add" id="pdOrder"' + (stock > 0 ? '' : ' disabled') + '>' + (stock > 0 ? T('btn.orderNow','اطلب الآن') : T('prod.out','نفدت الكمية')) + '</button>' +
+                '<button type="button" class="btn btn-soft" id="pdCart">🛒 ' + T('btn.addCart','أضف للسلة') + '</button>' +
+                '<button type="button" class="btn btn-ghost2" id="pdWish">' + (wishHas(p.key) ? '❤️ ' + T('pd.inWish','في المفضلة') : '🤍 ' + T('btn.wish','المفضلة')) + '</button>' +
               '</div>' +
               '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '" style="margin-top:.5rem">' +
-                (stock > 0 ? 'المتاح: ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+                (stock > 0 ? T('prod.stock','المتاح') + ': ' + stock.toLocaleString('ar-EG') + ' ' + T('pd.pcs','قطعة') : T('prod.out','نفدت الكمية')) + '</div>' +
             '</div>' +
-            '<h3 style="margin:1rem 0 .4rem; font-weight:900">المواصفات</h3>' +
+            '<h3 style="margin:1rem 0 .4rem; font-weight:900">' + T('pd.specs','المواصفات') + '</h3>' +
             '<ul class="spec-list">' + specsHtml + '</ul>' +
             '<div id="pdMedia"></div>' +
             '<div id="pdReviews"></div>' +
           '</div>' +
         '</div>' +
-        '<div class="sec-title"><h2>اطلبهم مع بعض (بندل)</h2></div>' +
-        '<div class="bundle-box" id="pdBundle"><div class="empty">بنحمّل البندل…</div></div>' +
-        '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html">كل المنتجات ‹</a></div>' +
-        '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
+        '<div class="sec-title"><h2>' + T('pd.bundle','اطلبهم مع بعض (بندل)') + '</h2></div>' +
+        '<div class="bundle-box" id="pdBundle"><div class="empty">' + T('pd.loadbundle','بنحمّل البندل…') + '</div></div>' +
+        '<div class="sec-title"><h2>' + T('sec.related','منتجات مشابهة') + '</h2><a href="products.html">' + T('btn.seeAll','كل المنتجات') + ' ‹</a></div>' +
+        '<div class="grid" id="relGrid"><div class="empty">' + T('pd.loadrel','بنحمّل منتجات مشابهة…') + '</div></div>';
 
       /* العمولة بتظهر للمسوّق بس — الزائر غير المسجّل مش بيشوفها */
       if (window.SB.isMarketer) {
@@ -940,7 +944,7 @@
         if (!g) return;
         var rows = (r.rows || []).filter(function (x) { return x.key !== p.key; }).slice(0, 8);
         g.innerHTML = rows.length ? rows.map(productCard).join('')
-          : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مشابهة حاليًا.</div>';
+          : '<div class="empty" style="grid-column:1/-1">' + T('pd.norel','مفيش منتجات مشابهة حاليًا.') + '</div>';
       });
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتج: ' + esc(e.message) + '</div>';
