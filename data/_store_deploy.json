@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T14:26:47Z",
+ "at": "2026-12-12T14:33:43Z",
  "uploaded": 86,
  "failed": [],
  "removed_stale": [],
@@ -45,24 +45,24 @@
    "remote": 1556
   },
   "assets/store.js": {
-   "local": 99652,
-   "remote": 99652
+   "local": 100324,
+   "remote": 100324
   },
   "assets/store.css": {
    "local": 28619,
    "remote": 28619
   },
   "assets/sb.js": {
-   "local": 52121,
-   "remote": 52121
+   "local": 53481,
+   "remote": 53481
   },
   "assets/theme.css": {
    "local": 33439,
    "remote": 33439
   },
   "assets/style.css": {
-   "local": 39886,
-   "remote": 39886
+   "local": 40580,
+   "remote": 40580
   },
   "manifest.webmanifest": {
    "local": 1346,
