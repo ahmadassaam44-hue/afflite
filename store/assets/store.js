@@ -1771,25 +1771,58 @@
       botPush('bot', txt);
     };
 
-    /* 1) أسئلة وأجوبة الأدمن — أسرع وأدق */
-    var local = botLocalAnswer(q);
-    if (local) { setTimeout(function () { done(local); }, 250); return; }
-
-    /* 2) المنتجات */
-    var hit = botProduct(q);
-    if (hit) { setTimeout(function () { done(hit); }, 250); return; }
-
-    /* 3) المساعد الذكي */
-    if (!window.SB || !window.SB.aiAsk) { done(botDeep(q)); return; }
-    var prompt = 'إنت مساعد متجر «لانج-lang» للعملاء في مصر. جوابك بالعربي المصري، قصير (سطرين بالكتير)، ' +
-      'ودود ومحترم، ومتذكرش إنك ذكاء اصطناعي ولا موديل. ماتخترعش أسعار أو مواعيد مش متأكد منها، ولو محتاج تفاصيل ' +
-      'قول للعميل يفتح صفحة الدعم أو يكتب رقم الأوردر.\nسؤال العميل: ' + q;
-    window.SB.aiAsk(prompt, 400).then(function (txt) {
-      txt = String(txt || '').replace(/^⚠️\s*/, '').trim();
-      done((txt && txt.length > 1) ? txt : botDeep(q));
-    }).catch(function () {
+    /* لو الذكاء الاصطناعي مش متاح لأي سبب: نرجع للردود الجاهزة */
+    var localFirst = function () {
+      var local = botLocalAnswer(q);
+      if (local) { done(local); return; }
+      var hit = botProduct(q);
+      if (hit) { done(hit); return; }
       done(botDeep(q));
+    };
+
+    if (!window.SB || !window.SB.aiAsk) { setTimeout(localFirst, 200); return; }
+
+    /* المساعد الذكي هو الأساس — الردود الجاهزة fallback بس */
+    var prompt = botPrompt(q);
+    var slow = setTimeout(function () {
+      var t = dice && dice.querySelector('.bot-tx');
+      if (t) t.textContent = 'بفكر…';
+    }, 3500);
+
+    window.SB.aiAsk(prompt, 500, function () {}).then(function (txt) {
+      clearTimeout(slow);
+      txt = String(txt || '').trim();
+      var bad = !txt || txt.length < 2 || /^[⚠️⌛]/.test(txt) ||
+        /مفيش رد|مش متاح|المفتاح|مفيش مفتاح|مقدرناش|مش قادر|جرّب تاني/.test(txt.slice(0, 60));
+      if (bad) { localFirst(); return; }
+      done(txt.replace(/^[⚠️⌛]\s*/, ''));
+    }).catch(function () {
+      clearTimeout(slow);
+      localFirst();
     });
+  }
+
+  /* سياق المتجر للذكاء الاصطناعي: منتجات + أسعار + أسئلة الأدمن + آخر الرسائل */
+  function botPrompt(q) {
+    var all = (window.__all || []).slice(0, 24).map(function (p) {
+      return '- ' + p.name + ' — ' + (window.SB && SB.money ? SB.money(p.price) : (p.price + ' ج')) +
+        (p.category ? (' (' + p.category + ')') : '') + (Number(p.stock) > 0 ? '' : ' — خلص');
+    }).join('\n');
+    var faq = (window.__faq || []).slice(0, 12).map(function (f) {
+      return 'س: ' + f.q + '\nج: ' + f.a;
+    }).join('\n');
+    var hist = BOT.hist.slice(-6).map(function (m) {
+      return (m.who === 'me' ? 'العميل: ' : 'المساعد: ') + String(m.text).slice(0, 220);
+    }).join('\n');
+    return 'إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\n' +
+      'قواعد: ارد بالعربي المصري، ودود، قصير (سطرين لـ 3 بالكتير)، من غير مقدمات. ' +
+      'متقولش إنك ذكاء اصطناعي ولا موديل ولا تذكر الشركة المزوّدة. ' +
+      'ماتخترعش أسعار أو مواعيد؛ لو الرقم مش موجود في المعلومات قول للعميل يفتح صفحة المنتج أو الدعم. ' +
+      'الشحن لكل محافظات مصر 1–3 أيام عمل، الدفع عند الاستلام، الاستبدال خلال 14 يوم.\n' +
+      (all ? ('\nمنتجات موجودة عندنا (اسم — سعر):\n' + all + '\n') : '') +
+      (faq ? ('\nأسئلة وأجوبة رسمية:\n' + faq + '\n') : '') +
+      (hist ? ('\nآخر الرسائل:\n' + hist + '\n') : '') +
+      '\nسؤال العميل الجديد: ' + q;
   }
 
   function botLocalAnswer(q) {
@@ -1811,7 +1844,7 @@
     for (var i = 0; i < rules.length; i++) {
       for (var j = 0; j < rules[i].k.length; j++) if (t.indexOf(rules[i].k[j]) >= 0) return rules[i].a;
     }
-    return botDeep(q);
+    return '';   /* مفيش قاعدة مطابقة → نسيب الذكاء الاصطناعي يرد */
   }
 
   /* مساعد لانج للعملاء — شغال دايمًا محليًا (من غير مفتاح ولا نت) */
@@ -1979,6 +2012,12 @@
     initPWA();
     if (window.SB && window.SB.allProducts) {
       window.SB.allProducts().then(function (rows) { window.__all = rows || []; }).catch(function () {});
+    }
+    /* أسئلة وأجوبة الأدمن — بتتغذّى للمساعد عشان يرد من كلام المتجر الرسمي */
+    if (window.SB && window.SB.allFaq) {
+      window.SB.allFaq().then(function (rows) {
+        window.__faq = (rows || []).filter(function (f) { return f && f.active !== false && f.q; });
+      }).catch(function () {});
     }
     var page = document.body.getAttribute('data-page');
     var run = function () { bootPage(page); };

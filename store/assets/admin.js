@@ -109,6 +109,7 @@
       if (t === 'requests') loadRequests();
       if (t === 'customers') loadCustomers((($('#admCustSearch') || {}).value || ''));
       if (t === 'accounts') loadAccounts();
+      if (t === 'ai') loadAiStatus();
   }
 
   /* ---------------- الطلبات ---------------- */
@@ -508,12 +509,38 @@
         b.disabled = false; b.textContent = 'حفظ الإعدادات';
         state('اتحفظ ✅');
         if ($('#aiKey')) $('#aiKey').value = '';
+        if ($('#aiStRefresh')) loadAiStatus();
       }).catch(function (err) {
         b.disabled = false; b.textContent = 'حفظ الإعدادات';
         state('فشل الحفظ — اتأكد إن حسابك أدمن', true);
         log('خطأ في الحفظ: ' + String(err.message || err).slice(0, 160));
       });
     });
+
+    function loadAiStatus() {
+      var box = $('#aiStGrid');
+      if (!box) return;
+      box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
+      SB.aiStatus().then(function (st) {
+        st = st || {};
+        var okLast = (st.last_status === 'done');
+        var card = function (label, value, tone) {
+          return '<div class="adm-stat ' + (tone || '') + '"><span>' + esc(label) + '</span><b style="font-size:.95rem">' + esc(String(value)) + '</b></div>';
+        };
+        box.innerHTML =
+          card('المفتاح', st.has_key ? 'محفوظ ✅' : 'مش محفوظ ❌', st.has_key ? 'tone-teal' : 'tone-brand') +
+          card('الموديل المختار', st.model ? st.model : 'افتراضي (سلسلة تلقائية)') +
+          card('آخر محاولة', st.last_status === 'done' ? 'نجحت ✅' : (st.last_status === 'error' ? 'فشلت ❌' : (st.last_status === 'pending' ? 'لسه شغالة…' : 'لسه مفيش')) +
+            (st.last_at ? ' · ' + String(st.last_at).slice(0, 16).replace('T', ' ') : ''), okLast ? 'tone-teal' : '') +
+          card('نجاح آخر 24 ساعة', (st.ok_24h || 0) + ' / ' + (st.jobs_24h || 0)) +
+          card('آخر رد', st.last_answer ? String(st.last_answer).slice(0, 70) : '—') +
+          card('آخر خطأ', st.last_error ? String(st.last_error).slice(0, 90) : 'مفيش ✅', st.last_error ? 'tone-brand' : 'tone-teal');
+      }).catch(function (e) {
+        box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نقرا حالة المساعد') + '</div>';
+      });
+    }
+    loadAiStatus();
+    $('#aiStRefresh') && $('#aiStRefresh').addEventListener('click', loadAiStatus);
 
     $('#aiTest') && $('#aiTest').addEventListener('click', function () {
       var b = this;
@@ -529,6 +556,7 @@
         if (ans && ans.indexOf('⚠️') !== 0 && ans.indexOf('⌛') !== 0) {
           state('الاتصال شغّال ✅');
           log('رد الموديل: ' + ans.slice(0, 160));
+          if ($('#aiStRefresh')) loadAiStatus();
         } else {
           state('مفيش رد — شوف التفاصيل تحت', true);
           log('التفاصيل: ' + ans.slice(0, 300));
