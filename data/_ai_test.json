@@ -1,9 +1,13 @@
 {
- "at": "2026-12-11T23:52:30Z",
+ "at": "2026-12-12T00:01:21Z",
  "config": [
   {
    "key": "ai_base",
    "v": "https://openrouter.ai/api/v1"
+  },
+  {
+   "key": "ai_key",
+   "v": "***87f8"
   },
   {
    "key": "ai_model",
@@ -13,10 +17,48 @@
  "diag": {
   "ok": false,
   "base": "https://openrouter.ai/api/v1",
-  "error": "مفتاح الذكاء الاصطناعي مش محفوظ — الأدمن يحفظه من لوحة التحكم",
+  "text": "",
   "model": "meta/muse-ember-1.1:free",
-  "has_key": false,
-  "key_tail": ""
+  "status": "pending",
+  "has_key": true,
+  "fallback": false,
+  "key_tail": "87f8",
+  "used_model": "meta/muse-ember-1.1:free"
  },
- "jobs": []
+ "jobs": [
+  {
+   "status": "pending",
+   "mi": 0,
+   "err": "",
+   "ans": ""
+  }
+ ],
+ "models_total": 466,
+ "model_exists": true,
+ "model_configured": "meta/muse-ember-1.1:free",
+ "model_similar": [
+  "meta/muse-ember-1.1:free",
+  "meta/muse-ember",
+  "meta/muse-spark-open",
+  "meta/muse-wonder",
+  "fireworks/ember-1",
+  "meta/muse-spark-1.3-contributor",
+  "meta/muse-spark-1.3",
+  "meta/muse-spark-1.2-contributor",
+  "meta/muse-glimmer-30b",
+  "meta/muse-glimmer-30b:batch"
+ ],
+ "free_examples": [
+  "meta/muse-ember-1.1:free",
+  "~recursive/flint-latest:free",
+  "recursive/flint-v1.1:free",
+  "scaledown/toolcall:free",
+  "liquid/lfm-3-1.7b:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "google/gemma-4-31b-it:free"
+ ]
 }
