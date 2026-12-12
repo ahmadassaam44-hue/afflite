@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:24:10Z",
+ "at": "2026-12-12T18:33:07Z",
  "steps": [
   {
    "step": "migration",
@@ -131,6 +131,10 @@
   },
   {
    "step": "cashback_fix_20270113",
+   "ok": true
+  },
+  {
+   "step": "admin_only_20270114",
    "ok": true
   },
   {
@@ -457,9 +461,16 @@
    "proname": "admin_users_list"
   }
  ],
+ "admin_login": {
+  "ok": false,
+  "error": "HTTP Error 500: Internal Server Error"
+ },
  "admin_rpc_smoke": [
   {
    "smoke": {
+    "admins": [
+     "admin@lang.com"
+    ],
     "counts": {
      "orders": 0,
      "bot_faq": 0,
@@ -485,6 +496,7 @@
      "products_cb": 0
     },
     "categories_all": 9,
+    "cust_cb_lookup": "{\"ok\": true, \"paid\": 0, \"rows\": [], \"phone\": \"01000000000\", \"pending\": 0, \"available\": 0}",
     "admin_customers": 0,
     "admin_marketers": 2,
     "admin_users_list": 4,
@@ -496,8 +508,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "39efb3ab-c28a-49e7-a622-7e33c7869f49",
-    "req": 61,
+    "id": "5650e968-c4ed-44f7-844c-a5c4a13a851d",
+    "req": 65,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -506,19 +518,20 @@
  "ai_live_poll1": [
   {
    "r": {
+    "http": 200,
+    "text": "تمام",
     "model": "gemini-3.5-flash",
-    "status": "pending"
+    "status": "done",
+    "fallback": false
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "http": 200,
     "text": "تمام",
     "model": "gemini-3.5-flash",
-    "status": "done",
-    "fallback": false
+    "status": "done"
    }
   }
  ],
@@ -533,42 +546,42 @@
  ],
  "ai_dbg_jobs": [
   {
-   "id": "39efb3ab-c28a-49e7-a622-7e33c7869f49",
+   "id": "5650e968-c4ed-44f7-844c-a5c4a13a851d",
    "status": "done",
    "err": "",
-   "req_id": 61,
+   "req_id": 65,
    "model": "gemini-3.5-flash"
   },
   {
-   "id": "e2503c59-0611-4aa1-ac31-7a8f5699d8ea",
+   "id": "8ad23d39-ae1b-40b0-950e-4cc3eb53438e",
    "status": "done",
    "err": "",
-   "req_id": 60,
+   "req_id": 64,
    "model": "gemini-3.5-flash"
   },
   {
-   "id": "98e4b847-40fd-404b-bcae-62f05a2e481c",
+   "id": "9b4dcc9e-5a99-43be-b64d-a0653a32dc66",
    "status": "done",
    "err": "",
-   "req_id": 59,
+   "req_id": 63,
    "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 61,
+   "id": 65,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3v1gUoDhPTUPV+kaAbLaHdeJVjNq+71hDPiTHqDV6sQ+STWrU5Vf+iwQgdUdHV/wHhpLvEVfVXEaE1STJKkUBcPPN2"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3uSbwBzU6ly1dBtEpyJ5H2TmgYg7QpI4oGDeATMFxDckuZ7t2Rr7zqpX09OaKHHoGvLq7c2S7zEA2qayuOMoqkRXAM"
   },
   {
-   "id": 60,
+   "id": 64,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sI2ziPdGmaWPte8KI/qpSzDmkYp8gemfIBOA4EgaFoJ3M3dDfsqoh58iL7PfVQyUrgOBHfUiGkdssWswsrJibTYuT"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد عامِل 200 جنيه. \\n\\nولو حابب تطلبه، الشحن بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام مع إمكانية الاستبدال خلال 1"
   },
   {
-   "id": 59,
+   "id": 63,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sd8UwsSYk7/OroxfZWLu8mZKbgZgdniz3TUzAVDRugQGY4rMM0hV+INlg2B8X4Q6OUPYVfZQEvHCt8fYG82ZLlsyp"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أهلاً بيك في «لانج-lang»! إحنا متجر أونلاين بنوفر ملابس وأدوات منزلية ومستلزمات متنوعة لكل مصر. \\nبنوصّلك لحد باب البيت خلال 1–3 أيام عمل، والد"
   }
  ],
  "ai_live_poll4": [
@@ -609,19 +622,19 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 61,
+   "id": 65,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3v1gUoDhPTUPV+kaAbLaHdeJVjNq+71hDPiTHqDV6sQ+STWrU5Vf+iwQgdUdHV/wHhpLvEVfVXEaE1STJKkUBcPPN2"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3uSbwBzU6ly1dBtEpyJ5H2TmgYg7QpI4oGDeATMFxDckuZ7t2Rr7zqpX09OaKHHoGvLq7c2S7zEA2qayuOMoqkRXAM"
   },
   {
-   "id": 60,
+   "id": 64,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sI2ziPdGmaWPte8KI/qpSzDmkYp8gemfIBOA4EgaFoJ3M3dDfsqoh58iL7PfVQyUrgOBHfUiGkdssWswsrJibTYuT"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد عامِل 200 جنيه. \\n\\nولو حابب تطلبه، الشحن بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام مع إمكانية الاستبدال خلال 1"
   },
   {
-   "id": 59,
+   "id": 63,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sd8UwsSYk7/OroxfZWLu8mZKbgZgdniz3TUzAVDRugQGY4rMM0hV+INlg2B8X4Q6OUPYVfZQEvHCt8fYG82ZLlsyp"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أهلاً بيك في «لانج-lang»! إحنا متجر أونلاين بنوفر ملابس وأدوات منزلية ومستلزمات متنوعة لكل مصر. \\nبنوصّلك لحد باب البيت خلال 1–3 أيام عمل، والد"
   }
  ],
  "ai_cfg": [
@@ -647,19 +660,19 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 17:24:57.584743+00"
+   "created_at": "2026-12-12 18:33:35.168766+00"
   },
   {
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 17:18:43.54206+00"
+   "created_at": "2026-12-12 17:57:57.012756+00"
   },
   {
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 17:13:44.442332+00"
+   "created_at": "2026-12-12 17:57:43.141555+00"
   }
  ],
  "admin_accounts": [
@@ -676,14 +689,14 @@
  ],
  "auth_insert": [
   {
-   "id": "f1375a6a-d60b-4271-8d91-36e5e1da828a",
+   "id": "6583bab4-517e-4c7a-9f63-ae62c99cc14f",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "f1375a6a-d60b-4271-8d91-36e5e1da828a"
+   "user_id": "6583bab4-517e-4c7a-9f63-ae62c99cc14f"
   }
  ],
  "short_codes": [
@@ -1153,22 +1166,11 @@
   {
    "email": "admin@lang.com",
    "created_at": "2026-12-11 23:18:28.186432+00"
-  },
-  {
-   "email": "amdin@lang.com",
-   "created_at": "2026-12-12 15:24:56.326966+00"
   }
  ],
  "admin_auth_user": [
   {
    "email": "admin@lang.com",
-   "has_password": true,
-   "confirmed": true,
-   "last_sign_in_at": null,
-   "banned": false
-  },
-  {
-   "email": "amdin@lang.com",
    "has_password": true,
    "confirmed": true,
    "last_sign_in_at": null,
@@ -1200,9 +1202,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "1BC62FE",
+    "ref_code": "77C9E28",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T17:27:26.516505+00:00",
+    "created_at": "2026-12-12T18:35:42.134326+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1498,7 +1500,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "6672D48"
+   "rc": "A3A05A6"
   }
  ],
  "t_cleanup_smoke": [
