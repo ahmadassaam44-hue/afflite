@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:49:18Z",
+ "at": "2026-12-12T15:53:24Z",
  "steps": [
   {
    "step": "migration",
@@ -115,6 +115,22 @@
   },
   {
    "step": "ai_live_poll3",
+   "ok": true
+  },
+  {
+   "step": "ai_dbg_jobs",
+   "ok": true
+  },
+  {
+   "step": "ai_dbg_resp",
+   "ok": true
+  },
+  {
+   "step": "ai_live_poll4",
+   "ok": true
+  },
+  {
+   "step": "ai_dbg_resp2",
    "ok": true
   },
   {
@@ -396,8 +412,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "1445845c-bd5a-4dd2-9ab2-518393e44bde",
-    "req": 37,
+    "id": "f2fbd635-886f-47a5-a85d-707579f0f9aa",
+    "req": 38,
     "model": "gemini-3.8-flash",
     "provider": "google"
    }
@@ -406,7 +422,8 @@
  "ai_live_poll1": [
   {
    "r": {
-    "model": "gemini-3.8-flash",
+    "note": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "model": "gemini-2.5-flash",
     "status": "pending"
    }
   }
@@ -414,7 +431,8 @@
  "ai_live_poll2": [
   {
    "r": {
-    "model": "gemini-3.8-flash",
+    "note": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use th",
+    "model": "gemini-2.0-flash",
     "status": "pending"
    }
   }
@@ -422,9 +440,76 @@
  "ai_live_poll3": [
   {
    "r": {
-    "model": "gemini-3.8-flash",
+    "note": "This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API",
+    "model": "gemini-2.5-flash-lite",
     "status": "pending"
    }
+  }
+ ],
+ "ai_dbg_jobs": [
+  {
+   "id": "f2fbd635-886f-47a5-a85d-707579f0f9aa",
+   "status": "pending",
+   "err": "This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We r",
+   "req_id": 41,
+   "model": "gemini-2.5-flash-lite"
+  },
+  {
+   "id": "1445845c-bd5a-4dd2-9ab2-518393e44bde",
+   "status": "pending",
+   "err": "",
+   "req_id": 37,
+   "model": "gemini-3.8-flash"
+  },
+  {
+   "id": "2fb8e987-2448-41fe-92f3-957e43e0ea1e",
+   "status": "done",
+   "err": "",
+   "req_id": 36,
+   "model": "meta/muse-ember-1.1:free"
+  }
+ ],
+ "ai_dbg_resp": [
+  {
+   "id": 41,
+   "status_code": 404,
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend "
+  },
+  {
+   "id": 40,
+   "status_code": 404,
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interact"
+  },
+  {
+   "id": 39,
+   "status_code": 404,
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you t"
+  }
+ ],
+ "ai_live_poll4": [
+  {
+   "r": {
+    "note": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to u",
+    "model": "gemini-flash-latest",
+    "status": "pending"
+   }
+  }
+ ],
+ "ai_dbg_resp2": [
+  {
+   "id": 41,
+   "status_code": 404,
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend "
+  },
+  {
+   "id": 40,
+   "status_code": 404,
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interact"
+  },
+  {
+   "id": 39,
+   "status_code": 404,
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you t"
   }
  ],
  "ai_cfg": [
@@ -448,6 +533,12 @@
  "ai_jobs_last": [
   {
    "status": "pending",
+   "err": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemin",
+   "model": "gemini-flash-latest",
+   "created_at": "2026-12-12 15:54:56.83815+00"
+  },
+  {
+   "status": "pending",
    "err": "",
    "model": "gemini-3.8-flash",
    "created_at": "2026-12-12 15:49:52.966097+00"
@@ -457,12 +548,6 @@
    "err": "",
    "model": "meta/muse-ember-1.1:free",
    "created_at": "2026-12-12 15:24:54.569013+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "meta/muse-ember-1.1:free",
-   "created_at": "2026-12-12 14:25:46.19387+00"
   }
  ],
  "admin_accounts": [
@@ -479,14 +564,14 @@
  ],
  "auth_insert": [
   {
-   "id": "2e499cf1-8c81-4163-bd82-1c0ca120a487",
+   "id": "f0a062a7-5787-4a86-904c-70f538d97761",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "2e499cf1-8c81-4163-bd82-1c0ca120a487"
+   "user_id": "f0a062a7-5787-4a86-904c-70f538d97761"
   }
  ],
  "short_codes": [
@@ -672,11 +757,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "orders",
@@ -684,7 +769,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -692,15 +777,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -736,15 +821,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -1003,9 +1088,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "624B2D2",
+    "ref_code": "F1172FB",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T15:51:07.44109+00:00",
+    "created_at": "2026-12-12T15:55:39.543957+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1296,7 +1381,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "A8C9B84"
+   "rc": "201F3E3"
   }
  ],
  "t_cleanup_smoke": [
