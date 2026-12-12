@@ -983,28 +983,46 @@
   /* اللوحة بتظهر على طول — والتحقق من الصلاحية بيحوّل للتحذير بدل ما يفضّي الصفحة */
   var FIRST = (location.hash || '').replace('#', '');
   if (!PANE_TITLES[FIRST]) FIRST = 'overview';
-  $('#admTabs').hidden = false;
-  showPane(FIRST);
-  /* تحميل بيانات التاب المفتوح من اللينك (#manage / #payouts / #faq …) */
-  try { loadTab(FIRST); } catch (x) { console.warn('tab load failed', FIRST, x); }
+  var entered = false;
+
+  /* ---- قفل اللوحة: مفيش أي بيانات بتظهر غير بعد التأكد إن الحساب أدمن ---- */
+  function enterAdmin() {
+    if (entered) return;
+    entered = true;
+    var first = (location.hash || '').replace('#', '');
+    if (!PANE_TITLES[first]) first = FIRST;
+    if ($('#admNoAdmin')) $('#admNoAdmin').hidden = true;
+    if ($('#admTabs')) $('#admTabs').hidden = false;
+    showPane(first);
+    try { loadTab(first); } catch (x) { console.warn('tab load failed', first, x); }
+  }
+  function denyAdmin() {
+    try { SB.signOut(); } catch (e) {}
+    if ($('#admTabs')) $('#admTabs').hidden = true;
+    $$('.adm-pane').forEach(function (p) { p.hidden = true; });
+    $$('#adminAdmin, .adm-wrap, #admContent .panel').forEach(function (p) { p.hidden = true; });
+    if ($('#admNoAdmin')) { $('#admNoAdmin').hidden = false; }
+    if ($('#admGuard')) { $('#admGuard').hidden = true; }
+    setTimeout(function () { location.replace('login.html?e=notadmin'); }, 2200);
+  }
+
+  if (SB.adminCheck) {
+    SB.adminCheck().then(enterAdmin).catch(function (e) {
+      console.warn('admin check failed:', e && e.message);
+      denyAdmin();
+    });
+  } else {
+    enterAdmin();
+  }
 
   /* تغيير الـhash من غير ما تدوس على التاب */
   window.addEventListener('hashchange', function () {
+    if (!entered) return;
     var t = (location.hash || '').replace('#', '');
     if (!PANE_TITLES[t]) return;
     showPane(t);
     try { loadTab(t); } catch (x) { console.warn('tab load failed', t, x); }
   });
-
-  if (SB.adminCheck) {
-    SB.adminCheck().then(function () {
-      if ($('#admNoAdmin')) $('#admNoAdmin').hidden = true;
-    }).catch(function (e) {
-      if ($('#admNoAdmin')) $('#admNoAdmin').hidden = false;
-      if ($('#admTabs')) $('#admTabs').hidden = false;
-      console.warn('admin check failed:', e && e.message);
-    });
-  }
 
 
   /* ---------------- إدارة المنتجات (كاش باك/سعر/مخزون/إظهار) ---------------- */
@@ -1069,6 +1087,18 @@
       manageFallback(tb, e);
     });
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-cbpaid]');
+    if (!b) return;
+    b.disabled = true; b.textContent = 'بنحفظ…';
+    SB.adminMarkCbPaid(b.getAttribute('data-cbpaid'), true).then(function () {
+      toast('اتعلّم مدفوع ✅');
+      loadCustCashback();
+    }).catch(function (x) {
+      b.disabled = false; b.textContent = 'علّمه مدفوع ✅';
+      toast('مقدرناش: ' + (x.message || x));
+    });
+  });
   $('#payFilter') && $('#payFilter').addEventListener('change', loadPayouts);
   $('#paySearch') && $('#paySearch').addEventListener('input', function () {
     clearTimeout(window.__payT); window.__payT = setTimeout(loadPayouts, 350);
@@ -1533,14 +1563,20 @@
           (r.status === 'applied' ? 'اتخصم من الأوردر' : 'منتظر'));
         var cls = (r.status === 'available' || r.status === 'paid') ? 'delivered' :
           (r.status === 'applied' ? 'pending' : 'pending');
+        var meth = { wallet: 'محفظة', instapay: 'انستا باي', bank: 'تحويل بنكي', voucher: 'كود خصم' }[r.claim_method] || '';
         return '<div class="req-item" style="margin-bottom:.5rem">' +
           '<div class="req-top"><b>' + money(r.amount) + ' — ' + esc(r.customer_name || 'عميل') + '</b>' +
             '<span class="tag ' + cls + '">' + st + '</span></div>' +
           '<p class="req-note">' + (r.phone ? '<span dir="ltr">' + esc(r.phone) + '</span>' : '—') +
             (r.pay_info ? ' · يستلم على: <span dir="ltr">' + esc(r.pay_info) + '</span>' : '') +
+            (meth ? ' · ' + esc(meth) : '') +
             (r.order_no ? ' · طلب DS-' + esc(r.order_no) : '') +
             (r.marketer_ref ? ' · كود ' + esc(r.marketer_ref) : '') + '</p>' +
-          '<small class="req-date">' + (r.due_at ? ('بيتاح: ' + fmtDate(r.due_at)) : fmtDate(r.created_at)) + '</small>' +
+          '<small class="req-date">' + (r.due_at ? ('بيتاح: ' + fmtDate(r.due_at)) : fmtDate(r.created_at)) +
+            (r.claim_at ? (' · طلب الاستلام: ' + fmtDate(r.claim_at)) : '') + '</small>' +
+          (r.status === 'paid' ? '' :
+            '<div class="req-act"><button type="button" class="btn btn-brand btn-sm" data-cbpaid="' + esc(r.id) + '">علّمه مدفوع ✅</button>' +
+            '<span class="hint" style="margin:0">حوّل المبلغ على البيانات اللي فوق وبعدها دوس</span></div>') +
           '</div>';
       }).join('') : '<div class="dash-empty">مفيش كاش باك عملاء لحد الآن — الكاش باك بيظهر هنا بعد تسليم الطلب بـ 14 يوم.</div>';
     }

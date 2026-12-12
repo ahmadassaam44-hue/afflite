@@ -1075,6 +1075,17 @@
 
   /* ---------------- الأوردرات (أدمن) ---------------- */
   function adminOrders() { return rpc('admin_orders', {}).then(function (v) { return v || []; }); }
+  /* كاش باك العميل: استعلام + طلب استلام (بدون تسجيل) */
+  function custCbLookup(phone) {
+    return rpc('cust_cb_lookup', { p_phone: String(phone || '') }).then(function (v) { return v || {}; });
+  }
+  function custCbClaim(phone, method, info) {
+    return rpc('cust_cb_claim', { p_phone: String(phone || ''), p_method: String(method || ''), p_info: String(info || '') })
+      .then(function (v) { return v || {}; });
+  }
+  function adminMarkCbPaid(id, paid) {
+    return rpc('admin_mark_cb_paid', { p_id: Number(id) || 0, p_paid: paid !== false });
+  }
   function adminCustomerCashback(q) { return rpc('admin_customer_cashback', { p_query: q == null ? null : String(q) }).then(function (v) { return v || []; }); }
   function setOrderStatus(id, status, reason) {
     return rpc('admin_set_order_status', { p_id: id, p_status: status, p_reason: reason || null });
@@ -1149,6 +1160,9 @@
     myCustomers: myCustomers, customerSave: customerSave,
     orderDetail: orderDetail, orderMsgSend: orderMsgSend, adminUnreadMsgs: adminUnreadMsgs,
     adminCustomerCashback: adminCustomerCashback,
+    custCbLookup: custCbLookup,
+    custCbClaim: custCbClaim,
+    adminMarkCbPaid: adminMarkCbPaid,
     myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
     amIAdmin: amIAdmin, isMarketer: isMarketer, adminOverview: adminOverview,

@@ -36,6 +36,7 @@ on:
       - 'supabase/migrations/20270111_site_texts.sql'
       - 'supabase/migrations/20270112_cashback_orders_fix.sql'
       - 'supabase/migrations/20270113_cashback_fix2.sql'
+      - 'supabase/migrations/20270114_admin_only_cashback_claim.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -59,6 +60,7 @@ jobs:
           import json, os, time, urllib.request, urllib.error
 
           REF = 'hbhuxhphlpgwqynstytw'
+          ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhiaHV4aHBobHBnd3F5bnN0eXR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4OTA3NTAsImV4cCI6MjA5MjQ2Njc1MH0.THAVZoJvoZYAqDUFCk3JCuRXq2-gPa0gvtRbzrZHkqg'
           TOKEN = (os.environ.get('SB_TOKEN') or '').strip()
           API = 'https://api.supabase.com/v1/projects/%s/database/query' % REF
           out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'steps': []}
@@ -120,7 +122,23 @@ jobs:
               q(open('supabase/migrations/20270111_site_texts.sql', encoding='utf-8').read(), 'site_texts_20270111')
               q(open('supabase/migrations/20270112_cashback_orders_fix.sql', encoding='utf-8').read(), 'cashback_fix_20270112')
               q(open('supabase/migrations/20270113_cashback_fix2.sql', encoding='utf-8').read(), 'cashback_fix_20270113')
+              q(open('supabase/migrations/20270114_admin_only_cashback_claim.sql', encoding='utf-8').read(), 'admin_only_20270114')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
+              # اختبار حقيقي: هل الحساب admin@lang.com بيدخل بالباسورد؟
+              try:
+                  _body = json.dumps({'email': 'admin@lang.com', 'password': 'ahmed01061959129'}).encode()
+                  _req = urllib.request.Request(
+                      'https://%s.supabase.co/auth/v1/token?grant_type=password' % REF,
+                      data=_body,
+                      headers={'apikey': ANON, 'Content-Type': 'application/json'},
+                      method='POST')
+                  with urllib.request.urlopen(_req, timeout=60) as _r:
+                      _d = json.loads(_r.read().decode())
+                      out['admin_login'] = {'ok': bool(_d.get('access_token')), 'user': (_d.get('user') or {}).get('email')}
+                  print('admin_login OK')
+              except Exception as _e:
+                  out['admin_login'] = {'ok': False, 'error': str(_e)[:200]}
+                  print('admin_login FAIL', str(_e)[:200])
               out['admin_rpc_smoke'] = q(open('.github/scripts/smoke_admin.sql', encoding='utf-8').read(), 'admin_rpc_smoke')
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
               time.sleep(10)

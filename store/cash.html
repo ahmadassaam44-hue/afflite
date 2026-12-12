@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>استلام الكاش باك | لانج-lang</title>
+<meta name="description" content="استلم كاش باك طلبك من لانج-lang — اكتب رقم الموبايل اللي طلبت بيه واختار طريقة الاستلام." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270122d" />
+<link rel="stylesheet" href="assets/store.css?v=20270122d" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122d" />
+<style>
+  .cash-wrap{max-width:760px; margin:1rem auto 2rem; padding:0 1rem}
+  .cash-card{background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1.1rem 1.2rem; box-shadow:0 14px 34px rgba(15,20,45,.07); margin-bottom:1rem}
+  .cash-card h1{margin:0 0 .3rem; font-family:var(--font-head); font-size:1.25rem; color:#141a33}
+  .cash-card p.hint{margin:0 0 .9rem; color:#6b7280; font-size:.86rem; line-height:1.9}
+  .cash-grid{display:grid; grid-template-columns:1fr 1fr; gap:.6rem}
+  .cash-grid label{display:flex; flex-direction:column; gap:.3rem; font-weight:800; font-size:.82rem; color:#2b3252}
+  .cash-grid input, .cash-grid select{color:#111 !important; background:#fff; border:1px solid #e2e6f3; border-radius:12px; padding:.6rem .7rem; font-size:.95rem; width:100%}
+  .cash-full{grid-column:1/-1}
+  .cash-btn{margin-top:.7rem; width:100%; border:0; border-radius:14px; padding:.75rem; font-weight:900; font-size:1rem; cursor:pointer; background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff}
+  .cash-btn:disabled{opacity:.6; cursor:default}
+  .cash-sum{display:flex; gap:.5rem; flex-wrap:wrap; margin:.2rem 0 .8rem}
+  .cash-sum span{background:#f4f5ff; border:1px solid #e8e9ff; border-radius:12px; padding:.45rem .8rem; font-weight:800; font-size:.85rem; color:#4b3bff}
+  .cash-sum b{font-family:var(--font-head); color:#141a33}
+  .cash-row{display:flex; justify-content:space-between; gap:.6rem; align-items:center; border:1px solid #eef0fa; border-radius:14px; padding:.6rem .8rem; margin-bottom:.45rem; background:#fbfcff; font-size:.86rem}
+  .cash-row small{color:#8b92ab; font-weight:800}
+  .cash-tag{border-radius:999px; padding:.1rem .55rem; font-size:.72rem; font-weight:900}
+  .cash-tag.ok{background:#e8f7ee; color:#11764a}
+  .cash-tag.wait{background:#fff5e2; color:#a56000}
+  .cash-tag.paid{background:#eef0ff; color:#4b3bff}
+  .cash-msg{border-radius:14px; padding:.7rem .9rem; font-weight:800; font-size:.88rem; margin-top:.7rem}
+  .cash-msg.ok{background:#e8f7ee; color:#11764a}
+  .cash-msg.err{background:#fdecef; color:#a5163a}
+  .cash-steps{margin:.2rem 0 0; padding-inline-start:1.1rem; color:#4b5563; font-size:.85rem; line-height:2}
+  @media (max-width:560px){ .cash-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body data-page="cash">
+
+<div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — أسعار واضحة وطلب في دقيقة</span><span class="tb-links"><a href="index.html">المتجر</a><a class="tb-join" href="products.html">تصفح المنتجات</a></span></div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html"><span class="logo-mark">L</span><span><span class="logo-name">لانج<span>-lang</span></span><br /><span class="logo-sub">لانج — متجر منتجات</span></span></a>
+    <nav class="mainnav-in" style="display:flex; gap:.6rem; flex-wrap:wrap; margin-inline-start:auto">
+      <a class="btn btn-soft btn-sm" href="index.html">الرئيسية</a>
+      <a class="btn btn-soft btn-sm" href="support.html">الدعم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cash-wrap">
+  <section class="cash-card">
+    <h1>💰 استلام كاش باك الأوردر</h1>
+    <p class="hint">اكتب رقم الموبايل اللي طلبت بيه من لانج، وهنوريك الكاش باك المتاح واللي بيتاح بعد 14 يوم من التسليم، وتختار تستلمه إزاي.</p>
+    <form id="cbForm">
+      <div class="cash-grid">
+        <label class="cash-full">رقم الموبايل اللي طلبت بيه
+          <input id="cbPhone" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx" required />
+        </label>
+      </div>
+      <button class="cash-btn" id="cbCheck" type="submit">اعرض كاش باكي</button>
+    </form>
+    <div id="cbMsg"></div>
+  </section>
+
+  <section class="cash-card" id="cbResult" hidden>
+    <div class="cash-sum" id="cbSum"></div>
+    <div id="cbRows"></div>
+
+    <form id="cbClaim" style="margin-top:.9rem">
+      <div class="cash-grid">
+        <label>طريقة الاستلام
+          <select id="cbMethod">
+            <option value="wallet">فودافون كاش / محفظة موبايل</option>
+            <option value="instapay">انستا باي</option>
+            <option value="bank">تحويل بنكي</option>
+            <option value="voucher">كود خصم على أوردر جديد</option>
+          </select>
+        </label>
+        <label>رقم المحفظة / الحساب
+          <input id="cbInfo" type="text" dir="ltr" placeholder="01xxxxxxxxx أو IBAN" required />
+        </label>
+      </div>
+      <button class="cash-btn" id="cbSubmit" type="submit">اطلب استلام الكاش باك</button>
+      <div id="cbClaimMsg"></div>
+    </form>
+  </section>
+
+  <section class="cash-card">
+    <h1 style="font-size:1rem">إزاي بيشتغل الكاش باك؟</h1>
+    <ul class="cash-steps">
+      <li>لما تطلب، لو المنتج عليه كاش باك بيظهر في الأوردر.</li>
+      <li>الكاش باك بيتاح بعد <b>14 يوم</b> من تسليم الأوردر (مدة الاستبدال).</li>
+      <li>تقدر تستلمه محفظة، انستا باي، تحويل بنكي، أو كود خصم على أوردر جديد.</li>
+      <li>بعد ما تبعت الطلب من هنا، الإدارة بتراجعه وبتحوّل المبلغ، وبيظهر «مدفوع» في حسابك.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+<div id="toast2" class="toast2"></div>
+
+<script src="assets/sb.js?v=20270122d"></script>
+<script>
+(function () {
+  'use strict';
+  var SB = window.SB;
+  var $ = function (s) { return document.querySelector(s); };
+  function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function msg(box, text, cls) { var b = $(box); if (!b) return; b.className = 'cash-msg ' + (cls || ''); b.textContent = text; }
+  function fmt(d) { try { return new Date(d).toLocaleDateString('ar-EG'); } catch (e) { return ''; } }
+
+  var phone = new URLSearchParams(location.search).get('p') || '';
+  if (phone) $('#cbPhone').value = phone;
+
+  var ST = { data: null };
+
+  function paint(d) {
+    ST.data = d;
+    $('#cbResult').hidden = false;
+    $('#cbSum').innerHTML =
+      '<span>متاح <b>' + money(d.available) + '</b></span>' +
+      '<span>منتظر <b>' + money(d.pending) + '</b></span>' +
+      '<span>اتدفع <b>' + money(d.paid) + '</b></span>';
+    var rows = d.rows || [];
+    $('#cbRows').innerHTML = rows.length ? rows.map(function (r) {
+      var st = r.status === 'available' ? 'متاح' : (r.status === 'paid' ? 'مدفوع' : (r.status === 'applied' ? 'اتخصم من الأوردر' : 'منتظر'));
+      var cls = r.status === 'available' ? 'ok' : (r.status === 'paid' ? 'paid' : 'wait');
+      return '<div class="cash-row"><span><b>' + money(r.amount) + '</b> <small>· ' +
+        (r.due_at ? ('بيتاح: ' + fmt(r.due_at)) : fmt(r.created_at)) + '</small></span>' +
+        '<span class="cash-tag ' + cls + '">' + st + '</span></div>';
+    }).join('') : '<div class="cash-row"><span>مفيش كاش باك على الرقم ده لحد الآن.</span></div>';
+    $('#cbClaim').hidden = !(Number(d.available) > 0);
+  }
+
+  $('#cbForm').onsubmit = function (e) {
+    e.preventDefault();
+    var ph = ($('#cbPhone').value || '').replace(/\D/g, '');
+    if (!/^01[0-9]{9}$/.test(ph)) { msg('#cbMsg', 'اكتب رقم موبايل صحيح 11 رقم يبدأ بـ 01', 'err'); return; }
+    var b = $('#cbCheck'); b.disabled = true; b.textContent = 'بندوّر…';
+    SB.custCbLookup(ph).then(function (d) {
+      b.disabled = false; b.textContent = 'اعرض كاش باكي';
+      if (d && d.error) { msg('#cbMsg', d.error, 'err'); return; }
+      msg('#cbMsg', '', '');
+      paint(d || {});
+    }).catch(function (x) {
+      b.disabled = false; b.textContent = 'اعرض كاش باكي';
+      msg('#cbMsg', 'مقدرناش نجيب البيانات: ' + (x.message || x), 'err');
+    });
+  };
+
+  $('#cbClaim').onsubmit = function (e) {
+    e.preventDefault();
+    var ph = ($('#cbPhone').value || '').replace(/\D/g, '');
+    var method = $('#cbMethod').value;
+    var info = ($('#cbInfo').value || '').trim();
+    if (info.length < 5) { msg('#cbClaimMsg', 'اكتب رقم المحفظة أو بيانات الحساب', 'err'); return; }
+    var b = $('#cbSubmit'); b.disabled = true; b.textContent = 'بنبعت…';
+    SB.custCbClaim(ph, method, info).then(function (d) {
+      b.disabled = false; b.textContent = 'اطلب استلام الكاش باك';
+      if (!d || d.error) { msg('#cbClaimMsg', (d && d.error) || 'حصلت مشكلة', 'err'); return; }
+      if (d.empty) { msg('#cbClaimMsg', d.message || 'مفيش كاش باك متاح', 'err'); return; }
+      msg('#cbClaimMsg', d.message || 'تم ✅', 'ok');
+      SB.custCbLookup(ph).then(paint).catch(function () {});
+    }).catch(function (x) {
+      b.disabled = false; b.textContent = 'اطلب استلام الكاش باك';
+      msg('#cbClaimMsg', 'مقدرناش نسجل الطلب: ' + (x.message || x), 'err');
+    });
+  };
+
+  /* فوتر بسيط */
+  var f = $('#siteFoot');
+  if (f) f.innerHTML = '<div class="foot-top wrap"><div class="foot-brand"><a class="foot-logo" href="index.html"><span class="logo-mark">L</span><span><b>لانج-lang</b></span></a>' +
+    '<p>شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة.</p></div>' +
+    '<div class="foot-col"><h4>المتجر</h4><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a></div>' +
+    '<div class="foot-col"><h4>المساعدة</h4><a href="cash.html">استلام الكاش باك</a><a href="support.html">الدعم</a><a href="returns.html">الاستبدال</a></div></div>' +
+    '<div class="foot-bottom wrap"><span>© 2026 لانج-lang — كل الحقوق محفوظة</span></div>';
+
+  if (phone) { $('#cbForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }
+})();
+</script>
+</body>
+</html>

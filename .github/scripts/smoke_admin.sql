@@ -39,6 +39,10 @@ begin
   exception when others then r := r || jsonb_build_object('counts_err', sqlerrm); end;
   begin v := public.admin_cashback_stats(); r := r || jsonb_build_object('cashback_stats', v);
   exception when others then r := r || jsonb_build_object('cashback_stats_err', sqlerrm); end;
+  begin v := public.cust_cb_lookup('01000000000'); r := r || jsonb_build_object('cust_cb_lookup', left(v::text, 120));
+  exception when others then r := r || jsonb_build_object('cust_cb_lookup_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('admins', (select coalesce(jsonb_agg(email), '[]'::jsonb) from public.app_admins));
+  exception when others then r := r || jsonb_build_object('admins_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;

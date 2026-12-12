@@ -293,6 +293,7 @@
             '<a href="register.html">حساب مسوّق جديد</a>' +
             '<a href="terms.html">شروط العمولة</a></div>' +
           '<div class="foot-col"><h4>المساعدة</h4>' +
+            '<a href="cash.html">استلام الكاش باك</a>' +
             '<a href="support.html">الدعم والمساعدة</a>' +
             '<a href="#" id="footWa">الدعم على واتساب</a>' +
             '<a href="#" id="footMail">راسلنا بالإيميل</a>' +
@@ -1379,7 +1380,8 @@
           'هنتواصل معاك على <b>' + esc(data.phone) + '</b> خلال 24 ساعة لتأكيد الطلب والسعر النهائي.<br>' +
           '<small style="font-weight:600">خلي رقم الطلب معاك للمتابعة.</small><br><br>' +
           '<a class="btn btn-soft btn-sm" href="products.html">اطلب منتج تاني</a> ' +
-          '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a>';
+          '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a><br/><br/>' +
+          '<a class="btn btn-cta btn-sm" href="cash.html?p=' + encodeURIComponent(data.phone || '') + '">💰 استلم كاش باك أوردرك من هنا</a>';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }).catch(function (e2) {
         btn.disabled = false; btn.textContent = 'تأكيد الطلب';
@@ -1510,6 +1512,11 @@
     var f = $('#formIn');
     if (!f) return;
     var next = qs('next') || 'marketer.html';
+    /* جايّ من لوحة الأدمن بدون صلاحية */
+    if (qs('e') === 'notadmin') {
+      var errBox = $('#inErr');
+      if (errBox) errBox.textContent = 'الحساب اللي دخلت بيه مش أدمن — الدخول للوحة الأدمن لصاحب الموقع بس.';
+    }
     var tg = $('#pwdToggle');
     if (tg) tg.onclick = function () {
       var i = $('#inPass');

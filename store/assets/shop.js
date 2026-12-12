@@ -220,7 +220,8 @@
             'عدد المنتجات: <b>' + ok.length.toLocaleString('ar-EG') + '</b><br>' +
             'هنتواصل معاك على <b>' + esc(phone) + '</b> خلال 24 ساعة لتأكيد الطلب والشحن.<br><br>' +
             '<a class="btn btn-soft btn-sm" href="products.html">أكمل التسوق</a> ' +
-            '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a>';
+            '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a><br/><br/>' +
+            '<a class="btn btn-cta btn-sm" href="cash.html?p=' + encodeURIComponent(phone) + '">💰 استلم كاش باك أوردرك</a>';
         }
         if (f) f.hidden = true;
         window.scrollTo({ top: 0, behavior: 'smooth' });
