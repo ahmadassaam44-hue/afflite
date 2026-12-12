@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:24:47Z",
+ "at": "2026-12-12T00:29:28Z",
  "config": [
   {
    "key": "ai_base",
@@ -46,7 +46,7 @@
  ],
  "env": {
   "base": "https://openrouter.ai/api/v1",
-  "jobs": 8,
+  "jobs": 11,
   "model": "meta/muse-ember-1.1:free",
   "pg_net": true,
   "has_key": true,
@@ -55,28 +55,28 @@
  "trials": [
   {
    "model": "meta/muse-ember-1.1:free",
-   "req": 18,
+   "req": 23,
    "status": "done",
    "text": "تمام",
    "net": {
-    "req": 18,
+    "req": 23,
     "response": {
-     "at": "2026-12-12T00:26:53.221803+00:00",
+     "at": "2026-12-12T00:31:38.238612+00:00",
      "len": 3823,
      "code": 200,
-     "head": "\n         \n{\"id\":\"gen-1797035213-o2ehZpWPjGLgbGQwXmlJ\",\"object\":\"chat.completion\",\"created\":1797035213,\"model\":\"meta/muse-ember-1.1:free\",\"provider\":\"Meta\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"completed\",\"message\":{\"role\":\"assistant\",\"content\":\"تمام\",\"refusal\":null,\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"Q-PaDgF6NWvADm75SXrrl-MSJZ5mauzZ95h4PDAxxz-LOQQ39zbVSmrA-ciJSLBoAyMIL_A8lWiPzpMUS7RUHavdDsjmrDwcNLvdOnAk4YRnzGy82JHp_gw_obCbQqfTUFsm2SmIidoAUAQ-RwxOEbboqzCzPcOKRkfRT_39xkkYYSEDmaFrv5c7yZUXZ8S70kKd2GrEGuAkxzhYkyna2RVgvXDWgZUAFMwoiid7tWGvNS4ivoptkObVrqdPsZmvb2eSxIcIAccp1n8RJiLP3qHqJcJrMpaDoD-PnqhST3gwQ85aBCQeZSxmHpyLsCJAeX-PwxTjOgL7rd1op5UqqnhlySmVLZXOm6FXIn-K6vsgoCxuRSW2BsCi8oCWzV3Zk16mMngbQD1ZV_Fkgq9lunX_ZIkfYOMvqXY30X2RDY0wgNf11wmg2Z1oqMmhaKIyO7EL8ugc9VA_Yn_5nPNzO0ccgKYwheYyk0kgOlj3jTQdaYl29evk1dfxmHSDswZ_QIO4gR2K1WR29f0uzQTqKKW-lSC_BNCIPWKtAfvLyo4sLJJrLfBBAT8k7fpX2O2QePxzeESnu6n1LJFE76D4ChKLJFbCkoJPHuzdaq8lCKZYWqsojo4OAX0dgwauZe8YLV6-uhkERF8ExHKBWv1BEaM-FrYC0aIPa_sORtm1jt6W0yPEDgBnzAOOBY3mivuDEH6NI5U_kslxvB05th4AZxyg7XcPXK3npwRynK8IiFqeqpf1_1MT1Hy"
+     "head": "\n         \n{\"id\":\"gen-1797035498-MBjHPQLhACMDIPr50Y7c\",\"object\":\"chat.completion\",\"created\":1797035498,\"model\":\"meta/muse-ember-1.1:free\",\"provider\":\"Meta\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"completed\",\"message\":{\"role\":\"assistant\",\"content\":\"تمام\",\"refusal\":null,\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"Q-PaDgFAHad16iq98TiWyQx9PnmjUUfOR81bnSIFmXa1LKI9EuZ_zWSynrZcwW0r-SSNWGvVtqcrZrQ620EyuAogxbMfDb6KzgGNIa7d1lZjVGLt9aKR5igEP3TId-rMOryidB6b56txbp2sf9qvO_ySKgQ-8U3ad4Fyer_VMjOQk2i7ANEuPaycu9fpAjEkU2kyWrUflr6qaFi6ehSz2TbSh5Ki_eCPj-PWZnXHuIGP6HaM8tMR3hcFCO09U7CeE_d-1RmV678X8NFWlMPlbbMlYaltk1TLbjH1gnyfxLVGR-Gec3PAN_8O-QJvhx9MEV8LtZMvlWhyN-KKU6a1lqkBOSledaLRQ1Yoh882Dv_gIDVfKtYh3ZA_NcwPeHLYj8IHASe6XstdUNXV6c_OezhZxAsyyyHcCrjLPqEua-QeSBmpJa44OFUa1oLor9Y0GnPtWahaT6GV2-jdD9GnB-l_la6UPM3gXb_eogoiHlGE5TuZxeere96uHiGZdC2Ei19IRuNIzEfo8NrEpsQRQnck0hPdEIEgD0fG2Up3rrTuPTJP_Z9ffumOim4r1gol_Y25Wlo_XICK44atueB9VXWgIPtjqw0DW0MbyW4LiD_925PVs0GI-olICsgvmLYxiJ_0vh6QGna7HNP8SKmC4-9aHrGRfh35wR_mfdpI2zh8C_mjDaaztVf4iQ5PlKIrOUHvycCB1ZU2LX-a0UA3uBuerrGvTiLaTbc76Yu2KsJPLbp7Tt6RYO1"
     }
    }
   },
   {
    "model": "google/gemma-4-26b-a4b-it:free",
-   "req": 19,
+   "req": 24,
    "status": "error",
    "text": "Provider returned error",
    "net": {
-    "req": 19,
+    "req": 24,
     "response": {
-     "at": "2026-12-12T00:26:57.461562+00:00",
+     "at": "2026-12-12T00:31:43.949559+00:00",
      "len": 675,
      "code": 429,
      "head": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false,\"provider_error_code\":\"429\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\"}},\"user_id\":\"user_3ISVvr6UxG9h9srJ3p6apoChYdA\"}"
@@ -85,13 +85,13 @@
   },
   {
    "model": "meta-llama/llama-3.3-70b-instruct:free",
-   "req": 20,
+   "req": 25,
    "status": "error",
    "text": "This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct",
    "net": {
-    "req": 20,
+    "req": 25,
     "response": {
-     "at": "2026-12-12T00:27:01.580272+00:00",
+     "at": "2026-12-12T00:31:49.655727+00:00",
      "len": 208,
      "code": 404,
      "head": "{\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: meta-llama/llama-3.3-70b-instruct\",\"code\":404},\"user_id\":\"user_3ISVvr6UxG9h9srJ3p6apoChYdA\"}"
@@ -99,6 +99,14 @@
    }
   }
  ],
+ "client_path": {
+  "start": "meta/muse-ember-1.1:free",
+  "id": "7823869e-3464-46a1-ba8b-d779cbd1b3d5",
+  "status": "done",
+  "text": "Formulating a one-line Arabic product recommendation while noting the missing catalog context.",
+  "model_used": "meta/muse-ember-1.1:free",
+  "fallback": false
+ },
  "models_total": 466,
  "model_exists": true,
  "model_configured": "meta/muse-ember-1.1:free",
