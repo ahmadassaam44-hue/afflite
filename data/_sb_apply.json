@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:46:54Z",
+ "at": "2026-12-12T13:12:02Z",
  "steps": [
   {
    "step": "migration",
@@ -43,6 +43,10 @@
   },
   {
    "step": "orders_crm_store_20261225",
+   "ok": true
+  },
+  {
+   "step": "store_products_multi_20261226",
    "ok": true
   },
   {
@@ -159,6 +163,14 @@
   },
   {
    "step": "hold_days",
+   "ok": true
+  },
+  {
+   "step": "mov_cols",
+   "ok": true
+  },
+  {
+   "step": "t_product_multi",
    "ok": true
   },
   {
@@ -402,15 +414,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -425,12 +433,16 @@
    "policyname": "orders_owner_select"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -466,15 +478,15 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -712,9 +724,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "01C9575",
+    "ref_code": "B3F3C99",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T12:47:40.695188+00:00",
+    "created_at": "2026-12-12T13:12:30.630506+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -755,6 +767,37 @@
  "hold_days": [
   {
    "d": 14
+  }
+ ],
+ "mov_cols": [
+  {
+   "column_name": "bullets"
+  },
+  {
+   "column_name": "color"
+  },
+  {
+   "column_name": "images"
+  },
+  {
+   "column_name": "old_price"
+  },
+  {
+   "column_name": "stock"
+  }
+ ],
+ "t_product_multi": [
+  {
+   "v": {
+    "stock": 7,
+    "images": 2,
+    "bullets": 2,
+    "images_after": 1,
+    "name_changed": 1,
+    "bullets_after": 0,
+    "price_changed": 99,
+    "old_price_cleared": 1
+   }
   }
  ],
  "new_tables": [
@@ -879,7 +922,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "260B9F6"
+   "rc": "C22ED5E"
   }
  ],
  "t_cleanup_smoke": [
