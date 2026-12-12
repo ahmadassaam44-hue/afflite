@@ -206,7 +206,29 @@
     'الكمية المتاحة': 'Available quantity',
     'كلم البائع': 'Contact seller',
     'كلم البائع على واتساب': 'Chat with the seller on WhatsApp',
-    'لانج-lang — منتجات مختارة، أسعار واضحة، وطلب في دقيقة.': 'Lang-lang — selected products, clear prices, order in a minute.',
+
+    'الدفع عند الاستلام': 'Cash on delivery',
+    'الاسم اللي المندوب يسأل عليه': 'The name the courier will ask for',
+    'الشارع، رقم العمارة، علامة مميزة': 'Street, building number, a landmark',
+    'وقت مناسب للتوصيل، مقاس، لون…': 'Preferred delivery time, size, color…',
+    'الاسم بالكامل': 'Full name',
+    '01xxxxxxxxx — رقمك إنت': '01xxxxxxxxx — your own number',
+    'الشارع وعلامة مميزة': 'Street and a landmark',
+    'أي تفاصيل تخص الأوردر': 'Any order details',
+    'مثال: 01012345678 — محفظة / instapay@bank': 'e.g. 01012345678 — wallet / instapay@bank',
+    'مثال: محمد أحمد علي': 'e.g. Mohamed Ahmed Ali',
+    'الشارع، رقم العمارة، علامة مميزة ': 'Street, building number, a landmark',
+    'أي تفاصيل تساعدنا': 'Any details that help us',
+    '01xxxxxxxxx — لو مختلف': '01xxxxxxxxx — if different',
+    '6 حروف على الأقل': 'At least 6 characters',
+    'اكتبها تاني': 'Type it again',
+    '01xxxxxxxxx': '01xxxxxxxxx',
+    'دوّر على منتج… فوط، منشر، بروجكتور': 'Search products… towels, drying rack, projector',
+    'دوّر على منتج…': 'Search products…',
+    'اكتب عنوان الصفحة': 'Page title',
+    'اختار المدينة': 'Select city',
+    'اختار المحافظة': 'Select governorate',
+    'مجاني': 'Free',    'لانج-lang — منتجات مختارة، أسعار واضحة، وطلب في دقيقة.': 'Lang-lang — selected products, clear prices, order in a minute.',
     'لو محتاج مساعدة كلّم البائع من الزرار فوق.': 'Need help? Message the seller using the button above.',
     'الدفع عند الاستلام · شحن لكل المحافظات · استبدال خلال 14 يوم': 'Cash on delivery · Shipping to all governorates · 14-day exchange',
     'اطلب الآن — الدفع عند الاستلام': 'Order now — pay on delivery',
@@ -532,13 +554,13 @@
         var t = trText(n.nodeValue);
         if (t) n.nodeValue = t;
       } else if (n.nodeType === 1) {
-        if (SKIPN[n.nodeName]) continue;
         var ph = n.getAttribute && n.getAttribute('placeholder');
         if (ph) { var v1 = trText(ph); if (v1) n.setAttribute('placeholder', v1); }
         var ti = n.getAttribute && n.getAttribute('title');
         if (ti) { var v2 = trText(ti); if (v2) n.setAttribute('title', v2); }
         var al = n.getAttribute && n.getAttribute('aria-label');
         if (al) { var v3 = trText(al); if (v3) n.setAttribute('aria-label', v3); }
+        if (SKIPN[n.nodeName]) continue;
         walk(n);
       }
     }
