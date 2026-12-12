@@ -28,6 +28,7 @@ on:
       - 'supabase/migrations/20270103_admin_accounts_seed.sql'
       - 'supabase/migrations/20270104_ai_assistant_live.sql'
       - 'supabase/migrations/20270105_ai_provider_google.sql'
+      - 'supabase/migrations/20270106_ai_models_refresh.sql'
 
 permissions:
   contents: write
@@ -103,6 +104,7 @@ jobs:
               q(open('supabase/migrations/20270103_admin_accounts_seed.sql', encoding='utf-8').read(), 'admin_accounts_seed_20270103')
               q(open('supabase/migrations/20270104_ai_assistant_live.sql', encoding='utf-8').read(), 'ai_assistant_20270104')
               q(open('supabase/migrations/20270105_ai_provider_google.sql', encoding='utf-8').read(), 'ai_google_20270105')
+              q(open('supabase/migrations/20270106_ai_models_refresh.sql', encoding='utf-8').read(), 'ai_models_20270106')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
               time.sleep(10)
@@ -115,6 +117,12 @@ jobs:
               out['ai_dbg_resp'] = q("select id, status_code, left(content, 240) as c from net._http_response order by id desc limit 3;", 'ai_dbg_resp')
               time.sleep(20)
               out['ai_live_poll4'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll4')
+              time.sleep(15)
+              out['ai_live_poll5'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll5')
+              time.sleep(15)
+              out['ai_live_poll6'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll6')
+              time.sleep(15)
+              out['ai_live_poll7'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll7')
               out['ai_dbg_resp2'] = q("select id, status_code, left(content, 240) as c from net._http_response order by id desc limit 3;", 'ai_dbg_resp2')
               out['ai_cfg'] = q("select key, case when key = 'ai_key' then '***' || right(value, 4) else value end as v from public.app_settings where key in ('ai_base','ai_key','ai_model','ai_vision_model') order by key;", 'ai_cfg')
               out['ai_jobs_last'] = q("select status, left(coalesce(error,''),120) as err, models ->> mi as model, created_at from public.ai_jobs order by created_at desc limit 3;", 'ai_jobs_last')
