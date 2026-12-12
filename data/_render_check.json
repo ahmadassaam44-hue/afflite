@@ -1,11 +1,29 @@
 {
- "at": "2026-12-12T01:05:21.299Z",
+ "at": "2026-12-12T01:09:34.631Z",
  "home": {
-  "hero": "159",
-  "cards": 0,
-  "first": null,
+  "hero": "١٥٩",
+  "cards": 92,
+  "first": {
+   "name": "Automatic cordless electric fruit and vegetable peeler",
+   "price": "٦٠٠ ج",
+   "img": true,
+   "href": "product.html?p=c2hvcG1hcnQjMjA0MGVkYTQtZmNjZC00NWU0LWExZjctMjdlMjVlNzNjZmI0"
+  },
   "empty": null,
-  "sections": [],
+  "sections": [
+   "أحدث المنتجات",
+   "الأكثر مبيعاً",
+   "الأكثر مشاهدة",
+   "المنزل والمطبخ",
+   "إلكترونيات",
+   "الصحة والجمال",
+   "مستلزمات الأطفال",
+   "ألعاب وترفيه",
+   "رياضة",
+   "مستلزمات السيارات",
+   "إكسسوارات وشنط",
+   "هدايا"
+  ],
   "per_section": [],
   "cats": [],
   "topbar_links": [
@@ -13,12 +31,46 @@
    "سجّل كمسوق"
   ],
   "leaks": [],
-  "nav": [],
+  "nav": [
+   "الرئيسية",
+   "الأقسام",
+   "لوحة المسوّق"
+  ],
   "hero_cta": [
    "سجّل كمسوّق"
   ],
   "banned": [],
   "errors": []
+ },
+ "product": {
+  "title": "Automatic cordless electric fruit and vegetable peeler",
+  "price": "٦٠٠ ج",
+  "thumbs": 1,
+  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/1f091f717d1c6e76/0.jpg",
+  "specs": 7,
+  "order_href": "",
+  "related": 8,
+  "qty_stepper": true,
+  "empty": "لسه مفيش تقييمات — كن أول واحد يقيّم المنتج.",
+  "reviews_box": true,
+  "review_form": true,
+  "bundle": true,
+  "media_box": true,
+  "order_is_button": "BUTTON",
+  "cust_dialog": true,
+  "cust_fields": [],
+  "bundle_title": null,
+  "pin_text": 0,
+  "errors": [],
+  "leaks": [],
+  "img_status": 200,
+  "img_host": "hbhuxhphlpgwqynstytw.supabase.co"
+ },
+ "order": {
+  "name": "Automatic cordless electric fruit and vegetable peeler",
+  "price": "٦٠٠ ج تقريبًا",
+  "img": true,
+  "readonly": null
  },
  "login": {
   "mail": true,
@@ -33,7 +85,7 @@
  "reset": {
   "code": true,
   "pass": true,
-  "who": "اكتب الكود اللي وصلك على الإيميل، واختار كلمة السر الجديدة."
+  "who": "بعتنالك كود على test@mail.com — اكتبه واختار كلمة السر الجديدة (الكود صالح ساعة)."
  },
  "register": {
   "fields": [
@@ -44,7 +96,7 @@
    "regPass",
    "regPass2"
   ],
-  "gov_options": 1,
+  "gov_options": 28,
   "city_options": 1,
   "btn": true
  },
@@ -61,7 +113,9 @@
   ],
   "pay_methods": 6,
   "admin_link": 0,
-  "errors": []
+  "errors": [
+   "Not implemented: navigation (except hash changes)"
+  ]
  },
  "admin": {
   "tabs": [
