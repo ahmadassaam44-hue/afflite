@@ -1,6 +1,6 @@
 {
- "at": "2026-12-12T20:48:12Z",
- "uploaded": 94,
+ "at": "2026-12-12T21:27:21Z",
+ "uploaded": 96,
  "failed": [],
  "removed_stale": [],
  "checks": {
@@ -13,8 +13,8 @@
    "remote": 3792
   },
   "product.html": {
-   "local": 5515,
-   "remote": 5515
+   "local": 5374,
+   "remote": 5374
   },
   "order.html": {
    "local": 5758,
@@ -53,8 +53,8 @@
    "remote": 36931
   },
   "shop.html": {
-   "local": 34522,
-   "remote": 34522
+   "local": 34717,
+   "remote": 34717
   },
   "assets/admin.js": {
    "local": 102616,
@@ -69,12 +69,12 @@
    "remote": 118278
   },
   "assets/store.js": {
-   "local": 112057,
-   "remote": 112057
+   "local": 113391,
+   "remote": 113391
   },
   "assets/store.css": {
-   "local": 28919,
-   "remote": 28919
+   "local": 32239,
+   "remote": 32239
   },
   "assets/sb.js": {
    "local": 55852,
