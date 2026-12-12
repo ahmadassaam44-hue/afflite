@@ -742,3 +742,8 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 .xl-log .ok{color:#7ee2a8}
 .xl-log .bad{color:#ff9b9b}
 .xl-log .warn{color:#ffd479}
+
+/* ============ كروت إحصاء صغيرة في أقسام الأدمن (20270122) ============ */
+.adm-stat3{display:flex; gap:.5rem; flex-wrap:wrap; margin:.15rem 0 .75rem}
+.adm-stat3 span{background:#f6f7fc; border:1px solid #eceefa; border-radius:12px; padding:.4rem .7rem; font-size:.8rem; font-weight:800; color:#5b6480}
+.adm-stat3 b{color:#20263f; font-family:var(--font-head)}

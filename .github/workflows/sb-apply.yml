@@ -33,6 +33,8 @@ on:
       - 'supabase/migrations/20270108_ai_google_tokens.sql'
       - 'supabase/migrations/20270109_ai_fast_fallback.sql'
       - 'supabase/migrations/20270110_ai_default_model.sql'
+      - 'supabase/migrations/20270111_site_texts.sql'
+      - '.github/scripts/smoke_admin.sql'
 
 permissions:
   contents: write
@@ -113,6 +115,7 @@ jobs:
               q(open('supabase/migrations/20270108_ai_google_tokens.sql', encoding='utf-8').read(), 'ai_tokens_20270108')
               q(open('supabase/migrations/20270109_ai_fast_fallback.sql', encoding='utf-8').read(), 'ai_fallback_20270109')
               q(open('supabase/migrations/20270110_ai_default_model.sql', encoding='utf-8').read(), 'ai_model_20270110')
+              q(open('supabase/migrations/20270111_site_texts.sql', encoding='utf-8').read(), 'site_texts_20270111')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               out['admin_rpc_smoke'] = q(open('.github/scripts/smoke_admin.sql', encoding='utf-8').read(), 'admin_rpc_smoke')
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')

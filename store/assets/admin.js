@@ -1021,16 +1021,66 @@
       '</tr>';
     }).join('') : '<tr><td colspan="8" class="dash-empty">مفيش منتجات مطابقة.</td></tr>';
   }
+  function manageFallback(tb, err) {
+    /* لو استعلام الأدمن رجّع خطأ/فاضي — بنعرض منتجات الموقع من الكتالوج العام */
+    var q = (($('#mgSearch') || {}).value || '').trim().toLowerCase();
+    return SB.allProducts(true).then(function (all) {
+      var rows = (all || []).map(function (p) {
+        return {
+          uid: p.uid || p.key, name: p.name, price: p.price, stock: p.stock,
+          commission: p.commission, cashback: p.cashback, category: p.category || '',
+          active: p.active !== false, sizes: p.sizes || [], colors: p.colors || [],
+          image: p.image_url || ''
+        };
+      }).filter(function (p) {
+        return !q || String(p.name || '').toLowerCase().indexOf(q) >= 0 ||
+          String(p.category || '').toLowerCase().indexOf(q) >= 0;
+      });
+      if (!rows.length) throw (err || new Error('مفيش منتجات'));
+      MPRODS = rows;
+      paintManage();
+      if ($('#mgCount')) $('#mgCount').textContent = 'إجمالي ' + rows.length + ' منتج (من كتالوج الموقع)';
+    }).catch(function (e2) {
+      if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">' +
+        esc((err && err.message) || e2.message || 'مقدرناش نحمّل المنتجات') +
+        ' — <button type="button" class="btn btn-soft btn-sm" id="mgRetry">حاول تاني</button></td></tr>';
+      if ($('#mgRetry')) $('#mgRetry').onclick = loadManage;
+    });
+  }
   function loadManage() {
     var tb = $('#mgTable tbody');
     if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">بنحمّل…</td></tr>';
-    SB.adminProducts((($('#mgSearch') || {}).value || '').trim()).then(function (rows) {
+    var q = (($('#mgSearch') || {}).value || '').trim();
+    SB.adminProducts(q).then(function (rows) {
       MPRODS = rows || [];
+      if (!MPRODS.length) return manageFallback(tb, new Error('مفيش منتجات من استعلام الأدمن'));
       paintManage();
     }).catch(function (e) {
-      if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل المنتجات') + '</td></tr>';
+      manageFallback(tb, e);
     });
   }
+  $('#payFilter') && $('#payFilter').addEventListener('change', loadPayouts);
+  $('#paySearch') && $('#paySearch').addEventListener('input', function () {
+    clearTimeout(window.__payT); window.__payT = setTimeout(loadPayouts, 350);
+  });
+  $('#cbSearch') && $('#cbSearch').addEventListener('input', function () {
+    clearTimeout(window.__cbT); window.__cbT = setTimeout(loadCustCashback, 400);
+  });
+  $('#mngAddCat') && $('#mngAddCat').addEventListener('click', function () {
+    var inp = $('#mngNewCat');
+    var label = ((inp || {}).value || '').trim();
+    if (label.length < 2) { toast('اكتب اسم القسم'); return; }
+    var b = this; b.disabled = true; b.textContent = 'بنضيف…';
+    SB.addCategory(label).then(function () {
+      b.disabled = false; b.textContent = 'إضافة قسم';
+      if (inp) inp.value = '';
+      toast('اتضاف القسم ✅');
+      loadCatTable(); loadCats();
+    }).catch(function (e) {
+      b.disabled = false; b.textContent = 'إضافة قسم';
+      toast('مقدرناش نضيف القسم: ' + (e.message || e));
+    });
+  });
   $('#mgSearch') && $('#mgSearch').addEventListener('input', function () {
     clearTimeout(window.__mgT);
     window.__mgT = setTimeout(loadManage, 350);
@@ -1072,6 +1122,17 @@
     if ($('#stWa')) $('#stWa').value = si.support_wa || $('#stWa').value || '';
     if ($('#stMail')) $('#stMail').value = si.support_email || $('#stMail').value || '';
     if ($('#stPhone')) $('#stPhone').value = si.site_phone || $('#stPhone').value || '';
+    var txt = [
+      ['#stHeroT', si.hero_title, 'منتجات بيتية وإلكترونيات بأسعار واضحة'],
+      ['#stHeroS', si.hero_sub, 'الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة'],
+      ['#stShipN', si.ship_note, 'الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.'],
+      ['#stPayN', si.pay_note, 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.'],
+      ['#stFootN', si.foot_note, 'شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة']
+    ];
+    txt.forEach(function (t) {
+      var el = $(t[0]);
+      if (el) el.value = t[1] || el.value || t[2];
+    });
   }
   function loadSite() {
     var st = $('#stState');
@@ -1093,7 +1154,12 @@
       ['site_name', ($('#stName') || {}).value],
       ['support_wa', (($('#stWa') || {}).value || '').replace(/\D/g, '')],
       ['support_email', ($('#stMail') || {}).value],
-      ['site_phone', (($('#stPhone') || {}).value || '').replace(/\D/g, '')]
+      ['site_phone', (($('#stPhone') || {}).value || '').replace(/\D/g, '')],
+      ['hero_title', ($('#stHeroT') || {}).value],
+      ['hero_sub', ($('#stHeroS') || {}).value],
+      ['ship_note', ($('#stShipN') || {}).value],
+      ['pay_note', ($('#stPayN') || {}).value],
+      ['foot_note', ($('#stFootN') || {}).value]
     ];
     Promise.all(pairs.map(function (p) { return SB.adminSaveSite(p[0], p[1] || ''); }))
       .then(function () {
@@ -1154,8 +1220,24 @@
     var box = $('#admPayList');
     if (!box) return;
     box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
-    SB.adminPayouts().then(function (rows) {
-      rows = rows || [];
+    SB.adminPayouts().then(function (all) {
+      var rows = all || [];
+      var f = (($('#payFilter') || {}).value || '');
+      var q = (($('#paySearch') || {}).value || '').trim().toLowerCase();
+      var sum = function (st) { return rows.filter(function (r) { return (r.status || '') === st; })
+        .reduce(function (s2, r) { return s2 + (Number(r.amount) || 0); }, 0); };
+      var stat = $('#admPayStat');
+      if (stat) {
+        stat.innerHTML =
+          '<span>كل الطلبات <b>' + rows.length + '</b></span>' +
+          '<span>قيد المراجعة <b>' + rows.filter(function (r) { return (r.status || '') === 'قيد المراجعة'; }).length +
+            '</b> (' + money(sum('قيد المراجعة')) + ')</span>' +
+          '<span>مقبول <b>' + money(sum('مقبول') + sum('مدفوع')) + '</b></span>';
+      }
+      if (f) rows = rows.filter(function (r) { return (r.status || '') === f; });
+      if (q) rows = rows.filter(function (r) {
+        return String((r.marketer || '') + ' ' + (r.email || '') + ' ' + (r.account || '') + ' ' + (r.ref || '')).toLowerCase().indexOf(q) >= 0;
+      });
       if ($('#payCount')) $('#payCount').textContent = rows.filter(function (r) { return r.status === 'قيد المراجعة'; }).length;
       box.innerHTML = rows.length ? rows.map(function (r) {
         var cls = r.status === 'مقبول' || r.status === 'مدفوع' ? 'delivered' : (r.status === 'مرفوض' ? 'cancelled' : 'pending');
@@ -1408,8 +1490,30 @@
     var box = $('#admCbList');
     if (!box) return;
     box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
-    SB.adminCustomerCashback('').then(function (rows) {
-      rows = rows || [];
+    SB.adminCustomerCashback('').then(function (all) {
+      var rows = all || [];
+      var q = (($('#cbSearch') || {}).value || '').trim();
+      var stat = $('#admCbStat');
+      if (stat) {
+        var av = rows.filter(function (r) { return r.status === 'available'; });
+        var pd = rows.filter(function (r) { return r.status === 'paid'; });
+        stat.innerHTML =
+          '<span>كل الكاش باك <b>' + rows.length + '</b></span>' +
+          '<span>متاح <b>' + money(av.reduce(function (s2, r) { return s2 + (Number(r.amount) || 0); }, 0)) + '</b></span>' +
+          '<span>اتدفع <b>' + money(pd.reduce(function (s2, r) { return s2 + (Number(r.amount) || 0); }, 0)) + '</b></span>';
+      }
+      if (q) {
+        SB.adminCustomerCashback(q).then(function (r2) { paintCbList(box, r2 || []); }).catch(function () { paintCbList(box, rows); });
+        return;
+      }
+      paintCbList(box, rows);
+    }).catch(function (e) {
+      if (box) box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل الكاش باك') + '</div>';
+    });
+  }
+  function paintCbList(box, rows) {
+    if (!box) return;
+    {
       box.innerHTML = rows.length ? rows.map(function (r) {
         var st = r.status === 'available' ? 'متاح' : (r.status === 'paid' ? 'مدفوع' :
           (r.status === 'applied' ? 'اتخصم من الأوردر' : 'منتظر'));
@@ -1424,10 +1528,8 @@
             (r.marketer_ref ? ' · كود ' + esc(r.marketer_ref) : '') + '</p>' +
           '<small class="req-date">' + (r.due_at ? ('بيتاح: ' + fmtDate(r.due_at)) : fmtDate(r.created_at)) + '</small>' +
           '</div>';
-      }).join('') : '<div class="dash-empty">مفيش كاش باك عملاء لحد الآن.</div>';
-    }).catch(function (e) {
-      box.innerHTML = '<div class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل كاش باك العملاء') + '</div>';
-    });
+      }).join('') : '<div class="dash-empty">مفيش كاش باك عملاء لحد الآن — الكاش باك بيظهر هنا بعد تسليم الطلب بـ 14 يوم.</div>';
+    }
   }
 
   /* ---------------- أسئلة وأجوبة البوت (المساعد الذكي) ---------------- */
@@ -1449,7 +1551,7 @@
             (f.active ? 'إيقاف' : 'تشغيل') + '</button>' +
         '</div>' +
       '</div>';
-    }).join('') : '<div class="dash-empty">مفيش أسئلة لسه — اكتب أول سؤال فوق.</div>';
+    }).join('') : '<div class="dash-empty">مفيش أسئلة محفوظة لسه — اكتب أول سؤال فوق، أو اضغط «ضيف أسئلة جاهزة» وعدّلها بعدين.</div>';
   }
   function loadFaq() {
     var box = $('#faqList');
@@ -1462,6 +1564,38 @@
     if ($('#faqS')) $('#faqS').value = 100;
     if ($('#faqState')) $('#faqState').textContent = '';
   }
+  var FAQ_DEFAULTS = [
+    ['الشحن بياخد كام يوم؟', 'الشحن لكل محافظات مصر وبيوصل من يوم لـ 3 أيام عمل حسب المحافظة، وبنكلم العميل للتأكيد قبل الشحن.', 'شحن توصيل مدة'],
+    ['الدفع إزاي؟', 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك في إيدك.', 'دفع فلوس استلام'],
+    ['أقدر أرجّع المنتج؟', 'لو المنتج مش مطابق أو وصلك بايظ، رجّعه مع المندوب أو كلّمنا وهنستبدله — خلال 14 يوم من الاستلام.', 'استرجاع استبدال مرتجع'],
+    ['العمولة بتتحسب إمتى؟', 'العمولة بتتأكد فور تسليم الأوردر للعميل، والكاش باك بيتاح بعد 14 يوم من التسليم.', 'عمولة مسوق'],
+    ['إمتى أقبض العمولة؟', 'من لوحة المسوّق: اطلب سحب، والأدمن بيراجع ويحوّل على فودافون/انستا باي/تحويل بنكي.', 'سحب قبض تحويل'],
+    ['الكاش باك بيروح فين؟', 'تقدر تختاره يروح محفظتك، أو يتخصم من سعر الأوردر على طول.', 'كاش باك خصم محفظة'],
+    ['البونص إيه؟', 'بونص يومي 5 جنيه لكل أوردر متسلّم، وبونص شهري بشرائح أكبر.', 'بونص هدية'],
+    ['إزاي أتابع طلبي؟', 'افتح «طلباتي» واكتب رقم الأوردر اللي وصلك بعد الطلب، وهتشوف حالته.', 'تتبع طلب أوردر'],
+    ['المنتجات أصلية؟', 'كل منتجات لانج مختارة ومضمونة، ولو مش مطابقة للوصف بنستبدلها أو نرجّع فلوسك.', 'أصلي جودة ضمان'],
+    ['أطلب من غير حساب؟', 'أي حد يقدر يطلب من غير تسجيل — اكتب اسمك وموبايلك والمحافظة وخلص.', 'تسجيل حساب طلب']
+  ];
+  $('#faqSeed') && $('#faqSeed').addEventListener('click', function () {
+    var b = this;
+    if (!confirm('هيضيف 10 أسئلة وأجوبة جاهزة للمساعد. تحب نكمل؟')) return;
+    b.disabled = true; b.textContent = 'بنضيف…';
+    var i = 0, added = 0;
+    function next() {
+      if (i >= FAQ_DEFAULTS.length) {
+        b.disabled = false; b.textContent = '➕ ضيف أسئلة جاهزة (10)';
+        toast('اتضاف ' + added + ' سؤال للمساعد ✅');
+        loadFaq();
+        return;
+      }
+      var d = FAQ_DEFAULTS[i++];
+      SB.adminSaveFaq({ id: null, q: d[0], a: d[1], keywords: d[2], sort: 100, active: true })
+        .then(function () { added++; next(); })
+        .catch(function () { next(); });
+    }
+    next();
+  });
+
   $('#faqForm') && ($('#faqForm').onsubmit = function (e) {
     e.preventDefault();
     var q = (($('#faqQ') || {}).value || '').trim();

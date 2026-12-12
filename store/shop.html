@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270121a" />
-<link rel="stylesheet" href="assets/store.css?v=20270121a" />
+<link rel="stylesheet" href="assets/style.css?v=20270122a" />
+<link rel="stylesheet" href="assets/store.css?v=20270122a" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270121a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122a" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -55,6 +55,10 @@ body{ background:#f6f7fc; }
 .shop-cats button.on{background:var(--shop); border-color:var(--shop); color:#fff}
 .shop-cats small{color:inherit; opacity:.75; font-weight:700}
 
+.shop-tabs{display:flex; gap:.45rem; flex-wrap:wrap; margin:.2rem 0 .6rem}
+.shop-tab{display:inline-flex; align-items:center; gap:.35rem; background:#fff; border:1px solid #eef0fa; border-radius:999px; padding:.32rem .7rem; font-size:.8rem; font-weight:800; color:#3b4360; text-decoration:none}
+.shop-tab b{background:#f2f3fb; border-radius:999px; padding:0 .4rem; font-size:.72rem; color:#5b6480}
+.shop-sec{margin-top:.9rem}
 .shop-sec-h{display:flex; align-items:center; gap:.5rem; margin:.6rem 0 .55rem; font-family:var(--font-head); font-size:1rem; color:#20263f}
 .shop-sec-h::after{content:''; flex:1; height:1px; background:#e6e9f5}
 .shop-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.85rem}
@@ -111,15 +115,28 @@ body{ background:#f6f7fc; }
   <div class="shop-gallery" id="shopGallery" hidden></div>
   <div class="shop-cats" id="shopCats"></div>
 
-  <section id="bestSec" hidden>
+  <div class="shop-tabs" id="shopTabs">
+    <a href="cart.html" class="shop-tab">🛒 السلة <b id="shopCartN">0</b></a>
+    <a href="wishlist.html" class="shop-tab">❤️ المفضلة <b id="shopWishN">0</b></a>
+    <a href="marketer.html" class="shop-tab">📊 لوحة المسوّق</a>
+  </div>
+
+  <section class="shop-sec" id="newSec">
+    <h2 class="shop-sec-h" id="latestHead">أحدث المنتجات</h2>
+    <div class="shop-grid" id="shopGrid"><div class="shop-empty">بنحمّل…</div></div>
+  </section>
+
+  <section class="shop-sec" id="bestSec" hidden>
     <h2 class="shop-sec-h">الأكثر مبيعًا</h2>
     <div class="shop-grid" id="bestGrid"></div>
   </section>
 
-  <section>
-    <h2 class="shop-sec-h" id="latestHead">أحدث المنتجات</h2>
-    <div class="shop-grid" id="shopGrid"><div class="shop-empty">بنحمّل…</div></div>
+  <section class="shop-sec" id="viewSec" hidden>
+    <h2 class="shop-sec-h">الأكثر مشاهدة</h2>
+    <div class="shop-grid" id="viewGrid"></div>
   </section>
+
+  <div id="catSecs"></div>
 
   <div class="shop-faq">
     <h2>أسئلة سريعة</h2>
@@ -173,8 +190,8 @@ body{ background:#f6f7fc; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270121a"></script>
-<script src="assets/sb.js?v=20270121a"></script>
+<script src="assets/eg-cities.js?v=20270122a"></script>
+<script src="assets/sb.js?v=20270122a"></script>
 <script>
 (function () {
   'use strict';
@@ -216,6 +233,8 @@ body{ background:#f6f7fc; }
         (desc ? '<small>' + esc(desc) + '</small>' : '') +
         '<div class="shop-acts">' +
           '<button type="button" class="btn btn-brand btn-sm" data-order="' + esc(p.id) + '">اطلب</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-add="' + esc(p.id) + '" title="أضف للسلة">🛒</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-wishmk="' + esc(p.id) + '" title="المفضلة">❤️</button>' +
           (landing ? '<a class="btn btn-soft btn-sm" href="' + esc(landing) + '">صفحة العرض</a>' : '') +
         '</div>' +
       '</div></article>';
@@ -278,6 +297,14 @@ body{ background:#f6f7fc; }
     });
     var head = $('#latestHead');
     if (head) head.textContent = CAT ? ('أحدث المنتجات في «' + CAT + '»') : 'أحدث المنتجات';
+    /* نخفي أي قسم كله متخفي */
+    Array.prototype.forEach.call(document.querySelectorAll('#catSecs .shop-sec'), function (sec) {
+      var vis = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll('.shop-card'), function (c) {
+        if (c.style.display !== 'none') vis++;
+      });
+      sec.style.display = vis ? '' : 'none';
+    });
   }
 
   function paint(data) {
@@ -302,19 +329,82 @@ body{ background:#f6f7fc; }
     paintGallery(STORE.images);
     paintCats(ps);
 
-    var best = ps.filter(function (p) { return Number(p.sold) > 0; })
-      .sort(function (a, b) { return Number(b.sold) - Number(a.sold); }).slice(0, 4);
-    if (best.length) {
-      $('#bestGrid').innerHTML = best.map(card).join('');
-      $('#bestSec').hidden = false;
-    } else {
-      $('#bestSec').hidden = true;
-    }
-
-    var latest = ps.slice().sort(function (a, b) { return Number(b.id) - Number(a.id); });
+    /* أحدث المنتجات */
+    var latest = ps.slice().sort(function (a, b) {
+      var da = Date.parse(a.created_at || '') || 0, db = Date.parse(b.created_at || '') || 0;
+      return db - da || Number(b.id) - Number(a.id);
+    });
     $('#shopGrid').innerHTML = latest.length ? latest.map(card).join('')
       : '<div class="shop-empty">المتجر لسه فاضي — صاحبه بيضيف منتجاته قريب.</div>';
-    if ($('#shopCats').hidden) { /* no-op */ }
+
+    /* الأكثر مبيعًا */
+    var best = ps.filter(function (p) { return Number(p.sold) > 0; })
+      .sort(function (a, b) { return Number(b.sold) - Number(a.sold); }).slice(0, 8);
+    if (best.length) { $('#bestGrid').innerHTML = best.map(card).join(''); $('#bestSec').hidden = false; }
+    else $('#bestSec').hidden = true;
+
+    /* الأكثر مشاهدة */
+    var views = ps.filter(function (p) { return Number(p.views) > 0; })
+      .sort(function (a, b) { return Number(b.views) - Number(a.views); }).slice(0, 8);
+    if (views.length) { $('#viewGrid').innerHTML = views.map(card).join(''); $('#viewSec').hidden = false; }
+    else $('#viewSec').hidden = true;
+
+    /* الأقسام — كل قسم تحت التاني زي المتجر الأساسي */
+    var groups = {}, order = [];
+    ps.forEach(function (p) {
+      var c = (p.category || 'منتجات').trim() || 'منتجات';
+      if (!groups[c]) { groups[c] = []; order.push(c); }
+      groups[c].push(p);
+    });
+    var CAT_ORDER = ['المنزل والمطبخ', 'إلكترونيات', 'الصحة والجمال', 'مستلزمات الأطفال', 'ألعاب وترفيه',
+      'رياضة', 'مستلزمات السيارات', 'إكسسوارات وشنط', 'هدايا'];
+    order.sort(function (a, b) {
+      var ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+      if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+      return ia - ib || groups[b].length - groups[a].length;
+    });
+    var box = $('#catSecs');
+    box.innerHTML = order.map(function (c, i) {
+      return '<section class="shop-sec" data-catsec="' + esc(c) + '">' +
+        '<h2 class="shop-sec-h">' + esc(c) + ' <small style="color:#8b92ab; font-weight:800">(' + groups[c].length + ')</small></h2>' +
+        '<div class="shop-grid">' + groups[c].map(card).join('') + '</div>' +
+        (order.length > 1 && i === order.length - 1
+          ? '<div style="text-align:center; margin:.6rem 0"><a class="btn btn-soft btn-sm" href="category.html">كل الأقسام ‹</a></div>' : '') +
+      '</section>';
+    }).join('');
+    paintBadges();
+  }
+
+  /* ---------- السلة والمفضلة زي المتجر الأساسي ---------- */
+  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function cartList() { var a = rd('ds_cart', []); return Array.isArray(a) ? a : []; }
+  function wishList() { var a = rd('ds_wish', []); return Array.isArray(a) ? a : []; }
+  function paintBadges() {
+    var c = cartList().reduce(function (s, i) { return s + (Number(i.qty) || 1); }, 0);
+    var w = wishList().length;
+    if ($('#shopCartN')) $('#shopCartN').textContent = c.toLocaleString('ar-EG');
+    if ($('#shopWishN')) $('#shopWishN').textContent = w.toLocaleString('ar-EG');
+  }
+  function addToCart(p) {
+    if (!p) return;
+    var uid = 'mkp:' + p.id;
+    var a = cartList();
+    var hit = a.filter(function (x) { return x.uid === uid; })[0];
+    if (hit) hit.qty = (Number(hit.qty) || 1) + 1;
+    else a.push({ uid: uid, key: 'mkp:' + p.id, name: p.name, price: Number(p.price) || 0, qty: 1, image: p.image_url || '', store: ref });
+    wr('ds_cart', a); paintBadges();
+    if ($('#toast2')) { $('#toast2').textContent = 'اتضاف للسلة ✅'; $('#toast2').classList.add('show');
+      clearTimeout(window.__mkTo); window.__mkTo = setTimeout(function () { $('#toast2').classList.remove('show'); }, 1800); }
+  }
+  function toggleWish(p) {
+    if (!p) return;
+    var k = 'mkp:' + p.id;
+    var a = wishList();
+    var has = a.some(function (x) { return (x.uid || x.key) === k; });
+    a = has ? a.filter(function (x) { return (x.uid || x.key) !== k; })
+            : a.concat([{ uid: k, key: 'mkp:' + p.id, name: p.name, price: Number(p.price) || 0, image: p.image_url || '', store: ref }]);
+    wr('ds_wish', a); paintBadges();
   }
 
   function shipOf(gov) { return Number(SHIP[gov]) || 0; }
@@ -363,6 +453,18 @@ body{ background:#f6f7fc; }
       CAT = cat.getAttribute('data-filter') || '';
       Array.prototype.forEach.call(document.querySelectorAll('#shopCats button'), function (b) { b.classList.toggle('on', b === cat); });
       applyFilter();
+      return;
+    }
+    var add = e.target.closest && e.target.closest('[data-add]');
+    if (add) {
+      var pa = (STORE.products || []).filter(function (x) { return String(x.id) === String(add.getAttribute('data-add')); })[0];
+      addToCart(pa); return;
+    }
+    var wsh = e.target.closest && e.target.closest('[data-wishmk]');
+    if (wsh) {
+      var pw = (STORE.products || []).filter(function (x) { return String(x.id) === String(wsh.getAttribute('data-wishmk')); })[0];
+      toggleWish(pw);
+      wsh.textContent = wishList().some(function (x) { return (x.uid || x.key) === ('mkp:' + (pw && pw.id)); }) ? '💖' : '❤️';
       return;
     }
     var b = e.target.closest && e.target.closest('[data-order]');

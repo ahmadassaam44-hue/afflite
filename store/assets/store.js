@@ -282,7 +282,7 @@
           '<div class="foot-brand">' +
             '<a class="foot-logo" href="index.html"><span class="logo-mark">L</span>' +
               '<span><b>لانج-lang</b></span></a>' +
-            '<p>منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. الدفع عند الاستلام، والشحن لكل المحافظات، وطلب في دقيقة.</p>' +
+            '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. الدفع عند الاستلام، والشحن لكل المحافظات، وطلب في دقيقة.</p>' +
           '</div>' +
           '<div class="foot-col"><h4>المتجر</h4>' +
             '<a href="index.html">الرئيسية</a><a href="category.html">الأقسام</a>' +
@@ -306,6 +306,17 @@
           si = si || {};
           var waNum = String(si.support_wa || '').replace(/\D/g, '');
           var mailAddr = String(si.support_email || '').trim();
+          /* سطر الشريط العلوي والفوتر من إعدادات الأدمن */
+          if (si.foot_note) {
+            var fn = document.getElementById('footNote');
+            if (fn) fn.textContent = si.foot_note;
+            var tl = document.querySelector('.topbar .tb-line');
+            if (tl) {
+              var sup = document.getElementById('tbSupport');
+              tl.textContent = si.foot_note;
+              if (sup) { tl.appendChild(document.createTextNode(' ')); tl.appendChild(sup); }
+            }
+          }
           if (!document.getElementById('waFab') && document.body.getAttribute('data-page') !== 'support') {
             var fab = document.createElement('a');
             fab.id = 'waFab';
@@ -433,6 +444,17 @@
   function pageHome() {
     var box = ensureBox('homeSections');
     box.innerHTML = '<div class="empty">بنحمّل المنتجات…</div>';
+
+    /* نصوص الهيرو من إعدادات الأدمن */
+    if (window.SB && window.SB.siteInfo) {
+      window.SB.siteInfo().then(function (si) {
+        si = si || {};
+        var h1 = document.querySelector('.hero h1');
+        var hp = document.querySelector('.hero p');
+        if (h1 && si.hero_title) h1.textContent = si.hero_title;
+        if (hp && si.hero_sub) hp.innerHTML = esc(si.hero_sub) + ' — <b id="heroCount">' + (($('#heroCount') || {}).textContent || '') + '</b> منتج';
+      }).catch(function () {});
+    }
 
     window.SB.allProducts().then(function (all) {
       if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('ar-EG');
@@ -1703,6 +1725,28 @@
   /* ---------------- شات بوت العميل (المساعدة السريعة) ---------------- */
   var BOT = { open: false, busy: false, hist: [] };
 
+  /* محادثة كل زائر/مستخدم بتتحفظ لوحدها — مفيش مشاركة بين الناس */
+  function botWho() {
+    var id = '';
+    try {
+      var u = window.SB && window.SB.user && window.SB.user();
+      id = (u && u.email) ? ('u:' + String(u.email).toLowerCase()) : ('v:' + visitorId());
+    } catch (e) { id = 'v:' + visitorId(); }
+    return id;
+  }
+  function botStoreKey() { return 'ds_botchat_v1:' + botWho(); }
+  function botLoad() {
+    try {
+      var raw = localStorage.getItem(botStoreKey());
+      var arr = raw ? JSON.parse(raw) : [];
+      BOT.hist = Array.isArray(arr) ? arr.filter(function (m) { return m && m.who && m.text; }).slice(-60) : [];
+    } catch (e) { BOT.hist = []; }
+    return BOT.hist;
+  }
+  function botSave() {
+    try { localStorage.setItem(botStoreKey(), JSON.stringify(BOT.hist.slice(-60))); } catch (e) {}
+  }
+
   function botShell() {
     if ($('#shopBot')) return;
     var wrap = document.createElement('div');
@@ -1712,6 +1756,7 @@
         '<header class="bot-head">' +
           '<span class="bot-av">L</span>' +
           '<div><b>مساعد لانج</b><small>اسأل عن منتج، شحن، أو أوردر</small></div>' +
+          '<button type="button" class="bot-x" id="botClear" aria-label="مسح المحادثة" title="مسح المحادثة">🗑</button>' +
           '<button type="button" class="bot-x" id="botX" aria-label="إغلاق">✕</button>' +
         '</header>' +
         '<div class="bot-msgs" id="botMsgs"></div>' +
@@ -1731,9 +1776,19 @@
       '</button>';
     document.body.appendChild(wrap);
 
+    /* رجّع الرسائل المحفوظة بتاعت الشخص ده لو موجودة */
+    botLoad().forEach(function (m) { botPaint(m.who, m.text); });
+
     var panel = $('#shopBot');
     $('#botFab').onclick = function () { BOT.open = !BOT.open; panel.hidden = !BOT.open; if (BOT.open) { $('#botInput').focus(); botHello(); } };
     $('#botX').onclick = function () { BOT.open = false; panel.hidden = true; };
+    $('#botClear').onclick = function () {
+      if (!confirm('تمسح المحادثة المحفوظة بتاعتك؟')) return;
+      BOT.hist = [];
+      try { localStorage.removeItem(botStoreKey()); } catch (e) {}
+      var bx = $('#botMsgs'); if (bx) bx.innerHTML = '';
+      botHello();
+    };
     $('#botForm').onsubmit = function (e) { e.preventDefault(); var v = ($('#botInput').value || '').trim(); $('#botInput').value = ''; if (v) botAsk(v); };
     document.addEventListener('click', function (e) {
       var c = e.target.closest && e.target.closest('[data-botq]');
@@ -1741,7 +1796,7 @@
     });
   }
 
-  function botPush(who, text) {
+  function botPaint(who, text) {
     var box = $('#botMsgs');
     if (!box) return;
     var el = document.createElement('div');
@@ -1749,7 +1804,11 @@
     el.innerHTML = '<span class="bot-tx">' + esc(text).replace(/\n/g, '<br/>') + '</span>';
     box.appendChild(el);
     box.scrollTop = box.scrollHeight;
+  }
+  function botPush(who, text) {
+    botPaint(who, text);
     BOT.hist.push({ who: who, text: text });
+    botSave();
   }
   function botHello() {
     if (BOT.hist.length) return;

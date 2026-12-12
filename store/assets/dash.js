@@ -1285,6 +1285,24 @@
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
     ST.aiHist.push({ who: who, text: text });
+    aiHistSave();
+  }
+  /* محادثة المساعد محفوظة لكل مسوّق لوحده */
+  function aiHistKey() {
+    var em = '';
+    try { var u = SB.user(); em = (u && u.email) ? String(u.email).toLowerCase() : ''; } catch (e) {}
+    return 'ds_aihist_v1:' + (em || 'anon');
+  }
+  function aiHistSave() {
+    try { localStorage.setItem(aiHistKey(), JSON.stringify(ST.aiHist.slice(-60))); } catch (e) {}
+  }
+  function aiHistLoad() {
+    try {
+      var a = JSON.parse(localStorage.getItem(aiHistKey()) || '[]');
+      if (Array.isArray(a) && a.length) {
+        a.slice(-60).forEach(function (m) { if (m && m.who && m.text) aiBubble(m.who, m.text); });
+      }
+    } catch (e) {}
   }
   function aiSpeak(text) {
     if (!ST.aiVoice || !window.speechSynthesis) return;
@@ -1545,6 +1563,7 @@
   if ($('#aiClear')) $('#aiClear').addEventListener('click', function () {
     ST.aiHist = [];
     if ($('#aiChat')) $('#aiChat').innerHTML = '';
+    try { localStorage.removeItem(aiHistKey()); } catch (e) {}
     aiIntro();
     toast('اتمسحت المحادثة');
   });
@@ -1679,7 +1698,7 @@
     loadShip();
     loadCalc();
     loadFaq(); paintAiPicks(); paintOrderPicks(); paintWallet();
-    if (!ST.aiHist.length) aiIntro();
+    if (!ST.aiHist.length) { aiHistLoad(); if (!ST.aiHist.length) aiIntro(); }
 
     if (window.EG) { fillGov($('#ofGov'), ''); fillCity($('#ofCity'), ''); }
 

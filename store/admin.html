@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270121a" />
-<link rel="stylesheet" href="assets/store.css?v=20270121a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270122a" />
+<link rel="stylesheet" href="assets/store.css?v=20270122a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270121a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270121a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270122a" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -325,6 +325,11 @@
           <label>رقم واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
           <label>إيميل الدعم<input id="stMail" type="email" placeholder="support@example.com" dir="ltr" /></label>
           <label>رقم التليفون (اختياري)<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+          <label class="full">عنوان الهيرو<input id="stHeroT" type="text" placeholder="منتجات بيتية وإلكترونيات بأسعار واضحة" /></label>
+          <label class="full">سطر تحت الهيرو<input id="stHeroS" type="text" placeholder="الدفع عند الاستلام — شحن لكل المحافظات" /></label>
+          <label class="full">نص الشحن<input id="stShipN" type="text" placeholder="الشحن لكل المحافظات من 1 لـ 3 أيام" /></label>
+          <label class="full">نص الدفع<input id="stPayN" type="text" placeholder="الدفع عند الاستلام" /></label>
+          <label class="full">سطر الفوتر<input id="stFootN" type="text" placeholder="شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة" /></label>
         </div>
         <div class="db-actions" style="margin-top:.7rem">
           <button type="button" class="btn btn-brand btn-sm" id="stSave">حفظ البيانات</button>
@@ -335,8 +340,10 @@
 
     <section class="adm-pane" id="ap-manage" hidden>
       <div class="panel">
-        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">الأقسام</h3></div>
-        <p class="hint" style="margin:0 0 .6rem">تعديل اسم القسم بيغيّر الاسم عند كل المنتجات اللي فيه. الحذف بيحط منتجات القسم «بدون تصنيف» — مفيش منتجات بتتشال.</p>
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">الأقسام</h3>
+          <span class="inline-add"><input id="mngNewCat" type="text" placeholder="اسم قسم جديد" /><button type="button" class="btn btn-brand btn-sm" id="mngAddCat">إضافة قسم</button></span>
+        </div>
+        <p class="hint" style="margin:0 0 .6rem">تعديل اسم القسم بيغيّر الاسم عند كل المنتجات اللي فيه. الحذف بيحط منتجات القسم «بدون تصنيف» — مفيش منتجات بتتشال. أي قسم تضيفه هنا بيظهر في المتجر وفي قايمة المنتج.</p>
         <div class="table-wrap">
           <table class="dash-table" id="ctTable">
             <thead><tr><th>القسم</th><th>المنتجات</th><th></th></tr></thead>
@@ -362,7 +369,18 @@
 
     <section class="adm-pane" id="ap-payouts" hidden>
       <div class="panel">
-        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">طلبات سحب العمولة</h3></div>
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">طلبات سحب العمولة</h3>
+          <div class="db-actions">
+            <select id="payFilter" aria-label="فلترة الطلبات">
+              <option value="">كل الطلبات</option>
+              <option value="قيد المراجعة">قيد المراجعة</option>
+              <option value="مقبول">مقبول</option>
+              <option value="مرفوض">مرفوض</option>
+            </select>
+            <input type="search" id="paySearch" placeholder="ابحث باسم/رقم المسوّق" />
+          </div>
+        </div>
+        <div id="admPayStat" class="adm-stat3"></div>
         <div id="admPayList"><div class="dash-empty">بنحمّل…</div></div>
       </div>
     </section>
@@ -405,6 +423,10 @@
       <div class="panel">
         <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">كاش باك العملاء</h3><span class="hint" style="margin:0">بيتاح بعد 14 يوم من التسليم</span></div>
         <p class="hint" style="margin:.2rem 0 .6rem">الكاش باك اللي العميل اختاره في محفظته، أو اللي المسوّق كتب له رقم محفظته/انستا باي عشان يستلم عليه. الخصم على الأوردر بيظهر بحالة «اتخصم من الأوردر».</p>
+        <div id="admCbStat" class="adm-stat3"></div>
+        <div class="db-head" style="margin:.2rem 0 .5rem">
+          <input type="search" id="cbSearch" placeholder="ابحث بالرقم أو اسم العميل أو كود المسوّق" />
+        </div>
         <div id="admCbList"><div class="dash-empty">بنحمّل…</div></div>
       </div>
     </section>
@@ -429,6 +451,7 @@
           </label>
           <div class="full" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center">
             <button class="btn btn-brand" id="faqSave" type="submit">حفظ السؤال</button>
+            <button class="btn btn-cta" type="button" id="faqSeed">➕ ضيف أسئلة جاهزة (10)</button>
             <button class="btn btn-soft" type="button" id="faqReset">سؤال جديد</button>
             <span id="faqState" style="font-weight:800; color:var(--muted)"></span>
           </div>
@@ -445,10 +468,10 @@
 </div>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270121a"></script>
-<script src="assets/sb.js?v=20270121a"></script>
-<script src="assets/store.js?v=20270121a"></script>
-<script src="assets/xlsx.full.min.js?v=20270121a"></script>
-<script src="assets/admin.js?v=20270121a"></script>
+<script src="assets/eg-cities.js?v=20270122a"></script>
+<script src="assets/sb.js?v=20270122a"></script>
+<script src="assets/store.js?v=20270122a"></script>
+<script src="assets/xlsx.full.min.js?v=20270122a"></script>
+<script src="assets/admin.js?v=20270122a"></script>
 </body>
 </html>

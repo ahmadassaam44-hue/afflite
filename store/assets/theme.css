@@ -40,6 +40,23 @@ body{background:var(--bg); color:var(--ink)}
   font-size:.84rem;
 }
 .topbar b{background:rgba(255,255,255,.22); padding:.05rem .45rem; border-radius:999px}
+/* الشريط العلوي بعرض الصفحة كله (مش محبوس في عمود) */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem 1rem;
+  flex-wrap:wrap; width:100%; max-width:none; margin:0; box-sizing:border-box;
+  padding:.5rem clamp(1rem,3vw,2.5rem);
+}
+.topbar .tb-line{flex:1 1 320px; text-align:start; min-width:0}
+.topbar .tb-links{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap}
+.topbar .tb-links a{color:#fff; text-decoration:none; font-weight:800; font-size:.8rem;
+  border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:.2rem .7rem; white-space:nowrap}
+.topbar .tb-links a:hover{background:rgba(255,255,255,.16)}
+.topbar .tb-links a.tb-join{background:#fff; color:#5b4bff; border-color:#fff}
+@media (max-width:640px){
+  .topbar{justify-content:center; text-align:center; padding:.5rem .75rem}
+  .topbar .tb-line{flex:1 1 100%; text-align:center; font-size:.78rem}
+  .topbar .tb-links{justify-content:center}
+}
 
 /* ---------- هيدر زجاجي ---------- */
 header.site{
@@ -596,4 +613,21 @@ main > .wrap:last-child{padding-bottom:2.2rem}
   display:inline-block; margin-top:.35rem; background:#eefbf3; color:#128a54;
   border:1px solid #cceedd; border-radius:999px; padding:.18rem .6rem;
   font-size:.74rem; font-weight:800;
+}
+
+/* ============ أي كتابة في خانة لازم تبان سودا (20270122) ============ */
+input, textarea, select{
+  color:#111 !important; -webkit-text-fill-color:#111; caret-color:#111;
+  background-color:#fff;
+}
+input::placeholder, textarea::placeholder{color:#7c829a !important; opacity:1; -webkit-text-fill-color:#7c829a}
+select option{color:#111; background:#fff}
+/* خانة البحث في الهيدر: خلفية فاتحة ونص أسود */
+header.site .search input, .search input{
+  background:#fff !important; color:#111 !important; border:1px solid #e3e6f2 !important;
+}
+.search input::placeholder{color:#7c829a !important}
+/* إعدادات الأدمن والمسوّق: خانات على بانلات فاتحة */
+input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"]{
+  background-color:transparent; -webkit-text-fill-color:initial;
 }
