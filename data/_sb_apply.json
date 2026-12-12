@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:05:00Z",
+ "at": "2026-12-12T19:10:12Z",
  "steps": [
   {
    "step": "migration",
@@ -143,6 +143,10 @@
   },
   {
    "step": "admin_uid",
+   "ok": true
+  },
+  {
+   "step": "probe_email",
    "ok": true
   },
   {
@@ -449,7 +453,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 6,
+    "users": 7,
     "stores": 2,
     "landings": 0
    }
@@ -485,20 +489,25 @@
    "user"
   ]
  },
+ "probe_email": "probe_1797102642@example.com",
+ "login_probe": {
+  "ok": true,
+  "user": "probe_1797102642@example.com"
+ },
  "login_admin_new": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba5-b486-7550-976a-88ef17a1471b\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26baa-2a91-7404-9da6-c7aa6818d181\"}"
  },
  "login_admin_old": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba5-b563-79c6-afc1-0a323b3bee8a\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26baa-2bd6-797d-af0f-feef7018cfbe\"}"
  },
  "login_amdin": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba5-b763-7f11-8398-a8258693d45d\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26baa-2d2b-7861-8e15-cc33c328a9d7\"}"
  },
  "admin_login": {
   "ok": false,
@@ -521,19 +530,15 @@
     },
     "emails": [
      {
-      "e": "amdin@lang.com",
-      "n": 1
-     },
-     {
-      "e": "admin@lang.com",
-      "n": 1
-     },
-     {
-      "e": "ahmadassaam44@gmail.com",
-      "n": 1
-     },
-     {
       "e": "probe_1797102025@example.com",
+      "n": 1
+     },
+     {
+      "e": "probe_1797102351@example.com",
+      "n": 1
+     },
+     {
+      "e": "probe_1797102642@example.com",
       "n": 1
      },
      {
@@ -545,7 +550,15 @@
       "n": 1
      },
      {
-      "e": "probe_1797102351@example.com",
+      "e": "amdin@lang.com",
+      "n": 1
+     },
+     {
+      "e": "admin@lang.com",
+      "n": 1
+     },
+     {
+      "e": "ahmadassaam44@gmail.com",
       "n": 1
      }
     ],
@@ -554,8 +567,8 @@
      "version": "1.3"
     },
     "auth_diag": {
-     "users": 7,
-     "identities": 7,
+     "users": 8,
+     "identities": 8,
      "auth_triggers": []
     },
     "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة\", \"pay_note\"",
@@ -635,7 +648,7 @@
      "deleted_at:timestamp with time zone",
      "is_anonymous:boolean"
     ],
-    "admin_users_list": 7,
+    "admin_users_list": 8,
     "auth_identities_cols": [
      "provider_id:text",
      "user_id:uuid",
@@ -655,8 +668,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "bc8dc6c2-441b-4fef-824d-a5dcad5d9e8b",
-    "req": 71,
+    "id": "9355abd2-7095-4217-a05d-67919b6d98a3",
+    "req": 72,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -665,33 +678,41 @@
  "ai_live_poll1": [
   {
    "r": {
-    "http": 200,
-    "text": "تمام",
-    "model": "gemini-3.5-flash",
-    "status": "done",
-    "fallback": false
+    "note": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pending"
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "text": "تمام",
-    "model": "gemini-3.5-flash",
-    "status": "done"
+    "note": "Request contains an invalid argument.",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pending",
+    "nothink": true
    }
   }
  ],
  "ai_live_poll3": [
   {
    "r": {
+    "http": 200,
     "text": "تمام",
-    "model": "gemini-3.5-flash",
-    "status": "done"
+    "model": "gemini-3.5-flash-lite",
+    "status": "done",
+    "fallback": true
    }
   }
  ],
  "ai_dbg_jobs": [
+  {
+   "id": "9355abd2-7095-4217-a05d-67919b6d98a3",
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "req_id": 74,
+   "model": "gemini-3.5-flash-lite"
+  },
   {
    "id": "bc8dc6c2-441b-4fef-824d-a5dcad5d9e8b",
    "status": "done",
@@ -705,37 +726,30 @@
    "err": "",
    "req_id": 70,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "43574e2a-2cf1-4dec-ba65-9fb6dab81079",
-   "status": "done",
-   "err": "",
-   "req_id": 69,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 71,
+   "id": 74,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sjuTKXwBd7mDAX68NuUp5nzYIEBAv2BpWcwghIbm5e1+MG9cB3JFt4EQ55IogYaCEW9+udu7+Ee+l0YPXKxGFhbo9"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3vJ8BKr509rb4+RiPh7b87C9ftcAKzchO19LevIUFiTiDUt7/PTKXA5QC3zt6aQ5RiqRh38Cfkt3OwVtUsIG/hlmB7"
   },
   {
-   "id": 70,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tsMiykEiJSegCq1RDypJ870F/VSG46gLvnVIzNK0dQwHMg4tqgHSK6xxiVlaUoBpi6pBlnLChCevXUedPSIAeWAEp"
+   "id": 73,
+   "status_code": 400,
+   "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 69,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3vwJ3i3UVk9s34Wuc8gUoLePecSxogLtKsGn46T7nTtxx+fn0YklF312YkXe1Msuvk3uCBVox8mCNksnlQ6T1pmI31"
+   "id": 72,
+   "status_code": 429,
+   "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
  ],
  "ai_live_poll4": [
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "status": "done"
    }
   }
@@ -744,7 +758,7 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "status": "done"
    }
   }
@@ -753,7 +767,7 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "status": "done"
    }
   }
@@ -762,26 +776,26 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash",
+    "model": "gemini-3.5-flash-lite",
     "status": "done"
    }
   }
  ],
  "ai_dbg_resp2": [
   {
-   "id": 71,
+   "id": 74,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sjuTKXwBd7mDAX68NuUp5nzYIEBAv2BpWcwghIbm5e1+MG9cB3JFt4EQ55IogYaCEW9+udu7+Ee+l0YPXKxGFhbo9"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3vJ8BKr509rb4+RiPh7b87C9ftcAKzchO19LevIUFiTiDUt7/PTKXA5QC3zt6aQ5RiqRh38Cfkt3OwVtUsIG/hlmB7"
   },
   {
-   "id": 70,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tsMiykEiJSegCq1RDypJ870F/VSG46gLvnVIzNK0dQwHMg4tqgHSK6xxiVlaUoBpi6pBlnLChCevXUedPSIAeWAEp"
+   "id": 73,
+   "status_code": 400,
+   "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 69,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3vwJ3i3UVk9s34Wuc8gUoLePecSxogLtKsGn46T7nTtxx+fn0YklF312YkXe1Msuvk3uCBVox8mCNksnlQ6T1pmI31"
+   "id": 72,
+   "status_code": 429,
+   "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
  ],
  "ai_cfg": [
@@ -805,6 +819,12 @@
  "ai_jobs_last": [
   {
    "status": "done",
+   "err": "Request contains an invalid argument.",
+   "model": "gemini-3.5-flash-lite",
+   "created_at": "2026-12-12 19:11:09.137716+00"
+  },
+  {
+   "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 19:05:55.237025+00"
@@ -814,12 +834,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 19:00:31.13803+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 18:55:05.849231+00"
   }
  ],
  "admin_accounts": [
@@ -836,14 +850,14 @@
  ],
  "auth_insert": [
   {
-   "id": "c5981385-d36c-4ac4-b238-3cb3a276973c",
+   "id": "6bba134b-5ad7-404e-b638-ff79e578330a",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "c5981385-d36c-4ac4-b238-3cb3a276973c"
+   "user_id": "6bba134b-5ad7-404e-b638-ff79e578330a"
   }
  ],
  "short_codes": [
@@ -1029,11 +1043,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -1048,16 +1066,12 @@
    "policyname": "orders_owner_select"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -1093,15 +1107,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
   },
   {
    "tablename": "services",
@@ -1326,7 +1340,7 @@
  ],
  "auth_users_total": [
   {
-   "n": 7
+   "n": 8
   }
  ],
  "mk_profile_cols": [
@@ -1349,9 +1363,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "B80BBE5",
+    "ref_code": "5C7DD15",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T19:08:24.170278+00:00",
+    "created_at": "2026-12-12T19:12:51.564553+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1647,7 +1661,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "B0542AA"
+   "rc": "13C2BA7"
   }
  ],
  "t_cleanup_smoke": [
