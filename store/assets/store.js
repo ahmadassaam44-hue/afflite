@@ -1726,13 +1726,21 @@
   var BOT = { open: false, busy: false, hist: [] };
 
   /* محادثة كل زائر/مستخدم بتتحفظ لوحدها — مفيش مشاركة بين الناس */
+  function botVisitor() {
+    try {
+      if (window.SB && window.SB.visitorId) return String(window.SB.visitorId());
+      var v = localStorage.getItem('ds_visitor');
+      if (!v) { v = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('ds_visitor', v); }
+      return v;
+    } catch (e) { return 'anon'; }
+  }
   function botWho() {
-    var id = '';
+    var em = '';
     try {
       var u = window.SB && window.SB.user && window.SB.user();
-      id = (u && u.email) ? ('u:' + String(u.email).toLowerCase()) : ('v:' + visitorId());
-    } catch (e) { id = 'v:' + visitorId(); }
-    return id;
+      em = (u && u.email) ? String(u.email).toLowerCase() : '';
+    } catch (e) {}
+    return em ? ('u:' + em) : ('v:' + botVisitor());
   }
   function botStoreKey() { return 'ds_botchat_v1:' + botWho(); }
   function botLoad() {

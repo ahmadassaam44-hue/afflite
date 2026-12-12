@@ -985,6 +985,16 @@
   if (!PANE_TITLES[FIRST]) FIRST = 'overview';
   $('#admTabs').hidden = false;
   showPane(FIRST);
+  /* تحميل بيانات التاب المفتوح من اللينك (#manage / #payouts / #faq …) */
+  try { loadTab(FIRST); } catch (x) { console.warn('tab load failed', FIRST, x); }
+
+  /* تغيير الـhash من غير ما تدوس على التاب */
+  window.addEventListener('hashchange', function () {
+    var t = (location.hash || '').replace('#', '');
+    if (!PANE_TITLES[t]) return;
+    showPane(t);
+    try { loadTab(t); } catch (x) { console.warn('tab load failed', t, x); }
+  });
 
   if (SB.adminCheck) {
     SB.adminCheck().then(function () {
