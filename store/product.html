@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270106a" />
-<link rel="stylesheet" href="assets/store.css?v=20270106a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270107a" />
+<link rel="stylesheet" href="assets/store.css?v=20270107a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,7 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270106a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270107a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270107a" />
 </head>
 <body data-page="product">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — أسعار واضحة وطلب في دقيقة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -46,7 +47,31 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/sb.js?v=20270106a"></script>
-<script src="assets/store.js?v=20270106a"></script>
+<div class="ds-modal" id="custOrd" hidden>
+  <div class="ds-sheet ds-sheet-md">
+    <div class="ds-sheet-head"><h3>اطلب المنتج دلوقتي</h3><button type="button" class="ds-x" data-close="custOrd" aria-label="إغلاق">✕</button></div>
+    <form id="custOrdForm" autocomplete="on">
+      <div class="of-prod" id="coProd"></div>
+      <div class="of-grid">
+        <label>اسمك<input id="coName" type="text" autocomplete="name" placeholder="الاسم بالكامل" required /></label>
+        <label>موبايلك<input id="coPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required /></label>
+        <label>المحافظة<select id="coGov" required></select></label>
+        <label>المدينة / المنطقة<select id="coCity"></select></label>
+        <label class="full">تفاصيل العنوان<input id="coAddr" type="text" placeholder="الشارع وعلامة مميزة" /></label>
+        <label>الكمية<input id="coQty" type="number" min="1" step="1" value="1" /></label>
+        <label class="full">ملاحظات<textarea id="coNote" rows="2" placeholder="أي تفاصيل تخص الأوردر"></textarea></label>
+      </div>
+      <div class="of-sum" id="coSum"></div>
+      <div class="err-line" id="coErr"></div>
+      <div class="ds-sheet-foot">
+        <button class="btn btn-brand" id="coSave" type="submit">تأكيد الطلب</button>
+        <button type="button" class="btn btn-ghost2" data-close="custOrd">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/sb.js?v=20270107a"></script>
+<script src="assets/store.js?v=20270107a"></script>
 </body>
 </html>

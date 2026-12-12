@@ -6,9 +6,7 @@
 
   var NAV = [
     { href: 'index.html', label: 'الرئيسية' },
-    { href: 'products.html', label: 'المنتجات' },
     { href: 'category.html', label: 'الأقسام' },
-    { href: 'order.html', label: 'اطلب منتج' },
     { href: 'marketer.html', label: 'لوحة المسوّق' }
   ];
   var productsCount = null;
@@ -627,7 +625,6 @@
             (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
             '<div class="buy-box">' +
               '<div class="pd-price">' + window.SB.money(sell) + '</div>' +
-              (pinned > 0 ? '<div class="pd-pin">سعر مثبّت على لينك المسوّق</div>' : '') +
               '<div class="pd-disc">🔥 خصم <b>7%</b> على القطعة التانية وكل اللي بعدها</div>' +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
               '<div class="pd-qty">الكمية: <span class="qty-stepper">' +
@@ -635,7 +632,7 @@
                 '<span id="pdQtyVal">1</span>' +
                 '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
               '<div class="pd-actions">' +
-                '<a class="btn-add" id="pdOrder" href="' + orderHref + '">' + (stock > 0 ? 'اطلب الآن' : 'نفدت الكمية') + '</a>' +
+                '<button type="button" class="btn-add" id="pdOrder"' + (stock > 0 ? '' : ' disabled') + '>' + (stock > 0 ? 'اطلب الآن' : 'نفدت الكمية') + '</button>' +
                 '<button type="button" class="btn btn-soft" id="pdCart">🛒 أضف للسلة</button>' +
                 '<button type="button" class="btn btn-ghost2" id="pdWish">' + (wishHas(p.key) ? '❤️ في المفضلة' : '🤍 المفضلة') + '</button>' +
               '</div>' +
@@ -654,7 +651,7 @@
             '<div id="pdReviews"></div>' +
           '</div>' +
         '</div>' +
-        '<div class="sec-title"><h2>اطلبه مع… (بندل)</h2><span class="hint">وفّر وقت الشحن بطلبهم مع بعض</span></div>' +
+        '<div class="sec-title"><h2>وفّر وقت وفلوس الشحن واطلبهم مع بعض</h2></div>' +
         '<div class="bundle-box" id="pdBundle"><div class="empty">بنحمّل البندل…</div></div>' +
         '<div class="sec-title"><h2>منتجات مشابهة</h2><a href="products.html">كل المنتجات ‹</a></div>' +
         '<div class="grid" id="relGrid"><div class="empty">بنحمّل منتجات مشابهة…</div></div>';
@@ -669,7 +666,7 @@
 
       var qty = 1;
       function upd() {
-        var a = $('#pdOrder'); if (a) a.href = orderHref + '&qty=' + qty;
+        var a = $('#pdOrder'); if (a) a.setAttribute('data-qty', qty);
         if ($('#pdQtyVal')) $('#pdQtyVal').textContent = qty;
         var lt = $('#pdLineTotal');
         if (lt) {
@@ -692,11 +689,12 @@
       if ($('#pdMinus')) $('#pdMinus').onclick = function () { setQty(qty - 1); };
       if ($('#pdPlus')) $('#pdPlus').onclick = function () { setQty(qty + 1); };
       upd();
-      if (stock <= 0 && $('#pdOrder')) $('#pdOrder').removeAttribute('href');
+      if (stock <= 0 && $('#pdOrder')) $('#pdOrder').disabled = true;
 
       renderReviews(p);
       renderMedia(p);
       renderBundle(p);
+      initCustOrder(p, sell, stock);
 
       window.SB.listProducts({ limit: 12 }).then(function (r) {
         var g = $('#relGrid');
@@ -708,6 +706,119 @@
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتج: ' + esc(e.message) + '</div>';
     });
+  }
+
+
+  /* ---------------- ديالوج طلب المنتج للعميل (زي ديالوج المسوّق) ---------------- */
+  function initCustOrder(p, sell, stock) {
+    var modal = $('#custOrd');
+    if (!modal) return;
+    var SHIP = {};
+    var shipOf = function (g) { return Number(SHIP[g]) || 0; };
+    if (window.SB.shippingRates) {
+      window.SB.shippingRates().then(function (rows) {
+        (rows || []).forEach(function (r) { SHIP[r.gov] = Number(r.price) || 0; });
+        paint();
+      }).catch(function () {});
+    }
+    var thumb = (p.images && p.images[0]) || p.image_url || '';
+    if ($('#coProd')) {
+      $('#coProd').innerHTML = (thumb ? '<img src="' + esc(thumb) + '" alt="" />' : '') +
+        '<div><b>' + esc(p.name) + '</b><small>' + window.SB.money(sell) + ' · الدفع عند الاستلام</small></div>';
+    }
+    fillGovs($('#coGov'));
+    if ($('#coCity')) fillCities($('#coCity'), '');
+    if ($('#coGov')) $('#coGov').onchange = function () {
+      fillCities($('#coCity'), this.value);
+      paint();
+    };
+    if ($('#coQty')) $('#coQty').oninput = paint;
+
+    var u = window.SB.user();
+    var meta = (u && u.user_metadata) || {};
+    if (u) {
+      window.SB.myProfile().then(function (pr) {
+        if ($('#coName') && !$('#coName').value) $('#coName').value = (pr && pr.name) || meta.full_name || '';
+        if ($('#coPhone') && !$('#coPhone').value) $('#coPhone').value = String((pr && pr.phone) || meta.phone || '').replace(/\D/g, '').slice(-11);
+        if ($('#coGov') && meta.gov) { $('#coGov').value = meta.gov; fillCities($('#coCity'), meta.gov, meta.city || ''); }
+        paint();
+      }).catch(function () {});
+    }
+
+    function paint() {
+      var box = $('#coSum');
+      if (!box) return;
+      var qty = Math.max(1, Number(($('#coQty') || {}).value) || 1);
+      var line = window.SB.qtyLine(sell, qty);
+      var ship = shipOf((($('#coGov') || {}).value) || '');
+      var total = line.total + ship;
+      box.innerHTML = 'سعر القطعة: <b>' + window.SB.money(sell) + '</b> × ' + qty +
+        (line.save ? ' · خصم 7% على القطعة التانية: <b>-' + window.SB.money(line.save) + '</b>' : '') +
+        '<br>الشحن: <b>' + (ship ? window.SB.money(ship) : 'بيتحدد بالمحافظة') + '</b>' +
+        '<br>الإجمالي: <b>' + window.SB.money(total) + '</b>';
+    }
+
+    var open = function () {
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      paint();
+      if ($('#coName') && !$('#coName').value) $('#coName').focus();
+    };
+    var close = function () { modal.hidden = true; document.body.style.overflow = ''; };
+
+    if ($('#pdOrder')) $('#pdOrder').onclick = function (e) {
+      e.preventDefault();
+      var q = ($('#pdQty') || {}).value;
+      if (q && $('#coQty')) $('#coQty').value = q;
+      open();
+    };
+    modal.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = close; });
+    modal.onclick = function (e) { if (e.target === modal) close(); };
+
+    var form = $('#custOrdForm');
+    if (!form) return;
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var err = $('#coErr'), btn = $('#coSave');
+      if (err) err.innerHTML = '';
+      var nm = ($('#coName') || {}).value || '';
+      var ph = String(($('#coPhone') || {}).value || '').replace(/\D/g, '');
+      var gov = ($('#coGov') || {}).value || '';
+      var city = ($('#coCity') || {}).value || '';
+      var addr = ($('#coAddr') || {}).value || '';
+      var qty = Math.max(1, Number(($('#coQty') || {}).value) || 1);
+      var note = ($('#coNote') || {}).value || '';
+      var fail = function (m) { if (err) err.textContent = m; };
+      if (nm.trim().length < 3) return fail('اكتب اسمك بالكامل');
+      if (!/^01[0-9]{9}$/.test(ph)) return fail('رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
+      if (!gov) return fail('اختار المحافظة');
+      if (!city) return fail('اختار المدينة / المنطقة');
+      if (qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
+      var line = window.SB.qtyLine(sell, qty);
+      var ship = shipOf(gov);
+      if (btn) { btn.disabled = true; btn.textContent = 'بنأكد الطلب…'; }
+      window.SB.createOrder({
+        key: p.key, name: p.name, qty: qty, price: sell, shipping: ship,
+        total: line.total + ship, customer_name: nm.trim(), phone: ph,
+        gov: gov, city: gov + ' — ' + city, address: addr, note: note,
+        image_url: p.image_url || '', markup: 0, commission: 0,
+        ref: refCode() || null
+      }).then(function (o) {
+        modal.hidden = true; document.body.style.overflow = '';
+        var box = $('#productDetail');
+        if (box) {
+          box.insertAdjacentHTML('afterbegin',
+            '<div class="ok-box">تم إرسال طلبك ✅ رقم الطلب: <b>#' +
+            esc((o && (o.order_no || o.id)) || '') + '</b><br>هنتواصل معاك على ' +
+            esc(ph) + ' لتأكيد الطلب قبل الشحن.</div>');
+          box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (window.SB.notify) { try { window.SB.notify('اتسجل طلبك ✅'); } catch (x) {} }
+      }).catch(function (x) {
+        if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الطلب'; }
+        fail('مقدرناش نسجل الطلب: ' + (x.message || x));
+      });
+    };
   }
 
   function pageProducts() {
@@ -930,7 +1041,6 @@
       box.innerHTML =
         'السعر التقريبي: <b>' + money(price) + '</b>' +
         (qty > 1 ? ' · خصم 7% للكمية: <b>-' + money(line.save) + '</b>' : '') +
-        (mk ? ' · عمولة إضافية: <b>' + money(mk * qty) + '</b>' : '') +
         (ship ? ' · الشحن: <b>' + money(ship) + '</b>' : '') +
         '<br>الإجمالي التقريبي: <b>' + money(total) + '</b>' +
         '<br><small style="font-weight:600">السعر النهائي بنأكده معاك على التليفون قبل الشحن.</small>';
@@ -1023,7 +1133,7 @@
         total: lineTotal,
         shipping: shipFee,
         markup: data.markup,
-        commission: refCode() ? (50 + data.markup * data.qty) : 0,
+        commission: 0,
         customer_name: data.name,
         phone: data.phone,
         gov: data.gov,
@@ -1353,8 +1463,9 @@
         if (!list.length) return done('مقدرناش نعرف المنتج — جرّب بكلمة أو صورة أوضح');
         done('لقينا: ' + list.join(' '));
         location.href = 'products.html?q=' + encodeURIComponent(list.join(' ').slice(0, 40));
-      }).catch(function () {
-        done('بحث الصور محتاج تفعيل الذكاء الاصطناعي من لوحة الأدمن (admin.html).');
+      }).catch(function (x) {
+        var m = String((x && x.message) || '').trim();
+        done('بحث الصور مشتغلش: ' + (m || 'حاول تاني بعد لحظة'));
       });
     });
   }

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270106a" />
-<link rel="stylesheet" href="assets/store.css?v=20270106a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270107a" />
+<link rel="stylesheet" href="assets/store.css?v=20270107a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270106a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270106a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270107a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270107a" />
 </head>
 <body data-page="admin">
 <div class="topbar"><span class="tb-line">شحن لكل المحافظات — <b>دفع عند الاستلام</b> — أسعار واضحة وطلب في دقيقة</span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
@@ -68,6 +68,8 @@
 
     <div class="adm-tabs" id="admTabs" hidden>
       <button type="button" class="adm-tab on" data-t="orders">🧾 الطلبات</button>
+      <button type="button" class="adm-tab" data-t="manage">🛍️ إدارة المنتجات</button>
+      <button type="button" class="adm-tab" data-t="payouts">💸 سحب العمولات <em class="pill-n" id="payCount">0</em></button>
       <button type="button" class="adm-tab" data-t="products">➕ إضافة منتج</button>
       <button type="button" class="adm-tab" data-t="requests">📦 طلبات المنتجات <em class="pill-n" id="reqCount">0</em></button>
       <button type="button" class="adm-tab" data-t="shipping">🚚 أسعار الشحن</button>
@@ -174,6 +176,40 @@
         <pre id="genLog" style="margin-top:.8rem; background:#0f1424; color:#c9d3ff; padding:.8rem; border-radius:12px; font-size:.8rem; max-height:280px; overflow:auto; direction:rtl; text-align:right; white-space:pre-wrap"></pre>
       </div>
 
+    <section class="adm-pane" id="ap-manage" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">الأقسام</h3></div>
+        <p class="hint" style="margin:0 0 .6rem">تعديل اسم القسم بيغيّر الاسم عند كل المنتجات اللي فيه. الحذف بيحط منتجات القسم «بدون تصنيف» — مفيش منتجات بتتشال.</p>
+        <div class="table-wrap">
+          <table class="dash-table" id="ctTable">
+            <thead><tr><th>القسم</th><th>المنتجات</th><th></th></tr></thead>
+            <tbody><tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="db-head">
+          <h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">إدارة المنتجات</h3>
+          <div class="db-actions"><input type="search" id="mgSearch" placeholder="ابحث باسم المنتج أو القسم" /></div>
+        </div>
+        <p class="hint" style="margin:0 0 .6rem">تقدر تعدّل الاسم والسعر والمخزون والكاش باك والقسم، وتخفي/تظهر المنتج. التعديل بيتحفظ فورًا.</p>
+        <div class="table-wrap">
+          <table class="dash-table" id="mgTable">
+            <thead><tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>الكاش باك</th><th>القسم</th><th>ظاهر</th><th></th></tr></thead>
+            <tbody><tr><td colspan="7" class="dash-empty">بنحمّل…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="hint" id="mgCount"></p>
+      </div>
+    </section>
+
+    <section class="adm-pane" id="ap-payouts" hidden>
+      <div class="panel">
+        <div class="db-head"><h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">طلبات سحب العمولة</h3></div>
+        <div id="admPayList"><div class="dash-empty">بنحمّل…</div></div>
+      </div>
+    </section>
+
     <section class="adm-pane" id="ap-faq" hidden>
       <div class="panel">
         <h3 style="margin:0 0 .3rem; font-family:var(--font-head); font-size:1.05rem">أسئلة وأجوبة المساعد الذكي</h3>
@@ -209,11 +245,14 @@
 </main>
 
 <footer class="site-foot" id="siteFoot"></footer>
+<p class="hint" style="text-align:center; margin:1rem auto 2rem; max-width:900px">
+  مقارنة الاستضافة الكاملة: <a href="files/hosting-compare-2026-11.pdf" download>تحميل تقرير مقارنة الاستضافة (PDF)</a>
+</p>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270106a"></script>
-<script src="assets/sb.js?v=20270106a"></script>
-<script src="assets/store.js?v=20270106a"></script>
-<script src="assets/admin.js?v=20270106a"></script>
+<script src="assets/eg-cities.js?v=20270107a"></script>
+<script src="assets/sb.js?v=20270107a"></script>
+<script src="assets/store.js?v=20270107a"></script>
+<script src="assets/admin.js?v=20270107a"></script>
 </body>
 </html>

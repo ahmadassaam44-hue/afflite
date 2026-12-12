@@ -231,15 +231,18 @@
     if (allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,stock_num,images,description,category,rank_num,updated_at,short_code' +
+      var qs = 'select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active' +
         '&limit=600&order=rank_num.asc.nullslast';
       return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (rows) {
+          rows = rows.filter(function (r) { return r.is_active !== false; });
           allCache = rows.map(function (raw) {
             var p = mapProduct(raw);
             p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
             p.short_code = raw.short_code || '';
+            p.cashback = (raw.cashback_num == null ? (Number(raw.commission_num) || 0) : Number(raw.cashback_num) || 0);
+            p.active = raw.is_active !== false;
             return p;
           });
           return allCache;
@@ -289,7 +292,7 @@
       if (mode === 'demo') return { demo: true };
       return fetch(CONFIG.url + '/rest/v1/reviews', {
         method: 'POST',
-        headers: headers({ Prefer: 'return=representation' }),
+        headers: headers({ Prefer: 'return=representation', 'Content-Type': 'application/json' }),
         body: JSON.stringify([{ product_uid: uid, user_name: name, rating: Number(rating) || 5, comment: comment }])
       }).then(function (r) {
         if (!r.ok) return r.text().then(function (t) { throw new Error('مقدرناش نحفظ التقييم: ' + t.slice(0, 120)); });
@@ -664,6 +667,39 @@
     return rpc('product_by_code', { p_code: String(code || '') }).catch(function () { return null; });
   }
 
+  /* ---------------- المحفظة والسحوبات ---------------- */
+  function myWallet() { return rpc('my_wallet', {}).catch(function () { return null; }); }
+  function requestPayout(amount, method, account, accountName) {
+    return rpc('request_payout', { p_amount: Number(amount) || 0, p_method: method || '',
+                                   p_account: account || '', p_account_name: accountName || null });
+  }
+  function myPayouts() { return rpc('my_payouts', {}).catch(function () { return []; }); }
+  function savePayment(o) {
+    o = o || {};
+    return rpc('my_save_payment', { p_wallet: o.wallet || '', p_instapay: o.instapay || '',
+                                    p_bank: o.bank || '', p_bank_name: o.bankName || '', p_holder: o.holder || '' });
+  }
+  function adminPayouts() { return rpc('admin_payouts', {}).catch(function () { return []; }); }
+  function adminSetPayout(id, status, note) {
+    return rpc('admin_set_payout', { p_id: id, p_status: status, p_note: note || null });
+  }
+
+  /* ---------------- إدارة المنتجات والأقسام (أدمن) ---------------- */
+  function adminProducts(q) { return rpc('admin_products', { p_query: q || null }).catch(function () { return []; }); }
+  function adminUpdateProduct(o) {
+    o = o || {};
+    return rpc('admin_update_product', {
+      p_uid: o.uid, p_name: o.name == null ? null : String(o.name),
+      p_price: o.price == null ? null : Number(o.price),
+      p_stock: o.stock == null ? null : Number(o.stock),
+      p_cashback: o.cashback == null ? null : Number(o.cashback),
+      p_category: o.category == null ? null : String(o.category),
+      p_active: o.active == null ? null : !!o.active
+    });
+  }
+  function adminDeleteCategory(key) { return rpc('admin_delete_category', { p_key: key }); }
+  function adminRenameCategory(key, label) { return rpc('admin_rename_category', { p_key: key, p_label: label }); }
+
   /* ---------------- AI غير متزامن (start + poll) ---------------- */
   function aiChatStart(prompt, max) {
     return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat_start', {
@@ -743,7 +779,8 @@
       }).then(function (r) { return r.text(); }).then(function (t) {
         var v;
         try { v = JSON.parse(t); } catch (e) { v = ''; }
-        if (typeof v !== 'string' || !v.trim()) throw new Error('الذكاء الاصطناعي مش مفعّل');
+        if (typeof v !== 'string' || !v.trim()) throw new Error('مقدرناش نقرا الصورة — جرّب صورة أوضح');
+        if (v.indexOf('⚠️') === 0) throw new Error(v.replace('⚠️', '').trim() || 'بحث الصور مش متاح');
         return v;
       });
     });
@@ -867,6 +904,16 @@
     shippingRates: shippingRates,
     teamMembers: teamMembers,
     teamStats: teamStats,
+    myWallet: myWallet,
+    requestPayout: requestPayout,
+    myPayouts: myPayouts,
+    savePayment: savePayment,
+    adminPayouts: adminPayouts,
+    adminSetPayout: adminSetPayout,
+    adminProducts: adminProducts,
+    adminUpdateProduct: adminUpdateProduct,
+    adminDeleteCategory: adminDeleteCategory,
+    adminRenameCategory: adminRenameCategory,
     aiChat: aiChat,
     aiAsk: aiAsk,
     aiChatStart: aiChatStart,

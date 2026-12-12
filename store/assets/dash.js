@@ -331,7 +331,9 @@
     return MCAT_OTHER;
   }
   function commOf(p) {
-    var v = (p && p.commission != null) ? p.commission : (p && p.commission_num);
+    if (!p) return 0;
+    if (p.cashback != null) return Number(p.cashback) || 0;
+    var v = (p.commission != null) ? p.commission : p.commission_num;
     return Number(v) || 0;
   }
   function priceOf(p) { return Number(p && p.price) || 0; }
@@ -407,7 +409,11 @@
     var avg = comms.length ? Math.round(comms.reduce(function (a, b) { return a + b; }, 0) / comms.length) : 0;
     set('#mcAvg', comms.length ? money(avg) : '—');
     var fx = $('#mcFixed');
-    if (fx) fx.textContent = money(50);
+    if (fx) {
+      var cs = (ST.products || []).map(commOf).filter(function (n) { return n > 0; })
+        .sort(function (a, b) { return a - b; });
+      fx.textContent = cs.length ? money(cs[Math.floor(cs.length / 2)]) : '—';
+    }
   }
   function paintCatChips() {
     var box = $('#catChips');
@@ -469,7 +475,7 @@
     if ($('#catMore')) $('#catMore').hidden = rows.length <= limit;
     if ($('#catCount')) {
       $('#catCount').textContent = rows.length
-        ? 'بنعرض ' + shown.length + ' من ' + rows.length + ' منتج — العمولة دي بتتضاف على الـ50 ج الثابتة في كل أوردر.'
+        ? 'بنعرض ' + shown.length + ' من ' + rows.length + ' منتج — الكاش باك ده بيتحسب لك على كل قطعة في الأوردر.'
         : '';
     }
   }
@@ -499,8 +505,8 @@
     var rows = [
       ['القسم', mcatOf(p).l],
       ['سعر البيع', money(price)],
-      ['عمولتك على القطعة', comm ? '+' + money(comm) : '—'],
-      ['عمولتك على أول قطعة', money(50 + comm)],
+      ['كاش باك القطعة', comm ? '+' + money(comm) : '—'],
+      ['كاش باك كامل بعد التسليم', money(comm)],
       ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
       ['كود اللينك القصير', p.short_code || 'بيتولد تلقائي'],
       ['السعر المثبّت', money(price)]
@@ -769,7 +775,7 @@
     try { line = SB.qtyLine(unit, qty); } catch (e) { line = { total: unit * qty, save: 0 }; }
     var goods = Number(line.total) || 0;
     var markup = mk * qty;
-    var comm = 50 + markup;
+    var comm = markup;
     return { qty: qty, unit: unit, mk: mk, ship: ship, goods: goods, save: Number(line.save) || 0,
              markup: markup, comm: comm, total: goods + markup + ship };
   }
@@ -780,7 +786,7 @@
     box.innerHTML =
       '<div class="of-sum-row"><span>قيمة المنتج' + (t.qty > 1 ? ' <small>(بعد خصم ' + money(t.save) + ' للكمية)</small>' : '') + '</span><b>' + money(t.goods) + '</b></div>' +
       '<div class="of-sum-row"><span>سعر الشحن' + (t.ship ? '' : ' <small>(اختار المحافظة)</small>') + '</span><b>' + money(t.ship) + '</b></div>' +
-      '<div class="of-sum-row"><span>عمولتك على الأوردر <small>(50 ج + الإضافي)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
+      '<div class="of-sum-row"><span>كاش باك المنتج <small>(بيتحسب لك على الأوردر)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
       '<div class="of-sum-row total"><span>الإجمالي</span><b>' + money(t.total) + '</b></div>';
   }
   function openOrderDialog(pre) {
@@ -869,7 +875,7 @@
   function refreshOrders() {
     SB.myOrders().then(function (rows) {
       ST.orders = rows || [];
-      paintKpis(); paintLatest(); paintOrders(); paintReports();
+      paintKpis(); paintLatest(); paintOrders(); paintReports(); paintWallet();
     }).catch(function () {});
   }
 
@@ -1018,6 +1024,83 @@
     if (b) openInfo(b.getAttribute('data-info'));
   });
 
+  /* ---------------- المحفظة: سحب العمولة + طرق الاستلام ---------------- */
+  var PAY_STATUS = { 'قيد المراجعة': 'pending', 'مقبول': 'delivered', 'مدفوع': 'delivered', 'مرفوض': 'cancelled' };
+  function paintWallet() {
+    if (!window.SB || !SB.myWallet) return;
+    SB.myWallet().then(function (w) {
+      if (!w) return;
+      var set = function (id, v) { var el = $(id); if (el) el.textContent = money(v); };
+      set('#wPending', w.pending); set('#wConfirmed', w.confirmed);
+      set('#wPaid', w.paid); set('#wAvailable', w.available);
+      if ($('#payAmount')) $('#payAmount').max = Math.max(0, Math.round(w.available || 0));
+    }).catch(function () {});
+    paintPayouts();
+  }
+  function paintPayouts() {
+    var tb = $('#payoutRows');
+    if (!tb || !window.SB || !SB.myPayouts) return;
+    SB.myPayouts().then(function (rows) {
+      rows = rows || [];
+      tb.innerHTML = rows.length ? rows.map(function (r) {
+        return '<tr><td>' + money(r.amount) + '</td><td>' + esc(r.method || '—') + '</td>' +
+          '<td dir="ltr">' + esc(r.account || '—') + '</td>' +
+          '<td><span class="tag ' + (PAY_STATUS[r.status] || 'pending') + '">' + esc(r.status || '—') + '</span></td>' +
+          '<td>' + esc(r.admin_note || '—') + '</td><td>' + fmtDate(r.created_at) + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="dash-empty">مفيش سحوبات لسه.</td></tr>';
+    }).catch(function () {
+      tb.innerHTML = '<tr><td colspan="6" class="dash-empty">مقدرناش نحمّل السحوبات.</td></tr>';
+    });
+  }
+  function paintPaymentMethods() {
+    var p = ST.profile || {};
+    if ($('#pmWallet')) $('#pmWallet').value = p.pay_wallet || '';
+    if ($('#pmInsta')) $('#pmInsta').value = p.pay_instapay || '';
+    if ($('#pmBank')) $('#pmBank').value = p.pay_bank || '';
+    if ($('#pmBankName')) $('#pmBankName').value = p.pay_bank_name || '';
+    if ($('#pmHolder')) $('#pmHolder').value = p.pay_holder || '';
+  }
+  if ($('#pmForm')) $('#pmForm').onsubmit = function (e) {
+    e.preventDefault();
+    var st = $('#pmState');
+    var btn = $('#pmSave');
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    SB.savePayment({
+      wallet: ($('#pmWallet') || {}).value, instapay: ($('#pmInsta') || {}).value,
+      bank: ($('#pmBank') || {}).value, bankName: ($('#pmBankName') || {}).value,
+      holder: ($('#pmHolder') || {}).value
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ طرق الاستلام'; }
+      if (st) st.textContent = 'اتحفظت ✅';
+      SB.myProfile().then(function (pr) { if (pr) { ST.profile = pr; paintPaymentMethods(); } }).catch(function () {});
+    }).catch(function (x) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ طرق الاستلام'; }
+      if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    });
+  };
+  if ($('#payForm')) $('#payForm').onsubmit = function (e) {
+    e.preventDefault();
+    var err = $('#payErr'), st = $('#payState');
+    if (err) err.textContent = '';
+    var amt = Number(($('#payAmount') || {}).value) || 0;
+    var meth = ($('#payMethod') || {}).value || '';
+    var acc = (($('#payAccount') || {}).value || '').trim();
+    var accName = (($('#payAccountName') || {}).value || '').trim();
+    if (amt < 50) { if (err) err.textContent = 'أقل مبلغ للسحب 50 جنيه'; return; }
+    if (acc.length < 6) { if (err) err.textContent = 'اكتب رقم المحفظة أو الحساب صح'; return; }
+    var btn = $('#paySave');
+    if (btn) { btn.disabled = true; btn.textContent = 'بنرسل…'; }
+    SB.requestPayout(amt, meth, acc, accName).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = 'إرسال طلب السحب'; }
+      if (st) st.textContent = 'طلبك وصل للأدمن ✅';
+      ['#payAmount', '#payAccount', '#payAccountName'].forEach(function (sel) { var el = $(sel); if (el) el.value = ''; });
+      paintWallet();
+    }).catch(function (x) {
+      if (btn) { btn.disabled = false; btn.textContent = 'إرسال طلب السحب'; }
+      if (err) err.textContent = 'مقدرناش نرسل: ' + (x.message || x);
+    });
+  };
+
   /* ---------------- المساعد الذكي (شات + صوت + ترشيح) ---------------- */
   function aiBubble(who, text) {
     var box = $('#aiChat');
@@ -1068,8 +1151,8 @@
   function aiPickReason(p) {
     var bits = [];
     var c = commOf(p), stock = p.stock == null ? 1 : Number(p.stock);
-    if (c >= 30) bits.push('عمولة عالية');
-    else if (c > 0) bits.push('عمولة كويسة');
+    if (c >= 30) bits.push('كاش باك عالي');
+    else if (c > 0) bits.push('كاش باك كويس');
     if (stock > 0) bits.push('متاح ' + stock + ' قطعة');
     else bits.push('خلص حاليًا');
     if (Number(p.rank || 999) < 100) bits.push('منتشر');
@@ -1142,9 +1225,9 @@
     }
 
     if (/عمول|أرباح|ارباح|مكسب|بكسب/.test(t)) {
-      return 'عمولتك على كل أوردر = 50 ج ثابتة + عمولة المنتج × الكمية.\n' +
-        'مثال: منتج عمولته 30 ج وطلبت قطعتين = 50 + 60 = 110 ج.\n' +
-        'العمولة المعلّقة بتتحوّل لمؤكدة بعد ما الطلب يتسلّم، وتشوفها في تاب «المحفظة والعمولات».';
+      return 'عمولتك = كاش باك المنتج × الكمية (الكاش باك بيحدده الأدمن لكل منتج).\n' +
+        'مثال: منتج كاش باكه 30 ج وطلبت قطعتين = 60 ج.\n' +
+        'الكاش باك بيتحوّل لمؤكد بعد ما الطلب يتسلّم، ولو الطلب اتلغي أو رجع الكاش باك بيتشال تلقائي.';
     }
     if (/شحن|توصيل|محافظ/.test(t)) {
       var govs = Object.keys(SHIP.byGov || {});
@@ -1177,7 +1260,7 @@
     });
     var faq = (ST.faq || []).slice(0, 15).map(function (f) { return 'س: ' + f.q + ' | ج: ' + f.a; });
     return 'انت مساعد مسوّقين في متجر مصري اسمه ديلي ستور. جاوب بالعربي المصري، بإيجاز وبأرقام.\n' +
-      'عمولة المسوّق = 50 جنيه ثابتة + عمولة المنتج × الكمية.\n' +
+      'عمولة المسوّق = كاش باك المنتج × الكمية (بدون أي مبلغ ثابت).\n' +
       'المسوّق: ' + ((ST.profile && ST.profile.name) || '—') + ' | كود التتبع: ' + ((ST.profile && ST.profile.ref_code) || '—') + '\n' +
       'إجمالي طلباته: ' + (ST.orders || []).length + '\n' +
       (lines.length ? 'منتجات (الأعلى عمولة):\n' + lines.join('\n') + '\n' : '') +
@@ -1302,7 +1385,7 @@
     paintReports(); paintTeam(); paintShipping(); paintTopWidgets(); paintRequests();
     loadShip();
     loadCalc();
-    loadFaq(); paintAiPicks(); paintOrderPicks();
+    loadFaq(); paintAiPicks(); paintOrderPicks(); paintWallet(); paintPaymentMethods();
     if (!ST.aiHist.length) aiIntro();
 
     if (window.EG) { fillGov($('#ofGov'), ''); fillCity($('#ofCity'), ''); }

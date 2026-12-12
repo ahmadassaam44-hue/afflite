@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270106a" />
-<link rel="stylesheet" href="assets/store.css?v=20270106a" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270107a" />
+<link rel="stylesheet" href="assets/store.css?v=20270107a" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270106a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270106a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270107a" />
+<link rel="stylesheet" href="assets/dash.css?v=20270107a" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -166,7 +166,57 @@
           <div class="kpi"><span>معلّقة</span><b id="wPending">—</b><small>طلبات لسه ماتسلّمتش</small></div>
           <div class="kpi"><span>مؤكدة</span><b id="wConfirmed">—</b><small>مستحقة لك</small></div>
           <div class="kpi"><span>مدفوعة</span><b id="wPaid">—</b><small>اتحوّلت قبل كده</small></div>
+          <div class="kpi"><span>متاح للسحب</span><b id="wAvailable">—</b><small>بعد استبعاد الطلبات المعلّقة</small></div>
         </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>اطلب سحب عمولتك</h3><span class="tag info" id="wMin">أقل مبلغ 50 ج</span></div>
+          <form id="payForm" class="of-grid" autocomplete="off">
+            <label>المبلغ (جنيه)<input id="payAmount" type="number" min="50" step="1" placeholder="50" /></label>
+            <label>وسيلة الدفع<select id="payMethod">
+              <option value="محفظة فودافون كاش">محفظة فودافون كاش</option>
+              <option value="محفظة أورنج كاش">محفظة أورنج كاش</option>
+              <option value="محفظة وي باي">محفظة وي باي</option>
+              <option value="محفظة اتصالات كاش">محفظة اتصالات كاش</option>
+              <option value="انستا باي">انستا باي</option>
+              <option value="تحويل بنكي">تحويل بنكي</option>
+            </select></label>
+            <label>رقم المحفظة / الآيبان<input id="payAccount" type="text" dir="ltr" placeholder="01xxxxxxxxx أو IBAN" /></label>
+            <label>الاسم على الحساب<input id="payAccountName" type="text" placeholder="اسم صاحب الحساب" /></label>
+            <div class="full err-line" id="payErr"></div>
+            <div class="full db-actions">
+              <button class="btn btn-brand" id="paySave" type="submit">إرسال طلب السحب</button>
+              <span class="hint" id="payState" style="margin:0"></span>
+            </div>
+          </form>
+          <p class="hint">الأدمن بيمر على الطلبات ويقبلها أو يرفضها بسبب واضح. أول ما الطلب يتقبل بيتحوّل المبلغ على الوسيلة اللي اخترتها.</p>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>طرق استلام الفلوس</h3><span class="hint" style="margin:0">تتحفظ في بياناتك وتظهر للأدمن وقت التحويل</span></div>
+          <form id="pmForm" class="of-grid" autocomplete="off">
+            <label>محفظة كاش (فودافون/أورنج/وي/اتصالات)<input id="pmWallet" type="text" dir="ltr" placeholder="01xxxxxxxxx" /></label>
+            <label>انستا باي<input id="pmInsta" type="text" dir="ltr" placeholder="name@instapay" /></label>
+            <label>تحويل بنكي — رقم الحساب / IBAN<input id="pmBank" type="text" dir="ltr" placeholder="EG... / رقم الحساب" /></label>
+            <label>اسم البنك<input id="pmBankName" type="text" placeholder="البنك الأهلي / CIB…" /></label>
+            <label class="full">اسم صاحب الحساب<input id="pmHolder" type="text" placeholder="الاسم زي ما هو في الحساب" /></label>
+            <div class="full db-actions">
+              <button class="btn btn-brand" id="pmSave" type="submit">حفظ طرق الاستلام</button>
+              <span class="hint" id="pmState" style="margin:0"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="dash-box">
+          <div class="db-head"><h3>سجل السحوبات</h3></div>
+          <div class="table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>المبلغ</th><th>الوسيلة</th><th>الحساب</th><th>الحالة</th><th>ملاحظة الأدمن</th><th>التاريخ</th></tr></thead>
+              <tbody id="payoutRows"><tr><td colspan="6" class="dash-empty">بنحمّل…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="dash-box">
           <div class="db-head"><h3>سجل العمولات</h3></div>
           <div class="table-wrap">
@@ -175,7 +225,7 @@
               <tbody id="commRows"><tr><td colspan="5" class="dash-empty">بنحمّل…</td></tr></tbody>
             </table>
           </div>
-          <p class="hint">التحويل بيتم بعد تأكيد العمولة، على المحفظة أو الحساب المسجّل في بياناتك.</p>
+          <p class="hint">أي أوردر بيتلغي أو يرجع أو العميل ميردّش — الكاش باك بتاعه بيتشال تلقائي ومبيظهرش في رصيدك.</p>
         </div>
       </section>
 
@@ -257,7 +307,7 @@
           <div class="kpi"><span>منتجات الكتالوج</span><b id="mcTotal">0</b><small>كل المنتجات المتاحة للتسويق</small></div>
           <div class="kpi"><span>أعلى عمولة للقطعة</span><b id="mcTop">0 ج</b><small>أحسن منتج تكسب منه</small></div>
           <div class="kpi"><span>متوسط عمولة القطعة</span><b id="mcAvg">0 ج</b><small>على المنتجات المعروضة</small></div>
-          <div class="kpi"><span>عمولتك الثابتة</span><b id="mcFixed">50 ج</b><small>+ عمولة المنتج على كل أوردر</small></div>
+          <div class="kpi"><span>وسيط الكاش باك</span><b id="mcFixed">—</b><small>لكل قطعة في الكتالوج</small></div>
         </div>
 
         <div class="dash-box">
@@ -326,7 +376,7 @@
 
     </main>
 
-    <footer class="dash-foot">© 2026 Daily Store — لوحة المسوّق · <a href="index.html">المتجر</a> · <button type="button" class="foot-link" data-info="affiliate">برنامج المسوّقين</button> · <a href="admin.html">إعدادات الموقع (أدمن)</a></footer>
+    <footer class="dash-foot">© 2026 Daily Store — لوحة المسوّق · <a href="index.html">المتجر</a> · <button type="button" class="foot-link" data-info="affiliate">برنامج المسوّقين</button></footer>
   </div>
 </div>
 
@@ -344,7 +394,7 @@
       <div class="of-grid">
         <label class="full">اسم المنتج<input id="ofName" type="text" placeholder="اسم المنتج" required /></label>
         <label>الكمية<input id="ofQty" type="number" min="1" step="1" value="1" /></label>
-        <label>عمولة إضافية على القطعة (جنيه)<input id="ofMarkup" type="number" min="0" step="1" placeholder="0" /></label>
+        <label>عمولتك<input id="ofMarkup" type="number" min="0" step="1" placeholder="0" /></label>
       </div>
       <p class="of-sec">بيانات العميل والتوصيل</p>
       <div class="of-grid">
@@ -405,8 +455,8 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270106a"></script>
-<script src="assets/sb.js?v=20270106a"></script>
-<script src="assets/dash.js?v=20270106a"></script>
+<script src="assets/eg-cities.js?v=20270107a"></script>
+<script src="assets/sb.js?v=20270107a"></script>
+<script src="assets/dash.js?v=20270107a"></script>
 </body>
 </html>
