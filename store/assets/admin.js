@@ -1076,6 +1076,10 @@
   $('#cbSearch') && $('#cbSearch').addEventListener('input', function () {
     clearTimeout(window.__cbT); window.__cbT = setTimeout(loadCustCashback, 400);
   });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#faqSeedEmpty');
+    if (b) { var s2 = $('#faqSeed'); if (s2) s2.click(); }
+  });
   $('#mngAddCat') && $('#mngAddCat').addEventListener('click', function () {
     var inp = $('#mngNewCat');
     var label = ((inp || {}).value || '').trim();
@@ -1561,7 +1565,8 @@
             (f.active ? 'إيقاف' : 'تشغيل') + '</button>' +
         '</div>' +
       '</div>';
-    }).join('') : '<div class="dash-empty">مفيش أسئلة محفوظة لسه — اكتب أول سؤال فوق، أو اضغط «ضيف أسئلة جاهزة» وعدّلها بعدين.</div>';
+    }).join('') : '<div class="dash-empty">مفيش أسئلة محفوظة لسه.<br/>' +
+      '<button type="button" class="btn btn-brand btn-sm" id="faqSeedEmpty" style="margin-top:.5rem">➕ ضيف 10 أسئلة جاهزة وعدّلها</button></div>';
   }
   function loadFaq() {
     var box = $('#faqList');
