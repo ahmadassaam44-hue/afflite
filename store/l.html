@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122i" />
-<link rel="stylesheet" href="assets/store.css?v=20270122i" />
+<link rel="stylesheet" href="assets/style.css?v=20270122j" />
+<link rel="stylesheet" href="assets/store.css?v=20270122j" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270122i" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122j" />
 <style>
 :root{ --lp:#5b4bff; --lp2:#8b5cf6; --lp-ink:#151a2d; --lp-line:#e9ecf7; }
 body.theme-teal{ --lp:#0d9488; --lp2:#14b8a6; }
@@ -75,6 +75,7 @@ body{ background:#f6f7fc; }
 .lp-total{display:flex; justify-content:space-between; align-items:center; margin-top:.85rem; gap:.6rem; flex-wrap:wrap}
 .lp-total small{color:#8b92ab; font-weight:800; font-size:.75rem}
 .lp-err{color:#c0244a; font-weight:800; font-size:.83rem; margin-top:.5rem; line-height:1.7}
+.lp-offer-chip{background:#eef0ff; color:#4b3bff; border:1px solid #dfe2ff; border-radius:999px; padding:.28rem .8rem; font-weight:900; font-size:.78rem}
 .lp-foot{text-align:center; color:#8b92ab; font-size:.8rem; padding:1.4rem 1rem 0; line-height:1.9}
 
 .lp-sticky{position:fixed; inset-inline:0; bottom:0; z-index:70; background:#fff; border-top:1px solid var(--lp-line); box-shadow:0 -8px 24px rgba(16,22,48,.08); padding:.55rem .9rem calc(.55rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:space-between; gap:.7rem}
@@ -86,12 +87,12 @@ body{ background:#f6f7fc; }
 </style>
 </head>
 <body data-page="landing">
-<div class="topbar"><span class="tb-line">الدفع عند الاستلام · شحن لكل المحافظات · استبدال خلال 14 يوم</span><span class="tb-links"><a href="index.html">متجر لانج</a></span></div>
+<div class="topbar"><span class="tb-line">الدفع عند الاستلام · شحن لكل المحافظات · استبدال خلال 14 يوم</span><span class="tb-links"><a id="lpTopWa" href="#" target="_blank" rel="noopener" hidden>💬 كلم البائع</a></span></div>
 <div class="lp-wrap">
 
   <div class="lp-top">
-    <div class="lp-store-name"><i>L</i><span id="lpStore">لانج-lang</span></div>
-    <a id="lpWa" class="btn btn-soft btn-sm" target="_blank" rel="noopener" hidden>كلم البائع على واتساب</a>
+    <div class="lp-offer-chip">عرض خاص</div>
+    <a id="lpWa" class="btn btn-soft btn-sm" target="_blank" rel="noopener" hidden>💬 كلم البائع على واتساب</a>
   </div>
 
   <div class="lp-trust">
@@ -114,7 +115,6 @@ body{ background:#f6f7fc; }
       <div class="lp-cash" id="lpCash" hidden></div>
       <div class="lp-cta">
         <button type="button" class="btn btn-brand" id="lpBuy">اطلب الآن — الدفع عند الاستلام</button>
-        <a class="btn btn-soft" href="index.html">شوف المتجر</a>
       </div>
       <ul class="lp-bit" id="lpBullets"></ul>
       <div class="lp-offer" id="lpOffer" hidden></div>
@@ -171,8 +171,9 @@ body{ background:#f6f7fc; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270122i"></script>
-<script src="assets/sb.js?v=20270122i"></script>
+<script src="assets/eg-cities.js?v=20270122j"></script>
+<script src="assets/i18n.js?v=20270122j"></script>
+<script src="assets/sb.js?v=20270122j"></script>
 <script>
 (function () {
   'use strict';
@@ -198,7 +199,7 @@ body{ background:#f6f7fc; }
     LP = d || {};
     document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (LP.theme || 'violet');
     document.title = (LP.title || 'عرض خاص') + ' | لانج-lang';
-    $('#lpStore').textContent = LP.store_name || 'لانج-lang';
+
     $('#lpTitle').textContent = LP.title || LP.product_name || 'عرض خاص';
     $('#lpSub').textContent = LP.headline || LP.product_desc || '';
     $('#lpTag').textContent = LP.offer_text || 'عرض خاص';
@@ -221,10 +222,13 @@ body{ background:#f6f7fc; }
     if (Number(LP.cashback) > 0) { $('#lpCash').hidden = false; $('#lpCash').textContent = '💚 كاش باك ' + money(LP.cashback) + ' على القطعة'; }
     var desc = String(LP.product_desc || LP.sub || '').trim();
     if (desc && $('#lpDescBox')) { $('#lpDescBox').hidden = false; $('#lpDesc').textContent = desc; }
-    var wa = String(LP.support_wa || LP.support_phone || '').replace(/\D/g, '');
+    var wa = String(LP.wa_phone || LP.support_wa || LP.support_phone || '').replace(/\D/g, '');
     if (wa) {
       $('#lpWa').hidden = false;
-      $('#lpWa').href = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، بخصوص ' + (LP.title || 'العرض'));
+      var waUrl = 'https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '?text=' + encodeURIComponent('مرحبًا، بخصوص ' + (LP.title || 'العرض'));
+      $('#lpWa').href = waUrl;
+      var tw = $('#lpTopWa');
+      if (tw) { tw.href = waUrl; tw.hidden = false; }
     }
     fillGov($('#fGov'));
     fillCity($('#fCity'), '');

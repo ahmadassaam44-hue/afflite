@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122i" />
-<link rel="stylesheet" href="assets/store.css?v=20270122i" />
+<link rel="stylesheet" href="assets/style.css?v=20270122j" />
+<link rel="stylesheet" href="assets/store.css?v=20270122j" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270122i" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122j" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -55,9 +55,14 @@ body{ background:#f6f7fc; }
 .shop-cats button.on{background:var(--shop); border-color:var(--shop); color:#fff}
 .shop-cats small{color:inherit; opacity:.75; font-weight:700}
 
-.shop-tabs{display:flex; gap:.45rem; flex-wrap:wrap; margin:.2rem 0 .6rem}
-.shop-tab{display:inline-flex; align-items:center; gap:.35rem; background:#fff; border:1px solid #eef0fa; border-radius:999px; padding:.32rem .7rem; font-size:.8rem; font-weight:800; color:#3b4360; text-decoration:none}
-.shop-tab b{background:#f2f3fb; border-radius:999px; padding:0 .4rem; font-size:.72rem; color:#5b6480}
+.shop-acts-icons{display:flex; align-items:center; gap:.4rem; flex:none}
+.shop-ic{position:relative; display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:14px; background:#fff; border:1px solid #e9ecf7; text-decoration:none; font-size:1.15rem; box-shadow:0 4px 12px rgba(15,20,45,.05)}
+.shop-ic:hover{background:#f6f7fc}
+.shop-ic-b{position:absolute; top:-6px; inset-inline-end:-6px; min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:var(--shop); color:#fff; font-size:.68rem; font-weight:900; display:grid; place-items:center}
+.shop-top{position:sticky; top:0; z-index:45; backdrop-filter:blur(10px)}
+.shop-lang{border:1px solid #e6e9f5; background:#fff; color:#3b4360; border-radius:999px; padding:.34rem .7rem; font-weight:900; font-size:.78rem; cursor:pointer; font-family:inherit}
+.tb-lang{border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; border-radius:999px; padding:.2rem .65rem; font-weight:900; font-size:.76rem; cursor:pointer; font-family:inherit}
+.tb-lang:hover{background:rgba(255,255,255,.16)}
 .shop-sec{margin-top:.9rem}
 .shop-sec-h{display:flex; align-items:center; gap:.5rem; margin:.6rem 0 .55rem; font-family:var(--font-head); font-size:1rem; color:#20263f}
 .shop-sec-h::after{content:''; flex:1; height:1px; background:#e6e9f5}
@@ -98,9 +103,13 @@ body{ background:#f6f7fc; }
   <div class="shop-top">
     <a class="shop-brand" href="#" id="shopBrand"><span class="shop-logo">L</span><span id="shopName">متجري</span></a>
     <form class="shop-search" role="search" onsubmit="return false;">
-      <input name="q" type="search" id="shopSearch" placeholder="دوّر على منتج…" aria-label="بحث في منتجات المتجر" />
-      <button type="submit">بحث</button>
+      <input name="q" type="search" id="shopSearch" placeholder="دوّر على منتج…" data-i18n-ph="search.ph" aria-label="بحث في منتجات المتجر" />
+      <button type="submit" data-i18n="search.btn">بحث</button>
     </form>
+    <div class="shop-acts-icons">
+      <a class="shop-ic" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️<span class="shop-ic-b" id="shopWishN">0</span></a>
+      <a class="shop-ic" href="cart.html" aria-label="السلة" title="السلة">🛒<span class="shop-ic-b" id="shopCartN">0</span></a>
+    </div>
   </div>
 
   <div class="shop-hero">
@@ -114,12 +123,6 @@ body{ background:#f6f7fc; }
   <div class="shop-banner" id="shopBanner" hidden></div>
   <div class="shop-gallery" id="shopGallery" hidden></div>
   <div class="shop-cats" id="shopCats"></div>
-
-  <div class="shop-tabs" id="shopTabs">
-    <a href="cart.html" class="shop-tab">🛒 السلة <b id="shopCartN">0</b></a>
-    <a href="wishlist.html" class="shop-tab">❤️ المفضلة <b id="shopWishN">0</b></a>
-    <a href="marketer.html" class="shop-tab">📊 لوحة المسوّق</a>
-  </div>
 
   <section class="shop-sec" id="newSec">
     <h2 class="shop-sec-h" id="latestHead">أحدث المنتجات</h2>
@@ -190,8 +193,9 @@ body{ background:#f6f7fc; }
 
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270122i"></script>
-<script src="assets/sb.js?v=20270122i"></script>
+<script src="assets/eg-cities.js?v=20270122j"></script>
+<script src="assets/i18n.js?v=20270122j"></script>
+<script src="assets/sb.js?v=20270122j"></script>
 <script>
 (function () {
   'use strict';
@@ -199,6 +203,10 @@ body{ background:#f6f7fc; }
   var $ = function (s) { return document.querySelector(s); };
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  function encRef(v) {
+    try { return btoa(unescape(encodeURIComponent(String(v || '')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    catch (e) { return String(v || ''); }
+  }
   var qs = new URLSearchParams(location.search);
   var ref = (qs.get('r') || qs.get('ref') || qs.get('store') || '').toUpperCase();
   if (!ref) { try { ref = (localStorage.getItem('ds_ref') || '').toUpperCase(); } catch (e) {} }
@@ -477,8 +485,8 @@ body{ background:#f6f7fc; }
     var v = e.target.closest && e.target.closest('[data-pv]');
     if (v) {
       var id2 = v.getAttribute('data-pv');
-      var p2 = (STORE.products || []).filter(function (x) { return String(x.id) === String(id2); })[0];
-      if (p2) openProduct(p2);
+      /* نفس صفحة تفاصيل المنتج بتاعة المتجر الأساسي — أي تعديل عليها بيظهر هنا */
+      location.href = 'product.html?p=' + encodeURIComponent(encRef(id2)) + '&ref=' + encodeURIComponent(ref);
       return;
     }
     if (e.target.closest && e.target.closest('[data-close]')) { $('#ordDialog').hidden = true; $('#pvDialog').hidden = true; }

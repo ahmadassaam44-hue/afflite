@@ -4,10 +4,13 @@
 (function () {
   'use strict';
 
+  function T(k, dflt) {
+    try { var v = window.I18N && window.I18N.t(k); return v || dflt || ''; } catch (e) { return dflt || ''; }
+  }
   var NAV = [
-    { href: 'index.html', label: 'الرئيسية' },
-    { href: 'category.html', label: 'الأقسام' },
-    { href: 'marketer.html', label: 'لوحة المسوّق' }
+    { href: 'index.html', key: 'nav.home', label: 'الرئيسية' },
+    { href: 'category.html', key: 'nav.cats', label: 'الأقسام' },
+    { href: 'marketer.html', key: 'nav.marketer', label: 'لوحة المسوّق' }
   ];
   var productsCount = null;
 
@@ -281,7 +284,7 @@
     if (nav) {
       nav.innerHTML = NAV.filter(function (n) { return !n.optional || productsCount > 0; }).map(function (n) {
         var active = n.href === here ? ' active' : '';
-        return '<a class="navlink' + active + '" href="' + n.href + '">' + n.label + '</a>';
+        return '<a class="navlink' + active + '" href="' + n.href + '">' + esc(T(n.key, n.label)) + '</a>';
       }).join('');
     }
     paintActions();
@@ -737,11 +740,36 @@
     box.innerHTML = '<div class="empty">بنحمّل المنتج…</div>';
 
     var pinned = Number(qs('price')) || 0;
-    window.SB.getProduct(uid).then(function (p) {
+    /* متجر المسوّق: نفس صفحة المنتج بالظبط، بس المنتج بيتجاب من متجر المسوّق */
+    var storeRef = (qs('r') || qs('ref') || '').toUpperCase();
+    var loader = storeRef && window.SB.shopPublic
+      ? window.SB.shopPublic(storeRef).then(function (st) {
+          var list = (st && st.products) || [];
+          var hit = list.filter(function (x) {
+            return String(x.id) === String(uid) || String(x.uid) === String(uid);
+          })[0];
+          if (!hit) return null;
+          return {
+            key: String(hit.id), uid: String(hit.id), ext_id: '',
+            name: hit.name, price: hit.price, old_price: hit.old_price,
+            images: (hit.images || []), image_url: hit.image_url,
+            description: hit.description, details: hit.details, bullets: hit.bullets,
+            category: hit.category || '', stock: hit.stock,
+            cashback: hit.cashback || 0, commission: 0,
+            _storeName: (st && st.name) || ''
+          };
+        })
+      : window.SB.getProduct(uid);
+    loader.then(function (p) {
       if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
       if (pinned > 0) p.pinned = pinned;
       var sell = pinned > 0 ? pinned : Number(p.price) || 0;
-      document.title = p.name + ' | لانج-lang';
+      var siteLabel = p._storeName || 'لانج-lang';
+      document.title = p.name + ' | ' + siteLabel;
+      if (p._storeName && qs('ref')) {
+        var ln = document.querySelector('.logo-name');
+        if (ln) ln.textContent = p._storeName;
+      }
       (function () {
         function setMeta(attr, key, val) {
           if (!val) return;

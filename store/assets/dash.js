@@ -2076,7 +2076,7 @@
   });
 
   function resetLandingForm() {
-    ['#lpId', '#lpProd', '#lpTitle', '#lpHead', '#lpPrice', '#lpOld', '#lpImg', '#lpOffer', '#lpBullets', '#lpDiscount'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
+    ['#lpId', '#lpProd', '#lpTitle', '#lpHead', '#lpPrice', '#lpOld', '#lpImg', '#lpOffer', '#lpBullets', '#lpDiscount', '#lpWa'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#lpState')) $('#lpState').textContent = '';
     if ($('#lpActive')) $('#lpActive').value = '1';
     if ($('#lpSave')) $('#lpSave').textContent = 'حفظ الصفحة';
@@ -2095,6 +2095,7 @@
       if ($('#lpOld')) $('#lpOld').value = l.old_price || '';
       if ($('#lpImg')) $('#lpImg').value = l.image_url || '';
       if ($('#lpOffer')) $('#lpOffer').value = l.offer_text || '';
+      if ($('#lpWa')) $('#lpWa').value = l.wa_phone || '';
       if ($('#lpDiscount')) $('#lpDiscount').value = l.discount_pct || '';
       if ($('#lpBullets')) $('#lpBullets').value = (Array.isArray(l.bullets) ? l.bullets : []).join('\n');
       if ($('#lpActive')) $('#lpActive').value = l.active === false ? '0' : '1';
@@ -2126,7 +2127,8 @@
       bullets: bullets,
       offer_text: (($('#lpOffer') || {}).value || '').trim(),
       discount_pct: (($('#lpDiscount') || {}).value || ''),
-      active: ($('#lpActive') || {}).value === '0' ? false : true
+      active: ($('#lpActive') || {}).value === '0' ? false : true,
+      wa_phone: (($('#lpWa') || {}).value || '').replace(/\D/g, '')
     }).then(function (res) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ الصفحة'; }
       if (st) st.textContent = 'اتحفظت ✅';

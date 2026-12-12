@@ -40,6 +40,7 @@ on:
       - 'supabase/migrations/20270115_auth_search_path.sql'
       - 'supabase/migrations/20270116_auth_users_fix.sql'
       - 'supabase/migrations/20270117_cleanup_probe.sql'
+      - 'supabase/migrations/20270118_landing_wa.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -129,6 +130,7 @@ jobs:
               q(open('supabase/migrations/20270115_auth_search_path.sql', encoding='utf-8').read(), 'auth_path_20270115')
               q(open('supabase/migrations/20270116_auth_users_fix.sql', encoding='utf-8').read(), 'auth_users_20270116')
               q(open('supabase/migrations/20270117_cleanup_probe.sql', encoding='utf-8').read(), 'cleanup_20270117')
+              q(open('supabase/migrations/20270118_landing_wa.sql', encoding='utf-8').read(), 'landing_wa_20270118')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               # ضبط باسورد الأدمن من GoTrue نفسه (أضمن من التحديث المباشر)
               try:

@@ -891,7 +891,8 @@
       p_bullets: Array.isArray(o.bullets) ? o.bullets : null,
       p_offer_text: o.offer_text == null ? null : String(o.offer_text),
       p_discount_pct: o.discount_pct == null || o.discount_pct === '' ? null : Number(o.discount_pct),
-      p_active: o.active == null ? null : !!o.active
+      p_active: o.active == null ? null : !!o.active,
+      p_wa_phone: o.wa_phone == null ? null : String(o.wa_phone)
     });
   }
   function landingDelete(id) { return rpc('my_landing_delete', { p_id: Number(id) }); }
