@@ -80,3 +80,4 @@ end $fn$;
 grant execute on function public.landing_public(text) to anon, authenticated;
 
 select 'ok: landing wa + no store' as done;
+-- sb-apply trigger 2026-11-11 landing wa
