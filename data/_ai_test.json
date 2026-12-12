@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:01:21Z",
+ "at": "2026-12-12T00:04:13Z",
  "config": [
   {
    "key": "ai_base",
@@ -31,6 +31,75 @@
    "mi": 0,
    "err": "",
    "ans": ""
+  },
+  {
+   "status": "pending",
+   "mi": 0,
+   "err": "",
+   "ans": ""
+  }
+ ],
+ "env": {
+  "base": "https://openrouter.ai/api/v1",
+  "jobs": 2,
+  "model": "meta/muse-ember-1.1:free",
+  "pg_net": true,
+  "has_key": false,
+  "net_schema": true
+ },
+ "errors": [
+  [
+   "start",
+   "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"meta/muse-ember-1.1:free\\\" does not exist\\nLINE 1: select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, \\\"meta/muse-ember-1.1:free\\\") as s;\\n                                                                       ^\\n\"}"
+  ],
+  [
+   "start",
+   "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"google/gemma-4-26b-a4b-it:free\\\" does not exist\\nLINE 1: select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, \\\"google/gemma-4-26b-a4b-it:free\\\") as s;\\n                                                                       ^\\n\"}"
+  ],
+  [
+   "start",
+   "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"meta-llama/llama-3.3-70b-instruct:free\\\" does not exist\\nLINE 1: select public.ai_chat_start_model('اكتب كلمة واحدة: تمام', 16, \\\"meta-llama/llama-3.3-70b-instruct:free\\\") as s;\\n                                                                       ^\\n\"}"
+  ]
+ ],
+ "trials": [
+  {
+   "model": "meta/muse-ember-1.1:free",
+   "req": null,
+   "status": null,
+   "text": "",
+   "net": {
+    "req": null,
+    "queued": {
+     "note": "queue table not readable"
+    },
+    "response": null
+   }
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it:free",
+   "req": null,
+   "status": null,
+   "text": "",
+   "net": {
+    "req": null,
+    "queued": {
+     "note": "queue table not readable"
+    },
+    "response": null
+   }
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct:free",
+   "req": null,
+   "status": null,
+   "text": "",
+   "net": {
+    "req": null,
+    "queued": {
+     "note": "queue table not readable"
+    },
+    "response": null
+   }
   }
  ],
  "models_total": 466,
