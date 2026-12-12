@@ -114,6 +114,7 @@ jobs:
               q(open('supabase/migrations/20270109_ai_fast_fallback.sql', encoding='utf-8').read(), 'ai_fallback_20270109')
               q(open('supabase/migrations/20270110_ai_default_model.sql', encoding='utf-8').read(), 'ai_model_20270110')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
+              out['admin_rpc_smoke'] = q(open('.github/scripts/smoke_admin.sql', encoding='utf-8').read(), 'admin_rpc_smoke')
               out['ai_live_start'] = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 32) as r;", 'ai_live_start')
               time.sleep(10)
               out['ai_live_poll1'] = q("select public.ai_chat_poll((select id from public.ai_jobs order by created_at desc limit 1)) as r;", 'ai_live_poll1')
