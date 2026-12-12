@@ -60,6 +60,7 @@
     'bot.fab': ['مساعد المتجر', 'Store assistant'],
     'lang.switch': ['English', 'العربية'],
     'site.brand': ['لانج-lang', 'Lang-lang'],
+    'logo.sub': ['متجر منتجات', 'Product store'],
     'pd.media': ['فيديو وتفاصيل المنتج', 'Video & product details'],
     'pd.drive': ['تفاصيل المنتج وفيديوهاته على درايف', 'Product details & videos on Drive'],
     'pd.reviews': ['تقييمات العملاء', 'Customer reviews'],
@@ -707,6 +708,15 @@
     /* زرار التبديل في الشريط العلوي */
     var links = document.querySelector('.topbar .tb-links');
     if (links && !links.querySelector('[data-lang-btn]')) links.appendChild(btn());
+    /* لو مفيش شريط علوي: زرار في هيدر الصفحة نفسه */
+    if (!links) {
+      var hin = document.querySelector('.header-in');
+      if (hin && !hin.querySelector('[data-lang-btn]')) {
+        var bh = btn();
+        bh.className = 'lang-btn head-lang';
+        hin.appendChild(bh);
+      }
+    }
     /* وفي هيدر متجر المسوّق */
     var shopTop = document.querySelector('.shop-top');
     if (shopTop && !shopTop.querySelector('[data-lang-btn]')) {

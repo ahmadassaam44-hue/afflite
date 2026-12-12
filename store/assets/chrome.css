@@ -77,6 +77,16 @@ header.site{
 }
 .search button:hover{filter:brightness(1.06)}
 
+.head-lang{
+  border:1px solid var(--chrome-line); background:#fff; color:var(--chrome-ink);
+  border-radius:13px; height:40px; padding:0 .8rem; font-weight:900; font-size:.8rem;
+  font-family:inherit; cursor:pointer; white-space:nowrap; box-shadow:0 4px 12px rgba(15,23,42,.05);
+}
+.head-lang:hover{background:#f8fafc; color:var(--chrome-brand)}
+@media (prefers-color-scheme:dark){
+  .head-lang{background:rgba(255,255,255,.08); border-color:#26352e; color:#e8f1ec}
+}
+
 /* أيقونات الهيدر */
 .nav-actions{display:flex; align-items:center; gap:.4rem; flex-wrap:nowrap}
 .nav-actions .ic-btn, .nav-actions .user-chip{
@@ -195,4 +205,37 @@ footer.site-foot .foot-top, .shop-foot .foot-top{
   .shop-search{background:rgba(255,255,255,.08); border-color:#26352e}
   .shop-search input{color:#e8f1ec}
   .shop-ic{background:rgba(255,255,255,.08); border-color:#26352e}
+}
+
+/* ============================================================================
+   تغليب صريح للتصميم الجديد على أي ستايل قديم (!important)
+   ========================================================================== */
+header.site{
+  background:rgba(255,255,255,.92) !important;
+  border-bottom:1px solid var(--chrome-line) !important;
+  box-shadow:0 10px 30px rgba(15,23,42,.05) !important;
+}
+header.site .search input{
+  background:transparent !important; border:0 !important; border-radius:999px !important;
+  color:var(--chrome-ink) !important; box-shadow:none !important; min-height:40px;
+  -webkit-text-fill-color:var(--chrome-ink); caret-color:var(--chrome-ink);
+}
+header.site .search input::placeholder{color:#94a3b8 !important; -webkit-text-fill-color:#94a3b8 !important}
+header.site .logo-name{color:var(--chrome-ink) !important}
+header.site .logo-name span{color:var(--chrome-brand) !important}
+header.site .logo-sub{color:var(--chrome-muted) !important}
+footer.site-foot, .shop-foot{
+  background:
+    radial-gradient(1100px 360px at 12% 0%, rgba(20,184,166,.20), transparent 62%),
+    radial-gradient(900px 320px at 95% 10%, rgba(14,116,144,.18), transparent 60%),
+    linear-gradient(180deg,#0b1720 0%,#0a1118 100%) !important;
+  border:0 !important;
+}
+@media (prefers-color-scheme:dark){
+  header.site{
+    background:rgba(20,27,24,.94) !important; border-bottom-color:#20302a !important;
+  }
+  header.site .search input{color:#e8f1ec !important; -webkit-text-fill-color:#e8f1ec}
+  header.site .logo-name{color:#f1f5f9 !important}
+  header.site .logo-sub{color:#94a3b8 !important}
 }
