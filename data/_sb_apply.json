@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T23:38:15Z",
+ "at": "2026-12-12T23:46:26Z",
  "steps": [
   {
    "step": "migration",
@@ -158,14 +158,6 @@
    "ok": true
   },
   {
-   "step": "product_discounts_20270212",
-   "ok": true
-  },
-  {
-   "step": "landing_rich_20270213",
-   "ok": true
-  },
-  {
    "step": "landing_wa_20270118",
    "ok": true
   },
@@ -175,6 +167,14 @@
   },
   {
    "step": "store_specs_20270120",
+   "ok": true
+  },
+  {
+   "step": "product_discounts_20270212",
+   "ok": true
+  },
+  {
+   "step": "landing_rich_20270213",
    "ok": true
   },
   {
@@ -431,8 +431,7 @@
   },
   {
    "step": "t_store",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42725: function public.my_landing_save(unknown, bigint, unknown, unknown, unknown, integer, integer, unknown, jsonb, unknown, integer, boolean) is not unique\\nHINT:  Could not choose a best candidate function. You might need to add explicit type casts.\\nQUERY:  v := public.my_landing_save(null, pid, 'صفحة تجربة', 'عنوان', 'نص', 120, 200, null, '[\\\"ميزة\\"
+   "ok": true
   },
   {
    "step": "t_bonus_grant",
@@ -646,8 +645,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "8731e000-fa86-44c7-a228-8ba441b7b390",
-    "req": 107,
+    "id": "4b38f901-48b1-4c22-8820-9a48c4d80954",
+    "req": 110,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -685,6 +684,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "4b38f901-48b1-4c22-8820-9a48c4d80954",
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "req_id": 112,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
    "id": "8731e000-fa86-44c7-a228-8ba441b7b390",
    "status": "done",
    "err": "Request contains an invalid argument.",
@@ -697,28 +703,21 @@
    "err": "Request contains an invalid argument.",
    "req_id": 106,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "d5715742-0202-4b81-9d27-e2bfe5e4655c",
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "req_id": 102,
-   "model": "gemini-3.5-flash-lite"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 109,
+   "id": 112,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3u0myrSN9SJ6ehrBkhDuAsE2VH4y7KKfdKemUm2qBkTz7A3GuVlTEYjQR2CtxBU8KDh2G00l/e7vj9vSrhNRpBCFBt"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3utvWyi5lC/6eck5uYKsBfmvn0ZKjj14UTykOSkbg925gm/U4BleoL0GGw4aWFRgXhdkgRtBvZ5pUqX3OIOhSapFrN"
   },
   {
-   "id": 108,
+   "id": 111,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 107,
+   "id": 110,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -761,17 +760,17 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 109,
+   "id": 112,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3u0myrSN9SJ6ehrBkhDuAsE2VH4y7KKfdKemUm2qBkTz7A3GuVlTEYjQR2CtxBU8KDh2G00l/e7vj9vSrhNRpBCFBt"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3utvWyi5lC/6eck5uYKsBfmvn0ZKjj14UTykOSkbg925gm/U4BleoL0GGw4aWFRgXhdkgRtBvZ5pUqX3OIOhSapFrN"
   },
   {
-   "id": 108,
+   "id": 111,
    "status_code": 400,
    "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
   },
   {
-   "id": 107,
+   "id": 110,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
   }
@@ -799,6 +798,12 @@
    "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
+   "created_at": "2026-12-12 23:47:20.669255+00"
+  },
+  {
+   "status": "done",
+   "err": "Request contains an invalid argument.",
+   "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 23:39:12.681263+00"
   },
   {
@@ -806,12 +811,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 23:22:51.970486+00"
-  },
-  {
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "model": "gemini-3.5-flash-lite",
-   "created_at": "2026-12-12 21:46:47.61649+00"
   }
  ],
  "admin_accounts": [
@@ -828,14 +827,14 @@
  ],
  "auth_insert": [
   {
-   "id": "d0965f46-2d25-4559-8744-9a4cce33d694",
+   "id": "6cf26422-29c4-49c4-ba71-324d28c5cfce",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "d0965f46-2d25-4559-8744-9a4cce33d694"
+   "user_id": "6cf26422-29c4-49c4-ba71-324d28c5cfce"
   }
  ],
  "short_codes": [
@@ -1005,11 +1004,11 @@
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read"
+   "policyname": "categories_public_read"
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read"
+   "policyname": "cat_read"
   },
   {
    "tablename": "commissions",
@@ -1037,27 +1036,27 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_public_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
    "policyname": "orders_own_read"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -1073,6 +1072,10 @@
   },
   {
    "tablename": "product_views",
+   "policyname": "public update"
+  },
+  {
+   "tablename": "product_views",
    "policyname": "public write"
   },
   {
@@ -1080,20 +1083,8 @@
    "policyname": "public read"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public update"
-  },
-  {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
@@ -1102,6 +1093,14 @@
   {
    "tablename": "reviews",
    "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1113,11 +1112,11 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read"
+   "policyname": "ship_read"
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read"
+   "policyname": "shipping_rates_public_read"
   },
   {
    "tablename": "site_news",
@@ -1353,9 +1352,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "368F5DF",
+    "ref_code": "7F9B361",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T23:40:56.705158+00:00",
+    "created_at": "2026-12-12T23:49:04.492344+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1561,7 +1560,11 @@
    }
   }
  ],
- "t_store": null,
+ "t_store": [
+  {
+   "done": 1
+  }
+ ],
  "t_bonus_grant": [
   {
    "done": 1
@@ -1648,7 +1651,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "C89AD34"
+   "rc": "CF76776"
   }
  ],
  "t_cleanup_smoke": [
