@@ -112,7 +112,7 @@
       if (t === 'stores') loadStores();
       if (t === 'landings') loadLandings();
       if (t === 'manage') loadManage();
-      if (t === 'products') { loadCats(); loadPrPick(); }
+      if (t === 'products') { loadCats(); loadPrPick(); loadPrList(); }
       if (t === 'orders') loadOrders();
       if (t === 'site') loadSite();
       if (t === 'faq') loadFaq();
@@ -312,6 +312,72 @@
     showPane('products');
   }
   /* قائمة منسدلة بكل منتجات الموقع — بتتحدّث كل مرة تفتح التاب */
+  /* ---------------- دليل منتجات الموقع (تاب إضافة/تعديل منتج) ---------------- */
+  var PRLIST = [];
+  function prListPaint() {
+    var tb = $('#prListRows');
+    if (!tb) return;
+    var q = (($('#prListSearch') || {}).value || '').trim().toLowerCase();
+    var rows = PRLIST.filter(function (p) {
+      if (!q) return true;
+      return String(p.name || '').toLowerCase().indexOf(q) >= 0 ||
+        String(p.category || '').toLowerCase().indexOf(q) >= 0;
+    });
+    tb.innerHTML = rows.length ? rows.map(function (p) {
+      return '<tr data-pruid="' + esc(p.uid) + '">' +
+        '<td style="min-width:170px"><b>' + esc(p.name || '—') + '</b>' +
+          (p.image ? '<br/><small style="color:#8b92ab">صورة موجودة</small>' : '') + '</td>' +
+        '<td><b>' + money(p.price) + '</b>' + (Number(p.oldPrice) > 0 ? '<br/><small style="color:#8b92ab"><s>' + money(p.oldPrice) + '</s></small>' : '') + '</td>' +
+        '<td>' + esc(p.category || '—') + '</td>' +
+        '<td>' + (p.stock == null ? '—' : Number(p.stock)) + '</td>' +
+        '<td><span class="tag ' + (p.active === false ? 'cancelled' : 'delivered') + '">' + (p.active === false ? 'مخفي' : 'ظاهر') + '</span></td>' +
+        '<td style="white-space:nowrap">' +
+          '<button type="button" class="btn btn-brand btn-sm" data-predit="' + esc(p.uid) + '">تعديل</button> ' +
+          '<a class="btn btn-soft btn-sm" href="product.html?p=' + encodeURIComponent(encLink(p.uid)) + '" target="_blank" rel="noopener">معاينة</a>' +
+        '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="dash-empty">' +
+      (q ? 'مفيش منتج بالبحث ده.' : 'مفيش منتجات لسه — ضيف منتج جديد من الفورم تحت أو ارفع شيت إكسل.') + '</td></tr>';
+    if ($('#prListCount')) $('#prListCount').textContent = 'إجمالي ' + rows.length + ' منتج' + (q ? ' (نتيجة بحث)' : '');
+  }
+  function encLink(v) {
+    try { return btoa(unescape(encodeURIComponent(String(v || '')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    catch (e) { return String(v || ''); }
+  }
+  function loadPrList() {
+    var tb = $('#prListRows');
+    if (tb) tb.innerHTML = '<tr><td colspan="6" class="dash-empty">بنحمّل منتجات الموقع…</td></tr>';
+    SB.allProducts(true).then(function (all) {
+      PRLIST = (all || []).map(function (p) {
+        var o = p || {};
+        o.uid = o.uid || o.key;
+        o.oldPrice = o.old_price || 0;
+        o.image = o.image_url || '';
+        o.active = o.active !== false;
+        return o;
+      });
+      if (PRLIST.length) prListPaint();
+      return SB.adminProducts('').then(function (rows) {
+        rows = rows || [];
+        if (!rows.length) return;
+        PRLIST = rows.map(function (p) {
+          return { uid: p.uid, name: p.name, price: p.price, oldPrice: p.oldPrice || p.old_price || 0,
+                   category: p.category || '', stock: p.stock, active: p.active !== false, image: p.image || p.image_url || '' };
+        });
+        prListPaint();
+      }).catch(function () {});
+    }).catch(function (e) {
+      if (tb) tb.innerHTML = '<tr><td colspan="6" class="dash-empty">' + esc((e && e.message) || 'مقدرناش نحمّل المنتجات') + '</td></tr>';
+    });
+  }
+  $('#prListSearch') && $('#prListSearch').addEventListener('input', prListPaint);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-predit]');
+    if (!b) return;
+    openProductEditor(b.getAttribute('data-predit'));
+    var f = $('#prodForm');
+    if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   function loadPrPick() {
     var sel = $('#prPick');
     if (!sel) return;
@@ -336,10 +402,15 @@
   });
 
   function openProductEditor(uid) {
+    var fromList = (PRLIST || []).filter(function (p) { return String(p.uid) === String(uid); })[0];
     SB.adminProduct(uid).then(function (p) {
+      if (!p && fromList) { fillProdForm(fromList); return; }
       if (!p) return toast('المنتج مش موجود');
       fillProdForm(p);
-    }).catch(function (x) { toast('مقدرناش نفتح المنتج: ' + (x.message || x)); });
+    }).catch(function (x) {
+      if (fromList) { fillProdForm(fromList); toast('اتفتح من بيانات الكتالوج'); return; }
+      toast('مقدرناش نفتح المنتج: ' + (x.message || x));
+    });
   }
   $('#prReset') && $('#prReset').addEventListener('click', resetProdForm);
 
