@@ -1,13 +1,13 @@
 {
- "at": "2026-12-12T02:09:50.726Z",
+ "at": "2026-12-12T07:39:27.738Z",
  "home": {
   "hero": "١٥٩",
   "cards": 92,
   "first": {
-   "name": "Sensory squishy toy",
-   "price": "٣٢٥ ج",
+   "name": "شوكة  مساج الرأس",
+   "price": "٤٣٠ ج",
    "img": true,
-   "href": "product.html?p=c2hvcG1hcnQjMjRkNzA2MWMtODk4NC00YTQ1LWEyZDItNDg2MGJkYWI3Yzk3"
+   "href": "product.html?p=c2FmcWEjNjk2Mjg5YWE3ZmQ5YzYxZGE5NDU3Zjdm"
   },
   "empty": null,
   "sections": [
@@ -43,8 +43,9 @@
   "errors": [],
   "wish_buttons": 92,
   "card_order_dialog": [
-   "product.html?p=c2hvcG1hcnQjMjRkNzA2MWMtODk4NC00YTQ1LWEyZDItNDg2MGJkYWI3Yzk3&order=1"
+   "product.html?p=c2FmcWEjNjk2Mjg5YWE3ZmQ5YzYxZGE5NDU3Zjdm&order=1"
   ],
+  "bot": true,
   "footer_cols": 3,
   "wa_fab": true,
   "brand_title": "لانج-lang | منتجات بأسعار معلنة",
@@ -54,10 +55,10 @@
   ]
  },
  "product": {
-  "title": "Sensory squishy toy",
-  "price": "٣٢٥ ج",
-  "thumbs": 1,
-  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/484d2f18fcadc9f3/0.webp",
+  "title": "شوكة  مساج الرأس",
+  "price": "٤٣٠ ج",
+  "thumbs": 6,
+  "main_img": "https://hbhuxhphlpgwqynstytw.supabase.co/storage/v1/object/public/products/14feaaf57ebcbeb5/0.webp",
   "specs": 7,
   "order_href": "",
   "related": 8,
@@ -81,8 +82,8 @@
   "img_host": "hbhuxhphlpgwqynstytw.supabase.co"
  },
  "order": {
-  "name": "Sensory squishy toy",
-  "price": "٣٢٥ ج تقريبًا",
+  "name": "شوكة  مساج الرأس",
+  "price": "٤٣٠ ج تقريبًا",
   "img": true,
   "readonly": null
  },
@@ -119,29 +120,31 @@
   "side": true,
   "panes": 0,
   "wallet": [
-   true,
-   true,
-   true,
-   true
+   false,
+   false,
+   false,
+   false
   ],
   "pm_form": false,
   "dash_foot": "© 2026 لانج-lang",
-  "pay_methods": 6,
+  "pay_methods": 0,
   "admin_link": 0,
   "overview_kpis": 0,
   "reports_has": [
-   true,
-   true,
-   true,
-   true
+   false,
+   false,
+   false,
+   false
   ],
   "catalog_kpis": 0,
   "catalog_h3": false,
-  "voice_label": "🔇 الصوت: مقفول",
   "support_tab": true,
-  "errors": [
-   "Not implemented: navigation (except hash changes)"
-  ]
+  "gate_or_side": "gate",
+  "guide": false,
+  "videos": 0,
+  "cash_mode": true,
+  "bonus_table": false,
+  "errors": []
  },
  "support": {
   "title": "الدعم والمساعدة",
@@ -155,15 +158,17 @@
  },
  "admin": {
   "tabs": [
-   "🧾 الطلبات",
-   "⚙️ بيانات الموقع",
-   "🛍️ إدارة المنتجات",
-   "💸 سحب العمولات 0",
-   "➕ إضافة منتج",
-   "📦 طلبات المنتجات 0",
-   "🚚 أسعار الشحن",
-   "🤖 الذكاء الاصطناعي",
-   "💬 أسئلة وأجوبة البوت 0"
+   "🧾الطلبات",
+   "➕إضافة منتج",
+   "🛍️إدارة المنتجات",
+   "🚚أسعار الشحن",
+   "💸سحب العمولات0",
+   "📦طلبات المنتجات0",
+   "⚙️بيانات الموقع",
+   "💬أسئلة وأجوبة البوت0",
+   "🤖الذكاء الاصطناعي",
+   "🏠المتجر",
+   "🚪تسجيل الخروج"
   ],
   "panes": [
    "ap-orders",
@@ -181,6 +186,10 @@
   "cats": true,
   "pdf": true,
   "site_fields": [],
-  "errors": []
+  "shell": true,
+  "side_tabs": 11,
+  "errors": [
+   "Not implemented: navigation (except hash changes)"
+  ]
  }
 }
