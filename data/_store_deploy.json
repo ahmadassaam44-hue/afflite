@@ -1,60 +1,60 @@
 {
- "at": "2026-12-12T20:23:56Z",
- "uploaded": 92,
+ "at": "2026-12-12T20:35:33Z",
+ "uploaded": 94,
  "failed": [],
  "removed_stale": [],
  "checks": {
   "index.html": {
-   "local": 3862,
-   "remote": 3862
+   "local": 3937,
+   "remote": 3937
   },
   "products.html": {
-   "local": 3692,
-   "remote": 3692
+   "local": 3792,
+   "remote": 3792
   },
   "product.html": {
-   "local": 5415,
-   "remote": 5415
+   "local": 5515,
+   "remote": 5515
   },
   "order.html": {
-   "local": 5658,
-   "remote": 5658
+   "local": 5758,
+   "remote": 5758
   },
   "login.html": {
-   "local": 4583,
-   "remote": 4583
+   "local": 4683,
+   "remote": 4683
   },
   "register.html": {
-   "local": 5263,
-   "remote": 5263
+   "local": 5363,
+   "remote": 5363
   },
   "forgot.html": {
-   "local": 3888,
-   "remote": 3888
+   "local": 3988,
+   "remote": 3988
   },
   "reset.html": {
-   "local": 4372,
-   "remote": 4372
+   "local": 4472,
+   "remote": 4472
   },
   "marketer.html": {
-   "local": 46321,
-   "remote": 46321
+   "local": 46610,
+   "remote": 46610
   },
   ".htaccess": {
    "local": 1556,
    "remote": 1556
   },
   "cash.html": {
-   "local": 11333,
-   "remote": 11333
+   "local": 11408,
+   "remote": 11408
   },
   "admin.html": {
-   "local": 36880,
-   "remote": 36880
+   "local": 36931,
+   "remote": 36931
   },
   "shop.html": {
-   "local": 33358,
-   "remote": 33358
+   "local": 34522,
+   "remote": 34522
   },
   "assets/admin.js": {
    "local": 102616,
@@ -65,20 +65,20 @@
    "remote": 12548
   },
   "assets/dash.js": {
-   "local": 118141,
-   "remote": 118141
+   "local": 118278,
+   "remote": 118278
   },
   "assets/store.js": {
-   "local": 110596,
-   "remote": 110596
+   "local": 112057,
+   "remote": 112057
   },
   "assets/store.css": {
    "local": 28919,
    "remote": 28919
   },
   "assets/sb.js": {
-   "local": 55786,
-   "remote": 55786
+   "local": 55852,
+   "remote": 55852
   },
   "assets/theme.css": {
    "local": 34951,
@@ -93,8 +93,8 @@
    "remote": 1346
   },
   "sw.js": {
-   "local": 1805,
-   "remote": 1805
+   "local": 1840,
+   "remote": 1840
   },
   "assets/icons/icon-192.png": {
    "local": 5032,
