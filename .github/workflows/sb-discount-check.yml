@@ -1,0 +1,54 @@
+name: تحقق من دوال الخصم
+
+# بيتأكد إن admin_set_discount موجودة وإن عمود old_price موجود على products
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sb-discount-check.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-discount-check')
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تحقق
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          API='https://api.supabase.com/v1/projects/%s/database/query' % REF
+          out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          def q(sql,label):
+              req=urllib.request.Request(API,data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      rows=json.loads(r.read().decode()); out[label]=rows; return rows
+              except urllib.error.HTTPError as e:
+                  out[label]={'error':e.read().decode()[:300]}; return None
+          q("select proname, pg_get_function_identity_arguments(oid) args "
+            "from pg_proc where pronamespace='public'::regnamespace and proname='admin_set_discount';",'fn')
+          q("select column_name, data_type from information_schema.columns "
+            "where table_schema='public' and table_name='products' and column_name='old_price';",'col')
+          q("select count(*)::int n, count(old_price)::int with_old from public.products;",'counts')
+          json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(out,ensure_ascii=False)[:1200])
+          PYEOF
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_discount.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "تحقق من دوال الخصم [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
