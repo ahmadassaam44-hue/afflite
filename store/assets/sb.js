@@ -922,7 +922,7 @@
   }
 
   /* ---------------- إدارة المنتجات والأقسام (أدمن) ---------------- */
-  function adminCheck() { return rpc('admin_products', { p_query: null }); }
+  function adminCheck() { return rpc('am_i_admin', {}).then(function (ok) { if (!ok) throw new Error('not admin'); return true; }); }
   function adminProducts(q) { return rpc('admin_products', { p_query: q || null }).catch(function () { return []; }); }
   function adminUpdateProduct(o) {
     o = o || {};

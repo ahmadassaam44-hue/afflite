@@ -369,9 +369,9 @@
       }
     }
 
-    window.SB.ping().then(function () {
+    window.SB.ping().then(function (m) {
       window.SB.banner();
-      document.body.setAttribute('data-mode', window.SB.mode);
+      document.body.setAttribute('data-mode', m || 'online');
       paintActions();
       return window.SB.countProducts();
     }).then(function (n) {
@@ -1174,7 +1174,7 @@
               : '') + '</div>');
           box.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        if (window.SB.notify) { try { window.SB.notify('اتسجل طلبك ✅'); } catch (x) {} }
+
       }).catch(function (x) {
         if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الطلب'; }
         fail('مقدرناش نسجل الطلب: ' + (x.message || x));

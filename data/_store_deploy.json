@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T21:35:17Z",
+ "at": "2026-12-12T21:45:25Z",
  "uploaded": 96,
  "failed": [],
  "removed_stale": [],
@@ -57,8 +57,8 @@
    "remote": 37205
   },
   "assets/admin.js": {
-   "local": 102616,
-   "remote": 102616
+   "local": 102648,
+   "remote": 102648
   },
   "assets/shop.js": {
    "local": 12548,
@@ -69,16 +69,16 @@
    "remote": 118278
   },
   "assets/store.js": {
-   "local": 116747,
-   "remote": 116747
+   "local": 116648,
+   "remote": 116648
   },
   "assets/store.css": {
    "local": 33323,
    "remote": 33323
   },
   "assets/sb.js": {
-   "local": 56142,
-   "remote": 56142
+   "local": 56199,
+   "remote": 56199
   },
   "assets/theme.css": {
    "local": 34951,
