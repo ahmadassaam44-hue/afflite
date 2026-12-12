@@ -73,6 +73,14 @@ begin
       select coalesce(jsonb_agg(p.proname), '[]'::jsonb) from pg_proc p
         join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'auth'));
   exception when others then r := r || jsonb_build_object('authfuncs_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('auth_users_cols', (
+      select coalesce(jsonb_agg(c.column_name || ':' || c.data_type order by c.ordinal_position), '[]'::jsonb)
+        from information_schema.columns c where c.table_schema = 'auth' and c.table_name = 'users'));
+  exception when others then r := r || jsonb_build_object('auth_cols_err', sqlerrm); end;
+  begin r := r || jsonb_build_object('auth_identities_cols', (
+      select coalesce(jsonb_agg(c.column_name || ':' || c.data_type order by c.ordinal_position), '[]'::jsonb)
+        from information_schema.columns c where c.table_schema = 'auth' and c.table_name = 'identities'));
+  exception when others then r := r || jsonb_build_object('ident_cols_err', sqlerrm); end;
   begin v := public.ai_status(); r := r || jsonb_build_object('ai_status_ok', true);
   exception when others then r := r || jsonb_build_object('ai_status_err', sqlerrm); end;
   return r;
