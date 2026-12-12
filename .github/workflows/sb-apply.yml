@@ -46,6 +46,7 @@ on:
       - 'supabase/migrations/20270119_landing_wa_fix.sql'
       - 'supabase/migrations/20270120_store_specs.sql'
       - 'supabase/migrations/20270212_product_discounts.sql'
+      - 'supabase/migrations/20270213_landing_rich.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -139,6 +140,7 @@ jobs:
               q(open('supabase/migrations/20270118_security_hardening.sql', encoding='utf-8').read(), 'security_hardening_20270118')
               q(open('supabase/migrations/20270119_admin_products_cashback_fix.sql', encoding='utf-8').read(), 'admin_products_cashback_20270119')
               q(open('supabase/migrations/20270212_product_discounts.sql', encoding='utf-8').read(), 'product_discounts_20270212')
+              q(open('supabase/migrations/20270213_landing_rich.sql', encoding='utf-8').read(), 'landing_rich_20270213')
               q(open('supabase/migrations/20270118_landing_wa.sql', encoding='utf-8').read(), 'landing_wa_20270118')
               q(open('supabase/migrations/20270119_landing_wa_fix.sql', encoding='utf-8').read(), 'landing_wa_fix_20270119')
               q(open('supabase/migrations/20270120_store_specs.sql', encoding='utf-8').read(), 'store_specs_20270120')

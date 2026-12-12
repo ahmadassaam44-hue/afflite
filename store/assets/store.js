@@ -113,6 +113,7 @@
   }
 
   function paintShopBadges() {
+    paintBottomBadges();
     var c = $('#cartBadge') || $('#shopCartN'), w = $('#wishBadge') || $('#shopWishN');
     if (c) { var n = cartCount(); c.textContent = n ? n.toLocaleString('ar-EG') : '0'; c.classList.toggle('on', n > 0); }
     if (w) { var m = wishRead().length; w.textContent = m ? m.toLocaleString('ar-EG') : '0'; w.classList.toggle('on', m > 0); }
@@ -277,6 +278,31 @@
     } catch (e) {}
   })();
 
+  /* شريط تنقل سفلي للموبايل (زي المتاجر الكبيرة) */
+  function renderBottomNav() {
+    if (document.querySelector('.shop-bottom-nav')) return;
+    if (document.body.getAttribute('data-page') === 'landing') return;
+    var u = window.SB && window.SB.user ? window.SB.user() : null;
+    var nav = document.createElement('nav');
+    nav.className = 'shop-bottom-nav';
+    nav.setAttribute('aria-label', 'تنقل سريع');
+    nav.innerHTML =
+      '<a href="index.html"><span>🏠</span>الرئيسية</a>' +
+      '<a href="products.html"><span>🗂️</span>الأقسام</a>' +
+      '<a href="cart.html" class="bn-cart"><span>🛒</span>السلة<i class="bn-badge" id="bnCartN">0</i></a>' +
+      '<a href="wishlist.html"><span>❤️</span>المفضلة</a>' +
+      '<a href="' + (u ? 'marketer.html' : 'login.html') + '"><span>👤</span>حسابي</a>';
+    document.body.appendChild(nav);
+    paintBottomBadges();
+  }
+  function paintBottomBadges() {
+    var b = document.getElementById('bnCartN');
+    if (!b) return;
+    var n = cartCount();
+    b.textContent = n ? String(n) : '';
+    b.style.display = n ? 'grid' : 'none';
+  }
+
   /* شريط متحرك فوق الهيدر (زي المتاجر الكبيرة) */
   function renderTicker() {
     if (document.querySelector('.eo-ticker')) return;
@@ -329,6 +355,7 @@
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
     renderTicker();
+    renderBottomNav();
 
     var here = (location.pathname.split('/').pop() || 'index.html');
     var nav = $('#mainNav');
@@ -983,6 +1010,7 @@
                 (offOf(p) ? '<s class="pd-old">' + window.SB.money(p.old_price) + '</s>' +
                   '<span class="pd-off">-' + offOf(p) + '%</span>' : '') + '</div>' +
               '<div class="pd-disc">🔥 ' + T('pd.disc','خصم') + ' <b>7%</b> ' + T('pd.discOn','على القطعة التانية وكل اللي بعدها') + '</div>' +
+              '<div class="pd-tiers" id="pdTiers" hidden></div>' +
               (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(p.cashback) + '</b> ' + T('pd.perUnit','على القطعة') + '</div>' : '') +
               '<div class="pd-comm" id="pdComm" hidden></div>' +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
@@ -1031,12 +1059,47 @@
       });
 
       var qty = 1;
+      /* عروض الكمية اللي الأدمن بيحددها للمنتج: [{qty:2, price:550}] */
+      var tierList = (Array.isArray(p.qty_offers) ? p.qty_offers : []).filter(function (t) {
+        return t && Number(t.qty) > 1 && Number(t.price) > 0;
+      }).map(function (t) { return { qty: Number(t.qty), price: Number(t.price) }; })
+        .sort(function (a, b) { return a.qty - b.qty; });
+      function tierOf(n) {
+        var hit = tierList.filter(function (t) { return t.qty === Number(n); })[0];
+        return hit || null;
+      }
+      function lineOf(n) {
+        var t = tierOf(n);
+        if (t) return { total: t.price * n, save: Math.max(0, (sell - t.price) * n), unit: t.price };
+        var l = window.SB.qtyLine(sell, n);
+        return { total: l.total, save: l.save, unit: sell };
+      }
+      function paintTiers() {
+        var box2 = $('#pdTiers');
+        if (!box2) return;
+        if (!tierList.length) { box2.hidden = true; box2.innerHTML = ''; return; }
+        box2.hidden = false;
+        var tiers = [{ qty: 1, price: sell }].concat(tierList);
+        box2.innerHTML = '<b class="pd-tiers-h">' + T('pd.offer','اختر العرض') + '</b>' + tiers.map(function (t) {
+          var save = sell > 0 ? Math.round(100 * (1 - t.price / sell)) : 0;
+          return '<button type="button" class="pd-tier" data-tq="' + t.qty + '">' +
+            'اشتري ' + t.qty + '<span>' + window.SB.money(t.price) + '/قطعة</span>' +
+            (save > 0 ? '<em>وفّر ' + save + '%</em>' : '') + '</button>';
+        }).join('');
+        Array.prototype.forEach.call(box2.querySelectorAll('[data-tq]'), function (b) {
+          b.onclick = function () {
+            setQty(Number(b.getAttribute('data-tq')) || 1);
+            Array.prototype.forEach.call(box2.querySelectorAll('.pd-tier'), function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+          };
+        });
+      }
       function upd() {
         var a = $('#pdOrder'); if (a) a.setAttribute('data-qty', qty);
         if ($('#pdQtyVal')) $('#pdQtyVal').textContent = qty;
         var lt = $('#pdLineTotal');
         if (lt) {
-          var line = window.SB.qtyLine(sell, qty);
+          var line = lineOf(qty);
           lt.innerHTML = qty > 1
             ? 'الإجمالي لـ ' + qty.toLocaleString('ar-EG') + ' قطعة: <b>' + window.SB.money(line.total) + '</b>' +
               ' <small>(توفير ' + window.SB.money(line.save) + ')</small>'
@@ -1052,6 +1115,7 @@
         this.textContent = on ? '❤️ في المفضلة' : '🤍 المفضلة';
       };
       function setQty(n) { qty = Math.max(1, Math.min(stock || 1, n)); upd(); }
+      paintTiers();
       if ($('#pdMinus')) $('#pdMinus').onclick = function () { setQty(qty - 1); };
       if ($('#pdPlus')) $('#pdPlus').onclick = function () { setQty(qty + 1); };
       upd();
@@ -1210,7 +1274,11 @@
       if (cbUnit > 0 && cashMode() === 'customer' && !isBundle && payInfo.length < 4) {
         return fail('اكتب رقم المحفظة أو انستا باي اللي تستلم عليه الكاش باك');
       }
-      var line = window.SB.qtyLine(curPrice, qty);
+      var pTier = (typeof tierOf === 'function') ? tierOf(qty) : null;
+      var line = pTier
+        ? { total: pTier.price * qty, save: Math.max(0, (curPrice - pTier.price) * qty), unit: pTier.price }
+        : window.SB.qtyLine(curPrice, qty);
+      var unitPrice = pTier ? pTier.price : curPrice;
       var ship = shipOf(gov);
       var mode = cashMode();
       var cbTotal = isBundle ? 0 : cbUnit * qty;
@@ -1218,7 +1286,7 @@
       var grand = Math.max(0, line.total + ship - disc);
       if (btn) { btn.disabled = true; btn.textContent = 'بنأكد الطلب…'; }
       window.SB.createOrder({
-        key: p.key, name: curName, qty: qty, price: curPrice, shipping: ship,
+        key: p.key, name: curName, qty: qty, price: unitPrice, shipping: ship,
         total: grand, customer_name: nm.trim(), phone: ph,
         gov: gov, city: gov + ' — ' + city, address: addr, note: note,
         image_url: p.image_url || '', markup: 0, commission: 0,

@@ -227,6 +227,7 @@
       price: p.price_num,
       price_text: p.price_text,
       old_price: (Number(p.old_price) > 0 ? Number(p.old_price) : null),
+      qty_offers: (Array.isArray(p.qty_offers) ? p.qty_offers : []),
       discount_pct: (Number(p.old_price) > Number(p.price_num) && Number(p.price_num) > 0
         ? Math.round(100 * (1 - Number(p.price_num) / Number(p.old_price))) : null),
       stock: p.stock_num,
@@ -295,7 +296,7 @@
     if (!force && allCache) return Promise.resolve(allCache);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
+      var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
         '&limit=600&order=rank_num.asc.nullslast';
       return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; })
@@ -923,7 +924,11 @@
       p_offer_text: o.offer_text == null ? null : String(o.offer_text),
       p_discount_pct: o.discount_pct == null || o.discount_pct === '' ? null : Number(o.discount_pct),
       p_active: o.active == null ? null : !!o.active,
-      p_wa_phone: o.wa_phone == null ? null : String(o.wa_phone)
+      p_wa_phone: o.wa_phone == null ? null : String(o.wa_phone),
+      p_gallery: Array.isArray(o.gallery) ? o.gallery : null,
+      p_video_url: o.video_url == null ? null : String(o.video_url),
+      p_features: Array.isArray(o.features) ? o.features : null,
+      p_qty_offers: Array.isArray(o.qty_offers) ? o.qty_offers : null
     });
   }
   function landingDelete(id) { return rpc('my_landing_delete', { p_id: Number(id) }); }
@@ -970,6 +975,13 @@
       p_uid: o.uid,
       p_price: o.price == null || o.price === '' ? null : Number(o.price),
       p_old_price: o.old_price == null || o.old_price === '' ? null : Number(o.old_price)
+    });
+  }
+  /* عروض الكمية على منتج: [{qty:2, price:550}, ...] */
+  function adminSetQtyOffers(uid, offers) {
+    return rpc('admin_set_qty_offers', {
+      p_uid: String(uid || ''),
+      p_offers: Array.isArray(offers) ? offers : []
     });
   }
   function adminDeleteCategory(key) { return rpc('admin_delete_category', { p_key: key }); }
@@ -1211,6 +1223,7 @@
     adminProducts: adminProducts,
     adminUpdateProduct: adminUpdateProduct,
     adminSetDiscount: adminSetDiscount,
+    adminSetQtyOffers: adminSetQtyOffers,
     adminDeleteCategory: adminDeleteCategory,
     adminRenameCategory: adminRenameCategory,
     aiChat: aiChat,

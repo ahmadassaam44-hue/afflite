@@ -2098,6 +2098,15 @@
       if ($('#lpWa')) $('#lpWa').value = l.wa_phone || '';
       if ($('#lpDiscount')) $('#lpDiscount').value = l.discount_pct || '';
       if ($('#lpBullets')) $('#lpBullets').value = (Array.isArray(l.bullets) ? l.bullets : []).join('\n');
+      if ($('#lpGallery')) $('#lpGallery').value = (Array.isArray(l.gallery) ? l.gallery : []).join('\n');
+      if ($('#lpVideo')) $('#lpVideo').value = l.video_url || '';
+      if ($('#lpFeatures')) $('#lpFeatures').value = (Array.isArray(l.features) ? l.features : []).map(function (f) {
+        return [f.title || '', f.text || '', f.img || ''].join(' | ');
+      }).join('\n');
+      var qmap = {};
+      (Array.isArray(l.qty_offers) ? l.qty_offers : []).forEach(function (o) { qmap[Number(o.qty)] = o.price; });
+      if ($('#lpQ2')) $('#lpQ2').value = qmap[2] || '';
+      if ($('#lpQ3')) $('#lpQ3').value = qmap[3] || '';
       if ($('#lpActive')) $('#lpActive').value = l.active === false ? '0' : '1';
       if ($('#lpSave')) $('#lpSave').textContent = 'حفظ التعديل';
       if ($('#lpDialogTitle')) $('#lpDialogTitle').textContent = 'تعديل: ' + (l.title || 'صفحة عرض');
@@ -2114,6 +2123,17 @@
     if (title.length < 2) { if (st) st.textContent = 'اكتب عنوان الصفحة أو اختار منتج'; return; }
 
     var bullets = (($('#lpBullets') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    var gallery = (($('#lpGallery') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    var features = (($('#lpFeatures') || {}).value || '').split('\n').map(function (line) {
+      var parts = line.split('|').map(function (x) { return x.trim(); });
+      if (!parts[0] && !parts[1]) return null;
+      return { title: parts[0] || '', text: parts[1] || '', img: parts[2] || '' };
+    }).filter(Boolean);
+    var qOffers = [];
+    [2, 3].forEach(function (n) {
+      var v = Number((($('#lpQ' + n) || {}).value) || 0);
+      if (v > 0) qOffers.push({ qty: n, price: v });
+    });
     if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
     SB.landingSave({
       id: (($('#lpId') || {}).value || '') || null,
@@ -2128,7 +2148,11 @@
       offer_text: (($('#lpOffer') || {}).value || '').trim(),
       discount_pct: (($('#lpDiscount') || {}).value || ''),
       active: ($('#lpActive') || {}).value === '0' ? false : true,
-      wa_phone: (($('#lpWa') || {}).value || '').replace(/\D/g, '')
+      wa_phone: (($('#lpWa') || {}).value || '').replace(/\D/g, ''),
+      gallery: gallery,
+      video_url: (($('#lpVideo') || {}).value || '').trim(),
+      features: features,
+      qty_offers: qOffers
     }).then(function (res) {
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ الصفحة'; }
       if (st) st.textContent = 'اتحفظت ✅';

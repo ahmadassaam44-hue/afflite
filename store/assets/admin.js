@@ -1165,6 +1165,8 @@
           (p.active ? 'ظاهر' : 'مخفي') + '</button></td>' +
         '<td style="white-space:nowrap">' +
           '<button type="button" class="btn btn-brand btn-sm" data-save="' + esc(p.uid) + '">حفظ</button> ' +
+          '<button type="button" class="btn btn-soft btn-sm" data-qoff="' + esc(p.uid) + '">عروض الكمية' +
+            ((Array.isArray(p.qty_offers) && p.qty_offers.length) ? ' (' + p.qty_offers.length + ')' : '') + '</button> ' +
           '<button type="button" class="btn btn-soft btn-sm" data-pedit="' + esc(p.uid) + '">تعديل كامل</button> ' +
           '<button type="button" class="btn btn-ghost2 btn-sm" data-pdel="' + esc(p.uid) + '">حذف</button>' +
         '</td>' +
@@ -1183,7 +1185,8 @@
           uid: p.uid || p.key, name: p.name, price: p.price, stock: p.stock,
           commission: p.commission, cashback: p.cashback, category: p.category || '',
           active: p.active !== false, sizes: p.sizes || [], colors: p.colors || [],
-          image: p.image_url || '', oldPrice: p.old_price || 0
+          image: p.image_url || '', oldPrice: p.old_price || 0,
+          qty_offers: (Array.isArray(p.qty_offers) ? p.qty_offers : [])
         };
       });
       if (!list.length) return false;
@@ -1312,6 +1315,49 @@
       });
       return;
     }
+    var qb = e.target.closest && e.target.closest('[data-qoff]');
+    if (qb) {
+      var quid = qb.getAttribute('data-qoff');
+      var qp = MPRODS.filter(function (x) { return String(x.uid) === String(quid); })[0] || {};
+      var offers = Array.isArray(qp.qty_offers) ? qp.qty_offers : [];
+      var byQty = {};
+      offers.forEach(function (o) { byQty[Number(o.qty)] = Number(o.price) || ''; });
+      if ($('#qoffName')) $('#qoffName').textContent = qp.name || 'منتج';
+      if ($('#qoff2')) $('#qoff2').value = byQty[2] || '';
+      if ($('#qoff3')) $('#qoff3').value = byQty[3] || '';
+      if ($('#qoff4')) $('#qoff4').value = byQty[4] || '';
+      if ($('#qoffState')) $('#qoffState').textContent = '';
+      var dlg = $('#qoffDlg');
+      if (dlg) { dlg.hidden = false; dlg.setAttribute('data-uid', quid); document.body.style.overflow = 'hidden'; }
+      return;
+    }
+    if (e.target.closest && e.target.closest('#qoffX')) {
+      var dl2 = $('#qoffDlg'); if (dl2) { dl2.hidden = true; document.body.style.overflow = ''; }
+      return;
+    }
+    if (e.target.closest && e.target.closest('#qoffSave')) {
+      var dl3 = $('#qoffDlg');
+      var uid3 = dl3 && dl3.getAttribute('data-uid');
+      var out = [];
+      [2, 3, 4].forEach(function (n) {
+        var el = $('#qoff' + n);
+        var v = el ? Number(el.value) : 0;
+        if (v > 0) out.push({ qty: n, price: v });
+      });
+      var b3 = e.target.closest('#qoffSave');
+      b3.disabled = true; b3.textContent = 'بنحفظ…';
+      SB.adminSetQtyOffers(uid3, out).then(function () {
+        b3.disabled = false; b3.textContent = 'حفظ العروض';
+        if ($('#qoffState')) $('#qoffState').textContent = out.length ? ('اتحفظ ✅ — ' + out.length + ' عرض') : 'اتحفظ ✅ — مفيش عروض';
+        MPRODS.forEach(function (x) { if (String(x.uid) === String(uid3)) x.qty_offers = out; });
+        paintManage();
+        toast('عروض الكمية اتحفظت ✅');
+      }).catch(function (x) {
+        b3.disabled = false; b3.textContent = 'حفظ العروض';
+        if ($('#qoffState')) $('#qoffState').textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+      });
+      return;
+    }
     var tg = e.target.closest && e.target.closest('[data-toggle]');
     if (tg) {
       var on = tg.getAttribute('data-active') === '1';
@@ -1321,6 +1367,11 @@
         toast(on ? 'المنتج اتحجب' : 'المنتج ظاهر');
       }).catch(function (x) { toast('مقدرناش: ' + (x.message || x)); });
     }
+  });
+
+  document.addEventListener('click', function (e) {
+    var d = $('#qoffDlg');
+    if (d && !d.hidden && e.target === d) { d.hidden = true; document.body.style.overflow = ''; }
   });
 
   /* ---------------- بيانات الموقع (دعم/تواصل) ---------------- */
@@ -1335,7 +1386,8 @@
       ['#stHeroS', si.hero_sub, 'الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة'],
       ['#stShipN', si.ship_note, 'الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.'],
       ['#stPayN', si.pay_note, 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.'],
-      ['#stFootN', si.foot_note, 'شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة']
+      ['#stFootN', si.foot_note, 'شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة'],
+      ['#stFreeMin', si.free_ship_min, '0']
     ];
     txt.forEach(function (t) {
       var el = $(t[0]);
@@ -1367,7 +1419,8 @@
       ['hero_sub', ($('#stHeroS') || {}).value],
       ['ship_note', ($('#stShipN') || {}).value],
       ['pay_note', ($('#stPayN') || {}).value],
-      ['foot_note', ($('#stFootN') || {}).value]
+      ['foot_note', ($('#stFootN') || {}).value],
+      ['free_ship_min', (($('#stFreeMin') || {}).value || '0').replace(/\D/g, '') || '0']
     ];
     Promise.all(pairs.map(function (p) { return SB.adminSaveSite(p[0], p[1] || ''); }))
       .then(function () {
