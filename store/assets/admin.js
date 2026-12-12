@@ -54,7 +54,7 @@
   var PANE_TITLES = {
     orders: 'الطلبات', products: 'إضافة منتج', manage: 'إدارة المنتجات والشحن',
     shipping: 'أسعار الشحن', payouts: 'سحب العمولات', requests: 'طلبات المنتجات',
-    site: 'بيانات الموقع', faq: 'أسئلة وأجوبة البوت', ai: 'الذكاء الاصطناعي'
+    site: 'بيانات الموقع', faq: 'أسئلة وأجوبة الدعم', ai: 'إعدادات المساعد'
   };
   function showPane(t) {
     if (!PANE_TITLES[t]) t = 'orders';
