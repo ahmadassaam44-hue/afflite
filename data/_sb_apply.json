@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T18:59:32Z",
+ "at": "2026-12-12T19:05:00Z",
  "steps": [
   {
    "step": "migration",
@@ -449,7 +449,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 5,
+    "users": 6,
     "stores": 2,
     "landings": 0
    }
@@ -488,17 +488,17 @@
  "login_admin_new": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba0-be3a-7aad-8f8a-887a2be9d060\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba5-b486-7550-976a-88ef17a1471b\"}"
  },
  "login_admin_old": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba0-c075-7d75-80e9-8090ead5f58f\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba5-b563-79c6-afc1-0a323b3bee8a\"}"
  },
  "login_amdin": {
   "ok": false,
   "code": 500,
-  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba0-c2f2-7e9b-a0c5-03ca48e0bb38\"}"
+  "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error querying schema\",\"error_id\":\"01a26ba5-b763-7f11-8398-a8258693d45d\"}"
  },
  "admin_login": {
   "ok": false,
@@ -521,6 +521,14 @@
     },
     "emails": [
      {
+      "e": "amdin@lang.com",
+      "n": 1
+     },
+     {
+      "e": "admin@lang.com",
+      "n": 1
+     },
+     {
       "e": "ahmadassaam44@gmail.com",
       "n": 1
      },
@@ -537,11 +545,7 @@
       "n": 1
      },
      {
-      "e": "amdin@lang.com",
-      "n": 1
-     },
-     {
-      "e": "admin@lang.com",
+      "e": "probe_1797102351@example.com",
       "n": 1
      }
     ],
@@ -550,8 +554,8 @@
      "version": "1.3"
     },
     "auth_diag": {
-     "users": 6,
-     "identities": 6,
+     "users": 7,
+     "identities": 7,
      "auth_triggers": []
     },
     "site_info": "{\"hero_sub\": \"الدفع عند الاستلام — شحن لكل المحافظات — طلب في دقيقة\", \"pay_note\"",
@@ -594,7 +598,55 @@
     "cust_cb_lookup": "{\"ok\": true, \"paid\": 0, \"rows\": [], \"phone\": \"01000000000\", \"pending\": 0, \"available\": 0}",
     "admin_customers": 0,
     "admin_marketers": 2,
-    "admin_users_list": 6,
+    "auth_users_cols": [
+     "instance_id:uuid",
+     "id:uuid",
+     "aud:character varying",
+     "role:character varying",
+     "email:character varying",
+     "encrypted_password:character varying",
+     "email_confirmed_at:timestamp with time zone",
+     "invited_at:timestamp with time zone",
+     "confirmation_token:character varying",
+     "confirmation_sent_at:timestamp with time zone",
+     "recovery_token:character varying",
+     "recovery_sent_at:timestamp with time zone",
+     "email_change_token_new:character varying",
+     "email_change:character varying",
+     "email_change_sent_at:timestamp with time zone",
+     "last_sign_in_at:timestamp with time zone",
+     "raw_app_meta_data:jsonb",
+     "raw_user_meta_data:jsonb",
+     "is_super_admin:boolean",
+     "created_at:timestamp with time zone",
+     "updated_at:timestamp with time zone",
+     "phone:text",
+     "phone_confirmed_at:timestamp with time zone",
+     "phone_change:text",
+     "phone_change_token:character varying",
+     "phone_change_sent_at:timestamp with time zone",
+     "confirmed_at:timestamp with time zone",
+     "email_change_token_current:character varying",
+     "email_change_confirm_status:smallint",
+     "banned_until:timestamp with time zone",
+     "reauthentication_token:character varying",
+     "reauthentication_sent_at:timestamp with time zone",
+     "is_sso_user:boolean",
+     "deleted_at:timestamp with time zone",
+     "is_anonymous:boolean"
+    ],
+    "admin_users_list": 7,
+    "auth_identities_cols": [
+     "provider_id:text",
+     "user_id:uuid",
+     "identity_data:jsonb",
+     "provider:text",
+     "last_sign_in_at:timestamp with time zone",
+     "created_at:timestamp with time zone",
+     "updated_at:timestamp with time zone",
+     "email:text",
+     "id:uuid"
+    ],
     "admin_customer_cashback": 0,
     "admin_overview_products": 159
    }
@@ -603,8 +655,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "8773c10c-a36c-40a4-9a43-3b7ec658a2fd",
-    "req": 70,
+    "id": "bc8dc6c2-441b-4fef-824d-a5dcad5d9e8b",
+    "req": 71,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -613,19 +665,20 @@
  "ai_live_poll1": [
   {
    "r": {
+    "http": 200,
+    "text": "تمام",
     "model": "gemini-3.5-flash",
-    "status": "pending"
+    "status": "done",
+    "fallback": false
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "http": 200,
     "text": "تمام",
     "model": "gemini-3.5-flash",
-    "status": "done",
-    "fallback": false
+    "status": "done"
    }
   }
  ],
@@ -640,6 +693,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "bc8dc6c2-441b-4fef-824d-a5dcad5d9e8b",
+   "status": "done",
+   "err": "",
+   "req_id": 71,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "8773c10c-a36c-40a4-9a43-3b7ec658a2fd",
    "status": "done",
    "err": "",
@@ -652,16 +712,14 @@
    "err": "",
    "req_id": 69,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "3132fc48-4f05-4aea-890b-52acc3cc8f64",
-   "status": "done",
-   "err": "",
-   "req_id": 68,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 71,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sjuTKXwBd7mDAX68NuUp5nzYIEBAv2BpWcwghIbm5e1+MG9cB3JFt4EQ55IogYaCEW9+udu7+Ee+l0YPXKxGFhbo9"
+  },
   {
    "id": 70,
    "status_code": 200,
@@ -671,11 +729,6 @@
    "id": 69,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3vwJ3i3UVk9s34Wuc8gUoLePecSxogLtKsGn46T7nTtxx+fn0YklF312YkXe1Msuvk3uCBVox8mCNksnlQ6T1pmI31"
-  },
-  {
-   "id": 68,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3scXJXGP6ZVG79DYpZxzWNWD2Qfeta+PsE1CLw4wIRYAOlSxOffchD5JSE1WQdnEWOvYgMhizbqhv+Fy2kRCHbZvmy"
   }
  ],
  "ai_live_poll4": [
@@ -716,6 +769,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 71,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sjuTKXwBd7mDAX68NuUp5nzYIEBAv2BpWcwghIbm5e1+MG9cB3JFt4EQ55IogYaCEW9+udu7+Ee+l0YPXKxGFhbo9"
+  },
+  {
    "id": 70,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3tsMiykEiJSegCq1RDypJ870F/VSG46gLvnVIzNK0dQwHMg4tqgHSK6xxiVlaUoBpi6pBlnLChCevXUedPSIAeWAEp"
@@ -724,11 +782,6 @@
    "id": 69,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3vwJ3i3UVk9s34Wuc8gUoLePecSxogLtKsGn46T7nTtxx+fn0YklF312YkXe1Msuvk3uCBVox8mCNksnlQ6T1pmI31"
-  },
-  {
-   "id": 68,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3scXJXGP6ZVG79DYpZxzWNWD2Qfeta+PsE1CLw4wIRYAOlSxOffchD5JSE1WQdnEWOvYgMhizbqhv+Fy2kRCHbZvmy"
   }
  ],
  "ai_cfg": [
@@ -754,6 +807,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-12 19:05:55.237025+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 19:00:31.13803+00"
   },
   {
@@ -761,12 +820,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-12 18:55:05.849231+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-12 18:49:51.198803+00"
   }
  ],
  "admin_accounts": [
@@ -783,14 +836,14 @@
  ],
  "auth_insert": [
   {
-   "id": "c4307b73-d97e-40b8-9a1b-2a431f90adae",
+   "id": "c5981385-d36c-4ac4-b238-3cb3a276973c",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "c4307b73-d97e-40b8-9a1b-2a431f90adae"
+   "user_id": "c5981385-d36c-4ac4-b238-3cb3a276973c"
   }
  ],
  "short_codes": [
@@ -1273,7 +1326,7 @@
  ],
  "auth_users_total": [
   {
-   "n": 6
+   "n": 7
   }
  ],
  "mk_profile_cols": [
@@ -1296,9 +1349,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "6121FF0",
+    "ref_code": "B80BBE5",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T19:02:59.688352+00:00",
+    "created_at": "2026-12-12T19:08:24.170278+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1594,7 +1647,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "7772EAC"
+   "rc": "B0542AA"
   }
  ],
  "t_cleanup_smoke": [
