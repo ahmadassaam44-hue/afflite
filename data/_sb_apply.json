@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T02:22:36Z",
+ "at": "2026-12-12T07:35:37Z",
  "steps": [
   {
    "step": "migration",
@@ -27,6 +27,10 @@
   },
   {
    "step": "brand_20261221",
+   "ok": true
+  },
+  {
+   "step": "cashback_bonus_20261222",
    "ok": true
   },
   {
@@ -122,6 +126,18 @@
    "ok": true
   },
   {
+   "step": "bonus_tiers",
+   "ok": true
+  },
+  {
+   "step": "t_my_bonus",
+   "ok": true
+  },
+  {
+   "step": "hold_days",
+   "ok": true
+  },
+  {
    "step": "t_site_info",
    "ok": true
   },
@@ -165,7 +181,7 @@
   ],
   "marketers": [
    {
-    "n": 1
+    "n": 2
    }
   ],
   "profiles": [
@@ -326,11 +342,11 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "orders",
@@ -338,15 +354,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -366,11 +382,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
@@ -543,6 +559,11 @@
    "column_name": "status_changed_by",
    "data_type": "text",
    "is_nullable": "YES"
+  },
+  {
+   "column_name": "cashback_mode",
+   "data_type": "text",
+   "is_nullable": "NO"
   }
  ],
  "admin_email": "admin@lang.com",
@@ -579,13 +600,42 @@
    "email": "admin@lang.com",
    "has_password": true,
    "confirmed": true,
-   "last_sign_in_at": "2026-12-12 01:16:54.533757+00",
+   "last_sign_in_at": "2026-12-12 07:20:33.926788+00",
    "banned": false
   }
  ],
  "auth_users_total": [
   {
    "n": 3
+  }
+ ],
+ "bonus_tiers": [
+  {
+   "period": "daily",
+   "n": 20
+  },
+  {
+   "period": "monthly",
+   "n": 13
+  }
+ ],
+ "t_my_bonus": [
+  {
+   "v": {
+    "daily": {
+     "count": 0,
+     "amount": 0
+    },
+    "monthly": {
+     "count": 0,
+     "amount": 0
+    }
+   }
+  }
+ ],
+ "hold_days": [
+  {
+   "d": 14
   }
  ],
  "t_site_info": [
@@ -600,7 +650,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "273294A"
+   "rc": "4A5F569"
   }
  ],
  "t_cleanup_smoke": [
