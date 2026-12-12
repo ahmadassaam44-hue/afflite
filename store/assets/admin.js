@@ -58,6 +58,19 @@
     shipping: 'أسعار الشحن', payouts: 'سحب العمولات', requests: 'طلبات المنتجات',
     site: 'بيانات الموقع', faq: 'أسئلة وأجوبة الدعم', ai: 'إعدادات المساعد'
   };
+  /* شريط أخطاء ظاهر — عشان أي مشكلة تبان بدل صفحة فاضية */
+  function admErr(msg) {
+    var bar = document.getElementById('admErrBar');
+    if (!bar) return;
+    bar.hidden = false;
+    bar.textContent = 'مشكلة: ' + String(msg || '').slice(0, 300);
+  }
+  window.addEventListener('error', function (e) { admErr((e && e.message) || 'خطأ في الصفحة'); });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason;
+    admErr((r && (r.message || r)) || 'خطأ غير متوقع');
+  });
+
   function showPane(t) {
     if (!PANE_TITLES[t]) t = 'orders';
     $$('.adm-tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
@@ -989,14 +1002,24 @@
   function enterAdmin() {
     if (entered) return;
     entered = true;
+    try { bootAdmin(); } catch (x) {
+      admErr('فشل فتح اللوحة: ' + (x && x.message));
+      var bp = document.getElementById('admBoot');
+      if (bp) { bp.hidden = false; var m = document.getElementById('admBootMsg'); if (m) m.textContent = 'حصل خطأ أثناء فتح اللوحة: ' + (x && x.message); }
+      var rb = document.getElementById('admBootRetry'); if (rb) rb.hidden = false;
+    }
+  }
+  function bootAdmin() {
     var first = (location.hash || '').replace('#', '');
     if (!PANE_TITLES[first]) first = FIRST;
+    if ($('#admBoot')) $('#admBoot').hidden = true;
     if ($('#admNoAdmin')) $('#admNoAdmin').hidden = true;
     if ($('#admTabs')) $('#admTabs').hidden = false;
     showPane(first);
     try { loadTab(first); } catch (x) { console.warn('tab load failed', first, x); }
   }
   function denyAdmin() {
+    if ($('#admBoot')) $('#admBoot').hidden = true;
     try { SB.signOut(); } catch (e) {}
     if ($('#admTabs')) $('#admTabs').hidden = true;
     $$('.adm-pane').forEach(function (p) { p.hidden = true; });
@@ -1007,10 +1030,29 @@
   }
 
   if (SB.adminCheck) {
-    SB.adminCheck().then(enterAdmin).catch(function (e) {
-      console.warn('admin check failed:', e && e.message);
-      denyAdmin();
+    var done = false;
+    var slow = setTimeout(function () {
+      if (done) return;
+      var m = document.getElementById('admBootMsg');
+      if (m) m.textContent = 'التحقق بياخد وقت… استنى شوية أو دوس «حاول تاني».';
+      var b = document.getElementById('admBootRetry');
+      if (b) b.hidden = false;
+    }, 8000);
+    SB.adminCheck().then(function () {
+      done = true; clearTimeout(slow); enterAdmin();
+    }).catch(function (e) {
+      done = true; clearTimeout(slow);
+      var msg = String((e && e.message) || '');
+      console.warn('admin check failed:', msg);
+      /* خطأ شبكة/سيرفر مؤقت ≠ حساب مش أدمن: منقفلش اللوحة، بنطلب محاولة تانية */
+      var notAdmin = /not admin|أدمن بس|admin only/i.test(msg);
+      if (notAdmin) { admErr(msg); denyAdmin(); return; }
+      /* أي خطأ تاني (شبكة/سيرفر) مش معناه إنه مش أدمن — بندخل ونبين التنبيه */
+      admErr('تحذير: تعذر التحقق من الصلاحية (' + msg + ') — بنحاول نحمّل البيانات.');
+      enterAdmin();
     });
+    var rtry = document.getElementById('admBootRetry');
+    if (rtry) rtry.onclick = function () { location.reload(); };
   } else {
     enterAdmin();
   }
@@ -1049,42 +1091,63 @@
       '</tr>';
     }).join('') : '<tr><td colspan="8" class="dash-empty">مفيش منتجات مطابقة.</td></tr>';
   }
-  function manageFallback(tb, err) {
-    /* لو استعلام الأدمن رجّع خطأ/فاضي — بنعرض منتجات الموقع من الكتالوج العام */
-    var q = (($('#mgSearch') || {}).value || '').trim().toLowerCase();
+  /* بنعرض المنتجات من الكتالوج العام فورًا (أسرع وأضمن)، وبعدين نستبدلها ببيانات الأدمن */
+  function paintFromCatalog(q) {
     return SB.allProducts(true).then(function (all) {
-      var rows = (all || []).map(function (p) {
+      var list = (all || []).filter(function (p) {
+        if (!q) return true;
+        return String(p.name || '').toLowerCase().indexOf(q) >= 0 ||
+          String(p.category || '').toLowerCase().indexOf(q) >= 0;
+      }).map(function (p) {
         return {
           uid: p.uid || p.key, name: p.name, price: p.price, stock: p.stock,
           commission: p.commission, cashback: p.cashback, category: p.category || '',
           active: p.active !== false, sizes: p.sizes || [], colors: p.colors || [],
-          image: p.image_url || ''
+          image: p.image_url || '', oldPrice: p.old_price || 0
         };
-      }).filter(function (p) {
-        return !q || String(p.name || '').toLowerCase().indexOf(q) >= 0 ||
-          String(p.category || '').toLowerCase().indexOf(q) >= 0;
       });
-      if (!rows.length) throw (err || new Error('مفيش منتجات'));
-      MPRODS = rows;
+      if (!list.length) return false;
+      MPRODS = list;
       paintManage();
-      if ($('#mgCount')) $('#mgCount').textContent = 'إجمالي ' + rows.length + ' منتج (من كتالوج الموقع)';
-    }).catch(function (e2) {
+      if ($('#mgCount')) $('#mgCount').textContent = 'إجمالي ' + list.length + ' منتج — بتعدّل وبتشوف كل تفاصيل المنتج من هنا';
+      return true;
+    }).catch(function () { return false; });
+  }
+  function manageFallback(tb, err) {
+    var q = (($('#mgSearch') || {}).value || '').trim().toLowerCase();
+    return paintFromCatalog(q).then(function (ok) {
+      if (ok) return;
       if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">' +
-        esc((err && err.message) || e2.message || 'مقدرناش نحمّل المنتجات') +
+        esc((err && err.message) || 'مفيش منتجات') +
         ' — <button type="button" class="btn btn-soft btn-sm" id="mgRetry">حاول تاني</button></td></tr>';
       if ($('#mgRetry')) $('#mgRetry').onclick = loadManage;
     });
   }
   function loadManage() {
     var tb = $('#mgTable tbody');
-    if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">بنحمّل…</td></tr>';
+    if (tb) tb.innerHTML = '<tr><td colspan="8" class="dash-empty">بنحمّل منتجات الموقع…</td></tr>';
     var q = (($('#mgSearch') || {}).value || '').trim();
-    SB.adminProducts(q).then(function (rows) {
-      MPRODS = rows || [];
-      if (!MPRODS.length) return manageFallback(tb, new Error('مفيش منتجات من استعلام الأدمن'));
+
+    /* 1) الكتالوج العام أولًا: الصفحة مبقتش فاضية أبدًا */
+    var quick = q ? Promise.resolve(false) : paintFromCatalog('');
+
+    /* 2) بعدها بيانات الأدمن (عمولة/كاش باك/ظاهر) تغني القايمة */
+    var full = SB.adminProducts(q).then(function (rows) {
+      rows = rows || [];
+      if (!rows.length) return;
+      MPRODS = rows;
       paintManage();
-    }).catch(function (e) {
-      manageFallback(tb, e);
+      if ($('#mgCount')) $('#mgCount').textContent = 'إجمالي ' + rows.length + ' منتج';
+    }).catch(function (e) { return e; });
+
+    Promise.all([quick, full]).then(function (r) {
+      var err = r[1];
+      if (MPRODS.length) {
+        if ($('#mgState')) $('#mgState').textContent = 'تم تحميل ' + MPRODS.length + ' منتج' + (err && err.message ? ' (بيانات الأدمن: ' + err.message + ')' : '');
+        return;
+      }
+      if (err && err.message) return manageFallback(tb, err);
+      manageFallback(tb, new Error('مفيش منتجات متاحة'));
     });
   }
   document.addEventListener('click', function (e) {
