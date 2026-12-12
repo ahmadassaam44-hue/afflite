@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T23:32:05Z",
+ "at": "2026-12-12T23:43:49Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -16,6 +16,46 @@
   {
    "n": 159,
    "with_old": 0
+  }
+ ],
+ "landing_cols": [
+  {
+   "column_name": "features"
+  },
+  {
+   "column_name": "gallery"
+  },
+  {
+   "column_name": "qty_offers"
+  },
+  {
+   "column_name": "video_url"
+  }
+ ],
+ "fns": [
+  {
+   "proname": "admin_save_site",
+   "args": "p_key text, p_value text"
+  },
+  {
+   "proname": "admin_set_discount",
+   "args": "p_uid text, p_price numeric, p_old_price numeric"
+  },
+  {
+   "proname": "admin_set_qty_offers",
+   "args": "p_uid text, p_offers jsonb"
+  },
+  {
+   "proname": "landing_public",
+   "args": "p_code text"
+  },
+  {
+   "proname": "my_landing_save",
+   "args": "p_id bigint, p_product_id bigint, p_title text, p_headline text, p_sub text, p_price numeric, p_old_price numeric, p_image_url text, p_bullets jsonb, p_offer_text text, p_discount_pct numeric, p_active boolean, p_wa_phone text"
+  },
+  {
+   "proname": "my_landing_save",
+   "args": "p_id bigint, p_product_id bigint, p_title text, p_headline text, p_sub text, p_price numeric, p_old_price numeric, p_image_url text, p_bullets jsonb, p_offer_text text, p_discount_pct numeric, p_active boolean, p_wa_phone text, p_gallery jsonb, p_video_url text, p_features jsonb, p_qty_offers jsonb"
   }
  ]
 }
