@@ -235,7 +235,7 @@ end $fn$;
 grant execute on function public.admin_products(text) to authenticated;
 
 create or replace function public.admin_update_product(
-  p_uid uuid, p_name text default null, p_price numeric default null, p_stock numeric default null,
+  p_uid text, p_name text default null, p_price numeric default null, p_stock numeric default null,
   p_cashback numeric default null, p_category text default null, p_active boolean default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare me text;
@@ -254,7 +254,7 @@ begin
    where uid = p_uid;
   return jsonb_build_object('ok', true);
 end $fn$;
-grant execute on function public.admin_update_product(uuid, text, numeric, numeric, numeric, text, boolean) to authenticated;
+grant execute on function public.admin_update_product(text, text, numeric, numeric, numeric, text, boolean) to authenticated;
 
 create or replace function public.admin_delete_category(p_key text)
 returns boolean language plpgsql security definer set search_path = public as $fn$

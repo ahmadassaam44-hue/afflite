@@ -26,3 +26,28 @@ begin
   select count(*) into n from public.products where is_active;
   raise notice 'منتجات ظاهرة: %', n;
 end $$;
+
+-- 7) products.uid نوعه text (مش uuid) — نصلّح توقيع admin_update_product
+drop function if exists public.admin_update_product(uuid, text, numeric, numeric, numeric, text, boolean);
+
+create or replace function public.admin_update_product(
+  p_uid text, p_name text default null, p_price numeric default null, p_stock numeric default null,
+  p_cashback numeric default null, p_category text default null, p_active boolean default null)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare me text;
+begin
+  me := lower(coalesce(auth.jwt() ->> 'email', ''));
+  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;
+  update public.products
+     set name = coalesce(nullif(trim(p_name), ''), name),
+         price_num = coalesce(p_price, price_num),
+         price_text = case when p_price is null then price_text else trim(to_char(p_price, 'FM999999990')) || ' جنيه' end,
+         stock_num = coalesce(p_stock, stock_num),
+         cashback_num = coalesce(p_cashback, cashback_num),
+         category = coalesce(nullif(trim(p_category), ''), category),
+         is_active = coalesce(p_active, is_active),
+         updated_at = now()
+   where uid = p_uid;
+  return jsonb_build_object('ok', true);
+end $fn$;
+grant execute on function public.admin_update_product(text, text, numeric, numeric, numeric, text, boolean) to authenticated;
