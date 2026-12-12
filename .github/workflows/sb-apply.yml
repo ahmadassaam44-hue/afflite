@@ -1,6 +1,6 @@
 name: تطبيق إضافات Supabase
 
-# بيطبّق supabase/migrations/20261211_live_additions.sql على السكيما الحقيقية
+# بيطبّق supabase/migrations/20261211_live_additions.sql + إضافات AI/الحسابات على السكيما الحقيقية
 # (إضافات فقط — مفيش حذف لأي بيانات موجودة) وبعدها يملأ الخدمات.
 on:
   workflow_dispatch:
