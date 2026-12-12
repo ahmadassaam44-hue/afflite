@@ -211,6 +211,18 @@
       ? '<a href="marketer.html">لوحة المسوّق</a>' +
         '<a class="tb-join" href="#" id="tbLogout" title="' + esc(nm) + '">خروج</a>'
       : '<a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a>';
+    /* لو الحساب أدمن: لينك سريع للوحة الأدمن */
+    if (u && window.SB.adminCheck && !document.getElementById('tbAdmin')) {
+      window.SB.adminCheck().then(function () {
+        var b2 = document.querySelector('.topbar .tb-links');
+        if (!b2 || document.getElementById('tbAdmin')) return;
+        var a2 = document.createElement('a');
+        a2.id = 'tbAdmin';
+        a2.href = 'admin.html';
+        a2.textContent = '🛡️ لوحة الأدمن';
+        b2.insertBefore(a2, b2.firstChild);
+      }).catch(function () {});
+    }
     if (window.SB.siteInfo && !document.getElementById('tbSupport')) {
       window.SB.siteInfo().then(function (si) {
         var wa = String((si && si.support_wa) || '').replace(/\D/g, '');
@@ -1528,7 +1540,14 @@
       var err = $('#inErr'); err.textContent = '';
       var btn = $('#inBtn'); btn.disabled = true; btn.textContent = 'بندخل…';
       window.SB.signIn($('#inMail').value.trim(), $('#inPass').value)
-        .then(function () { location.href = next; })
+        .then(function () {
+          /* الأدمن بيفتح لوحة الأدمن على طول (إلا لو فيه صفحة محددة في اللينك) */
+          if (!qs('next') && window.SB.adminCheck) {
+            return window.SB.adminCheck().then(function () { location.href = 'admin.html'; })
+              .catch(function () { location.href = next; });
+          }
+          location.href = next;
+        })
         .catch(function (x) { btn.disabled = false; btn.textContent = 'دخول'; err.textContent = x.message; });
     };
   }
