@@ -18,6 +18,7 @@ on:
       - 'supabase/migrations/20261224_commission_cashback.sql'
       - 'supabase/migrations/20261225_orders_crm_store.sql'
       - 'supabase/migrations/20261226_store_products_multi.sql'
+      - 'supabase/migrations/20261227_commission_flow.sql'
 
 permissions:
   contents: write
@@ -80,6 +81,7 @@ jobs:
               q(open('supabase/migrations/20261224_commission_cashback.sql', encoding='utf-8').read(), 'commission_cashback_20261224')
               q(open('supabase/migrations/20261225_orders_crm_store.sql', encoding='utf-8').read(), 'orders_crm_store_20261225')
               q(open('supabase/migrations/20261226_store_products_multi.sql', encoding='utf-8').read(), 'store_products_multi_20261226')
+              q(open('supabase/migrations/20261227_commission_flow.sql', encoding='utf-8').read(), 'commission_flow_20261227')
               out['short_codes'] = q("select count(*)::int as with_code from public.products where short_code is not null and short_code <> '';", 'short_codes')
               out['counts'] = {
                   'products': q('select count(*)::int as n from public.products;', 'n_products'),
@@ -146,8 +148,47 @@ jobs:
                 end $t$;
                 select jsonb_object_agg(k, v) as v from _smoke2;
               """, 't_product_multi')
-              out['new_tables'] = q("select table_name from information_schema.tables where table_schema='public' and table_name in ('customers','order_messages','bonus_grants','marketer_stores','marketer_products','landing_pages') order by table_name;", 'new_tables')
-              out['orders_new_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('order_group','items') order by column_name;", 'orders_new_cols')
+              out['new_tables'] = q("select table_name from information_schema.tables where table_schema='public' and table_name in ('customers','order_messages','bonus_grants','marketer_stores','marketer_products','landing_pages','customer_cashback') order by table_name;", 'new_tables')
+              out['orders_new_cols'] = q("select column_name from information_schema.columns where table_schema='public' and table_name='orders' and column_name in ('order_group','items','comm_unit','cb_pay_info') order by column_name;", 'orders_new_cols')
+              out['t_comm_flow'] = q("""
+                create temp table if not exists _smoke3(k text, v numeric);
+                delete from _smoke3;
+                do $t$
+                declare oid bigint; amt numeric; st text; du numeric; cc_status text; hm numeric; pay text;
+                begin
+                  insert into public.orders(user_email, platform, product_id, pname, qty, unit_price, total,
+                        customer_name, customer_phone, city, marketer_ref, status, comm_unit,
+                        cashback_mode, cashback_amount, cb_pay_info)
+                  values ('smoke-comm@test.local', 'store', '', 'اختبار العمولة', 2, 100, 200,
+                          'عميل اختبار', '01000000001', 'القاهرة',
+                          'SMOKE27', 'جديد', 25, 'self', 10, null)
+                  returning id into oid;
+                  insert into _smoke3 values ('pending_amt', coalesce((select amount from public.commissions where order_id=oid and type='direct'), -1));
+                  update public.orders set status='تم التسليم' where id=oid;
+                  select amount, status into amt, st from public.commissions where order_id=oid and type='direct';
+                  insert into _smoke3 values ('delivered_amt', coalesce(amt, -1));
+                  insert into _smoke3 values ('delivered_confirmed', case when st='confirmed' then 1 else 0 end);
+                  select round(extract(epoch from (hold_until - now()))/86400) into du
+                    from public.commissions where order_id=oid and type='cashback';
+                  insert into _smoke3 values ('cashback_hold_days', coalesce(du, -1));
+                  update public.orders set cashback_mode='customer', cb_pay_info='01012345678 (محفظة)' where id=oid;
+                  select status into cc_status from public.customer_cashback where order_id=oid;
+                  select round(extract(epoch from (due_at - now()))/86400) into du from public.customer_cashback where order_id=oid;
+                  select coalesce(pay_info,'') into pay from public.customer_cashback where order_id=oid;
+                  insert into _smoke3 values ('cust_cb_status_pending', case when cc_status='pending' then 1 else 0 end);
+                  insert into _smoke3 values ('cust_cb_due_days', coalesce(du, -1));
+                  insert into _smoke3 values ('cust_cb_pay_saved', case when pay <> '' then 1 else 0 end);
+                  insert into _smoke3 values ('no_marketer_cb_left', (select count(*) from public.commissions where order_id=oid and type='cashback'));
+                  update public.orders set status='ملغي' where id=oid;
+                  insert into _smoke3 values ('after_cancel_comm', (select count(*) from public.commissions where order_id=oid));
+                  insert into _smoke3 values ('after_cancel_cust_cb', (select count(*) from public.customer_cashback where order_id=oid));
+                  delete from public.orders where id=oid;
+                  delete from public.commissions where marketer_ref='SMOKE27';
+                  delete from public.customers where ref_code='SMOKE27';
+                end $t$;
+                select jsonb_object_agg(k, v) as v from _smoke3;
+              """, 't_comm_flow')
+              out['t_comm_rpcs'] = q("select proname from pg_proc where pronamespace='public'::regnamespace and proname in ('cust_cb_sync','release_customer_cashback','admin_customer_cashback') order by proname;", 't_comm_rpcs')
               out['t_customers'] = q("""
                 create temp table if not exists _smoke(k text, v numeric);
                 delete from _smoke;
