@@ -733,3 +733,12 @@ body.theme-navy .store-bar .sb-logo{background:linear-gradient(135deg,#1e293b,#4
 .pdp-revs .rev-avg small{color:#8b92ab; font-weight:800}
 .pdp-revs .rev-bar i b{background:linear-gradient(90deg,#fbbf24,#f97316)}
 .pdp-tabbar button.on{box-shadow:0 -3px 0 #f97316 inset}
+
+/* سطر الهيدر الثابت */
+.head-note{
+  display:flex; align-items:center; justify-content:center; gap:.5rem; flex-wrap:wrap;
+  border-top:1px solid #eef0f8; background:#fafbff; color:#4b5470;
+  font-size:.78rem; font-weight:800; padding:.34rem .8rem;
+}
+.head-note i{font-style:normal; color:#c3c9dd}
+@media (max-width:560px){ .head-note{font-size:.72rem; padding:.28rem .6rem} }

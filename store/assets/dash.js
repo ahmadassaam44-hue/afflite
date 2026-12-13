@@ -1747,9 +1747,8 @@
       '<div class="dash-box" style="max-width:540px; margin:2rem auto; text-align:center">' +
         '<span style="font-size:2rem">🛡️</span>' +
         '<h2 style="margin:.4rem 0 .4rem; font-family:var(--font-head)">الأدمن أدمن فقط</h2>' +
-        '<p style="margin:0 0 1rem; color:#7b8199; line-height:1.9">حسابك حساب إدارة، ولوحة المسوّق للحسابات التانية بس.<br>كل التحكّم في الموقع (منتجات، مسوّقين، طلبات، عمولات) من لوحة الأدمن.</p>' +
+        '<p style="margin:0 0 1rem; color:#7b8199; line-height:1.9">حسابك حساب إدارة، وصفحة المسوّق للحسابات التانية بس.</p>' +
         '<div style="display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap">' +
-          '<a class="btn btn-brand" href="admin.html">افتح لوحة الأدمن</a>' +
           '<a class="btn btn-soft" href="index.html">المتجر</a>' +
         '</div>' +
       '</div>';

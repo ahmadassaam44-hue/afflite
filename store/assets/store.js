@@ -216,18 +216,7 @@
       ? '<a href="marketer.html">' + esc(T('nav.marketer', 'لوحة المسوّق')) + '</a>' +
         '<a class="tb-join" href="#" id="tbLogout" title="' + esc(nm) + '">' + esc(T('nav.logout', 'خروج')) + '</a>'
       : '<a href="login.html">' + esc(T('nav.login', 'تسجيل الدخول')) + '</a><a class="tb-join" href="register.html">' + esc(T('nav.join', 'سجّل كمسوق')) + '</a>';
-    /* لو الحساب أدمن: لينك سريع للوحة الأدمن */
-    if (u && window.SB.adminCheck && !document.getElementById('tbAdmin')) {
-      window.SB.adminCheck().then(function () {
-        var b2 = document.querySelector('.topbar .tb-links');
-        if (!b2 || document.getElementById('tbAdmin')) return;
-        var a2 = document.createElement('a');
-        a2.id = 'tbAdmin';
-        a2.href = 'admin.html';
-        a2.textContent = '🛡️ لوحة الأدمن';
-        b2.insertBefore(a2, b2.firstChild);
-      }).catch(function () {});
-    }
+    /* لينك لوحة الأدمن اتشال من الواجهة — الدخول من admin.html مباشرة */
     if (window.SB.siteInfo && !document.getElementById('tbSupport')) {
       window.SB.siteInfo().then(function (si) {
         var wa = String((si && si.support_wa) || '').replace(/\D/g, '');
@@ -304,9 +293,20 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
+  /* سطر ثابت جوه الهيدر (مش شريط متحرك) */
+  function renderHeadNote() {
+    var hdr = document.querySelector('header.site');
+    if (!hdr || hdr.querySelector('.head-note')) return;
+    var note = document.createElement('div');
+    note.className = 'head-note';
+    note.innerHTML = '<span>شحن لكل المحافظات</span><i>—</i><span>دفع عند الاستلام</span>';
+    hdr.appendChild(note);
+  }
+
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
+    renderHeadNote();
     renderBottomNav();
 
     var here = (location.pathname.split('/').pop() || 'index.html');
