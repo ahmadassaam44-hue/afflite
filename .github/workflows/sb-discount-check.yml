@@ -73,6 +73,8 @@ jobs:
             "has_function_privilege('authenticated', p.oid, 'EXECUTE') auth_ok, "
             "has_function_privilege('anon', p.oid, 'EXECUTE') anon_ok "
             "from pg_proc p where p.pronamespace='public'::regnamespace order by 1;",'fn_grants')
+          q("select tablename, policyname, cmd, roles::text as roles, qual, with_check "
+            "from pg_policies where schemaname='public' order by tablename, cmd;",'policies')
           q("select t.tablename, t.rowsecurity, "
             "(select count(*) from pg_policies pol where pol.schemaname='public' and pol.tablename=t.tablename) policies, "
             "has_table_privilege('anon', 'public.'||t.tablename, 'SELECT') anon_sel, "
