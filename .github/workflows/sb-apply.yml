@@ -47,6 +47,7 @@ on:
       - 'supabase/migrations/20270120_store_specs.sql'
       - 'supabase/migrations/20270212_product_discounts.sql'
       - 'supabase/migrations/20270213_landing_rich.sql'
+      - 'supabase/migrations/20270214_order_items.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -144,6 +145,7 @@ jobs:
               q(open('supabase/migrations/20270120_store_specs.sql', encoding='utf-8').read(), 'store_specs_20270120')
               q(open('supabase/migrations/20270212_product_discounts.sql', encoding='utf-8').read(), 'product_discounts_20270212')
               q(open('supabase/migrations/20270213_landing_rich.sql', encoding='utf-8').read(), 'landing_rich_20270213')
+              q(open('supabase/migrations/20270214_order_items.sql', encoding='utf-8').read(), 'order_items_20270214')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               # تحديث باسورد الأدمن فقط لو ADMIN_PASS متعرف في GitHub Secrets (بدون كلمات سر مكتوبة في الكود)
               _admin_pw = (os.environ.get('ADMIN_PASS') or '').strip()

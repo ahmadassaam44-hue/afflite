@@ -242,7 +242,12 @@
       tb.innerHTML = rows.length ? rows.map(function (o) {
         return '<tr class="ord-row" data-ord="' + esc(o.id || o.code || '') + '" title="اضغط للتفاصيل">' +
           '<td dir="ltr" style="text-align:right">' + esc(o.code || '—') + '</td>' +
-          '<td>' + esc(o.pname || (o.items && o.items[0] && o.items[0].name) || '—') + '</td>' +
+          '<td>' + esc(o.pname || (o.items && o.items[0] && o.items[0].name) || '—') +
+            ((o.items && o.items.length > 1)
+              ? '<br><small style="color:#8b92ab">' + esc(o.items.map(function (x) {
+                  return (x.name || 'منتج') + ' ×' + (x.qty || 1);
+                }).join(' · ').slice(0, 90)) + '</small>'
+              : '') + '</td>' +
           '<td>' + esc(o.customer_name || '—') + (o.phone ? '<br><small style="color:#8b92ab">' + esc(o.phone) + '</small>' : '') + '</td>' +
           '<td>' + esc(o.city || '—') + '</td>' +
           '<td><b>' + money(o.total) + '</b></td>' +
@@ -859,7 +864,7 @@
       return '<div class="of-item"><span>' + esc(l.name) + ' × ' + l.qty + '</span>' +
         '<b>' + money(l.goods) + '</b>' +
         '<button type="button" data-oix="' + i + '" aria-label="حذف المنتج">✕</button></div>';
-    }).join('') : '<p class="hint" style="margin:0">لو العميل طالب أكتر من منتج: اختار المنتج التاني واضغط «أضف المنتج الحالي».</p>';
+    }).join('') : '<p class="hint" style="margin:0">لو العميل طالب أكتر من منتج: اختار المنتج التاني واضغط «أضف المنتج الحالي» — كلهم بيتسجلوا في أوردر واحد والشحن مرة واحدة.</p>';
   }
   function paintOrdSum() {
     var box = $('#ofSum');
@@ -871,7 +876,7 @@
       '<div class="of-sum-row"><span>قيمة المنتجات (بسعر العميل)' + (t.save ? ' <small>(بعد خصم ' + money(t.save) + ' للكمية)</small>' : '') + '</span><b>' + money(t.goods) + '</b></div>' +
       (ln ? '<div class="of-sum-row"><span>عمولتك على القطعة <small>(استرشادية من الإدارة)</small></span><b class="ok">' + money(ln.commUnit) + '</b></div>' : '') +
       (t.markup ? '<div class="of-sum-row"><span>زيادة على سعر العميل <small>(فرق العمولة اللي زوّدته)</small></span><b class="ok">+' + money(t.markup) + '</b></div>' : '') +
-      '<div class="of-sum-row"><span>سعر الشحن' + (t.ship ? '' : ' <small>(اختار المحافظة)</small>') + '</span><b>' + money(t.ship) + '</b></div>' +
+      '<div class="of-sum-row"><span>سعر الشحن <small>(مرة واحدة لكل الأوردر)</small>' + (t.ship ? '' : ' <small>(اختار المحافظة)</small>') + '</span><b>' + money(t.ship) + '</b></div>' +
       '<div class="of-sum-row"><span>عمولتك الكلية <small>(بتتأكد بعد التسليم)</small></span><b class="ok">' + money(t.comm) + '</b></div>' +
       (t.cb
         ? (t.mode === 'discount'
@@ -997,25 +1002,26 @@
     var itemsJson = list.map(function (l) {
       return { name: l.name, qty: l.qty, price: l.price, uid: l.uid || '', markup: l.markup || 0, comm_unit: l.commUnit || 0 };
     });
-    var chain = Promise.resolve();
-    list.forEach(function (l, i) {
-      chain = chain.then(function () {
-        var ship = i === 0 ? t.ship : 0;
-        return SB.createOrder({
-          key: l.uid || '', product_id: l.uid || '', image_url: l.image_url || null,
-          name: l.name, qty: l.qty, price: l.price,
-          total: Math.max(0, l.goods + ship - (t.mode === 'discount' ? l.cbTotal : 0)),
-          shipping: ship, markup: l.markup || 0, commission: l.commTotal || 0,
-          comm_unit: l.commUnit || 0,
-          cashback_amount: l.cbTotal, cashback_mode: t.mode,
-          cb_pay_info: t.mode === 'customer' ? payInfo : null,
-          order_group: group, items: itemsJson,
-          customer_name: cust, phone: phone, gov: gov, city: city,
-          address: addr, note: note, ref: (ST.profile && ST.profile.ref_code) || ''
-        });
-      });
+    /* أوردر واحد فيه كل منتجات العميل — الشحن بيتحسب مرة واحدة بس */
+    var first = list[0] || {};
+    var headName = list.length === 1
+      ? first.name
+      : (first.name + ' + ' + (list.length - 1) + ' منتج تاني');
+    var units = list.reduce(function (a, l) { return a + (Number(l.qty) || 1); }, 0) || 1;
+    var one = SB.createOrder({
+      key: first.uid || '', product_id: first.uid || '', image_url: first.image_url || null,
+      name: headName, qty: units,
+      price: Math.round((t.goods / units) * 100) / 100,
+      total: t.total,
+      shipping: t.ship, markup: t.markup || 0, commission: t.comm || 0,
+      comm_unit: list.length === 1 ? (first.commUnit || 0) : null,
+      cashback_amount: t.cb, cashback_mode: t.mode,
+      cb_pay_info: t.mode === 'customer' ? payInfo : null,
+      order_group: group, items: itemsJson,
+      customer_name: cust, phone: phone, gov: gov, city: city,
+      address: addr, note: note, ref: (ST.profile && ST.profile.ref_code) || ''
     });
-    chain.then(function () {
+    one.then(function () {
       btn.disabled = false; btn.textContent = 'حفظ الأوردر';
       closeModal('ordDialog');
       ST.ordItems = [];
@@ -1039,9 +1045,14 @@
     var o = ST.orders.filter(function (x) { return String(x.id || x.code || '') === String(id); })[0];
     var body = $('#ordViewBody');
     if (!o || !body) return;
+    var its = (Array.isArray(o.items) && o.items.length) ? o.items : [];
+    var itsTxt = its.length
+      ? its.map(function (x) { return (x.name || 'منتج') + ' ×' + (x.qty || 1); }).join(' · ')
+      : '';
     var rows = [
       ['رقم الطلب', o.code || '—'],
       ['المنتج', o.pname || '—'],
+      ['منتجات الأوردر', itsTxt || '—'],
       ['الكمية', o.qty || 1],
       ['العميل', (o.customer_name || '—') + (o.phone ? ' · ' + o.phone : '')],
       ['المحافظة', o.city || o.gov || '—'],

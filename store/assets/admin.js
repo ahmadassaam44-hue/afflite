@@ -156,6 +156,12 @@
       return '<tr data-id="' + esc(o.id) + '">' +
         '<td dir="ltr" style="text-align:right">' + esc(o.order_no ? ('DS-' + o.order_no) : '—') + '</td>' +
         '<td>' + esc(o.pname || '—') +
+          ((o.items && o.items.length > 1)
+            ? '<br><small style="color:#0f766e; font-weight:900">' + o.items.length.toLocaleString('ar-EG') + ' منتجات في أوردر واحد</small>' +
+              '<br><small style="color:#8b92ab">' + esc(o.items.map(function (x) {
+                return (x.name || 'منتج') + ' ×' + (x.qty || 1);
+              }).join(' · ').slice(0, 100)) + '</small>'
+            : '') +
           (o.source === 'store' ? ' <small style="color:#5b4bff; font-weight:900">· متجر</small>'
             : (o.source === 'landing' ? ' <small style="color:#0d9488; font-weight:900">· صفحة هبوط</small>'
               : (o.source === 'direct' ? ' <small style="color:#8b92ab">· مباشر</small>' : ''))) +

@@ -95,7 +95,7 @@
       $('#csRows').innerHTML =
         '<div class="cs-row"><span>الإجمالي قبل الخصم</span><b>' + money(full) + '</b></div>' +
         (save > 0 ? '<div class="cs-row save"><span>خصم الكمية (7%)</span><b>-' + money(save) + '</b></div>' : '') +
-        '<div class="cs-row"><span>الشحن</span><b>' + money(ship) + '</b>' +
+        '<div class="cs-row"><span>الشحن <small style="color:var(--muted); font-weight:700">(مرة واحدة للطلب كله)</small></span><b>' + money(ship) + '</b>' +
           (ship ? '' : ' <small style="color:var(--muted); font-weight:600">اختار المحافظة</small>') + '</div>' +
         '<div class="cs-row total"><span>الإجمالي</span><b>' + money(total + ship) + '</b></div>';
     }
@@ -198,26 +198,56 @@
       var ref = '';
       try { ref = localStorage.getItem('ds_ref') || ''; } catch (e2) {}
 
-      var jobs = items.map(function (it) {
+      /* كل منتجات السلة في أوردر واحد — الشحن بيتحسب مرة واحدة بس */
+      var goods = 0, units = 0;
+      var payItems = items.map(function (it) {
         var l = SB.qtyLine(it.price, it.qty);
-        return SB.createOrder({
-          key: it.uid, plat: '', name: it.name, qty: it.qty,
-          price: l.total / it.qty, total: l.total,
-          customer_name: name, phone: phone, gov: gov, city: city,
-          address: addr, note: note, image_url: it.image, market_price: it.price, ref: ref,
-          shipping: shipOf(gov), commission: ref ? 50 : 0
-        }).catch(function () { return null; });
+        goods += l.total;
+        units += Number(it.qty) || 1;
+        return {
+          uid: it.uid, name: it.name, qty: it.qty,
+          price: Math.round((l.total / (Number(it.qty) || 1)) * 100) / 100,
+          image_url: it.image || ''
+        };
+      });
+      var freeMin = Number(window.__freeShipMin) || 0;
+      var ship = (freeMin > 0 && goods >= freeMin) ? 0 : shipOf(gov);
+      var unitsLabel = units.toLocaleString('ar-EG');
+      var headName = items.length === 1
+        ? items[0].name
+        : ('سلة — ' + items.length.toLocaleString('ar-EG') + ' منتجات');
+      var oneOrder = SB.createOrder({
+        key: 'cart:' + Date.now(),
+        platform: 'store',
+        name: headName,
+        qty: units,
+        price: Math.round((goods / (units || 1)) * 100) / 100,
+        total: goods + ship,
+        shipping: ship,
+        items: payItems,
+        note: note,
+        image_url: items[0].image || null,
+        customer_name: name, phone: phone, gov: gov,
+        city: city ? (city + ' — ' + gov) : gov,
+        address: addr,
+        ref: ref || null,
+        commission: ref ? 50 * items.length : 0
       });
 
-      Promise.all(jobs).then(function (res) {
-        var ok = (res || []).filter(Boolean);
+      oneOrder.then(function (o) {
+        var ok = o ? [o] : [];
         write(CART_KEY, []);
         updateBadges(); renderCart();
         var box = $('#cDone');
         if (box) {
           box.hidden = false; box.className = 'ok-box';
-          box.innerHTML = '<b>تم تسجيل طلبك ✅</b><br>' +
-            'عدد المنتجات: <b>' + ok.length.toLocaleString('ar-EG') + '</b><br>' +
+          box.innerHTML = '<b>تم تسجيل طلبك ✅</b>' +
+            (o && (o.order_no || o.id) ? ' رقم الطلب: <b>#' + esc(String(o.order_no || o.id)) + '</b>' : '') + '<br>' +
+            'عدد المنتجات: <b>' + items.length.toLocaleString('ar-EG') + '</b> (' + unitsLabel + ' قطعة)' +
+            (items.length > 1 ? ' — كلهم في <b>أوردر واحد</b> وشحن واحد' : '') + '<br>' +
+            'الشحن: <b>' + (ship ? money(ship) : 'مجاني') + '</b>' +
+            (items.length > 1 ? ' <small>(مرة واحدة للطلب كله)</small>' : '') + '<br>' +
+            'الإجمالي: <b>' + money(goods + ship) + '</b><br>' +
             'هنتواصل معاك على <b>' + esc(phone) + '</b> خلال 24 ساعة لتأكيد الطلب والشحن.<br><br>' +
             '<a class="btn btn-soft btn-sm" href="products.html">أكمل التسوق</a> ' +
             '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a><br/><br/>' +
@@ -234,6 +264,12 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     updateBadges();
+    if (window.SB && SB.siteInfo) {
+      SB.siteInfo().then(function (si) {
+        window.__freeShipMin = Number((si || {}).free_ship_min) || 0;
+        if ($('#cartList')) renderCart();
+      }).catch(function () {});
+    }
     if ($('#cartList')) { renderCart(); wireCheckout(); loadShip(); }
     if ($('#wishGrid')) renderWish();
   });
