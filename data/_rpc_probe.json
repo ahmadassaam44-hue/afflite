@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T21:28:36Z",
+ "at": "2026-12-13T21:37:29Z",
  "probe_admin": [
   {
    "fn": "admin_orders",
@@ -392,6 +392,23 @@
   },
   {
    "fn": "cust_request",
+   "ok": true,
+   "msg": "PROBE_OK"
+  }
+ ],
+ "probe_rest": [
+  {
+   "fn": "orders_insert_user",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "reviews_insert_anon",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "reviews_insert_user",
    "ok": true,
    "msg": "PROBE_OK"
   }
