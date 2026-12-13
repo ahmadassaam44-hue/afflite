@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:59:54Z",
+ "at": "2026-12-13T21:08:29Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -1023,6 +1023,127 @@
    "c": "orders.visitor_id text"
   }
  ],
+ "dupfns": [
+  {
+   "proname": "admin_update_product",
+   "n": 2,
+   "sigs": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean | p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric"
+  }
+ ],
+ "fnschemas": [
+  {
+   "sch": "public",
+   "proname": "admin_set_order_status",
+   "args": "p_id uuid, p_status text, p_reason text"
+  },
+  {
+   "sch": "public",
+   "proname": "admin_update_product",
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric"
+  },
+  {
+   "sch": "public",
+   "proname": "admin_update_product",
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean"
+  },
+  {
+   "sch": "public",
+   "proname": "cust_me",
+   "args": ""
+  },
+  {
+   "sch": "public",
+   "proname": "my_ship_charges",
+   "args": ""
+  }
+ ],
+ "order_no_fns": [
+  {
+   "f": "public.admin_customer_cashback",
+   "pronargdefaults": 1,
+   "oid": "73622"
+  },
+  {
+   "f": "public.admin_order_delete",
+   "pronargdefaults": 0,
+   "oid": "73853"
+  },
+  {
+   "f": "public.admin_orders_full",
+   "pronargdefaults": 0,
+   "oid": "74194"
+  },
+  {
+   "f": "public.cust_me",
+   "pronargdefaults": 0,
+   "oid": "77612"
+  },
+  {
+   "f": "public.marketer_confirm_order",
+   "pronargdefaults": 0,
+   "oid": "77200"
+  },
+  {
+   "f": "public.my_ship_charges",
+   "pronargdefaults": 0,
+   "oid": "77201"
+  },
+  {
+   "f": "public.order_detail",
+   "pronargdefaults": 0,
+   "oid": "73412"
+  },
+  {
+   "f": "public.order_message_send",
+   "pronargdefaults": 0,
+   "oid": "73413"
+  },
+  {
+   "f": "storage.search_by_timestamp",
+   "pronargdefaults": 3,
+   "oid": "58331"
+  }
+ ],
+ "addprod_fns": [
+  {
+   "f": "public.admin_add_product"
+  },
+  {
+   "f": "public.admin_product_save"
+  }
+ ],
+ "schemas": [
+  {
+   "nspname": "auth"
+  },
+  {
+   "nspname": "extensions"
+  },
+  {
+   "nspname": "graphql"
+  },
+  {
+   "nspname": "graphql_public"
+  },
+  {
+   "nspname": "net"
+  },
+  {
+   "nspname": "public"
+  },
+  {
+   "nspname": "realtime"
+  },
+  {
+   "nspname": "storage"
+  },
+  {
+   "nspname": "vault"
+  }
+ ],
+ "db": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"setdatabase_tablespace\\\" does not exist\\nLINE 1: select setdatabase_tablespace as x from (select current_database() as db) t;\\n               ^\\n\"}"
+ },
  "idtypes": [
   {
    "table_name": "bot_faq",
