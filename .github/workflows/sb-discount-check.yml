@@ -73,6 +73,11 @@ jobs:
             "has_function_privilege('authenticated', p.oid, 'EXECUTE') auth_ok, "
             "has_function_privilege('anon', p.oid, 'EXECUTE') anon_ok "
             "from pg_proc p where p.pronamespace='public'::regnamespace order by 1;",'fn_grants')
+          q("select email, coalesce(is_owner,false) is_owner, granted_by, created_at from public.app_admins order by is_owner desc, email;",'admins_now')
+          q("select u.email, u.created_at, u.last_sign_in_at, "
+            "exists(select 1 from public.app_admins a where lower(a.email)=lower(u.email)) is_admin, "
+            "exists(select 1 from public.marketers m where lower(m.email)=lower(u.email)) is_marketer "
+            "from auth.users u order by u.last_sign_in_at desc nulls last limit 12;",'users_now')
           q("select tablename, policyname, cmd, roles::text as roles, qual, with_check "
             "from pg_policies where schemaname='public' order by tablename, cmd;",'policies')
           q("select t.tablename, t.rowsecurity, "
