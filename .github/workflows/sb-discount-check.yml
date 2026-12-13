@@ -69,6 +69,8 @@ jobs:
             "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) > 0) as only_num, "
             "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) = 0) as none, "
             "count(*) as total from public.products;",'cb_break')
+          q("select gov, price, days from public.shipping_rates order by price desc;",'ship_rows')
+          q("select count(*) as n from public.shipping_rates;",'ship_count')
           q("select proname, position('items_count' in pg_get_functiondef(oid)) > 0 as has_items "
             "from pg_proc where pronamespace='public'::regnamespace and proname='admin_orders_full';",'ord_fn')
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
