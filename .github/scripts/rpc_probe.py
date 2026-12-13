@@ -56,7 +56,7 @@ def probe(uid, calls):
         "  gov_ := (select gov from public.shipping_rates limit 1);\n"
         "  faq := (select id from public.bot_faq limit 1);\n"
         "  pr := (select id from public.product_requests limit 1);\n"
-        "  pid := (select id from public.products order by id limit 1);\n"
+        "  pid := (select max(id) from public.marketer_products);\n"
         "  perform set_config('role','authenticated',true);\n"
         "  perform set_config('request.jwt.claims',"
         "'{\"sub\":\"%s\",\"role\":\"authenticated\"}','true');%s\n"
