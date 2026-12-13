@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:29:19Z",
+ "at": "2026-12-13T13:32:50Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -103,6 +103,13 @@
   },
   {
    "column_name": "ship_eta_days"
+  }
+ ],
+ "cb_counts": [
+  {
+   "with_cashback": 117,
+   "total": 159,
+   "sum_cb": "17668.0"
   }
  ],
  "ord_fn": [
