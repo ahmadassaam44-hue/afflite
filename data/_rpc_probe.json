@@ -1,31 +1,6 @@
 {
- "at": "2026-12-13T21:06:16Z",
+ "at": "2026-12-13T21:26:06Z",
  "probe_admin": [
-  {
-   "fn": "admin_add_product",
-   "ok": false,
-   "msg": "column \"plat\" of relation \"products\" does not exist"
-  },
-  {
-   "fn": "admin_marketer_delete",
-   "ok": false,
-   "msg": "marketer not found"
-  },
-  {
-   "fn": "admin_set_order_status",
-   "ok": false,
-   "msg": "function public.admin_set_order_status(bigint, unknown, unknown) does not exist"
-  },
-  {
-   "fn": "admin_set_payout",
-   "ok": false,
-   "msg": "حالة غير معروفة"
-  },
-  {
-   "fn": "admin_update_product",
-   "ok": false,
-   "msg": "function public.admin_update_product(text, p_price => integer) is not unique"
-  },
   {
    "fn": "admin_user_save",
    "ok": false,
@@ -33,6 +8,11 @@
   },
   {
    "fn": "admin_add_category",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_add_product",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -48,6 +28,11 @@
   },
   {
    "fn": "admin_mark_cb_paid",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_marketer_delete",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -122,6 +107,16 @@
    "msg": "PROBE_OK"
   },
   {
+   "fn": "admin_set_order_status",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_set_payout",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "admin_set_qty_offers",
    "ok": true,
    "msg": "PROBE_OK"
@@ -133,6 +128,11 @@
   },
   {
    "fn": "admin_toggle_faq",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_update_product",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -164,24 +164,9 @@
  ],
  "probe_marketer": [
   {
-   "fn": "my_save_profile",
-   "ok": false,
-   "msg": "رقم الموبايل لازم 11 رقم ويبدأ بـ 01"
-  },
-  {
-   "fn": "my_ship_charges",
-   "ok": false,
-   "msg": "column \"order_no\" does not exist"
-  },
-  {
-   "fn": "my_store_media",
-   "ok": false,
-   "msg": "banner must be array"
-  },
-  {
    "fn": "request_payout",
    "ok": false,
-   "msg": "أقل مبلغ للسحب 50 جنيه"
+   "msg": "اكتب رقم المحفظة أو الحساب صح"
   },
   {
    "fn": "marketer_confirm_order",
@@ -254,12 +239,27 @@
    "msg": "PROBE_OK"
   },
   {
+   "fn": "my_save_profile",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_ship_charges",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "my_store",
    "ok": true,
    "msg": "PROBE_OK"
   },
   {
    "fn": "my_store_extras",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_store_media",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -291,26 +291,6 @@
  ],
  "probe_customer": [
   {
-   "fn": "cust_me",
-   "ok": false,
-   "msg": "column o.order_no does not exist"
-  },
-  {
-   "fn": "cust_me_check",
-   "ok": false,
-   "msg": "column o.order_no does not exist"
-  },
-  {
-   "fn": "cust_profile_save",
-   "ok": false,
-   "msg": "رقم الموبايل لازم 11 رقم ويبدأ بـ 01"
-  },
-  {
-   "fn": "cust_request",
-   "ok": false,
-   "msg": "column o.order_no does not exist"
-  },
-  {
    "fn": "cust_use_balance",
    "ok": false,
    "msg": "الرصيد المتاح أقل من الخصم المطلوب"
@@ -318,7 +298,7 @@
   {
    "fn": "cust_withdraw",
    "ok": false,
-   "msg": "أقل مبلغ للسحب 50 ج"
+   "msg": "اكتب رقم المحفظة أو انستا باي اللي تستلم عليه"
   },
   {
    "fn": "cust_cb_claim",
@@ -327,6 +307,26 @@
   },
   {
    "fn": "cust_cb_lookup",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "cust_me",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "cust_me_check",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "cust_profile_save",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "cust_request",
    "ok": true,
    "msg": "PROBE_OK"
   }
