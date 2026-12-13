@@ -293,20 +293,9 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
-  /* سطر ثابت جوه الهيدر (مش شريط متحرك) */
-  function renderHeadNote() {
-    var hdr = document.querySelector('header.site');
-    if (!hdr || hdr.querySelector('.head-note')) return;
-    var note = document.createElement('div');
-    note.className = 'head-note';
-    note.innerHTML = '<span>شحن لكل المحافظات</span><i>—</i><span>دفع عند الاستلام</span>';
-    hdr.appendChild(note);
-  }
-
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
-    renderHeadNote();
     renderBottomNav();
 
     var here = (location.pathname.split('/').pop() || 'index.html');

@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122ze" />
-<link rel="stylesheet" href="assets/store.css?v=20270122ze" />
+<link rel="stylesheet" href="assets/style.css?v=20270122zf" />
+<link rel="stylesheet" href="assets/store.css?v=20270122zf" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270122ze" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122zf" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -21,7 +21,7 @@ body.theme-rose{ --shop:#e11d6b; --shop2:#f472b6; }
 body.theme-amber{ --shop:#b45309; --shop2:#f59e0b; }
 body.theme-navy{ --shop:#1e293b; --shop2:#475569; }
 body{ background:#f6f7fc; }
-.shop-wrap{max-width:1120px; margin:0 auto; padding:.8rem 1rem 2.5rem}
+.shop-wrap{max-width:100%; width:100%; margin:0; padding:.55rem .6rem 2.5rem}
 .shop-top{display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; justify-content:space-between; margin-bottom:.7rem}
 .shop-brand{display:flex; align-items:center; gap:.55rem; font-family:var(--font-head); font-weight:900; font-size:1.05rem; color:#20263f; text-decoration:none}
 .shop-logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; font-weight:900; font-size:1.05rem; box-shadow:0 8px 18px rgba(91,75,255,.28)}
@@ -30,7 +30,17 @@ body{ background:#f6f7fc; }
 .shop-search input:focus{outline:none; border-color:var(--shop)}
 .shop-search button{border:0; background:var(--shop); color:#fff; border-radius:12px; padding:.55rem .9rem; font-weight:900; font-family:inherit; cursor:pointer}
 
-.shop-hero{background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; border-radius:20px; padding:1.15rem 1.2rem; margin:0 0 .8rem; display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap}
+.shop-hero{background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; border-radius:20px; padding:1rem 1.1rem; margin:0 0 .8rem; display:block}
+.shop-hero .hero-top{display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap}
+.hero-trends{display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; margin-top:.85rem}
+.hero-trends .hz{position:relative; display:block; border:1px solid rgba(255,255,255,.38); background:rgba(255,255,255,.14); border-radius:14px; overflow:hidden; aspect-ratio:1/1; padding:0; margin:0; cursor:pointer; font-family:inherit; color:#fff; text-decoration:none; box-shadow:0 8px 22px rgba(10,14,40,.18)}
+.hero-trends .hz img{width:100%; height:100%; object-fit:cover; display:block}
+.hero-trends .hz .hz-noimg{width:100%; height:100%; display:grid; place-items:center; font-weight:900; opacity:.7}
+.hero-trends .hz-cap{position:absolute; inset-inline:0; bottom:0; display:flex; align-items:center; justify-content:space-between; gap:.35rem; padding:.55rem .5rem .4rem; background:linear-gradient(to top,rgba(10,12,30,.82),rgba(10,12,30,0))}
+.hero-trends .hz-cap b{font-size:.76rem; line-height:1.4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:65%}
+.hero-trends .hz-cap small{font-size:.74rem; font-weight:900; background:#fff; color:#20263f; border-radius:999px; padding:.08rem .42rem; white-space:nowrap}
+.hero-trends .hz-badge{position:absolute; top:.4rem; inset-inline-end:.4rem; background:rgba(255,255,255,.92); color:#20263f; border-radius:999px; padding:.1rem .45rem; font-size:.64rem; font-weight:900}
+@media (max-width:700px){ .hero-trends{gap:.4rem} .hero-trends .hz-cap b{font-size:.66rem} .hero-trends .hz-cap small{font-size:.66rem} }
 .shop-hero h1{margin:0; font-family:var(--font-head); font-size:1.45rem; line-height:1.4}
 .shop-hero p{margin:.35rem 0 0; opacity:.94; font-size:.9rem; line-height:1.8}
 .shop-hero a{background:#fff; color:#20263f; border-radius:12px; padding:.5rem .9rem; font-weight:900; font-size:.83rem; text-decoration:none; white-space:nowrap}
@@ -97,7 +107,7 @@ body{ background:#f6f7fc; }
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20270122ze" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270122zf" />
 </head>
 <body data-page="shop">
 
@@ -115,14 +125,17 @@ body{ background:#f6f7fc; }
   </div>
 
   <div class="shop-hero">
-    <div>
-      <h1 id="heroName">متجري</h1>
-      <p id="heroTag" hidden></p>
+    <div class="hero-top">
+      <div>
+        <h1 id="heroName">متجري</h1>
+        <p id="heroTag" hidden></p>
+      </div>
+      <a href="#" id="heroWa" target="_blank" rel="noopener" hidden>كلم البائع</a>
     </div>
-    <a href="#" id="heroWa" target="_blank" rel="noopener" hidden>كلم البائع</a>
+    <!-- 3 صور منتجات التريند — المسوق بيضيفها من لوحته -->
+    <div class="hero-trends" id="heroTrends" hidden></div>
   </div>
 
-  <div class="shop-banner" id="shopBanner" hidden></div>
   <div class="shop-gallery" id="shopGallery" hidden></div>
   <div class="shop-cats" id="shopCats"></div>
 
@@ -196,11 +209,11 @@ body{ background:#f6f7fc; }
 
 <footer class="shop-cfoot" id="shopFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270122ze"></script>
-<script src="assets/i18n.js?v=20270122ze"></script>
-<script src="assets/pixels.js?v=20270122ze"></script>
-<script src="assets/storefoot.js?v=20270122ze"></script>
-<script src="assets/sb.js?v=20270122ze"></script>
+<script src="assets/eg-cities.js?v=20270122zf"></script>
+<script src="assets/i18n.js?v=20270122zf"></script>
+<script src="assets/pixels.js?v=20270122zf"></script>
+<script src="assets/storefoot.js?v=20270122zf"></script>
+<script src="assets/sb.js?v=20270122zf"></script>
 <script>
 (function () {
   'use strict';
@@ -280,8 +293,9 @@ body{ background:#f6f7fc; }
       '</div></article>';
   }
 
+  /* 3 صور «تريند» جوه هيدر المتجر — المسوّق بيختارها من لوحته (منتج أو لينك صورة) */
   function paintBanner(bn, products) {
-    var box = $('#shopBanner');
+    var box = $('#heroTrends');
     if (!box) return;
     var items = (Array.isArray(bn) ? bn : []).filter(function (x) { return x && (x.kind === 'image' ? x.url : x.id != null); }).slice(0, 3);
     if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
@@ -289,13 +303,17 @@ body{ background:#f6f7fc; }
       if (it.kind === 'product') {
         var p = products.filter(function (x) { return String(x.id) === String(it.id); })[0];
         if (!p) return '';
-        return '<div class="shop-bn">' +
-          (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />' : '<div class="shop-noimg" style="height:150px">L</div>') +
-          '<div class="shop-bn-cap"><b>' + esc(p.name) + '</b><small>' + money(p.price) + '</small></div>' +
-          '<div style="padding:0 .6rem .6rem"><button type="button" data-order="' + esc(p.id) + '" style="width:100%">اطلبه الآن</button></div>' +
-        '</div>';
+        var pic = p.image_url || ((p.images && p.images[0]) || '');
+        return '<button type="button" class="hz" data-order="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
+          '<span class="hz-badge">تريند 🔥</span>' +
+          (pic ? '<img src="' + esc(pic) + '" alt="' + esc(p.name) + '" loading="lazy" />' : '<span class="hz-noimg">L</span>') +
+          '<span class="hz-cap"><b>' + esc(p.name) + '</b><small>' + money(p.price) + '</small></span>' +
+        '</button>';
       }
-      return '<div class="shop-bn"><a class="shop-bn-full" href="' + esc(it.url) + '" target="_blank" rel="noopener"><img src="' + esc(it.url) + '" alt="" loading="lazy" /></a></div>';
+      return '<a class="hz" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+        '<span class="hz-badge">تريند 🔥</span>' +
+        '<img src="' + esc(it.url) + '" alt="" loading="lazy" />' +
+      '</a>';
     }).join('');
     box.hidden = !box.innerHTML.trim();
   }

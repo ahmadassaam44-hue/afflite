@@ -1968,7 +1968,53 @@
       sel.innerHTML = opts;
       sel.value = cur;
     }
+    paintBannerPreviews();
   }
+
+  /* معاينة الصورة اللي هتظهر جوه هيدر المتجر لكل خانة من الـ3 */
+  function bannerSlotImage(i) {
+    var v = (($('#stBn' + i) || {}).value || '').trim();
+    var u = (($('#stBnImg' + i) || {}).value || '').trim();
+    if (v.indexOf('p:') === 0) {
+      var id = v.slice(2);
+      var p = (STORE.products || []).filter(function (x) { return String(x.id) === String(id); })[0];
+      if (!p) return '';
+      return p.image_url || ((Array.isArray(p.images) && p.images[0]) || '');
+    }
+    return u;
+  }
+  function paintBannerPreviews() {
+    var slots = document.querySelectorAll('.st-banner-slot');
+    for (var i = 1; i <= 3; i++) {
+      var slot = slots[i - 1];
+      if (!slot) continue;
+      var img = slot.querySelector('img.bn-prev');
+      var url = bannerSlotImage(i);
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'bn-prev';
+        img.alt = '';
+        img.loading = 'lazy';
+        slot.appendChild(img);
+      }
+      if (url) { img.src = url; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    }
+  }
+  (function bindBannerInputs() {
+    for (var i = 1; i <= 3; i++) {
+      (function (n) {
+        var sel = $('#stBn' + n), inp = $('#stBnImg' + n);
+        if (sel) sel.addEventListener('change', function () {
+          if (sel.value && inp) inp.value = '';
+          paintBannerPreviews();
+        });
+        if (inp) inp.addEventListener('input', function () {
+          if (inp.value.trim() && sel) sel.value = '';
+          paintBannerPreviews();
+        });
+      })(i);
+    }
+  })();
   function paintProducts() {
     paintBannerPicks();
     var box = $('#mpList');
