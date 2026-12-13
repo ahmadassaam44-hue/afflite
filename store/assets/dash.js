@@ -487,7 +487,8 @@
     var inStock = stock == null ? null : stock > 0;
     return '<article class="mcat" data-uid="' + esc(p.uid) + '">' +
       '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">L</span>') +
-        (inStock === false ? '<em class="mcat-out">خلص</em>' : '') + '</div>' +
+        (inStock === false ? '<em class="mcat-out">خلص</em>' : '') +
+        (cbOf(p) > 0 ? '<span class="cb-badge">💚 كاش باك العميل +' + money(cbOf(p)) + '</span>' : '') + '</div>' +
       '<div class="mcat-body">' +
         '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
         '<b class="mcat-name" title="' + esc(p.name || 'منتج') + '">' + esc(p.name || 'منتج') + '</b>' +
@@ -1451,7 +1452,8 @@
       var p = r.p;
       var img = (p.images && p.images[0]) || p.image_url || '';
       return '<article class="mcat" data-uid="' + esc(p.uid) + '">' +
-        '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">L</span>') + '</div>' +
+        '<div class="mcat-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : '<span class="mcat-noimg">L</span>') +
+          (cbOf(p) > 0 ? '<span class="cb-badge">💚 كاش باك +' + money(cbOf(p)) + '</span>' : '') + '</div>' +
         '<div class="mcat-body">' +
           '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
           '<b class="mcat-name">' + esc(p.name || 'منتج') + '</b>' +
@@ -1987,6 +1989,8 @@
           '<small>' + money(p.price) + (p.old_price ? ' <s>' + money(p.old_price) + '</s>' : '') +
           (Number(p.price) > 0 ? ' · كاش باك العميل ' + (Number(p.price) <= 599 ? '4%' : '3%') +
             ' (' + money(p.cashback != null ? p.cashback : (SB.cashbackOf ? SB.cashbackOf(p.price) : 0)) + ')' : '') +
+          '<br><span class="cb-badge" style="display:inline-flex; margin-top:.25rem">💚 كاش باك +' +
+            money(p.cashback != null ? p.cashback : (SB.cashbackOf ? SB.cashbackOf(p.price) : 0)) + ' للعميل</span>' +
           (p.stock != null ? ' · متاح ' + Number(p.stock) : '') +
           (imgsN > 1 ? ' · ' + imgsN + ' صور' : '') +
           (p.active === false ? ' · مخفي' : '') + '</small>' +

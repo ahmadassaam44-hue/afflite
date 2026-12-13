@@ -434,6 +434,8 @@
       price: price,
       commission: num('#prComm'),
       cashback: num('#prCash'),
+      /* cashback_extra هو العمود اللي الموقع وصفحة المنتج بيقرأوه */
+      cashback_extra: num('#prCash'),
       stock: num('#prStock'),
       category: (($('#prCat') || {}).value || '').trim(),
       image_url: (($('#prImage') || {}).value || '').trim(),
@@ -1307,9 +1309,16 @@
               toast('الخصم مش اتحفظ: ' + (e.message || e)); return null; })
         : Promise.resolve(null);
       priceP.then(function () {
+        var cbVal = get('cashback');
         return SB.adminUpdateProduct({
           uid: uid, price: newPrice, stock: get('stock'),
-          commission: get('commission'), cashback: get('cashback'), category: get('category')
+          commission: get('commission'), cashback: cbVal, category: get('category')
+        }).then(function (r) {
+          /* نزامن الكاش باك مع العمود اللي الموقع بيقراه */
+          if (cbVal !== null && cbVal !== '' && SB.adminProductSave) {
+            return SB.adminProductSave(uid, { cashback_extra: Number(cbVal) || 0 }).catch(function () { return r; });
+          }
+          return r;
         });
       }).then(function () {
         sv.disabled = false; sv.textContent = 'حفظ';
