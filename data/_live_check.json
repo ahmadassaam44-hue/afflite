@@ -1,0 +1,51 @@
+{
+ "at": "2026-12-13T21:43:38Z",
+ "checks": {
+  "index.html": {
+   "status": 200,
+   "len": 865,
+   "head_note": false,
+   "admin_link": false,
+   "ver": false
+  },
+  "account.html": {
+   "status": 200,
+   "len": 867,
+   "head_note": false,
+   "admin_link": false,
+   "ver": false
+  },
+  "cash.html": {
+   "status": 200,
+   "len": 864,
+   "head_note": false,
+   "admin_link": false,
+   "ver": false
+  },
+  "cart.html": {
+   "status": 200,
+   "len": 864,
+   "head_note": false,
+   "admin_link": false,
+   "ver": false
+  },
+  "product.html": {
+   "status": 200,
+   "len": 867,
+   "head_note": false,
+   "admin_link": false,
+   "ver": false
+  },
+  "assets/store.js": {
+   "status": 200,
+   "len": 870,
+   "head_note": false,
+   "tbAdmin_visible": false
+  },
+  "sw.js": {
+   "status": 200,
+   "len": 860,
+   "ver": false
+  }
+ }
+}
