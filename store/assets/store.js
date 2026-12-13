@@ -847,6 +847,16 @@
     var pct = Number(p && p.discount_pct) || 0;
     return (pct > 0 && pct < 100) ? Math.round(pct) : 0;
   }
+  /* كاش باك المنتج: الرقم المسجّل في الداتابيز، ولو صافر نحسبه نسبة من السعر
+     (4% لحد 599 ج · 3% من 600 ج) — عشان كل منتج يبان عليه كاش باك. */
+  function cbOfProduct(p) {
+    var c = Number(p && p.cashback) || 0;
+    if (c > 0) return c;
+    var n = Number(p && (p.cashback_num || p.cashback_extra)) || 0;
+    if (n > 0) return n;
+    return (window.SB && window.SB.cashbackOf) ? (Number(window.SB.cashbackOf(p && p.price)) || 0) : 0;
+  }
+
   function productCard(p) {
     var href = 'product.html?p=' + encId(p.key);
     var orderHref = 'order.html?prod=' + encId(p.key) +
@@ -869,7 +879,7 @@
           (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
           (offPct ? '<s class="price-old">' + window.SB.money(p.old_price) + '</s>' : '') +
-          (Number(p.cashback) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(p.cashback) + '</span>' : '') + '</div>' +
+          (cbOfProduct(p) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(cbOfProduct(p)) + '</span>' : '') + '</div>' +
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + href + (stock > 0 ? '&order=1' : '') + '">اطلب الآن</a>' +
           '<button type="button" class="btn-wish" data-wish="' + esc(p.key) + '" aria-label="أضف للمفضلة" title="المفضلة">' +
@@ -906,7 +916,7 @@
             images: (hit.images || []), image_url: hit.image_url,
             description: hit.description, details: hit.details, bullets: hit.bullets,
             category: hit.category || '', stock: hit.stock,
-            cashback: hit.cashback || 0, commission: 0,
+            cashback: cbOfProduct(hit), commission: 0,
             colors: Array.isArray(hit.colors) ? hit.colors : (hit.color ? [hit.color] : []),
             sizes: Array.isArray(hit.sizes) ? hit.sizes : [],
             material: hit.material || '', warranty: hit.warranty || '',
@@ -1025,7 +1035,7 @@
                   '<span class="pd-off">-' + offOf(p) + '%</span>' : '') + '</div>' +
               '<div class="pd-disc">🔥 ' + T('pd.disc','خصم') + ' <b>7%</b> ' + T('pd.discOn','على القطعة التانية وكل اللي بعدها') + '</div>' +
               '<div class="pd-tiers" id="pdTiers" hidden></div>' +
-              (Number(p.cashback) > 0 ? '<div class="pd-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(p.cashback) + '</b> ' + T('pd.perUnit','على القطعة') + '</div>' : '') +
+              (cbOfProduct(p) > 0 ? '<div class="pd-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(cbOfProduct(p)) + '</b> ' + T('pd.perUnit','على القطعة') + '</div>' : '') +
               '<div class="pd-comm" id="pdComm" hidden></div>' +
               '<div class="pd-line-total" id="pdLineTotal"></div>' +
               '<div class="pd-qty">' + T('pd.qty','الكمية') + ': <span class="qty-stepper">' +
@@ -1056,7 +1066,7 @@
         window.SB.isMarketer().then(function (yes) {
           var el = $('#pdComm');
           if (!yes || !el) return;
-          var c = Number(p.commission) || 0, cb = Number(p.cashback) || 0;
+          var c = Number(p.commission) || 0, cb = cbOfProduct(p);
           if (!c && !cb) return;
           el.innerHTML = '🧑‍💼 عمولتك: <b>' + window.SB.money(c) + '</b> للقطعة' +
             (cb ? ' · كاش باك العميل <b>' + window.SB.money(cb) + '</b>' : '');
@@ -1164,7 +1174,7 @@
     if (!modal) return;
     var curName = p.name, curPrice = sell, curImg = p.image_url || ((p.images && p.images[0]) || '');
     var isBundle = false;
-    var cbUnit = Math.max(0, Number(p.cashback) || 0);
+    var cbUnit = Math.max(0, cbOfProduct(p));
     if ($('#coCbBox')) {
       $('#coCbBox').hidden = !(cbUnit > 0);
       if ($('#coCbVal')) $('#coCbVal').textContent = window.SB.money(cbUnit);
