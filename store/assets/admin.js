@@ -156,6 +156,7 @@
       return '<tr data-id="' + esc(o.id) + '">' +
         '<td dir="ltr" style="text-align:right">' + esc(o.order_no ? ('DS-' + o.order_no) : '—') + '</td>' +
         '<td>' + esc(o.pname || '—') +
+          (o.mk_confirmed ? '<br><small style="color:#0f766e;font-weight:900">✔ أكده المسوّق بنفسه — الشحن عليه ' + esc(String(o.mk_ship_liability || 0)) + ' ج' + (o.ship_eta_days ? ' · ' + esc(String(o.ship_eta_days)) + ' يوم شحن' : '') + '</small>' : '') +
           ((o.items && o.items.length > 1)
             ? '<br><small style="color:#0f766e; font-weight:900">' + o.items.length.toLocaleString('ar-EG') + ' منتجات في أوردر واحد</small>' +
               '<br><small style="color:#8b92ab">' + esc(o.items.map(function (x) {

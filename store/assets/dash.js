@@ -252,7 +252,11 @@
           '<td>' + esc(o.city || '—') + '</td>' +
           '<td><b>' + money(o.total) + '</b></td>' +
           '<td><span class="tag ' + statusClass(o.status) + '">' + esc(statusLabel(o.status)) + '</span>' +
-            (o.status_reason ? ' <small class="rsn" title="' + esc(o.status_reason) + '">ⓘ</small>' : '') + '</td>' +
+            (o.status_reason ? ' <small class="rsn" title="' + esc(o.status_reason) + '">ⓘ</small>' : '') +
+            (o.mk_confirmed
+              ? '<br><small style="color:#0f766e; font-weight:900">✔ أكدته بنفسك — الشحن عليك لو مرتجع</small>'
+              : (canConfirm(o) ? '<br><button type="button" class="btn btn-brand btn-sm mk-conf" data-mkconfirm="' + esc(o.id) + '">✅ تم التأكيد</button>' : '')) +
+          '</td>' +
           '<td>' + fmtDate(o.created_at) + '</td></tr>';
       }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش طلبات مطابقة.</td></tr>';
     }
@@ -1063,6 +1067,9 @@
       ['العمولة', money(o.commission)],
       ['الشحن', money(o.ship_fee)],
       ['الحالة', statusLabel(o.status)],
+      ['تأكيد المسوّق', o.mk_confirmed ? 'تم — بدون تأكيد مع العميل' : '—'],
+      ['مسؤولية الشحن', o.mk_confirmed ? money(o.mk_ship_liability) + ' عليك لو العميل مستلمش' : '—'],
+      ['مدة الشحن', o.ship_eta_days ? o.ship_eta_days + ' يوم' : '—'],
       ['التاريخ', fmtDate(o.created_at)]
     ];
     body.innerHTML = rows.map(function (r) {
@@ -1072,6 +1079,59 @@
       (o.note ? '<div class="ov-note"><b>ملاحظات</b><p>' + esc(o.note) + '</p></div>' : '');
     openModal('ordView');
   }
+  /* ---------------- تأكيد المسوّق للأوردر (بدون تأكيد العميل) ---------------- */
+  function canConfirm(o) {
+    return !o.mk_confirmed && canon(o.status) === 'قيد التأكيد';
+  }
+  function openMkConfirm(id) {
+    var o = ST.orders.filter(function (x) { return String(x.id || x.code || '') === String(id); })[0];
+    if (!o || !canConfirm(o)) return;
+    ST.mkConfirmId = o.id;
+    var box = $('#mkConfirmInfo');
+    var ship = Number(o.ship_fee) || 0;
+    if (box) {
+      box.innerHTML =
+        '<div class="ov-row"><span>الطلب</span><b dir="ltr">' + esc(o.code || ('#' + o.id)) + '</b></div>' +
+        '<div class="ov-row"><span>المنتج</span><b dir="auto">' + esc(o.pname || '—') + '</b></div>' +
+        '<div class="ov-row"><span>العميل</span><b dir="auto">' + esc(o.customer_name || '—') + (o.phone ? ' · ' + esc(o.phone) : '') + '</b></div>' +
+        '<div class="ov-row"><span>الشحن</span><b>' + money(ship) + '</b></div>';
+    }
+    var warn = $('#mkConfirmWarn');
+    if (warn) {
+      warn.innerHTML =
+        '<b>قبل ما تأكد: </b>' +
+        '<br>• الأوردر هيطلع <b>بدون تأكيد مع العميل</b> (مش هنكلمه يتأكد).' +
+        '<br>• لو العميل مستلمش الطلب: <b>قيمة الشحن ' + money(ship) + ' هتتخصم منك</b>.' +
+        '<br>• ومدة الشحن بتقل <b>يوم واحد</b> عشان تطلع أسرع.';
+    }
+    openModal('mkConfirmDlg');
+  }
+  /* لازم يكون قبل مستمع صف الطلب عشان مانفتحش صفحة التفاصيل */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mkconfirm]');
+    if (!b) return;
+    e.preventDefault();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    e.stopPropagation();
+    openMkConfirm(b.getAttribute('data-mkconfirm'));
+  });
+  $('#mkConfirmGo') && ($('#mkConfirmGo').onclick = function () {
+    var id = ST.mkConfirmId;
+    if (!id) return;
+    var btn = $('#mkConfirmGo');
+    btn.disabled = true; btn.textContent = 'بنأكد…';
+    SB.marketerConfirmOrder(id).then(function () {
+      btn.disabled = false; btn.textContent = 'أكد الأوردر';
+      closeModal('mkConfirmDlg');
+      toast('الأوردر اتأكد ✅ هيطلع على طول');
+      refreshOrders();
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'أكد الأوردر';
+      toast('مقدرناش نأكد: ' + (x.message || x));
+    });
+  });
+  $('#mkConfirmCancel') && ($('#mkConfirmCancel').onclick = function () { closeModal('mkConfirmDlg'); });
+
   document.addEventListener('click', function (e) {
     var tr = e.target.closest && e.target.closest('.ord-row');
     if (tr) {
@@ -1209,6 +1269,7 @@
       set('#wPending', w.pending); set('#wConfirmed', w.confirmed);
       set('#wPaid', w.paid); set('#wAvailable', w.available);
       if ($('#payAmount')) $('#payAmount').max = Math.max(0, Math.round(w.available || 0));
+      paintShipCharges();
       if ($('#bonusHold') && w.hold_days != null) {
         $('#bonusHold').textContent = 'عمولتك بتتأكد فور التسليم — والكاش باك بيتاح بعد ' + w.hold_days + ' يوم من التسليم';
       }
@@ -1216,6 +1277,20 @@
     paintPayouts();
     paintBonus();
   }
+  /* خصومات الشحن على المسوّق (أوردرات أكّدها بنفسه ومرجعتش) */
+  function paintShipCharges() {
+    var box = $('#wShipCharge');
+    if (!box || !SB.myShipCharges) return;
+    SB.myShipCharges().then(function (c) {
+      var n = Number(c.count) || 0, amt = Number(c.amount) || 0;
+      box.hidden = false;
+      box.innerHTML = n
+        ? '<b>⚠️ خصم شحن عليك: ' + money(amt) + '</b><br>' +
+          '<span>' + n.toLocaleString('ar-EG') + ' أوردر أكدته بنفسك والعميل مستلمش — قيمة الشحن بتتخصم من عمولتك.</span>'
+        : '<b>✔️ مفيش خصومات شحن</b><br><span>أي أوردر تأكده بنفسك ويرجع، قيمة شحنه بتتخصم منك.</span>';
+    }).catch(function () {});
+  }
+
   function paintBonus() {
     if (!SB.myBonus) return;
     SB.myBonus().then(function (b) {
@@ -1910,6 +1985,8 @@
         (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy" />' : '<span class="mp-noimg">L</span>') +
         '<div class="mp-body"><b>' + esc(p.name) + '</b>' +
           '<small>' + money(p.price) + (p.old_price ? ' <s>' + money(p.old_price) + '</s>' : '') +
+          (Number(p.price) > 0 ? ' · كاش باك العميل ' + (Number(p.price) <= 599 ? '4%' : '3%') +
+            ' (' + money(p.cashback != null ? p.cashback : (SB.cashbackOf ? SB.cashbackOf(p.price) : 0)) + ')' : '') +
           (p.stock != null ? ' · متاح ' + Number(p.stock) : '') +
           (imgsN > 1 ? ' · ' + imgsN + ' صور' : '') +
           (p.active === false ? ' · مخفي' : '') + '</small>' +
@@ -2120,6 +2197,17 @@
   }
   $('#mpSource') && $('#mpSource').addEventListener('change', function () { fillFromCatalog(this.value); });
 
+  /* كاش باك العميل على منتجات المتجر: 4% لحد 500 · 3% من 600 لـ1000 */
+  function paintCbHint() {
+    var el = $('#mpCbHint');
+    if (!el) return;
+    var price = Number((($('#mpPrice') || {}).value || 0)) || 0;
+    if (!price) { el.textContent = 'كاش باك العميل: 4% لحد 500 ج · 3% من 600 لـ1000 ج'; return; }
+    var pct = price <= 599 ? 4 : 3;
+    var cb = SB.cashbackOf ? SB.cashbackOf(price) : Math.round(price * pct / 100);
+    el.textContent = 'كاش باك العميل: ' + pct + '% = ' + money(cb) + ' ج على كل قطعة (بيتحسب تلقائي)';
+  }
+  $('#mpPrice') && $('#mpPrice').addEventListener('input', paintCbHint);
   function openProductDialog(p) {
     resetProductForm();
     loadCatalogPicks();
@@ -2137,6 +2225,7 @@
       if ($('#mpActive')) $('#mpActive').value = p.active === false ? '0' : '1';
       if ($('#mpSave')) $('#mpSave').textContent = 'حفظ التعديل';
       if ($('#mpDialogTitle')) $('#mpDialogTitle').textContent = 'تعديل: ' + (p.name || 'منتج');
+      paintCbHint();
       if ($('#mpSource') && p.source_uid) $('#mpSource').value = String(p.source_uid);
     }
     openDlg('mpDialog');

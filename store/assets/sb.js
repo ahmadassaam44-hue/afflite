@@ -583,6 +583,11 @@
       created_at: o.created_at,
       items: (Array.isArray(o.items) && o.items.length) ? o.items : [{ name: o.pname, qty: o.qty, price: o.unit_price }],
       order_group: o.order_group || '',
+      mk_confirmed: !!o.mk_confirmed,
+      mk_confirmed_at: o.mk_confirmed_at || null,
+      mk_ship_liability: Number(o.mk_ship_liability || 0),
+      ship_eta_days: o.ship_eta_days == null ? null : Number(o.ship_eta_days),
+      ship_fee: Number(o.ship_fee || 0),
       cashback_mode: o.cashback_mode || 'self',
       cashback_amount: o.cashback_amount || 0,
       cb_pay_info: o.cb_pay_info || '',
@@ -1135,6 +1140,21 @@
     return rpc('admin_mark_cb_paid', { p_id: Number(id) || 0, p_paid: paid !== false });
   }
   function adminCustomerCashback(q) { return rpc('admin_customer_cashback', { p_query: q == null ? null : String(q) }).then(function (v) { return v || []; }); }
+  /* المسوّق يأكّد الأوردر بنفسه (بدون تأكيد العميل) */
+  function marketerConfirmOrder(id) {
+    return rpc('marketer_confirm_order', { p_id: Number(id) || 0 });
+  }
+  /* خصومات الشحن اللي اتحمّلها المسوّق */
+  function myShipCharges() {
+    return rpc('my_ship_charges', {}).then(function (v) { return v || { count: 0, amount: 0, orders: [] }; })
+      .catch(function () { return { count: 0, amount: 0, orders: [] }; });
+  }
+  /* نسبة الكاش باك على منتجات المسوّق: 4% لحد 500 · 3% من 600 لـ1000 */
+  function cashbackOf(price) {
+    var p = Number(price) || 0;
+    if (p <= 0) return 0;
+    return Math.round(p * (p <= 599 ? 0.04 : 0.03));
+  }
   function setOrderStatus(id, status, reason) {
     return rpc('admin_set_order_status', { p_id: id, p_status: status, p_reason: reason || null });
   }
@@ -1213,6 +1233,7 @@
     custCbClaim: custCbClaim,
     adminMarkCbPaid: adminMarkCbPaid,
     myStore: myStore, storeSave: storeSave, storeExtras: storeExtras, landingPixels: landingPixels,
+    marketerConfirmOrder: marketerConfirmOrder, myShipCharges: myShipCharges, cashbackOf: cashbackOf,
     productSave: productSave, productDelete: productDelete,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
     amIAdmin: amIAdmin, isMarketer: isMarketer, adminOverview: adminOverview,
