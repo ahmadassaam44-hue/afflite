@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T21:12:44Z",
+ "at": "2026-12-13T23:44:25Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -114,15 +114,6 @@
  ],
  "cb_sample": [
   {
-   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
-   "name": "Sensory squishy toy",
-   "price_num": "325.0",
-   "cashback_num": "70.0",
-   "cashback_extra_num": "70.0",
-   "rank_num": 0,
-   "is_active": true
-  },
-  {
    "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
    "name": "Electric aroma diffuser with a wooden design",
    "price_num": "317.0",
@@ -137,6 +128,15 @@
    "price_num": "430.0",
    "cashback_num": "17",
    "cashback_extra_num": "17",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6a0b8487f8838175016d6983",
+   "name": "فرشة التنظيف الكهربائية 9x1",
+   "price_num": "560.0",
+   "cashback_num": "22",
+   "cashback_extra_num": "22",
    "rank_num": 0,
    "is_active": true
   },
@@ -213,11 +213,11 @@
    "is_active": true
   },
   {
-   "uid": "safqa#6a0b8487f8838175016d6983",
-   "name": "فرشة التنظيف الكهربائية 9x1",
-   "price_num": "560.0",
-   "cashback_num": "22",
-   "cashback_extra_num": "22",
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "name": "Sensory squishy toy",
+   "price_num": "325.0",
+   "cashback_num": "70.0",
+   "cashback_extra_num": "70.0",
    "rank_num": 0,
    "is_active": true
   }
@@ -269,12 +269,16 @@
  },
  "orders": [
   {
-   "id": 785,
-   "status": "جديد"
+   "id": 802,
+   "status": "تم التسليم"
   },
   {
-   "id": 742,
-   "status": "جديد"
+   "id": 801,
+   "status": "تم التسليم"
+  },
+  {
+   "id": 785,
+   "status": "تم التسليم"
   }
  ],
  "cats": [
@@ -978,6 +982,9 @@
    "c": "orders.order_group text"
   },
   {
+   "c": "orders.order_no bigint"
+  },
+  {
    "c": "orders.platform text"
   },
   {
@@ -1023,23 +1030,12 @@
    "c": "orders.visitor_id text"
   }
  ],
- "dupfns": [
-  {
-   "proname": "admin_update_product",
-   "n": 2,
-   "sigs": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean | p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric"
-  }
- ],
+ "dupfns": [],
  "fnschemas": [
   {
    "sch": "public",
    "proname": "admin_set_order_status",
-   "args": "p_id uuid, p_status text, p_reason text"
-  },
-  {
-   "sch": "public",
-   "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric"
+   "args": "p_id bigint, p_status text, p_reason text"
   },
   {
    "sch": "public",
@@ -1099,6 +1095,11 @@
    "oid": "73413"
   },
   {
+   "f": "public.orders_touch_order_no",
+   "pronargdefaults": 0,
+   "oid": "77756"
+  },
+  {
    "f": "storage.search_by_timestamp",
    "pronargdefaults": 3,
    "oid": "58331"
@@ -1149,13 +1150,13 @@
    "oid": "72956",
    "proname": "admin_add_product",
    "args": "p_name text, p_price numeric, p_image text, p_category text, p_desc text",
-   "prosrc": "\n     declare me text; uid_new text;\n     begin\n       me := lower(coalesce(auth.jwt() ->> 'email',''));\n       if not exists (select 1 from public.app_admins where lower(email) = me) then\n         raise exception 'not admin';\n       end if;\n       if coalesce(trim(p_name),'') = '' then raise exception 'name required'; end if;\n       uid_new := 'shop#' || replace(gen_random_uuid()::text, '-', '');\n       insert into public.products(uid, plat, id, name, category, price_num, price_text,\n                                   commission_num, stock, images, description, updated_at)\n       values (uid_new, 'store', uid_new, trim(p_name), nullif(trim(coalesce(p_category,'')),''),\n               coalesce(p_price,0), coalesce(p_price,0) || ' جنيه', 0, 100,\n               case when coalesce(trim(p_image),'') = '' then '[]'::jsonb else jsonb_build_array(p_image) end,\n               nullif(trim(coalesce(p_desc,'')),''), now());\n       return uid_new;\n     end "
+   "prosrc": "\ndeclare me text; uid_new text; img jsonb; plat text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then\n    raise exception 'not admin';\n  end if;\n  if coalesce(trim(p_name), '') = '' then raise exception 'اسم المنتج مطلوب'; end if;\n\n  uid_new := 'shop#' || replace(gen_random_uuid()::text, '-', '');\n  img := case when coalesce(trim(p_image), '') = ''\n              then '[]'::jsonb else jsonb_build_array(p_image) end;\n  select coalesce((select x.platform from public.products x\n                    where nullif(trim(coalesce(x.platform, '')), '') is not null limit 1),\n                  'store') into plat;\n\n  insert into public.products (uid, ext_id, platform, short_code, name, category,\n                               price_num, price_text, commission_num, stock_num,\n                               images, description, is_active, updated_at)\n  values (uid_new, uid_new, plat, upper(substr(md5(uid_new), 1, 6)), trim(p_name),\n          nullif(trim(coalesce(p_category, '')), ''), coalesce(p_price, 0),\n          trim(to_char(coalesce(p_price, 0), 'FM999999990')) || ' جنيه', 0, 100,\n          img, nullif(trim(coalesce(p_desc, '')), ''), true, now());\n  return uid_new;\nend "
   },
   {
-   "oid": "72917",
+   "oid": "77769",
    "proname": "admin_set_order_status",
-   "args": "p_id uuid, p_status text, p_reason text",
-   "prosrc": "\n     declare me text; st text; rs text;\n     begin\n       me := lower(coalesce(auth.jwt() ->> 'email',''));\n       if not exists (select 1 from public.app_admins where lower(email) = me) then\n         raise exception 'not admin';\n       end if;\n       st := coalesce(trim(p_status),'');\n       rs := nullif(trim(coalesce(p_reason,'')),'');\n       if st = '' then raise exception 'status required'; end if;\n       if st in ('ملغي','مرتجع') and rs is null then\n         raise exception 'reason required';\n       end if;\n       update public.orders set status = st,\n              status_reason = case when st in ('ملغي','مرتجع') then rs else null end,\n              status_changed_at = now(), status_changed_by = me, updated_at = now()\n        where id = p_id;\n       return true;\n     end "
+   "args": "p_id bigint, p_status text, p_reason text",
+   "prosrc": "\ndeclare me text; st text; rs text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then\n    raise exception 'not admin';\n  end if;\n  st := coalesce(trim(p_status), '');\n  rs := nullif(trim(coalesce(p_reason, '')), '');\n  if st = '' then raise exception 'status required'; end if;\n  if st in ('ملغي', 'مرتجع') and rs is null then\n    raise exception 'reason required';\n  end if;\n  update public.orders\n     set status = st,\n         status_reason = case when st in ('ملغي', 'مرتجع') then rs else null end,\n         status_changed_at = now(),\n         status_changed_by = me,\n         updated_at = now()\n   where id = p_id;\n  return true;\nend "
   },
   {
    "oid": "77612",
@@ -1187,7 +1188,7 @@
    "oid": "73622",
    "proname": "admin_customer_cashback",
    "args": "p_query text",
-   "prosrc": "\ndeclare me text; q text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  begin perform public.release_customer_cashback(); exception when others then null; end;\n  q := lower(nullif(trim(coalesce(p_query, '')), ''));\n  return coalesce((\n    select jsonb_agg(jsonb_build_object(\n             'id',            cc.id,\n             'order_id',      cc.order_id,\n             'order_no',      coalesce(oj.o ->> 'order_no', oj.o ->> 'short_code', left(coalesce(oj.o ->> 'id', ''), 8)),\n             'phone',         cc.phone,\n             'amount',        cc.amount,\n             'mode',          cc.mode,\n             'status',        cc.status,\n             'pay_info',      cc.pay_info,\n             'claim_method',  cc.claim_method,\n             'claim_at',      cc.claim_at,\n             'paid_at',       cc.paid_at,\n             'due_at',        cc.due_at,\n             'customer_name', oj.o ->> 'customer_name',\n             'marketer_ref',  oj.o ->> 'marketer_ref',\n             'created_at',    cc.created_at)\n           order by cc.created_at desc)\n      from public.customer_cashback cc\n      left join (select to_jsonb(x) as o from public.orders x) oj\n             on (oj.o ->> 'id') = cc.order_id::text\n     where cc.amount > 0\n       and (q is null\n            or lower(coalesce(cc.phone, '')) like '%' || q || '%'\n            or lower(coalesce(oj.o ->> 'customer_name', '')) like '%' || q || '%'\n            or lower(coalesce(oj.o ->> 'marketer_ref', '')) like '%' || q || '%')\n     limit 500), '[]'::jsonb);\nend "
+   "prosrc": "\ndeclare me text; q text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then\n    raise exception 'not admin';\n  end if;\n\n  begin\n    perform public.release_customer_cashback();\n  exception when others then null;\n  end;\n\n  q := lower(nullif(trim(coalesce(p_query, '')), ''));\n\n  return coalesce((\n    select jsonb_agg(jsonb_build_object(\n             'order_id',      cc.order_id,\n             'order_no',      coalesce(oj.o ->> 'order_no', oj.o ->> 'short_code', left(coalesce(oj.o ->> 'id', ''), 8)),\n             'phone',         cc.phone,\n             'amount',        cc.amount,\n             'mode',          cc.mode,\n             'status',        cc.status,\n             'pay_info',      cc.pay_info,\n             'due_at',        cc.due_at,\n             'customer_name', oj.o ->> 'customer_name',\n             'marketer_ref',  oj.o ->> 'marketer_ref',\n             'created_at',    cc.created_at)\n           order by cc.created_at desc)\n      from public.customer_cashback cc\n      left join (select to_jsonb(x) as o from public.orders x) oj\n             on (oj.o ->> 'id') = cc.order_id::text\n     where cc.amount > 0\n       and (q is null\n            or lower(coalesce(cc.phone, '')) like '%' || q || '%'\n            or lower(coalesce(oj.o ->> 'customer_name', '')) like '%' || q || '%'\n            or lower(coalesce(oj.o ->> 'marketer_ref', '')) like '%' || q || '%')\n     limit 500), '[]'::jsonb);\nend "
   },
   {
    "oid": "74194",
@@ -1208,13 +1209,7 @@
    "prosrc": "\ndeclare me text; rc text; amt numeric; st text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  st := coalesce(trim(p_status), '');\n  if st not in ('مقبول', 'مرفوض', 'قيد المراجعة', 'مدفوع') then raise exception 'حالة غير معروفة'; end if;\n\n  update public.payouts set status = st, admin_note = nullif(trim(coalesce(p_note, '')), ''),\n         processed_at = case when st in ('مقبول', 'مرفوض', 'مدفوع') then now() else null end,\n         updated_at = now()\n   where id = p_id\n   returning marketer_ref, amount into rc, amt;\n\n  -- لو اتحول: بنعلّم العمولات إنها مدفوعة (بس مش بنحذف أي حاجة)\n  if st in ('مقبول', 'مدفوع') and rc is not null then\n    update public.commissions set status = 'paid', updated_at = now()\n     where marketer_ref = rc and status = 'confirmed';\n  end if;\n\n  return true;\nend "
   },
   {
-   "oid": "73854",
-   "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
-   "prosrc": "\ndeclare me text; pairs jsonb := '{}'::jsonb; set_list text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n\n  if coalesce(trim(coalesce(p_name, '')), '') <> '' then\n    pairs := pairs || jsonb_build_object('name', quote_literal(trim(p_name)));\n  end if;\n  if p_price is not null then\n    pairs := pairs || jsonb_build_object('price_num', quote_literal(p_price));\n    pairs := pairs || jsonb_build_object('price_text', quote_literal(trim(to_char(p_price, 'FM999999990')) || ' جنيه'));\n  end if;\n  if p_stock is not null then\n    pairs := pairs || jsonb_build_object('stock_num', quote_literal(p_stock));\n    pairs := pairs || jsonb_build_object('stock', quote_literal(p_stock::int));\n  end if;\n  if p_commission is not null then\n    pairs := pairs || jsonb_build_object('commission_num', quote_literal(p_commission));\n    pairs := pairs || jsonb_build_object('commission', quote_literal(p_commission));\n  end if;\n  if p_cashback is not null then\n    pairs := pairs || jsonb_build_object('cashback_extra_num', quote_literal(p_cashback));\n  end if;\n  if coalesce(trim(coalesce(p_category, '')), '') <> '' then\n    pairs := pairs || jsonb_build_object('category', quote_literal(trim(p_category)));\n  end if;\n  if p_active is not null then\n    pairs := pairs || jsonb_build_object('is_active', case when p_active then 'true' else 'false' end);\n  end if;\n  pairs := pairs || jsonb_build_object('updated_at', 'now()');\n\n  select string_agg(format('%I = %s', e.key, e.value), ', ' order by e.key)\n    into set_list\n    from jsonb_each_text(pairs) e\n   where e.key = any (public._prod_cols());\n  if coalesce(set_list, '') = '' then raise exception 'nothing to update'; end if;\n  execute format('update public.products set %s where uid = %L', set_list, p_uid);\n\n  return jsonb_build_object('ok', true);\nend "
-  },
-  {
-   "oid": "77547",
+   "oid": "77720",
    "proname": "admin_update_product",
    "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
    "prosrc": "\ndeclare me text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  update public.products\n     set name = coalesce(nullif(trim(p_name), ''), name),\n         price_num = coalesce(p_price, price_num),\n         price_text = case when p_price is null then price_text else trim(to_char(p_price, 'FM999999990')) || ' جنيه' end,\n         stock_num = coalesce(p_stock, stock_num),\n         commission_num = coalesce(p_commission, commission_num, cashback_num),\n         cashback_num = coalesce(p_commission, cashback_num),\n         cashback_extra_num = coalesce(p_cashback, cashback_extra_num),\n         category = coalesce(nullif(trim(p_category), ''), category),\n         is_active = coalesce(p_active, is_active),\n         updated_at = now()\n   where uid = p_uid;\n  return jsonb_build_object('ok', true);\nend "
@@ -1226,6 +1221,12 @@
    "attidentity": "a",
    "def": null,
    "t": "bigint"
+  },
+  {
+   "attname": "order_no",
+   "attidentity": "",
+   "def": "id",
+   "t": "bigint"
   }
  ],
  "ver": [
@@ -1233,6 +1234,46 @@
    "v": "PostgreSQL 17.6 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit"
   }
  ],
+ "notif_cols": [
+  {
+   "c": "notifications.body text"
+  },
+  {
+   "c": "notifications.created_at timestamp with time zone"
+  },
+  {
+   "c": "notifications.id bigint"
+  },
+  {
+   "c": "notifications.read boolean"
+  },
+  {
+   "c": "notifications.title text"
+  },
+  {
+   "c": "notifications.user_email text"
+  }
+ ],
+ "notif_policies": [
+  {
+   "policyname": "notifs_own_read",
+   "tablename": "notifications",
+   "cmd": "SELECT",
+   "qual": "((lower(user_email) = my_email()) AND (my_email() <> ''::text))",
+   "with_check": null
+  },
+  {
+   "policyname": "notifs_own_update",
+   "tablename": "notifications",
+   "cmd": "UPDATE",
+   "qual": "((lower(user_email) = my_email()) AND (my_email() <> ''::text))",
+   "with_check": null
+  }
+ ],
+ "notif_fns": [],
+ "notif_rows": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"marketer_ref\\\" does not exist\\nLINE 1: select id, marketer_ref, kind, body, read_at, created_at from public.notifications order by id desc limit 5;\\n                   ^\\n\"}"
+ },
  "idtypes": [
   {
    "table_name": "bot_faq",
@@ -1489,7 +1530,7 @@
   },
   {
    "proname": "admin_set_order_status",
-   "fargs": "p_id uuid, p_status text, p_reason text DEFAULT NULL::text"
+   "fargs": "p_id bigint, p_status text, p_reason text DEFAULT NULL::text"
   },
   {
    "proname": "admin_set_payout",
@@ -1510,10 +1551,6 @@
   {
    "proname": "admin_unread_msgs",
    "fargs": ""
-  },
-  {
-   "proname": "admin_update_product",
-   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean, p_commission numeric DEFAULT NULL::numeric"
   },
   {
    "proname": "admin_update_product",
@@ -1676,6 +1713,10 @@
    "fargs": ""
   },
   {
+   "proname": "err_ar",
+   "fargs": "p_msg text"
+  },
+  {
    "proname": "fn_marketer_order_count",
    "fargs": ""
   },
@@ -1825,6 +1866,10 @@
   },
   {
    "proname": "orders_security_guard",
+   "fargs": ""
+  },
+  {
+   "proname": "orders_touch_order_no",
    "fargs": ""
   },
   {
@@ -2141,7 +2186,7 @@
   },
   {
    "proname": "admin_set_order_status",
-   "args": "p_id uuid, p_status text, p_reason text",
+   "args": "p_id bigint, p_status text, p_reason text",
    "auth_ok": true,
    "anon_ok": true
   },
@@ -2172,12 +2217,6 @@
   {
    "proname": "admin_unread_msgs",
    "args": "",
-   "auth_ok": true,
-   "anon_ok": true
-  },
-  {
-   "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
    "auth_ok": true,
    "anon_ok": true
   },
@@ -2422,6 +2461,12 @@
    "anon_ok": true
   },
   {
+   "proname": "err_ar",
+   "args": "p_msg text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
    "proname": "fn_marketer_order_count",
    "args": "",
    "auth_ok": true,
@@ -2650,6 +2695,12 @@
    "anon_ok": true
   },
   {
+   "proname": "orders_touch_order_no",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
    "proname": "owner_admins",
    "args": "",
    "auth_ok": true,
@@ -2769,7 +2820,7 @@
    "email": "admin@lang.com",
    "is_owner": true,
    "granted_by": "system",
-   "created_at": "2026-12-13 15:27:47.465069+00"
+   "created_at": "2026-12-13 21:23:05.500168+00"
   }
  ],
  "users_now": [
@@ -2829,7 +2880,7 @@
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read",
+   "policyname": "cat_read",
    "cmd": "SELECT",
    "roles": "{public}",
    "qual": "true",
@@ -2837,7 +2888,7 @@
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read",
+   "policyname": "categories_public_read",
    "cmd": "SELECT",
    "roles": "{public}",
    "qual": "true",
@@ -2893,14 +2944,6 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert",
-   "cmd": "INSERT",
-   "roles": "{anon,authenticated}",
-   "qual": null,
-   "with_check": "true"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_guest_insert",
    "cmd": "INSERT",
    "roles": "{public}",
@@ -2909,11 +2952,11 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select",
-   "cmd": "SELECT",
+   "policyname": "orders_public_insert",
+   "cmd": "INSERT",
    "roles": "{anon,authenticated}",
-   "qual": "(lower(COALESCE(user_email, ''::text)) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
-   "with_check": null
+   "qual": null,
+   "with_check": "true"
   },
   {
    "tablename": "orders",
@@ -2921,6 +2964,14 @@
    "cmd": "SELECT",
    "roles": "{public}",
    "qual": "((marketer_ref IS NOT NULL) AND (marketer_ref = my_ref_code()))",
+   "with_check": null
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select",
+   "cmd": "SELECT",
+   "roles": "{anon,authenticated}",
+   "qual": "(lower(COALESCE(user_email, ''::text)) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
    "with_check": null
   },
   {
@@ -2997,14 +3048,6 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write",
-   "cmd": "INSERT",
-   "roles": "{anon,authenticated}",
-   "qual": null,
-   "with_check": "true"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert",
    "cmd": "INSERT",
    "roles": "{public}",
@@ -3013,17 +3056,25 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read",
-   "cmd": "SELECT",
+   "policyname": "reviews_public_write",
+   "cmd": "INSERT",
    "roles": "{anon,authenticated}",
-   "qual": "true",
-   "with_check": null
+   "qual": null,
+   "with_check": "true"
   },
   {
    "tablename": "reviews",
    "policyname": "public read",
    "cmd": "SELECT",
    "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read",
+   "cmd": "SELECT",
+   "roles": "{anon,authenticated}",
    "qual": "true",
    "with_check": null
   },
