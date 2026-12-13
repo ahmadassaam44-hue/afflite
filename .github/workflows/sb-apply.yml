@@ -55,6 +55,7 @@ on:
       - 'supabase/migrations/20270219_cashback_autofill.sql'
       - 'supabase/migrations/20270220_owner_and_customer_accounts.sql'
       - 'supabase/migrations/20270221_fix_save_paths.sql'
+      - 'supabase/migrations/20270222_marketer_notifications.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -160,6 +161,7 @@ jobs:
               q(open('supabase/migrations/20270219_cashback_autofill.sql', encoding='utf-8').read(), 'cashback_autofill_20270219')
               q(open('supabase/migrations/20270220_owner_and_customer_accounts.sql', encoding='utf-8').read(), 'owner_customer_20270220')
               q(open('supabase/migrations/20270221_fix_save_paths.sql', encoding='utf-8').read(), 'fix_save_paths_20270221')
+              q(open('supabase/migrations/20270222_marketer_notifications.sql', encoding='utf-8').read(), 'marketer_notifications_20270222')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               # تحديث باسورد الأدمن فقط لو ADMIN_PASS متعرف في GitHub Secrets (بدون كلمات سر مكتوبة في الكود)
               _admin_pw = (os.environ.get('ADMIN_PASS') or '').strip()
