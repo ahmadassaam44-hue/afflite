@@ -87,6 +87,8 @@ jobs:
           q("select table_name||'.'||column_name||' '||data_type c from information_schema.columns "
             "where table_schema='public' and table_name in ('marketer_products','orders','customers',"
             "'cust_requests','cust_withdrawals','customer_cashback','bonus_grants','order_messages') order by 1;",'cols3')
+          q("select proname, count(*)::int n, string_agg(pg_get_function_identity_arguments(oid), ' | ') sigs "
+            "from pg_proc where pronamespace='public'::regnamespace group by 1 having count(*)>1 order by 1;",'dupfns')
           q("select table_name, column_name, data_type from information_schema.columns "
             "where table_schema='public' and column_name in ('id','uid','key','email','ref_code') "
             "and table_name in ('orders','products','product_requests','cust_requests','cust_withdrawals',"

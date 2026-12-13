@@ -35,7 +35,7 @@ MARK = 'c52348f8-2cc7-433a-b4ee-c33e11c48c6d'    # asd@gmail.com (marketer)
 CUST = '7d919272-bb3d-460f-9643-0377853d4025'    # ahmadassaam44@gmail.com (customer)
 
 
-def probe(uid, calls):
+def probe(uid, email, calls):
     body = []
     for name, call in calls:
         body.append(
@@ -58,11 +58,13 @@ def probe(uid, calls):
         "  pr := (select id from public.product_requests limit 1);\n"
         "  pid := (select max(id) from public.marketer_products);\n"
         "  perform set_config('role','authenticated',true);\n"
-        "  perform set_config('request.jwt.claims',"
-        "'{\"sub\":\"%s\",\"role\":\"authenticated\"}','true');%s\n"
+        "  perform set_config('request.jwt.claims','{\"sub\":\"%s\",\"email\":\"%s\","
+        "\"role\":\"authenticated\",\"aud\":\"authenticated\"}',true);\n"
+        "  perform set_config('request.jwt.claim.sub','%s',true);\n"
+        "  perform set_config('request.jwt.claim.email','%s',true);%s\n"
         "end $do$;\n"
         "select fn, ok, msg from public._rpc_diag order by ok, fn;\n"
-    ) % (uid, ''.join(body))
+    ) % (uid, email, uid, uid, email, ''.join(body))
     return sql
 
 
@@ -143,9 +145,9 @@ CUST_CALLS = [
 
 
 def main():
-    q(probe(ADMIN, ADMIN_CALLS), 'probe_admin')
-    q(probe(MARK, MARK_CALLS), 'probe_marketer')
-    q(probe(CUST, CUST_CALLS), 'probe_customer')
+    q(probe(ADMIN, 'admin@lang.com', ADMIN_CALLS), 'probe_admin')
+    q(probe(MARK, 'asd@gmail.com', MARK_CALLS), 'probe_marketer')
+    q(probe(CUST, 'ahmadassaam44@gmail.com', CUST_CALLS), 'probe_customer')
     q("drop table if exists public._rpc_diag;", 'cleanup')
     path = os.path.join(os.path.dirname(__file__), '..', '..', 'data', '_rpc_probe.json')
     with open(os.path.normpath(path), 'w', encoding='utf-8') as f:
