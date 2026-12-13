@@ -951,55 +951,118 @@
         return '<li><b>' + esc(r[0]) + '</b><span>' + esc(String(r[1])) + '</span></li>';
       }).join('');
 
+      /* ===== صفحة منتج بشكل المتاجر الكبيرة: صورة يمين + شراء شمال ===== */
+      var offP = offOf(p);
+      var saveAmt = offP ? Math.max(0, (Number(p.old_price) || 0) - Number(sell) || 0) : 0;
+      var facts =
+        '<ul class="pdp-facts">' +
+          '<li><span>الكمية المتاحة</span><b>' + (stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت') + '</b></li>' +
+          '<li><span>مدة التوصيل</span><b>2 – 5 أيام</b></li>' +
+          '<li><span>الضمان</span><b>' + esc(p.warranty || 'حسب المنتج') + '</b></li>' +
+        '</ul>';
+      var sizesHtml = (p.sizes && p.sizes.length)
+        ? '<div class="pdp-opts"><b>' + T('pd.sizes','المقاسات') + '</b>' + p.sizes.map(function (x) {
+            return '<span class="pdp-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '';
+      var colorsHtml = (p.colors && p.colors.length)
+        ? '<div class="pdp-opts"><b>' + T('pd.colors','الألوان') + '</b>' + p.colors.map(function (x) {
+            return '<span class="pdp-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '';
+      var faq = [
+        ['إزاي أطلب المنتج؟', 'اختار الكمية اللي تحبها واضغط «اطلب الآن»، اكتب اسمك ورقمك ومحافظتك، وإحنا بنكلمك لتأكيد الطلب.'],
+        ['الدفع إزاي؟', 'الدفع عند الاستلام — مفيش دفع أونلاين ولا فيزا. بتدفع للمندوب لما المنتج يوصلك.'],
+        ['الشحن بكام؟', 'الشحن حسب محافظتك وبيبان بالظبط في ديالوج الطلب قبل ما تأكّد.'],
+        ['التوصيل بياخد كام يوم؟', 'من 1 لـ 7 أيام عمل حسب المحافظة — القاهرة والجيزة الأسرع.'],
+        ['لو المنتج وصلي فيه مشكلة؟', 'كلّم الدعم وهنستبدله أو نرجّع فلوسك — راجع سياسة الاستبدال.']
+      ];
+      if (p.warranty) faq.push(['الضمان بيغطي إيه؟', 'المدة: ' + p.warranty + ' — بيغطي عيوب الصناعة، ومش بيغطي سوء الاستخدام.']);
+      var faqHtml = faq.map(function (f) {
+        return '<details class="pdp-q"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>';
+      }).join('');
+
       box.innerHTML =
-        '<div class="page-head" style="margin-top:.2rem"><div class="crumb">' +
+        '<div class="pdp-crumb">' +
           '<a href="index.html">' + T('nav.home','الرئيسية') + '</a><i>‹</i>' +
           '<a href="products.html">' + T('nav.products','المنتجات') + '</a><i>‹</i>' +
           '<a href="category.html?c=' + encodeURIComponent(catOf(p).key) + '">' + esc(catOf(p).label) + '</a>' +
-          '<i>‹</i><b>' + esc(p.name) + '</b></div></div>' +
-        '<div class="prod-layout">' +
-          '<div class="pd-gallery">' +
-            '<div class="prod-main-wrap"><img class="prod-main-img" id="pdMain" src="' + esc(main) + '" alt="' + esc(p.name) + '" /></div>' + thumbs +
-          '</div>' +
-          '<div class="pd-info">' +
-            '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
-            '<h1 class="pd-title">' + esc(p.name) + '</h1>' +
-            '<div class="pd-rating"><span class="stars">★★★★★</span><span>' +
-              (stock > 0 ? T('pd.orderNow','اطلب دلوقتي') : T('pd.zero','المنتج خلص من المخزن')) + '</span></div>' +
-            (p.description ? '<p class="pd-desc">' + esc(p.description) + '</p>' : '') +
-            ((p.sizes && p.sizes.length) ? '<div class="pd-opts"><b>' + T('pd.sizes','المقاسات') + ':</b>' + p.sizes.map(function (x) {
-              return '<span class="pd-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-            ((p.colors && p.colors.length) ? '<div class="pd-opts"><b>' + T('pd.colors','الألوان') + ':</b>' + p.colors.map(function (x) {
-              return '<span class="pd-chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-            (p.details ? '<div class="pd-note"><b>' + T('pd.details','تفاصيل المنتج') + '</b><p>' + esc(p.details) + '</p></div>' : '') +
-            (p.notes ? '<div class="pd-note"><b>' + T('pd.notes','ملاحظات') + '</b><p>' + esc(p.notes) + '</p></div>' : '') +
-            '<div class="buy-box">' +
-              '<div class="pd-price">' + window.SB.money(sell) +
-                (offOf(p) ? '<s class="pd-old">' + window.SB.money(p.old_price) + '</s>' +
-                  '<span class="pd-off">-' + offOf(p) + '%</span>' : '') + '</div>' +
-              '<div class="pd-disc">🔥 ' + T('pd.disc','خصم') + ' <b>7%</b> ' + T('pd.discOn','على القطعة التانية وكل اللي بعدها') + '</div>' +
-              '<div class="pd-tiers" id="pdTiers" hidden></div>' +
-              (cbOfProduct(p) > 0 ? '<div class="pd-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(cbOfProduct(p)) + '</b> ' + T('pd.perUnit','على القطعة') + '</div>' : '') +
-              '<div class="pd-comm" id="pdComm" hidden></div>' +
-              '<div class="pd-line-total" id="pdLineTotal"></div>' +
-              '<div class="pd-qty">' + T('pd.qty','الكمية') + ': <span class="qty-stepper">' +
-                '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
-                '<span id="pdQtyVal">1</span>' +
-                '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
-              '<div class="pd-actions">' +
-                '<button type="button" class="btn-add" id="pdOrder"' + (stock > 0 ? '' : ' disabled') + '>' + (stock > 0 ? T('btn.orderNow','اطلب الآن') : T('prod.out','نفدت الكمية')) + '</button>' +
-                '<button type="button" class="btn btn-soft" id="pdCart">🛒 ' + T('btn.addCart','أضف للسلة') + '</button>' +
-                '<button type="button" class="btn btn-ghost2" id="pdWish">' + (wishHas(p.key) ? '❤️ ' + T('pd.inWish','في المفضلة') : '🤍 ' + T('btn.wish','المفضلة')) + '</button>' +
-              '</div>' +
-              '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '" style="margin-top:.5rem">' +
-                (stock > 0 ? T('prod.stock','المتاح') + ': ' + stock.toLocaleString('ar-EG') + ' ' + T('pd.pcs','قطعة') : T('prod.out','نفدت الكمية')) + '</div>' +
+        '</div>' +
+
+        '<div class="pdp">' +
+          '<div class="pdp-media">' +
+            '<div class="pdp-imgwrap">' +
+              '<img class="pdp-img" id="pdMain" src="' + esc(main) + '" alt="' + esc(p.name) + '" />' +
+              (stock <= 0 ? '<span class="pdp-badge out">نفدت الكمية</span>'
+                : (offP ? '<span class="pdp-badge">-' + offP + '%</span>' : '')) +
             '</div>' +
-            '<h3 style="margin:1rem 0 .4rem; font-weight:900">' + T('pd.specs','المواصفات') + '</h3>' +
-            '<ul class="spec-list">' + specsHtml + '</ul>' +
-            '<div id="pdMedia"></div>' +
-            '<div id="pdReviews"></div>' +
+            thumbs +
+          '</div>' +
+
+          '<div class="pdp-buy">' +
+            '<span class="pdp-cat">' + esc(catOf(p).label) + '</span>' +
+            '<h1 class="pdp-title">' + esc(p.name) + '</h1>' +
+            '<div class="pdp-sub">كود المنتج: <b>' + esc(String(p.ext_id || p.key || '—').slice(0, 18)) + '</b>' +
+              ' · ' + (stock > 0 ? 'متاح للطلب' : 'غير متاح حاليًا') + '</div>' +
+
+            '<div class="pdp-prices">' +
+              '<span class="pdp-now">' + window.SB.money(sell) + '</span>' +
+              (offP ? '<s class="pdp-was">' + window.SB.money(p.old_price) + '</s>' +
+                '<span class="pdp-off">-' + offP + '%</span>' : '') +
+            '</div>' +
+            (saveAmt > 0 ? '<div class="pdp-save">وفّر ' + window.SB.money(saveAmt) + '</div>' : '') +
+
+            facts +
+            colorsHtml + sizesHtml +
+
+            (cbOfProduct(p) > 0 ? '<div class="pdp-cash">💚 ' + T('pd.cashback','كاش باك') + ' <b>' + window.SB.money(cbOfProduct(p)) + '</b> على القطعة</div>' : '') +
+            '<div class="pd-comm" id="pdComm" hidden></div>' +
+            '<div class="pd-tiers" id="pdTiers" hidden></div>' +
+
+            '<div class="pdp-qtyrow"><span>الكمية</span><span class="qty-stepper">' +
+              '<button type="button" id="pdMinus" aria-label="تقليل">−</button>' +
+              '<span id="pdQtyVal">1</span>' +
+              '<button type="button" id="pdPlus" aria-label="زيادة">+</button></span></div>' +
+
+            '<div class="pd-line-total" id="pdLineTotal"></div>' +
+
+            '<button type="button" class="pdp-cta" id="pdOrder"' + (stock > 0 ? '' : ' disabled') + '>' +
+              (stock > 0 ? 'اطلب الآن — الدفع عند الاستلام' : 'نفدت الكمية') + '</button>' +
+            '<div class="pdp-actions">' +
+              '<button type="button" class="pdp-cart" id="pdCart">🛒 أضف للسلة</button>' +
+              '<button type="button" class="pdp-wish" id="pdWish">' + (wishHas(p.key) ? '❤️ في المفضلة' : '🤍 المفضلة') + '</button>' +
+            '</div>' +
+            '<div class="pdp-perks">' +
+              '<span>🚚 شحن لكل المحافظات</span><span>💵 دفع عند الاستلام</span><span>🛡️ ضمان حقيقي</span>' +
+            '</div>' +
           '</div>' +
         '</div>' +
+
+        '<div class="pdp-tabs">' +
+          '<div class="pdp-tabbar" id="pdTabbar">' +
+            '<button type="button" class="on" data-tab="desc">الوصف</button>' +
+            '<button type="button" data-tab="specs">المواصفات</button>' +
+            '<button type="button" data-tab="ship">الشحن والدفع</button>' +
+            '<button type="button" data-tab="faq">الأسئلة الشائعة</button>' +
+          '</div>' +
+          '<div class="pdp-panel" data-panel="desc">' +
+            (p.description ? '<p class="pdp-p">' + esc(p.description) + '</p>' : '<p class="pdp-p">' + esc(p.name) + ' — منتج متاح للطلب والدفع عند الاستلام.</p>') +
+            (p.details ? '<div class="pdp-note"><b>' + T('pd.details','تفاصيل المنتج') + '</b><p>' + esc(p.details) + '</p></div>' : '') +
+            (p.notes ? '<div class="pdp-note"><b>' + T('pd.notes','ملاحظات') + '</b><p>' + esc(p.notes) + '</p></div>' : '') +
+            '<div id="pdMedia"></div>' +
+          '</div>' +
+          '<div class="pdp-panel" data-panel="specs" hidden><ul class="spec-list">' + specsHtml + '</ul></div>' +
+          '<div class="pdp-panel" data-panel="ship" hidden>' +
+            '<ul class="pdp-ship">' +
+              '<li><b>الشحن</b><span>لكل محافظات مصر — السعر بيتحدد حسب محافظتك ويظهر في ديالوج الطلب.</span></li>' +
+              '<li><b>الدفع</b><span>عند الاستلام فقط — مفيش دفع أونلاين.</span></li>' +
+              '<li><b>المدة</b><span>من 1 لـ 7 أيام عمل حسب المحافظة.</span></li>' +
+              '<li><b>الاستبدال</b><span>لو وصلك فيه مشكلة كلّم الدعم وهنستبدله — راجع صفحة الاستبدال.</span></li>' +
+            '</ul>' +
+          '</div>' +
+          '<div class="pdp-panel" data-panel="faq" hidden><div class="pdp-faq">' + faqHtml + '</div></div>' +
+        '</div>' +
+
+        '<div class="pdp-lower">' +
+          '<div id="pdReviews" class="pdp-revs"></div>' +
+        '</div>' +
+
         '<div class="sec-title"><h2>' + T('pd.bundle','اطلبهم مع بعض (بندل)') + '</h2></div>' +
         '<div class="bundle-box" id="pdBundle"><div class="empty">' + T('pd.loadbundle','بنحمّل البندل…') + '</div></div>' +
         '<div class="sec-title"><h2>' + T('sec.related','منتجات مشابهة') + '</h2><a href="products.html">' + T('btn.seeAll','كل المنتجات') + ' ‹</a></div>' +
@@ -1016,6 +1079,20 @@
             (cb ? ' · كاش باك العميل <b>' + window.SB.money(cb) + '</b>' : '');
           el.hidden = false;
         }).catch(function () {});
+      }
+
+      /* تبويبات صفحة المنتج */
+      var tb = $('#pdTabbar');
+      if (tb) {
+        Array.prototype.forEach.call(tb.querySelectorAll('[data-tab]'), function (b) {
+          b.onclick = function () {
+            var k = b.getAttribute('data-tab');
+            Array.prototype.forEach.call(tb.querySelectorAll('[data-tab]'), function (x) { x.classList.toggle('on', x === b); });
+            Array.prototype.forEach.call(document.querySelectorAll('#productDetail .pdp-panel'), function (pn) {
+              pn.hidden = pn.getAttribute('data-panel') !== k;
+            });
+          };
+        });
       }
 
       $$('#productDetail .thumbs img').forEach(function (im) {
