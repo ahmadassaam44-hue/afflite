@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:23:21Z",
+ "at": "2026-12-13T13:25:58Z",
  "uploaded": 102,
  "failed": [],
  "removed_stale": [],
@@ -37,8 +37,8 @@
    "remote": 4542
   },
   "marketer.html": {
-   "local": 53260,
-   "remote": 53260
+   "local": 53146,
+   "remote": 53146
   },
   ".htaccess": {
    "local": 1556,
@@ -57,16 +57,16 @@
    "remote": 38628
   },
   "assets/admin.js": {
-   "local": 108068,
-   "remote": 108068
+   "local": 108589,
+   "remote": 108589
   },
   "assets/shop.js": {
    "local": 14256,
    "remote": 14256
   },
   "assets/dash.js": {
-   "local": 133285,
-   "remote": 133285
+   "local": 133746,
+   "remote": 133746
   },
   "assets/store.js": {
    "local": 121526,
