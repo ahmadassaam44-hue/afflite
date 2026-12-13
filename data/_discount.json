@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:44:46Z",
+ "at": "2026-12-13T20:46:39Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -229,6 +229,580 @@
    "only_num": 0,
    "none": 0,
    "total": 159
+  }
+ ],
+ "fn_args": [
+  {
+   "proname": "_ai_fire",
+   "fargs": "p_prompt text, p_model text, p_max integer"
+  },
+  {
+   "proname": "_ai_fire_plain",
+   "fargs": "p_prompt text, p_model text, p_max integer"
+  },
+  {
+   "proname": "_ai_google",
+   "fargs": ""
+  },
+  {
+   "proname": "_ai_post_to",
+   "fargs": "p_url text, p_headers jsonb, p_body jsonb, p_timeout integer DEFAULT 45000"
+  },
+  {
+   "proname": "_prod_cols",
+   "fargs": ""
+  },
+  {
+   "proname": "_tmp_smoke",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_add_category",
+   "fargs": "p_label text"
+  },
+  {
+   "proname": "admin_add_product",
+   "fargs": "p_name text, p_price numeric, p_image text, p_category text, p_desc text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_cashback_stats",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_cust_queue",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_cust_set",
+   "fargs": "p_kind text, p_id bigint, p_status text, p_note text"
+  },
+  {
+   "proname": "admin_customer_cashback",
+   "fargs": "p_query text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_customers",
+   "fargs": "p_query text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_delete_category",
+   "fargs": "p_key text"
+  },
+  {
+   "proname": "admin_faq_list",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_landings",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_mark_cb_paid",
+   "fargs": "p_id bigint, p_paid boolean DEFAULT true"
+  },
+  {
+   "proname": "admin_marketer_delete",
+   "fargs": "p_email text"
+  },
+  {
+   "proname": "admin_marketers",
+   "fargs": "p_query text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_order_delete",
+   "fargs": "p_id bigint"
+  },
+  {
+   "proname": "admin_orders",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_orders_full",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_overview",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_payouts",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_product",
+   "fargs": "p_uid text"
+  },
+  {
+   "proname": "admin_product_delete",
+   "fargs": "p_uid text"
+  },
+  {
+   "proname": "admin_product_requests",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_product_save",
+   "fargs": "p_uid text DEFAULT NULL::text, p jsonb DEFAULT '{}'::jsonb"
+  },
+  {
+   "proname": "admin_products",
+   "fargs": "p_query text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_products_import",
+   "fargs": "p_rows jsonb"
+  },
+  {
+   "proname": "admin_rename_category",
+   "fargs": "p_key text, p_label text"
+  },
+  {
+   "proname": "admin_reply_request",
+   "fargs": "p_id uuid, p_status text, p_reply text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_save_ai",
+   "fargs": "p_base text, p_key text, p_model text"
+  },
+  {
+   "proname": "admin_save_faq",
+   "fargs": "p_q text, p_a text, p_keywords text DEFAULT ''::text, p_sort integer DEFAULT 100, p_id uuid DEFAULT NULL::uuid, p_active boolean DEFAULT true"
+  },
+  {
+   "proname": "admin_save_shipping",
+   "fargs": "p_gov text, p_price numeric, p_days text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_save_site",
+   "fargs": "p_key text, p_value text"
+  },
+  {
+   "proname": "admin_save_vision",
+   "fargs": "p_model text"
+  },
+  {
+   "proname": "admin_set_bundle",
+   "fargs": "p_uid text, p_uids text[]"
+  },
+  {
+   "proname": "admin_set_discount",
+   "fargs": "p_uid text, p_price numeric DEFAULT NULL::numeric, p_old_price numeric DEFAULT NULL::numeric"
+  },
+  {
+   "proname": "admin_set_order_status",
+   "fargs": "p_id uuid, p_status text, p_reason text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_set_payout",
+   "fargs": "p_id bigint, p_status text, p_note text DEFAULT NULL::text"
+  },
+  {
+   "proname": "admin_set_qty_offers",
+   "fargs": "p_uid text, p_offers jsonb"
+  },
+  {
+   "proname": "admin_stores",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_toggle_faq",
+   "fargs": "p_id uuid, p_active boolean"
+  },
+  {
+   "proname": "admin_unread_msgs",
+   "fargs": ""
+  },
+  {
+   "proname": "admin_update_product",
+   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean, p_commission numeric DEFAULT NULL::numeric"
+  },
+  {
+   "proname": "admin_update_product",
+   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_commission numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean"
+  },
+  {
+   "proname": "admin_user_delete",
+   "fargs": "p_email text"
+  },
+  {
+   "proname": "admin_user_save",
+   "fargs": "p_email text, p_phone text DEFAULT NULL::text, p_name text DEFAULT NULL::text, p_password text DEFAULT NULL::text, p_is_admin boolean DEFAULT false"
+  },
+  {
+   "proname": "admin_users_list",
+   "fargs": "p_query text DEFAULT NULL::text"
+  },
+  {
+   "proname": "ai_chat",
+   "fargs": "p_prompt text, p_max integer DEFAULT 400"
+  },
+  {
+   "proname": "ai_chat_poll",
+   "fargs": "p_id uuid"
+  },
+  {
+   "proname": "ai_chat_start",
+   "fargs": "p_prompt text, p_max integer DEFAULT 400"
+  },
+  {
+   "proname": "ai_chat_start_model",
+   "fargs": "p_prompt text, p_max integer, p_model text"
+  },
+  {
+   "proname": "ai_diag",
+   "fargs": ""
+  },
+  {
+   "proname": "ai_env",
+   "fargs": ""
+  },
+  {
+   "proname": "ai_http",
+   "fargs": "p_url text, p_headers jsonb, p_body jsonb"
+  },
+  {
+   "proname": "ai_models_chain",
+   "fargs": ""
+  },
+  {
+   "proname": "ai_net_state",
+   "fargs": "p_req bigint"
+  },
+  {
+   "proname": "ai_pick_text",
+   "fargs": "p_body jsonb"
+  },
+  {
+   "proname": "ai_post",
+   "fargs": "p_url text, p_headers jsonb, p_body jsonb"
+  },
+  {
+   "proname": "ai_ready",
+   "fargs": ""
+  },
+  {
+   "proname": "ai_resp",
+   "fargs": "p_req bigint"
+  },
+  {
+   "proname": "ai_status",
+   "fargs": ""
+  },
+  {
+   "proname": "ai_vision",
+   "fargs": "p_image text"
+  },
+  {
+   "proname": "am_i_admin",
+   "fargs": ""
+  },
+  {
+   "proname": "am_i_marketer",
+   "fargs": ""
+  },
+  {
+   "proname": "app_admins_guard",
+   "fargs": ""
+  },
+  {
+   "proname": "app_docs_touch",
+   "fargs": ""
+  },
+  {
+   "proname": "bonus_tiers_list",
+   "fargs": ""
+  },
+  {
+   "proname": "bot_faq_all",
+   "fargs": ""
+  },
+  {
+   "proname": "cashback_hold_days",
+   "fargs": ""
+  },
+  {
+   "proname": "categories_all",
+   "fargs": ""
+  },
+  {
+   "proname": "cb_tier",
+   "fargs": "p_price numeric"
+  },
+  {
+   "proname": "claim_admin",
+   "fargs": ""
+  },
+  {
+   "proname": "comm_sync",
+   "fargs": ""
+  },
+  {
+   "proname": "cust_cb_claim",
+   "fargs": "p_phone text, p_method text, p_info text"
+  },
+  {
+   "proname": "cust_cb_lookup",
+   "fargs": "p_phone text"
+  },
+  {
+   "proname": "cust_cb_sync",
+   "fargs": ""
+  },
+  {
+   "proname": "cust_me",
+   "fargs": ""
+  },
+  {
+   "proname": "cust_phone",
+   "fargs": ""
+  },
+  {
+   "proname": "cust_profile_save",
+   "fargs": "p_name text, p_phone text"
+  },
+  {
+   "proname": "cust_request",
+   "fargs": "p_title text, p_note text, p_link text"
+  },
+  {
+   "proname": "cust_use_balance",
+   "fargs": "p_order_id bigint, p_amount numeric"
+  },
+  {
+   "proname": "cust_withdraw",
+   "fargs": "p_amount numeric, p_method text, p_account text"
+  },
+  {
+   "proname": "customer_touch",
+   "fargs": ""
+  },
+  {
+   "proname": "fn_marketer_order_count",
+   "fargs": ""
+  },
+  {
+   "proname": "gen_short_code",
+   "fargs": ""
+  },
+  {
+   "proname": "grant_bonus",
+   "fargs": "p_ref text, p_period text, p_key text, p_tier integer, p_amount numeric"
+  },
+  {
+   "proname": "is_admin",
+   "fargs": ""
+  },
+  {
+   "proname": "is_owner",
+   "fargs": ""
+  },
+  {
+   "proname": "landing_public",
+   "fargs": "p_code text"
+  },
+  {
+   "proname": "marketer_confirm_order",
+   "fargs": "p_id bigint"
+  },
+  {
+   "proname": "my_bonus",
+   "fargs": ""
+  },
+  {
+   "proname": "my_calc",
+   "fargs": ""
+  },
+  {
+   "proname": "my_customer_save",
+   "fargs": "p_phone text, p_name text DEFAULT NULL::text, p_note text DEFAULT NULL::text"
+  },
+  {
+   "proname": "my_customers",
+   "fargs": ""
+  },
+  {
+   "proname": "my_email",
+   "fargs": ""
+  },
+  {
+   "proname": "my_ensure_marketer",
+   "fargs": ""
+  },
+  {
+   "proname": "my_landing_delete",
+   "fargs": "p_id bigint"
+  },
+  {
+   "proname": "my_landing_pixels",
+   "fargs": "p_id bigint, p_pixels jsonb"
+  },
+  {
+   "proname": "my_landing_save",
+   "fargs": "p_id bigint DEFAULT NULL::bigint, p_product_id bigint DEFAULT NULL::bigint, p_title text DEFAULT NULL::text, p_headline text DEFAULT NULL::text, p_sub text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_old_price numeric DEFAULT NULL::numeric, p_image_url text DEFAULT NULL::text, p_bullets jsonb DEFAULT NULL::jsonb, p_offer_text text DEFAULT NULL::text, p_discount_pct numeric DEFAULT NULL::numeric, p_active boolean DEFAULT NULL::boolean, p_wa_phone text DEFAULT NULL::text, p_gallery jsonb DEFAULT NULL::jsonb, p_video_url text DEFAULT NULL::text, p_features jsonb DEFAULT NULL::jsonb, p_qty_offers jsonb DEFAULT NULL::jsonb"
+  },
+  {
+   "proname": "my_payouts",
+   "fargs": ""
+  },
+  {
+   "proname": "my_product_delete",
+   "fargs": "p_id bigint"
+  },
+  {
+   "proname": "my_product_place",
+   "fargs": "p_id bigint, p_place text"
+  },
+  {
+   "proname": "my_product_requests",
+   "fargs": ""
+  },
+  {
+   "proname": "my_product_save",
+   "fargs": "p_id bigint DEFAULT NULL::bigint, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_old_price numeric DEFAULT NULL::numeric, p_image_url text DEFAULT NULL::text, p_description text DEFAULT NULL::text, p_color text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean, p_images jsonb DEFAULT NULL::jsonb, p_stock numeric DEFAULT NULL::numeric, p_bullets jsonb DEFAULT NULL::jsonb, p_source_uid text DEFAULT NULL::text"
+  },
+  {
+   "proname": "my_profile_full",
+   "fargs": ""
+  },
+  {
+   "proname": "my_ref_code",
+   "fargs": ""
+  },
+  {
+   "proname": "my_save_payment",
+   "fargs": "p_wallet text, p_instapay text, p_bank text, p_bank_name text, p_holder text"
+  },
+  {
+   "proname": "my_save_profile",
+   "fargs": "p_name text, p_phone text, p_whatsapp text, p_gov text, p_city text"
+  },
+  {
+   "proname": "my_ship_charges",
+   "fargs": ""
+  },
+  {
+   "proname": "my_store",
+   "fargs": ""
+  },
+  {
+   "proname": "my_store_extras",
+   "fargs": "p_footer jsonb DEFAULT NULL::jsonb, p_pixels jsonb DEFAULT NULL::jsonb"
+  },
+  {
+   "proname": "my_store_media",
+   "fargs": "p_images jsonb DEFAULT NULL::jsonb, p_banner jsonb DEFAULT NULL::jsonb"
+  },
+  {
+   "proname": "my_store_save",
+   "fargs": "p_name text DEFAULT NULL::text, p_tagline text DEFAULT NULL::text, p_support_phone text DEFAULT NULL::text, p_support_wa text DEFAULT NULL::text, p_theme text DEFAULT NULL::text"
+  },
+  {
+   "proname": "my_store_stats",
+   "fargs": ""
+  },
+  {
+   "proname": "my_wallet",
+   "fargs": ""
+  },
+  {
+   "proname": "new_short_code",
+   "fargs": "prefix text DEFAULT 'L'::text"
+  },
+  {
+   "proname": "only_digits",
+   "fargs": "p text"
+  },
+  {
+   "proname": "order_detail",
+   "fargs": "p_id bigint"
+  },
+  {
+   "proname": "order_message_send",
+   "fargs": "p_id bigint, p_body text"
+  },
+  {
+   "proname": "order_stock_sync",
+   "fargs": ""
+  },
+  {
+   "proname": "orders_security_guard",
+   "fargs": ""
+  },
+  {
+   "proname": "owner_admins",
+   "fargs": ""
+  },
+  {
+   "proname": "owner_grant_admin",
+   "fargs": "p_email text"
+  },
+  {
+   "proname": "owner_revoke_admin",
+   "fargs": "p_email text"
+  },
+  {
+   "proname": "product_by_code",
+   "fargs": "p_code text"
+  },
+  {
+   "proname": "product_money",
+   "fargs": "p_uid text"
+  },
+  {
+   "proname": "products_cb_autofill",
+   "fargs": ""
+  },
+  {
+   "proname": "products_fill_short_code",
+   "fargs": ""
+  },
+  {
+   "proname": "profiles_touch",
+   "fargs": ""
+  },
+  {
+   "proname": "release_commissions",
+   "fargs": ""
+  },
+  {
+   "proname": "release_customer_cashback",
+   "fargs": ""
+  },
+  {
+   "proname": "request_payout",
+   "fargs": "p_amount numeric, p_method text, p_account text, p_account_name text DEFAULT NULL::text"
+  },
+  {
+   "proname": "request_product",
+   "fargs": "p_name text, p_link text DEFAULT NULL::text, p_image text DEFAULT NULL::text, p_note text DEFAULT NULL::text"
+  },
+  {
+   "proname": "save_calc",
+   "fargs": "p_orders integer, p_price numeric, p_comm numeric, p_deliv numeric"
+  },
+  {
+   "proname": "shop_public",
+   "fargs": "p_code text"
+  },
+  {
+   "proname": "site_info",
+   "fargs": ""
+  },
+  {
+   "proname": "store_cashback",
+   "fargs": "p_price numeric"
+  },
+  {
+   "proname": "store_view",
+   "fargs": "p_ref text, p_kind text DEFAULT 'store'::text, p_id bigint DEFAULT NULL::bigint"
+  },
+  {
+   "proname": "sync_bonus",
+   "fargs": "p_ref text DEFAULT NULL::text"
+  },
+  {
+   "proname": "team_stats",
+   "fargs": ""
   }
  ],
  "fn_grants": [
