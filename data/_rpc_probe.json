@@ -1,105 +1,15 @@
 {
- "at": "2026-12-13T21:01:41Z",
+ "at": "2026-12-13T21:06:16Z",
  "probe_admin": [
-  {
-   "fn": "admin_add_category",
-   "ok": false,
-   "msg": "not admin"
-  },
   {
    "fn": "admin_add_product",
    "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_cust_set",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_landings",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_mark_cb_paid",
-   "ok": false,
-   "msg": "not admin"
+   "msg": "column \"plat\" of relation \"products\" does not exist"
   },
   {
    "fn": "admin_marketer_delete",
    "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_order_delete",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_orders_full",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_overview",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_payouts",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_product_delete",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_product_save",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_products",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_products_import",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_rename_category",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_reply_request",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_save_faq",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_save_shipping",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_save_site",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_set_discount",
-   "ok": false,
-   "msg": "not admin"
+   "msg": "marketer not found"
   },
   {
    "fn": "admin_set_order_status",
@@ -109,22 +19,7 @@
   {
    "fn": "admin_set_payout",
    "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_set_qty_offers",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_stores",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "admin_toggle_faq",
-   "ok": false,
-   "msg": "not admin"
+   "msg": "حالة غير معروفة"
   },
   {
    "fn": "admin_update_product",
@@ -132,139 +27,174 @@
    "msg": "function public.admin_update_product(text, p_price => integer) is not unique"
   },
   {
-   "fn": "admin_user_delete",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
    "fn": "admin_user_save",
    "ok": false,
-   "msg": "not admin"
+   "msg": "الباسورد لازم 8 حروف على الأقل"
+  },
+  {
+   "fn": "admin_add_category",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_cust_set",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_landings",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_mark_cb_paid",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_order_delete",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_orders_full",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_overview",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_payouts",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_product_delete",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_product_save",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_products",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_products_import",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_rename_category",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_reply_request",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_save_faq",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_save_shipping",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_save_site",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_set_discount",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_set_qty_offers",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_stores",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_toggle_faq",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_user_delete",
+   "ok": true,
+   "msg": "PROBE_OK"
   },
   {
    "fn": "admin_users_list",
-   "ok": false,
-   "msg": "not admin"
-  },
-  {
-   "fn": "owner_grant_admin",
-   "ok": false,
-   "msg": "only the main account can grant admin"
-  },
-  {
-   "fn": "owner_revoke_admin",
-   "ok": false,
-   "msg": "only the main account can revoke admin"
+   "ok": true,
+   "msg": "PROBE_OK"
   },
   {
    "fn": "is_owner",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "owner_grant_admin",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "owner_revoke_admin",
    "ok": true,
    "msg": "PROBE_OK"
   }
  ],
  "probe_marketer": [
   {
-   "fn": "marketer_confirm_order",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_customer_save",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_ensure_marketer",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_landing_delete",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_landing_pixels",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_landing_save",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_payouts",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_product_place",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_product_save_edit",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_product_save_new",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_save_payment",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
    "fn": "my_save_profile",
    "ok": false,
-   "msg": "login required"
+   "msg": "رقم الموبايل لازم 11 رقم ويبدأ بـ 01"
   },
   {
-   "fn": "my_store",
+   "fn": "my_ship_charges",
    "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_store_extras",
-   "ok": false,
-   "msg": "login required"
+   "msg": "column \"order_no\" does not exist"
   },
   {
    "fn": "my_store_media",
    "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_store_save",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "my_wallet",
-   "ok": false,
-   "msg": "login required"
-  },
-  {
-   "fn": "order_message_send",
-   "ok": false,
-   "msg": "not allowed"
+   "msg": "banner must be array"
   },
   {
    "fn": "request_payout",
    "ok": false,
-   "msg": "login required"
+   "msg": "أقل مبلغ للسحب 50 جنيه"
   },
   {
-   "fn": "request_product",
-   "ok": false,
-   "msg": "login required"
+   "fn": "marketer_confirm_order",
+   "ok": true,
+   "msg": "PROBE_OK"
   },
   {
    "fn": "my_bonus",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_customer_save",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -274,17 +204,87 @@
    "msg": "PROBE_OK"
   },
   {
+   "fn": "my_ensure_marketer",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_landing_delete",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_landing_pixels",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_landing_save",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_payouts",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_product_place",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "my_product_requests",
    "ok": true,
    "msg": "PROBE_OK"
   },
   {
-   "fn": "my_ship_charges",
+   "fn": "my_product_save_edit",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_product_save_new",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_save_payment",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_store",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_store_extras",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_store_save",
    "ok": true,
    "msg": "PROBE_OK"
   },
   {
    "fn": "my_store_stats",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_wallet",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "order_message_send",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "request_product",
    "ok": true,
    "msg": "PROBE_OK"
   }
@@ -293,32 +293,32 @@
   {
    "fn": "cust_me",
    "ok": false,
-   "msg": "login required"
+   "msg": "column o.order_no does not exist"
   },
   {
    "fn": "cust_me_check",
    "ok": false,
-   "msg": "login required"
+   "msg": "column o.order_no does not exist"
   },
   {
    "fn": "cust_profile_save",
    "ok": false,
-   "msg": "login required"
+   "msg": "رقم الموبايل لازم 11 رقم ويبدأ بـ 01"
   },
   {
    "fn": "cust_request",
    "ok": false,
-   "msg": "login required"
+   "msg": "column o.order_no does not exist"
   },
   {
    "fn": "cust_use_balance",
    "ok": false,
-   "msg": "login required"
+   "msg": "الرصيد المتاح أقل من الخصم المطلوب"
   },
   {
    "fn": "cust_withdraw",
    "ok": false,
-   "msg": "login required"
+   "msg": "أقل مبلغ للسحب 50 ج"
   },
   {
    "fn": "cust_cb_claim",
