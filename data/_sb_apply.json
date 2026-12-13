@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T23:46:26Z",
+ "at": "2026-12-13T11:14:08Z",
  "steps": [
   {
    "step": "migration",
@@ -175,6 +175,10 @@
   },
   {
    "step": "landing_rich_20270213",
+   "ok": true
+  },
+  {
+   "step": "order_items_20270214",
    "ok": true
   },
   {
@@ -645,8 +649,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "4b38f901-48b1-4c22-8820-9a48c4d80954",
-    "req": 110,
+    "id": "43996bdf-4cd2-46ba-8a0f-ec83a303df3b",
+    "req": 113,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -655,34 +659,40 @@
  "ai_live_poll1": [
   {
    "r": {
-    "note": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
-    "model": "gemini-3.5-flash-lite",
-    "status": "pending"
+    "http": 200,
+    "text": "تمام",
+    "model": "gemini-3.5-flash",
+    "status": "done",
+    "fallback": false
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "note": "Request contains an invalid argument.",
-    "model": "gemini-3.5-flash-lite",
-    "status": "pending",
-    "nothink": true
+    "text": "تمام",
+    "model": "gemini-3.5-flash",
+    "status": "done"
    }
   }
  ],
  "ai_live_poll3": [
   {
    "r": {
-    "http": 200,
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
-    "status": "done",
-    "fallback": true
+    "model": "gemini-3.5-flash",
+    "status": "done"
    }
   }
  ],
  "ai_dbg_jobs": [
+  {
+   "id": "43996bdf-4cd2-46ba-8a0f-ec83a303df3b",
+   "status": "done",
+   "err": "",
+   "req_id": 113,
+   "model": "gemini-3.5-flash"
+  },
   {
    "id": "4b38f901-48b1-4c22-8820-9a48c4d80954",
    "status": "done",
@@ -696,37 +706,20 @@
    "err": "Request contains an invalid argument.",
    "req_id": 109,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "27af237f-ff14-498d-9943-337559ecb928",
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "req_id": 106,
-   "model": "gemini-3.5-flash-lite"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 112,
+   "id": 113,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3utvWyi5lC/6eck5uYKsBfmvn0ZKjj14UTykOSkbg925gm/U4BleoL0GGw4aWFRgXhdkgRtBvZ5pUqX3OIOhSapFrN"
-  },
-  {
-   "id": 111,
-   "status_code": 400,
-   "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
-  },
-  {
-   "id": 110,
-   "status_code": 429,
-   "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3ufB+BjPoa668P1ZOS3EYtJviRdrpg5Q++ZWCusnTA+8RW/a91lThqLBrOKkqOGfeIhl6nBa13qoDMhwmUIFmB9z7z"
   }
  ],
  "ai_live_poll4": [
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
@@ -735,7 +728,7 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
@@ -744,7 +737,7 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
@@ -753,26 +746,16 @@
   {
    "r": {
     "text": "تمام",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "status": "done"
    }
   }
  ],
  "ai_dbg_resp2": [
   {
-   "id": 112,
+   "id": 113,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqQBCqEBAVjVB3utvWyi5lC/6eck5uYKsBfmvn0ZKjj14UTykOSkbg925gm/U4BleoL0GGw4aWFRgXhdkgRtBvZ5pUqX3OIOhSapFrN"
-  },
-  {
-   "id": 111,
-   "status_code": 400,
-   "c": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
-  },
-  {
-   "id": 110,
-   "status_code": 429,
-   "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3ufB+BjPoa668P1ZOS3EYtJviRdrpg5Q++ZWCusnTA+8RW/a91lThqLBrOKkqOGfeIhl6nBa13qoDMhwmUIFmB9z7z"
   }
  ],
  "ai_cfg": [
@@ -796,6 +779,12 @@
  "ai_jobs_last": [
   {
    "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
+   "created_at": "2026-12-13 11:15:08.793039+00"
+  },
+  {
+   "status": "done",
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 23:47:20.669255+00"
@@ -805,12 +794,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 23:39:12.681263+00"
-  },
-  {
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "model": "gemini-3.5-flash-lite",
-   "created_at": "2026-12-12 23:22:51.970486+00"
   }
  ],
  "admin_accounts": [
@@ -827,14 +810,14 @@
  ],
  "auth_insert": [
   {
-   "id": "6cf26422-29c4-49c4-ba71-324d28c5cfce",
+   "id": "5941b3dd-25c0-47b8-b116-2bf3d7c82274",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "6cf26422-29c4-49c4-ba71-324d28c5cfce"
+   "user_id": "5941b3dd-25c0-47b8-b116-2bf3d7c82274"
   }
  ],
  "short_codes": [
@@ -1028,19 +1011,19 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
    "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
@@ -1052,11 +1035,11 @@
   },
   {
    "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -1064,19 +1047,19 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
-  },
-  {
-   "tablename": "product_requests",
    "policyname": "pr_insert"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public update"
+   "tablename": "product_requests",
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_views",
    "policyname": "public write"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public update"
   },
   {
    "tablename": "product_views",
@@ -1088,19 +1071,19 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "public insert"
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
+   "policyname": "public read"
   },
   {
    "tablename": "reviews",
-   "policyname": "public read"
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "services",
@@ -1112,11 +1095,11 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read"
+   "policyname": "shipping_rates_public_read"
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read"
+   "policyname": "ship_read"
   },
   {
    "tablename": "site_news",
@@ -1352,9 +1335,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "7F9B361",
+    "ref_code": "E04B783",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-12T23:49:04.492344+00:00",
+    "created_at": "2026-12-13T11:17:37.233565+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1651,7 +1634,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "CF76776"
+   "rc": "B3B28A2"
   }
  ],
  "t_cleanup_smoke": [
