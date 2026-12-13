@@ -541,3 +541,5 @@ footer .site-foot p, .site-foot li{line-height:1.95}
 .card-chip.dot::before{content:''; width:9px; height:9px; border-radius:50%; background:var(--c,#ccc); box-shadow:inset 0 0 0 1px rgba(15,20,45,.18); flex:none}
 .shop-card .card-specs{margin:.1rem 0 .2rem}
 .shop-card .card-chip{font-size:.66rem; padding:.08rem .4rem}
+
+/* redeploy */
