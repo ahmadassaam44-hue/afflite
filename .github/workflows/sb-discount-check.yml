@@ -89,6 +89,15 @@ jobs:
             "'cust_requests','cust_withdrawals','customer_cashback','bonus_grants','order_messages') order by 1;",'cols3')
           q("select proname, count(*)::int n, string_agg(pg_get_function_identity_arguments(oid), ' | ') sigs "
             "from pg_proc where pronamespace='public'::regnamespace group by 1 having count(*)>1 order by 1;",'dupfns')
+          q("select n.nspname sch, p.proname, pg_get_function_identity_arguments(p.oid) args "
+            "from pg_proc p join pg_namespace n on n.oid=p.pronamespace "
+            "where p.proname in ('admin_update_product','admin_set_order_status','cust_me','my_ship_charges') order by 2,1;",'fnschemas')
+          q("select n.nspname||'.'||p.proname f, p.pronargdefaults, p.oid::text oid from pg_proc p join pg_namespace n on n.oid=p.pronamespace "
+            "where p.prosrc ilike '%order_no%' order by 1;",'order_no_fns')
+          q("select n.nspname||'.'||p.proname f from pg_proc p join pg_namespace n on n.oid=p.pronamespace "
+            "where p.prosrc ilike '%insert into products%' or p.prosrc ilike '%insert into public.products%' order by 1;",'addprod_fns')
+          q("select nspname from pg_namespace where nspname not like 'pg_%' and nspname<>'information_schema' order by 1;",'schemas')
+          q("select setdatabase_tablespace as x from (select current_database() as db) t;",'db')
           q("select table_name, column_name, data_type from information_schema.columns "
             "where table_schema='public' and column_name in ('id','uid','key','email','ref_code') "
             "and table_name in ('orders','products','product_requests','cust_requests','cust_withdrawals',"
