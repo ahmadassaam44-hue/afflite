@@ -294,41 +294,26 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
-  /* الكاش باك والعمولة — في نفس سطر التوب بار جنب لينكات الدخول/الخروج/واتساب */
-  function promoHtml() {
-    return '<span class="tb-promo" id="tbPromo">' +
-        '<a href="cash.html"><b>' + esc(T('promo.cash', '💰 كاش باك لحد ٤٪ على كل أوردر')) + '</b>' +
-          '<span> ' + esc(T('promo.cash2', 'بيترجع لمحفظتك')) + '</span></a>' +
-        '<i class="ps-dot"></i>' +
-        '<a href="affiliate.html"><b>' + esc(T('promo.aff', '🤝 اكسب عمولة من كل طلب')) + '</b>' +
-          '<span> ' + esc(T('promo.aff2', 'سجّل كمسوّق مجانًا')) + '</span></a>' +
-        '<button type="button" class="ps-x" id="promoClose" aria-label="' + esc(T('promo.hide', 'إخفاء')) + '" title="' + esc(T('promo.hide', 'إخفاء')) + '">✕</button>' +
-      '</span>';
+  /* الكاش باك والعمولة — في نفس سطر التوب بار جنب لينكات الدخول/الخروج/واتساب
+     (الماركب موجود جوه HTML نفسه — هنا بس بنشيله لو الزائر قفله قبل كده) */
+  function promoEl() {
+    return document.getElementById('tbPromo') || document.getElementById('promoStrip');
   }
-  function renderTopPromo() {
-    try { if (localStorage.getItem('ds_promo_off') === '1') return; } catch (e) {}
-    /* مش في لوحة الأدمن/المسوّق */
-    if ((document.body.getAttribute('data-page') || '') === 'admin') return;
-    if (document.getElementById('tbPromo') || document.getElementById('promoStrip')) return;
-    var bar = document.querySelector('.topbar');
-    var holder;
-    if (bar) {
-      var tmp = document.createElement('div');
-      tmp.innerHTML = promoHtml();
-      holder = tmp.firstChild;
-      bar.insertBefore(holder, bar.firstChild);
-    } else {
-      holder = document.createElement('div');
-      holder.className = 'promo-strip';
-      holder.id = 'promoStrip';
-      holder.innerHTML = '<div class="promo-in">' + promoHtml() + '</div>';
-      document.body.insertBefore(holder, document.body.firstChild);
+  function initPromo() {
+    var off = false;
+    try { off = localStorage.getItem('ds_promo_off2') === '1'; } catch (e) {}
+    if (off) {
+      var el0 = promoEl();
+      if (el0 && el0.parentNode) el0.parentNode.removeChild(el0);
+      return;
     }
+    var el = promoEl();
+    if (!el) return;
     var x = document.getElementById('promoClose');
     if (x) x.onclick = function () {
-      try { localStorage.setItem('ds_promo_off', '1'); } catch (e) {}
-      var el = document.getElementById('tbPromo') || document.getElementById('promoStrip');
-      if (el && el.parentNode) el.parentNode.removeChild(el);
+      try { localStorage.setItem('ds_promo_off2', '1'); } catch (e) {}
+      var cur = promoEl();
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
       var strip = document.getElementById('promoStrip');
       if (strip && strip.parentNode) strip.parentNode.removeChild(strip);
     };
@@ -2439,7 +2424,7 @@
 
   /* ---------------- التشغيل ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
-    renderTopPromo();
+    initPromo();
     renderChrome();
     initPWA();
     if (window.SB && window.SB.allProducts) {
