@@ -8,6 +8,11 @@
   var D = {
     'topbar.line': ['شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة',
                     'Shipping to all governorates · Pay on delivery · Clear prices · Order in a minute'],
+    'promo.cash': ['💰 كاش باك لحد ٤٪ على كل أوردر', '💰 Up to 4% cashback on every order'],
+    'promo.cash2': ['بيترجع لمحفظتك', 'back to your wallet'],
+    'promo.aff': ['🤝 اكسب عمولة من كل طلب', '🤝 Earn commission on every order'],
+    'promo.aff2': ['سجّل كمسوّق مجانًا', 'join as a marketer — free'],
+    'promo.hide': ['إخفاء', 'Hide'],
     'nav.home': ['الرئيسية', 'Home'],
     'nav.cats': ['الأقسام', 'Categories'],
     'nav.marketer': ['لوحة المسوّق', 'Marketer panel'],

@@ -293,6 +293,29 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
+  /* شريط علوي صغير يعرّف بالكاش باك والعمولة (ثابت مش متحرك، وبيتقفل) */
+  function renderPromoStrip() {
+    try { if (localStorage.getItem('ds_promo_off') === '1') return; } catch (e) {}
+    if (document.getElementById('promoStrip')) return;
+    var st = document.createElement('div');
+    st.className = 'promo-strip';
+    st.id = 'promoStrip';
+    st.innerHTML = '<div class="promo-in">' +
+        '<a href="cash.html"><b>' + esc(T('promo.cash', '💰 كاش باك لحد ٤٪ على كل أوردر')) + '</b>' +
+          '<span>' + esc(T('promo.cash2', 'بيترجع لمحفظتك')) + '</span></a>' +
+        '<i class="ps-dot"></i>' +
+        '<a href="affiliate.html"><b>' + esc(T('promo.aff', '🤝 اكسب عمولة من كل طلب')) + '</b>' +
+          '<span>' + esc(T('promo.aff2', 'سجّل كمسوّق مجانًا')) + '</span></a>' +
+        '<button type="button" class="ps-x" id="promoClose" aria-label="' + esc(T('promo.hide', 'إخفاء')) + '">✕</button>' +
+      '</div>';
+    document.body.insertBefore(st, document.body.firstChild);
+    var x = document.getElementById('promoClose');
+    if (x) x.onclick = function () {
+      try { localStorage.setItem('ds_promo_off', '1'); } catch (e) {}
+      st.parentNode.removeChild(st);
+    };
+  }
+
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
@@ -2396,6 +2419,7 @@
 
   /* ---------------- التشغيل ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
+    renderPromoStrip();
     renderChrome();
     initPWA();
     if (window.SB && window.SB.allProducts) {

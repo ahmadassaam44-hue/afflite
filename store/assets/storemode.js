@@ -32,7 +32,7 @@
     /* 1) نشيل كروم الموقع الأساسي */
     document.documentElement.classList.add('sm');
     Array.prototype.forEach.call(
-      document.querySelectorAll('.topbar, header.site, nav.mainnav, footer.site-foot, #siteFoot'),
+      document.querySelectorAll('.topbar, #promoStrip, header.site, nav.mainnav, footer.site-foot, #siteFoot'),
       hide
     );
     document.body.classList.add('store-mode');
