@@ -387,7 +387,11 @@
         headers: headers({ Prefer: 'return=representation', 'Content-Type': 'application/json' }),
         body: JSON.stringify([{ product_uid: uid, user_name: name, rating: Number(rating) || 5, comment: comment }])
       }).then(function (r) {
-        if (!r.ok) return r.text().then(function (t) { throw new Error('مقدرناش نحفظ التقييم: ' + t.slice(0, 120)); });
+        if (!r.ok) return r.text().then(function (t) {
+          var m = t;
+          try { var d = JSON.parse(t); m = d.message || d.hint || d.details || t; } catch (e) {}
+          throw new Error('مقدرناش نحفظ التقييم: ' + humanErr(m));
+        });
         return r.json();
       });
     });
