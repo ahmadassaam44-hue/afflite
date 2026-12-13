@@ -101,6 +101,14 @@ ADMIN_CALLS = [
     ('owner_grant_admin', "public.owner_grant_admin('asd@gmail.com')"),
     ('owner_revoke_admin', "public.owner_revoke_admin('asd@gmail.com')"),
     ('is_owner', "public.is_owner()"),
+    ('admin_cust_queue', "public.admin_cust_queue()"),
+    ('admin_customer_cashback', "public.admin_customer_cashback(null)"),
+    ('admin_faq_list', "public.admin_faq_list()"),
+    ('admin_unread_msgs', "public.admin_unread_msgs()"),
+    ('admin_product_requests', "public.admin_product_requests()"),
+    ('admin_product', "public.admin_product(u)"),
+    ('admin_orders', "public.admin_orders(null)"),
+    ('admin_categories_admin', "public.categories_all()"),
 ]
 
 MARK_CALLS = [
@@ -130,6 +138,11 @@ MARK_CALLS = [
     ('my_product_requests', "public.my_product_requests()"),
     ('my_payouts', "public.my_payouts()"),
     ('my_ship_charges', "public.my_ship_charges()"),
+    ('my_product_requests2', "public.my_product_requests()"),
+    ('bot_faq_all', "public.bot_faq_all()"),
+    ('categories_all', "public.categories_all()"),
+    ('bonus_tiers_list', "public.bonus_tiers_list()"),
+    ('my_calc', "public.my_calc()"),
 ]
 
 CUST_CALLS = [

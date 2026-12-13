@@ -135,6 +135,8 @@
           var msg = (data && (data.message || data.hint || data.error_description || data.details)) || ('HTTP ' + r.status);
           if (r.status === 401 || /jwt|expired|invalid claim|token/i.test(String(msg))) {
             msg = 'الجلسة انتهت — سجّل دخول تاني';
+          } else {
+            msg = humanErr(msg);
           }
           var err = new Error(msg); err.status = r.status; err.data = data; throw err;
         }
@@ -1058,6 +1060,32 @@
   }
 
   /* ---------------- RPC موحّد ---------------- */
+  /* تحويل أخطاء السيرفر (إنجليزي/تقني) لرسالة عربية مفهومة تظهر للمستخدم */
+  function humanErr(m) {
+    m = String(m == null ? '' : m).trim();
+    var low = m.toLowerCase();
+    if (!m) return 'حصل خطأ غير متوقع — جرّب تاني';
+    if (/only the main account/.test(low)) return 'الحساب الأساسي بس هو اللي يقدر يعمل ده';
+    if (/not admin/.test(low)) return 'العملية دي للأدمن بس — سجّل دخول بحساب الأدمن';
+    if (/login required|jwt expired|invalid claim|session/.test(low)) return 'سجّل دخولك الأول';
+    if (/not allowed/.test(low)) return 'مش مسموح لك بالعملية دي';
+    if (/column .* does not exist|function .* does not exist|relation .* does not exist|is not unique|schema cache/.test(low)) {
+      return 'السيرفر محتاج تحديث — ابعت الرسالة دي للدعم: ' + m.slice(0, 120);
+    }
+    if (/not found|does not exist/.test(low)) return 'العنصر مش موجود — حدّث الصفحة وجرّب تاني';
+    if (/duplicate key|already exists|already registered/.test(low)) return 'الاسم أو الإيميل ده مستخدم بالفعل';
+    if (/permission denied|row-level security|rls|insufficient/.test(low)) return 'مش مسموح لك بالعملية دي';
+    if (/invalid input syntax|invalid text representation/.test(low)) return 'في بيانات غلط في الخانات — راجعها وجرّب تاني';
+    if (/violates|constraint/.test(low)) return 'البيانات مش مكتملة أو فيها قيمة غير مسموحة';
+    if (/content-type|failed to fetch|networkerror|load failed|network request failed/.test(low)) {
+      return 'مشكلة في الاتصال بالسيرفر — اتأكد من النت وجرّب تاني';
+    }
+    if (/timeout|timed out|abort/.test(low)) return 'السيرفر اتأخر في الرد — جرّب تاني';
+    if (/^http 5\d\d/.test(low)) return 'مشكلة مؤقتة في السيرفر — جرّب تاني بعد شوية';
+    if (/^[\x00-\x7F]*$/.test(m)) return 'مقدرناش نكمل العملية — جرّب تاني (' + m.slice(0, 60) + ')';
+    return m;
+  }
+
   function rpc(name, body) {
     return ping().then(function (mode) {
       if (mode === 'demo') return null;
@@ -1073,9 +1101,7 @@
           try { v = t ? JSON.parse(t) : null; } catch (e) { v = t; }
           if (!r.ok) {
             var msg = (v && (v.message || v.hint || v.details)) || ('خطأ ' + r.status);
-            if (/not admin/i.test(msg)) msg = 'العملية دي للأدمن بس';
-            if (/login required/i.test(msg)) msg = 'سجّل دخولك الأول';
-            throw new Error(msg);
+            throw new Error(humanErr(msg));
           }
           return v;
         });
@@ -1315,6 +1341,7 @@
     setBundle: setBundle,
     productsByUids: productsByUids,
     rpc: rpc,
+    humanErr: humanErr,
     requestProduct: requestProduct,
     myProductRequests: myProductRequests,
     adminProductRequests: adminProductRequests,
