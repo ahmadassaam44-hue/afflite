@@ -123,3 +123,5 @@ end $fn$;
 grant execute on function public.my_store() to authenticated;
 
 select 'ok: product place' as done;
+
+-- applied marker: store place (جولة 38)
