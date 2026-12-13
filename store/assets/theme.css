@@ -46,7 +46,6 @@ body{background:var(--bg); color:var(--ink)}
   flex-wrap:wrap; width:100%; max-width:none; margin:0; box-sizing:border-box;
   padding:.5rem clamp(1rem,3vw,2.5rem);
 }
-.topbar .tb-line{flex:1 1 320px; text-align:start; min-width:0}
 .topbar .tb-links{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap}
 .topbar .tb-links a{color:#fff; text-decoration:none; font-weight:800; font-size:.8rem;
   border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:.2rem .7rem; white-space:nowrap}
@@ -54,7 +53,6 @@ body{background:var(--bg); color:var(--ink)}
 .topbar .tb-links a.tb-join{background:#fff; color:#5b4bff; border-color:#fff}
 @media (max-width:640px){
   .topbar{justify-content:center; text-align:center; padding:.5rem .75rem}
-  .topbar .tb-line{flex:1 1 100%; text-align:center; font-size:.78rem}
   .topbar .tb-links{justify-content:center}
 }
 
@@ -281,7 +279,6 @@ header.site{
   display:flex; align-items:center; justify-content:space-between; gap:.8rem;
   flex-wrap:wrap; padding:.5rem 1rem; max-width:1240px; margin:0 auto;
 }
-.topbar .tb-line{font-size:.84rem; font-weight:700}
 .topbar .tb-links{display:flex; align-items:center; gap:.35rem; flex-wrap:wrap}
 .topbar .tb-links a{
   color:#fff; text-decoration:none; font-size:.82rem; font-weight:800;

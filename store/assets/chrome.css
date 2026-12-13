@@ -16,11 +16,10 @@
 .topbar{
   background:linear-gradient(90deg,#0f766e 0%,#0e7490 55%,#155e75 100%);
   color:#e6fffb; font-size:.78rem; font-weight:700; text-align:center;
-  padding:.42rem 1rem; display:flex; align-items:center; justify-content:center;
+  padding:.42rem 1rem; display:flex; align-items:center; justify-content:center; min-height:0;
   gap:.6rem; flex-wrap:wrap; letter-spacing:.1px;
 }
 .topbar b{color:#fff; font-weight:900}
-.topbar .tb-line{opacity:.95}
 .topbar .tb-links{display:inline-flex; align-items:center; gap:.4rem}
 .topbar .tb-links a{
   color:#e6fffb !important; background:rgba(255,255,255,.16); padding:.18rem .62rem;
@@ -186,7 +185,6 @@ footer.site-foot .foot-top, .shop-foot .foot-top{
 }
 @media (max-width:560px){
   .topbar{font-size:.72rem; padding:.38rem .6rem}
-  .topbar .tb-line{display:none}
   .header-in{gap:.45rem; padding:.5rem .7rem}
   .logo-sub{display:none}
   .logo-name{font-size:1rem}
@@ -287,20 +285,6 @@ footer .btn-ghost2, footer .btn-ghost, .site-foot .btn-ghost2,
   --eo-red:#ef4444; --eo-red-soft:#fee2e2; --eo-red-ink:#b91c1c;
   --eo-green:#0f766e;
 }
-
-/* ---------- شريط متحرك فوق الهيدر ---------- */
-.eo-ticker{
-  background:linear-gradient(90deg,#0f766e,#0e7490 60%,#155e75);
-  color:#eafffb; overflow:hidden; position:relative; padding:.4rem 0;
-  font-size:.78rem; font-weight:800; letter-spacing:.2px;
-}
-.eo-ticker .eo-track{
-  display:inline-flex; gap:2.2rem; white-space:nowrap; will-change:transform;
-  animation:eoSlide 30s linear infinite;
-}
-.eo-ticker .eo-track span::before{content:'▪️ '; opacity:.85}
-.eo-ticker:hover .eo-track{animation-play-state:paused}
-@keyframes eoSlide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
 
 /* ---------- عنوان قسم ---------- */
 .eo-sec-h{display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin:1.6rem 0 .8rem}

@@ -345,7 +345,6 @@ a.card-img{text-decoration:none; color:inherit}
   background:linear-gradient(90deg,#0f1c26,#162935);
   color:#dbe4ea; font-weight:700;
 }
-.topbar .tb-line b{color:#ffe08a}
 header.site{
   background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);

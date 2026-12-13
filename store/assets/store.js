@@ -230,8 +230,8 @@
     if (window.SB.siteInfo && !document.getElementById('tbSupport')) {
       window.SB.siteInfo().then(function (si) {
         var wa = String((si && si.support_wa) || '').replace(/\D/g, '');
-        var line = document.querySelector('.topbar .tb-line');
-        if (!line || !wa) return;
+        var line = document.querySelector('.topbar .tb-links');
+        if (!line || !wa || document.getElementById('tbSupport')) return;
         var a = document.createElement('a');
         a.id = 'tbSupport';
         a.className = 'tb-support';
@@ -303,31 +303,6 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
-  /* شريط متحرك فوق الهيدر (زي المتاجر الكبيرة) */
-  function renderTicker() {
-    if (document.querySelector('.eo-ticker')) return;
-    var hdr = document.querySelector('header.site');
-    if (!hdr || !hdr.parentNode) return;
-    var msg = T('ticker.line', 'شحن لكل المحافظات · الدفع عند الاستلام · استبدال خلال 14 يوم · طلب في دقيقة');
-    var one = '<span>' + esc(msg) + '</span>';
-    var bar = document.createElement('div');
-    bar.className = 'eo-ticker';
-    bar.setAttribute('aria-hidden', 'true');
-    bar.innerHTML = '<div class="eo-track">' + one + one + one + one + one + one + '</div>';
-    hdr.parentNode.insertBefore(bar, hdr);
-    if (window.SB && window.SB.siteInfo) {
-      window.SB.siteInfo().then(function (si) {
-        si = si || {};
-        var txt = String(si.foot_note || '').trim();
-        if (!txt) return;
-        var parts = txt.split(/[—·|,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
-        if (!parts.length) return;
-        var line = parts.join(' · ');
-        bar.querySelectorAll('span').forEach(function (sp) { sp.textContent = line; });
-      }).catch(function () {});
-    }
-  }
-
   /* آراء العملاء في الصفحة الرئيسية (بتقييمات حقيقية من السيرفر) */
   function renderHomeRevs() {
     var box = $('#homeRevs');
@@ -354,7 +329,6 @@
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
-    renderTicker();
     renderBottomNav();
 
     var here = (location.pathname.split('/').pop() || 'index.html');
@@ -403,12 +377,6 @@
           if (si.foot_note) {
             var fn = document.getElementById('footNote');
             if (fn) fn.textContent = si.foot_note;
-            var tl = document.querySelector('.topbar .tb-line');
-            if (tl) {
-              var sup = document.getElementById('tbSupport');
-              tl.textContent = si.foot_note;
-              if (sup) { tl.appendChild(document.createTextNode(' ')); tl.appendChild(sup); }
-            }
           }
           if (!document.getElementById('waFab') && document.body.getAttribute('data-page') !== 'support') {
             var fab = document.createElement('a');
