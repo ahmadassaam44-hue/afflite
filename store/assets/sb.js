@@ -117,10 +117,15 @@
   function rest(path, opts) {
     opts = opts || {};
     return apiFetch(CONFIG.url + '/rest/v1/' + path, function () {
+      /* مهم: لازم Content-Type: application/json — من غيره fetch بيبعت text/plain
+         وSupabase بيرفض الطلب بـ «Content-Type not acceptable: text/plain» */
+      var extra = { Accept: 'application/json' };
+      if (opts.body !== undefined && opts.body !== null) extra['Content-Type'] = 'application/json';
+      if (opts.headers) { for (var k in opts.headers) if (opts.headers[k] != null) extra[k] = opts.headers[k]; }
       return {
         method: opts.method || 'GET',
-        headers: headers(opts.headers),
-        body: opts.body ? JSON.stringify(opts.body) : undefined
+        headers: headers(extra),
+        body: (opts.body !== undefined && opts.body !== null) ? JSON.stringify(opts.body) : undefined
       };
     }).then(function (r) {
       return r.text().then(function (t) {
