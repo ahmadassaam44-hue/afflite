@@ -335,6 +335,15 @@ a.card-img{text-decoration:none; color:inherit}
   cursor:pointer; font-size:1rem; line-height:1; display:grid; place-items:center; transition:.15s;
 }
 .card-actions .btn-wish:hover{border-color:var(--brand); transform:translateY(-1px)}
+/* القلب على صورة الكارت (زي متاجر التطبيقات) */
+.card-media{position:relative; display:block}
+.btn-wish-heart{
+  position:absolute; inset-inline-end:.55rem; bottom:.55rem; width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line); background:rgba(255,255,255,.96); box-shadow:0 6px 16px rgba(15,20,45,.16);
+  display:grid; place-items:center; font-size:1.05rem; line-height:1; cursor:pointer; z-index:3; transition:transform .15s ease;
+}
+.btn-wish-heart:hover{transform:scale(1.08); border-color:var(--brand)}
+.btn-wish-heart.on{background:#ffe4ec; border-color:#ffc9d9}
 
 /* لينك الدعم في الشريط العلوي */
 .topbar .tb-support{margin-inline-start:.7rem; color:#fff; font-weight:800; text-decoration:none; border-bottom:1px dotted rgba(255,255,255,.5)}

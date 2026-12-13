@@ -202,6 +202,7 @@
       e.preventDefault();
       var on = wishToggleKey(w.getAttribute('data-wish'));
       w.textContent = on ? '❤️' : '🤍';
+      w.classList.toggle('on', !!on);
       return;
     }
   });
@@ -824,10 +825,14 @@
     var stock = Number(p.stock) || 0;
     var offPct = offOf(p);
     return '<article class="card">' +
-      '<a class="card-img" href="' + href + '" aria-label="' + esc(p.name) + '">' + img +
-        (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>'
-          : (offPct ? '<span class="badge-off">-' + offPct + '%</span>' : '')) +
-        '<span class="card-quick">عرض سريع</span></a>' +
+      '<div class="card-media">' +
+        '<a class="card-img" href="' + href + '" aria-label="' + esc(p.name) + '">' + img +
+          (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>'
+            : (offPct ? '<span class="badge-off">-' + offPct + '%</span>' : '')) +
+          '<span class="card-quick">عرض سريع</span></a>' +
+        '<button type="button" class="btn-wish-heart' + (wishHas(p.key) ? ' on' : '') + '" data-wish="' + esc(p.key) + '" aria-label="أضف للمفضلة" title="المفضلة">' +
+          (wishHas(p.key) ? '❤️' : '🤍') + '</button>' +
+      '</div>' +
       '<div class="card-body">' +
         '<span class="card-cat2">' + esc(catOf(p).label) + '</span>' +
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
@@ -839,8 +844,6 @@
           (cbOfProduct(p) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(cbOfProduct(p)) + '</span>' : '') + '</div>' +
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + href + (stock > 0 ? '&order=1' : '') + '">اطلب الآن</a>' +
-          '<button type="button" class="btn-wish" data-wish="' + esc(p.key) + '" aria-label="أضف للمفضلة" title="المفضلة">' +
-            (wishHas(p.key) ? '❤️' : '🤍') + '</button>' +
           '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
         '</div>' +
       '</div></article>';
