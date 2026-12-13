@@ -108,7 +108,7 @@ select fn, ok, msg from public._rpc_diag order by ok, fn;
             ('my_landing_pixels',"public.my_landing_pixels(lid,'{}'::jsonb)"),
             ('my_landing_delete',"public.my_landing_delete(lid)"),
             ('my_store_save',"public.my_store_save(p_name=>'متجر تجربة', p_tagline=>'وصف', p_support_phone=>'010', p_support_wa=>'010', p_theme=>'dark')"),
-            ('my_store_extras',"public.my_store_extras('{}\"::jsonb, '{}'::jsonb)"),
+            ('my_store_extras',"public.my_store_extras('{}'::jsonb,'{}'::jsonb)"),
             ('my_store_media',"public.my_store_media('[]'::jsonb, '{}'::jsonb)"),
             ('my_save_profile',"public.my_save_profile('اسم','010','010','القاهرة','مدينة نصر')"),
             ('my_save_payment',"public.my_save_payment('w','i','b','bn','h')"),
