@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T23:50:32Z",
+ "at": "2026-12-13T11:19:36Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -52,6 +52,12 @@
   {
    "proname": "my_landing_save",
    "args": "p_id bigint, p_product_id bigint, p_title text, p_headline text, p_sub text, p_price numeric, p_old_price numeric, p_image_url text, p_bullets jsonb, p_offer_text text, p_discount_pct numeric, p_active boolean, p_wa_phone text, p_gallery jsonb, p_video_url text, p_features jsonb, p_qty_offers jsonb"
+  }
+ ],
+ "ord_fn": [
+  {
+   "proname": "admin_orders_full",
+   "has_items": true
   }
  ]
 }
