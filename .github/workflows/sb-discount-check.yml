@@ -69,6 +69,8 @@ jobs:
             "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) > 0) as only_num, "
             "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) = 0) as none, "
             "count(*) as total from public.products;",'cb_break')
+          q("select p.proname, pg_get_function_arguments(p.oid) fargs from pg_proc p "
+            "where p.pronamespace='public'::regnamespace order by 1;",'fn_args')
           q("select p.proname, pg_get_function_identity_arguments(p.oid) args, "
             "has_function_privilege('authenticated', p.oid, 'EXECUTE') auth_ok, "
             "has_function_privilege('anon', p.oid, 'EXECUTE') anon_ok "
