@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:51:13Z",
+ "at": "2026-12-13T20:57:55Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -306,6 +306,371 @@
   },
   {
    "id": 12
+  }
+ ],
+ "cols2": [
+  {
+   "c": "bot_faq.a text"
+  },
+  {
+   "c": "bot_faq.active boolean"
+  },
+  {
+   "c": "bot_faq.created_at timestamp with time zone"
+  },
+  {
+   "c": "bot_faq.id uuid"
+  },
+  {
+   "c": "bot_faq.keywords text"
+  },
+  {
+   "c": "bot_faq.q text"
+  },
+  {
+   "c": "bot_faq.sort_num integer"
+  },
+  {
+   "c": "bot_faq.updated_at timestamp with time zone"
+  },
+  {
+   "c": "homepage_slides.active boolean"
+  },
+  {
+   "c": "homepage_slides.id bigint"
+  },
+  {
+   "c": "homepage_slides.image text"
+  },
+  {
+   "c": "homepage_slides.link text"
+  },
+  {
+   "c": "homepage_slides.sort integer"
+  },
+  {
+   "c": "homepage_slides.title text"
+  },
+  {
+   "c": "landing_pages.active boolean"
+  },
+  {
+   "c": "landing_pages.bullets jsonb"
+  },
+  {
+   "c": "landing_pages.code text"
+  },
+  {
+   "c": "landing_pages.created_at timestamp with time zone"
+  },
+  {
+   "c": "landing_pages.discount_pct numeric"
+  },
+  {
+   "c": "landing_pages.features jsonb"
+  },
+  {
+   "c": "landing_pages.gallery jsonb"
+  },
+  {
+   "c": "landing_pages.headline text"
+  },
+  {
+   "c": "landing_pages.id bigint"
+  },
+  {
+   "c": "landing_pages.image_url text"
+  },
+  {
+   "c": "landing_pages.offer_text text"
+  },
+  {
+   "c": "landing_pages.old_price numeric"
+  },
+  {
+   "c": "landing_pages.pixels jsonb"
+  },
+  {
+   "c": "landing_pages.price numeric"
+  },
+  {
+   "c": "landing_pages.product_id bigint"
+  },
+  {
+   "c": "landing_pages.qty_offers jsonb"
+  },
+  {
+   "c": "landing_pages.ref_code text"
+  },
+  {
+   "c": "landing_pages.sub text"
+  },
+  {
+   "c": "landing_pages.title text"
+  },
+  {
+   "c": "landing_pages.updated_at timestamp with time zone"
+  },
+  {
+   "c": "landing_pages.video_url text"
+  },
+  {
+   "c": "landing_pages.views integer"
+  },
+  {
+   "c": "landing_pages.wa_phone text"
+  },
+  {
+   "c": "marketer_stores.active boolean"
+  },
+  {
+   "c": "marketer_stores.banner jsonb"
+  },
+  {
+   "c": "marketer_stores.created_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_stores.footer jsonb"
+  },
+  {
+   "c": "marketer_stores.images jsonb"
+  },
+  {
+   "c": "marketer_stores.name text"
+  },
+  {
+   "c": "marketer_stores.pixels jsonb"
+  },
+  {
+   "c": "marketer_stores.ref_code text"
+  },
+  {
+   "c": "marketer_stores.support_phone text"
+  },
+  {
+   "c": "marketer_stores.support_wa text"
+  },
+  {
+   "c": "marketer_stores.tagline text"
+  },
+  {
+   "c": "marketer_stores.theme text"
+  },
+  {
+   "c": "marketer_stores.updated_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_stores.views bigint"
+  },
+  {
+   "c": "payouts.account_name text"
+  },
+  {
+   "c": "payouts.account_number text"
+  },
+  {
+   "c": "payouts.admin_note text"
+  },
+  {
+   "c": "payouts.amount numeric"
+  },
+  {
+   "c": "payouts.created_at timestamp with time zone"
+  },
+  {
+   "c": "payouts.id bigint"
+  },
+  {
+   "c": "payouts.marketer_email text"
+  },
+  {
+   "c": "payouts.marketer_name text"
+  },
+  {
+   "c": "payouts.marketer_ref text"
+  },
+  {
+   "c": "payouts.method text"
+  },
+  {
+   "c": "payouts.processed_at timestamp with time zone"
+  },
+  {
+   "c": "payouts.status text"
+  },
+  {
+   "c": "payouts.updated_at timestamp with time zone"
+  },
+  {
+   "c": "product_requests.admin_reply text"
+  },
+  {
+   "c": "product_requests.created_at timestamp with time zone"
+  },
+  {
+   "c": "product_requests.id uuid"
+  },
+  {
+   "c": "product_requests.image_url text"
+  },
+  {
+   "c": "product_requests.link text"
+  },
+  {
+   "c": "product_requests.marketer_email text"
+  },
+  {
+   "c": "product_requests.marketer_name text"
+  },
+  {
+   "c": "product_requests.name text"
+  },
+  {
+   "c": "product_requests.note text"
+  },
+  {
+   "c": "product_requests.ref_code text"
+  },
+  {
+   "c": "product_requests.status text"
+  },
+  {
+   "c": "product_requests.updated_at timestamp with time zone"
+  },
+  {
+   "c": "products.brand text"
+  },
+  {
+   "c": "products.bundle_uids jsonb"
+  },
+  {
+   "c": "products.cashback_extra_num numeric"
+  },
+  {
+   "c": "products.cashback_num numeric"
+  },
+  {
+   "c": "products.category text"
+  },
+  {
+   "c": "products.colors jsonb"
+  },
+  {
+   "c": "products.commission_num numeric"
+  },
+  {
+   "c": "products.country text"
+  },
+  {
+   "c": "products.description text"
+  },
+  {
+   "c": "products.details text"
+  },
+  {
+   "c": "products.drive_url text"
+  },
+  {
+   "c": "products.ext_id text"
+  },
+  {
+   "c": "products.extra jsonb"
+  },
+  {
+   "c": "products.files jsonb"
+  },
+  {
+   "c": "products.has_images boolean"
+  },
+  {
+   "c": "products.images jsonb"
+  },
+  {
+   "c": "products.is_active boolean"
+  },
+  {
+   "c": "products.material text"
+  },
+  {
+   "c": "products.name text"
+  },
+  {
+   "c": "products.notes text"
+  },
+  {
+   "c": "products.old_price numeric"
+  },
+  {
+   "c": "products.platform text"
+  },
+  {
+   "c": "products.price_num numeric"
+  },
+  {
+   "c": "products.price_text text"
+  },
+  {
+   "c": "products.qty_offers jsonb"
+  },
+  {
+   "c": "products.rank_num integer"
+  },
+  {
+   "c": "products.seller text"
+  },
+  {
+   "c": "products.short_code text"
+  },
+  {
+   "c": "products.sizes jsonb"
+  },
+  {
+   "c": "products.sku text"
+  },
+  {
+   "c": "products.source_url text"
+  },
+  {
+   "c": "products.specs jsonb"
+  },
+  {
+   "c": "products.stock_num numeric"
+  },
+  {
+   "c": "products.tags ARRAY"
+  },
+  {
+   "c": "products.uid text"
+  },
+  {
+   "c": "products.updated_at timestamp with time zone"
+  },
+  {
+   "c": "products.video_url text"
+  },
+  {
+   "c": "products.videos jsonb"
+  },
+  {
+   "c": "products.warranty text"
+  },
+  {
+   "c": "shipping_rates.days text"
+  },
+  {
+   "c": "shipping_rates.gov text"
+  },
+  {
+   "c": "shipping_rates.price numeric"
+  },
+  {
+   "c": "site_news.created_at timestamp with time zone"
+  },
+  {
+   "c": "site_news.id bigint"
+  },
+  {
+   "c": "site_news.text text"
   }
  ],
  "idtypes": [
