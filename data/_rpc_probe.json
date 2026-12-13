@@ -1,13 +1,335 @@
 {
- "at": "2026-12-13T20:55:47Z",
- "probe_admin": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nHINT:  Perhaps you meant to reference the column \\\"products.uid\\\".\\nQUERY:  pid := (select id from public.products order by id limit 1)\\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at assignment\\n\"}"
- },
- "probe_marketer": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nHINT:  Perhaps you meant to reference the column \\\"products.uid\\\".\\nQUERY:  pid := (select id from public.products order by id limit 1)\\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at assignment\\n\"}"
- },
- "probe_customer": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nHINT:  Perhaps you meant to reference the column \\\"products.uid\\\".\\nQUERY:  pid := (select id from public.products order by id limit 1)\\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at assignment\\n\"}"
- },
+ "at": "2026-12-13T21:01:41Z",
+ "probe_admin": [
+  {
+   "fn": "admin_add_category",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_add_product",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_cust_set",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_landings",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_mark_cb_paid",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_marketer_delete",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_order_delete",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_orders_full",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_overview",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_payouts",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_product_delete",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_product_save",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_products",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_products_import",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_rename_category",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_reply_request",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_save_faq",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_save_shipping",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_save_site",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_set_discount",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_set_order_status",
+   "ok": false,
+   "msg": "function public.admin_set_order_status(bigint, unknown, unknown) does not exist"
+  },
+  {
+   "fn": "admin_set_payout",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_set_qty_offers",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_stores",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_toggle_faq",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_update_product",
+   "ok": false,
+   "msg": "function public.admin_update_product(text, p_price => integer) is not unique"
+  },
+  {
+   "fn": "admin_user_delete",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_user_save",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "admin_users_list",
+   "ok": false,
+   "msg": "not admin"
+  },
+  {
+   "fn": "owner_grant_admin",
+   "ok": false,
+   "msg": "only the main account can grant admin"
+  },
+  {
+   "fn": "owner_revoke_admin",
+   "ok": false,
+   "msg": "only the main account can revoke admin"
+  },
+  {
+   "fn": "is_owner",
+   "ok": true,
+   "msg": "PROBE_OK"
+  }
+ ],
+ "probe_marketer": [
+  {
+   "fn": "marketer_confirm_order",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_customer_save",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_ensure_marketer",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_landing_delete",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_landing_pixels",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_landing_save",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_payouts",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_product_place",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_product_save_edit",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_product_save_new",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_save_payment",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_save_profile",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_store",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_store_extras",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_store_media",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_store_save",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_wallet",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "order_message_send",
+   "ok": false,
+   "msg": "not allowed"
+  },
+  {
+   "fn": "request_payout",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "request_product",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "my_bonus",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_customers",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_product_requests",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_ship_charges",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_store_stats",
+   "ok": true,
+   "msg": "PROBE_OK"
+  }
+ ],
+ "probe_customer": [
+  {
+   "fn": "cust_me",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "cust_me_check",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "cust_profile_save",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "cust_request",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "cust_use_balance",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "cust_withdraw",
+   "ok": false,
+   "msg": "login required"
+  },
+  {
+   "fn": "cust_cb_claim",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "cust_cb_lookup",
+   "ok": true,
+   "msg": "PROBE_OK"
+  }
+ ],
  "cleanup": []
 }
