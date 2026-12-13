@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-13T20:55:47Z",
+ "probe_admin": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nHINT:  Perhaps you meant to reference the column \\\"products.uid\\\".\\nQUERY:  pid := (select id from public.products order by id limit 1)\\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at assignment\\n\"}"
+ },
+ "probe_marketer": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nHINT:  Perhaps you meant to reference the column \\\"products.uid\\\".\\nQUERY:  pid := (select id from public.products order by id limit 1)\\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at assignment\\n\"}"
+ },
+ "probe_customer": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nHINT:  Perhaps you meant to reference the column \\\"products.uid\\\".\\nQUERY:  pid := (select id from public.products order by id limit 1)\\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at assignment\\n\"}"
+ },
+ "cleanup": []
+}
