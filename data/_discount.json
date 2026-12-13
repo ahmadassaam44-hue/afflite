@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:57:55Z",
+ "at": "2026-12-13T20:59:54Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -671,6 +671,356 @@
   },
   {
    "c": "site_news.text text"
+  }
+ ],
+ "cols3": [
+  {
+   "c": "bonus_grants.amount numeric"
+  },
+  {
+   "c": "bonus_grants.commission_id bigint"
+  },
+  {
+   "c": "bonus_grants.created_at timestamp with time zone"
+  },
+  {
+   "c": "bonus_grants.id bigint"
+  },
+  {
+   "c": "bonus_grants.marketer_ref text"
+  },
+  {
+   "c": "bonus_grants.period text"
+  },
+  {
+   "c": "bonus_grants.period_key text"
+  },
+  {
+   "c": "bonus_grants.tier_orders integer"
+  },
+  {
+   "c": "bonus_grants.updated_at timestamp with time zone"
+  },
+  {
+   "c": "cust_requests.created_at timestamp with time zone"
+  },
+  {
+   "c": "cust_requests.email text"
+  },
+  {
+   "c": "cust_requests.id bigint"
+  },
+  {
+   "c": "cust_requests.link text"
+  },
+  {
+   "c": "cust_requests.note text"
+  },
+  {
+   "c": "cust_requests.phone text"
+  },
+  {
+   "c": "cust_requests.status text"
+  },
+  {
+   "c": "cust_requests.title text"
+  },
+  {
+   "c": "cust_withdrawals.account text"
+  },
+  {
+   "c": "cust_withdrawals.amount numeric"
+  },
+  {
+   "c": "cust_withdrawals.created_at timestamp with time zone"
+  },
+  {
+   "c": "cust_withdrawals.email text"
+  },
+  {
+   "c": "cust_withdrawals.id bigint"
+  },
+  {
+   "c": "cust_withdrawals.method text"
+  },
+  {
+   "c": "cust_withdrawals.note text"
+  },
+  {
+   "c": "cust_withdrawals.paid_at timestamp with time zone"
+  },
+  {
+   "c": "cust_withdrawals.phone text"
+  },
+  {
+   "c": "cust_withdrawals.status text"
+  },
+  {
+   "c": "customer_cashback.amount numeric"
+  },
+  {
+   "c": "customer_cashback.claim_at timestamp with time zone"
+  },
+  {
+   "c": "customer_cashback.claim_method text"
+  },
+  {
+   "c": "customer_cashback.created_at timestamp with time zone"
+  },
+  {
+   "c": "customer_cashback.due_at timestamp with time zone"
+  },
+  {
+   "c": "customer_cashback.id bigint"
+  },
+  {
+   "c": "customer_cashback.mode text"
+  },
+  {
+   "c": "customer_cashback.order_id bigint"
+  },
+  {
+   "c": "customer_cashback.paid_at timestamp with time zone"
+  },
+  {
+   "c": "customer_cashback.paid_note text"
+  },
+  {
+   "c": "customer_cashback.pay_info text"
+  },
+  {
+   "c": "customer_cashback.phone text"
+  },
+  {
+   "c": "customer_cashback.released_at timestamp with time zone"
+  },
+  {
+   "c": "customer_cashback.status text"
+  },
+  {
+   "c": "customer_cashback.updated_at timestamp with time zone"
+  },
+  {
+   "c": "customers.created_at timestamp with time zone"
+  },
+  {
+   "c": "customers.id bigint"
+  },
+  {
+   "c": "customers.name text"
+  },
+  {
+   "c": "customers.note text"
+  },
+  {
+   "c": "customers.phone text"
+  },
+  {
+   "c": "customers.ref_code text"
+  },
+  {
+   "c": "customers.updated_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_products.active boolean"
+  },
+  {
+   "c": "marketer_products.bullets jsonb"
+  },
+  {
+   "c": "marketer_products.color text"
+  },
+  {
+   "c": "marketer_products.colors jsonb"
+  },
+  {
+   "c": "marketer_products.created_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_products.description text"
+  },
+  {
+   "c": "marketer_products.id bigint"
+  },
+  {
+   "c": "marketer_products.image_url text"
+  },
+  {
+   "c": "marketer_products.images jsonb"
+  },
+  {
+   "c": "marketer_products.material text"
+  },
+  {
+   "c": "marketer_products.name text"
+  },
+  {
+   "c": "marketer_products.old_price numeric"
+  },
+  {
+   "c": "marketer_products.place text"
+  },
+  {
+   "c": "marketer_products.price numeric"
+  },
+  {
+   "c": "marketer_products.qty_offers jsonb"
+  },
+  {
+   "c": "marketer_products.ref_code text"
+  },
+  {
+   "c": "marketer_products.sizes jsonb"
+  },
+  {
+   "c": "marketer_products.sort integer"
+  },
+  {
+   "c": "marketer_products.source_uid text"
+  },
+  {
+   "c": "marketer_products.stock numeric"
+  },
+  {
+   "c": "marketer_products.updated_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_products.views bigint"
+  },
+  {
+   "c": "marketer_products.warranty text"
+  },
+  {
+   "c": "order_messages.body text"
+  },
+  {
+   "c": "order_messages.created_at timestamp with time zone"
+  },
+  {
+   "c": "order_messages.id bigint"
+  },
+  {
+   "c": "order_messages.order_id bigint"
+  },
+  {
+   "c": "order_messages.read_by_admin boolean"
+  },
+  {
+   "c": "order_messages.read_by_marketer boolean"
+  },
+  {
+   "c": "order_messages.sender text"
+  },
+  {
+   "c": "order_messages.sender_email text"
+  },
+  {
+   "c": "orders.address text"
+  },
+  {
+   "c": "orders.cashback_amount numeric"
+  },
+  {
+   "c": "orders.cashback_mode text"
+  },
+  {
+   "c": "orders.cb_pay_info text"
+  },
+  {
+   "c": "orders.city text"
+  },
+  {
+   "c": "orders.comm_unit numeric"
+  },
+  {
+   "c": "orders.commission numeric"
+  },
+  {
+   "c": "orders.created_at timestamp with time zone"
+  },
+  {
+   "c": "orders.customer_name text"
+  },
+  {
+   "c": "orders.customer_phone text"
+  },
+  {
+   "c": "orders.id bigint"
+  },
+  {
+   "c": "orders.image_url text"
+  },
+  {
+   "c": "orders.items jsonb"
+  },
+  {
+   "c": "orders.market_price numeric"
+  },
+  {
+   "c": "orders.marketer_ref text"
+  },
+  {
+   "c": "orders.markup numeric"
+  },
+  {
+   "c": "orders.mk_confirmed boolean"
+  },
+  {
+   "c": "orders.mk_confirmed_at timestamp with time zone"
+  },
+  {
+   "c": "orders.mk_ship_liability numeric"
+  },
+  {
+   "c": "orders.note text"
+  },
+  {
+   "c": "orders.order_group text"
+  },
+  {
+   "c": "orders.platform text"
+  },
+  {
+   "c": "orders.pname text"
+  },
+  {
+   "c": "orders.product_id text"
+  },
+  {
+   "c": "orders.qty integer"
+  },
+  {
+   "c": "orders.ship_eta_days integer"
+  },
+  {
+   "c": "orders.ship_fee numeric"
+  },
+  {
+   "c": "orders.status text"
+  },
+  {
+   "c": "orders.status_changed_at timestamp with time zone"
+  },
+  {
+   "c": "orders.status_changed_by text"
+  },
+  {
+   "c": "orders.status_reason text"
+  },
+  {
+   "c": "orders.total numeric"
+  },
+  {
+   "c": "orders.unit_price numeric"
+  },
+  {
+   "c": "orders.updated_at timestamp with time zone"
+  },
+  {
+   "c": "orders.user_email text"
+  },
+  {
+   "c": "orders.visitor_id text"
   }
  ],
  "idtypes": [
