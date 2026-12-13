@@ -81,6 +81,11 @@ jobs:
           q("select id from public.bot_faq order by id limit 2;",'faq')
           q("select id from public.marketer_stores order by id limit 2;",'stores')
           q("select id from public.customers order by id limit 2;",'custs')
+          q("select table_name, column_name, data_type from information_schema.columns "
+            "where table_schema='public' and column_name in ('id','uid','key','email','ref_code') "
+            "and table_name in ('orders','products','product_requests','cust_requests','cust_withdrawals',"
+            "'bot_faq','site_news','homepage_slides','shipping_rates','marketer_stores','landing_pages',"
+            "'customers','order_messages','payouts','payments','tickets','orders_full') order by 1,2;",'idtypes')
           q("select p.proname, pg_get_function_arguments(p.oid) fargs from pg_proc p "
             "where p.pronamespace='public'::regnamespace order by 1;",'fn_args')
           q("select p.proname, pg_get_function_identity_arguments(p.oid) args, "
