@@ -60,6 +60,8 @@ jobs:
           q("select column_name from information_schema.columns where table_schema='public' "
             "and table_name='orders' and column_name in ('mk_confirmed','mk_confirmed_at','mk_ship_liability','ship_eta_days') "
             "order by column_name;",'mk_cols')
+          q("select count(*) filter (where coalesce(cashback_extra_num,0) > 0) as with_cashback, "
+            "count(*) as total, sum(coalesce(cashback_extra_num,0)) as sum_cb from public.products;",'cb_counts')
           q("select proname, position('items_count' in pg_get_functiondef(oid)) > 0 as has_items "
             "from pg_proc where pronamespace='public'::regnamespace and proname='admin_orders_full';",'ord_fn')
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
