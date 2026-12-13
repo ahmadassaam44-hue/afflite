@@ -1,0 +1,58 @@
+name: فحص النسخة الحيّة
+
+# بيتأكد إن اللي على الموقع فعليًا فيه آخر التعديلات (الهيدر / نسخة الكاش)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/store-live-check.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'live-check')
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: live
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          base = 'https://egytvpro.ct.ws/'
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          def get(path):
+              url = base + path + ('&' if '?' in path else '?') + 'cb=' + str(int(time.time()))
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      return r.status, r.read().decode('utf-8', 'ignore')
+              except Exception as e:
+                  return 0, str(e)
+          checks = {}
+          for p in ['index.html', 'account.html', 'cash.html', 'cart.html', 'product.html']:
+              st, t = get(p)
+              checks[p] = {'status': st, 'len': len(t),
+                           'head_note': 'head-note' in t,
+                           'admin_link': 'admin.html' in t,
+                           'ver': '20270122zd' in t}
+          st, t = get('assets/store.js')
+          checks['assets/store.js'] = {'status': st, 'len': len(t),
+                                       'head_note': 'head-note' in t,
+                                       'tbAdmin_visible': "id=\"tbAdmin\"" in t}
+          st, t = get('sw.js')
+          checks['sw.js'] = {'status': st, 'len': len(t), 'ver': 'ds-v52' in t}
+          out['checks'] = checks
+          json.dump(out, open('data/_live_check.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+          git config user.name 'live-bot'
+          git config user.email 'live@local'
+          git add data/_live_check.json
+          git commit -m 'live-check: نتيجة فحص الموقع [skip ci]' || true
+          git pull --rebase origin ${GITHUB_REF_NAME} || true
+          git push origin HEAD:${GITHUB_REF_NAME} || true
