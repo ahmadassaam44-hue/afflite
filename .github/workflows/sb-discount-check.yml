@@ -62,6 +62,13 @@ jobs:
             "order by column_name;",'mk_cols')
           q("select count(*) filter (where coalesce(cashback_extra_num,0) > 0) as with_cashback, "
             "count(*) as total, sum(coalesce(cashback_extra_num,0)) as sum_cb from public.products;",'cb_counts')
+          q("select uid, name, price_num, cashback_num, cashback_extra_num, rank_num, is_active "
+            "from public.products order by rank_num asc nulls last limit 12;",'cb_sample')
+          q("select count(*) filter (where coalesce(cashback_num,0) > 0) as num_gt, "
+            "count(*) filter (where coalesce(cashback_extra_num,0) > 0) as extra_gt, "
+            "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) > 0) as only_num, "
+            "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) = 0) as none, "
+            "count(*) as total from public.products;",'cb_break')
           q("select proname, position('items_count' in pg_get_functiondef(oid)) > 0 as has_items "
             "from pg_proc where pronamespace='public'::regnamespace and proname='admin_orders_full';",'ord_fn')
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
