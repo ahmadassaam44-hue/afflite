@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T11:14:08Z",
+ "at": "2026-12-13T11:41:53Z",
  "steps": [
   {
    "step": "migration",
@@ -179,6 +179,10 @@
   },
   {
    "step": "order_items_20270214",
+   "ok": true
+  },
+  {
+   "step": "store_footer_pixels_20270215",
    "ok": true
   },
   {
@@ -487,7 +491,7 @@
    "s": {
     "users": 4,
     "stores": 2,
-    "landings": 1
+    "landings": 2
    }
   }
  ],
@@ -579,7 +583,7 @@
      "supabase_auth_admin=search_path=auth;idle_in_transaction_session_timeout=60000;log_statement=none"
     ],
     "admin_faq_list": 0,
-    "admin_landings": 1,
+    "admin_landings": 2,
     "admin_products": 159,
     "cashback_stats": {
      "paid": 0,
@@ -649,14 +653,30 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "43996bdf-4cd2-46ba-8a0f-ec83a303df3b",
-    "req": 113,
+    "id": "0c2d69b9-0305-4de4-a06b-c2bcc46e77aa",
+    "req": 114,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
   }
  ],
  "ai_live_poll1": [
+  {
+   "r": {
+    "model": "gemini-3.5-flash",
+    "status": "pending"
+   }
+  }
+ ],
+ "ai_live_poll2": [
+  {
+   "r": {
+    "model": "gemini-3.5-flash",
+    "status": "pending"
+   }
+  }
+ ],
+ "ai_live_poll3": [
   {
    "r": {
     "http": 200,
@@ -667,25 +687,14 @@
    }
   }
  ],
- "ai_live_poll2": [
-  {
-   "r": {
-    "text": "تمام",
-    "model": "gemini-3.5-flash",
-    "status": "done"
-   }
-  }
- ],
- "ai_live_poll3": [
-  {
-   "r": {
-    "text": "تمام",
-    "model": "gemini-3.5-flash",
-    "status": "done"
-   }
-  }
- ],
  "ai_dbg_jobs": [
+  {
+   "id": "0c2d69b9-0305-4de4-a06b-c2bcc46e77aa",
+   "status": "done",
+   "err": "",
+   "req_id": 114,
+   "model": "gemini-3.5-flash"
+  },
   {
    "id": "43996bdf-4cd2-46ba-8a0f-ec83a303df3b",
    "status": "done",
@@ -699,16 +708,14 @@
    "err": "Request contains an invalid argument.",
    "req_id": 112,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "8731e000-fa86-44c7-a228-8ba441b7b390",
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "req_id": 109,
-   "model": "gemini-3.5-flash-lite"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 114,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3t1/Bd5I7HvlKIhWUbc/LLFsiQ8voDNCSikRXKObC8k5veWMHY8vJvbJmzpwn6TuvVoIuhC6sq8wCf8yH1dsyCSo9g"
+  },
   {
    "id": 113,
    "status_code": 200,
@@ -753,6 +760,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 114,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3t1/Bd5I7HvlKIhWUbc/LLFsiQ8voDNCSikRXKObC8k5veWMHY8vJvbJmzpwn6TuvVoIuhC6sq8wCf8yH1dsyCSo9g"
+  },
+  {
    "id": 113,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3ufB+BjPoa668P1ZOS3EYtJviRdrpg5Q++ZWCusnTA+8RW/a91lThqLBrOKkqOGfeIhl6nBa13qoDMhwmUIFmB9z7z"
@@ -781,6 +793,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-13 11:42:28.919918+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-13 11:15:08.793039+00"
   },
   {
@@ -788,12 +806,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-12 23:47:20.669255+00"
-  },
-  {
-   "status": "done",
-   "err": "Request contains an invalid argument.",
-   "model": "gemini-3.5-flash-lite",
-   "created_at": "2026-12-12 23:39:12.681263+00"
   }
  ],
  "admin_accounts": [
@@ -810,14 +822,14 @@
  ],
  "auth_insert": [
   {
-   "id": "5941b3dd-25c0-47b8-b116-2bf3d7c82274",
+   "id": "10063f6b-2d2a-41eb-ae05-a9077ac77942",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "5941b3dd-25c0-47b8-b116-2bf3d7c82274"
+   "user_id": "10063f6b-2d2a-41eb-ae05-a9077ac77942"
   }
  ],
  "short_codes": [
@@ -987,11 +999,11 @@
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read"
+   "policyname": "cat_read"
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read"
+   "policyname": "categories_public_read"
   },
   {
    "tablename": "commissions",
@@ -1019,7 +1031,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
+   "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
@@ -1031,7 +1043,7 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_guest_insert"
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
@@ -1047,15 +1059,15 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
-  },
-  {
-   "tablename": "product_requests",
    "policyname": "pr_select"
   },
   {
+   "tablename": "product_requests",
+   "policyname": "pr_insert"
+  },
+  {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
@@ -1063,7 +1075,7 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
@@ -1071,11 +1083,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "public read"
   },
   {
    "tablename": "reviews",
-   "policyname": "public read"
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -1095,11 +1107,11 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read"
+   "policyname": "ship_read"
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read"
+   "policyname": "shipping_rates_public_read"
   },
   {
    "tablename": "site_news",
@@ -1335,9 +1347,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "E04B783",
+    "ref_code": "A3501D5",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-13T11:17:37.233565+00:00",
+    "created_at": "2026-12-13T11:44:35.637846+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1634,7 +1646,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "B3B28A2"
+   "rc": "CAD2E9E"
   }
  ],
  "t_cleanup_smoke": [
