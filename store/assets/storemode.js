@@ -92,6 +92,56 @@
     });
   }
 
+  function encId(v) {
+    try { return btoa(unescape(encodeURIComponent(String(v || '')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    catch (e) { return String(v || ''); }
+  }
+  function money(v) {
+    var n = Number(v) || 0;
+    try { return window.SB && SB.money ? SB.money(n) : n.toLocaleString('ar-EG') + ' ج'; }
+    catch (e) { return n.toLocaleString('ar-EG') + ' ج'; }
+  }
+
+  /* هيدر متجر المسوّق (الاسم + 3 صور التريند) في صفحة تفاصيل المنتج */
+  function paintHero(st) {
+    if (document.getElementById('mkHero')) return;
+    st = st || {};
+    var prods = Array.isArray(st.products) ? st.products : [];
+    var bn = (Array.isArray(st.banner) ? st.banner : []).filter(function (x) {
+      return x && (x.kind === 'image' ? x.url : x.id != null);
+    }).slice(0, 3);
+    var wa = String(st.support_wa || st.support_phone || '').replace(/\D/g, '');
+    var tiles = bn.map(function (it) {
+      if (it.kind === 'product') {
+        var pd = prods.filter(function (x) { return String(x.id) === String(it.id); })[0];
+        if (!pd) return '';
+        var pic = pd.image_url || ((Array.isArray(pd.images) && pd.images[0]) || '');
+        return '<a class="hz" href="product.html?p=' + encodeURIComponent(encId(pd.id)) + '&ref=' + encodeURIComponent(REF) + '">' +
+          '<span class="hz-badge">تريند 🔥</span>' +
+          (pic ? '<img src="' + esc(pic) + '" alt="' + esc(pd.name || '') + '" loading="lazy" />' : '<span class="hz-noimg">L</span>') +
+          '<span class="hz-cap"><b>' + esc(pd.name || '') + '</b><small>' + money(pd.price) + '</small></span></a>';
+      }
+      return '<a class="hz" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+        '<span class="hz-badge">تريند 🔥</span><img src="' + esc(it.url) + '" alt="" loading="lazy" /></a>';
+    }).join('');
+
+    var hero = document.createElement('div');
+    hero.className = 'mk-hero-wrap';
+    hero.id = 'mkHero';
+    hero.innerHTML = '<div class="shop-hero">' +
+        '<div class="hero-top"><div>' +
+          '<h1>' + esc(st.name || 'متجري') + '</h1>' +
+          (st.tagline ? '<p>' + esc(st.tagline) + '</p>' : '') +
+        '</div>' +
+        (wa ? '<a href="https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '" target="_blank" rel="noopener">كلم البائع</a>' : '') +
+        '</div>' +
+        (tiles ? '<div class="hero-trends">' + tiles + '</div>' : '') +
+      '</div>';
+    var main = document.querySelector('main');
+    if (main && main.parentNode) main.parentNode.insertBefore(hero, main);
+    else document.body.insertBefore(hero, document.body.firstChild);
+  }
+
   function paintStore() {
     if (!window.SB || !SB.shopPublic) return;
     SB.shopPublic(REF).then(function (st) {
@@ -105,6 +155,8 @@
       document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (st.theme || 'violet');
       var t = document.querySelector('title');
       if (t) document.title = (t.textContent || '').replace(/\|.*$/, '| ' + (st.name || 'متجري'));
+      /* هيدر المتجر (الاسم + صور التريند) على صفحة تفاصيل المنتج */
+      if (/product\.html/i.test(location.pathname)) paintHero(st);
       /* فوتر المسوّق: على السلة والمفضلة بس (صفحة المنتج بدون فوتر) */
       if (document.getElementById('shopFoot') && window.StoreFoot && !/product\.html/i.test(location.pathname)) {
         window.StoreFoot.paint(document.getElementById('shopFoot'), st);
