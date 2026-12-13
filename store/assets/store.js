@@ -294,31 +294,6 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
-  /* الكاش باك والعمولة — في نفس سطر التوب بار جنب لينكات الدخول/الخروج/واتساب
-     (الماركب موجود جوه HTML نفسه — هنا بس بنشيله لو الزائر قفله قبل كده) */
-  function promoEl() {
-    return document.getElementById('tbPromo') || document.getElementById('promoStrip');
-  }
-  function initPromo() {
-    var off = false;
-    try { off = localStorage.getItem('ds_promo_off2') === '1'; } catch (e) {}
-    if (off) {
-      var el0 = promoEl();
-      if (el0 && el0.parentNode) el0.parentNode.removeChild(el0);
-      return;
-    }
-    var el = promoEl();
-    if (!el) return;
-    var x = document.getElementById('promoClose');
-    if (x) x.onclick = function () {
-      try { localStorage.setItem('ds_promo_off2', '1'); } catch (e) {}
-      var cur = promoEl();
-      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
-      var strip = document.getElementById('promoStrip');
-      if (strip && strip.parentNode) strip.parentNode.removeChild(strip);
-    };
-  }
-
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
@@ -2424,7 +2399,6 @@
 
   /* ---------------- التشغيل ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
-    initPromo();
     renderChrome();
     initPWA();
     if (window.SB && window.SB.allProducts) {
