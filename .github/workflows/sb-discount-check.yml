@@ -101,6 +101,13 @@ jobs:
           q("select p.oid::text oid, p.proname, pg_get_function_identity_arguments(p.oid) args, p.prosrc "
             "from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in "
             "('cust_me','my_ship_charges','admin_add_product','admin_set_order_status','marketer_confirm_order','order_detail') order by 2;",'fnsrc')
+          q("select p.oid::text oid, p.proname, pg_get_function_identity_arguments(p.oid) args, p.prosrc "
+            "from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in "
+            "('admin_set_payout','admin_update_product','admin_product_save','admin_customer_cashback','admin_orders_full') order by 2,3;",'fnsrc2')
+          q("select a.attname, a.attidentity, pg_get_expr(d.adbin,d.adrelid) def, format_type(a.atttypid,a.atttypmod) t "
+            "from pg_attribute a left join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum "
+            "where a.attrelid='public.orders'::regclass and a.attname in ('id','order_no') and a.attnum>0;",'ordersid')
+          q("select version() v;",'ver')
           q("select table_name, column_name, data_type from information_schema.columns "
             "where table_schema='public' and column_name in ('id','uid','key','email','ref_code') "
             "and table_name in ('orders','products','product_requests','cust_requests','cust_withdrawals',"
