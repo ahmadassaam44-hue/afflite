@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122z5" />
-<link rel="stylesheet" href="assets/store.css?v=20270122z5" />
+<link rel="stylesheet" href="assets/style.css?v=20270122z6" />
+<link rel="stylesheet" href="assets/store.css?v=20270122z6" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270122z5" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122z6" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -97,7 +97,7 @@ body{ background:#f6f7fc; }
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20270122z5" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270122z6" />
 </head>
 <body data-page="shop">
 
@@ -109,8 +109,8 @@ body{ background:#f6f7fc; }
       <button type="submit" data-i18n="search.btn">بحث</button>
     </form>
     <div class="shop-acts-icons">
-      <a class="shop-ic" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️<span class="shop-ic-b" id="shopWishN">0</span></a>
-      <a class="shop-ic" href="cart.html" aria-label="السلة" title="السلة">🛒<span class="shop-ic-b" id="shopCartN">0</span></a>
+      <a class="shop-ic" id="storeWishLink" href="wishlist.html?r=" aria-label="المفضلة" title="المفضلة">❤️<span class="shop-ic-b" id="shopWishN">0</span></a>
+      <a class="shop-ic" id="storeCartLink" href="cart.html?r=" aria-label="السلة" title="السلة">🛒<span class="shop-ic-b" id="shopCartN">0</span></a>
     </div>
   </div>
 
@@ -196,11 +196,11 @@ body{ background:#f6f7fc; }
 
 <footer class="shop-cfoot" id="shopFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270122z5"></script>
-<script src="assets/i18n.js?v=20270122z5"></script>
-<script src="assets/pixels.js?v=20270122z5"></script>
-<script src="assets/storefoot.js?v=20270122z5"></script>
-<script src="assets/sb.js?v=20270122z5"></script>
+<script src="assets/eg-cities.js?v=20270122z6"></script>
+<script src="assets/i18n.js?v=20270122z6"></script>
+<script src="assets/pixels.js?v=20270122z6"></script>
+<script src="assets/storefoot.js?v=20270122z6"></script>
+<script src="assets/sb.js?v=20270122z6"></script>
 <script>
 (function () {
   'use strict';
@@ -357,6 +357,10 @@ body{ background:#f6f7fc; }
     $('#heroTag').textContent = tag;
     $('#heroTag').hidden = !tag;
     if ($('#shopBrand')) $('#shopBrand').setAttribute('href', 'shop.html?r=' + encodeURIComponent(STORE.ref_code || ref));
+    /* السلة والمفضلة تفتح جوه متجر المسوّق مش المتجر الأساسي */
+    var rc = encodeURIComponent(STORE.ref_code || ref);
+    if ($('#storeCartLink')) $('#storeCartLink').setAttribute('href', 'cart.html?r=' + rc);
+    if ($('#storeWishLink')) $('#storeWishLink').setAttribute('href', 'wishlist.html?r=' + rc);
     /* فوتر متجر المسوّق (هو اللي بيكتبه) + بيكسل الإعلانات */
     if (window.StoreFoot) window.StoreFoot.paint($('#shopFoot'), STORE);
     try { if (window.DSPixels) window.DSPixels.fire(STORE.pixels); } catch (e) {}
@@ -372,23 +376,29 @@ body{ background:#f6f7fc; }
     paintGallery(STORE.images);
     paintCats(ps);
 
-    /* أحدث المنتجات */
-    var latest = ps.slice().sort(function (a, b) {
-      var da = Date.parse(a.created_at || '') || 0, db = Date.parse(b.created_at || '') || 0;
-      return db - da || Number(b.id) - Number(a.id);
-    });
-    $('#shopGrid').innerHTML = latest.length ? latest.map(card).join('')
-      : '<div class="shop-empty">المتجر لسه فاضي — صاحبه بيضيف منتجاته قريب.</div>';
+    /* مكان كل منتج بيحدده المسوّق: latest / best / viewed */
+    function placeOf(p) { return p.place === 'best' || p.place === 'viewed' ? p.place : 'latest'; }
 
-    /* الأكثر مبيعًا */
-    var best = ps.filter(function (p) { return Number(p.sold) > 0; })
-      .sort(function (a, b) { return Number(b.sold) - Number(a.sold); }).slice(0, 8);
+    /* أحدث المنتجات */
+    var latest = ps.filter(function (p) { return placeOf(p) === 'latest'; })
+      .sort(function (a, b) {
+        var da = Date.parse(a.created_at || '') || 0, db = Date.parse(b.created_at || '') || 0;
+        return db - da || Number(b.id) - Number(a.id);
+      });
+    $('#shopGrid').innerHTML = latest.length ? latest.map(card).join('')
+      : '<div class="shop-empty">مفيش منتجات في «أحدث المنتجات» — صاحبه بيرتّب منتجاته.</div>';
+
+    /* الأكثر مبيعًا: اللي المسوّق حطّه هنا + اللي عليه مبيعات فعلية */
+    var best = ps.filter(function (p) {
+      return placeOf(p) === 'best' || (Number(p.sold) > 0 && !p.place);
+    }).sort(function (a, b) { return Number(b.sold) - Number(a.sold); }).slice(0, 12);
     if (best.length) { $('#bestGrid').innerHTML = best.map(card).join(''); $('#bestSec').hidden = false; }
     else $('#bestSec').hidden = true;
 
     /* الأكثر مشاهدة */
-    var views = ps.filter(function (p) { return Number(p.views) > 0; })
-      .sort(function (a, b) { return Number(b.views) - Number(a.views); }).slice(0, 8);
+    var views = ps.filter(function (p) {
+      return placeOf(p) === 'viewed' || (Number(p.views) > 0 && !p.place);
+    }).sort(function (a, b) { return Number(b.views) - Number(a.views); }).slice(0, 12);
     if (views.length) { $('#viewGrid').innerHTML = views.map(card).join(''); $('#viewSec').hidden = false; }
     else $('#viewSec').hidden = true;
 

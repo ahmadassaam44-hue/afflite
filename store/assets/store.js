@@ -931,8 +931,9 @@
         if (sn) sn.textContent = p._storeName;
         var br = document.getElementById('prdBrand');
         if (br) br.setAttribute('href', 'shop.html?ref=' + encodeURIComponent(qs('ref')));
-        /* صفحة منتج جوه متجر مسوّق: فوتر المتجر بتاعه + بيكسل إعلاناته */
-        if (window.StoreFoot && storeData) {
+        /* صفحة منتج جوه متجر مسوّق: بيكسل إعلاناته.
+           الوضع بقى بهيدر متجر المسوّق وبدون فوتر (storemode.js بيخفيه). */
+        if (window.StoreFoot && storeData && !window.__storeMode) {
           var sf2 = document.getElementById('shopFoot');
           if (sf2) window.StoreFoot.paint(sf2, storeData);
         }

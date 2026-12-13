@@ -591,3 +591,24 @@ footer .btn-ghost2, footer .btn-ghost, .site-foot .btn-ghost2,
 .mcat-img{position:relative}
 .mcat-img .cb-badge{position:absolute; inset-block-end:6px; inset-inline-start:6px; box-shadow:0 4px 12px rgba(15,122,74,.18)}
 .shop-cb{background:#e6fbf5; color:#0f766e; border-radius:999px; padding:.1rem .45rem; font-weight:900; font-size:.68rem; white-space:nowrap}
+
+/* ============================================================================
+   وضع متجر المسوّق (storemode) — السلة/المفضلة/تفاصيل المنتج جوه متجره
+   ========================================================================== */
+html.sm .topbar, html.sm header.site, html.sm nav.mainnav,
+html.sm footer.site-foot, html.sm #siteFoot { display:none !important; }
+body.store-mode{ background:#f6f7fc; }
+.store-mode main{ padding-top:.6rem; }
+.store-bar{
+  display:flex !important; align-items:center; gap:.6rem; flex-wrap:wrap; justify-content:space-between;
+  max-width:1120px; margin:0 auto; padding:.65rem 1rem .55rem; position:sticky; top:0; z-index:50;
+  background:rgba(246,247,252,.94); backdrop-filter:blur(10px); border-bottom:1px solid #eceffa;
+}
+.store-bar .sb-brand{display:flex; align-items:center; gap:.5rem; text-decoration:none; color:#20263f; font-family:var(--font-head); font-weight:900; font-size:1.05rem}
+.store-bar .sb-logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; font-weight:900; box-shadow:0 8px 18px rgba(91,75,255,.25)}
+.store-bar .sb-tag{color:#8b92ab; font-weight:800; font-size:.8rem}
+.store-bar .sb-acts{display:flex; align-items:center; gap:.4rem}
+body.theme-teal .store-bar .sb-logo{background:linear-gradient(135deg,#0d9488,#14b8a6)}
+body.theme-rose .store-bar .sb-logo{background:linear-gradient(135deg,#e11d6b,#f472b6)}
+body.theme-amber .store-bar .sb-logo{background:linear-gradient(135deg,#b45309,#f59e0b)}
+body.theme-navy .store-bar .sb-logo{background:linear-gradient(135deg,#1e293b,#475569)}

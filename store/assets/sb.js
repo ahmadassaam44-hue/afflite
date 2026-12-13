@@ -877,6 +877,10 @@
     });
   }
   function productDelete(id) { return rpc('my_product_delete', { p_id: Number(id) }); }
+  /* مكان المنتج في متجر المسوّق: latest | best | viewed */
+  function productPlace(id, place) {
+    return rpc('my_product_place', { p_id: Number(id), p_place: String(place || 'latest') });
+  }
   /* إحصائيات المتجر وصفحات الهبوط: مشاهدات/طلبات/مبيعات */
   function myStoreStats() { return rpc('my_store_stats', {}).then(function (v) { return v || {}; }).catch(function () { return {}; }); }
   /* تسجيل مشاهدة — مش بيوقف الصفحة لو فشل */
@@ -1239,7 +1243,7 @@
     adminMarkCbPaid: adminMarkCbPaid,
     myStore: myStore, storeSave: storeSave, storeExtras: storeExtras, landingPixels: landingPixels,
     marketerConfirmOrder: marketerConfirmOrder, myShipCharges: myShipCharges, cashbackOf: cashbackOf,
-    productSave: productSave, productDelete: productDelete,
+    productSave: productSave, productDelete: productDelete, productPlace: productPlace,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
     amIAdmin: amIAdmin, isMarketer: isMarketer, adminOverview: adminOverview,
     adminStores: adminStores, adminLandings: adminLandings, adminOrdersFull: adminOrdersFull,

@@ -1999,6 +1999,7 @@
             '<span>🧾 ' + num(st.orders) + '</span>' +
             '<span>💰 ' + money(st.revenue) + '</span>' +
           '</div>' +
+          '<span class="mp-place">' + (p.place === 'best' ? '🔥 الأكثر مبيعًا' : (p.place === 'viewed' ? '👁 الأكثر مشاهدة' : '🆕 أحدث المنتجات')) + '</span>' +
           (p.description ? '<p>' + esc(String(p.description).slice(0, 90)) + '</p>' : '') + '</div>' +
         '<div class="mp-acts">' +
           '<button type="button" class="btn btn-soft btn-sm" data-mpedit="' + esc(p.id) + '">تعديل</button>' +
@@ -2137,6 +2138,7 @@
     ['#mpId', '#mpName', '#mpPrice', '#mpOld', '#mpImg', '#mpDesc', '#mpStock', '#mpImgs', '#mpBullets'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#mpColor')) $('#mpColor').value = '';
     if ($('#mpActive')) $('#mpActive').value = '1';
+    if ($('#mpPlace')) $('#mpPlace').value = 'latest';
     if ($('#mpState')) $('#mpState').textContent = '';
     if ($('#mpSave')) $('#mpSave').textContent = 'حفظ المنتج';
     if ($('#mpDialogTitle')) $('#mpDialogTitle').textContent = 'منتج جديد';
@@ -2231,6 +2233,7 @@
       if ($('#mpDialogTitle')) $('#mpDialogTitle').textContent = 'تعديل: ' + (p.name || 'منتج');
       paintCbHint();
       if ($('#mpSource') && p.source_uid) $('#mpSource').value = String(p.source_uid);
+      if ($('#mpPlace')) $('#mpPlace').value = (p.place || 'latest');
     }
     openDlg('mpDialog');
   }
@@ -2248,8 +2251,11 @@
       if (st) st.textContent = 'اختار المنتج من كتالوج لانج الأول — منتجات المتجر بتتاخد من عندنا بس';
       return;
     }
+    var placeNow = ($('#mpPlace') || {}).value || 'latest';
+    var idsBefore = (STORE.products || []).map(function (x) { return String(x.id); });
+    var editingId = (($('#mpId') || {}).value || '') || null;
     SB.productSave({
-      id: (($('#mpId') || {}).value || '') || null,
+      id: editingId,
       source_uid: srcUid || null,
       active: ($('#mpActive') || {}).value === '0' ? false : true,
       name: name,
@@ -2265,6 +2271,20 @@
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ المنتج'; }
       if (st) st.textContent = 'اتحفظ ✅';
       applyStore(res);
+      /* مكان المنتج في المتجر (أحدث / الأكثر مبيعًا / الأكثر مشاهدة) */
+      var pid = editingId;
+      if (!pid) {
+        var byId = (STORE.products || []).filter(function (x) { return idsBefore.indexOf(String(x.id)) < 0; })
+          .sort(function (a, b) { return Number(b.id) - Number(a.id); })[0];
+        var byName = (STORE.products || []).filter(function (x) {
+          return String(x.name || '').trim() === name &&
+                 (!srcUid || String(x.source_uid || '') === String(srcUid));
+        }).sort(function (a, b) { return Number(b.id) - Number(a.id); })[0];
+        pid = byId ? byId.id : (byName ? byName.id : null);
+      }
+      if (pid && SB.productPlace) {
+        SB.productPlace(pid, placeNow).then(function (r2) { if (r2) applyStore(r2); }).catch(function () {});
+      }
       resetProductForm();
       closeDlg('mpDialog');
       loadStats();
