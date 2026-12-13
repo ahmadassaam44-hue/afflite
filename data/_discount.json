@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T21:08:29Z",
+ "at": "2026-12-13T21:10:33Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -1144,6 +1144,44 @@
  "db": {
   "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"setdatabase_tablespace\\\" does not exist\\nLINE 1: select setdatabase_tablespace as x from (select current_database() as db) t;\\n               ^\\n\"}"
  },
+ "fnsrc": [
+  {
+   "oid": "72956",
+   "proname": "admin_add_product",
+   "args": "p_name text, p_price numeric, p_image text, p_category text, p_desc text",
+   "prosrc": "\n     declare me text; uid_new text;\n     begin\n       me := lower(coalesce(auth.jwt() ->> 'email',''));\n       if not exists (select 1 from public.app_admins where lower(email) = me) then\n         raise exception 'not admin';\n       end if;\n       if coalesce(trim(p_name),'') = '' then raise exception 'name required'; end if;\n       uid_new := 'shop#' || replace(gen_random_uuid()::text, '-', '');\n       insert into public.products(uid, plat, id, name, category, price_num, price_text,\n                                   commission_num, stock, images, description, updated_at)\n       values (uid_new, 'store', uid_new, trim(p_name), nullif(trim(coalesce(p_category,'')),''),\n               coalesce(p_price,0), coalesce(p_price,0) || ' جنيه', 0, 100,\n               case when coalesce(trim(p_image),'') = '' then '[]'::jsonb else jsonb_build_array(p_image) end,\n               nullif(trim(coalesce(p_desc,'')),''), now());\n       return uid_new;\n     end "
+  },
+  {
+   "oid": "72917",
+   "proname": "admin_set_order_status",
+   "args": "p_id uuid, p_status text, p_reason text",
+   "prosrc": "\n     declare me text; st text; rs text;\n     begin\n       me := lower(coalesce(auth.jwt() ->> 'email',''));\n       if not exists (select 1 from public.app_admins where lower(email) = me) then\n         raise exception 'not admin';\n       end if;\n       st := coalesce(trim(p_status),'');\n       rs := nullif(trim(coalesce(p_reason,'')),'');\n       if st = '' then raise exception 'status required'; end if;\n       if st in ('ملغي','مرتجع') and rs is null then\n         raise exception 'reason required';\n       end if;\n       update public.orders set status = st,\n              status_reason = case when st in ('ملغي','مرتجع') then rs else null end,\n              status_changed_at = now(), status_changed_by = me, updated_at = now()\n        where id = p_id;\n       return true;\n     end "
+  },
+  {
+   "oid": "77612",
+   "proname": "cust_me",
+   "args": "",
+   "prosrc": "\ndeclare\n  me text; ph text; avail numeric := 0; pend numeric := 0; paid numeric := 0; held numeric := 0;\n  is_mk boolean := false; nm text; kind text;\nbegin\n  me := public.my_email();\n  if coalesce(me, '') = '' then raise exception 'login required'; end if;\n\n  begin perform public.release_customer_cashback(); exception when others then null; end;\n\n  ph := public.cust_phone();\n  is_mk := exists (select 1 from public.marketers m where lower(m.email) = me);\n  kind := case when is_mk then 'marketer' else 'customer' end;\n\n  select coalesce(sum(cc.amount), 0) into avail\n    from public.customer_cashback cc\n   where public.only_digits(cc.phone) = ph and cc.status = 'available';\n  select coalesce(sum(cc.amount), 0) into pend\n    from public.customer_cashback cc\n   where public.only_digits(cc.phone) = ph and cc.status not in ('available', 'paid');\n  select coalesce(sum(cc.amount), 0) into paid\n    from public.customer_cashback cc\n   where public.only_digits(cc.phone) = ph and cc.status = 'paid';\n  select coalesce(sum(w.amount), 0) into held\n    from public.cust_withdrawals w\n   where lower(w.email) = me and w.status = 'pending';\n\n  select coalesce(nullif(p.data->>'name', ''), split_part(me, '@', 1)) into nm\n    from public.profiles p where lower(p.email) = me;\n  nm := coalesce(nm, split_part(me, '@', 1));\n\n  return jsonb_build_object(\n    'ok', true,\n    'email', me, 'name', nm, 'phone', ph, 'kind', kind,\n    'wallet', jsonb_build_object(\n      'available', greatest(0, avail - held),\n      'pending', pend,\n      'held', held,\n      'paid', paid,\n      'total', avail + pend + paid\n    ),\n    'orders', coalesce((\n      select jsonb_agg(jsonb_build_object(\n        'id', o.id, 'order_no', o.order_no, 'pname', o.pname, 'status', o.status,\n        'total', o.total, 'created_at', o.created_at, 'product_id', o.product_id)\n        order by o.created_at desc)\n      from (select * from public.orders\n             where lower(user_email) = me\n                or (ph <> '' and public.only_digits(customer_phone) = ph)\n             order by created_at desc limit 40) o), '[]'::jsonb),\n    'withdrawals', coalesce((\n      select jsonb_agg(jsonb_build_object('id', w.id, 'amount', w.amount, 'method', w.method,\n        'account', w.account, 'status', w.status, 'note', w.note, 'created_at', w.created_at,\n        'paid_at', w.paid_at) order by w.created_at desc)\n      from public.cust_withdrawals w where lower(w.email) = me), '[]'::jsonb),\n    'requests', coalesce((\n      select jsonb_agg(jsonb_build_object('id', r.id, 'title', r.title, 'note', r.note,\n        'link', r.link, 'status', r.status, 'created_at', r.created_at) order by r.created_at desc)\n      from public.cust_requests r where lower(r.email) = me), '[]'::jsonb)\n  );\nend "
+  },
+  {
+   "oid": "77200",
+   "proname": "marketer_confirm_order",
+   "args": "p_id bigint",
+   "prosrc": "\ndeclare rc text; o public.orders%rowtype; d jsonb; st text; days int; eta int; ship numeric;\nbegin\n  rc := public.my_ref_code();\n  if coalesce(rc, '') = '' then raise exception 'login required'; end if;\n\n  select * into o from public.orders where id = p_id;\n  if o.id is null then raise exception 'order not found'; end if;\n  if coalesce(o.marketer_ref, '') <> rc then raise exception 'not allowed'; end if;\n\n  d := to_jsonb(o);\n  st := coalesce(d ->> 'status', '');\n  if st in ('تم الشحن', 'تم التسليم', 'مرتجع', 'ملغي', 'مرتجع للعميل', 'لا يرد') then\n    raise exception 'order already processed';\n  end if;\n\n  ship := coalesce((d ->> 'ship_fee')::numeric, 0);\n\n  /* مدة الشحن: أقل يوم من مدة المحافظة المسجلة */\n  select coalesce(max(nullif(regexp_replace(coalesce(sr.days, ''), '\\D', '', 'g'), '')::int), 3)\n    into days\n    from public.shipping_rates sr\n   where sr.gov = split_part(coalesce(d ->> 'city', ''), ' — ', 1);\n  eta := greatest(1, coalesce(days, 3) - 1);\n\n  update public.orders\n     set status = 'مؤكد',\n         mk_confirmed = true,\n         mk_confirmed_at = now(),\n         mk_ship_liability = ship,\n         ship_eta_days = eta\n   where id = p_id;\n\n  return jsonb_build_object('ok', true, 'id', p_id, 'status', 'مؤكد',\n                            'ship_liability', ship, 'eta_days', eta);\nend "
+  },
+  {
+   "oid": "77201",
+   "proname": "my_ship_charges",
+   "args": "",
+   "prosrc": "\ndeclare rc text; n int; amt numeric; rows jsonb;\nbegin\n  rc := public.my_ref_code();\n  if coalesce(rc, '') = '' then return jsonb_build_object('count', 0, 'amount', 0, 'orders', '[]'::jsonb); end if;\n\n  select count(*), coalesce(sum(coalesce(ship_fee, 0)), 0) into n, amt\n    from public.orders\n   where marketer_ref = rc\n     and mk_confirmed\n     and coalesce(status, '') in ('مرتجع', 'لا يرد', 'ملغي');\n\n  select coalesce(jsonb_agg(jsonb_build_object(\n           'id', x.id, 'order_no', x.order_no, 'ship_fee', coalesce(x.ship_fee, 0),\n           'status', x.status, 'city', x.city, 'confirmed_at', x.mk_confirmed_at)\n           order by x.mk_confirmed_at desc), '[]'::jsonb)\n    into rows\n    from (select id, order_no, ship_fee, status, city, mk_confirmed_at\n            from public.orders\n           where marketer_ref = rc and mk_confirmed\n             and coalesce(status, '') in ('مرتجع', 'لا يرد', 'ملغي')\n           order by mk_confirmed_at desc limit 50) x;\n\n  return jsonb_build_object('count', n, 'amount', amt, 'orders', rows);\nend "
+  },
+  {
+   "oid": "73412",
+   "proname": "order_detail",
+   "args": "p_id bigint",
+   "prosrc": "\ndeclare rc text; o public.orders; admin boolean;\nbegin\n  rc := public.my_ref_code();\n  admin := public.is_admin();\n  select * into o from public.orders where id = p_id;\n  if o.id is null then raise exception 'order not found'; end if;\n  if not admin and coalesce(o.marketer_ref, '') <> coalesce(rc, '') then raise exception 'not allowed'; end if;\n\n  if admin then\n    update public.order_messages set read_by_admin = true where order_id = p_id and read_by_admin = false;\n  else\n    update public.order_messages set read_by_marketer = true where order_id = p_id and read_by_marketer = false;\n  end if;\n\n  return jsonb_build_object(\n    'order', to_jsonb(o),\n    'messages', coalesce((select jsonb_agg(jsonb_build_object(\n                   'id', m.id, 'sender', m.sender, 'body', m.body, 'created_at', m.created_at)\n                   order by m.created_at) from public.order_messages m where m.order_id = p_id), '[]'::jsonb));\nend "
+  }
+ ],
  "idtypes": [
   {
    "table_name": "bot_faq",
