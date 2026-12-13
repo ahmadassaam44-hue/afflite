@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T15:17:43Z",
+ "at": "2026-12-13T20:40:41Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -114,15 +114,6 @@
  ],
  "cb_sample": [
   {
-   "uid": "safqa#6a0b8487f8838175016d6983",
-   "name": "فرشة التنظيف الكهربائية 9x1",
-   "price_num": "560.0",
-   "cashback_num": "22",
-   "cashback_extra_num": "22",
-   "rank_num": 0,
-   "is_active": true
-  },
-  {
    "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
    "name": "Sensory squishy toy",
    "price_num": "325.0",
@@ -137,6 +128,15 @@
    "price_num": "317.0",
    "cashback_num": "70.0",
    "cashback_extra_num": "70.0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#696289aa7fd9c61da9457f7f",
+   "name": "شوكة  مساج الرأس",
+   "price_num": "430.0",
+   "cashback_num": "17",
+   "cashback_extra_num": "17",
    "rank_num": 0,
    "is_active": true
   },
@@ -213,11 +213,11 @@
    "is_active": true
   },
   {
-   "uid": "safqa#696289aa7fd9c61da9457f7f",
-   "name": "شوكة  مساج الرأس",
-   "price_num": "430.0",
-   "cashback_num": "17",
-   "cashback_extra_num": "17",
+   "uid": "safqa#6a0b8487f8838175016d6983",
+   "name": "فرشة التنظيف الكهربائية 9x1",
+   "price_num": "560.0",
+   "cashback_num": "22",
+   "cashback_extra_num": "22",
    "rank_num": 0,
    "is_active": true
   }
@@ -229,6 +229,1183 @@
    "only_num": 0,
    "none": 0,
    "total": 159
+  }
+ ],
+ "fn_grants": [
+  {
+   "proname": "_ai_fire",
+   "args": "p_prompt text, p_model text, p_max integer",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "_ai_fire_plain",
+   "args": "p_prompt text, p_model text, p_max integer",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "_ai_google",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "_ai_post_to",
+   "args": "p_url text, p_headers jsonb, p_body jsonb, p_timeout integer",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "_prod_cols",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "_tmp_smoke",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_add_category",
+   "args": "p_label text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_add_product",
+   "args": "p_name text, p_price numeric, p_image text, p_category text, p_desc text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_cashback_stats",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_cust_queue",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_cust_set",
+   "args": "p_kind text, p_id bigint, p_status text, p_note text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_customer_cashback",
+   "args": "p_query text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_customers",
+   "args": "p_query text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_delete_category",
+   "args": "p_key text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_faq_list",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_landings",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_mark_cb_paid",
+   "args": "p_id bigint, p_paid boolean",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_marketer_delete",
+   "args": "p_email text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_marketers",
+   "args": "p_query text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_order_delete",
+   "args": "p_id bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_orders",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_orders_full",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_overview",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_payouts",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_product",
+   "args": "p_uid text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_product_delete",
+   "args": "p_uid text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_product_requests",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_product_save",
+   "args": "p_uid text, p jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_products",
+   "args": "p_query text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_products_import",
+   "args": "p_rows jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_rename_category",
+   "args": "p_key text, p_label text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_reply_request",
+   "args": "p_id uuid, p_status text, p_reply text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_save_ai",
+   "args": "p_base text, p_key text, p_model text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_save_faq",
+   "args": "p_q text, p_a text, p_keywords text, p_sort integer, p_id uuid, p_active boolean",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_save_shipping",
+   "args": "p_gov text, p_price numeric, p_days text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_save_site",
+   "args": "p_key text, p_value text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_save_vision",
+   "args": "p_model text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_set_bundle",
+   "args": "p_uid text, p_uids text[]",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_set_discount",
+   "args": "p_uid text, p_price numeric, p_old_price numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_set_order_status",
+   "args": "p_id uuid, p_status text, p_reason text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_set_payout",
+   "args": "p_id bigint, p_status text, p_note text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_set_qty_offers",
+   "args": "p_uid text, p_offers jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_stores",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_toggle_faq",
+   "args": "p_id uuid, p_active boolean",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_unread_msgs",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_update_product",
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_update_product",
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_user_delete",
+   "args": "p_email text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_user_save",
+   "args": "p_email text, p_phone text, p_name text, p_password text, p_is_admin boolean",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "admin_users_list",
+   "args": "p_query text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_chat",
+   "args": "p_prompt text, p_max integer",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_chat_poll",
+   "args": "p_id uuid",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_chat_start",
+   "args": "p_prompt text, p_max integer",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_chat_start_model",
+   "args": "p_prompt text, p_max integer, p_model text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_diag",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": false
+  },
+  {
+   "proname": "ai_env",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_http",
+   "args": "p_url text, p_headers jsonb, p_body jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_models_chain",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_net_state",
+   "args": "p_req bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_pick_text",
+   "args": "p_body jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_post",
+   "args": "p_url text, p_headers jsonb, p_body jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_ready",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_resp",
+   "args": "p_req bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_status",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_vision",
+   "args": "p_image text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "am_i_admin",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "am_i_marketer",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "app_admins_guard",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "app_docs_touch",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "bonus_tiers_list",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "bot_faq_all",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cashback_hold_days",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "categories_all",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cb_tier",
+   "args": "p_price numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "claim_admin",
+   "args": "",
+   "auth_ok": false,
+   "anon_ok": false
+  },
+  {
+   "proname": "comm_sync",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_cb_claim",
+   "args": "p_phone text, p_method text, p_info text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_cb_lookup",
+   "args": "p_phone text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_cb_sync",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_me",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_phone",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_profile_save",
+   "args": "p_name text, p_phone text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_request",
+   "args": "p_title text, p_note text, p_link text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_use_balance",
+   "args": "p_order_id bigint, p_amount numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "cust_withdraw",
+   "args": "p_amount numeric, p_method text, p_account text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "customer_touch",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "fn_marketer_order_count",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "gen_short_code",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "grant_bonus",
+   "args": "p_ref text, p_period text, p_key text, p_tier integer, p_amount numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "is_admin",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "is_owner",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "landing_public",
+   "args": "p_code text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "marketer_confirm_order",
+   "args": "p_id bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_bonus",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_calc",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_customer_save",
+   "args": "p_phone text, p_name text, p_note text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_customers",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_email",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_ensure_marketer",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_landing_delete",
+   "args": "p_id bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_landing_pixels",
+   "args": "p_id bigint, p_pixels jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_landing_save",
+   "args": "p_id bigint, p_product_id bigint, p_title text, p_headline text, p_sub text, p_price numeric, p_old_price numeric, p_image_url text, p_bullets jsonb, p_offer_text text, p_discount_pct numeric, p_active boolean, p_wa_phone text, p_gallery jsonb, p_video_url text, p_features jsonb, p_qty_offers jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_payouts",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_product_delete",
+   "args": "p_id bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_product_place",
+   "args": "p_id bigint, p_place text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_product_requests",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_product_save",
+   "args": "p_id bigint, p_name text, p_price numeric, p_old_price numeric, p_image_url text, p_description text, p_color text, p_active boolean, p_images jsonb, p_stock numeric, p_bullets jsonb, p_source_uid text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_profile_full",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_ref_code",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_save_payment",
+   "args": "p_wallet text, p_instapay text, p_bank text, p_bank_name text, p_holder text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_save_profile",
+   "args": "p_name text, p_phone text, p_whatsapp text, p_gov text, p_city text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_ship_charges",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_store",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_store_extras",
+   "args": "p_footer jsonb, p_pixels jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_store_media",
+   "args": "p_images jsonb, p_banner jsonb",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_store_save",
+   "args": "p_name text, p_tagline text, p_support_phone text, p_support_wa text, p_theme text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_store_stats",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "my_wallet",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "new_short_code",
+   "args": "prefix text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "only_digits",
+   "args": "p text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "order_detail",
+   "args": "p_id bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "order_message_send",
+   "args": "p_id bigint, p_body text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "order_stock_sync",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "orders_security_guard",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "owner_admins",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "owner_grant_admin",
+   "args": "p_email text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "owner_revoke_admin",
+   "args": "p_email text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "product_by_code",
+   "args": "p_code text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "product_money",
+   "args": "p_uid text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "products_cb_autofill",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "products_fill_short_code",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "profiles_touch",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "release_commissions",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "release_customer_cashback",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "request_payout",
+   "args": "p_amount numeric, p_method text, p_account text, p_account_name text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "request_product",
+   "args": "p_name text, p_link text, p_image text, p_note text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "save_calc",
+   "args": "p_orders integer, p_price numeric, p_comm numeric, p_deliv numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "shop_public",
+   "args": "p_code text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "site_info",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "store_cashback",
+   "args": "p_price numeric",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "store_view",
+   "args": "p_ref text, p_kind text, p_id bigint",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "sync_bonus",
+   "args": "p_ref text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "team_stats",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  }
+ ],
+ "tbl_grants": [
+  {
+   "tablename": "ai_jobs",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "app_admins",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "app_docs",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "app_settings",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "bonus_grants",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "bonus_tiers",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "bot_faq",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "categories",
+   "rowsecurity": true,
+   "policies": 2,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "commissions",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "cust_requests",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "cust_withdrawals",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "customer_cashback",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "customers",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "homepage_slides",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "landing_pages",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "marketer_products",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "marketer_stores",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "marketers",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "notifications",
+   "rowsecurity": true,
+   "policies": 2,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "order_messages",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "orders",
+   "rowsecurity": true,
+   "policies": 4,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "payouts",
+   "rowsecurity": true,
+   "policies": 2,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "platforms",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "product_requests",
+   "rowsecurity": true,
+   "policies": 2,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "product_views",
+   "rowsecurity": true,
+   "policies": 3,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "products",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "profiles",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "reviews",
+   "rowsecurity": true,
+   "policies": 4,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "services",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "shipping",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "shipping_rates",
+   "rowsecurity": true,
+   "policies": 2,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "site_news",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "site_stats",
+   "rowsecurity": true,
+   "policies": 1,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "site_users",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
+   "tablename": "tickets",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
   }
  ],
  "ship_rows": [
