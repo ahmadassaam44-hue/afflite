@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:49:16Z",
+ "at": "2026-12-13T20:51:13Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -306,6 +306,103 @@
   },
   {
    "id": 12
+  }
+ ],
+ "idtypes": [
+  {
+   "table_name": "bot_faq",
+   "column_name": "id",
+   "data_type": "uuid"
+  },
+  {
+   "table_name": "cust_requests",
+   "column_name": "email",
+   "data_type": "text"
+  },
+  {
+   "table_name": "cust_requests",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "cust_withdrawals",
+   "column_name": "email",
+   "data_type": "text"
+  },
+  {
+   "table_name": "cust_withdrawals",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "customers",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "customers",
+   "column_name": "ref_code",
+   "data_type": "text"
+  },
+  {
+   "table_name": "homepage_slides",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "landing_pages",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "landing_pages",
+   "column_name": "ref_code",
+   "data_type": "text"
+  },
+  {
+   "table_name": "marketer_stores",
+   "column_name": "ref_code",
+   "data_type": "text"
+  },
+  {
+   "table_name": "order_messages",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "orders",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "payouts",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "product_requests",
+   "column_name": "id",
+   "data_type": "uuid"
+  },
+  {
+   "table_name": "product_requests",
+   "column_name": "ref_code",
+   "data_type": "text"
+  },
+  {
+   "table_name": "products",
+   "column_name": "uid",
+   "data_type": "text"
+  },
+  {
+   "table_name": "site_news",
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "table_name": "tickets",
+   "column_name": "id",
+   "data_type": "bigint"
   }
  ],
  "fn_args": [
