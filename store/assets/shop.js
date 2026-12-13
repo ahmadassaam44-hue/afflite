@@ -168,10 +168,13 @@
         g.onchange = function () {
           var c = $('#cCity');
           if (c) {
-            var list = (window.EG && window.EG[g.value]) || [];
-            c.innerHTML = list.length
-              ? '<option value="">اختار المدينة / المنطقة</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('')
-              : '<option value="">اختار المحافظة الأول</option>';
+            if (window.DSCity) window.DSCity.fill(c, g.value);
+            else {
+              var list = (window.EG && window.EG[g.value]) || [];
+              c.innerHTML = '<option value="">اختار المدينة / المنطقة</option>' +
+                list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') +
+                '<option value="__other__">أخرى — اكتب المدينة</option>';
+            }
           }
           renderCart();   /* الإجمالي بيتحدّث فورًا مع الشحن */
         };
@@ -186,13 +189,13 @@
       var name = ($('#cName').value || '').trim();
       var phone = ($('#cPhone').value || '').trim().replace(/\s|-/g, '');
       var gov = ($('#cGov') || {}).value || '';
-      var city = ($('#cCity') || {}).value || '';
+      var city = window.DSCity ? window.DSCity.value($('#cCity')) : (($('#cCity') || {}).value || '');
       var addr = ($('#cAddress') || {}).value || '';
       var note = ($('#cNote') || {}).value || '';
       if (name.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
       if (!/^01[0-9]{9}$/.test(phone)) return (err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');
       if (!gov) return (err.textContent = 'اختار المحافظة');
-      if (!city) return (err.textContent = 'اختار المدينة / المنطقة');
+      if (!city) return (err.textContent = 'اختار المدينة / المنطقة — أو اختار «أخرى» واكتبها');
 
       var btn = $('#cSubmit'); btn.disabled = true; btn.textContent = 'بنحفظ الطلب…';
       var ref = '';

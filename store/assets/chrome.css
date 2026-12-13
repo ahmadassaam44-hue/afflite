@@ -596,3 +596,10 @@ body.theme-teal .store-bar .sb-logo{background:linear-gradient(135deg,#0d9488,#1
 body.theme-rose .store-bar .sb-logo{background:linear-gradient(135deg,#e11d6b,#f472b6)}
 body.theme-amber .store-bar .sb-logo{background:linear-gradient(135deg,#b45309,#f59e0b)}
 body.theme-navy .store-bar .sb-logo{background:linear-gradient(135deg,#1e293b,#475569)}
+
+/* ===== خانة «أخرى» للمدينة (لما المدينة مش في القايمة) ===== */
+.city-other{
+  width:100%; margin-top:.35rem; padding:.55rem .7rem; border:1px solid #dfe4f3;
+  border-radius:12px; background:#fff; font-family:inherit; font-size:.9rem; color:#20263f;
+}
+.city-other:focus{ outline:none; border-color:#5b4bff; box-shadow:0 0 0 3px rgba(91,75,255,.12) }

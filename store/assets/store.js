@@ -303,29 +303,6 @@
     b.style.display = n ? 'grid' : 'none';
   }
 
-  /* آراء العملاء في الصفحة الرئيسية (بتقييمات حقيقية من السيرفر) */
-  function renderHomeRevs() {
-    var box = $('#homeRevs');
-    if (!box) return;
-    if (!window.SB || !window.SB.latestReviews) { box.parentNode && (box.parentNode.hidden = true); return; }
-    window.SB.latestReviews(9).then(function (rows) {
-      rows = (rows || []).filter(function (r) { return String(r.comment || '').trim(); });
-      if (!rows.length) { var wrap = $('#homeRevsWrap'); if (wrap) wrap.hidden = true; return; }
-      var wrap2 = $('#homeRevsWrap'); if (wrap2) wrap2.hidden = false;
-      box.innerHTML = rows.slice(0, 6).map(function (r) {
-        var nm = String(r.user_name || 'عميل').trim() || 'عميل';
-        var st = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
-        return '<div class="eo-rev">' +
-          '<div class="eo-rev-top"><span class="eo-ava">' + esc(nm.slice(0, 1)) + '</span>' +
-            '<div><b>' + esc(nm) + '</b><div class="eo-stars">' + '★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st) + '</div></div>' +
-          '</div>' +
-          '<p>' + esc(String(r.comment).slice(0, 220)) + '</p>' +
-          '<small>' + esc(String(r.created_at || '').slice(0, 10)) + ' · شراء موثّق</small>' +
-        '</div>';
-      }).join('');
-    }).catch(function () { var wrap3 = $('#homeRevsWrap'); if (wrap3) wrap3.hidden = true; });
-  }
-
   function renderChrome() {
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
@@ -579,7 +556,6 @@
       }).join('');
 
       wireSliders(box);
-      renderHomeRevs();
 
     }).catch(function (e) {
       box.innerHTML = '<div class="empty">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
@@ -1252,7 +1228,7 @@
       var nm = ($('#coName') || {}).value || '';
       var ph = String(($('#coPhone') || {}).value || '').replace(/\D/g, '');
       var gov = ($('#coGov') || {}).value || '';
-      var city = ($('#coCity') || {}).value || '';
+      var city = cityValue($('#coCity'));
       var addr = ($('#coAddr') || {}).value || '';
       var qty = Math.max(1, Number(($('#coQty') || {}).value) || 1);
       var note = ($('#coNote') || {}).value || '';
@@ -1260,7 +1236,7 @@
       if (nm.trim().length < 3) return fail('اكتب اسمك بالكامل');
       if (!/^01[0-9]{9}$/.test(ph)) return fail('رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
       if (!gov) return fail('اختار المحافظة');
-      if (!city) return fail('اختار المدينة / المنطقة');
+      if (!city) return fail('اختار المدينة / المنطقة — أو اختار «أخرى» واكتبها');
       if (!isBundle && qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
       var payInfo = ($('#coPayInfo') ? ($('#coPayInfo').value || '').trim() : '');
       if (cbUnit > 0 && cashMode() === 'customer' && !isBundle && payInfo.length < 4) {
@@ -1865,13 +1841,54 @@
     sel.innerHTML = '<option value="">اختار المحافظة</option>' +
       govs.map(function (g) { return '<option' + (g === current ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('');
   }
+  /* ===== المحافظة / المدينة =====
+     لو المدينة مش في القايمة، العميل يختار «أخرى» ويكتبها بإيده.
+     ولو ملف المحافظات مش محمّل لأي سبب، «أخرى» بيفضل موجود عشان الطلب يكمل. */
+  var CITY_OTHER = '__other__';
+  function cityOtherInput(sel) {
+    if (!sel) return null;
+    var id = (sel.id || 'city') + 'Other';
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('input');
+      el.type = 'text';
+      el.id = id;
+      el.className = 'city-other';
+      el.placeholder = 'اكتب المدينة / المنطقة';
+      el.autocomplete = 'address-level2';
+      el.hidden = true;
+      if (sel.parentNode) sel.parentNode.insertBefore(el, sel.nextSibling);
+    }
+    return el;
+  }
+  function syncCityOther(sel) {
+    var el = cityOtherInput(sel);
+    if (!el) return;
+    var on = sel.value === CITY_OTHER;
+    el.hidden = !on;
+    if (!on) el.value = '';
+    else el.focus();
+  }
+  function cityValue(sel) {
+    if (!sel) return '';
+    if (sel.value === CITY_OTHER) {
+      var el = cityOtherInput(sel);
+      return ((el && el.value) || '').trim();
+    }
+    return sel.value || '';
+  }
   function fillCities(sel, gov, current) {
     if (!sel) return;
     var list = (window.EG && window.EG[gov]) || [];
-    sel.innerHTML = list.length
-      ? '<option value="">اختار المدينة / المنطقة</option>' +
-        list.map(function (c) { return '<option' + (c === current ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('')
-      : '<option value="">اختار المحافظة الأول</option>';
+    var head = list.length
+      ? '<option value="">اختار المدينة / المنطقة</option>'
+      : '<option value="">اختار المدينة / المنطقة (أو اكتبها في «أخرى»)</option>';
+    sel.innerHTML = head +
+      list.map(function (c) { return '<option' + (c === current ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
+      '<option value="' + CITY_OTHER + '">أخرى — اكتب المدينة</option>';
+    var other = cityOtherInput(sel);
+    if (other) { other.hidden = true; other.value = ''; }
+    sel.onchange = function () { syncCityOther(sel); };
   }
 
   /* ---------------- صفحة الدعم ---------------- */
@@ -2300,6 +2317,9 @@
     var run = function () { bootPage(page); };
     loadCats().then(run).catch(run);
   });
+
+  /* متاحة لباقي الصفحات (السلة) عشان نفس سلوك المحافظة/المدينة */
+  window.DSCity = { fill: fillCities, value: cityValue, other: cityOtherInput, sync: syncCityOther, otherValue: CITY_OTHER };
 
   function bootPage(page) {
     if (page === 'home') pageHome();
