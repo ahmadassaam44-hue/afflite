@@ -69,6 +69,18 @@ jobs:
             "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) > 0) as only_num, "
             "count(*) filter (where coalesce(cashback_extra_num,0) = 0 and coalesce(cashback_num,0) = 0) as none, "
             "count(*) as total from public.products;",'cb_break')
+          q("select u.id::text id, u.email, coalesce(m.ref_code,'') ref from auth.users u "
+            "left join public.marketers m on lower(m.email)=lower(u.email) order by u.created_at;",'ids')
+          q("select uid from public.products order by uid limit 3;",'p_uids')
+          q("select id, product_id, marketer_id from public.landing_pages order by id limit 3;",'landings')
+          q("select id, status from public.orders order by id desc limit 3;",'orders')
+          q("select key, label from public.categories order by key limit 3;",'cats')
+          q("select id from public.site_news order by id limit 2;",'news')
+          q("select id from public.homepage_slides order by id limit 2;",'slides')
+          q("select id, gov, price from public.shipping_rates order by id limit 2;",'ship')
+          q("select id from public.bot_faq order by id limit 2;",'faq')
+          q("select id from public.marketer_stores order by id limit 2;",'stores')
+          q("select id from public.customers order by id limit 2;",'custs')
           q("select p.proname, pg_get_function_arguments(p.oid) fargs from pg_proc p "
             "where p.pronamespace='public'::regnamespace order by 1;",'fn_args')
           q("select p.proname, pg_get_function_identity_arguments(p.oid) args, "
