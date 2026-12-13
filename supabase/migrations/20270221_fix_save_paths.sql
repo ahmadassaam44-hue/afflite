@@ -141,3 +141,5 @@ language sql immutable as $f$
 $f$;
 
 grant execute on function public.err_ar(text) to authenticated, anon;
+
+-- apply-run: 2
