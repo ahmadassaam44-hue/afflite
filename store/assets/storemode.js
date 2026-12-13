@@ -129,12 +129,7 @@
     hero.className = 'mk-hero-wrap';
     hero.id = 'mkHero';
     hero.innerHTML = '<div class="shop-hero">' +
-        '<div class="hero-top"><div>' +
-          '<h1>' + esc(st.name || 'متجري') + '</h1>' +
-          (st.tagline ? '<p>' + esc(st.tagline) + '</p>' : '') +
-        '</div>' +
-        (wa ? '<a href="https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '" target="_blank" rel="noopener">كلم البائع</a>' : '') +
-        '</div>' +
+        (wa ? '<a class="hero-wa" href="https://wa.me/' + (wa.charAt(0) === '0' ? '2' + wa : wa) + '" target="_blank" rel="noopener">💬 كلم البائع</a>' : '') +
         (tiles ? '<div class="hero-trends">' + tiles + '</div>' : '') +
       '</div>';
     var main = document.querySelector('main');

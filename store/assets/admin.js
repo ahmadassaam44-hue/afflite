@@ -1758,6 +1758,27 @@
       if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل المسوّقين') + '</td></tr>';
     });
   }
+  /* إرسال إشعار من الأدمن لكل المسوّقين أو لواحد */
+  $('#admNotifSend') && ($('#admNotifSend').onclick = function () {
+    var btn = this, st = $('#admNotifState');
+    var title = (($('#admNotifTitle') || {}).value || '').trim();
+    var body = (($('#admNotifBody') || {}).value || '').trim();
+    var email = (($('#admNotifEmail') || {}).value || '').trim();
+    if (!title) { if (st) st.textContent = 'اكتب عنوان الإشعار الأول'; return; }
+    btn.disabled = true; btn.textContent = 'بيبعت…';
+    if (st) st.textContent = '';
+    SB.adminNotify(title, body, email || null).then(function (n) {
+      btn.disabled = false; btn.textContent = 'ابعت الإشعار';
+      if (st) st.textContent = 'اتبعث لـ ' + (Number(n) || 0) + ' مسوّق ✅';
+      toast('الإشعار اتبعت');
+      if ($('#admNotifTitle')) $('#admNotifTitle').value = '';
+      if ($('#admNotifBody')) $('#admNotifBody').value = '';
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'ابعت الإشعار';
+      if (st) st.textContent = 'مقدرناش نبعت: ' + (x.message || x);
+    });
+  });
+
   $('#admMkSearch') && $('#admMkSearch').addEventListener('input', function () {
     clearTimeout(window.__mkT);
     var v = this.value;

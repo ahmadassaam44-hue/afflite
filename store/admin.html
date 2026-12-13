@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122zn" />
-<link rel="stylesheet" href="assets/store.css?v=20270122zn" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270122zo" />
+<link rel="stylesheet" href="assets/store.css?v=20270122zo" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,9 +19,9 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270122zn" />
-<link rel="stylesheet" href="assets/dash.css?v=20270122zn" />
-<link rel="stylesheet" href="assets/chrome.css?v=20270122zn" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122zo" />
+<link rel="stylesheet" href="assets/dash.css?v=20270122zo" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270122zo" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -481,6 +481,29 @@
         </div>
         <p class="hint" id="admMkCount"></p>
       </div>
+
+      <div class="panel" style="margin-top:.8rem">
+        <div class="db-head">
+          <h3 style="margin:0; font-family:var(--font-head); font-size:1.05rem">إشعار للمسوّقين</h3>
+          <span class="hint" style="margin:0">بيوصل في جرس الإشعارات 🔔 جوه لوحة المسوّق</span>
+        </div>
+        <p class="hint" style="margin:.2rem 0 .6rem">أي تحديث حالة طلب، طلب سحب، أو منتج جديد بتضيفه — المسوّق بيوصله إشعار تلقائي. من هنا تقدر كمان تبعت إشعار بكلامك.</p>
+        <div style="display:grid; gap:.5rem; grid-template-columns:1fr 1fr">
+          <label style="display:block; font-size:.8rem; font-weight:800">العنوان
+            <input id="admNotifTitle" type="text" placeholder="مثال: تحديث أسعار الشحن" style="width:100%; margin-top:.25rem" />
+          </label>
+          <label style="display:block; font-size:.8rem; font-weight:800">لإيميل معيّن (سيبه فاضي = كل المسوّقين)
+            <input id="admNotifEmail" type="email" dir="ltr" placeholder="marketer@mail.com" style="width:100%; margin-top:.25rem" />
+          </label>
+          <label style="display:block; font-size:.8rem; font-weight:800; grid-column:1 / -1">النص (اختياري)
+            <textarea id="admNotifBody" rows="2" style="width:100%; margin-top:.25rem"></textarea>
+          </label>
+        </div>
+        <div class="db-actions" style="display:flex; gap:.5rem; align-items:center; margin-top:.5rem; flex-wrap:wrap">
+          <button type="button" class="btn btn-brand btn-sm" id="admNotifSend">ابعت الإشعار</button>
+          <span class="hint" id="admNotifState" style="margin:0"></span>
+        </div>
+      </div>
     </section>
 
     <section class="adm-pane" id="ap-cashback" hidden>
@@ -552,11 +575,11 @@
   </div>
 </div>
 
-<script src="assets/eg-cities.js?v=20270122zn"></script>
-<script src="assets/i18n.js?v=20270122zn"></script>
-<script src="assets/sb.js?v=20270122zn"></script>
-<script src="assets/store.js?v=20270122zn"></script>
-<script src="assets/xlsx.full.min.js?v=20270122zn"></script>
-<script src="assets/admin.js?v=20270122zn"></script>
+<script src="assets/eg-cities.js?v=20270122zo"></script>
+<script src="assets/i18n.js?v=20270122zo"></script>
+<script src="assets/sb.js?v=20270122zo"></script>
+<script src="assets/store.js?v=20270122zo"></script>
+<script src="assets/xlsx.full.min.js?v=20270122zo"></script>
+<script src="assets/admin.js?v=20270122zo"></script>
 </body>
 </html>

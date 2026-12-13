@@ -729,6 +729,32 @@
   }
 
   /* ---------------- أيقونات السلة/المفضلة/الإشعارات فوق ---------------- */
+  /* الإشعارات: تعليم كمقروءة + تحديث كل دقيقة */
+  function markNotifsRead() {
+    var unread = (ST.notifs || []).filter(function (n) { return !n.read; });
+    if (!unread.length || !SB.notifsRead) return;
+    SB.notifsRead().then(function () {
+      (ST.notifs || []).forEach(function (n) { n.read = true; });
+      var nb = $('#notifBadge');
+      if (nb) { nb.textContent = ''; nb.classList.remove('on'); }
+      if ($('#navNotifs')) $('#navNotifs').textContent = '';
+      paintNotifs();
+    }).catch(function () {});
+  }
+  function refreshNotifs() {
+    if (!SB.myNotifs || !SB.user()) return;
+    SB.myNotifs().then(function (rows) {
+      var before = (ST.notifs || []).filter(function (n) { return !n.read; }).length;
+      ST.notifs = rows || [];
+      var after = ST.notifs.filter(function (n) { return !n.read; }).length;
+      var nb = $('#notifBadge');
+      if (nb) { nb.textContent = after ? after.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', after > 0); }
+      if ($('#navNotifs')) $('#navNotifs').textContent = after ? String(after) : '';
+      if (after > before) toast('عندك إشعار جديد 🔔');
+      paintNotifs();
+    }).catch(function () {});
+  }
+
   function paintTopWidgets() {
     var cartN = 0, wishN = 0;
     try {
@@ -748,6 +774,7 @@
         e.stopPropagation();
         pop.hidden = !pop.hidden;
         if (!pop.hidden) {
+          markNotifsRead();
           pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
             ((ST.notifs || []).length ? ST.notifs.slice(0, 6).map(function (n) {
               return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
@@ -1785,6 +1812,7 @@
     } catch (e) {}
 
     paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile(); paintTrack();
+    setInterval(refreshNotifs, 60000);
     paintReports(); paintTeam(); paintShipping(); paintTopWidgets(); paintRequests();
     loadShip();
     loadCalc();

@@ -686,6 +686,20 @@
     });
   }
 
+  /* تعليم الإشعارات كمقروءة (كلها أو واحد) */
+  function notifsRead(id) {
+    var body = (id == null) ? {} : { p_id: Number(id) };
+    return rpc('my_notifs_read', body).catch(function () { return 0; });
+  }
+  /* الأدمن: إشعار لكل المسوّقين أو لواحد بعينه */
+  function adminNotify(title, body, email) {
+    return rpc('admin_notify', {
+      p_title: String(title || ''),
+      p_body: body == null ? '' : String(body),
+      p_email: email ? String(email) : null
+    });
+  }
+
   function myNotifs() {
     var u = user();
     if (!u || !u.email) return Promise.resolve([]);
@@ -1282,6 +1296,8 @@
     myStats: myStats,
     myCommissions: myCommissions,
     myNotifs: myNotifs,
+    notifsRead: notifsRead,
+    adminNotify: adminNotify,
     visitorId: visitorId,
     CAT_AR: { home: 'المنزل والمطبخ', elec: 'إلكترونيات', health: 'الصحة والجمال', tools: 'أدوات' },
     money: money,
