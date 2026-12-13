@@ -923,6 +923,7 @@
       var commExtra = isMarketerLink ? (Number(p.commission) || 0) : 0;
       var basePrice = Number(p.price) || 0;
       var sell = pinned > 0 ? pinned : (basePrice + commExtra);
+      try { if (window.DSPixels) window.DSPixels.view({ name: p.name, value: sell }); } catch (e) {}
       var siteLabel = p._storeName || 'لانج-lang';
       document.title = p.name + ' | ' + siteLabel;
       if (p._storeName && qs('ref')) {
@@ -1307,6 +1308,7 @@
         ref: refCode() || null
       }).then(function (o) {
         modal.hidden = true; document.body.style.overflow = '';
+        try { if (window.DSPixels) window.DSPixels.purchase({ value: grand, id: (o && (o.order_no || o.id)) || '' }); } catch (e) {}
         var box = $('#productDetail');
         if (box) {
           box.insertAdjacentHTML('afterbegin',
