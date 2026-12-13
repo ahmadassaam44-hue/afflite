@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:40:41Z",
+ "at": "2026-12-13T20:42:51Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -1089,6 +1089,280 @@
    "args": "",
    "auth_ok": true,
    "anon_ok": true
+  }
+ ],
+ "policies": [
+  {
+   "tablename": "app_admins",
+   "policyname": "app_admins_self",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(lower(email) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
+   "with_check": null
+  },
+  {
+   "tablename": "bonus_tiers",
+   "policyname": "bonus_tiers_public_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "bot_faq",
+   "policyname": "bot_faq_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "(active = true)",
+   "with_check": null
+  },
+  {
+   "tablename": "categories",
+   "policyname": "categories_public_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "categories",
+   "policyname": "cat_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "commissions",
+   "policyname": "commissions_own_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "(marketer_ref = my_ref_code())",
+   "with_check": null
+  },
+  {
+   "tablename": "customers",
+   "policyname": "customers_own_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "(ref_code = my_ref_code())",
+   "with_check": null
+  },
+  {
+   "tablename": "homepage_slides",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "(active = true)",
+   "with_check": null
+  },
+  {
+   "tablename": "marketers",
+   "policyname": "marketers_own_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "((lower(email) = my_email()) AND (my_email() <> ''::text))",
+   "with_check": null
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifs_own_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "((lower(user_email) = my_email()) AND (my_email() <> ''::text))",
+   "with_check": null
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifs_own_update",
+   "cmd": "UPDATE",
+   "roles": "{public}",
+   "qual": "((lower(user_email) = my_email()) AND (my_email() <> ''::text))",
+   "with_check": null
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_public_insert",
+   "cmd": "INSERT",
+   "roles": "{anon,authenticated}",
+   "qual": null,
+   "with_check": "true"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_guest_insert",
+   "cmd": "INSERT",
+   "roles": "{public}",
+   "qual": null,
+   "with_check": "true"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select",
+   "cmd": "SELECT",
+   "roles": "{anon,authenticated}",
+   "qual": "(lower(COALESCE(user_email, ''::text)) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
+   "with_check": null
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "((marketer_ref IS NOT NULL) AND (marketer_ref = my_ref_code()))",
+   "with_check": null
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert",
+   "cmd": "INSERT",
+   "roles": "{public}",
+   "qual": null,
+   "with_check": "((lower(marketer_email) = my_email()) AND (my_email() <> ''::text) AND (status = 'قيد المراجعة'::text) AND (amount > (0)::numeric))"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "((lower(marketer_email) = my_email()) AND (my_email() <> ''::text))",
+   "with_check": null
+  },
+  {
+   "tablename": "platforms",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "product_requests",
+   "policyname": "pr_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "true"
+  },
+  {
+   "tablename": "product_requests",
+   "policyname": "pr_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(lower(COALESCE(marketer_email, ''::text)) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
+   "with_check": null
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public write",
+   "cmd": "INSERT",
+   "roles": "{public}",
+   "qual": null,
+   "with_check": "true"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public update",
+   "cmd": "UPDATE",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "products",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write",
+   "cmd": "INSERT",
+   "roles": "{anon,authenticated}",
+   "qual": null,
+   "with_check": "true"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert",
+   "cmd": "INSERT",
+   "roles": "{public}",
+   "qual": null,
+   "with_check": "true"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read",
+   "cmd": "SELECT",
+   "roles": "{anon,authenticated}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "services",
+   "policyname": "services_public_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "(active = true)",
+   "with_check": null
+  },
+  {
+   "tablename": "shipping",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "shipping_rates",
+   "policyname": "ship_read",
+   "cmd": "SELECT",
+   "roles": "{anon,authenticated}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "shipping_rates",
+   "policyname": "shipping_rates_public_read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "site_news",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
+  },
+  {
+   "tablename": "site_stats",
+   "policyname": "public read",
+   "cmd": "SELECT",
+   "roles": "{public}",
+   "qual": "true",
+   "with_check": null
   }
  ],
  "tbl_grants": [
