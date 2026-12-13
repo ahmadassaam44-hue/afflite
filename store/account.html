@@ -7,9 +7,9 @@
 <meta name="description" content="حساب العميل في لانج-lang — تابع رصيد الكاش باك، استخدمه كخصم على أوردراتك، اطلب سحب، واطلب أي منتج." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122za" />
-<link rel="stylesheet" href="assets/store.css?v=20270122za" />
-<link rel="stylesheet" href="assets/theme.css?v=20270122za" />
+<link rel="stylesheet" href="assets/style.css?v=20270122zb" />
+<link rel="stylesheet" href="assets/store.css?v=20270122zb" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122zb" />
 <style>
   .acc-wrap{max-width:900px; margin:1rem auto 2.5rem; padding:0 1rem}
   .acc-card{background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1.1rem 1.2rem; box-shadow:0 14px 34px rgba(15,20,45,.07); margin-bottom:1rem}
@@ -48,7 +48,7 @@
     .acc-form{grid-template-columns:1fr}
   }
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20270122za" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270122zb" />
 </head>
 <body data-page="account">
 
@@ -170,8 +170,8 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/i18n.js?v=20270122za"></script>
-<script src="assets/sb.js?v=20270122za"></script>
+<script src="assets/i18n.js?v=20270122zb"></script>
+<script src="assets/sb.js?v=20270122zb"></script>
 <script>
 (function () {
   'use strict';
@@ -287,15 +287,19 @@
     if (pass.length < 8) return msg($('#suMsg'), 'الباسورد لازم 8 حروف على الأقل', false);
     btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
     SB.signUp(mail, pass, nm, ph, {}).then(function (d) {
-      /* لو محتاج تأكيد إيميل هيبقى فيه session بعد التأكيد */
-      if (!SB.user()) {
-        msg($('#suMsg'), 'اتعمل الحساب ✅ — لو طلبنا تأكيد الإيميل، افتح الرسالة وبعدها سجّل دخول.', true);
-        btn.disabled = false; btn.textContent = 'اعمل حساب عميل';
-        return;
-      }
-      return SB.custProfileSave(nm, ph).then(function (res) {
-        if (res) paint(res); else location.reload();
-      }).catch(function () { location.reload(); });
+      /* الدخول تلقائي بعد التسجيل — ولو مفيش session بنعمل دخول مباشر */
+      var go = SB.user() ? Promise.resolve() : SB.signIn(mail, pass).catch(function () {});
+      return go.then(function () {
+        if (!SB.user()) {
+          msg($('#suMsg'), 'اتعمل الحساب ✅ — سجّل دخول بالإيميل والباسورد.', true);
+          btn.disabled = false; btn.textContent = 'اعمل حساب عميل';
+          return;
+        }
+        return SB.custProfileSave(nm, ph).then(function (res) {
+          if (res) { paint(res); msg($('#suMsg'), '', true); }
+          else location.reload();
+        }).catch(function () { location.reload(); });
+      });
     }).catch(function (x) {
       btn.disabled = false; btn.textContent = 'اعمل حساب عميل';
       msg($('#suMsg'), 'مقدرناش نعمل الحساب: ' + (x.message || x), false);

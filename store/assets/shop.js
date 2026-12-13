@@ -97,7 +97,9 @@
         (save > 0 ? '<div class="cs-row save"><span>خصم الكمية (7%)</span><b>-' + money(save) + '</b></div>' : '') +
         '<div class="cs-row"><span>الشحن <small style="color:var(--muted); font-weight:700">(مرة واحدة للطلب كله)</small></span><b>' + money(ship) + '</b>' +
           (ship ? '' : ' <small style="color:var(--muted); font-weight:600">اختار المحافظة</small>') + '</div>' +
-        '<div class="cs-row total"><span>الإجمالي</span><b>' + money(total + ship) + '</b></div>';
+        (balUse(total + ship) > 0
+          ? '<div class="cs-row save"><span>خصم من رصيدك</span><b>-' + money(balUse(total + ship)) + '</b></div>' : '') +
+        '<div class="cs-row total"><span>الإجمالي</span><b>' + money(total + ship - balUse(total + ship)) + '</b></div>';
     }
   }
 
@@ -153,6 +155,13 @@
   function b64(v) {
     try { return btoa(unescape(encodeURIComponent(String(v || '')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
     catch (e) { return encodeURIComponent(String(v || '')); }
+  }
+
+  var BAL = 0;      /* رصيد كاش باك العميل المتاح (لو مسجّل) */
+  function balUse(total) {
+    var cb = document.getElementById('cUseBal');
+    if (!cb || !cb.checked || BAL <= 0) return 0;
+    return Math.min(BAL, Math.max(0, Number(total) || 0));
   }
 
   /* ---------------- إتمام الطلب من السلة ---------------- */
@@ -215,6 +224,7 @@
       });
       var freeMin = Number(window.__freeShipMin) || 0;
       var ship = (freeMin > 0 && goods >= freeMin) ? 0 : shipOf(gov);
+      var useBal = balUse(goods + ship);
       var unitsLabel = units.toLocaleString('ar-EG');
       var headName = items.length === 1
         ? items[0].name
@@ -225,7 +235,7 @@
         name: headName,
         qty: units,
         price: Math.round((goods / (units || 1)) * 100) / 100,
-        total: goods + ship,
+        total: Math.max(0, goods + ship - useBal),
         shipping: ship,
         items: payItems,
         note: note,
@@ -239,6 +249,10 @@
 
       oneOrder.then(function (o) {
         var ok = o ? [o] : [];
+        var ord = (o && o.row) ? o.row : (o || {});
+        if (useBal > 0 && SB.custUseBalance && (ord.id || ord.order_no)) {
+          SB.custUseBalance(ord.id || ord.order_no, useBal).catch(function () {});
+        }
         write(CART_KEY, []);
         updateBadges(); renderCart();
         var box = $('#cDone');
@@ -250,7 +264,8 @@
             (items.length > 1 ? ' — كلهم في <b>أوردر واحد</b> وشحن واحد' : '') + '<br>' +
             'الشحن: <b>' + (ship ? money(ship) : 'مجاني') + '</b>' +
             (items.length > 1 ? ' <small>(مرة واحدة للطلب كله)</small>' : '') + '<br>' +
-            'الإجمالي: <b>' + money(goods + ship) + '</b><br>' +
+            (useBal > 0 ? 'خصم من رصيدك: <b>-' + money(useBal) + '</b><br>' : '') +
+            'الإجمالي: <b>' + money(goods + ship - useBal) + '</b><br>' +
             'هنتواصل معاك على <b>' + esc(phone) + '</b> خلال 24 ساعة لتأكيد الطلب والشحن.<br><br>' +
             '<a class="btn btn-soft btn-sm" href="products.html">أكمل التسوق</a> ' +
             '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a><br/><br/>' +
@@ -274,6 +289,18 @@
       }).catch(function () {});
     }
     if ($('#cartList')) { renderCart(); wireCheckout(); loadShip(); }
+    /* رصيد كاش باك العميل (لو مسجّل دخول) */
+    if ($('#cBalBox') && window.SB && SB.user() && SB.custMe) {
+      SB.custMe().then(function (d) {
+        BAL = Math.max(0, Number(d && d.wallet && d.wallet.available) || 0);
+        if (BAL > 0) {
+          $('#cBalBox').hidden = false;
+          if ($('#cBalVal')) $('#cBalVal').textContent = SB.money(BAL);
+          if ($('#cUseBal')) $('#cUseBal').onchange = renderCart;
+          renderCart();
+        }
+      }).catch(function () {});
+    }
     if ($('#wishGrid')) renderWish();
   });
 })();

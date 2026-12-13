@@ -1002,12 +1002,14 @@
             '<div class="pdp-sub">كود المنتج: <b>' + esc(String(p.ext_id || p.key || '—').slice(0, 18)) + '</b>' +
               ' · ' + (stock > 0 ? 'متاح للطلب' : 'غير متاح حاليًا') + '</div>' +
 
-            '<div class="pdp-prices">' +
-              '<span class="pdp-now">' + window.SB.money(sell) + '</span>' +
-              (offP ? '<s class="pdp-was">' + window.SB.money(p.old_price) + '</s>' +
-                '<span class="pdp-off">-' + offP + '%</span>' : '') +
+            '<div class="pdp-pricebox">' +
+              '<div class="pdp-prices">' +
+                '<span class="pdp-now">' + window.SB.money(sell) + '</span>' +
+                (offP ? '<s class="pdp-was">' + window.SB.money(p.old_price) + '</s>' +
+                  '<span class="pdp-off">-' + offP + '%</span>' : '') +
+              '</div>' +
+              (saveAmt > 0 ? '<div class="pdp-save">وفّر ' + window.SB.money(saveAmt) + '</div>' : '') +
             '</div>' +
-            (saveAmt > 0 ? '<div class="pdp-save">وفّر ' + window.SB.money(saveAmt) + '</div>' : '') +
 
             facts +
             colorsHtml + sizesHtml +

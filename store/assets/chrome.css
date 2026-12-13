@@ -712,3 +712,24 @@ body.theme-navy .store-bar .sb-logo{background:linear-gradient(135deg,#1e293b,#4
   .pdp-now{font-size:1.55rem}
   .pdp-revs .rev-summary{grid-template-columns:1fr}
 }
+
+/* تظبيطات مطابقة للتصميم المرجعي */
+.pdp-pricebox{border:1px solid #e6e9f5; background:linear-gradient(135deg,#f7f9ff,#fff6ee);
+  border-radius:16px; padding:.7rem .85rem; margin-top:.25rem}
+.pdp-pricebox .pdp-prices{margin:0}
+.pdp-pricebox .pdp-now{color:#111827; font-size:2rem}
+.pdp-pricebox .pdp-old,
+.pdp-pricebox .pdp-was{color:#9aa1b8}
+.pdp-pricebox .pdp-save{margin-top:.2rem; color:#c2410c; font-weight:900}
+.pdp-cta{background:#f97316; background-image:none; box-shadow:0 10px 22px rgba(249,115,22,.3)}
+.pdp-cta:hover{background:#ea580c}
+.pdp-q summary::after{
+  content:'+'; float:left; width:22px; height:22px; line-height:20px; text-align:center;
+  border-radius:999px; background:#eef0ff; color:#4338ca; font-weight:900; font-size:.95rem;
+}
+.pdp-q[open] summary::after{content:'−'; background:#4338ca; color:#fff}
+.pdp-revs .rev-summary{background:linear-gradient(135deg,#fffdf7,#fff); border-color:#f3e8d6}
+.pdp-revs .rev-avg b{font-size:2.3rem; color:#111827}
+.pdp-revs .rev-avg small{color:#8b92ab; font-weight:800}
+.pdp-revs .rev-bar i b{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.pdp-tabbar button.on{box-shadow:0 -3px 0 #f97316 inset}
