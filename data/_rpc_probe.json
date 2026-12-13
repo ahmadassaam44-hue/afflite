@@ -1,6 +1,11 @@
 {
- "at": "2026-12-13T21:26:06Z",
+ "at": "2026-12-13T21:28:36Z",
  "probe_admin": [
+  {
+   "fn": "admin_orders",
+   "ok": false,
+   "msg": "function public.admin_orders(unknown) does not exist"
+  },
   {
    "fn": "admin_user_save",
    "ok": false,
@@ -17,7 +22,27 @@
    "msg": "PROBE_OK"
   },
   {
+   "fn": "admin_categories_admin",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_cust_queue",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "admin_cust_set",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_customer_cashback",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_faq_list",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -57,7 +82,17 @@
    "msg": "PROBE_OK"
   },
   {
+   "fn": "admin_product",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "admin_product_delete",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "admin_product_requests",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -132,6 +167,11 @@
    "msg": "PROBE_OK"
   },
   {
+   "fn": "admin_unread_msgs",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "admin_update_product",
    "ok": true,
    "msg": "PROBE_OK"
@@ -169,12 +209,32 @@
    "msg": "اكتب رقم المحفظة أو الحساب صح"
   },
   {
+   "fn": "bonus_tiers_list",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "bot_faq_all",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "categories_all",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
    "fn": "marketer_confirm_order",
    "ok": true,
    "msg": "PROBE_OK"
   },
   {
    "fn": "my_bonus",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_calc",
    "ok": true,
    "msg": "PROBE_OK"
   },
@@ -220,6 +280,11 @@
   },
   {
    "fn": "my_product_requests",
+   "ok": true,
+   "msg": "PROBE_OK"
+  },
+  {
+   "fn": "my_product_requests2",
    "ok": true,
    "msg": "PROBE_OK"
   },
