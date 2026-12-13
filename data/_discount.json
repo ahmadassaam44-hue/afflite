@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T20:46:39Z",
+ "at": "2026-12-13T20:49:16Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -229,6 +229,83 @@
    "only_num": 0,
    "none": 0,
    "total": 159
+  }
+ ],
+ "ids": [
+  {
+   "id": "7d919272-bb3d-460f-9643-0377853d4025",
+   "email": "ahmadassaam44@gmail.com",
+   "ref": ""
+  },
+  {
+   "id": "c52348f8-2cc7-433a-b4ee-c33e11c48c6d",
+   "email": "asd@gmail.com",
+   "ref": "C7962E8"
+  },
+  {
+   "id": "ac353171-5f5b-40cd-8b87-b2707443cef8",
+   "email": "amdin@lang.com",
+   "ref": ""
+  },
+  {
+   "id": "e991ec8f-93fb-4ecb-85b7-f57c6708dc60",
+   "email": "admin@lang.com",
+   "ref": "753333D"
+  }
+ ],
+ "p_uids": [
+  {
+   "uid": "angazny#2349"
+  },
+  {
+   "uid": "angazny#2780"
+  },
+  {
+   "uid": "angazny#2882"
+  }
+ ],
+ "landings": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"marketer_id\\\" does not exist\\nLINE 1: select id, product_id, marketer_id from public.landing_pages order by id limit 3;\\n                               ^\\n\"}"
+ },
+ "orders": [
+  {
+   "id": 785,
+   "status": "جديد"
+  },
+  {
+   "id": 742,
+   "status": "جديد"
+  }
+ ],
+ "cats": [
+  {
+   "key": "acc",
+   "label": "إكسسوارات وشنط"
+  },
+  {
+   "key": "beauty",
+   "label": "الصحة والجمال"
+  },
+  {
+   "key": "car",
+   "label": "مستلزمات السيارات"
+  }
+ ],
+ "news": [],
+ "slides": [],
+ "ship": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nLINE 1: select id, gov, price from public.shipping_rates order by id limit 2;\\n               ^\\n\"}"
+ },
+ "faq": [],
+ "stores": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42703: column \\\"id\\\" does not exist\\nLINE 1: select id from public.marketer_stores order by id limit 2;\\n               ^\\n\"}"
+ },
+ "custs": [
+  {
+   "id": 11
+  },
+  {
+   "id": 12
   }
  ],
  "fn_args": [
