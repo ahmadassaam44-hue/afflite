@@ -64,7 +64,7 @@ def probe(uid, email, calls):
         "  perform set_config('request.jwt.claim.email','%s',true);%s\n"
         "end $do$;\n"
         "select fn, ok, msg from public._rpc_diag order by ok, fn;\n"
-    ) % (uid, email, uid, uid, email, ''.join(body))
+    ) % (uid, email, uid, email, ''.join(body))
     return sql
 
 
