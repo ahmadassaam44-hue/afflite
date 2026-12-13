@@ -157,15 +157,54 @@ CUST_CALLS = [
 ]
 
 
+def probe_rest():
+    """اختبار الإدخال المباشر (REST) من غير تسجيل دخول وبحساب عميل — زي التقييمات."""
+    return """
+drop table if exists public._rpc_diag;
+create table public._rpc_diag(fn text, ok boolean, msg text);
+do $do$
+declare m text; uid2 text;
+begin
+  uid2 := (select uid from public.products limit 1);
+  perform set_config('role','anon',true);
+  begin
+    insert into public.reviews (product_uid, user_name, rating, comment)
+    values (uid2, 'زائر', 5, 'تجربة');
+    raise exception 'PROBE_OK';
+  exception when others then m := SQLERRM; end;
+  insert into public._rpc_diag values ('reviews_insert_anon', m='PROBE_OK', m); m:=null;
+
+  perform set_config('role','authenticated',true);
+  perform set_config('request.jwt.claims','{"sub":"%s","email":"ahmadassaam44@gmail.com",'
+                     '"role":"authenticated","aud":"authenticated"}',true);
+  begin
+    insert into public.reviews (product_uid, user_name, rating, comment)
+    values (uid2, 'عميل', 5, 'تجربة');
+    raise exception 'PROBE_OK';
+  exception when others then m := SQLERRM; end;
+  insert into public._rpc_diag values ('reviews_insert_user', m='PROBE_OK', m); m:=null;
+
+  begin
+    insert into public.orders (pname, customer_name, customer_phone, city, total, status)
+    values ('تجربة', 'زائر', '01012345678', 'القاهرة', 100, 'جديد');
+    raise exception 'PROBE_OK';
+  exception when others then m := SQLERRM; end;
+  insert into public._rpc_diag values ('orders_insert_user', m='PROBE_OK', m); m:=null;
+end $do$;
+select fn, ok, msg from public._rpc_diag order by ok, fn;
+""" % CUST
+
+
 def main():
     q(probe(ADMIN, 'admin@lang.com', ADMIN_CALLS), 'probe_admin')
     q(probe(MARK, 'asd@gmail.com', MARK_CALLS), 'probe_marketer')
     q(probe(CUST, 'ahmadassaam44@gmail.com', CUST_CALLS), 'probe_customer')
+    q(probe_rest(), 'probe_rest')
     q("drop table if exists public._rpc_diag;", 'cleanup')
     path = os.path.join(os.path.dirname(__file__), '..', '..', 'data', '_rpc_probe.json')
     with open(os.path.normpath(path), 'w', encoding='utf-8') as f:
         f.write(json.dumps(out, ensure_ascii=False, indent=1))
-    for k in ('probe_admin', 'probe_marketer', 'probe_customer'):
+    for k in ('probe_admin', 'probe_marketer', 'probe_customer', 'probe_rest'):
         v = out.get(k)
         if isinstance(v, dict):
             print(k, 'ERROR', json.dumps(v, ensure_ascii=False)[:800])
