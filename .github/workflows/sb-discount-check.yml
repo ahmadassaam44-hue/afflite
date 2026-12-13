@@ -98,6 +98,9 @@ jobs:
             "where p.prosrc ilike '%insert into products%' or p.prosrc ilike '%insert into public.products%' order by 1;",'addprod_fns')
           q("select nspname from pg_namespace where nspname not like 'pg_%' and nspname<>'information_schema' order by 1;",'schemas')
           q("select setdatabase_tablespace as x from (select current_database() as db) t;",'db')
+          q("select p.oid::text oid, p.proname, pg_get_function_identity_arguments(p.oid) args, p.prosrc "
+            "from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in "
+            "('cust_me','my_ship_charges','admin_add_product','admin_set_order_status','marketer_confirm_order','order_detail') order by 2;",'fnsrc')
           q("select table_name, column_name, data_type from information_schema.columns "
             "where table_schema='public' and column_name in ('id','uid','key','email','ref_code') "
             "and table_name in ('orders','products','product_requests','cust_requests','cust_withdrawals',"
