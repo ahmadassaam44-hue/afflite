@@ -106,6 +106,52 @@
       try { loadTab(t); } catch (x) { console.warn('tab load failed', t, x); }
     });
   });
+  /* ---------------- طابور العملاء (سحب رصيد + طلبات منتجات) ---------------- */
+  function loadCustQueue() {
+    var wd = $('#admCustWd'), rq = $('#admCustRq');
+    if (wd) wd.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
+    if (!SB.adminCustQueue) return;
+    SB.adminCustQueue().then(function (d) {
+      d = d || {};
+      var W = d.withdrawals || [], R = d.requests || [];
+      if (wd) wd.innerHTML = W.length ? W.map(function (w) {
+        return '<div class="req-item"><div><b>' + esc(w.amount) + ' ج — ' + esc(w.email) + '</b>' +
+          '<small>' + esc(w.method || '') + ' · ' + esc(w.account || '') + ' · ' + esc(String(w.created_at || '').slice(0, 10)) + '</small>' +
+          '<small dir="ltr">' + esc(w.phone || '') + '</small></div>' +
+          '<div style="display:flex; gap:.3rem; flex-wrap:wrap">' +
+          (String(w.status) === 'pending'
+            ? '<button type="button" class="btn btn-brand btn-sm" data-cw="' + esc(w.id) + '" data-st="paid">تم الدفع</button>' +
+              '<button type="button" class="btn btn-ghost2 btn-sm" data-cw="' + esc(w.id) + '" data-st="rejected">رفض</button>'
+            : '<span class="acc-tag">' + esc(w.status) + '</span>') +
+          '</div></div>';
+      }).join('') : '<div class="dash-empty">مفيش طلبات سحب</div>';
+      if (rq) rq.innerHTML = R.length ? R.map(function (r) {
+        return '<div class="req-item"><div><b>' + esc(r.title) + '</b>' +
+          '<small>' + esc(r.email) + ' · ' + esc(String(r.created_at || '').slice(0, 10)) + '</small>' +
+          (r.note ? '<small>' + esc(String(r.note).slice(0, 140)) + '</small>' : '') +
+          (r.link ? '<small dir="ltr">' + esc(r.link) + '</small>' : '') + '</div>' +
+          '<div style="display:flex; gap:.3rem; flex-wrap:wrap">' +
+          (String(r.status) === 'new'
+            ? '<button type="button" class="btn btn-brand btn-sm" data-cr="' + esc(r.id) + '" data-st="done">تم</button>' +
+              '<button type="button" class="btn btn-ghost2 btn-sm" data-cr="' + esc(r.id) + '" data-st="rejected">رفض</button>'
+            : '<span class="acc-tag">' + esc(r.status) + '</span>') +
+          '</div></div>';
+      }).join('') : '<div class="dash-empty">مفيش طلبات منتجات</div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-cw],[data-cr]'), function (b) {
+        b.onclick = function () {
+          var kind = b.hasAttribute('data-cw') ? 'withdrawal' : 'request';
+          var id = b.getAttribute('data-cw') || b.getAttribute('data-cr');
+          b.disabled = true;
+          SB.adminCustSet(kind, id, b.getAttribute('data-st'), null).then(loadCustQueue)
+            .catch(function (x) { alert(x.message || x); b.disabled = false; });
+        };
+      });
+    }).catch(function (x) {
+      if (wd) wd.innerHTML = '<div class="dash-empty">تعذّر التحميل: ' + esc(x.message || x) + '</div>';
+    });
+  }
+  $('#admCustReload') && $('#admCustReload').addEventListener('click', loadCustQueue);
+
   function loadTab(t) {
       if (t === 'overview') loadOverview();
       if (t === 'marketers') loadMarketers('');
@@ -119,7 +165,7 @@
       if (t === 'shipping') loadShipping();
       if (t === 'payouts') loadPayouts();
       if (t === 'cashback') loadCustCashback();
-      if (t === 'requests') loadRequests();
+      if (t === 'requests') { loadRequests(); loadCustQueue(); }
       if (t === 'customers') loadCustomers((($('#admCustSearch') || {}).value || ''));
       if (t === 'accounts') loadAccounts();
       if (t === 'ai') loadAiStatus();
@@ -1958,4 +2004,71 @@
   loadRequests();
   loadShipping();
   initAI();
+})();
+
+/* ==================== صلاحيات الأدمن (الحساب الأساسي) ==================== */
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  var booted = false;
+  function render(res) {
+    var tb = $('#owRows');
+    var box = $('#ownerBox');
+    if (!tb || !box) return;
+    var list = (res && res.admins) || [];
+    box.hidden = false;
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="4" class="dash-empty">مفيش أدمن غيرك</td></tr>'; return; }
+    tb.innerHTML = list.map(function (a) {
+      return '<tr>' +
+        '<td dir="ltr" style="text-align:start">' + esc(a.email) + '</td>' +
+        '<td>' + (a.is_owner ? '👑 الحساب الأساسي' : '🛡️ أدمن') + '</td>' +
+        '<td dir="ltr" style="text-align:start">' + esc(String(a.granted_at || '').slice(0, 10) || '—') + '</td>' +
+        '<td>' + (a.is_owner ? '—' :
+          '<button type="button" class="btn btn-ghost2 btn-sm" data-ow-revoke="' + esc(a.email) + '">اسحب منه الأدمن</button>') +
+        '</td></tr>';
+    }).join('');
+    Array.prototype.forEach.call(tb.querySelectorAll('[data-ow-revoke]'), function (b) {
+      b.onclick = function () {
+        var mail = b.getAttribute('data-ow-revoke');
+        if (!confirm('تسحب صلاحية الأدمن من ' + mail + '؟')) return;
+        b.disabled = true;
+        window.SB.ownerRevokeAdmin(mail).then(render).catch(function (e) { alert(e.message); b.disabled = false; });
+      };
+    });
+  }
+  function load() {
+    if (booted) return;
+    booted = true;
+    window.SB.isOwner().then(function (yes) {
+      if (!yes) { if ($('#ownerBox')) $('#ownerBox').hidden = true; return; }
+      window.SB.ownerAdmins().then(render).catch(function () {});
+    }).catch(function () {});
+  }
+  var f = $('#owForm');
+  if (f) f.onsubmit = function (e) {
+    e.preventDefault();
+    var st = $('#owState'), btn = $('#owGrant');
+    var mail = ($('#owEmail').value || '').trim();
+    if (!mail) return;
+    if (st) st.textContent = 'بنحفظ…';
+    if (btn) btn.disabled = true;
+    window.SB.ownerGrantAdmin(mail).then(function (res) {
+      if (st) st.textContent = 'اتضاف ✅';
+      if ($('#owEmail')) $('#owEmail').value = '';
+      if (btn) btn.disabled = false;
+      render(res);
+    }).catch(function (x) {
+      if (st) st.textContent = '';
+      if (btn) btn.disabled = false;
+      alert('مقدرناش: ' + (x.message || x));
+    });
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.SB && window.SB.isOwner) setTimeout(load, 600);
+  });
+  window.__ownerAdminLoad = load;
 })();

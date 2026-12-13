@@ -10,6 +10,7 @@
   var NAV = [
     { href: 'index.html', key: 'nav.home', label: 'الرئيسية' },
     { href: 'category.html', key: 'nav.cats', label: 'الأقسام' },
+    { href: 'account.html', key: 'nav.account', label: 'حسابي' },
     { href: 'marketer.html', key: 'nav.marketer', label: 'لوحة المسوّق' }
   ];
   var productsCount = null;
@@ -259,9 +260,9 @@
     if (!acts) { paintShopBadges(); return; }
     var u = window.SB.user();
     acts.innerHTML = shopBarHtml() + (u
-      ? '<a class="ic-btn" href="marketer.html" aria-label="حسابي" title="' +
+      ? '<a class="ic-btn" href="account.html" aria-label="حسابي" title="' +
           esc(u.email || 'حسابي') + '">👤</a>'
-      : '<a class="ic-btn" href="login.html" aria-label="دخول / حسابي" title="دخول / حسابي">👤</a>');
+      : '<a class="ic-btn" href="account.html" aria-label="دخول / حسابي" title="دخول / حسابي">👤</a>');
     wireShop();
   }
 
@@ -1237,6 +1238,20 @@
 
     var u = window.SB.user();
     var meta = (u && u.user_metadata) || {};
+
+    /* رصيد العميل (كاش باك متاح) — يتستخدم كخصم على الأوردر */
+    var BAL = 0;
+    if (u && window.SB.custMe) {
+      window.SB.custMe().then(function (d) {
+        BAL = Math.max(0, Number(d && d.wallet && d.wallet.available) || 0);
+        if (BAL > 0 && $('#coBalBox')) {
+          $('#coBalBox').hidden = false;
+          if ($('#coBalVal')) $('#coBalVal').textContent = window.SB.money(BAL);
+          paint();
+        }
+      }).catch(function () {});
+      if ($('#coUseBal')) $('#coUseBal').onchange = paint;
+    }
     if (u) {
       window.SB.myProfile().then(function (pr) {
         if ($('#coName') && !$('#coName').value) $('#coName').value = (pr && pr.name) || meta.full_name || '';
@@ -1255,12 +1270,16 @@
       var mode = cashMode();
       var cbTotal = isBundle ? 0 : cbUnit * qty;
       var disc = mode === 'discount' ? cbTotal : 0;
-      var total = Math.max(0, line.total + ship - disc);
+      var useBal = ($('#coUseBal') && $('#coUseBal').checked && !isBundle)
+        ? Math.min(BAL, Math.max(0, line.total + ship - disc)) : 0;
+      var total = Math.max(0, line.total + ship - disc - useBal);
       box.innerHTML = 'سعر القطعة: <b>' + window.SB.money(curPrice) + '</b> × ' + qty +
         (line.save ? ' · خصم 7% على القطعة التانية: <b>-' + window.SB.money(line.save) + '</b>' : '') +
         '<br>الشحن: <b>' + (ship ? window.SB.money(ship) : 'بيتحدد بالمحافظة') + '</b>' +
         (disc ? '<br>خصم كاش باك المنتج: <b>-' + window.SB.money(disc) + '</b>' : '') +
+        (useBal ? '<br>خصم من رصيدك: <b>-' + window.SB.money(useBal) + '</b>' : '') +
         '<br>الإجمالي: <b>' + window.SB.money(total) + '</b>';
+      box.setAttribute('data-bal', String(useBal));
       box.setAttribute('data-total', String(total));
     }
 
@@ -1328,7 +1347,9 @@
       var mode = cashMode();
       var cbTotal = isBundle ? 0 : cbUnit * qty;
       var disc = mode === 'discount' ? cbTotal : 0;
-      var grand = Math.max(0, line.total + ship - disc);
+      var useBalSubmit = ($('#coUseBal') && $('#coUseBal').checked && !isBundle)
+        ? Math.min(BAL, Math.max(0, line.total + ship - disc)) : 0;
+      var grand = Math.max(0, line.total + ship - disc - useBalSubmit);
       if (btn) { btn.disabled = true; btn.textContent = 'بنأكد الطلب…'; }
       window.SB.createOrder({
         key: p.key, name: curName, qty: qty, price: unitPrice, shipping: ship,
@@ -1340,12 +1361,17 @@
         ref: refCode() || null
       }).then(function (o) {
         modal.hidden = true; document.body.style.overflow = '';
-        try { if (window.DSPixels) window.DSPixels.purchase({ value: grand, id: (o && (o.order_no || o.id)) || '' }); } catch (e) {}
+        var ord = (o && o.row) ? o.row : (o || {});
+        try { if (window.DSPixels) window.DSPixels.purchase({ value: grand, id: ord.order_no || ord.id || '' }); } catch (e) {}
+        /* خصم الرصيد: بنسجّله على المحفظة بعد ما الأوردر يتعمل */
+        if (useBalSubmit > 0 && window.SB.custUseBalance && (ord.id || ord.order_no)) {
+          window.SB.custUseBalance(ord.id || ord.order_no, useBalSubmit).catch(function () {});
+        }
         var box = $('#productDetail');
         if (box) {
           box.insertAdjacentHTML('afterbegin',
             '<div class="ok-box">تم إرسال طلبك ✅ رقم الطلب: <b>#' +
-            esc((o && (o.order_no || o.id)) || '') + '</b><br>هنتواصل معاك على ' +
+            esc(ord.order_no || ord.id || '') + '</b><br>هنتواصل معاك على ' +
             esc(ph) + ' لتأكيد الطلب قبل الشحن.' +
             (cbTotal > 0
               ? (mode === 'discount'

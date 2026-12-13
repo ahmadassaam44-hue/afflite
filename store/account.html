@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>حسابي | لانج-lang</title>
+<meta name="description" content="حساب العميل في لانج-lang — تابع رصيد الكاش باك، استخدمه كخصم على أوردراتك، اطلب سحب، واطلب أي منتج." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270122za" />
+<link rel="stylesheet" href="assets/store.css?v=20270122za" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122za" />
+<style>
+  .acc-wrap{max-width:900px; margin:1rem auto 2.5rem; padding:0 1rem}
+  .acc-card{background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1.1rem 1.2rem; box-shadow:0 14px 34px rgba(15,20,45,.07); margin-bottom:1rem}
+  .acc-card h1{margin:0 0 .3rem; font-family:var(--font-head); font-size:1.3rem; color:#141a33}
+  .acc-card h2{margin:0 0 .6rem; font-family:var(--font-head); font-size:1.05rem; color:#141a33}
+  .acc-hint{margin:0 0 1rem; color:#6b7280; font-size:.86rem; line-height:1.9}
+  .acc-grid2{display:grid; grid-template-columns:1fr 1fr; gap:.8rem}
+  .acc-form{display:grid; grid-template-columns:1fr 1fr; gap:.6rem}
+  .acc-form label{display:flex; flex-direction:column; gap:.3rem; font-weight:800; font-size:.82rem; color:#2b3252}
+  .acc-form .full{grid-column:1/-1}
+  .acc-form input,.acc-form select,.acc-form textarea{color:#111 !important; background:#fff; border:1px solid #e2e6f3; border-radius:12px; padding:.6rem .7rem; font-size:.95rem; width:100%; font-family:inherit}
+  .acc-btn{margin-top:.7rem; border:0; border-radius:14px; padding:.75rem 1rem; font-weight:900; font-size:.98rem; cursor:pointer; background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; font-family:inherit}
+  .acc-btn.ghost{background:#fff; color:#252c46; border:1px solid #e2e6f3}
+  .acc-btn:disabled{opacity:.6; cursor:default}
+  .acc-msg{border-radius:14px; padding:.7rem .9rem; font-weight:800; font-size:.88rem; margin-top:.7rem; display:none}
+  .acc-msg.ok{display:block; background:#e8f7ee; color:#11764a}
+  .acc-msg.err{display:block; background:#fdecef; color:#a5163a}
+  .acc-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; margin:.2rem 0 1rem}
+  .acc-stat{background:linear-gradient(135deg,#f7f8ff,#eef1ff); border:1px solid #e8ebfa; border-radius:16px; padding:.75rem .8rem}
+  .acc-stat small{display:block; color:#7b84a3; font-weight:800; font-size:.74rem; margin-bottom:.25rem}
+  .acc-stat b{font-family:var(--font-head); font-size:1.15rem; color:#141a33}
+  .acc-tabs{display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.8rem}
+  .acc-tabs button{border:1px solid #e6e9f5; background:#fff; border-radius:999px; padding:.45rem .9rem; font-family:inherit; font-weight:900; font-size:.84rem; color:#5b6480; cursor:pointer}
+  .acc-tabs button.on{background:#111827; color:#fff; border-color:#111827}
+  .acc-row{display:flex; justify-content:space-between; gap:.6rem; align-items:center; border:1px solid #eef0fa; border-radius:14px; padding:.6rem .8rem; margin-bottom:.45rem; background:#fbfcff; font-size:.86rem}
+  .acc-row small{color:#8b92ab; font-weight:800; display:block}
+  .acc-tag{border-radius:999px; padding:.1rem .55rem; font-size:.72rem; font-weight:900; white-space:nowrap}
+  .acc-tag.ok{background:#e8f7ee; color:#11764a}
+  .acc-tag.wait{background:#fff5e2; color:#a56000}
+  .acc-tag.paid{background:#eef0ff; color:#4b3bff}
+  .acc-tag.no{background:#fdecef; color:#a5163a}
+  .acc-empty{color:#8b92ab; font-weight:800; font-size:.86rem; padding:.8rem; text-align:center; background:#fbfcff; border:1px dashed #e6e9f5; border-radius:14px}
+  @media (max-width:700px){
+    .acc-grid2{grid-template-columns:1fr}
+    .acc-stats{grid-template-columns:1fr 1fr}
+    .acc-form{grid-template-columns:1fr}
+  }
+</style>
+<link rel="stylesheet" href="assets/chrome.css?v=20270122za" />
+</head>
+<body data-page="account">
+
+<div class="topbar"><span class="tb-links"><a href="index.html">المتجر</a><a class="tb-join" href="products.html">تصفح المنتجات</a></span></div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html"><span class="logo-mark">L</span><span><span class="logo-name">لانج<span>-lang</span></span><br /><span class="logo-sub">لانج — متجر منتجات</span></span></a>
+    <nav class="mainnav-in" style="display:flex; gap:.6rem; flex-wrap:wrap; margin-inline-start:auto">
+      <a class="btn btn-soft btn-sm" href="index.html">الرئيسية</a>
+      <a class="btn btn-soft btn-sm" href="cash.html">كاش باك أوردر</a>
+      <a class="btn btn-soft btn-sm" href="support.html">الدعم</a>
+    </nav>
+  </div>
+</header>
+
+<main class="acc-wrap">
+
+  <!-- ============ الدخول / إنشاء حساب ============ -->
+  <section id="accGate" hidden>
+    <div class="acc-card">
+      <h1>👤 حسابي</h1>
+      <p class="acc-hint">حساب العميل منفصل تمامًا عن حساب المسوّق: بتتابع منه رصيد الكاش باك، تستخدمه كخصم على أوردراتك، تطلب سحب، أو تطلب منتج مش موجود.</p>
+      <div class="acc-grid2">
+        <div>
+          <h2>تسجيل دخول</h2>
+          <form class="acc-form" id="lgForm" autocomplete="on">
+            <label class="full">الإيميل<input id="lgEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
+            <label class="full">الباسورد<input id="lgPass" type="password" dir="ltr" placeholder="••••••••" required /></label>
+            <div class="full"><button class="acc-btn" id="lgBtn" type="submit">دخول</button></div>
+            <div class="full"><a href="forgot.html" style="font-size:.82rem;font-weight:800;color:#5b4bff">نسيت الباسورد؟</a></div>
+          </form>
+          <div class="acc-msg" id="lgMsg"></div>
+        </div>
+        <div>
+          <h2>حساب عميل جديد</h2>
+          <form class="acc-form" id="suForm" autocomplete="on">
+            <label>الاسم<input id="suName" type="text" placeholder="اسمك بالكامل" required /></label>
+            <label>الموبايل<input id="suPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+            <label class="full">الإيميل<input id="suEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
+            <label class="full">الباسورد<input id="suPass" type="password" dir="ltr" placeholder="8 حروف على الأقل" required /></label>
+            <div class="full"><button class="acc-btn" id="suBtn" type="submit">اعمل حساب عميل</button></div>
+          </form>
+          <div class="acc-msg" id="suMsg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ لوحة العميل ============ -->
+  <section id="accDash" hidden>
+    <div class="acc-card">
+      <h1>حسابي</h1>
+      <p class="acc-hint" id="accWho"></p>
+      <div class="acc-stats">
+        <div class="acc-stat"><small>الرصيد المتاح</small><b id="stAvail">٠ ج</b></div>
+        <div class="acc-stat"><small>هيتاح بعد التسليم</small><b id="stPend">٠ ج</b></div>
+        <div class="acc-stat"><small>محجوز للسحب</small><b id="stHeld">٠ ج</b></div>
+        <div class="acc-stat"><small>إجمالي كاش باك</small><b id="stTotal">٠ ج</b></div>
+      </div>
+      <div class="acc-tabs" id="accTabs">
+        <button type="button" class="on" data-panel="pOrders">طلباتي</button>
+        <button type="button" data-panel="pWithdraw">اسحب رصيدي</button>
+        <button type="button" data-panel="pRequest">اطلب منتج</button>
+        <button type="button" data-panel="pProfile">بياناتي</button>
+        <button type="button" id="accOut" style="margin-inline-start:auto">خروج</button>
+      </div>
+
+      <div class="acc-panel" id="pOrders">
+        <div id="accOrders"></div>
+      </div>
+
+      <div class="acc-panel" id="pWithdraw" hidden>
+        <p class="acc-hint">تحوّل رصيدك لمحفظتك أو انستا باي. أقل مبلغ 50 ج، والطلب بيتبعت للإدارة وتتبعه من القايمة تحت.</p>
+        <form class="acc-form" id="wdForm">
+          <label>المبلغ (ج)<input id="wdAmount" type="number" min="50" step="1" placeholder="50" required /></label>
+          <label>الطريقة
+            <select id="wdMethod">
+              <option value="wallet">محفظة موبايل</option>
+              <option value="instapay">انستا باي</option>
+              <option value="bank">تحويل بنكي</option>
+            </select>
+          </label>
+          <label class="full">رقم المحفظة / الحساب<input id="wdAccount" type="text" dir="auto" placeholder="01012345678 أو instapay@bank" required /></label>
+          <div class="full"><button class="acc-btn" id="wdBtn" type="submit">اطلب السحب</button></div>
+        </form>
+        <div class="acc-msg" id="wdMsg"></div>
+        <h2 style="margin-top:1rem">طلبات السحب</h2>
+        <div id="accWd"></div>
+      </div>
+
+      <div class="acc-panel" id="pRequest" hidden>
+        <p class="acc-hint">عايز منتج مش موجود في المتجر؟ ابعتهولنا وهنحاول نجيبهولك — ولو ممكن نبلغك بالإيميل اللي معاك.</p>
+        <form class="acc-form" id="rqForm">
+          <label class="full">اسم المنتج<input id="rqTitle" type="text" placeholder="مثال: خلاط 2 لتر" required /></label>
+          <label class="full">لينك المنتج (اختياري)<input id="rqLink" type="url" dir="ltr" placeholder="https://…" /></label>
+          <label class="full">تفاصيل إضافية<textarea id="rqNote" rows="3" placeholder="المقاس، اللون، السعر اللي في دماغك…"></textarea></label>
+          <div class="full"><button class="acc-btn" id="rqBtn" type="submit">ابعت الطلب</button></div>
+        </form>
+        <div class="acc-msg" id="rqMsg"></div>
+        <h2 style="margin-top:1rem">طلباتي</h2>
+        <div id="accRq"></div>
+      </div>
+
+      <div class="acc-panel" id="pProfile" hidden>
+        <p class="acc-hint">الاسم والموبايل اللي بيتواصل عليه فريقنا — ليهم علاقة برصيد الكاش باك بتاعك.</p>
+        <form class="acc-form" id="prForm">
+          <label>الاسم<input id="prName" type="text" /></label>
+          <label>الموبايل<input id="prPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
+          <div class="full"><button class="acc-btn" id="prBtn" type="submit">حفظ البيانات</button></div>
+        </form>
+        <div class="acc-msg" id="prMsg"></div>
+        <p class="acc-hint" style="margin-top:1rem">عايز تكسب من اللينكات؟ <a href="register.html" style="color:#5b4bff;font-weight:900">سجّل كمسوّق</a> — حساب المسوّق منفصل عن حساب العميل.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+
+<script src="assets/i18n.js?v=20270122za"></script>
+<script src="assets/sb.js?v=20270122za"></script>
+<script>
+(function () {
+  'use strict';
+  var SB = window.SB;
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  function msg(el, text, ok) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'acc-msg' + (text ? (ok ? ' ok' : ' err') : '');
+  }
+  var ME = null;
+
+  function tabs() {
+    var bar = $('#accTabs');
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-panel]'), function (b) {
+      b.onclick = function () {
+        Array.prototype.forEach.call(bar.querySelectorAll('[data-panel]'), function (x) { x.classList.toggle('on', x === b); });
+        Array.prototype.forEach.call(document.querySelectorAll('.acc-panel'), function (p) {
+          p.hidden = p.id !== b.getAttribute('data-panel');
+        });
+      };
+    });
+  }
+
+  function tagOf(st) {
+    st = String(st || '');
+    if (/paid|تم الدفع|مقبول|done/i.test(st)) return '<span class="acc-tag paid">' + esc(st) + '</span>';
+    if (/pending|قيد|جديد|new|wait|seen/i.test(st)) return '<span class="acc-tag wait">' + esc(st) + '</span>';
+    if (/reject|ملغ|مرفوض/i.test(st)) return '<span class="acc-tag no">' + esc(st) + '</span>';
+    return '<span class="acc-tag ok">' + esc(st) + '</span>';
+  }
+
+  function paint(d) {
+    ME = d;
+    $('#accGate').hidden = true;
+    $('#accDash').hidden = false;
+    $('#accWho').innerHTML = 'مسجّل دخول بـ <b>' + esc(d.email) + '</b>' +
+      (d.phone ? ' · موبايلك <b dir="ltr">' + esc(d.phone) + '</b>' : '') +
+      (d.kind === 'marketer' ? ' · <span class="acc-tag ok">عندك كمان حساب مسوّق</span>' : '');
+    var w = d.wallet || {};
+    $('#stAvail').textContent = money(w.available);
+    $('#stPend').textContent = money(w.pending);
+    $('#stHeld').textContent = money(w.held);
+    $('#stTotal').textContent = money(w.total);
+
+    var os = d.orders || [];
+    $('#accOrders').innerHTML = os.length ? os.map(function (o) {
+      return '<div class="acc-row"><div><b>' + esc(o.pname || 'أوردر') + '</b>' +
+        '<small>#' + esc(o.order_no || o.id) + ' · ' + esc(String(o.created_at || '').slice(0, 10)) + '</small></div>' +
+        '<div style="text-align:end"><b>' + money(o.total) + '</b><div>' + tagOf(o.status) + '</div></div></div>';
+    }).join('') : '<div class="acc-empty">لسه مفيش أوردرات على الحساب ده.</div>';
+
+    var ws = d.withdrawals || [];
+    $('#accWd').innerHTML = ws.length ? ws.map(function (x) {
+      return '<div class="acc-row"><div><b>' + money(x.amount) + '</b>' +
+        '<small>' + esc(x.method === 'order' ? 'خصم على أوردر' : (x.method || '')) +
+        ' · ' + esc(String(x.created_at || '').slice(0, 10)) + '</small></div>' + tagOf(x.status) + '</div>';
+    }).join('') : '<div class="acc-empty">مفيش طلبات سحب لسه.</div>';
+
+    var rs = d.requests || [];
+    $('#accRq').innerHTML = rs.length ? rs.map(function (x) {
+      return '<div class="acc-row"><div><b>' + esc(x.title) + '</b>' +
+        '<small>' + esc(String(x.created_at || '').slice(0, 10)) + (x.note ? ' · ' + esc(String(x.note).slice(0, 60)) : '') + '</small></div>' +
+        tagOf(x.status) + '</div>';
+    }).join('') : '<div class="acc-empty">مفيش طلبات منتجات لسه.</div>';
+
+    if ($('#prName')) $('#prName').value = d.name || '';
+    if ($('#prPhone')) $('#prPhone').value = d.phone || '';
+    if ($('#wdAmount')) $('#wdAmount').max = String(Math.max(0, Math.floor(w.available || 0)));
+  }
+
+  function loadDash() {
+    return SB.custMe().then(paint).catch(function (e) {
+      /* حساب مش مسجّل أو مشكلة في السيرفر */
+      $('#accDash').hidden = true;
+      $('#accGate').hidden = false;
+      if (e && /login required/i.test(e.message || '')) return;
+      msg($('#lgMsg'), 'مقدرناش نحمّل حسابك: ' + (e.message || e), false);
+    });
+  }
+
+  /* ---- تسجيل دخول ---- */
+  $('#lgForm').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('#lgBtn');
+    btn.disabled = true; btn.textContent = 'بندخل…';
+    msg($('#lgMsg'), '');
+    SB.signIn($('#lgEmail').value.trim(), $('#lgPass').value).then(function () {
+      location.reload();
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'دخول';
+      msg($('#lgMsg'), 'الإيميل أو الباسورد غلط — ' + (x.message || x), false);
+    });
+  };
+
+  /* ---- إنشاء حساب عميل ---- */
+  $('#suForm').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('#suBtn');
+    var nm = $('#suName').value.trim();
+    var ph = ($('#suPhone').value || '').replace(/\D/g, '');
+    var mail = $('#suEmail').value.trim();
+    var pass = $('#suPass').value;
+    if (nm.length < 3) return msg($('#suMsg'), 'اكتب اسمك بالكامل', false);
+    if (!/^01[0-9]{9}$/.test(ph)) return msg($('#suMsg'), 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01', false);
+    if (pass.length < 8) return msg($('#suMsg'), 'الباسورد لازم 8 حروف على الأقل', false);
+    btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
+    SB.signUp(mail, pass, nm, ph, {}).then(function (d) {
+      /* لو محتاج تأكيد إيميل هيبقى فيه session بعد التأكيد */
+      if (!SB.user()) {
+        msg($('#suMsg'), 'اتعمل الحساب ✅ — لو طلبنا تأكيد الإيميل، افتح الرسالة وبعدها سجّل دخول.', true);
+        btn.disabled = false; btn.textContent = 'اعمل حساب عميل';
+        return;
+      }
+      return SB.custProfileSave(nm, ph).then(function (res) {
+        if (res) paint(res); else location.reload();
+      }).catch(function () { location.reload(); });
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'اعمل حساب عميل';
+      msg($('#suMsg'), 'مقدرناش نعمل الحساب: ' + (x.message || x), false);
+    });
+  };
+
+  /* ---- سحب ---- */
+  $('#wdForm').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('#wdBtn');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    msg($('#wdMsg'), '');
+    SB.custWithdraw($('#wdAmount').value, $('#wdMethod').value, $('#wdAccount').value).then(function (res) {
+      btn.disabled = false; btn.textContent = 'اطلب السحب';
+      msg($('#wdMsg'), 'تم إرسال طلب السحب ✅ — هنراجعه ونحوّل في أقرب وقت.', true);
+      if (res) paint(res);
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'اطلب السحب';
+      msg($('#wdMsg'), x.message || String(x), false);
+    });
+  };
+
+  /* ---- طلب منتج ---- */
+  $('#rqForm').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('#rqBtn');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    msg($('#rqMsg'), '');
+    SB.custRequest($('#rqTitle').value.trim(), $('#rqNote').value.trim(), $('#rqLink').value.trim()).then(function (res) {
+      btn.disabled = false; btn.textContent = 'ابعت الطلب';
+      msg($('#rqMsg'), 'وصلنا طلبك ✅ — هنرد عليك لو لقيناه.', true);
+      $('#rqTitle').value = ''; $('#rqNote').value = ''; $('#rqLink').value = '';
+      if (res) paint(res);
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'ابعت الطلب';
+      msg($('#rqMsg'), x.message || String(x), false);
+    });
+  };
+
+  /* ---- بياناتي ---- */
+  $('#prForm').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('#prBtn');
+    btn.disabled = true; btn.textContent = 'بنحفظ…';
+    msg($('#prMsg'), '');
+    SB.custProfileSave($('#prName').value.trim(), $('#prPhone').value.trim()).then(function (res) {
+      btn.disabled = false; btn.textContent = 'حفظ البيانات';
+      msg($('#prMsg'), 'اتحفظ ✅', true);
+      if (res) paint(res);
+    }).catch(function (x) {
+      btn.disabled = false; btn.textContent = 'حفظ البيانات';
+      msg($('#prMsg'), x.message || String(x), false);
+    });
+  };
+
+  $('#accOut').onclick = function () {
+    SB.signOut();
+    setTimeout(function () { location.reload(); }, 200);
+  };
+
+  /* ---- فوتر ---- */
+  var f = $('#siteFoot');
+  if (f) f.innerHTML = '<div class="foot-top wrap"><div class="foot-brand"><a class="foot-logo" href="index.html"><span class="logo-mark">L</span><span><b>لانج-lang</b></span></a>' +
+    '<p>حساب العميل: رصيد الكاش باك، خصم على الأوردرات، سحب، وطلب منتجات.</p></div>' +
+    '<div class="foot-col"><h4>المتجر</h4><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a></div>' +
+    '<div class="foot-col"><h4>الحساب</h4><a href="account.html">حسابي</a><a href="cash.html">كاش باك أوردر</a><a href="support.html">الدعم</a></div></div>' +
+    '<div class="foot-bottom wrap"><span>© 2026 لانج-lang — كل الحقوق محفوظة</span></div>';
+
+  tabs();
+
+  if (SB.user()) loadDash();
+  else { $('#accGate').hidden = false; $('#accDash').hidden = true; }
+})();
+</script>
+</body>
+</html>

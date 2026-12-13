@@ -1148,6 +1148,33 @@
   function adminMarkCbPaid(id, paid) {
     return rpc('admin_mark_cb_paid', { p_id: Number(id) || 0, p_paid: paid !== false });
   }
+  /* ---------------- المالك (الحساب الأساسي) والتفويض ---------------- */
+  function isOwner() {
+    return rpc('is_owner', {}).then(function (v) { return v === true; }).catch(function () { return false; });
+  }
+  function ownerAdmins() { return rpc('owner_admins', {}); }
+  function ownerGrantAdmin(email) { return rpc('owner_grant_admin', { p_email: String(email || '') }); }
+  function ownerRevokeAdmin(email) { return rpc('owner_revoke_admin', { p_email: String(email || '') }); }
+
+  /* ---------------- حساب العميل (منفصل عن المسوّق) ---------------- */
+  function custMe() { return rpc('cust_me', {}); }
+  function custProfileSave(name, phone) {
+    return rpc('cust_profile_save', { p_name: name == null ? null : String(name), p_phone: phone == null ? null : String(phone) });
+  }
+  function custWithdraw(amount, method, account) {
+    return rpc('cust_withdraw', { p_amount: Number(amount) || 0, p_method: method || 'wallet', p_account: account || '' });
+  }
+  function custRequest(title, note, link) {
+    return rpc('cust_request', { p_title: title || '', p_note: note || null, p_link: link || null });
+  }
+  function custUseBalance(orderId, amount) {
+    return rpc('cust_use_balance', { p_order_id: Number(orderId) || 0, p_amount: Number(amount) || 0 });
+  }
+  function adminCustQueue() { return rpc('admin_cust_queue', {}); }
+  function adminCustSet(kind, id, status, note) {
+    return rpc('admin_cust_set', { p_kind: kind, p_id: Number(id) || 0, p_status: status || null, p_note: note || null });
+  }
+
   function adminCustomerCashback(q) { return rpc('admin_customer_cashback', { p_query: q == null ? null : String(q) }).then(function (v) { return v || []; }); }
   /* المسوّق يأكّد الأوردر بنفسه (بدون تأكيد العميل) */
   function marketerConfirmOrder(id) {
@@ -1243,6 +1270,9 @@
     adminMarkCbPaid: adminMarkCbPaid,
     myStore: myStore, storeSave: storeSave, storeExtras: storeExtras, landingPixels: landingPixels,
     marketerConfirmOrder: marketerConfirmOrder, myShipCharges: myShipCharges, cashbackOf: cashbackOf,
+    isOwner: isOwner, ownerAdmins: ownerAdmins, ownerGrantAdmin: ownerGrantAdmin, ownerRevokeAdmin: ownerRevokeAdmin,
+    custMe: custMe, custProfileSave: custProfileSave, custWithdraw: custWithdraw, custRequest: custRequest,
+    custUseBalance: custUseBalance, adminCustQueue: adminCustQueue, adminCustSet: adminCustSet,
     productSave: productSave, productDelete: productDelete, productPlace: productPlace,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
     amIAdmin: amIAdmin, isMarketer: isMarketer, adminOverview: adminOverview,
