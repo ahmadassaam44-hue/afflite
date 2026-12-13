@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T13:32:50Z",
+ "at": "2026-12-13T14:37:18Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -110,6 +110,125 @@
    "with_cashback": 117,
    "total": 159,
    "sum_cb": "17668.0"
+  }
+ ],
+ "cb_sample": [
+  {
+   "uid": "safqa#696289aa7fd9c61da9457f7f",
+   "name": "شوكة  مساج الرأس",
+   "price_num": "430.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "name": "Electric aroma diffuser with a wooden design",
+   "price_num": "317.0",
+   "cashback_num": "70.0",
+   "cashback_extra_num": "70.0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6a0b8487f8838175016d6983",
+   "name": "فرشة التنظيف الكهربائية 9x1",
+   "price_num": "560.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#68d306025174abbc69d7821c",
+   "name": "الخرطوم السحري قابل للتمدد",
+   "price_num": "200.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6aeb1a6b875dd32b30a21dea",
+   "name": "سخان سيراميك كهربائي تاتش",
+   "price_num": "850.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6aeb3431875dd32b30b72026",
+   "name": "ميدالية الطوارئ 6 في 1 متعددة الوظائف",
+   "price_num": "230.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6af05cda43f54d3ca1b4f611",
+   "name": "جهاز كشف أعطال السيارات",
+   "price_num": "430.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6b0c9c10e366584d65e0c625",
+   "name": "دفاية الجيب الذكية مع باور بانك 2×1",
+   "price_num": "360.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6b0d487a394feba99b514c53",
+   "name": "طقم إزالة الجلد الميت وتنعيم الكعبين",
+   "price_num": "110.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6b0d9334394feba99b90d474",
+   "name": "مشط إخفاء الشعر الأبيض بلمسة واحدة",
+   "price_num": "190.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "safqa#6b0d97cf394feba99b94ca19",
+   "name": "كشاف الإضاءة ثلاثي الرؤوس بالطاقة الشمسية",
+   "price_num": "550.0",
+   "cashback_num": "0.0",
+   "cashback_extra_num": "0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "name": "Sensory squishy toy",
+   "price_num": "325.0",
+   "cashback_num": "70.0",
+   "cashback_extra_num": "70.0",
+   "rank_num": 0,
+   "is_active": true
+  }
+ ],
+ "cb_break": [
+  {
+   "num_gt": 117,
+   "extra_gt": 117,
+   "only_num": 0,
+   "none": 42,
+   "total": 159
   }
  ],
  "ord_fn": [
