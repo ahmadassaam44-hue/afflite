@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T11:47:23Z",
+ "at": "2026-12-13T12:29:19Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -71,6 +71,38 @@
   },
   {
    "column_name": "pixels"
+  }
+ ],
+ "cb_tiers": [
+  {
+   "cb500": "20",
+   "cb800": "24",
+   "cb1200": "36"
+  }
+ ],
+ "mk_fns": [
+  {
+   "proname": "marketer_confirm_order"
+  },
+  {
+   "proname": "my_ship_charges"
+  },
+  {
+   "proname": "store_cashback"
+  }
+ ],
+ "mk_cols": [
+  {
+   "column_name": "mk_confirmed"
+  },
+  {
+   "column_name": "mk_confirmed_at"
+  },
+  {
+   "column_name": "mk_ship_liability"
+  },
+  {
+   "column_name": "ship_eta_days"
   }
  ],
  "ord_fn": [
