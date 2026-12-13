@@ -108,6 +108,12 @@ jobs:
             "from pg_attribute a left join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum "
             "where a.attrelid='public.orders'::regclass and a.attname in ('id','order_no') and a.attnum>0;",'ordersid')
           q("select version() v;",'ver')
+          q("select table_name||'.'||column_name||' '||data_type c from information_schema.columns "
+            "where table_schema='public' and table_name in ('notifications') order by 1;",'notif_cols')
+          q("select policyname, tablename, cmd, qual, with_check from pg_policies where tablename in ('notifications') order by 1;",'notif_policies')
+          q("select proname, pg_get_function_identity_arguments(oid) a, prosecdef from pg_proc "
+            "where pronamespace='public'::regnamespace and (proname ilike '%notif%' or proname ilike '%notify%') order by 1;",'notif_fns')
+          q("select id, marketer_ref, kind, body, read_at, created_at from public.notifications order by id desc limit 5;",'notif_rows')
           q("select table_name, column_name, data_type from information_schema.columns "
             "where table_schema='public' and column_name in ('id','uid','key','email','ref_code') "
             "and table_name in ('orders','products','product_requests','cust_requests','cust_withdrawals',"
