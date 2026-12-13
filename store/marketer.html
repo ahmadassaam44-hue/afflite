@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122y" />
-<link rel="stylesheet" href="assets/store.css?v=20270122y" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270122z" />
+<link rel="stylesheet" href="assets/store.css?v=20270122z" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,9 +18,9 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270122y" />
-<link rel="stylesheet" href="assets/dash.css?v=20270122y" />
-<link rel="stylesheet" href="assets/chrome.css?v=20270122y" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122z" />
+<link rel="stylesheet" href="assets/dash.css?v=20270122z" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270122z" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -283,7 +283,7 @@
             <input id="aiInput" type="text" placeholder="اسألني عن منتج، عمولة، شحن، أو قوللي «رشّحلي منتج رابح»…" />
             <button class="btn btn-brand btn-sm" type="submit">ابعت</button>
           </form>
-          <p class="hint" id="aiNote">مساعدك في الشغل: بيعرف المنتجات وعمولاتها وطلباتك، وبيرد على أسئلة الشغل والعمولات — ولو الأدمن أضاف سؤال وجواب بيجاوب منه.</p>
+          
         </div>
 
         <div class="dash-box">
@@ -407,6 +407,55 @@
           </div>
         </div>
 
+        <div class="dash-box" id="stFootBox">
+          <div class="db-head">
+            <h3>فوتر متجرك</h3>
+            <span class="hint" style="margin:0">هو اللي بيظهر تحت في آخر متجرك — إنت اللي بتكتبه</span>
+          </div>
+          <p class="hint" style="margin:0 0 .6rem">فوتر الموقع القديم اتشال من متجرك. اكتب هنا اللي تحبه: نبذة، لينكات، سوشيال ميديا، وحقوق النشر.</p>
+          <div class="of-grid">
+            <label class="full">نص الفوتر (نبذة قصيرة عن متجرك)
+              <textarea id="stFootText" rows="3" placeholder="مثال: بنبيع منتجات مختارة بأحسن سعر — شحن لكل المحافظات والدفع عند الاستلام."></textarea>
+            </label>
+            <label class="full">لينكات الفوتر (كل سطر: الاسم | اللينك)
+              <textarea id="stFootLinks" rows="3" dir="ltr" placeholder="سياسة الاستبدال | /returns.html&#10;كلمنا | https://wa.me/201000000000"></textarea>
+            </label>
+            <label>واتساب<input id="stFootWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+            <label>فيسبوك (لينك)<input id="stFootFb" type="text" placeholder="https://facebook.com/…" dir="ltr" /></label>
+            <label>انستجرام (لينك)<input id="stFootIg" type="text" placeholder="https://instagram.com/…" dir="ltr" /></label>
+            <label>تيكتوك (لينك)<input id="stFootTt" type="text" placeholder="https://tiktok.com/@…" dir="ltr" /></label>
+            <label class="full">سطر الحقوق (اختياري)<input id="stFootNote" type="text" placeholder="© 2026 متجري — كل الحقوق محفوظة" /></label>
+            <div class="full of-actions">
+              <button type="button" class="btn btn-brand btn-sm" id="stFootSave">حفظ الفوتر</button>
+              <button type="button" class="btn btn-ghost2 btn-sm" id="stFootClear">مسح الفوتر</button>
+              <span class="hint" id="stFootState" style="margin:0"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-box" id="stPxBox">
+          <div class="db-head">
+            <h3>بيكسل الإعلانات</h3>
+            <span class="hint" style="margin:0">لمتجرك وصفحات الهبوط بتاعتك</span>
+          </div>
+          <p class="hint" style="margin:0 0 .6rem">حطّ الأرقام/الأكواد هنا عشان تقيس ترافيك إعلاناتك (مشاهدات وأوردرات) على متجرك وصفحات الهبوط.</p>
+          <div class="of-grid">
+            <label>Google (GA4 أو Google Ads)
+              <input id="pxGoogle" type="text" dir="ltr" placeholder="G-XXXXXXX أو AW-XXXXXXX" />
+            </label>
+            <label>Meta (Facebook / Instagram) — رقم البيكسل
+              <input id="pxMeta" type="text" dir="ltr" inputmode="numeric" placeholder="123456789012345" />
+            </label>
+            <label>TikTok — كود البيكسل
+              <input id="pxTiktok" type="text" dir="ltr" placeholder="CXXXXXXXXXXXXXXXXX" />
+            </label>
+            <div class="full of-actions">
+              <button type="button" class="btn btn-brand btn-sm" id="pxSave">حفظ البيكسل</button>
+              <span class="hint" id="pxState" style="margin:0"></span>
+            </div>
+          </div>
+        </div>
+
         <div class="dash-box">
           <div class="db-head">
             <h3>منتجاتي</h3>
@@ -501,7 +550,10 @@
         <select id="mpSource"><option value="">— اختار منتج من الكتالوج —</option></select>
       </label>
       <label>اسم المنتج<input id="mpName" type="text" placeholder="اسم المنتج" /></label>
-      <label>السعر للعميل<input id="mpPrice" type="number" min="0" step="1" placeholder="0" /></label>
+      <label>السعر للعميل (أساسي + عمولتك)
+        <small class="of-hint">بيتحسب تلقائي = السعر الأساسي + عمولة القطعة بتاعتك، وتقدر تعدّله.</small>
+        <input id="mpPrice" type="number" min="0" step="1" placeholder="0" />
+      </label>
       <label>السعر قبل الخصم (اختياري)<input id="mpOld" type="number" min="0" step="1" placeholder="0" /></label>
       <label>المخزون (اختياري)<input id="mpStock" type="number" min="0" step="1" placeholder="مثال: 7" /></label>
       <label class="full">الصورة الأساسية<input id="mpImg" type="url" placeholder="https://…" dir="ltr" /></label>
@@ -568,6 +620,11 @@
       <div class="of-grid full" style="grid-template-columns:1fr 1fr">
         <label>عرض ٢ قطع — سعر القطعة<input id="lpQ2" type="number" min="0" step="1" placeholder="مثال: 550" /></label>
         <label>عرض ٣ قطع — سعر القطعة<input id="lpQ3" type="number" min="0" step="1" placeholder="مثال: 450" /></label>
+      </div>
+      <div class="of-grid full" style="grid-template-columns:1fr 1fr 1fr">
+        <label>بيكسل جوجل (اختياري)<input id="lpPxG" type="text" dir="ltr" placeholder="G-XXXXXXX" /></label>
+        <label>بيكسل ميتا (اختياري)<input id="lpPxM" type="text" dir="ltr" inputmode="numeric" placeholder="1234567890" /></label>
+        <label>بيكسل تيكتوك (اختياري)<input id="lpPxT" type="text" dir="ltr" placeholder="CXXXXXXXX" /></label>
       </div>
       <div class="full of-actions">
         <button type="submit" class="btn btn-brand btn-sm" id="lpSave">حفظ الصفحة</button>
@@ -673,9 +730,9 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20270122y"></script>
-<script src="assets/i18n.js?v=20270122y"></script>
-<script src="assets/sb.js?v=20270122y"></script>
-<script src="assets/dash.js?v=20270122y"></script>
+<script src="assets/eg-cities.js?v=20270122z"></script>
+<script src="assets/i18n.js?v=20270122z"></script>
+<script src="assets/sb.js?v=20270122z"></script>
+<script src="assets/dash.js?v=20270122z"></script>
 </body>
 </html>

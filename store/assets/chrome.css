@@ -28,6 +28,14 @@
   border:1px solid rgba(255,255,255,.18); white-space:nowrap;
 }
 .topbar .tb-links a:hover{background:rgba(255,255,255,.3); color:#fff !important}
+/* «خروج» / «سجّل كمسوق»: كان أبيض على أبيض — بقى نص أسود على خلفية بيضاء */
+.topbar .tb-links a.tb-join{
+  background:#fff !important; color:#111827 !important; border-color:#fff !important;
+  font-weight:900; box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+.topbar .tb-links a.tb-join:hover{background:#f1f5f9 !important; color:#000 !important}
+header.site .nav-actions a.logout, header.site .nav-actions a.tb-join,
+.nav-actions .btn-logout, a.logout-link{ color:#111827 !important; background:#fff !important; }
 .tb-lang{
   border:1px solid rgba(255,255,255,.35) !important; background:rgba(255,255,255,.12) !important;
   color:#fff !important; border-radius:999px; padding:.2rem .7rem !important;
@@ -552,3 +560,22 @@ footer .btn-ghost2, footer .btn-ghost, .site-foot .btn-ghost2,
   .shop-bottom-nav{display:grid}
   body{padding-bottom:58px}
 }
+
+/* ============================================================================
+   فوتر متجر المسوّق — بيتحكم فيه المسوّق من لوحته
+   ========================================================================== */
+/* فوتر متجر المسوّق — بيتحكم فيه المسوّق من لوحته */
+.shop-cfoot{margin:1.6rem auto 0; max-width:1120px; padding:.2rem 1rem 1.4rem}
+.shop-cfoot .cf-box{background:linear-gradient(135deg,var(--shop),var(--shop2)); color:#fff; border-radius:22px; padding:1.15rem 1.2rem; box-shadow:0 16px 34px rgba(20,20,60,.14)}
+.shop-cfoot .cf-name{display:flex; align-items:center; gap:.5rem; font-family:var(--font-head); font-weight:900; font-size:1.05rem; margin:0 0 .35rem}
+.shop-cfoot .cf-name span{width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.22); display:grid; place-items:center; font-weight:900}
+.shop-cfoot p.cf-text{margin:.2rem 0 .7rem; font-size:.88rem; line-height:1.95; opacity:.96; white-space:pre-line}
+.shop-cfoot .cf-links{display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.6rem}
+.shop-cfoot .cf-links a{color:#fff; text-decoration:none; font-weight:800; font-size:.8rem; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:.28rem .7rem}
+.shop-cfoot .cf-links a:hover{background:rgba(255,255,255,.3)}
+.shop-cfoot .cf-social{display:flex; flex-wrap:wrap; gap:.4rem}
+.shop-cfoot .cf-social a{width:36px; height:36px; border-radius:11px; background:rgba(255,255,255,.2); display:grid; place-items:center; text-decoration:none; font-size:1rem}
+.shop-cfoot .cf-note{margin:.7rem 0 0; padding-top:.6rem; border-top:1px solid rgba(255,255,255,.22); font-size:.75rem; opacity:.9}
+.shop-cfoot .cf-plain{margin-top:1.1rem; text-align:center; color:#8b92ab; font-weight:800; font-size:.78rem}
+@media (max-width:600px){ .shop-cfoot .cf-box{border-radius:18px; padding:1rem} }
+

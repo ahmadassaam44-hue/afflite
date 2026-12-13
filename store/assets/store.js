@@ -215,8 +215,6 @@
       ? '<a href="marketer.html">' + esc(T('nav.marketer', 'لوحة المسوّق')) + '</a>' +
         '<a class="tb-join" href="#" id="tbLogout" title="' + esc(nm) + '">' + esc(T('nav.logout', 'خروج')) + '</a>'
       : '<a href="login.html">' + esc(T('nav.login', 'تسجيل الدخول')) + '</a><a class="tb-join" href="register.html">' + esc(T('nav.join', 'سجّل كمسوق')) + '</a>';
-    /* زرار اللغة لازم يفضل موجود بعد إعادة الرسم */
-    if (window.I18N && window.I18N.btn && !bar.querySelector('[data-lang-btn]')) bar.appendChild(window.I18N.btn());
     /* لو الحساب أدمن: لينك سريع للوحة الأدمن */
     if (u && window.SB.adminCheck && !document.getElementById('tbAdmin')) {
       window.SB.adminCheck().then(function () {
@@ -892,13 +890,16 @@
     var pinned = Number(qs('price')) || 0;
     /* متجر المسوّق: نفس صفحة المنتج بالظبط، بس المنتج بيتجاب من متجر المسوّق */
     var storeRef = (qs('r') || qs('ref') || '').toUpperCase();
+    var storeData = null;
     var loader = storeRef && window.SB.shopPublic
       ? window.SB.shopPublic(storeRef).then(function (st) {
+          storeData = st || null;
           var list = (st && st.products) || [];
           var hit = list.filter(function (x) {
             return String(x.id) === String(uid) || String(x.uid) === String(uid);
           })[0];
-          if (!hit) return null;
+          /* لو المنتج مش من منتجات متجر المسوّق: نجيبه من كتالوج لانج ونضيف عمولته */
+          if (!hit) return window.SB.getProduct(uid);
           return {
             key: String(hit.id), uid: String(hit.id), ext_id: '',
             name: hit.name, price: hit.price, old_price: hit.old_price,
@@ -916,7 +917,12 @@
     loader.then(function (p) {
       if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
       if (pinned > 0) p.pinned = pinned;
-      var sell = pinned > 0 ? pinned : Number(p.price) || 0;
+      /* العميل اللي برا (لينك مسوّق) بيشوف السعر + العمولة الاسترشادية.
+         المسوّق من جوه لوحته بيشوف السعر الأساسي والعمولة منفصلين. */
+      var isMarketerLink = !!((qs('r') || qs('ref') || '').trim());
+      var commExtra = isMarketerLink ? (Number(p.commission) || 0) : 0;
+      var basePrice = Number(p.price) || 0;
+      var sell = pinned > 0 ? pinned : (basePrice + commExtra);
       var siteLabel = p._storeName || 'لانج-lang';
       document.title = p.name + ' | ' + siteLabel;
       if (p._storeName && qs('ref')) {
@@ -924,8 +930,12 @@
         if (sn) sn.textContent = p._storeName;
         var br = document.getElementById('prdBrand');
         if (br) br.setAttribute('href', 'shop.html?ref=' + encodeURIComponent(qs('ref')));
-        var sf = document.getElementById('shopFoot');
-        if (sf) { sf.setAttribute('data-store', p._storeName); if (window.ShopFoot) window.ShopFoot.paint(); }
+        /* صفحة منتج جوه متجر مسوّق: فوتر المتجر بتاعه + بيكسل إعلاناته */
+        if (window.StoreFoot && storeData) {
+          var sf2 = document.getElementById('shopFoot');
+          if (sf2) window.StoreFoot.paint(sf2, storeData);
+        }
+        try { if (window.DSPixels && storeData) window.DSPixels.fire(storeData.pixels); } catch (e) {}
       }
       (function () {
         function setMeta(attr, key, val) {
@@ -1064,7 +1074,7 @@
       /* عروض الكمية اللي الأدمن بيحددها للمنتج: [{qty:2, price:550}] */
       var tierList = (Array.isArray(p.qty_offers) ? p.qty_offers : []).filter(function (t) {
         return t && Number(t.qty) > 1 && Number(t.price) > 0;
-      }).map(function (t) { return { qty: Number(t.qty), price: Number(t.price) }; })
+      }).map(function (t) { return { qty: Number(t.qty), price: Number(t.price) + commExtra }; })
         .sort(function (a, b) { return a.qty - b.qty; });
       function tierOf(n) {
         var hit = tierList.filter(function (t) { return t.qty === Number(n); })[0];

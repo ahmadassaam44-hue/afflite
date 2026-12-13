@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270122y" />
-<link rel="stylesheet" href="assets/store.css?v=20270122y" />
+<link rel="stylesheet" href="assets/style.css?v=20270122z" />
+<link rel="stylesheet" href="assets/store.css?v=20270122z" />
 <link rel="manifest" href="manifest.css" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
-<link rel="stylesheet" href="assets/theme.css?v=20270122y" />
+<link rel="stylesheet" href="assets/theme.css?v=20270122z" />
 <style>
 :root{ --lp:#5b4bff; --lp2:#8b5cf6; --lp-ink:#151a2d; --lp-line:#e9ecf7; }
 body.theme-teal{ --lp:#0d9488; --lp2:#14b8a6; }
@@ -91,7 +91,7 @@ body.lp-lock .lp-sticky{display:none !important}
 .lp-sticky .btn{padding:.65rem 1.2rem; border-radius:13px; font-weight:900}
 @media (max-width:820px){ .lp-sticky{display:flex} }
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20270122y" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270122z" />
 </head>
 <body data-page="landing">
 <div class="topbar"><span class="tb-line">🔥 عرض خاص لفترة محدودة · <b>الدفع عند الاستلام</b> · شحن لكل المحافظات</span><span class="tb-links"><a id="lpTopWa" href="#" target="_blank" rel="noopener" hidden>💬 كلم البائع</a></span></div>
@@ -219,9 +219,10 @@ body.lp-lock .lp-sticky{display:none !important}
 </div>
 
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20270122y"></script>
-<script src="assets/i18n.js?v=20270122y"></script>
-<script src="assets/sb.js?v=20270122y"></script>
+<script src="assets/eg-cities.js?v=20270122z"></script>
+<script src="assets/i18n.js?v=20270122z"></script>
+<script src="assets/sb.js?v=20270122z"></script>
+<script src="assets/pixels.js?v=20270122z"></script>
 <script>
 (function () {
   'use strict';
@@ -404,6 +405,7 @@ body.lp-lock .lp-sticky{display:none !important}
   }
 
   function paint(d) {
+    try { if (window.DSPixels) { window.DSPixels.fire(d.pixels); window.DSPixels.view({ name: d.product_name || d.title, value: Number(d.price) || 0 }); } } catch (e) {}
     LP = d || {};
     document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (LP.theme || 'violet');
     document.title = (LP.title || 'عرض خاص') + ' | لانج-lang';
@@ -561,6 +563,7 @@ body.lp-lock .lp-sticky{display:none !important}
       address: $('#fAddr').value.trim(), note: noteTxt, ref: LP.ref_code || null
     }).then(function () {
       btn.disabled = false; btn.textContent = 'تأكيد الطلب';
+      try { if (window.DSPixels) window.DSPixels.purchase({ value: goods + ship }); } catch (e) {}
       $('#lpFormBox').innerHTML = '<div class="lp-form-head"><h3>تم استلام طلبك ✅</h3><span>الدفع عند الاستلام</span></div>' +
         '<p style="color:#5b6480; font-size:.92rem; line-height:1.95; margin:0">هنكلمك على <b>' + esc(ph) + '</b> خلال 24 ساعة لتأكيد الطلب وميعاد التوصيل. خلي رقمك معاك.</p>' +
         '<div style="margin-top:.9rem"><button type="button" class="btn btn-brand" id="lpDone">تم</button></div>';

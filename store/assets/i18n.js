@@ -647,9 +647,8 @@
     if (lang !== 'en') return k;
     return COLORS_EN[k] || k;
   }
-  function readLang() {
-    try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; }
-  }
+  /* تبديل اللغة اتشال من الموقع — الواجهة عربي بس */
+  function readLang() { return 'ar'; }
   var lang = readLang();
 
   function t(k) {
@@ -681,13 +680,10 @@
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
     autoPass(root || document.body);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function (b) {
-      b.textContent = lang === 'en' ? 'العربية' : 'English';
-      b.setAttribute('title', lang === 'en' ? 'التبديل للعربي' : 'Switch to English');
-    });
+    document.documentElement.setAttribute('lang', 'ar');
   }
   function set(l) {
-    lang = (l === 'en') ? 'en' : 'ar';
+    lang = 'ar'; /* تبديل اللغة متوقف */
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     apply();
     try { document.dispatchEvent(new CustomEvent('ds:lang', { detail: { lang: lang } })); } catch (e) {}
@@ -695,35 +691,12 @@
     setTimeout(function () { try { location.reload(); } catch (e) {} }, 60);
   }
   function toggle() { set(lang === 'en' ? 'ar' : 'en'); }
-  function btn() {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'lang-btn tb-lang';
-    b.setAttribute('data-lang-btn', '1');
-    b.textContent = lang === 'en' ? 'العربية' : 'English';
-    b.onclick = function (e) { e.preventDefault(); toggle(); };
-    return b;
-  }
+  /* مفيش زرار لغة خلاص */
+  function btn() { return null; }
   function mount() {
-    /* زرار التبديل في الشريط العلوي */
-    var links = document.querySelector('.topbar .tb-links');
-    if (links && !links.querySelector('[data-lang-btn]')) links.appendChild(btn());
-    /* لو مفيش شريط علوي: زرار في هيدر الصفحة نفسه */
-    if (!links) {
-      var hin = document.querySelector('.header-in');
-      if (hin && !hin.querySelector('[data-lang-btn]')) {
-        var bh = btn();
-        bh.className = 'lang-btn head-lang';
-        hin.appendChild(bh);
-      }
-    }
-    /* وفي هيدر متجر المسوّق */
-    var shopTop = document.querySelector('.shop-top');
-    if (shopTop && !shopTop.querySelector('[data-lang-btn]')) {
-      var b2 = btn();
-      b2.className = 'shop-lang';
-      shopTop.appendChild(b2);
-    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn], .lang-btn, .tb-lang, .shop-lang, .head-lang'), function (b) {
+      try { b.parentNode.removeChild(b); } catch (e) {}
+    });
     apply();
   }
   window.I18N = { t: t, apply: apply, set: set, toggle: toggle, lang: function () { return lang; }, btn: btn, mount: mount, auto: autoPass, watch: watch, color: color };

@@ -488,8 +488,9 @@
         '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
         '<b class="mcat-name" title="' + esc(p.name || 'منتج') + '">' + esc(p.name || 'منتج') + '</b>' +
         '<div class="mcat-money">' +
-          '<div><small>سعر البيع</small><b>' + money(price) + '</b></div>' +
+          '<div><small>السعر الأساسي</small><b>' + money(price) + '</b></div>' +
           '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div>' +
+          '<div><small>سعر العميل</small><b>' + money(price + comm) + '</b></div>' +
           (cbOf(p) ? '<div class="mcat-comm"><small>كاش باك/قطعة</small><b>+' + money(cbOf(p)) + '</b></div>' : '') +
         '</div>' +
         '<div class="mcat-actions">' +
@@ -548,8 +549,9 @@
     var href = prodHref(p);
     var rows = [
       ['القسم', mcatOf(p).l],
-      ['سعر البيع', money(price)],
-      ['عمولة القطعة', comm ? '+' + money(comm) : '—'],
+      ['السعر الأساسي', money(price)],
+      ['عمولتك الاسترشادية/قطعة', comm ? '+' + money(comm) : '—'],
+      ['سعر البيع للعميل (أساسي + عمولة)', money(price + comm)],
       ['عمولة الأوردر بعد التسليم', money(comm)],
       ['كاش باك القطعة (زيادة)', cbOf(p) ? '+' + money(cbOf(p)) : '—'],
       ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
@@ -560,7 +562,7 @@
       '<div class="pv-top">' +
         '<div class="pv-img">' + (img ? '<img src="' + esc(img) + '" alt="" />' : '<span class="mcat-noimg">L</span>') + '</div>' +
         '<div class="pv-head"><h4>' + esc(p.name || 'منتج') + '</h4><span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
-          '<div class="pv-money"><div><small>سعر البيع</small><b>' + money(price) + '</b></div>' +
+          '<div class="pv-money"><div><small>السعر الأساسي</small><b>' + money(price) + '</b></div>' +
           '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div></div>' +
         '</div>' +
       '</div>' +
@@ -578,7 +580,7 @@
     var p = findProduct(uid);
     if (!p) return;
     closeModal('prodView');
-    openOrderDialog({ name: p.name || '', price: priceOf(p), markup: 0, uid: p.uid,
+    openOrderDialog({ name: p.name || '', price: priceOf(p) + commOf(p), markup: 0, uid: p.uid,
       commission: commOf(p), cashback: cbOf(p),
       image_url: (p.images && p.images[0]) || p.image_url || '' });
   }
@@ -1150,8 +1152,9 @@
   function pickProduct(uid) {
     var p = findProduct(uid);
     if (!p) return;
+    /* سعر القطعة للعميل = السعر الأساسي + العمولة الاسترشادية بتاعة المسوّق */
     var pre = {
-      uid: p.uid, name: p.name || '', price: priceOf(p), markup: 0,
+      uid: p.uid, name: p.name || '', price: priceOf(p) + commOf(p), markup: 0,
       commission: commOf(p), cashback: cbOf(p),
       image_url: (p.images && p.images[0]) || p.image_url || ''
     };
@@ -1164,8 +1167,8 @@
     if (pb) {
       pb.hidden = false;
       pb.innerHTML = (pre.image_url ? '<img src="' + esc(pre.image_url) + '" alt="" />' : '') +
-        '<div><b>' + esc(pre.name) + '</b><small>سعر القطعة ' + money(pre.price) +
-        ' · عمولة استرشادية/قطعة +' + money(commOf(p)) +
+        '<div><b>' + esc(pre.name) + '</b><small>سعر القطعة للعميل ' + money(pre.price) +
+        ' (أساسي ' + money(priceOf(p)) + ') · عمولة استرشادية/قطعة +' + money(commOf(p)) +
         (cbOf(p) ? ' · كاش باك/قطعة +' + money(cbOf(p)) : '') + '</small></div>';
     }
     paintOrdSum();
@@ -1378,8 +1381,9 @@
           '<span class="mcat-cat">' + esc(mcatOf(p).l) + '</span>' +
           '<b class="mcat-name">' + esc(p.name || 'منتج') + '</b>' +
           '<div class="mcat-money">' +
-            '<div><small>سعر البيع</small><b>' + money(priceOf(p)) + '</b></div>' +
+            '<div><small>السعر الأساسي</small><b>' + money(priceOf(p)) + '</b></div>' +
             '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (commOf(p) ? '+' + money(commOf(p)) : '—') + '</b></div>' +
+            '<div><small>سعر العميل</small><b>' + money(priceOf(p) + commOf(p)) + '</b></div>' +
           '</div>' +
           '<p class="ai-reason">' + esc(aiPickReason(p)) + '</p>' +
           '<div class="mcat-actions">' +
@@ -1853,6 +1857,22 @@
     if ($('#stOpen')) $('#stOpen').href = link || '#';
     if ($('#stMediaOpen')) $('#stMediaOpen').href = link || '#';
     if ($('#stImgs')) $('#stImgs').value = (Array.isArray(s.images) ? s.images : []).filter(Boolean).join('\n');
+    /* الفوتر اللي المسوّق بيكتبه */
+    var ft = (s.footer && typeof s.footer === 'object') ? s.footer : {};
+    if ($('#stFootText')) $('#stFootText').value = ft.text || '';
+    if ($('#stFootLinks')) $('#stFootLinks').value = (Array.isArray(ft.links) ? ft.links : []).map(function (l) {
+      return (l.t || l.label || '') + ' | ' + (l.url || '');
+    }).join('\n');
+    if ($('#stFootWa')) $('#stFootWa').value = ft.wa || '';
+    if ($('#stFootFb')) $('#stFootFb').value = ft.fb || '';
+    if ($('#stFootIg')) $('#stFootIg').value = ft.ig || '';
+    if ($('#stFootTt')) $('#stFootTt').value = ft.tt || '';
+    if ($('#stFootNote')) $('#stFootNote').value = ft.note || '';
+    /* بيكسل الإعلانات */
+    var px = (s.pixels && typeof s.pixels === 'object') ? s.pixels : {};
+    if ($('#pxGoogle')) $('#pxGoogle').value = px.google || '';
+    if ($('#pxMeta')) $('#pxMeta').value = px.meta || '';
+    if ($('#pxTiktok')) $('#pxTiktok').value = px.tiktok || '';
     var bn = Array.isArray(s.banner) ? s.banner : [];
     for (var i = 1; i <= 3; i++) {
       var item = bn[i - 1] || {};
@@ -1965,6 +1985,73 @@
     });
   });
 
+  /* حفظ فوتر المتجر */
+  function readFooter() {
+    var links = (($('#stFootLinks') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean)
+      .map(function (line) {
+        var parts = line.split('|');
+        var t = (parts[0] || '').trim();
+        var u = (parts[1] || '').trim();
+        if (!u && /^https?:\/\//i.test(t)) { u = t; t = 'لينك'; }
+        return u ? { t: t || u, url: u } : null;
+      }).filter(Boolean).slice(0, 8);
+    return {
+      on: true,
+      text: (($('#stFootText') || {}).value || '').trim().slice(0, 1200),
+      links: links,
+      wa: digits((($('#stFootWa') || {}).value || '')),
+      fb: (($('#stFootFb') || {}).value || '').trim(),
+      ig: (($('#stFootIg') || {}).value || '').trim(),
+      tt: (($('#stFootTt') || {}).value || '').trim(),
+      note: (($('#stFootNote') || {}).value || '').trim().slice(0, 200)
+    };
+  }
+  $('#stFootSave') && ($('#stFootSave').onclick = function () {
+    var btn = $('#stFootSave'), st = $('#stFootState');
+    var f = readFooter();
+    if (!f.text && !f.links.length && !f.wa && !f.fb && !f.ig && !f.tt && !f.note) {
+      if (st) st.textContent = 'اكتب حاجة في الفوتر الأول';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    SB.storeExtras(f, null).then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ الفوتر'; }
+      if (st) st.textContent = 'اتحفظ ✅';
+      applyStore(res);
+      toast('فوتر متجرك اتحدث');
+    }).catch(function (x) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ الفوتر'; }
+      if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    });
+  });
+  $('#stFootClear') && ($('#stFootClear').onclick = function () {
+    ['#stFootText', '#stFootLinks', '#stFootWa', '#stFootFb', '#stFootIg', '#stFootTt', '#stFootNote'].forEach(function (q) {
+      var el = $(q); if (el) el.value = '';
+    });
+    var st = $('#stFootState');
+    if (st) st.textContent = 'اتمسح من الخانات — اضغط «حفظ الفوتر» عشان يتشال من المتجر';
+  });
+
+  /* حفظ بيكسل الإعلانات */
+  $('#pxSave') && ($('#pxSave').onclick = function () {
+    var btn = $('#pxSave'), st = $('#pxState');
+    var px = {
+      google: (($('#pxGoogle') || {}).value || '').trim(),
+      meta: (($('#pxMeta') || {}).value || '').replace(/\D/g, ''),
+      tiktok: (($('#pxTiktok') || {}).value || '').trim()
+    };
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    SB.storeExtras(null, px).then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ البيكسل'; }
+      if (st) st.textContent = 'اتحفظ ✅ — البيكسل شغال على متجرك وصفحات هبوطك';
+      applyStore(res);
+      toast('بيكسل الإعلانات اتحدث');
+    }).catch(function (x) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ البيكسل'; }
+      if (st) st.textContent = 'مقدرناش نحفظ: ' + (x.message || x);
+    });
+  });
+
   function resetProductForm() {
     ['#mpId', '#mpName', '#mpPrice', '#mpOld', '#mpImg', '#mpDesc', '#mpStock', '#mpImgs', '#mpBullets'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#mpColor')) $('#mpColor').value = '';
@@ -2016,7 +2103,16 @@
     var p = CATPRODS.filter(function (x) { return String(x.uid) === String(uid); })[0];
     if (!p) return;
     if ($('#mpName')) $('#mpName').value = p.name || '';
-    if ($('#mpPrice')) $('#mpPrice').value = Number(p.price) || '';
+    /* السعر اللي العميل بيشوفه = السعر الأساسي + العمولة الاسترشادية */
+    var baseP = Number(p.price) || 0;
+    var commP = Number(p.commission != null ? p.commission : p.commission_num) || 0;
+    if ($('#mpPrice')) $('#mpPrice').value = baseP + commP || '';
+    if ($('#mpState')) {
+      $('#mpState').textContent = baseP
+        ? 'السعر الأساسي ' + money(baseP) + (commP ? ' + عمولتك ' + money(commP) : '') +
+          ' = سعر العميل ' + money(baseP + commP) + ' (تقدر تعدّله)'
+        : '';
+    }
     if ($('#mpDesc')) $('#mpDesc').value = p.description || '';
     if ($('#mpStock') && p.stock != null) $('#mpStock').value = Number(p.stock) || 0;
     if ($('#mpImg')) $('#mpImg').value = (p.images && p.images[0]) || p.image_url || '';
@@ -2090,6 +2186,9 @@
     ['#lpId', '#lpProd', '#lpTitle', '#lpHead', '#lpPrice', '#lpOld', '#lpImg', '#lpOffer', '#lpBullets', '#lpDiscount', '#lpWa'].forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     if ($('#lpState')) $('#lpState').textContent = '';
     if ($('#lpActive')) $('#lpActive').value = '1';
+    if ($('#lpPxG')) $('#lpPxG').value = '';
+    if ($('#lpPxM')) $('#lpPxM').value = '';
+    if ($('#lpPxT')) $('#lpPxT').value = '';
     if ($('#lpSave')) $('#lpSave').textContent = 'حفظ الصفحة';
     if ($('#lpDialogTitle')) $('#lpDialogTitle').textContent = 'صفحة عرض جديدة';
   }
@@ -2108,6 +2207,10 @@
       if ($('#lpOffer')) $('#lpOffer').value = l.offer_text || '';
       if ($('#lpWa')) $('#lpWa').value = l.wa_phone || '';
       if ($('#lpDiscount')) $('#lpDiscount').value = l.discount_pct || '';
+      var lpx = (l.pixels && typeof l.pixels === 'object') ? l.pixels : {};
+      if ($('#lpPxG')) $('#lpPxG').value = lpx.google || '';
+      if ($('#lpPxM')) $('#lpPxM').value = lpx.meta || '';
+      if ($('#lpPxT')) $('#lpPxT').value = lpx.tiktok || '';
       if ($('#lpBullets')) $('#lpBullets').value = (Array.isArray(l.bullets) ? l.bullets : []).join('\n');
       if ($('#lpGallery')) $('#lpGallery').value = (Array.isArray(l.gallery) ? l.gallery : []).join('\n');
       if ($('#lpVideo')) $('#lpVideo').value = l.video_url || '';
@@ -2125,6 +2228,19 @@
     openDlg('lpDialog');
   }
   $('#lpNew') && $('#lpNew').addEventListener('click', function () { openLandingDialog(null); });
+  /* اختيار المنتج في صفحة الهبوط: نملأ العنوان والسعر (سعر العميل) والصورة */
+  $('#lpProd') && $('#lpProd').addEventListener('change', function () {
+    var id = this.value;
+    var p = (STORE.products || []).filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!p) return;
+    if ($('#lpTitle') && !(($('#lpTitle') || {}).value || '').trim()) $('#lpTitle').value = p.name || '';
+    if ($('#lpPrice') && !(($('#lpPrice') || {}).value || '')) $('#lpPrice').value = Math.round(Number(p.price) || 0);
+    if ($('#lpOld') && !(($('#lpOld') || {}).value || '') && p.old_price) $('#lpOld').value = Math.round(Number(p.old_price) || 0);
+    if ($('#lpImg') && !(($('#lpImg') || {}).value || '').trim()) $('#lpImg').value = p.image_url || '';
+    if ($('#lpBullets') && !(($('#lpBullets') || {}).value || '').trim()) {
+      $('#lpBullets').value = (Array.isArray(p.bullets) ? p.bullets : []).join('\n');
+    }
+  });
   $('#lpForm') && ($('#lpForm').onsubmit = function (e) {
     e.preventDefault();
     var btn = $('#lpSave'), st = $('#lpState');
@@ -2146,8 +2262,16 @@
       if (v > 0) qOffers.push({ qty: n, price: v });
     });
     if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ…'; }
+    var lpIdNow = ($('#lpId') || {}).value || '';
+    var pxNow = {
+      google: (($('#lpPxG') || {}).value || '').trim(),
+      meta: (($('#lpPxM') || {}).value || '').replace(/\D/g, ''),
+      tiktok: (($('#lpPxT') || {}).value || '').trim()
+    };
+    var pxAny = !!(pxNow.google || pxNow.meta || pxNow.tiktok);
+    var codesBefore = (STORE.landings || []).map(function (l) { return String(l.code); });
     SB.landingSave({
-      id: (($('#lpId') || {}).value || '') || null,
+      id: lpIdNow || null,
       product_id: prod ? prod.id : null,
       title: title,
       headline: (($('#lpHead') || {}).value || '').trim(),
@@ -2168,6 +2292,16 @@
       if (btn) { btn.disabled = false; btn.textContent = 'حفظ الصفحة'; }
       if (st) st.textContent = 'اتحفظت ✅';
       applyStore(res);
+      /* بيكسل الصفحة: بيتربط بالصفحة اللي اتحفظت دلوقتي */
+      var target = null;
+      if (lpIdNow) {
+        target = (STORE.landings || []).filter(function (l) { return String(l.id) === String(lpIdNow); })[0];
+      } else {
+        target = (STORE.landings || []).filter(function (l) { return codesBefore.indexOf(String(l.code)) < 0; })[0];
+      }
+      if (pxAny && target && SB.landingPixels) {
+        SB.landingPixels(target.id, pxNow).then(function (r2) { if (r2) applyStore(r2); }).catch(function () {});
+      }
       resetLandingForm();
       closeDlg('lpDialog');
       loadStats();

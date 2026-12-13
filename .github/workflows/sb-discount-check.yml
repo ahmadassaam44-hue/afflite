@@ -48,6 +48,11 @@ jobs:
             "where pronamespace='public'::regnamespace and proname in "
             "('admin_set_qty_offers','admin_set_discount','my_landing_save','landing_public','admin_save_site') "
             "order by proname;",'fns')
+          q("select proname from pg_proc where pronamespace='public'::regnamespace "
+            "and proname in ('my_store_extras','my_landing_pixels') order by proname;",'px_fns')
+          q("select column_name from information_schema.columns where table_schema='public' "
+            "and ((table_name='marketer_stores' and column_name in ('footer','pixels')) "
+            "or (table_name='landing_pages' and column_name='pixels')) order by table_name, column_name;",'px_cols')
           q("select proname, position('items_count' in pg_get_functiondef(oid)) > 0 as has_items "
             "from pg_proc where pronamespace='public'::regnamespace and proname='admin_orders_full';",'ord_fn')
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)

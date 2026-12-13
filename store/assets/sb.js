@@ -838,6 +838,17 @@
       p_support_wa: o.support_wa == null ? null : String(o.support_wa),
       p_theme: o.theme == null ? null : String(o.theme) });
   }
+  /* فوتر المتجر + بيكسل الإعلانات (متجر المسوّق) */
+  function storeExtras(footer, pixels) {
+    return rpc('my_store_extras', {
+      p_footer: footer === undefined ? null : footer,
+      p_pixels: pixels === undefined ? null : pixels
+    });
+  }
+  /* بيكسل صفحة هبوط معيّنة */
+  function landingPixels(id, px) {
+    return rpc('my_landing_pixels', { p_id: Number(id), p_pixels: px || {} });
+  }
   function productSave(o) {
     o = o || {};
     return rpc('my_product_save', {
@@ -1201,7 +1212,8 @@
     custCbLookup: custCbLookup,
     custCbClaim: custCbClaim,
     adminMarkCbPaid: adminMarkCbPaid,
-    myStore: myStore, storeSave: storeSave, productSave: productSave, productDelete: productDelete,
+    myStore: myStore, storeSave: storeSave, storeExtras: storeExtras, landingPixels: landingPixels,
+    productSave: productSave, productDelete: productDelete,
     myStoreStats: myStoreStats, storeView: storeView, storeMedia: storeMedia, adminCustomers: adminCustomers,
     amIAdmin: amIAdmin, isMarketer: isMarketer, adminOverview: adminOverview,
     adminStores: adminStores, adminLandings: adminLandings, adminOrdersFull: adminOrdersFull,
