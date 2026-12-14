@@ -1,9 +1,19 @@
-select jsonb_build_object(
-  'startdef_has_latest_first', position('gemini-flash-latest'', ''gemini-3.5-flash' in pg_get_functiondef('public.ai_chat_start(text,int)'::regprocedure)) > 0,
-  'has_1_5s', position('1.5 seconds' in pg_get_functiondef('public.ai_chat_poll(uuid)'::regprocedure)) > 0,
-  'has_8s', position('8 seconds' in pg_get_functiondef('public.ai_chat_poll(uuid)'::regprocedure)) > 0,
-  'has_12s', position('12 seconds' in pg_get_functiondef('public.ai_chat_poll(uuid)'::regprocedure)) > 0,
-  'last_job_models', (select models from public.ai_jobs order by created_at desc limit 1),
-  'last_job_req', (select req_id from public.ai_jobs order by created_at desc limit 1),
-  'resp_for_req', (select count(*) from net._http_response where id = (select req_id from public.ai_jobs order by created_at desc limit 1))
-) as chk;
+drop table if exists tt;
+create temp table tt(i int, st text, mdl text, note text, txt text);
+insert into tt(i, st, mdl, note, txt)
+select 0, 'start', s->>'model', '', left(coalesce(s->>'text',''), 60)
+  from (select public.ai_chat_start('قول كلمة واحدة بس: ليمون ' || floor(random()*9999999)::text, 32) as s) q;
+do $$
+declare j uuid; i int; rr jsonb;
+begin
+  select id into j from public.ai_jobs order by created_at desc limit 1;
+  for i in 1..10 loop
+    perform pg_sleep(2);
+    rr := public.ai_chat_poll(j);
+    insert into tt values (i, rr->>'status', rr->>'model',
+                           left(coalesce(rr->>'note', rr->>'hedged', ''), 60),
+                           left(coalesce(rr->>'text',''), 100));
+    exit when rr->>'status' in ('done','error');
+  end loop;
+end $$;
+select i, st, mdl, note, txt from tt order by i;
