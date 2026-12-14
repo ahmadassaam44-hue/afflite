@@ -89,10 +89,11 @@ begin
   end;
 
   mm := models ->> 0;
-  req := public._ai_fire(p_prompt, mm, p_max);
+  /* جولة 59: نبدأ من غير thinking — أسرع وبيمنع خطأ invalid argument من الموديلات الجديدة */
+  req := public._ai_fire_plain(p_prompt, mm, p_max);
 
   insert into public.ai_jobs(prompt, max_tokens, models, mi, req_id, status, tries, nothink)
-  values (p_prompt, greatest(32, least(coalesce(p_max, 400), 1200)), models, 0, req, 'pending', 0, false)
+  values (p_prompt, greatest(32, least(coalesce(p_max, 400), 1200)), models, 0, req, 'pending', 0, true)
   returning id into jid;
 
   return jsonb_build_object('id', jid, 'model', mm, 'req', req,
@@ -164,7 +165,7 @@ begin
                     then public._ai_fire_plain(j.prompt, mm, j.max_tokens)
                     else public._ai_fire(j.prompt, mm, j.max_tokens) end;
         update public.ai_jobs
-           set mi = next_mi, req_id = req, req2 = null, hedge_mi = null,
+           set mi = next_mi, req_id = req, req2 = j.req_id, hedge_mi = model_at,
                status = 'pending', tries = 0, created_at = now(),
                error = 'الموديل ماردّش في الوقت — جرّبنا اللي بعده'
          where id = p_id;
