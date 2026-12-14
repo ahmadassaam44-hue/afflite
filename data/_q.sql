@@ -1,5 +1,5 @@
-select jsonb_agg(x) as r from (
-  select r.id, r.status_code, left(replace(r.content, chr(10), ' '), 130) as c
-    from net._http_response r where r.status_code is not null
-   order by r.id desc limit 6
-) x;
+select jsonb_build_object(
+  'admins', (select jsonb_agg(jsonb_build_object('email', email, 'is_owner', is_owner, 'len', length(email))) from public.app_admins),
+  'fn_ship_src', (select position('not admin' in pg_get_functiondef('public.admin_save_shipping(text,numeric,text)'::regprocedure)) > 0),
+  'has_is_admin', (select count(*) from pg_proc where proname = '_is_admin')
+) as r;
