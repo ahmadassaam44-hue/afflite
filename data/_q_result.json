@@ -1,9 +1,9 @@
 {
- "at": "2026-12-14T20:35:14Z",
+ "at": "2026-12-14T20:36:22Z",
  "rows": [
   {
-   "k": "after",
-   "v": "0 orders, 2 marketers, 0 customers, 2 users, 160 products, 0 notifs, 2 admins"
+   "k": "products",
+   "v": "159"
   }
  ]
 }
