@@ -25,25 +25,35 @@ jobs:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
-          FTP_HOST1: ${{ secrets.FTP_HOST1 || secrets.FTP_Host1 || secrets.FTP_SERVER1 || secrets.FTP_Server1 }}
-          FTP_USER1: ${{ secrets.FTP_USER1 || secrets.FTP_Username1 || secrets.FTP_USER_1 }}
-          FTP_PASS1: ${{ secrets.FTP_PASS1 || secrets.FTP_Password1 || secrets.FTP_PASS_1 }}
+          FTP_HOST1: ${{ secrets.FTP_HOST1 || secrets.FTP_Host1 || secrets.FTP_HOST_1 || secrets.FTP_SERVER1 || secrets.FTP_Server1 || secrets.FTP_HOSTNAME1 || secrets.FTP_Server || secrets.FTP_SERVER }}
+          FTP_USER1: ${{ secrets.FTP_USER1 || secrets.FTP_Username1 || secrets.FTP_USER_1 || secrets.FTP_USERNAME1 || secrets.FTP_USERNAME }}
+          FTP_PASS1: ${{ secrets.FTP_PASS1 || secrets.FTP_Password1 || secrets.FTP_PASS_1 || secrets.FTP_PASSWORD1 || secrets.FTP_PASSWORD }}
         run: |
           python3 - <<'PY'
           import os, ftplib, posixpath, json, time
-          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()), 'targets':{}}
 
-          TARGETS = []
-          TARGETS.append({'name':'main',
-                          'host':(os.environ.get('FTP_HOST') or '').strip(),
-                          'user':(os.environ.get('FTP_USER') or '').strip(),
-                          'pwd':(os.environ.get('FTP_PASS') or '').strip(),
-                          'root':'/egytvpro.ct.ws/htdocs'})
-          TARGETS.append({'name':'new',
-                          'host':(os.environ.get('FTP_HOST1') or '').strip(),
-                          'user':(os.environ.get('FTP_USER1') or '').strip(),
-                          'pwd':(os.environ.get('FTP_PASS1') or '').strip(),
-                          'root':None})
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'targets':{}}
+
+          TARGETS=[
+            {'name':'main',
+             'host':(os.environ.get('FTP_HOST') or '').strip(),
+             'user':(os.environ.get('FTP_USER') or '').strip(),
+             'pwd':(os.environ.get('FTP_PASS') or '').strip(),
+             'root':'/egytvpro.ct.ws/htdocs'},
+            {'name':'new',
+             'host':(os.environ.get('FTP_HOST1') or '').strip(),
+             'user':(os.environ.get('FTP_USER1') or '').strip(),
+             'pwd':(os.environ.get('FTP_PASS1') or '').strip(),
+             'root':None},
+          ]
+
+          def connect(t):
+              ftp=ftplib.FTP(t['host'],timeout=300)
+              ftp.login(t['user'],t['pwd'])
+              ftp.set_pasv(True)
+              try: ftp.voidcmd('TYPE I')
+              except Exception: pass
+              return ftp
 
           def detect_root(ftp):
               for c in ['/htdocs','/public_html','/www','/httpdocs','/wwwroot','']:
@@ -54,34 +64,44 @@ jobs:
                       continue
               return ''
 
-          def ensure(ftp, p):
-              cur=''
-              for part in p.strip('/').split('/'):
-                  if not part: continue
-                  cur+='/'+part
-                  try: ftp.cwd(cur)
-                  except Exception:
-                      try: ftp.mkd(cur)
-                      except Exception: pass
-                      try: ftp.cwd(cur)
-                      except Exception: pass
-
           def deploy(t):
-              r={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'uploaded':0,'failed':[],'checks':{}}
+              r={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'uploaded':0,'failed':[],'checks':{},
+                 'has':{'host':bool(t['host']),'user':bool(t['user']),'pass':bool(t['pwd'])}}
               if not t['host'] or not t['user']:
                   r['skipped']='مفيش بيانات استضافة'
                   return r
               try:
-                  ftp=ftplib.FTP(t['host'],timeout=240)
-                  ftp.login(t['user'],t['pwd'])
+                  ftp=connect(t)
               except Exception as e:
                   r['error']=str(e)[:200]
                   return r
               root = t['root'] if t['root'] is not None else detect_root(ftp)
-              try:
-                  if root: ftp.cwd(root if root.startswith('/') else '/'+root)
-              except Exception:
-                  pass
+              made=set()
+              def relogin():
+                  nonlocal ftp
+                  try: ftp.close()
+                  except Exception: pass
+                  ftp=connect(t)
+                  if root:
+                      try: ftp.cwd(root)
+                      except Exception: pass
+                  made.clear()
+
+              def ensure(p):
+                  if not p or p in made: return
+                  cur=''
+                  for part in p.strip('/').split('/'):
+                      if not part: continue
+                      cur+='/'+part
+                      if cur in made: continue
+                      try: ftp.cwd(cur)
+                      except Exception:
+                          try: ftp.mkd(cur)
+                          except Exception: pass
+                          try: ftp.cwd(cur)
+                          except Exception: pass
+                      made.add(cur)
+
               bases=[root, posixpath.join(root,'store')]
               sent=[]; failed=[]
               for base in bases:
@@ -91,18 +111,19 @@ jobs:
                           local=os.path.join(dirpath,f)
                           rel=os.path.relpath(local,'store').replace(os.sep,'/')
                           target=posixpath.join(base,rel)
-                          ensure(ftp, posixpath.dirname(target))
-                          try:
-                              with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
-                              sent.append(base.replace(root or '','')+'/'+rel)
-                          except Exception as e:
+                          ok=False; last=''
+                          for attempt in range(4):
                               try:
-                                  try: ftp.delete(target)
-                                  except Exception: pass
-                                  with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
-                                  sent.append(base.replace(root or '','')+'/'+rel)
-                              except Exception as e2:
-                                  failed.append([target,(str(e)[:50]+' | '+str(e2)[:60])])
+                                  ensure(posixpath.dirname(target))
+                                  with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh,blocksize=65536)
+                                  ok=True; break
+                              except Exception as e:
+                                  last=str(e)[:80]
+                                  try: relogin()
+                                  except Exception as e2: last+=' | '+str(e2)[:60]; time.sleep(3)
+                          if ok: sent.append(base.replace(root or '','')+'/'+rel)
+                          else: failed.append([target,last])
+                          time.sleep(0.02)
               removal=[]
               for stale in ['services.html','assets/demo.js']:
                   for base in bases:
@@ -136,7 +157,7 @@ jobs:
           res['checks']=res['targets'].get('main',{}).get('checks',{})
           json.dump(res,open('data/_store_deploy.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           for k,v in res['targets'].items():
-              print(k, '->', {kk:vv for kk,vv in v.items() if kk!='checks'})
+              print(k,'->',{kk:vv for kk,vv in v.items() if kk not in ('checks','failed')},'failed',len(v.get('failed') or []))
           PY
       - name: حفظ
         if: always()
