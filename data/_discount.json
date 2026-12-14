@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:04:53Z",
+ "at": "2026-12-14T01:42:11Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -251,6 +251,11 @@
    "id": "e991ec8f-93fb-4ecb-85b7-f57c6708dc60",
    "email": "admin@lang.com",
    "ref": "753333D"
+  },
+  {
+   "id": "273f6c89-5d6a-4039-bf67-cbdeb0029ab2",
+   "email": "zxc@gmail.com",
+   "ref": "23E25A3"
   }
  ],
  "p_uids": [
@@ -2947,7 +2952,7 @@
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: payout_delta=1\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "probe_admin": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: admin_notify n=2\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: admin_notify n=3\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "probe_admin_deny": {
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: not admin\\nCONTEXT:  PL/pgSQL function admin_notify(text,text,text) line 6 at RAISE\\nSQL statement \\\"SELECT public.admin_notify('probe non admin','x',null)\\\"\\nPL/pgSQL function inline_code_block line 1 at PERFORM\\n\"}"
@@ -2958,7 +2963,7 @@
   }
  ],
  "probe_products": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: products_delta=2 platform=angazny\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: products_delta=3 platform=angazny\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "probe_clean": [
   {
@@ -2979,6 +2984,158 @@
   {
    "probe_orders": 0,
    "probe_comms": 0
+  }
+ ],
+ "ai_settings": [
+  {
+   "key": "ai_base",
+   "v": "https://generativelanguage.googleapis.com"
+  },
+  {
+   "key": "ai_key",
+   "v": "AQ.A…len=53"
+  },
+  {
+   "key": "ai_model",
+   "v": "gemini-3.5-flash"
+  },
+  {
+   "key": "ai_vision_model",
+   "v": "gemini-3.8-flash"
+  }
+ ],
+ "ai_jobs": [
+  {
+   "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 2483
+  },
+  {
+   "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 6909
+  },
+  {
+   "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 15587
+  },
+  {
+   "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
+   "status": "done",
+   "mi": 1,
+   "model": "gemini-3.5-flash-lite",
+   "err": "Request contains an invalid argument.",
+   "age_s": 36851
+  },
+  {
+   "id": "2a87094e-b018-408e-aad5-638c052868f0",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 39722
+  }
+ ],
+ "ai_net": [
+  {
+   "id": 129,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYy",
+   "age_s": 2484
+  },
+  {
+   "id": 128,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66E",
+   "age_s": 6910
+  },
+  {
+   "id": 127,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tYf8/mwbimzE4soBjQoMYNrCd5iKW",
+   "age_s": 15588
+  }
+ ],
+ "ai_counts": [
+  {
+   "n": 69,
+   "done": 52,
+   "err": 11
+  }
+ ],
+ "mk_team": [
+  {
+   "email": "asd@gmail.com",
+   "parent_ref": "",
+   "ref_code": "C7962E8"
+  },
+  {
+   "email": "admin@lang.com",
+   "parent_ref": "",
+   "ref_code": "753333D"
+  },
+  {
+   "email": "zxc@gmail.com",
+   "parent_ref": "",
+   "ref_code": "23E25A3"
+  }
+ ],
+ "rev_cols": [
+  {
+   "column_name": "author",
+   "data_type": "text"
+  },
+  {
+   "column_name": "body",
+   "data_type": "text"
+  },
+  {
+   "column_name": "comment",
+   "data_type": "text"
+  },
+  {
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone"
+  },
+  {
+   "column_name": "id",
+   "data_type": "bigint"
+  },
+  {
+   "column_name": "photos",
+   "data_type": "jsonb"
+  },
+  {
+   "column_name": "product_uid",
+   "data_type": "text"
+  },
+  {
+   "column_name": "rating",
+   "data_type": "integer"
+  },
+  {
+   "column_name": "stars",
+   "data_type": "integer"
+  },
+  {
+   "column_name": "user_name",
+   "data_type": "text"
+  }
+ ],
+ "comm_types": [
+  {
+   "type": "direct",
+   "n": 1
   }
  ],
  "mk_src": [
@@ -3131,6 +3288,13 @@
   }
  ],
  "users_now": [
+  {
+   "email": "zxc@gmail.com",
+   "created_at": "2026-12-14 01:37:26.66562+00",
+   "last_sign_in_at": "2026-12-14 01:37:26.725352+00",
+   "is_admin": false,
+   "is_marketer": true
+  },
   {
    "email": "asd@gmail.com",
    "created_at": "2026-12-11 15:41:44.717164+00",
