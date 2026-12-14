@@ -1,16 +1,13 @@
 {
- "at": "2026-12-14T18:25:40Z",
+ "at": "2026-12-14T18:33:32Z",
  "sites": {
   "new": {
-   "ok": 18,
+   "ok": 19,
    "total": 19,
    "fixed": [
-    "marketer.html",
-    "assets/chrome.css"
-   ],
-   "diff": [
     "assets/store.js"
    ],
+   "diff": [],
    "checks": {
     "index.html": {
      "local": "3efc082990bf6c104f1f6814e28e0524",
@@ -49,10 +46,8 @@
     },
     "marketer.html": {
      "local": "41923e88c9f878f044d5a6273270d8f1",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "41923e88c9f878f044d5a6273270d8f1",
-     "same": true,
-     "upload": "ok"
+     "remote": "41923e88c9f878f044d5a6273270d8f1",
+     "same": true
     },
     "forgot.html": {
      "local": "2ead6ac49338c9fa6e713828cd196ec4",
@@ -76,9 +71,9 @@
     },
     "assets/store.js": {
      "local": "0afaeb1715b4f5c0d23af40e66462bae",
-     "remote_before": "ERR:[Errno 104] Connection reset by peer",
-     "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-     "same": false,
+     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
+     "remote_after": "0afaeb1715b4f5c0d23af40e66462bae",
+     "same": true,
      "upload": "ok"
     },
     "assets/dash.js": {
@@ -93,10 +88,8 @@
     },
     "assets/chrome.css": {
      "local": "7c0a36e6afc7f8daf054beca688669ae",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "7c0a36e6afc7f8daf054beca688669ae",
-     "same": true,
-     "upload": "ok"
+     "remote": "7c0a36e6afc7f8daf054beca688669ae",
+     "same": true
     },
     "assets/store.css": {
      "local": "7b3d51765dafd2d7a9c5db7a3e0184d3",
@@ -154,10 +147,8 @@
   },
   "marketer.html": {
    "local": "41923e88c9f878f044d5a6273270d8f1",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "41923e88c9f878f044d5a6273270d8f1",
-   "same": true,
-   "upload": "ok"
+   "remote": "41923e88c9f878f044d5a6273270d8f1",
+   "same": true
   },
   "forgot.html": {
    "local": "2ead6ac49338c9fa6e713828cd196ec4",
@@ -181,9 +172,9 @@
   },
   "assets/store.js": {
    "local": "0afaeb1715b4f5c0d23af40e66462bae",
-   "remote_before": "ERR:[Errno 104] Connection reset by peer",
-   "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-   "same": false,
+   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
+   "remote_after": "0afaeb1715b4f5c0d23af40e66462bae",
+   "same": true,
    "upload": "ok"
   },
   "assets/dash.js": {
@@ -198,10 +189,8 @@
   },
   "assets/chrome.css": {
    "local": "7c0a36e6afc7f8daf054beca688669ae",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "7c0a36e6afc7f8daf054beca688669ae",
-   "same": true,
-   "upload": "ok"
+   "remote": "7c0a36e6afc7f8daf054beca688669ae",
+   "same": true
   },
   "assets/store.css": {
    "local": "7b3d51765dafd2d7a9c5db7a3e0184d3",
@@ -219,13 +208,10 @@
    "same": true
   }
  },
- "ok": 18,
+ "ok": 19,
  "total": 19,
  "fixed": [
-  "marketer.html",
-  "assets/chrome.css"
- ],
- "diff": [
   "assets/store.js"
- ]
+ ],
+ "diff": []
 }
