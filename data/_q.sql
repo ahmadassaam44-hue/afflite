@@ -1,5 +1,7 @@
 select jsonb_build_object(
- 'jobs', (select jsonb_agg(x) from (select id, status, models->>mi as model, left(coalesce(error,''),120) as err, created_at from public.ai_jobs order by created_at desc limit 3) x),
- 'health', (select coalesce(jsonb_agg(h), '[]'::jsonb) from (select model, fails, blocked_until, left(coalesce(last_error,''),80) as e from public.ai_model_health) h),
- 'resp', (select jsonb_agg(r) from (select id, status_code, left(content, 100) as c from net._http_response order by id desc limit 6) r)
-) as diag;
+ 'job', (select jsonb_agg(x) from (select id, status, req_id, req2, hedge_mi, mi, models->>mi as model, tries, nothink from public.ai_jobs order by created_at desc limit 2) x),
+ 'queue', (select count(*) from net.http_request_queue),
+ 'resp_n', (select count(*) from net._http_response),
+ 'last_resp', (select max(id) from net._http_response),
+ 'recent_q', (select jsonb_agg(y) from (select id, method, left(url,70) as url from net.http_request_queue order by id desc limit 3) y)
+) as d;
