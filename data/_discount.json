@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T02:11:27Z",
+ "at": "2026-12-14T11:41:19Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -114,15 +114,6 @@
  ],
  "cb_sample": [
   {
-   "uid": "safqa#696289aa7fd9c61da9457f7f",
-   "name": "شوكة  مساج الرأس",
-   "price_num": "430.0",
-   "cashback_num": "17",
-   "cashback_extra_num": "17",
-   "rank_num": 0,
-   "is_active": true
-  },
-  {
    "uid": "safqa#6a0b8487f8838175016d6983",
    "name": "فرشة التنظيف الكهربائية 9x1",
    "price_num": "560.0",
@@ -132,9 +123,9 @@
    "is_active": true
   },
   {
-   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
-   "name": "Electric aroma diffuser with a wooden design",
-   "price_num": "317.0",
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "name": "Sensory squishy toy",
+   "price_num": "325.0",
    "cashback_num": "70.0",
    "cashback_extra_num": "70.0",
    "rank_num": 0,
@@ -213,9 +204,18 @@
    "is_active": true
   },
   {
-   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
-   "name": "Sensory squishy toy",
-   "price_num": "325.0",
+   "uid": "shopmart#20a55fe1-9465-40ea-8335-62b148635312",
+   "name": "3-piece transparent makeup travel bag set – waterproof cosmetic bags",
+   "price_num": "410.0",
+   "cashback_num": "100.0",
+   "cashback_extra_num": "100.0",
+   "rank_num": 0,
+   "is_active": true
+  },
+  {
+   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "name": "Electric aroma diffuser with a wooden design",
+   "price_num": "317.0",
    "cashback_num": "70.0",
    "cashback_extra_num": "70.0",
    "rank_num": 0,
@@ -939,6 +939,9 @@
    "c": "orders.city text"
   },
   {
+   "c": "orders.color text"
+  },
+  {
    "c": "orders.comm_unit numeric"
   },
   {
@@ -1006,6 +1009,9 @@
   },
   {
    "c": "orders.ship_fee numeric"
+  },
+  {
+   "c": "orders.size text"
   },
   {
    "c": "orders.status text"
@@ -1219,7 +1225,7 @@
    "prosrc": "\ndeclare me text; rc text; amt numeric; st text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  st := coalesce(trim(p_status), '');\n  if st not in ('مقبول', 'مرفوض', 'قيد المراجعة', 'مدفوع') then raise exception 'حالة غير معروفة'; end if;\n\n  update public.payouts set status = st, admin_note = nullif(trim(coalesce(p_note, '')), ''),\n         processed_at = case when st in ('مقبول', 'مرفوض', 'مدفوع') then now() else null end,\n         updated_at = now()\n   where id = p_id\n   returning marketer_ref, amount into rc, amt;\n\n  -- لو اتحول: بنعلّم العمولات إنها مدفوعة (بس مش بنحذف أي حاجة)\n  if st in ('مقبول', 'مدفوع') and rc is not null then\n    update public.commissions set status = 'paid', updated_at = now()\n     where marketer_ref = rc and status = 'confirmed';\n  end if;\n\n  return true;\nend "
   },
   {
-   "oid": "78172",
+   "oid": "78404",
    "proname": "admin_update_product",
    "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
    "prosrc": "\ndeclare me text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  update public.products\n     set name = coalesce(nullif(trim(p_name), ''), name),\n         price_num = coalesce(p_price, price_num),\n         price_text = case when p_price is null then price_text else trim(to_char(p_price, 'FM999999990')) || ' جنيه' end,\n         stock_num = coalesce(p_stock, stock_num),\n         commission_num = coalesce(p_commission, commission_num, cashback_num),\n         cashback_num = coalesce(p_commission, cashback_num),\n         cashback_extra_num = coalesce(p_cashback, cashback_extra_num),\n         category = coalesce(nullif(trim(p_category), ''), category),\n         is_active = coalesce(p_active, is_active),\n         updated_at = now()\n   where uid = p_uid;\n  return jsonb_build_object('ok', true);\nend "
@@ -1967,6 +1973,10 @@
    "fargs": "p_code text"
   },
   {
+   "proname": "product_hit",
+   "fargs": "p_uid text"
+  },
+  {
    "proname": "product_money",
    "fargs": "p_uid text"
   },
@@ -1981,6 +1991,10 @@
   {
    "proname": "products_notify_marketers",
    "fargs": ""
+  },
+  {
+   "proname": "products_ranked",
+   "fargs": "p_by text DEFAULT 'new'::text, p_limit integer DEFAULT 60"
   },
   {
    "proname": "products_stats",
@@ -2859,6 +2873,12 @@
    "anon_ok": true
   },
   {
+   "proname": "product_hit",
+   "args": "p_uid text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
    "proname": "product_money",
    "args": "p_uid text",
    "auth_ok": true,
@@ -2879,6 +2899,12 @@
   {
    "proname": "products_notify_marketers",
    "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "products_ranked",
+   "args": "p_by text, p_limit integer",
    "auth_ok": true,
    "anon_ok": true
   },
@@ -2966,7 +2992,7 @@
    "email": "admin@lang.com",
    "is_owner": true,
    "granted_by": "system",
-   "created_at": "2026-12-14 02:09:34.896522+00"
+   "created_at": "2026-12-14 11:37:51.94044+00"
   }
  ],
  "mk_cols3": [
@@ -2987,7 +3013,7 @@
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: payout_delta=1\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "probe_admin": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: admin_notify n=3\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: admin_notify n=4\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "probe_admin_deny": {
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: not admin\\nCONTEXT:  PL/pgSQL function admin_notify(text,text,text) line 6 at RAISE\\nSQL statement \\\"SELECT public.admin_notify('probe non admin','x',null)\\\"\\nPL/pgSQL function inline_code_block line 1 at PERFORM\\n\"}"
@@ -2998,7 +3024,7 @@
   }
  ],
  "probe_products": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: products_delta=3 platform=angazny\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: products_delta=4 platform=angazny\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "probe_clean": [
   {
@@ -3006,7 +3032,7 @@
    "probe_notifs": 0,
    "probe_orders": 0,
    "probe_payouts": 0,
-   "all_notifs": 10
+   "all_notifs": 16
   }
  ],
  "probe_price_comm": {
@@ -3041,70 +3067,70 @@
  ],
  "ai_jobs": [
   {
-   "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
+   "id": "d8c33ec8-cfa8-49ce-9cca-ffe05da55b40",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 174
+   "age_s": 33805
   },
   {
-   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+   "id": "0b216ff5-6ad0-4431-9648-7aa5ff4a1b4d",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 342
+   "age_s": 33820
   },
   {
-   "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
+   "id": "e5b6e6fc-6947-4e5d-88e0-4dc65ccf6be1",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 1430
+   "age_s": 33834
   },
   {
-   "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
+   "id": "69f1350a-a776-4158-a7f4-7e77d33cd611",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 4263
+   "age_s": 33848
   },
   {
-   "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
+   "id": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 8689
+   "age_s": 34161
   }
  ],
  "ai_net": [
   {
-   "id": 132,
+   "id": 137,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/H",
-   "age_s": 176
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \\nتقدر تفتح صفحة المنتجات ع",
+   "age_s": 33806
   },
   {
-   "id": 131,
+   "id": 136,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcj",
-   "age_s": 343
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد سعره 200 ج. \\nلمعرفة باقي المواصفات الفنية بالضبط، تقد",
+   "age_s": 33821
   },
   {
-   "id": 130,
+   "id": 135,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qP",
-   "age_s": 1431
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أنا هنا عشان أساعدك تختار اللي تحتاجه من منتجات «لانج-lang»، وأقولك على أسعارها وتف",
+   "age_s": 33836
   }
  ],
  "ai_counts": [
   {
-   "n": 72,
-   "done": 55,
+   "n": 77,
+   "done": 60,
    "err": 11
   }
  ],
@@ -3123,6 +3149,11 @@
    "email": "zxc@gmail.com",
    "parent_ref": "",
    "ref_code": "23E25A3"
+  },
+  {
+   "email": "wafferlyx@gmail.com",
+   "parent_ref": "",
+   "ref_code": "92B9E69"
   }
  ],
  "rev_cols": [
@@ -3175,6 +3206,56 @@
  ],
  "ai_jobs2": [
   {
+   "id": "d8c33ec8-cfa8-49ce-9cca-ffe05da55b40",
+   "status": "done",
+   "mi": 0,
+   "plen": 2583,
+   "p": "إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\nقواعد",
+   "a": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات",
+   "e": "",
+   "age_s": 33812
+  },
+  {
+   "id": "0b216ff5-6ad0-4431-9648-7aa5ff4a1b4d",
+   "status": "done",
+   "mi": 0,
+   "plen": 2439,
+   "p": "إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\nقواعد",
+   "a": "الخرطوم السحري القابل للتمدد سعره 200 ج. \nلمعرفة باقي المواصفات الفنية بالضبط، ت",
+   "e": "",
+   "age_s": 33827
+  },
+  {
+   "id": "e5b6e6fc-6947-4e5d-88e0-4dc65ccf6be1",
+   "status": "done",
+   "mi": 0,
+   "plen": 2235,
+   "p": "إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\nقواعد",
+   "a": "أنا هنا عشان أساعدك تختار اللي تحتاجه من منتجات «لانج-lang»، وأقولك على أسعارها ",
+   "e": "",
+   "age_s": 33841
+  },
+  {
+   "id": "69f1350a-a776-4158-a7f4-7e77d33cd611",
+   "status": "done",
+   "mi": 0,
+   "plen": 2057,
+   "p": "إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\nقواعد",
+   "a": "أنا مساعد متجر «لانج-lang»، هنا عشان أساعدك في كل منتجاتنا من الملابس والأدوات ا",
+   "e": "",
+   "age_s": 33855
+  },
+  {
+   "id": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
+   "status": "done",
+   "mi": 0,
+   "plen": 30,
+   "p": "اكتب كلمة واحدة بس: تمام 14386",
+   "a": "تمام 14386",
+   "e": "",
+   "age_s": 34168
+  },
+  {
    "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
    "status": "done",
    "mi": 0,
@@ -3182,7 +3263,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 181
+   "age_s": 34376
   },
   {
    "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
@@ -3192,7 +3273,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 349
+   "age_s": 34544
   },
   {
    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
@@ -3202,57 +3283,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 1437
-  },
-  {
-   "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
-   "status": "done",
-   "mi": 0,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "",
-   "age_s": 4270
-  },
-  {
-   "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
-   "status": "done",
-   "mi": 0,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "",
-   "age_s": 8696
-  },
-  {
-   "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
-   "status": "done",
-   "mi": 0,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "",
-   "age_s": 17374
-  },
-  {
-   "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
-   "status": "done",
-   "mi": 1,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "Request contains an invalid argument.",
-   "age_s": 38638
-  },
-  {
-   "id": "2a87094e-b018-408e-aad5-638c052868f0",
-   "status": "done",
-   "mi": 0,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "",
-   "age_s": 41508
+   "age_s": 35632
   }
  ],
  "rev_cols2": [
@@ -3376,13 +3407,7 @@
  ],
  "stats_rows": [
   {
-   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
-   "sold": 0,
-   "reviews": 0,
-   "rating": "0"
-  },
-  {
-   "uid": "safqa#696289aa7fd9c61da9457f7f",
+   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
    "sold": 0,
    "reviews": 0,
    "rating": "0"
@@ -3394,7 +3419,13 @@
    "rating": "0"
   },
   {
-   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "sold": 0,
+   "reviews": 0,
+   "rating": "0"
+  },
+  {
+   "uid": "safqa#6aeb1a6b875dd32b30a21dea",
    "sold": 0,
    "reviews": 0,
    "rating": "0"
@@ -3563,6 +3594,20 @@
  ],
  "users_now": [
   {
+   "email": "wafferlyx@gmail.com",
+   "created_at": "2026-12-14 11:42:00.706814+00",
+   "last_sign_in_at": "2026-12-14 11:42:00.767409+00",
+   "is_admin": false,
+   "is_marketer": true
+  },
+  {
+   "email": "ahmadassaam44@gmail.com",
+   "created_at": "2026-10-11 21:40:21.636255+00",
+   "last_sign_in_at": "2026-12-14 11:41:13.351587+00",
+   "is_admin": false,
+   "is_marketer": false
+  },
+  {
    "email": "zxc@gmail.com",
    "created_at": "2026-12-14 01:37:26.66562+00",
    "last_sign_in_at": "2026-12-14 01:37:26.725352+00",
@@ -3587,13 +3632,6 @@
    "email": "amdin@lang.com",
    "created_at": "2026-12-12 15:24:56.326966+00",
    "last_sign_in_at": "2026-12-12 20:43:07.783775+00",
-   "is_admin": false,
-   "is_marketer": false
-  },
-  {
-   "email": "ahmadassaam44@gmail.com",
-   "created_at": "2026-10-11 21:40:21.636255+00",
-   "last_sign_in_at": "2026-10-26 18:05:13.913425+00",
    "is_admin": false,
    "is_marketer": false
   }
@@ -3689,14 +3727,6 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_public_insert",
-   "cmd": "INSERT",
-   "roles": "{anon,authenticated}",
-   "qual": null,
-   "with_check": "true"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_guest_insert",
    "cmd": "INSERT",
    "roles": "{public}",
@@ -3705,11 +3735,11 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select",
-   "cmd": "SELECT",
+   "policyname": "orders_public_insert",
+   "cmd": "INSERT",
    "roles": "{anon,authenticated}",
-   "qual": "(lower(COALESCE(user_email, ''::text)) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
-   "with_check": null
+   "qual": null,
+   "with_check": "true"
   },
   {
    "tablename": "orders",
@@ -3717,6 +3747,14 @@
    "cmd": "SELECT",
    "roles": "{public}",
    "qual": "((marketer_ref IS NOT NULL) AND (marketer_ref = my_ref_code()))",
+   "with_check": null
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select",
+   "cmd": "SELECT",
+   "roles": "{anon,authenticated}",
+   "qual": "(lower(COALESCE(user_email, ''::text)) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text)))",
    "with_check": null
   },
   {
@@ -3793,17 +3831,17 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write",
+   "policyname": "public insert",
    "cmd": "INSERT",
-   "roles": "{anon,authenticated}",
+   "roles": "{public}",
    "qual": null,
    "with_check": "true"
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert",
+   "policyname": "reviews_public_write",
    "cmd": "INSERT",
-   "roles": "{public}",
+   "roles": "{anon,authenticated}",
    "qual": null,
    "with_check": "true"
   },
@@ -4090,6 +4128,15 @@
    "auth_upd": true
   },
   {
+   "tablename": "product_hits",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
+  {
    "tablename": "product_requests",
    "rowsecurity": true,
    "policies": 2,
@@ -4362,17 +4409,17 @@
  "ai_cache_stats": [
   {
    "s": {
-    "hits": 1,
-    "rows": 1,
-    "last_at": "2026-12-14T02:09:50.855315+00:00"
+    "hits": 4,
+    "rows": 6,
+    "last_at": "2026-12-14T02:19:05.862754+00:00"
    }
   }
  ],
  "ai_speed7d": [
   {
    "status": "done",
-   "n": 55,
-   "avg_sec": "10.22"
+   "n": 60,
+   "avg_sec": "9.52"
   },
   {
    "status": "error",
@@ -4388,22 +4435,22 @@
  "ai_probe_start": [
   {
    "r": {
-    "id": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
-    "req": 133,
+    "id": "c872b9df-4454-4025-90eb-70204cee3c4f",
+    "req": 138,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
   }
  ],
  "ai_probe": {
-  "ms": 2880,
-  "job": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
+  "ms": 15962,
+  "job": "c872b9df-4454-4025-90eb-70204cee3c4f",
   "status": "done",
-  "model": "gemini-3.5-flash",
-  "text": "تمام 14386",
+  "model": "gemini-3.5-flash-lite",
+  "text": "تمام",
   "start": {
-   "id": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
-   "req": 133,
+   "id": "c872b9df-4454-4025-90eb-70204cee3c4f",
+   "req": 138,
    "model": "gemini-3.5-flash",
    "provider": "google"
   }
@@ -4423,5 +4470,71 @@
  "google_auth_after": {
   "enabled": true,
   "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php,https://egytvpro.ct.ws/**,https://egytvpro.ct.ws/login.html,https://egytvpro.ct.ws/register.html"
- }
+ },
+ "sort_fns": [
+  {
+   "proname": "product_hit",
+   "args": "p_uid text"
+  },
+  {
+   "proname": "products_ranked",
+   "args": "p_by text, p_limit integer"
+  },
+  {
+   "proname": "products_stats",
+   "args": ""
+  }
+ ],
+ "order_vars_cols": [
+  {
+   "column_name": "color"
+  },
+  {
+   "column_name": "size"
+  }
+ ],
+ "hits_tbl": [
+  {
+   "has_hits": true
+  }
+ ],
+ "hit_probe1": [
+  {
+   "v": 1
+  }
+ ],
+ "hit_probe2": [
+  {
+   "v": 2
+  }
+ ],
+ "hits_probe_rows": [
+  {
+   "n": 1
+  }
+ ],
+ "hits_probe_clean": [],
+ "stats_top": [
+  {
+   "uid": "safqa#6a0b8487f8838175016d6983",
+   "sold": 0,
+   "views": 0,
+   "reviews": 0,
+   "rating": "0"
+  },
+  {
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "sold": 0,
+   "views": 0,
+   "reviews": 0,
+   "rating": "0"
+  },
+  {
+   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "sold": 0,
+   "views": 0,
+   "reviews": 0,
+   "rating": "0"
+  }
+ ]
 }
