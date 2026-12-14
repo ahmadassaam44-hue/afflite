@@ -1,125 +1,8 @@
 {
- "at": "2026-12-14T21:04:38Z",
+ "at": "2026-12-14T22:10:43Z",
  "targets": {
   "main": {
-   "at": "2026-12-14T21:04:38Z",
-   "uploaded": 106,
-   "failed": [],
-   "checks": {
-    "index.html": {
-     "local": 4154,
-     "remote": 4154
-    },
-    "products.html": {
-     "local": 5671,
-     "remote": 5671
-    },
-    "product.html": {
-     "local": 6453,
-     "remote": 6453
-    },
-    "order.html": {
-     "local": 5963,
-     "remote": 5963
-    },
-    "login.html": {
-     "local": 7733,
-     "remote": 7733
-    },
-    "register.html": {
-     "local": 9778,
-     "remote": 9778
-    },
-    "forgot.html": {
-     "local": 4192,
-     "remote": 4192
-    },
-    "reset.html": {
-     "local": 4701,
-     "remote": 4701
-    },
-    "marketer.html": {
-     "local": 56453,
-     "remote": 56453
-    },
-    ".htaccess": {
-     "local": 3189,
-     "remote": 3189
-    },
-    "cash.html": {
-     "local": 11498,
-     "remote": 11498
-    },
-    "admin.html": {
-     "local": 45307,
-     "remote": 45307
-    },
-    "shop.html": {
-     "local": 43008,
-     "remote": 0
-    },
-    "assets/admin.js": {
-     "local": 117796,
-     "remote": 117796
-    },
-    "assets/shop.js": {
-     "local": 16715,
-     "remote": 16715
-    },
-    "assets/dash.js": {
-     "local": 152424,
-     "remote": 152424
-    },
-    "assets/store.js": {
-     "local": 151144,
-     "remote": 151144
-    },
-    "assets/store.css": {
-     "local": 33628,
-     "remote": 33628
-    },
-    "assets/sb.js": {
-     "local": 87150,
-     "remote": 87150
-    },
-    "assets/theme.css": {
-     "local": 40842,
-     "remote": 40842
-    },
-    "assets/style.css": {
-     "local": 40842,
-     "remote": 0
-    },
-    "manifest.webmanifest": {
-     "local": 1346,
-     "remote": 0
-    },
-    "sw.js": {
-     "local": 1840,
-     "remote": 1840
-    },
-    "assets/icons/icon-192.png": {
-     "local": 5032,
-     "remote": 5467
-    }
-   },
-   "has": {
-    "host": true,
-    "user": true,
-    "pass": true
-   },
-   "rootdirs": [
-    ".",
-    "..",
-    "egytvpro.ct.ws",
-    "dailystore.great-site.net",
-    "lang.great-site.net"
-   ],
-   "root": "/egytvpro.ct.ws/htdocs",
-   "removed_stale": []
-  },
-  "new": {
-   "at": "2026-12-14T21:08:08Z",
+   "at": "2026-12-14T22:10:43Z",
    "uploaded": 106,
    "failed": [],
    "checks": {
@@ -188,20 +71,137 @@
      "remote": 152424
     },
     "assets/store.js": {
-     "local": 151144,
-     "remote": 151144
+     "local": 152386,
+     "remote": 152386
     },
     "assets/store.css": {
      "local": 33628,
      "remote": 33628
     },
     "assets/sb.js": {
-     "local": 87150,
-     "remote": 87150
+     "local": 89442,
+     "remote": 89442
     },
     "assets/theme.css": {
      "local": 40842,
+     "remote": 40842
+    },
+    "assets/style.css": {
+     "local": 40842,
+     "remote": 40842
+    },
+    "manifest.webmanifest": {
+     "local": 1346,
+     "remote": 1346
+    },
+    "sw.js": {
+     "local": 1840,
      "remote": 0
+    },
+    "assets/icons/icon-192.png": {
+     "local": 5032,
+     "remote": 5467
+    }
+   },
+   "has": {
+    "host": true,
+    "user": true,
+    "pass": true
+   },
+   "rootdirs": [
+    ".",
+    "..",
+    "egytvpro.ct.ws",
+    "dailystore.great-site.net",
+    "lang.great-site.net"
+   ],
+   "root": "/egytvpro.ct.ws/htdocs",
+   "removed_stale": []
+  },
+  "new": {
+   "at": "2026-12-14T22:12:34Z",
+   "uploaded": 106,
+   "failed": [],
+   "checks": {
+    "index.html": {
+     "local": 4154,
+     "remote": 4154
+    },
+    "products.html": {
+     "local": 5671,
+     "remote": 5671
+    },
+    "product.html": {
+     "local": 6453,
+     "remote": 6453
+    },
+    "order.html": {
+     "local": 5963,
+     "remote": 5963
+    },
+    "login.html": {
+     "local": 7733,
+     "remote": 7733
+    },
+    "register.html": {
+     "local": 9778,
+     "remote": 9778
+    },
+    "forgot.html": {
+     "local": 4192,
+     "remote": 4192
+    },
+    "reset.html": {
+     "local": 4701,
+     "remote": 4701
+    },
+    "marketer.html": {
+     "local": 56453,
+     "remote": 56453
+    },
+    ".htaccess": {
+     "local": 3189,
+     "remote": 3189
+    },
+    "cash.html": {
+     "local": 11498,
+     "remote": 11498
+    },
+    "admin.html": {
+     "local": 45307,
+     "remote": 45307
+    },
+    "shop.html": {
+     "local": 43008,
+     "remote": 43008
+    },
+    "assets/admin.js": {
+     "local": 117796,
+     "remote": 117796
+    },
+    "assets/shop.js": {
+     "local": 16715,
+     "remote": 16715
+    },
+    "assets/dash.js": {
+     "local": 152424,
+     "remote": 152424
+    },
+    "assets/store.js": {
+     "local": 152386,
+     "remote": 152386
+    },
+    "assets/store.css": {
+     "local": 33628,
+     "remote": 33628
+    },
+    "assets/sb.js": {
+     "local": 89442,
+     "remote": 89442
+    },
+    "assets/theme.css": {
+     "local": 40842,
+     "remote": 40842
     },
     "assets/style.css": {
      "local": 40842,
@@ -289,7 +289,7 @@
   },
   "shop.html": {
    "local": 43008,
-   "remote": 0
+   "remote": 43008
   },
   "assets/admin.js": {
    "local": 117796,
@@ -304,16 +304,16 @@
    "remote": 152424
   },
   "assets/store.js": {
-   "local": 151144,
-   "remote": 151144
+   "local": 152386,
+   "remote": 152386
   },
   "assets/store.css": {
    "local": 33628,
    "remote": 33628
   },
   "assets/sb.js": {
-   "local": 87150,
-   "remote": 87150
+   "local": 89442,
+   "remote": 89442
   },
   "assets/theme.css": {
    "local": 40842,
@@ -321,15 +321,15 @@
   },
   "assets/style.css": {
    "local": 40842,
-   "remote": 0
+   "remote": 40842
   },
   "manifest.webmanifest": {
    "local": 1346,
-   "remote": 0
+   "remote": 1346
   },
   "sw.js": {
    "local": 1840,
-   "remote": 1840
+   "remote": 0
   },
   "assets/icons/icon-192.png": {
    "local": 5032,
