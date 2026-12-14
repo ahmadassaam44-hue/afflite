@@ -1,11 +1,11 @@
 {
- "at": "2026-12-14T18:22:47Z",
+ "at": "2026-12-14T18:43:31Z",
  "targets": {
   "main": {
    "skipped": "new-only في رسالة الكوميت — مش بنرفع على القديم"
   },
   "new": {
-   "at": "2026-12-14T18:22:47Z",
+   "at": "2026-12-14T18:43:31Z",
    "uploaded": 106,
    "failed": [],
    "checks": {
@@ -30,8 +30,8 @@
      "remote": 7733
     },
     "register.html": {
-     "local": 9923,
-     "remote": 9923
+     "local": 9778,
+     "remote": 9778
     },
     "forgot.html": {
      "local": 4192,
@@ -43,15 +43,15 @@
     },
     "marketer.html": {
      "local": 54612,
-     "remote": 0
+     "remote": 54612
     },
     ".htaccess": {
      "local": 3189,
      "remote": 3189
     },
     "cash.html": {
-     "local": 11616,
-     "remote": 11616
+     "local": 11498,
+     "remote": 11498
     },
     "admin.html": {
      "local": 43466,
@@ -74,16 +74,16 @@
      "remote": 149959
     },
     "assets/store.js": {
-     "local": 150173,
-     "remote": 150173
+     "local": 149973,
+     "remote": 149973
     },
     "assets/store.css": {
      "local": 33628,
      "remote": 33628
     },
     "assets/sb.js": {
-     "local": 84940,
-     "remote": 84940
+     "local": 86038,
+     "remote": 0
     },
     "assets/theme.css": {
      "local": 39612,
