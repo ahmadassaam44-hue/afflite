@@ -77,7 +77,7 @@
     var i = a.filter(function (x) { return x.uid === id; })[0];
     if (i) i.qty = (Number(i.qty) || 1) + q;
     else a.push({
-      uid: id, name: prod.name, price: Number(prod.price) || 0,
+      uid: id, name: prod.name, price: Number(prod.pinned || prod.price) || 0,
       image: (prod.images && prod.images[0]) || prod.image_url || '', qty: q
     });
     cartWrite(a);
@@ -945,7 +945,8 @@
       }).join('');
 
       /* ===== صفحة منتج بشكل المتاجر الكبيرة: صورة يمين + شراء شمال ===== */
-      var offP = offOf(p);
+      /* لو السعر مثبّت من لينك المسوّق: منعرضش نسبة خصم محسوبة على سعر الكتالوج */
+      var offP = pinned > 0 ? 0 : offOf(p);
       var saveAmt = offP ? Math.max(0, (Number(p.old_price) || 0) - Number(sell) || 0) : 0;
       var facts =
         '<ul class="pdp-facts">' +
@@ -1063,11 +1064,12 @@
         '<div class="sec-title"><h2>' + T('sec.related','منتجات مشابهة') + '</h2><a href="products.html">' + T('btn.seeAll','كل المنتجات') + ' ‹</a></div>' +
         '<div class="grid" id="relGrid"><div class="empty">' + T('pd.loadrel','بنحمّل منتجات مشابهة…') + '</div></div>';
 
-      /* العمولة بتظهر للمسوّق بس — الزائر غير المسجّل مش بيشوفها */
-      if (window.SB.isMarketer) {
+      /* العمولة بتظهر للمسوّق المسجّل بس — الزائر أو العميل العادي مش بيشوفها خالص */
+      if (window.SB.isMarketer && window.SB.user && window.SB.user()) {
         window.SB.isMarketer().then(function (yes) {
           var el = $('#pdComm');
           if (!yes || !el) return;
+          if (!window.SB.user()) return;
           var c = Number(p.commission) || 0, cb = cbOfProduct(p);
           if (!c && !cb) return;
           el.innerHTML = '🧑‍💼 عمولتك: <b>' + window.SB.money(c) + '</b> للقطعة' +

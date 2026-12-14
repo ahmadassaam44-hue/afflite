@@ -776,3 +776,67 @@ body.theme-navy .store-bar .sb-logo{background:linear-gradient(135deg,#1e293b,#4
   .hero-trends .hz-cap small{font-size:.64rem; padding:.08rem .38rem}
   .hero-trends .hz-badge{font-size:.58rem; padding:.1rem .38rem; top:.3rem; inset-inline-end:.3rem}
 }
+
+/* ============================================================================
+   صور الموقع: مقاسها مناسب (بتظهر كاملة) + خلفيتها شفافة
+   ========================================================================== */
+[hidden]{display:none !important}
+
+.card-img, .prod-main-wrap, .pdp-imgwrap, .p-img, .lp-thumb, .pv-img, .mcat-img,
+.thumbs img, .bundle-item img, .cart-item img, .hero-trends .hz{background:transparent !important}
+
+.card-img img, .p-img img, .pdp-img, .prod-main-img, .thumbs img, .pdp-media .thumbs img,
+.lp-thumb img, .bundle-item img, .cart-item img, .mcat-img img, .pv-img img, .of-prod img,
+.hero-trends .hz img, .lp-up img, .lp-feat-card img{
+  object-fit:contain !important; object-position:center; background:transparent !important;
+}
+/* صور المنتجات اللي وراها أبيض بتندمج مع الصفحة (تبان من غير خلفية) */
+.card-img img, .pdp-img, .mcat-img img, .pv-img img, .thumbs img,
+.pdp-media .thumbs img, .bundle-item img, .cart-item img, .of-prod img, .prod-main-img{
+  mix-blend-mode:multiply;
+}
+/* مش بتكبر أكتر من المساحة المعقولة */
+.pdp-imgwrap{min-height:0; padding:.7rem}
+.pdp-img{max-height:min(52vh,400px); width:auto; max-width:100%}
+.card-img img{max-height:100%}
+
+/* ============================================================================
+   تكيّف مع كل الشاشات (موبايل / تابلت / ديسكتوب)
+   ========================================================================== */
+img, video, iframe{max-width:100%}
+.wrap{padding-inline:clamp(.7rem,3vw,1.6rem)}
+.grid, .cards, .prod-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+
+/* تابلت */
+@media (max-width:1024px){
+  .pdp{gap:.85rem}
+  .wrap{max-width:100%}
+  .cart-grid{grid-template-columns:1fr !important}
+  .lp-grid, .lp-ups{grid-template-columns:repeat(2,1fr)}
+}
+/* موبايل كبير/تابلت صغير */
+@media (max-width:820px){
+  .pdp{grid-template-columns:1fr}
+  .pdp-imgwrap{min-height:0; padding:.6rem}
+  .pdp-img{max-height:min(44vh,320px)}
+  .pdp-buy{padding:.9rem .85rem}
+  .page-title{font-size:clamp(1.15rem,4vw,1.6rem)}
+}
+/* موبايل */
+@media (max-width:600px){
+  .grid, .cards, .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem}
+  .pdp-title{font-size:1.05rem}
+  .pdp-now{font-size:1.4rem}
+  .pdp-prices{flex-wrap:wrap; gap:.35rem}
+  .pdp-actions{grid-template-columns:1fr}
+  .pdp-cta{padding:.85rem .9rem; font-size:.95rem}
+  .pdp-tabbar{overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .pdp-tabbar::-webkit-scrollbar{display:none}
+  .pdp-tabbar button{white-space:nowrap; font-size:.8rem; padding-inline:.7rem}
+  .pdp-facts li{font-size:.8rem}
+  .pdp-media .thumbs img{width:52px; height:52px}
+  .hero-trends .hz img{object-fit:contain}
+}
+@media (max-width:380px){
+  .grid, .cards, .prod-grid{grid-template-columns:1fr}
+}

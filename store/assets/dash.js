@@ -381,19 +381,43 @@
     if (v != null && !isNaN(Number(v))) return Number(v) || 0;
     return Number(p.commission_num) || 0;
   }
+  /* ====== سعر البيع اللي المسوّق بيحدده قبل ما ياخد اللينك ======
+     بيتحفظ في المتصفح باسم المنتج + كود المسوّق، وبيتحط في اللينك نفسه (pr / price)
+     فكل اللي يفتح اللينك يشوف السعر ده. */
+  function mkPriceKey(p) {
+    var ref = ((ST.profile && ST.profile.ref_code) || '').toUpperCase();
+    return (ref || 'me') + '|' + ((p && (p.uid || p.key)) || '');
+  }
+  function mkPriceMap() {
+    try { return JSON.parse(localStorage.getItem('ds_mk_prices') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function mkPriceGet(p) {
+    var m = mkPriceMap(), v = Number(m[mkPriceKey(p)]) || 0;
+    return v > 0 ? Math.round(v) : 0;
+  }
+  function mkPriceSet(p, v) {
+    var m = mkPriceMap(), k = mkPriceKey(p);
+    v = Math.round(Number(v) || 0);
+    if (v > 0 && v >= Math.round(priceOf(p))) m[k] = v; else delete m[k];
+    try { localStorage.setItem('ds_mk_prices', JSON.stringify(m)); } catch (e) {}
+  }
+  /* السعر اللي بيتباع بيه للعميل: اللي المسوّق حدده، ولو مفيش → السعر + العمولة */
+  function mkSell(p) { return mkPriceGet(p) || (Math.round(priceOf(p)) + Math.round(commOf(p))); }
+
   /* الكاش باك حاجة زيادة ومنفصلة عن العمولة */
   function cbOf(p) { return Number(p && p.cashback) || 0; }
   function priceOf(p) { return Number(p && p.price) || 0; }
   function shortBase() {
     return location.origin + location.pathname.replace(/[^/]*$/, '') + 's.html';
   }
-  function shortForProduct(p) {
+  function shortForProduct(p) { return shortForProductAt(p, mkSell(p)); }
+  function shortForProductAt(p, price) {
     var ref = (ST.profile && ST.profile.ref_code) || '';
     var parts = [];
     if (p && p.short_code) parts.push('c=' + encodeURIComponent(p.short_code));
     else if (p && p.uid) parts.push('p=' + encId(p.uid));
     if (ref) parts.push('r=' + encodeURIComponent(ref));
-    var pr = Math.round(priceOf(p));
+    var pr = Math.round(Number(price) || 0);
     if (pr > 0) parts.push('pr=' + pr);
     return shortBase() + (parts.length ? '?' + parts.join('&') : '');
   }
@@ -423,9 +447,11 @@
     var href = b.getAttribute('data-copy');
     copyText(location.origin + location.pathname.replace(/[^/]*$/, '') + href);
   });
-  function prodHref(p) {
+  function prodHref(p, price) {
     var ref = (ST.profile && ST.profile.ref_code) || '';
-    return 'product.html?p=' + encId(p.uid) + (ref ? '&ref=' + encodeURIComponent(ref) : '');
+    var pr = Math.round(Number(price) || 0);
+    return 'product.html?p=' + encId(p.uid) + (ref ? '&ref=' + encodeURIComponent(ref) : '') +
+      (pr > 0 ? '&price=' + pr : '');
   }
   function catPicked() { return ST.catKey || 'all'; }
   function catFiltered() {
@@ -495,13 +521,13 @@
         '<div class="mcat-money">' +
           '<div><small>السعر الأساسي</small><b>' + money(price) + '</b></div>' +
           '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div>' +
-          '<div><small>سعر العميل</small><b>' + money(price + comm) + '</b></div>' +
+          '<div><small>سعر العميل</small><b>' + money(mkSell(p)) + '</b></div>' +
           (cbOf(p) ? '<div class="mcat-comm"><small>كاش باك/قطعة</small><b>+' + money(cbOf(p)) + '</b></div>' : '') +
         '</div>' +
         '<div class="mcat-actions">' +
           '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
           '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
-          '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" title="انسخ اللينك القصير" aria-label="انسخ اللينك القصير">🔗</button>' +
+          '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-slprice="' + esc(p.uid) + '" title="حدّد السعر وخُد اللينك" aria-label="حدّد السعر وخُد اللينك">🔗</button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -560,9 +586,27 @@
       ['عمولة الأوردر بعد التسليم', money(comm)],
       ['كاش باك القطعة (زيادة)', cbOf(p) ? '+' + money(cbOf(p)) : '—'],
       ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
-      ['كود اللينك القصير', p.short_code || 'بيتولد تلقائي'],
-      ['السعر المثبّت', money(price)]
+      ['كود اللينك القصير', p.short_code || 'بيتولد تلقائي']
     ];
+    var sell = mkSell(p);
+    var sellBlock =
+      '<div class="pv-sell">' +
+        '<div class="pv-sell-head"><b>💰 سعر البيع للعميل</b>' +
+          '<small>غيّره براحتك قبل ما تاخد اللينك — السعر بيتحفظ في اللينك وكل واحد يفتحه يشوفه</small></div>' +
+        '<div class="pv-sell-row">' +
+          '<span class="pv-cur">ج</span>' +
+          '<input id="pvSell" type="number" inputmode="numeric" min="' + Math.round(price) + '" step="1" value="' + sell + '" />' +
+          '<button type="button" class="btn btn-soft btn-sm" id="pvSellReset">السعر المقترح</button>' +
+        '</div>' +
+        '<div class="pv-sell-meta">' +
+          'سعر الكتالوج <b>' + money(price) + '</b>' +
+          ' · العمولة الاسترشادية <b>' + (comm ? money(comm) : '—') + '</b>' +
+          ' · الفرق عن المقترح <b id="pvSellDiff">—</b>' +
+        '</div>' +
+        '<div class="pv-linkrow"><input id="pvLink" readonly value="' + esc(shortForProductAt(p, sell)) + '" />' +
+          '<button type="button" class="btn btn-brand btn-sm" id="pvCopy">🔗 انسخ اللينك</button></div>' +
+        '<p class="pv-hint" id="pvSellWarn" hidden>السعر أقل من سعر الكتالوج — ارفعه شوية.</p>' +
+      '</div>';
     body.innerHTML =
       '<div class="pv-top">' +
         '<div class="pv-img">' + (img ? '<img src="' + esc(img) + '" alt="" />' : '<span class="mcat-noimg">L</span>') + '</div>' +
@@ -571,21 +615,70 @@
           '<div class="mcat-comm"><small>عمولتك/قطعة</small><b>' + (comm ? '+' + money(comm) : '—') + '</b></div></div>' +
         '</div>' +
       '</div>' +
+      sellBlock +
       (p.description ? '<p class="pv-desc">' + esc(String(p.description).slice(0, 400)) + '</p>' : '') +
       rows.map(function (r) { return '<div class="ov-row"><span>' + esc(r[0]) + '</span><b dir="auto">' + esc(r[1]) + '</b></div>'; }).join('') +
       '<div class="ds-sheet-foot">' +
         '<button type="button" class="btn btn-brand" data-corder="' + esc(p.uid) + '">اطلب الأوردر</button>' +
-        '<button type="button" class="btn btn-soft" data-scopy="' + esc(shortForProduct(p)) + '">🔗 انسخ اللينك القصير</button>' +
-        '<button type="button" class="btn btn-soft" data-copy="' + esc(href) + '">رابط المنتج</button>' +
+        '<button type="button" class="btn btn-soft" id="pvCopy2">🔗 انسخ اللينك القصير</button>' +
+        '<a class="btn btn-soft" id="pvOpen" href="#" target="_blank" rel="noopener">افتح بالسعر ده ↗</a>' +
       '</div>';
     openModal('prodView');
+    bindSellBox(p);
+  }
+
+  /* تحرير سعر البيع جوه تفاصيل المنتج */
+  function bindSellBox(p) {
+    var inp = $('#pvSell');
+    if (!inp) return;
+    var base = Math.round(priceOf(p)), comm = Math.round(commOf(p));
+    function refresh() {
+      var v = Math.round(Number(inp.value) || 0);
+      var sell = v > 0 ? v : mkSell(p);
+      var diff = sell - (base + comm);
+      var d = $('#pvSellDiff');
+      if (d) {
+        d.textContent = diff === 0 ? 'مطابق للمقترح' : (diff > 0 ? '+' + money(diff) : '-' + money(Math.abs(diff)));
+        d.className = diff < 0 ? 'bad' : (diff > 0 ? 'good' : '');
+      }
+      var lk = $('#pvLink');
+      if (lk) lk.value = shortForProductAt(p, sell);
+      var op = $('#pvOpen');
+      if (op) op.setAttribute('href', prodHref(p, sell));
+      var w = $('#pvSellWarn');
+      if (w) w.hidden = !(v > 0 && v < base);
+    }
+    inp.addEventListener('input', function () {
+      mkPriceSet(p, inp.value);
+      refresh();
+    });
+    inp.addEventListener('change', function () {
+      mkPriceSet(p, inp.value);
+      inp.value = mkSell(p);
+      refresh();
+      paintCatalog();
+    });
+    if ($('#pvSellReset')) $('#pvSellReset').onclick = function () {
+      mkPriceSet(p, 0);
+      inp.value = Math.round(priceOf(p)) + comm;
+      refresh();
+      paintCatalog();
+    };
+    var copyNow = function () {
+      mkPriceSet(p, inp.value);
+      var url = shortForProductAt(p, Math.round(Number(inp.value) || 0) || mkSell(p));
+      copyText(url);
+    };
+    if ($('#pvCopy')) $('#pvCopy').onclick = copyNow;
+    if ($('#pvCopy2')) $('#pvCopy2').onclick = copyNow;
+    refresh();
   }
 
   function orderFromProduct(uid) {
     var p = findProduct(uid);
     if (!p) return;
     closeModal('prodView');
-    openOrderDialog({ name: p.name || '', price: priceOf(p) + commOf(p), markup: 0, uid: p.uid,
+    openOrderDialog({ name: p.name || '', price: mkSell(p), markup: 0, uid: p.uid,
       commission: commOf(p), cashback: cbOf(p),
       image_url: (p.images && p.images[0]) || p.image_url || '' });
   }
@@ -594,6 +687,8 @@
     if (o) { orderFromProduct(o.getAttribute('data-corder')); return; }
     var v = e.target.closest && e.target.closest('[data-cview]');
     if (v) { openProdView(v.getAttribute('data-cview')); return; }
+    var sp = e.target.closest && e.target.closest('[data-slprice]');
+    if (sp) { openProdView(sp.getAttribute('data-slprice')); setTimeout(function () { var i = $('#pvSell'); if (i) { i.focus(); i.select && i.select(); } }, 150); return; }
     var card = e.target.closest && e.target.closest('.mcat');
     if (card && !e.target.closest('button') && !e.target.closest('a')) openProdView(card.getAttribute('data-uid'));
   });
@@ -1567,7 +1662,7 @@
     if (/لينك|رابط|كود|تتبع|referral/.test(t)) {
       return 'كود التتبع بتاعك: ' + ((ST.profile && ST.profile.ref_code) || '—') +
         '\nلينك المتجر القصير: ' + shortForStore() +
-        '\nوفي كل منتج زرار 🔗 بينسخ لينك قصير للمنتج بسعر مثبّت. أي أوردر ييجي من اللينكات دي بيتحسب لك.';
+        '\nوفي كل منتج زرار 🔗 بتفتح منه «سعر البيع للعميل»: غيّر السعر، وخُد لينك قصير فيه السعر ده — وكل اللي يفتح اللينك يشوفه. أي أوردر ييجي من اللينكات دي بيتحسب لك.';
     }
     if (/قبض|سحب|تحويل|فلوس|دفع/.test(t)) {
       return 'التحويل بيتم بعد تأكيد العمولات على المحفظة أو الحساب اللي في بياناتك.\n' +

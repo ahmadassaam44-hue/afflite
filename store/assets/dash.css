@@ -756,3 +756,51 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 
 .mp-place{display:inline-block;margin:.35rem 0 .3rem;padding:.18rem .55rem;border-radius:999px;
   font-size:.72rem;font-weight:900;color:#4338ca;background:#eef2ff;border:1px solid #dfe5ff}
+
+/* ===== سعر البيع اللي المسوّق بيحدده قبل اللينك ===== */
+.pv-sell{
+  margin:.1rem 0 .7rem; border:1px solid #dfe4ff; border-radius:14px; padding:.65rem .7rem;
+  background:linear-gradient(180deg,#f8f9ff,#fff); display:flex; flex-direction:column; gap:.5rem;
+}
+.pv-sell-head b{display:block; font-size:.9rem; font-weight:900; color:#20263f}
+.pv-sell-head small{display:block; color:#8b92ab; font-weight:700; font-size:.73rem; line-height:1.7; margin-top:.15rem}
+.pv-sell-row{display:flex; align-items:center; gap:.4rem}
+.pv-sell-row .pv-cur{
+  width:34px; height:40px; flex:0 0 34px; display:grid; place-items:center; border-radius:10px;
+  background:#eef1ff; color:#4338ca; font-weight:900; border:1px solid #dfe4ff;
+}
+.pv-sell-row input{
+  flex:1 1 auto; min-width:0; height:40px; border-radius:10px; border:1px solid #dfe4f3;
+  padding:0 .6rem; font-family:inherit; font-size:.95rem; font-weight:900; color:#15192b; background:#fff;
+}
+.pv-sell-row input:focus{outline:none; border-color:#8b7bff; box-shadow:0 0 0 3px rgba(91,75,255,.12)}
+.pv-sell-meta{display:flex; flex-wrap:wrap; gap:.25rem .5rem; font-size:.73rem; font-weight:800; color:#8b92ab}
+.pv-sell-meta b{color:#20263f}
+.pv-sell-meta b.good{color:#128a54}
+.pv-sell-meta b.bad{color:#b42318}
+.pv-linkrow{display:flex; gap:.4rem; align-items:center; flex-wrap:wrap}
+.pv-linkrow input{
+  flex:1 1 170px; min-width:0; height:38px; border-radius:10px; border:1px solid #dfe4f3;
+  background:#fbfcff; color:#4a506e; font-size:.78rem; font-weight:700; padding:0 .55rem; direction:ltr; text-align:left;
+}
+.pv-hint{margin:0; color:#b42318; font-size:.74rem; font-weight:800}
+
+@media (max-width:768px){
+  .mcat-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:.55rem}
+  .ds-sheet{max-width:100%; max-height:94vh}
+  .ds-sheet-md, .ds-sheet-sm{max-width:100%}
+  .ds-sheet .of-grid{grid-template-columns:1fr}
+  .pv-top{flex-direction:column; align-items:stretch}
+  .pv-img{width:100%; height:auto; aspect-ratio:1/1; flex:none; max-height:230px}
+  .dash-top-actions{gap:.3rem}
+  .dash-content{padding:.7rem .6rem 1.2rem}
+  .dash-table{min-width:560px; font-size:.8rem}
+  .kpi-grid, .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .mcat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-sell-row .btn{padding-inline:.5rem; font-size:.74rem}
+  .pv-linkrow .btn{width:100%}
+  .kpi-grid, .dash-kpis{grid-template-columns:1fr}
+  .ds-sheet-foot .btn{flex:1 1 auto}
+}
