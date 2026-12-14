@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:48:01Z",
+ "at": "2026-12-14T02:08:57Z",
  "steps": [
   {
    "step": "migration",
@@ -223,6 +223,10 @@
    "ok": true
   },
   {
+   "step": "ai_fast_hedge_cache_20270225",
+   "ok": true
+  },
+  {
    "step": "admin_rpc_smoke",
    "ok": true
   },
@@ -380,8 +384,7 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
+   "ok": true
   },
   {
    "step": "app_admins_list",
@@ -695,8 +698,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
-    "req": 130,
+    "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
+    "req": 132,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -733,42 +736,42 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
+   "status": "done",
+   "err": "",
+   "req_id": 132,
+   "model": "gemini-3.5-flash"
+  },
+  {
+   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+   "status": "done",
+   "err": "",
+   "req_id": 131,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
    "status": "done",
    "err": "",
    "req_id": 130,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
-   "status": "done",
-   "err": "",
-   "req_id": 129,
-   "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
-   "status": "done",
-   "err": "",
-   "req_id": 128,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
   {
+   "id": 132,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/HN5vXej10GUZUKQM8w9uTuLynM455AZduiZCxcpxjj826b3naJLpDy3YLftKa"
+  },
+  {
+   "id": 131,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcjK7gZdtWgAjDi4IQ+Hc2IHuYVonhXvdE1dp0WQMic2tiKdM5Jyh0t/WSyIIWg"
+  },
+  {
    "id": 130,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qPrx4daLr5skd7ktg86452tAxZG/a4P/0ljijAWjQTCPMjMyyVP30OHOUyUtg1"
-  },
-  {
-   "id": 129,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYyG2+rdorYIijdXVoRDoAHPw8wfRJWS99HgqKFozPPPjioawOpRRxpMYYvJZ8u"
-  },
-  {
-   "id": 128,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66EMTQsFwfU/ISSKXEW4HdszPXl0xvsyZSwW5UeL9AEfkT0bACyF+CcdBOi7eOC"
   }
  ],
  "ai_live_poll4": [
@@ -809,19 +812,19 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 132,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/HN5vXej10GUZUKQM8w9uTuLynM455AZduiZCxcpxjj826b3naJLpDy3YLftKa"
+  },
+  {
+   "id": 131,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcjK7gZdtWgAjDi4IQ+Hc2IHuYVonhXvdE1dp0WQMic2tiKdM5Jyh0t/WSyIIWg"
+  },
+  {
    "id": 130,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qPrx4daLr5skd7ktg86452tAxZG/a4P/0ljijAWjQTCPMjMyyVP30OHOUyUtg1"
-  },
-  {
-   "id": 129,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYyG2+rdorYIijdXVoRDoAHPw8wfRJWS99HgqKFozPPPjioawOpRRxpMYYvJZ8u"
-  },
-  {
-   "id": 128,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66EMTQsFwfU/ISSKXEW4HdszPXl0xvsyZSwW5UeL9AEfkT0bACyF+CcdBOi7eOC"
   }
  ],
  "ai_cfg": [
@@ -847,19 +850,19 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-14 02:09:40.173488+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
+   "created_at": "2026-12-14 02:06:52.80388+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-14 01:48:44.377829+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-14 01:01:31.490645+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-13 23:47:45.853621+00"
   }
  ],
  "admin_accounts": [
@@ -876,14 +879,14 @@
  ],
  "auth_insert": [
   {
-   "id": "d9c7eabb-0925-4c91-afb0-09f23fa9b851",
+   "id": "84ca449d-2695-4ca6-b17d-221efabe25c7",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "d9c7eabb-0925-4c91-afb0-09f23fa9b851"
+   "user_id": "84ca449d-2695-4ca6-b17d-221efabe25c7"
   }
  ],
  "short_codes": [
@@ -1074,19 +1077,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -1094,15 +1089,23 @@
   },
   {
    "tablename": "orders",
+   "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
    "policyname": "orders_own_read"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -1118,6 +1121,10 @@
   },
   {
    "tablename": "product_views",
+   "policyname": "public update"
+  },
+  {
+   "tablename": "product_views",
    "policyname": "public write"
   },
   {
@@ -1125,20 +1132,8 @@
    "policyname": "public read"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public update"
-  },
-  {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
@@ -1147,6 +1142,14 @@
   {
    "tablename": "reviews",
    "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1158,11 +1161,11 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read"
+   "policyname": "ship_read"
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read"
+   "policyname": "shipping_rates_public_read"
   },
   {
    "tablename": "site_news",
@@ -1376,11 +1379,17 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": null,
+ "t_admin_update_noop": [
+  {
+   "ok": {
+    "ok": true
+   }
+  }
+ ],
  "app_admins": [
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 01:48:39.870319+00"
+   "created_at": "2026-12-14 02:09:34.896522+00"
   }
  ],
  "admin_auth_user": [
@@ -1417,9 +1426,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "5AFCE97",
+    "ref_code": "47EC85A",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T01:50:53.088566+00:00",
+    "created_at": "2026-12-14T02:11:44.830249+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1716,7 +1725,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "5F5FB93"
+   "rc": "26BB558"
   }
  ],
  "t_cleanup_smoke": [
