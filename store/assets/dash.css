@@ -804,3 +804,20 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   .kpi-grid, .dash-kpis{grid-template-columns:1fr}
   .ds-sheet-foot .btn{flex:1 1 auto}
 }
+
+/* ===== إشعارات الأدمن في التوب بار ===== */
+.adm-notif{position:relative; display:inline-flex}
+.adm-notif [id="admNotifBtn"]{position:relative; display:inline-flex; align-items:center; gap:.25rem}
+.adm-badge{position:absolute; top:-4px; inset-inline-end:-4px; min-width:17px; height:17px; padding:0 4px;
+  border-radius:999px; background:#ef4444; color:#fff; font-size:.65rem; font-weight:900;
+  display:none; place-items:center; line-height:17px; text-align:center}
+.adm-badge.on{display:grid}
+.adm-npop{position:absolute; top:calc(100% + .4rem); inset-inline-end:0; z-index:60; width:min(92vw,330px);
+  background:#fff; border:1px solid #e6e9f5; border-radius:16px; box-shadow:0 18px 40px rgba(15,23,42,.14); overflow:hidden}
+.adm-npop-h{padding:.6rem .8rem; border-bottom:1px solid #f0f2fa; font-weight:900; font-size:.85rem; color:#15192b}
+.adm-npop-b{max-height:320px; overflow:auto}
+.adm-nitem{padding:.55rem .8rem; border-bottom:1px solid #f5f6fb; display:flex; flex-direction:column; gap:.15rem}
+.adm-nitem b{font-size:.82rem; color:#15192b}
+.adm-nitem span{font-size:.76rem; color:#5b6480; line-height:1.7}
+.adm-nitem small{font-size:.68rem; color:#98a1b8; font-weight:700}
+.adm-nitem.new{background:#f6f7ff}

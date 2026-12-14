@@ -209,6 +209,27 @@ jobs:
           q("select coalesce(status,'') st, count(*) n from public.orders group by 1 order by 2 desc;",'order_status')
           q("select count(*) n from public.marketers where coalesce(parent_ref,'') <> '';",'team_n')
           q("select key, left(coalesce(value,''),50) v from public.app_settings order by key;",'settings_keys')
+          q("select uid, sold, reviews, rating from public.products_stats() limit 4;",'stats_rows')
+          q("do $$ declare n int; begin "
+            "perform set_config('request.jwt.claims', json_build_object('email','zxc@gmail.com',"
+            "'user_metadata', json_build_object('parent_ref','C7962E8','full_name','zxc'))::text, true); "
+            "perform public.my_ensure_marketer(); "
+            "select count(*) into n from public.marketers where email='zxc@gmail.com' and upper(coalesce(parent_ref,''))='C7962E8'; "
+            "raise exception 'team_ref_ok=%', n; end $$;",'probe_team_ref')
+          q("do $$ declare n0 int; n1 int; oid bigint; mk text; begin "
+            "select lower(m.email) into mk from public.marketers m where upper(coalesce(m.ref_code,''))='C7962E8' limit 1; "
+            "insert into public.orders (marketer_ref,pname,customer_name,city,total,status,customer_phone,ship_fee) "
+            "values ('C7962E8','probe confirm','p','القاهرة',500,'قيد التأكيد','01000000000',60) returning id into oid; "
+            "select count(*) into n0 from public.notifications where lower(user_email) in "
+            "(select lower(email) from public.app_admins); "
+            "perform set_config('request.jwt.claims', json_build_object('email',mk)::text, true); "
+            "perform public.marketer_confirm_order(oid); "
+            "select count(*) into n1 from public.notifications where lower(user_email) in "
+            "(select lower(email) from public.app_admins); "
+            "raise exception 'admin_notif delta=% status=%', n1-n0, (select status from public.orders where id=oid); "
+            "end $$;",'probe_confirm_notify')
+          q("select (select count(*) from public.orders where pname='probe confirm') o, "
+            "(select count(*) from public.notifications where title ilike '%اتأكد من المسوّق%') n;",'probe_confirm_clean')
           q("select proname, pg_get_function_identity_arguments(oid) args, prosrc from pg_proc "
             "where pronamespace='public'::regnamespace and proname in "
             "('am_i_marketer','my_products','marketer_products_list') order by 1;",'mk_src')

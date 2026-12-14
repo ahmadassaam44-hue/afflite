@@ -1140,6 +1140,51 @@
       var rb = document.getElementById('admBootRetry'); if (rb) rb.hidden = false;
     }
   }
+  /* ---------------- إشعارات الأدمن (تأكيد أوردرات المسوّقين وغيرها) ---------------- */
+  var ADM_NOTIFS = [];
+  function admEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function admNotifPaint() {
+    var badge = $('#admNotifBadge'), list = $('#admNotifList');
+    var unread = ADM_NOTIFS.filter(function (n) { return !n.read; }).length;
+    if (badge) { badge.textContent = unread ? String(unread) : ''; badge.classList.toggle('on', unread > 0); }
+    if (!list) return;
+    list.innerHTML = ADM_NOTIFS.length ? ADM_NOTIFS.slice(0, 20).map(function (n) {
+      return '<div class="adm-nitem' + (n.read ? '' : ' new') + '"><b>' + admEsc(n.title || 'إشعار') + '</b>' +
+        '<span>' + admEsc(n.body || '') + '</span>' +
+        '<small>' + admEsc(String(n.created_at || '').slice(0, 16).replace('T', ' ')) + '</small></div>';
+    }).join('') : '<div class="hint" style="padding:.7rem">مفيش إشعارات.</div>';
+  }
+  function admNotifLoad() {
+    if (!SB.myNotifs) return;
+    SB.myNotifs().then(function (rows) { ADM_NOTIFS = rows || []; admNotifPaint(); }).catch(function () {});
+  }
+  function admNotifRead() {
+    var unread = ADM_NOTIFS.filter(function (n) { return !n.read; }).length;
+    if (!unread || !SB.notifsRead) return;
+    SB.notifsRead().then(function () {
+      ADM_NOTIFS.forEach(function (n) { n.read = true; });
+      admNotifPaint();
+    }).catch(function () {});
+  }
+  if ($('#admNotifBtn')) {
+    $('#admNotifBtn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      var pop = $('#admNotifPop');
+      if (!pop) return;
+      pop.hidden = !pop.hidden;
+      if (!pop.hidden) { admNotifLoad(); admNotifRead(); }
+    });
+    document.addEventListener('click', function (e) {
+      var pop = $('#admNotifPop');
+      if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== $('#admNotifBtn')) pop.hidden = true;
+    });
+    setInterval(admNotifLoad, 60000);
+  }
+
   function bootAdmin() {
     var first = (location.hash || '').replace('#', '');
     if (!PANE_TITLES[first]) first = FIRST;
