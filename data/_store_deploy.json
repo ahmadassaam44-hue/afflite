@@ -1,8 +1,8 @@
 {
- "at": "2026-12-14T22:55:58Z",
+ "at": "2026-12-14T23:06:29Z",
  "targets": {
   "main": {
-   "at": "2026-12-14T22:55:58Z",
+   "at": "2026-12-14T23:06:29Z",
    "uploaded": 106,
    "failed": [],
    "checks": {
@@ -28,7 +28,7 @@
     },
     "register.html": {
      "local": 9778,
-     "remote": 9778
+     "remote": 0
     },
     "forgot.html": {
      "local": 4192,
@@ -40,7 +40,7 @@
     },
     "marketer.html": {
      "local": 56453,
-     "remote": 0
+     "remote": 56453
     },
     ".htaccess": {
      "local": 3189,
@@ -71,8 +71,8 @@
      "remote": 152424
     },
     "assets/store.js": {
-     "local": 154908,
-     "remote": 154908
+     "local": 154901,
+     "remote": 0
     },
     "assets/store.css": {
      "local": 33628,
@@ -119,7 +119,7 @@
    "removed_stale": []
   },
   "new": {
-   "at": "2026-12-14T22:57:31Z",
+   "at": "2026-12-14T23:08:17Z",
    "uploaded": 106,
    "failed": [],
    "checks": {
@@ -141,7 +141,7 @@
     },
     "login.html": {
      "local": 7733,
-     "remote": 7733
+     "remote": 0
     },
     "register.html": {
      "local": 9778,
@@ -188,8 +188,8 @@
      "remote": 152424
     },
     "assets/store.js": {
-     "local": 154908,
-     "remote": 154908
+     "local": 154901,
+     "remote": 154901
     },
     "assets/store.css": {
      "local": 33628,
@@ -261,7 +261,7 @@
   },
   "register.html": {
    "local": 9778,
-   "remote": 9778
+   "remote": 0
   },
   "forgot.html": {
    "local": 4192,
@@ -273,7 +273,7 @@
   },
   "marketer.html": {
    "local": 56453,
-   "remote": 0
+   "remote": 56453
   },
   ".htaccess": {
    "local": 3189,
@@ -304,8 +304,8 @@
    "remote": 152424
   },
   "assets/store.js": {
-   "local": 154908,
-   "remote": 154908
+   "local": 154901,
+   "remote": 0
   },
   "assets/store.css": {
    "local": 33628,
