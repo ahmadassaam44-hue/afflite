@@ -302,34 +302,7 @@ grant execute on function public.ai_chat_poll(uuid) to anon, authenticated;
 delete from public.app_settings where key = 'ai_models';
 update public.app_settings set value = 'gemini-3.5-flash' where key = 'ai_model' and value in ('', 'gemini-2.5-flash');
 
--- إصلاح منتج التجربة: upsert من غير الاعتماد على unique(uid)
-do $demo$
-declare n int;
-begin
-  update public.products
-     set name = 'منتج تجربة — أدمن لاند (Test)',
-         price_num = 199, price_text = '199 جنيه',
-         commission_num = 40, cashback_num = 15, cashback_extra_num = 5,
-         stock_num = greatest(coalesce(stock_num, 0), 999),
-         category = 'تجربة', rank_num = 1, is_active = true,
-         short_code = coalesce(nullif(short_code, ''), 'ADMDEMO'),
-         updated_at = now()
-   where uid = 'demo-admin-landing';
-  get diagnostics n = row_count;
-  if n = 0 then
-    insert into public.products
-      (uid, name, price_num, price_text, commission_num, cashback_num, cashback_extra_num,
-       stock_num, images, description, category, rank_num, is_active, short_code)
-    values
-      ('demo-admin-landing', 'منتج تجربة — أدمن لاند (Test)', 199, '199 جنيه', 40, 15, 5, 999,
-       '["/assets/icons/icon-192.png"]'::jsonb,
-       'منتج تجريبي من الأدمن عشان تجرّب عليه كل حاجة: الأوردر، العمولة، الكاش باك، البونص، ولينك المنتج. مش للبيع الحقيقي.',
-       'تجربة', 1, true, 'ADMDEMO');
-  end if;
-end $demo$;
-
 select jsonb_build_object(
   'health_table', to_regclass('public.ai_model_health') is not null,
-  'demo_product', (select count(*) from public.products where uid = 'demo-admin-landing'),
-  'models', (select string_agg(model, ',') from public.ai_model_health where blocked_until > now())
+  'models_blocked', (select coalesce(string_agg(model, ','), '') from public.ai_model_health where blocked_until > now())
 ) as check_20270228;

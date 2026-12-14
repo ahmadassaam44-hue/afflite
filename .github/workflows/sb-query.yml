@@ -1,0 +1,55 @@
+name: استعلام Supabase سريع
+
+# بياخد ملف SQL من data/_q.sql وينفذه على القاعدة الحقيقية ويكتب النتيجة في data/_q_result.json
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/_q.sql'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-query')
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تنفيذ
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          REF='hbhuxhphlpgwqynstytw'
+          TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
+          sql=open('data/_q.sql',encoding='utf-8').read()
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          if not TOKEN:
+              res['error']='no token'
+          else:
+              req=urllib.request.Request('https://api.supabase.com/v1/projects/%s/database/query'%REF,
+                  data=json.dumps({'query':sql}).encode(),
+                  headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=240) as r:
+                      res['rows']=json.loads(r.read().decode())
+              except urllib.error.HTTPError as e:
+                  res['error']=e.read().decode()[:600]
+              except Exception as e:
+                  res['error']=str(e)[:300]
+          json.dump(res,open('data/_q_result.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps(res,ensure_ascii=False)[:1200])
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_q_result.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نتيجة الاستعلام [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
