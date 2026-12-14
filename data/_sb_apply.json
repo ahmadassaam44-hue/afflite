@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T02:08:57Z",
+ "at": "2026-12-14T11:32:05Z",
  "steps": [
   {
    "step": "migration",
@@ -227,6 +227,11 @@
    "ok": true
   },
   {
+   "step": "views_variants_20270226",
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42P13: cannot change return type of existing function\\nDETAIL:  Row type defined by OUT parameters is different.\\nHINT:  Use DROP FUNCTION products_stats() first.\\n\"}"
+  },
+  {
    "step": "admin_rpc_smoke",
    "ok": true
   },
@@ -384,7 +389,8 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": true
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
   },
   {
    "step": "app_admins_list",
@@ -531,7 +537,7 @@
   {
    "s": {
     "users": 5,
-    "stores": 2,
+    "stores": 3,
     "landings": 2
    }
   }
@@ -619,7 +625,7 @@
      "uid"
     ],
     "admin_orders": 4,
-    "admin_stores": 2,
+    "admin_stores": 3,
     "ai_status_ok": true,
     "admin_payouts": 0,
     "auth_role_cfg": [
@@ -698,28 +704,25 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
-    "req": 132,
+    "text": "تمام",
     "model": "gemini-3.5-flash",
-    "provider": "google"
+    "cached": true
    }
   }
  ],
  "ai_live_poll1": [
   {
    "r": {
-    "http": 200,
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
-    "status": "done",
-    "fallback": false
+    "status": "done"
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
     "status": "done"
    }
@@ -728,7 +731,7 @@
  "ai_live_poll3": [
   {
    "r": {
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
     "status": "done"
    }
@@ -736,48 +739,48 @@
  ],
  "ai_dbg_jobs": [
   {
-   "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
+   "id": "d8c33ec8-cfa8-49ce-9cca-ffe05da55b40",
    "status": "done",
    "err": "",
-   "req_id": 132,
+   "req_id": 137,
    "model": "gemini-3.5-flash"
   },
   {
-   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+   "id": "0b216ff5-6ad0-4431-9648-7aa5ff4a1b4d",
    "status": "done",
    "err": "",
-   "req_id": 131,
+   "req_id": 136,
    "model": "gemini-3.5-flash"
   },
   {
-   "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
+   "id": "e5b6e6fc-6947-4e5d-88e0-4dc65ccf6be1",
    "status": "done",
    "err": "",
-   "req_id": 130,
+   "req_id": 135,
    "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
   {
-   "id": 132,
+   "id": 137,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/HN5vXej10GUZUKQM8w9uTuLynM455AZduiZCxcpxjj826b3naJLpDy3YLftKa"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \\nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي"
   },
   {
-   "id": 131,
+   "id": 136,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcjK7gZdtWgAjDi4IQ+Hc2IHuYVonhXvdE1dp0WQMic2tiKdM5Jyh0t/WSyIIWg"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد سعره 200 ج. \\nلمعرفة باقي المواصفات الفنية بالضبط، تقدر تفتح صفحة المنتج على الموقع أو تتواصل مع فريق الدعم هيساعد"
   },
   {
-   "id": 130,
+   "id": 135,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qPrx4daLr5skd7ktg86452tAxZG/a4P/0ljijAWjQTCPMjMyyVP30OHOUyUtg1"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أنا هنا عشان أساعدك تختار اللي تحتاجه من منتجات «لانج-lang»، وأقولك على أسعارها وتفاصيل الشحن والدفع. قوللي بتدور على إيه أو تحب تعرف تفاصيل عن"
   }
  ],
  "ai_live_poll4": [
   {
    "r": {
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
     "status": "done"
    }
@@ -786,7 +789,7 @@
  "ai_live_poll5": [
   {
    "r": {
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
     "status": "done"
    }
@@ -795,7 +798,7 @@
  "ai_live_poll6": [
   {
    "r": {
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
     "status": "done"
    }
@@ -804,7 +807,7 @@
  "ai_live_poll7": [
   {
    "r": {
-    "text": "تمام",
+    "text": "أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي بتنزل. \nالشحن لأي مكان في مصر بياخد من 1 لـ 3 أيام عمل والدفع عند الاستلام!",
     "model": "gemini-3.5-flash",
     "status": "done"
    }
@@ -812,19 +815,19 @@
  ],
  "ai_dbg_resp2": [
   {
-   "id": 132,
+   "id": 137,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/HN5vXej10GUZUKQM8w9uTuLynM455AZduiZCxcpxjj826b3naJLpDy3YLftKa"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أهلاً بك! فانوس رمضان مش متوفر حالياً في القائمة عندنا. \\nتقدر تفتح صفحة المنتجات على الموقع أو تتواصل مع الدعم للشيّك على الأشكال الجديدة اللي"
   },
   {
-   "id": 131,
+   "id": 136,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcjK7gZdtWgAjDi4IQ+Hc2IHuYVonhXvdE1dp0WQMic2tiKdM5Jyh0t/WSyIIWg"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"الخرطوم السحري القابل للتمدد سعره 200 ج. \\nلمعرفة باقي المواصفات الفنية بالضبط، تقدر تفتح صفحة المنتج على الموقع أو تتواصل مع فريق الدعم هيساعد"
   },
   {
-   "id": 130,
+   "id": 135,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qPrx4daLr5skd7ktg86452tAxZG/a4P/0ljijAWjQTCPMjMyyVP30OHOUyUtg1"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"أنا هنا عشان أساعدك تختار اللي تحتاجه من منتجات «لانج-lang»، وأقولك على أسعارها وتفاصيل الشحن والدفع. قوللي بتدور على إيه أو تحب تعرف تفاصيل عن"
   }
  ],
  "ai_cfg": [
@@ -850,19 +853,19 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-14 02:09:40.173488+00"
+   "created_at": "2026-12-14 02:19:04.47755+00"
   },
   {
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-14 02:06:52.80388+00"
+   "created_at": "2026-12-14 02:18:48.981226+00"
   },
   {
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
-   "created_at": "2026-12-14 01:48:44.377829+00"
+   "created_at": "2026-12-14 02:18:34.897111+00"
   }
  ],
  "admin_accounts": [
@@ -879,14 +882,14 @@
  ],
  "auth_insert": [
   {
-   "id": "84ca449d-2695-4ca6-b17d-221efabe25c7",
+   "id": "5aec1dea-5741-4e5e-81c4-5864223ad8cb",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "84ca449d-2695-4ca6-b17d-221efabe25c7"
+   "user_id": "5aec1dea-5741-4e5e-81c4-5864223ad8cb"
   }
  ],
  "short_codes": [
@@ -1089,10 +1092,6 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_owner_select"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_own_read"
   },
   {
@@ -1100,12 +1099,16 @@
    "policyname": "orders_public_insert"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -1113,11 +1116,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_views",
@@ -1125,15 +1128,23 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public write"
   },
   {
    "tablename": "products",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
@@ -1142,14 +1153,6 @@
   {
    "tablename": "reviews",
    "policyname": "public insert"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1379,17 +1382,11 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": [
-  {
-   "ok": {
-    "ok": true
-   }
-  }
- ],
+ "t_admin_update_noop": null,
  "app_admins": [
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 02:09:34.896522+00"
+   "created_at": "2026-12-14 11:33:10.456178+00"
   }
  ],
  "admin_auth_user": [
@@ -1426,9 +1423,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "47EC85A",
+    "ref_code": "ECF8E7B",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T02:11:44.830249+00:00",
+    "created_at": "2026-12-14T11:35:48.122984+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1725,7 +1722,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "26BB558"
+   "rc": "F9D7217"
   }
  ],
  "t_cleanup_smoke": [
