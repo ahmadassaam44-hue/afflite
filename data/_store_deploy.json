@@ -1,747 +1,227 @@
 {
- "at": "2026-12-14T13:51:24Z",
+ "at": "2026-12-14T13:55:20Z",
  "targets": {
   "main": {
-   "at": "2026-12-14T13:51:24Z",
-   "uploaded": 40,
-   "failed": [
-    [
-     "/egytvpro.ct.ws/htdocs/assets/store.js",
-     "[Errno 104] Connection reset by peer | 421 Timeout - try typing a little faster next time"
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/storefoot.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/storemode.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/style.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/theme.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/xlsx.LICENSE",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/xlsx.full.min.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/favicon-32.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/icon-180.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/icon-192.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/icon-512.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/icon-maskable-512.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/files/hosting-compare-2026-11.pdf",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/.htaccess",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/account.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/admin.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/affiliate.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/cart.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/cash.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/category.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/forgot.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/how.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/index.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/l.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/login.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/manifest.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/manifest.webmanifest",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/marketer.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/order-view.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/order.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/privacy.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/product.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/products.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/register.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/reset.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/returns.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/s.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/shop.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/support.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/sw.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/terms.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/wishlist.html",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/admin.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/chrome.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/dash.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/dash.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/eg-cities.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/i18n.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/pixels.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/sb.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/shop.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/shopfoot.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/store.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/store.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/storefoot.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/storemode.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/style.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/theme.css",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/xlsx.LICENSE",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/xlsx.full.min.js",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/favicon-32.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-192.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-512.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-maskable-512.png",
-     " | "
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/files/hosting-compare-2026-11.pdf",
-     " | "
-    ]
-   ],
+   "at": "2026-12-14T13:55:20Z",
+   "uploaded": 106,
+   "failed": [],
    "checks": {
     "index.html": {
      "local": 4154,
-     "remote": "ERR"
+     "remote": 4154
     },
     "products.html": {
      "local": 5671,
-     "remote": "ERR"
+     "remote": 0
     },
     "product.html": {
      "local": 6453,
-     "remote": "ERR"
+     "remote": 6453
     },
     "order.html": {
      "local": 5963,
-     "remote": "ERR"
+     "remote": 5963
     },
     "login.html": {
      "local": 7733,
-     "remote": "ERR"
+     "remote": 7733
     },
     "register.html": {
      "local": 9892,
-     "remote": "ERR"
+     "remote": 9892
     },
     "forgot.html": {
      "local": 4192,
-     "remote": "ERR"
+     "remote": 4192
     },
     "reset.html": {
      "local": 4700,
-     "remote": "ERR"
+     "remote": 4700
     },
     "marketer.html": {
      "local": 54612,
-     "remote": "ERR"
+     "remote": 54612
     },
     ".htaccess": {
      "local": 3189,
-     "remote": "ERR"
+     "remote": 3189
     },
     "cash.html": {
      "local": 11616,
-     "remote": "ERR"
+     "remote": 11616
     },
     "admin.html": {
      "local": 43466,
-     "remote": "ERR"
+     "remote": 43466
     },
     "shop.html": {
      "local": 43008,
-     "remote": "ERR"
+     "remote": 43008
     },
     "assets/admin.js": {
      "local": 117786,
-     "remote": "ERR"
+     "remote": 117786
     },
     "assets/shop.js": {
      "local": 15837,
-     "remote": "ERR"
+     "remote": 0
     },
     "assets/dash.js": {
      "local": 149959,
-     "remote": "ERR"
+     "remote": 149959
     },
     "assets/store.js": {
      "local": 150656,
-     "remote": "ERR"
+     "remote": 150656
     },
     "assets/store.css": {
      "local": 33628,
-     "remote": "ERR"
+     "remote": 0
     },
     "assets/sb.js": {
      "local": 79763,
-     "remote": "ERR"
+     "remote": 79763
     },
     "assets/theme.css": {
      "local": 37917,
-     "remote": "ERR"
+     "remote": 37917
     },
     "assets/style.css": {
      "local": 40842,
-     "remote": "ERR"
+     "remote": 40842
     },
     "manifest.webmanifest": {
      "local": 1346,
-     "remote": "ERR"
+     "remote": 1346
     },
     "sw.js": {
      "local": 1840,
-     "remote": "ERR"
+     "remote": 1840
     },
     "assets/icons/icon-192.png": {
      "local": 5032,
-     "remote": "ERR"
+     "remote": 5467
     }
+   },
+   "has": {
+    "host": true,
+    "user": true,
+    "pass": true
    },
    "root": "/egytvpro.ct.ws/htdocs",
    "removed_stale": []
   },
   "new": {
-   "at": "2026-12-14T13:53:21Z",
+   "at": "2026-12-14T13:57:26Z",
    "uploaded": 0,
    "failed": [],
    "checks": {},
+   "has": {
+    "host": false,
+    "user": true,
+    "pass": true
+   },
    "skipped": "مفيش بيانات استضافة"
   }
  },
- "uploaded": 40,
- "failed": [
-  [
-   "/egytvpro.ct.ws/htdocs/assets/store.js",
-   "[Errno 104] Connection reset by peer | 421 Timeout - try typing a little faster next time"
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/storefoot.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/storemode.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/style.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/theme.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/xlsx.LICENSE",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/xlsx.full.min.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/favicon-32.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/icon-180.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/icon-192.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/icon-512.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/icon-maskable-512.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/files/hosting-compare-2026-11.pdf",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/.htaccess",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/account.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/admin.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/affiliate.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/cart.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/cash.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/category.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/forgot.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/how.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/index.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/l.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/login.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/manifest.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/manifest.webmanifest",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/marketer.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/order-view.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/order.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/privacy.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/product.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/products.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/register.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/reset.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/returns.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/s.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/shop.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/support.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/sw.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/terms.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/wishlist.html",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/admin.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/chrome.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/dash.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/dash.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/eg-cities.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/i18n.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/pixels.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/sb.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/shop.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/shopfoot.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/store.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/store.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/storefoot.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/storemode.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/style.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/theme.css",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/xlsx.LICENSE",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/xlsx.full.min.js",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/favicon-32.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-192.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-512.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-maskable-512.png",
-   " | "
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/files/hosting-compare-2026-11.pdf",
-   " | "
-  ]
- ],
+ "uploaded": 106,
+ "failed": [],
  "checks": {
   "index.html": {
    "local": 4154,
-   "remote": "ERR"
+   "remote": 4154
   },
   "products.html": {
    "local": 5671,
-   "remote": "ERR"
+   "remote": 0
   },
   "product.html": {
    "local": 6453,
-   "remote": "ERR"
+   "remote": 6453
   },
   "order.html": {
    "local": 5963,
-   "remote": "ERR"
+   "remote": 5963
   },
   "login.html": {
    "local": 7733,
-   "remote": "ERR"
+   "remote": 7733
   },
   "register.html": {
    "local": 9892,
-   "remote": "ERR"
+   "remote": 9892
   },
   "forgot.html": {
    "local": 4192,
-   "remote": "ERR"
+   "remote": 4192
   },
   "reset.html": {
    "local": 4700,
-   "remote": "ERR"
+   "remote": 4700
   },
   "marketer.html": {
    "local": 54612,
-   "remote": "ERR"
+   "remote": 54612
   },
   ".htaccess": {
    "local": 3189,
-   "remote": "ERR"
+   "remote": 3189
   },
   "cash.html": {
    "local": 11616,
-   "remote": "ERR"
+   "remote": 11616
   },
   "admin.html": {
    "local": 43466,
-   "remote": "ERR"
+   "remote": 43466
   },
   "shop.html": {
    "local": 43008,
-   "remote": "ERR"
+   "remote": 43008
   },
   "assets/admin.js": {
    "local": 117786,
-   "remote": "ERR"
+   "remote": 117786
   },
   "assets/shop.js": {
    "local": 15837,
-   "remote": "ERR"
+   "remote": 0
   },
   "assets/dash.js": {
    "local": 149959,
-   "remote": "ERR"
+   "remote": 149959
   },
   "assets/store.js": {
    "local": 150656,
-   "remote": "ERR"
+   "remote": 150656
   },
   "assets/store.css": {
    "local": 33628,
-   "remote": "ERR"
+   "remote": 0
   },
   "assets/sb.js": {
    "local": 79763,
-   "remote": "ERR"
+   "remote": 79763
   },
   "assets/theme.css": {
    "local": 37917,
-   "remote": "ERR"
+   "remote": 37917
   },
   "assets/style.css": {
    "local": 40842,
-   "remote": "ERR"
+   "remote": 40842
   },
   "manifest.webmanifest": {
    "local": 1346,
-   "remote": "ERR"
+   "remote": 1346
   },
   "sw.js": {
    "local": 1840,
-   "remote": "ERR"
+   "remote": 1840
   },
   "assets/icons/icon-192.png": {
    "local": 5032,
-   "remote": "ERR"
+   "remote": 5467
   }
  }
 }
