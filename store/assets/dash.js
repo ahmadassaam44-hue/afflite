@@ -876,7 +876,7 @@
     if (/سحب|محفظة|تحويل|بونص/.test(t)) return 'marketer.html#wallet';
     if (/منتج|كتالوج/.test(t)) return 'marketer.html#catalog';
     if (/طلب|أوردر|اوردر|شحن|حالة/.test(t)) return 'marketer.html#orders';
-    return 'marketer.html#notifs';
+    return 'marketer.html#overview';
   }
   function renderNotifPop(pop) {
     if (!pop) return;
