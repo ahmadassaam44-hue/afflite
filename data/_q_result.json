@@ -1,54 +1,59 @@
 {
- "at": "2026-12-14T13:00:19Z",
+ "at": "2026-12-14T13:01:16Z",
  "rows": [
   {
-   "i": 0,
-   "st": "start",
-   "mdl": "gemini-flash-latest",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 1,
-   "st": "pending",
-   "mdl": "gemini-flash-latest",
-   "note": "true",
-   "txt": ""
-  },
-  {
-   "i": 2,
-   "st": "pending",
-   "mdl": "gemini-flash-latest",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 3,
-   "st": "pending",
-   "mdl": "gemini-flash-latest",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 4,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "note": "true",
-   "txt": ""
-  },
-  {
-   "i": 5,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "note": "true",
-   "txt": ""
-  },
-  {
-   "i": 6,
-   "st": "error",
-   "mdl": null,
-   "note": "",
-   "txt": "الموديل ماردّش — جرّب تاني بعد شوية"
+   "r": [
+    {
+     "id": 172,
+     "msg": "This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+     "status_code": 404
+    },
+    {
+     "id": 171,
+     "msg": "Request contains an invalid argument.",
+     "status_code": 400
+    },
+    {
+     "id": 170,
+     "msg": null,
+     "status_code": null
+    },
+    {
+     "id": 169,
+     "msg": null,
+     "status_code": null
+    },
+    {
+     "id": 168,
+     "msg": "This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+     "status_code": 404
+    },
+    {
+     "id": 167,
+     "msg": "Request contains an invalid argument.",
+     "status_code": 400
+    },
+    {
+     "id": 166,
+     "msg": null,
+     "status_code": null
+    },
+    {
+     "id": 165,
+     "msg": null,
+     "status_code": null
+    },
+    {
+     "id": 164,
+     "msg": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "status_code": 503
+    },
+    {
+     "id": 163,
+     "msg": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "status_code": 503
+    }
+   ]
   }
  ]
 }
