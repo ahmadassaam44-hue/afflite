@@ -1,46 +1,78 @@
 {
- "at": "2026-12-13T21:43:38Z",
+ "at": "2026-12-14T12:06:45Z",
  "checks": {
   "index.html": {
    "status": 200,
    "len": 865,
-   "head_note": false,
-   "admin_link": false,
-   "ver": false
+   "ver_ad": false
   },
   "account.html": {
    "status": 200,
    "len": 867,
-   "head_note": false,
-   "admin_link": false,
-   "ver": false
+   "ver_ad": false,
+   "pane_new": false,
+   "google": false
   },
-  "cash.html": {
+  "login.html": {
    "status": 200,
-   "len": 864,
-   "head_note": false,
-   "admin_link": false,
-   "ver": false
+   "len": 865,
+   "ver_ad": false,
+   "newacct": false
   },
-  "cart.html": {
+  "register.html": {
    "status": 200,
-   "len": 864,
-   "head_note": false,
-   "admin_link": false,
-   "ver": false
+   "len": 868,
+   "ver_ad": false,
+   "acct_switch": false,
+   "login_link": false
+  },
+  "marketer.html": {
+   "status": 200,
+   "len": 868,
+   "ver_ad": false
+  },
+  "products.html": {
+   "status": 200,
+   "len": 868,
+   "ver_ad": false
   },
   "product.html": {
    "status": 200,
    "len": 867,
-   "head_note": false,
-   "admin_link": false,
-   "ver": false
+   "ver_ad": false
+  },
+  "forgot.html": {
+   "status": 200,
+   "len": 866,
+   "ver_ad": false
+  },
+  "reset.html": {
+   "status": 200,
+   "len": 865,
+   "ver_ad": false
+  },
+  "assets/chrome.css": {
+   "status": 200,
+   "len": 65644,
+   "img_caps": true,
+   "polish": true
   },
   "assets/store.js": {
    "status": 200,
    "len": 870,
-   "head_note": false,
-   "tbAdmin_visible": false
+   "pagination": false,
+   "cust_route": false
+  },
+  "assets/dash.js": {
+   "status": 200,
+   "len": 869,
+   "guard": false
+  },
+  "assets/sb.js": {
+   "status": 200,
+   "len": 867,
+   "types": false,
+   "recovery": false
   },
   "sw.js": {
    "status": 200,
