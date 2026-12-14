@@ -40,9 +40,24 @@
     return v;
   }
 
-  /* ---------------- الجلسة ---------------- */
-  function getSession() { return jget(SESSION_KEY, null); }
-  function setSession(s) { jset(SESSION_KEY, s); }
+  /* ---------------- الجلسة (تذكرني: localStorage / من غيرها: sessionStorage) ---------------- */
+  function readSession(store) {
+    try { var v = store.getItem(SESSION_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function getSession() { return readSession(localStorage) || readSession(sessionStorage); }
+  function setSession(s, remember) {
+    try {
+      if (remember === false) { localStorage.removeItem(SESSION_KEY); sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); return; }
+      if (remember === true) { sessionStorage.removeItem(SESSION_KEY); localStorage.setItem(SESSION_KEY, JSON.stringify(s)); return; }
+      if (readSession(sessionStorage)) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+  function remembered() { return !!readSession(localStorage); }
   function user() { var s = getSession(); return (s && s.user) || null; }
   function signOut() {
     var s = getSession();
@@ -52,7 +67,7 @@
         headers: { apikey: CONFIG.anon, Authorization: 'Bearer ' + s.access_token }
       }).catch(function () {});
     }
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    clearSession();
     profileCache = null;
   }
 
@@ -88,7 +103,7 @@
         return ns;
       });
     }).catch(function (e) {
-      try { localStorage.removeItem(SESSION_KEY); } catch (x) {}
+      clearSession();
       throw (e && e.message ? e : new Error('الجلسة انتهت — سجّل دخول تاني'));
     });
     refreshing.then(function () { refreshing = null; }, function () { refreshing = null; });
@@ -751,15 +766,16 @@
     });
   }
 
-  function signIn(email, pass) {
+  function signIn(email, pass, remember) {
+    var keep = remember !== false;
     return ping().then(function (mode) {
       if (mode === 'demo') {
-        setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: email.split('@')[0] } } });
+        setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: email.split('@')[0] } } }, keep);
         return getSession();
       }
       return authCall('token?grant_type=password', { email: email, password: pass }).then(function (d) {
         var s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user };
-        setSession(s);
+        setSession(s, keep);
         return s;
       });
     });
@@ -783,6 +799,102 @@
           return d;
         });
     });
+  }
+
+  /* ---------------- الدخول/التسجيل بجوجل (OAuth) ---------------- */
+  /* إعدادات المصادقة من السيرفر — بنعرف منها إذا مزوّد جوجل مفعّل ولا لأ */
+  var settingsCache = null;
+  function authSettings() {
+    if (settingsCache) return Promise.resolve(settingsCache);
+    return fetch(CONFIG.url + '/auth/v1/settings', {
+      headers: { apikey: CONFIG.anon, Authorization: 'Bearer ' + CONFIG.anon }
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      settingsCache = j || {};
+      return settingsCache;
+    }).catch(function () { return {}; });
+  }
+  function googleReady() {
+    return authSettings().then(function (st) {
+      var ext = (st && st.external) || {};
+      return !!(ext.google || ext.google_enabled);
+    });
+  }
+  function siteBase() {
+    return location.origin + location.pathname.replace(/[^/]*$/, '');
+  }
+  function oauthNextKey() { return 'ds_oauth_next'; }
+  /* اللينك اللي جوجل هيرجعنا عليه: login.html (نفس المجلد) */
+  function googleUrl(next) {
+    var back = siteBase() + 'login.html?google=1';
+    if (next) back += '&next=' + encodeURIComponent(next);
+    return CONFIG.url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back);
+  }
+  /* بيمسك أي هاش فيه توكن (رجوع من جوجل) ويحوّله لجلسة محفوظة */
+  function adoptHashSession() {
+    var h = String(location.hash || '').replace(/^#/, '');
+    if (!h) return Promise.resolve(null);
+    var p = {};
+    h.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    });
+    if (!p.access_token) {
+      if (p.error) {
+        var msg = p.error_description || p.error;
+        if (/provider is not enabled|not enabled|unsupported provider/i.test(msg)) msg = 'الدخول بجوجل مش مفعّل دلوقتي — استخدم الإيميل وكلمة السر، أو كلّم صاحب الموقع يفعّله.';
+        try { localStorage.setItem('ds_oauth_err', msg); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      }
+      return Promise.resolve(null);
+    }
+    var s = {
+      access_token: p.access_token,
+      refresh_token: p.refresh_token || null,
+      expires_at: Number(p.expires_at) || (p.expires_in ? (Math.floor(Date.now() / 1000) + Number(p.expires_in)) : null),
+      user: null
+    };
+    return fetch(CONFIG.url + '/auth/v1/user', {
+      headers: { apikey: CONFIG.anon, Authorization: 'Bearer ' + s.access_token }
+    }).then(function (r) { return r.json(); }).then(function (u) {
+      if (u && u.id) s.user = u;
+    }).catch(function () {}).then(function () {
+      setSession(s, true);
+      profileCache = null;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      return s;
+    });
+  }
+  /* تحديث بيانات المستخدم (بنستخدمها لتسجيل كود التيم على حساب جوجل) */
+  function updateUserMeta(data) {
+    var s = getSession();
+    if (!s || !s.access_token) return Promise.reject(new Error('سجّل دخول الأول'));
+    return fetch(CONFIG.url + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: CONFIG.anon, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: data || {} })
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { return null; }
+    }).catch(function () { return null; });
+  }
+  /* زرار «كمّل بجوجل» — بيرجع رسالة عربية لو المزوّد مش مفعّل */
+  function signInWithGoogle(next) {
+    try { localStorage.setItem(oauthNextKey(), String(next || '')); } catch (e) {}
+    return googleReady().then(function (ok) {
+      if (!ok) throw new Error('الدخول بجوجل مش مفعّل على السيرفر دلوقتي — استخدم الإيميل وكلمة السر، وصاحب الموقع يفعّله من إعدادات Supabase.');
+      location.href = googleUrl(next);
+      return true;
+    });
+  }
+  function oauthError() {
+    var v = null;
+    try { v = localStorage.getItem('ds_oauth_err'); } catch (e) {}
+    if (v) { try { localStorage.removeItem('ds_oauth_err'); } catch (e) {} }
+    return v;
+  }
+  function oauthNext() {
+    var v = 'marketer.html';
+    try { v = localStorage.getItem(oauthNextKey()) || v; localStorage.removeItem(oauthNextKey()); } catch (e) {}
+    return v;
   }
 
   /* ---------------- بانر الحالة ---------------- */
@@ -1077,22 +1189,24 @@
       var startedAt = Date.now();
       return aiChatStart(p, max).then(function (st) {
         if (!st || st.error) return { error: (st && st.error) || 'مش قادر أبدأ الطلب', quick: Date.now() - startedAt < 6000 };
+        /* رد من الكاش → فوري من غير polling */
+        if (st.cached && st.text) return { text: st.text };
         return new Promise(function (resolve) {
-          var tries = 0, deadline = Date.now() + 24000;
+          var tries = 0, deadline = Date.now() + 20000;
           function tick() {
             tries++;
             aiChatPoll(st.id).then(function (res) {
               if (res && res.status === 'done') return resolve({ text: res.text || '' });
               if (res && res.status === 'error') return resolve({ error: res.text || 'مفيش رد', quick: Date.now() - startedAt < 9000 });
               if (onTick) { try { onTick(res || {}); } catch (e) {} }
-              if (Date.now() > deadline || tries > 22) return resolve({ error: 'الموديل بطيء — جرّب تاني', quick: false });
-              setTimeout(tick, 1200);
+              if (Date.now() > deadline || tries > 30) return resolve({ error: 'الموديل بطيء — جرّب تاني', quick: false });
+              setTimeout(tick, 700);
             }).catch(function () {
-              if (Date.now() > deadline || tries > 22) return resolve({ error: 'النت اتقطع', quick: false });
-              setTimeout(tick, 1500);
+              if (Date.now() > deadline || tries > 30) return resolve({ error: 'النت اتقطع', quick: false });
+              setTimeout(tick, 900);
             });
           }
-          setTimeout(tick, 900);
+          setTimeout(tick, 350);
         });
       }).catch(function (e) { return { error: String((e && e.message) || e), quick: true }; });
     }
@@ -1335,6 +1449,14 @@
     signIn: signIn,
     signUp: signUp,
     signOut: signOut,
+    remembered: remembered,
+    authSettings: authSettings,
+    googleReady: googleReady,
+    signInWithGoogle: signInWithGoogle,
+    adoptHashSession: adoptHashSession,
+    updateUserMeta: updateUserMeta,
+    oauthError: oauthError,
+    oauthNext: oauthNext,
     listServices: listServices,
     plats: plats,
     listProducts: listProducts,
@@ -1441,4 +1563,27 @@
     saveCalc: saveCalc,
     myCalc: myCalc
   };
+
+  /* رجعنا من جوجل؟ الهاش فيه التوكن → نحوّله لجلسة، نثبّت كود التيم لو موجود،
+     وبعدين نروح للصفحة اللي كان بيحاول يدخلها. */
+  if (/(^|[#&])access_token=/.test(String(location.hash || ''))) {
+    w.__googleBusy = true;
+    adoptHashSession().then(function (sess) {
+      if (!sess) { w.__googleBusy = false; return; }
+      var ref = '';
+      try { ref = refCode() || ''; } catch (e) {}
+      var chain = Promise.resolve();
+      if (ref) chain = updateUserMeta({ parent_ref: String(ref).toUpperCase() }).then(function () {
+        return rpc('my_ensure_marketer', {}).catch(function () { return null; });
+      });
+      return chain.then(function () {
+        var next = oauthNext();
+        if (next && next !== 'marketer.html') { location.href = next; return; }
+        return amIAdmin().then(function (yes) { location.href = yes ? 'admin.html' : 'marketer.html'; })
+          .catch(function () { location.href = 'marketer.html'; });
+      }).then(function () { w.__googleBusy = false; }, function () { w.__googleBusy = false; });
+    });
+  } else if (/(^|[#&])error=/.test(String(location.hash || ''))) {
+    adoptHashSession();
+  }
 })(window);

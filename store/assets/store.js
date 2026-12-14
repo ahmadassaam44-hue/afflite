@@ -1961,11 +1961,59 @@
       i.type = i.type === 'password' ? 'text' : 'password';
       tg.textContent = i.type === 'password' ? '👁 إظهار' : '🙈 إخفاء';
     };
+    /* تذكرني: الافتراضي مفعّل — بيتحكم في مكان حفظ الجلسة */
+    var rm = $('#inRemember');
+    if (rm) {
+      try { var saved = localStorage.getItem('ds_remember'); if (saved === '0') rm.checked = false; } catch (e) {}
+      var paintHint = function () {
+        var h = $('#inRememberHint');
+        if (h) h.textContent = rm.checked
+          ? 'هتفضل داخل على حسابك على الجهاز ده لحد ما تخرج بنفسك.'
+          : 'لو شلت العلامة، هتخرج لوحدك أول ما تقفل المتصفح.';
+      };
+      paintHint();
+      rm.onchange = function () {
+        try { localStorage.setItem('ds_remember', rm.checked ? '1' : '0'); } catch (e) {}
+        paintHint();
+      };
+    }
+    /* رسالة رجوع من جوجل (نجاح/خطأ) */
+    if (window.SB.oauthError) {
+      var gErr = window.SB.oauthError();
+      if (gErr) { var eb = $('#inErr'); if (eb) eb.textContent = gErr; }
+    }
+    /* زرار جوجل */
+    var gBtn = $('#btnGoogle');
+    if (gBtn) {
+      gBtn.onclick = function () {
+        var note = $('#gNote');
+        if (note) { note.hidden = true; note.textContent = ''; }
+        gBtn.disabled = true;
+        gBtn.innerHTML = '<span class="g-ic">G</span> بنحوّلك على جوجل…';
+        window.SB.signInWithGoogle(next).catch(function (x) {
+          gBtn.disabled = false;
+          gBtn.innerHTML = '<span class="g-ic">G</span> كمّل بحساب جوجل';
+          if (note) { note.hidden = false; note.textContent = x.message || 'مش قادر أفتح جوجل دلوقتي'; }
+        });
+      };
+      /* لو المزوّد مش مفعّل على السيرفر بنوضّح ده من الأول */
+      if (window.SB.googleReady) {
+        window.SB.googleReady().then(function (ok) {
+          var note = $('#gNote');
+          if (!ok && note) {
+            note.hidden = false;
+            note.textContent = 'الدخول بجوجل مش مفعّل لسه على السيرفر — استخدم الإيميل وكلمة السر دلوقتي (وصاحب الموقع يفعّله من إعدادات Supabase).';
+          }
+        }).catch(function () {});
+      }
+    }
     f.onsubmit = function (e) {
       e.preventDefault();
       var err = $('#inErr'); err.textContent = '';
       var btn = $('#inBtn'); btn.disabled = true; btn.textContent = 'بندخل…';
-      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value)
+      var keep = rm ? !!rm.checked : true;
+      try { localStorage.setItem('ds_remember', keep ? '1' : '0'); } catch (x) {}
+      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value, keep)
         .then(function () {
           /* الأدمن بيفتح لوحة الأدمن على طول (إلا لو فيه صفحة محددة في اللينك) */
           if (!qs('next') && window.SB.adminCheck) {
@@ -2126,6 +2174,40 @@
     if ($('#regGov')) $('#regGov').onchange = function () { fillCities($('#regCity'), this.value); };
     /* كود الإحالة: بيتعبى تلقائي من لينك المسوّق لو مفيش */
     if ($('#regRef') && !$('#regRef').value && refCode()) $('#regRef').value = refCode();
+    /* رسالة رجوع من جوجل */
+    if (window.SB.oauthError) {
+      var gE = window.SB.oauthError();
+      if (gE && $('#regErr')) $('#regErr').textContent = gE;
+    }
+    /* التسجيل بجوجل: بنحفظ كود التيم الأول علشان يتحسب بعد ما يرجع */
+    var gReg = $('#regGoogle');
+    if (gReg) {
+      gReg.onclick = function () {
+        var note = $('#regGNote');
+        if (note) { note.hidden = true; note.textContent = ''; }
+        var ref = ($('#regRef') ? String($('#regRef').value || '').trim().toUpperCase() : '') || refCode();
+        if (ref) {
+          try { localStorage.setItem('ds_ref', ref); } catch (e) {}
+          try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+        }
+        gReg.disabled = true;
+        gReg.innerHTML = '<span class="g-ic">G</span> بنحوّلك على جوجل…';
+        window.SB.signInWithGoogle('marketer.html').catch(function (x) {
+          gReg.disabled = false;
+          gReg.innerHTML = '<span class="g-ic">G</span> سجّل بجوجل في ثانية';
+          if (note) { note.hidden = false; note.textContent = x.message || 'مش قادر أفتح جوجل دلوقتي'; }
+        });
+      };
+      if (window.SB.googleReady) {
+        window.SB.googleReady().then(function (ok) {
+          var note = $('#regGNote');
+          if (!ok && note) {
+            note.hidden = false;
+            note.textContent = 'التسجيل بجوجل مش مفعّل لسه على السيرفر — سجّل بالإيميل دلوقتي (وصاحب الموقع يفعّله من إعدادات Supabase).';
+          }
+        }).catch(function () {});
+      }
+    }
     f.onsubmit = function (e) {
       e.preventDefault();
       err.textContent = '';
@@ -2249,6 +2331,30 @@
     BOT.hist.push({ who: who, text: text });
     botSave();
   }
+  /* نسخة بترجّع العنصر علشان نقدر نحدّث نص الرد مكانه (رد سريع → رد أذكى) */
+  function botPushNode(text) {
+    var box = $('#botMsgs');
+    if (!box) return null;
+    var el = document.createElement('div');
+    el.className = 'bot-msg bot';
+    el.innerHTML = '<span class="bot-tx">' + esc(text).replace(/\n/g, '<br/>') + '</span>';
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+    BOT.hist.push({ who: 'bot', text: text });
+    botSave();
+    return el;
+  }
+  function botSetNode(el, text) {
+    if (!el) return;
+    var t = el.querySelector('.bot-tx');
+    if (t) t.innerHTML = esc(text).replace(/\n/g, '<br/>');
+    for (var i = BOT.hist.length - 1; i >= 0; i--) {
+      if (BOT.hist[i].who === 'bot') { BOT.hist[i].text = text; break; }
+    }
+    botSave();
+    var box = $('#botMsgs');
+    if (box) box.scrollTop = box.scrollHeight;
+  }
   function botHello() {
     if (BOT.hist.length) return;
     botPush('bot', 'أهلاً بيك في لانج-lang 👋\nاسألني عن أي منتج أو عن الشحن والدفع، وأنا أجاوبك على طول.');
@@ -2269,33 +2375,45 @@
       botPush('bot', txt);
     };
 
-    /* لو الذكاء الاصطناعي مش متاح لأي سبب: نرجع للردود الجاهزة */
+    /* رد محلي جاهز (لو موجود) — بيظهر على طول والذكاء الاصطناعي بيحسّنه بعدين */
+    var localText = botLocalAnswer(q) || botProduct(q) || botDeep(q);
+    var localNode = null;
+    var localShown = function () {
+      if (localNode || !localText) return;
+      if (dice && dice.parentNode) dice.parentNode.removeChild(dice);
+      localNode = botPushNode(localText);
+    };
+
+    /* لو الذكاء الاصطناعي مش متاح لأي سبب: الرد الجاهز */
     var localFirst = function () {
-      var local = botLocalAnswer(q);
-      if (local) { done(local); return; }
-      var hit = botProduct(q);
-      if (hit) { done(hit); return; }
-      done(botDeep(q));
+      if (localNode) { BOT.busy = false; return; }
+      if (dice && dice.parentNode) dice.parentNode.removeChild(dice);
+      done(localText);
     };
 
     if (!window.SB || !window.SB.aiAsk) { setTimeout(localFirst, 200); return; }
 
-    /* المساعد الذكي هو الأساس — الردود الجاهزة fallback بس */
+    /* المساعد الذكي هو الأساس — الردود الجاهزة بتظهر بدري وبتتحسّن لما الرد يوصل */
     var prompt = botPrompt(q);
+    var early = setTimeout(localShown, 1800);
     var slow = setTimeout(function () {
       var t = dice && dice.querySelector('.bot-tx');
-      if (t) t.textContent = 'بفكر…';
-    }, 3500);
+      if (t) t.textContent = 'بفكر… لحظة';
+    }, 700);
 
     window.SB.aiAsk(prompt, 500, function () {}).then(function (txt) {
-      clearTimeout(slow);
+      clearTimeout(slow); clearTimeout(early);
       txt = String(txt || '').trim();
       var bad = !txt || txt.length < 2 || /^[⚠️⌛]/.test(txt) ||
         /مفيش رد|مش متاح|المفتاح|مفيش مفتاح|مقدرناش|مش قادر|جرّب تاني/.test(txt.slice(0, 60));
       if (bad) { localFirst(); return; }
-      done(txt.replace(/^[⚠️⌛]\s*/, ''));
+      var clean = txt.replace(/^[⚠️⌛]\s*/, '');
+      BOT.busy = false;
+      if (localNode) { botSetNode(localNode, clean); return; }   /* الرد الأذكى حل مكان السريع */
+      if (dice && dice.parentNode) dice.parentNode.removeChild(dice);
+      botPush('bot', clean);
     }).catch(function () {
-      clearTimeout(slow);
+      clearTimeout(slow); clearTimeout(early);
       localFirst();
     });
   }
