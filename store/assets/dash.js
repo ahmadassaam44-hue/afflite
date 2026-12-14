@@ -321,8 +321,8 @@
       '<div class="prof-item"><span>كود الإحالة</span><b dir="ltr">' + esc(p.ref_code || '—') + '</b></div>' +
       '<div class="prof-item"><span>حالة الحساب</span><b>' + (p.status === 'approved' ? 'مفعّل' : esc(p.status || 'قيد المراجعة')) + '</b></div>' +
       '<label class="prof-field">الاسم بالكامل<input id="pfName" type="text" value="' + esc(nm) + '" placeholder="اسمك زي ما تحب يظهر" /></label>' +
-      '<label class="prof-field">رقم الموبايل<input id="pfPhone" type="tel" inputmode="numeric" dir="ltr" value="' + esc(ph) + '" placeholder="01xxxxxxxxx" /></label>' +
-      '<label class="prof-field">رقم الواتساب<input id="pfWa" type="tel" inputmode="numeric" dir="ltr" value="' + esc(wa) + '" placeholder="01xxxxxxxxx (لو مختلف)" /></label>' +
+      '<label class="prof-field">رقم الموبايل<input id="pfPhone" type="tel" inputmode="numeric" dir="ltr" maxlength="11" value="' + esc(ph) + '" placeholder="01xxxxxxxxx" /></label>' +
+      '<label class="prof-field">رقم الواتساب<input id="pfWa" type="tel" inputmode="numeric" dir="ltr" maxlength="11" value="' + esc(wa) + '" placeholder="01xxxxxxxxx (لو مختلف)" /></label>' +
       '<label class="prof-field">المحافظة<input id="pfGov" type="text" value="' + esc(gov) + '" placeholder="القاهرة" /></label>' +
       '<label class="prof-field">المدينة / المنطقة<input id="pfCity" type="text" value="' + esc(city) + '" placeholder="المعادي" /></label>' +
       '<div class="prof-save"><button type="button" class="btn btn-brand btn-sm" id="pfSave">حفظ بياناتي</button>' +

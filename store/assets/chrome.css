@@ -911,3 +911,19 @@ img, video, iframe{max-width:100%}
 @media (max-width:700px){
   .hero-trends .hz{height:clamp(112px,31vw,168px) !important; border-radius:12px !important}
 }
+
+/* ============================================================================
+   صفحة المنتج: من غير طبقة/خلفية بنفسجي — الصورة واخدة المساحة كلها
+   ========================================================================== */
+.pdp-imgwrap{
+  background:#fff !important; border-color:#eceff8 !important;
+  min-height:0 !important; padding:0 !important; border-radius:18px !important;
+}
+.pdp-imgwrap::before, .pdp-imgwrap::after{content:none !important}
+.pdp-img{
+  width:100% !important; height:auto !important; max-height:none !important;
+  object-fit:contain !important; mix-blend-mode:normal !important;
+  display:block !important; background:#fff !important;
+}
+.pdp-media .thumbs img{background:#fff}
+.cat-grid .card-img, .pv-img{background:#fff !important}

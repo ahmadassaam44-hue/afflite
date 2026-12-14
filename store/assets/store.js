@@ -329,7 +329,7 @@
           '<div class="foot-brand">' +
             '<a class="foot-logo" href="index.html"><span class="logo-mark">L</span>' +
               '<span><b>لانج-lang</b></span></a>' +
-            '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. الدفع عند الاستلام، والشحن لكل المحافظات، وطلب في دقيقة.</p>' +
+            '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
           '<div class="foot-col"><h4>' + esc(T('foot.store', 'المتجر')) + '</h4>' +
             '<a href="index.html">الرئيسية</a><a href="category.html">الأقسام</a>' +
@@ -577,7 +577,9 @@
       function step(dir) {
         var card = track.querySelector('.card');
         var w = card ? card.getBoundingClientRect().width + 14 : 240;
-        track.scrollBy({ left: dir * w * 2.2, behavior: 'smooth' });
+        var by = dir * w * 2.2;
+        if (typeof track.scrollBy === 'function') track.scrollBy({ left: by, behavior: 'smooth' });
+        else track.scrollLeft = (track.scrollLeft || 0) + by;
       }
       prev && prev.addEventListener('click', function () { step(1); });
       next && next.addEventListener('click', function () { step(-1); });
@@ -1038,7 +1040,7 @@
               '<button type="button" class="pdp-wish" id="pdWish">' + (wishHas(p.key) ? '❤️ في المفضلة' : '🤍 المفضلة') + '</button>' +
             '</div>' +
             '<div class="pdp-perks">' +
-              '<span>🚚 شحن لكل المحافظات</span><span>💵 دفع عند الاستلام</span><span>🛡️ ضمان حقيقي</span>' +
+              '<span>🚚 توصيل سريع لباب البيت</span><span>💵 كاش عند الاستلام</span><span>🛡️ ضمان حقيقي</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1673,7 +1675,7 @@
             (u0 ? '' : ' — أو <a href="login.html">سجّل دخولك</a> وبياناتك هتتملى لوحدها') + '</p>' +
           '<div class="ask-grid">' +
             '<label>الاسم<input id="oName" type="text" autocomplete="name" placeholder="اسمك بالكامل" /></label>' +
-            '<label>الموبايل<input id="oPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" /></label>' +
+            '<label>الموبايل<input id="oPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="01xxxxxxxxx" /></label>' +
             '<label>المحافظة<select id="oGov"></select></label>' +
           '</div>' +
         '</div>';
