@@ -24,7 +24,7 @@ jobs:
           SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           python3 - <<'PYEOF'
-          import json, os, time, urllib.request, urllib.error
+          import json, os, re, time, urllib.request, urllib.error, urllib.parse
           REF='hbhuxhphlpgwqynstytw'; TOKEN=(os.environ.get('SB_TOKEN') or '').strip()
           API='https://api.supabase.com/v1/projects/%s/database/query' % REF
           out={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
@@ -264,7 +264,8 @@ jobs:
             "from public.ai_jobs where created_at > now() - interval '7 days' group by status order by 1;",'ai_speed7d')
           # طلب حقيقي متزامن: بنسأل ونستنى لحد 20 ثانية ونسجل الزمن الفعلي
           _t0 = time.time(); _jid = None; _res = None
-          _start = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 24) as r;",'ai_probe_start')
+          _rnd = str(int(time.time()))[-5:]
+          _start = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام " + _rnd + "', 24) as r;",'ai_probe_start')
           try:
               _rr = (_start or [{}])[0].get('r') or {}
           except Exception:
@@ -292,6 +293,23 @@ jobs:
               'start': _rr
           }
           out.pop('_poll', None)
+          # تأكيد إن زرار جوجل بيرجّع لموقعنا (302 على accounts.google.com)
+          try:
+              _anon = re.search(r"anon:\s*'([^']+)'", open('store/assets/sb.js', encoding='utf-8').read()).group(1)
+              _back = 'https://egytvpro.ct.ws/login.html?google=1'
+              _au = ('https://hbhuxhphlpgwqynstytw.supabase.co/auth/v1/authorize?provider=google&redirect_to='
+                     + urllib.parse.quote(_back, safe=''))
+              class _NoRedir(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self, req, fp, code, msg, headers, newurl):
+                      return None
+              _op = urllib.request.build_opener(_NoRedir)
+              try:
+                  _ar = _op.open(urllib.request.Request(_au, headers={'apikey': _anon}), timeout=60)
+                  out['google_authorize'] = {'status': _ar.status, 'location': (_ar.headers.get('Location') or '')[:160]}
+              except urllib.error.HTTPError as _ah:
+                  out['google_authorize'] = {'status': _ah.code, 'location': (_ah.headers.get('Location') or '')[:160]}
+          except Exception as _e:
+              out['google_authorize'] = {'error': str(_e)[:200]}
           # إعدادات جوجل من إدارة Supabase (بدون أي مفاتيح سرية)
           try:
               _g = urllib.request.Request('https://api.supabase.com/v1/projects/%s/config/auth' % REF,
