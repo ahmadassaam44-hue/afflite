@@ -1,83 +1,22 @@
 {
- "at": "2026-12-14T12:52:25Z",
+ "at": "2026-12-14T12:53:25Z",
  "rows": [
   {
-   "i": 0,
-   "st": "start",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 1,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 2,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 3,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 4,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 5,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 6,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 7,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 8,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 9,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 10,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 11,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 12,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
+   "chk": {
+    "has_8s": true,
+    "has_12s": false,
+    "has_1_5s": true,
+    "last_job_req": 163,
+    "resp_for_req": 1,
+    "last_job_models": [
+     "gemini-3.5-flash",
+     "gemini-flash-latest",
+     "gemini-3.8-flash",
+     "gemini-3.5-flash-lite",
+     "gemini-2.0-flash"
+    ],
+    "startdef_has_latest_first": true
+   }
   }
  ]
 }
