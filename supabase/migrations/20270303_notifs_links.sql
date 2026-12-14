@@ -1,6 +1,11 @@
 -- 20270303 — إشعارات مرتبطة بصفحتها + كل مسوّق يشوف إشعاراته هو بس
 set search_path = public;
 
+/* 0) نشيل النسخ القديمة (3 وسائط) عشان ما يحصلش تعارض في التحميل */
+drop function if exists public.notifications_push(text, text, text);
+drop function if exists public.notify_admins(text, text);
+drop function if exists public.admin_notify(text, text, text);
+
 /* 1) عمود اللينك */
 alter table public.notifications add column if not exists link text;
 
