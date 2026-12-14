@@ -1,61 +1,59 @@
 {
- "at": "2026-12-14T12:44:44Z",
+ "at": "2026-12-14T13:43:15Z",
  "checks": {
   "index.html": {
-   "local": "4817401241f0d74ec77d7c29fbdf8c6a",
-   "remote": "4817401241f0d74ec77d7c29fbdf8c6a",
+   "local": "4736bd3105290f075742f9e5af2d2f4b",
+   "remote": "4736bd3105290f075742f9e5af2d2f4b",
    "same": true
   },
   "products.html": {
-   "local": "e6caf8a1daccaa2b6e60eca0458926d9",
-   "remote": "e6caf8a1daccaa2b6e60eca0458926d9",
+   "local": "c3d6c9efcbd265c061ec334b54f246db",
+   "remote": "c3d6c9efcbd265c061ec334b54f246db",
    "same": true
   },
   "product.html": {
-   "local": "ca12ea022f17f3078f43443d5286738d",
-   "remote": "ca12ea022f17f3078f43443d5286738d",
+   "local": "93a7442e87757547e20190228e710090",
+   "remote": "93a7442e87757547e20190228e710090",
    "same": true
   },
   "order.html": {
-   "local": "a83e2c753892ef1b027a809800242dff",
-   "remote": "a83e2c753892ef1b027a809800242dff",
+   "local": "9a42658fdd65c96556e16a71c56fabf2",
+   "remote": "9a42658fdd65c96556e16a71c56fabf2",
    "same": true
   },
   "login.html": {
-   "local": "956271f52e146f4f2305cfe57115d6d3",
-   "remote": "956271f52e146f4f2305cfe57115d6d3",
+   "local": "f81001d78a5ddeca4f43d0b30e02295c",
+   "remote": "f81001d78a5ddeca4f43d0b30e02295c",
    "same": true
   },
   "register.html": {
-   "local": "dba6a7107329ef1de53049f11ebdf9b9",
-   "remote": "dba6a7107329ef1de53049f11ebdf9b9",
+   "local": "bc989864da90848d7f2990426c8ed5ae",
+   "remote": "bc989864da90848d7f2990426c8ed5ae",
    "same": true
   },
   "account.html": {
-   "local": "05a971a9990c2523baa2e9f9365ad7f0",
-   "remote": "05a971a9990c2523baa2e9f9365ad7f0",
+   "local": "2b2f6fa537c6422822607413f87c5a86",
+   "remote": "2b2f6fa537c6422822607413f87c5a86",
    "same": true
   },
   "marketer.html": {
-   "local": "091171a0aa158912634df9a0466c210a",
-   "remote": "091171a0aa158912634df9a0466c210a",
+   "local": "ec393d438026cc9133f3fadc4a7056df",
+   "remote": "ec393d438026cc9133f3fadc4a7056df",
    "same": true
   },
   "forgot.html": {
-   "local": "b402eb7cf797e223ac9052835e3c3759",
-   "remote": "b402eb7cf797e223ac9052835e3c3759",
+   "local": "6366f26fce01c5698f70d0b62c532f0e",
+   "remote": "6366f26fce01c5698f70d0b62c532f0e",
    "same": true
   },
   "reset.html": {
-   "local": "261eb67c04a0a5bda835d4570ec1221e",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "261eb67c04a0a5bda835d4570ec1221e",
-   "same": true,
-   "upload": "ok"
+   "local": "f51885e28a0d10fe67a663c67315cec8",
+   "remote": "f51885e28a0d10fe67a663c67315cec8",
+   "same": true
   },
   "sw.js": {
-   "local": "56027faed68fe90f3a52fc28bad27903",
-   "remote": "56027faed68fe90f3a52fc28bad27903",
+   "local": "61a9fa05202d0efd8669971b83f8c3bf",
+   "remote": "61a9fa05202d0efd8669971b83f8c3bf",
    "same": true
   },
   ".htaccess": {
@@ -65,22 +63,24 @@
   },
   "assets/store.js": {
    "local": "88ff30cdd045c0a1bf8d69ee276c3286",
-   "remote": "88ff30cdd045c0a1bf8d69ee276c3286",
-   "same": true
+   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
+   "remote_after": "88ff30cdd045c0a1bf8d69ee276c3286",
+   "same": true,
+   "upload": "ok"
   },
   "assets/dash.js": {
-   "local": "6711b2de992e85630d0ac5d948e033a8",
-   "remote": "6711b2de992e85630d0ac5d948e033a8",
+   "local": "5c8c445ee6a9d2593a0bb59972d644a1",
+   "remote": "5c8c445ee6a9d2593a0bb59972d644a1",
    "same": true
   },
   "assets/sb.js": {
-   "local": "c27c4ece9c406c5d8fec99cb2ed3ff2f",
-   "remote": "c27c4ece9c406c5d8fec99cb2ed3ff2f",
+   "local": "152f3925338ff833b06a65394000801b",
+   "remote": "152f3925338ff833b06a65394000801b",
    "same": true
   },
   "assets/chrome.css": {
-   "local": "ffc5d24063c4a8d06fd2a9c1479eef6a",
-   "remote": "ffc5d24063c4a8d06fd2a9c1479eef6a",
+   "local": "7c0a36e6afc7f8daf054beca688669ae",
+   "remote": "7c0a36e6afc7f8daf054beca688669ae",
    "same": true
   },
   "assets/store.css": {
@@ -95,14 +95,17 @@
   },
   "manifest.webmanifest": {
    "local": "dda28b906796a2425d082103b923881d",
-   "remote": "dda28b906796a2425d082103b923881d",
-   "same": true
+   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
+   "remote_after": "dda28b906796a2425d082103b923881d",
+   "same": true,
+   "upload": "ok"
   }
  },
  "ok": 19,
  "total": 19,
  "fixed": [
-  "reset.html"
+  "assets/store.js",
+  "manifest.webmanifest"
  ],
  "diff": []
 }
