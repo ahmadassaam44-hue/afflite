@@ -1504,7 +1504,7 @@
   /* ---------------- مساعد الشغل (شات + ترشيح) ---------------- */
   function aiBubble(who, text) {
     var box = $('#aiChat');
-    if (!box) return;
+    if (!box) return null;
     var div = document.createElement('div');
     div.className = 'ai-msg ' + (who === 'me' ? 'me' : 'bot');
     div.innerHTML = '<span class="ai-av">' + (who === 'me' ? '🙋' : '🤖') + '</span><div class="ai-tx">' +
@@ -1513,6 +1513,19 @@
     box.scrollTop = box.scrollHeight;
     ST.aiHist.push({ who: who, text: text });
     aiHistSave();
+    return div;
+  }
+  /* تحديث نص آخر رد مكانه (رد سريع محلي → رد الذكاء الاصطناعي) */
+  function aiBubbleSet(el, text) {
+    if (!el) return;
+    var tx = el.querySelector('.ai-tx');
+    if (tx) tx.innerHTML = esc(text).replace(/\n/g, '<br/>');
+    for (var i = ST.aiHist.length - 1; i >= 0; i--) {
+      if (ST.aiHist[i].who === 'bot') { ST.aiHist[i].text = text; break; }
+    }
+    aiHistSave();
+    var box = $('#aiChat');
+    if (box) box.scrollTop = box.scrollHeight;
   }
   /* محادثة المساعد محفوظة لكل مسوّق لوحده */
   function aiHistKey() {
@@ -1750,30 +1763,58 @@
     if (!q || ST.aiBusy) return;
     aiBubble('me', q);
     if ($('#aiInput')) $('#aiInput').value = '';
-    var local = aiLocal(q);
-    if (local) { aiReply(local); return; }
-    var box = $('#aiChat');
-    var wait = document.createElement('div');
-    wait.className = 'ai-msg bot ai-wait';
-    wait.innerHTML = '<span class="ai-av">🤖</span><div class="ai-tx">بفكر…</div>';
-    if (box) { box.appendChild(wait); box.scrollTop = box.scrollHeight; }
     ST.aiBusy = true;
-    var done = function (txt) {
+
+    /* 1) رد محلي جاهز بيظهر على طول (مفيش انتظار) */
+    var local = '';
+    try { local = aiLocal(q) || ''; } catch (e) { local = ''; }
+    var node = null;
+    if (local) node = aiBubble('bot', local);
+    var wait = null;
+    var box = $('#aiChat');
+    if (!node) {
+      wait = document.createElement('div');
+      wait.className = 'ai-msg bot ai-wait';
+      wait.innerHTML = '<span class="ai-av">🤖</span><div class="ai-tx">بفكر…</div>';
+      if (box) { box.appendChild(wait); box.scrollTop = box.scrollHeight; }
+    } else {
+      /* بنقول له إننا بنجيب رد أذكى في الخلفية */
+      wait = document.createElement('div');
+      wait.className = 'ai-msg bot ai-wait';
+      wait.innerHTML = '<span class="ai-av">🤖</span><div class="ai-tx">بجهّز رد أدق…</div>';
+      if (box) { box.appendChild(wait); box.scrollTop = box.scrollHeight; }
+    }
+
+    var finish = function (txt, isAi) {
       ST.aiBusy = false;
-      if (wait.parentNode) wait.parentNode.removeChild(wait);
+      if (wait && wait.parentNode) wait.parentNode.removeChild(wait);
+      wait = null;
       var t = String(txt || '').trim().replace(/^⚠️\s*/, '');
-      if (!t || /not admin|مفتاح|error|خطأ|مقدرناش|فشل/i.test(t)) t = aiDeep(q);
-      aiReply(t);
+      var bad = !t || /not admin|مفيش مفتاح|مفتاح الذكاء|error|خطأ غير معروف|مقدرناش|فشل/i.test(t);
+      if (bad) t = aiDeep(q);
+      if (node) {                       /* الرد الأذكى حل مكان الرد السريع */
+        if (t !== local) aiBubbleSet(node, t);
+        if (isAi && ST.aiVoice) aiSpeak(t);
+      } else {
+        aiReply(t);
+      }
     };
+
+    /* 2) الذكاء الاصطناعي الحقيقي — بيحسّن الرد لما يوصل */
+    if (!window.SB || !SB.aiAsk) { finish(local || aiDeep(q), false); return; }
     var tick = function (res) {
+      if (!wait) return;
       var tx = wait.querySelector('.ai-tx');
       if (!tx) return;
-      tx.textContent = (res && res.model) ? ('بفكر… (الموديل: ' + String(res.model).split('/').pop() + ')') : 'بفكر…';
+      tx.textContent = (res && res.model)
+        ? ('بجهّز رد أدق… (' + String(res.model).split('/').pop() + ')')
+        : 'بجهّز رد أدق…';
     };
-    if (!window.SB || !SB.aiAsk) { ST.aiBusy = false; if (wait.parentNode) wait.parentNode.removeChild(wait); aiReply(aiDeep(q)); return; }
-    SB.aiAsk(aiContext() + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 800, tick)
-      .then(function (t) { done(t); })
-      .catch(function (e) { done('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')); });
+    var ctx = '';
+    try { ctx = aiContext(); } catch (e) { ctx = ''; }
+    SB.aiAsk(ctx + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 800, tick)
+      .then(function (t) { finish(t, true); })
+      .catch(function (e) { finish(local || ('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')), false); });
   }
   function renderAiSugg() {
     var box = $('#aiSugg');
