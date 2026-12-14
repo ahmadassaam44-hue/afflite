@@ -1,47 +1,19 @@
 {
- "at": "2026-12-14T13:34:50Z",
+ "at": "2026-12-14T13:36:16Z",
  "rows": [
   {
-   "i": 0,
-   "st": "start",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 1,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 5,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 10,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "note": "true",
-   "txt": ""
-  },
-  {
-   "i": 15,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "note": "true",
-   "txt": ""
-  },
-  {
-   "i": 20,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "note": "true",
-   "txt": ""
+   "chk": {
+    "mi": 2,
+    "job": "5a6038a9-cd96-4729-9c71-152e501c2158",
+    "req2": 224,
+    "req_id": 241,
+    "status": "pending",
+    "hedge_mi": 1,
+    "resp1_code": 200,
+    "resp2_code": 429,
+    "ai_resp1_null": false,
+    "ai_resp2_null": false
+   }
   }
  ]
 }
