@@ -1424,3 +1424,73 @@ footer.site-foot .foot-bottom, .shop-foot .foot-bottom{
   .foot-col h4{font-size:.86rem !important; margin-bottom:.3rem !important}
   .foot-col a{font-size:.82rem !important; padding:.15rem 0 !important}
 }
+
+/* ==========================================================
+   جولة 67: ألوان واضحة + شاشات كبيرة + بانر تفاعلي
+   ========================================================== */
+/* خانات الكتابة: خلفية بيضا وإطار واضح — مختلفة عن الأزرار */
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
+input[type="number"], input[type="search"], input[type="url"], input[type="date"],
+select, textarea{
+  background:#ffffff !important;
+  border:1.5px solid #cfd4e6 !important;
+  color:#12142b !important;
+  border-radius:12px;
+}
+input::placeholder, textarea::placeholder{color:#9aa1b8 !important}
+input:focus, select:focus, textarea:focus{
+  border-color:#5b4bff !important;
+  box-shadow:0 0 0 3px rgba(91,75,255,.15) !important;
+  outline:0;
+}
+/* الأزرار الأساسية: بنفسجي واضح + خط أبيض */
+.btn-brand, .btn-cta, button.btn-brand, a.btn-brand{
+  background:linear-gradient(135deg,#5b4bff,#7c5cff) !important;
+  color:#fff !important; border:0 !important; font-weight:800;
+}
+.btn-soft{background:#f1efff !important; color:#4136c9 !important; border:1.5px solid #dcd6ff !important}
+.btn-ghost2{background:#fff !important; color:#12142b !important; border:1.5px solid #cfd4e6 !important}
+/* الأزرار جوه الكروت على خلفية فاتحة */
+.card .btn, .dash-box .btn{color:#12142b}
+.card .btn-brand, .dash-box .btn-brand{color:#fff !important}
+
+/* شاشات كبيرة: الموقع ياخد عرض الشاشة بشكل مريح */
+@media (min-width:1400px){
+  .wrap, main, .container, header.site .header-in,
+  footer.site-foot .foot-top, .shop-foot .foot-top{max-width:1400px !important}
+  #prodGrid, .grid, .cat-grid, .shop-grid{grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)) !important}
+  .hero{padding:3rem 2.4rem !important}
+  .hero h1{font-size:2.6rem !important}
+}
+@media (min-width:1800px){
+  .wrap, main, .container, header.site .header-in,
+  footer.site-foot .foot-top, .shop-foot .foot-top{max-width:1560px !important}
+}
+
+/* البانر التفاعلي */
+.hero.hero-img{
+  background-size:cover !important; background-position:center !important;
+  min-height:340px; display:flex; align-items:center;
+  border-radius:24px; overflow:hidden;
+}
+.hero.hero-img .hero-in{max-width:640px}
+.hero.hero-img h1, .hero.hero-img p{color:#fff !important; text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero.hero-click{cursor:pointer; transition:transform .18s ease}
+.hero.hero-click:hover{transform:translateY(-2px)}
+.hero-tiles{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:.7rem; margin:1rem 0 .4rem;
+}
+.hero-tile{
+  position:relative; display:block; border-radius:16px; overflow:hidden;
+  border:1px solid var(--ds-line); background:#fff; text-decoration:none;
+  box-shadow:0 4px 14px rgba(18,20,43,.06); transition:transform .16s, box-shadow .16s;
+}
+.hero-tile:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(18,20,43,.12)}
+.hero-tile img{width:100%; height:120px; object-fit:cover; display:block}
+.hero-tile b{display:block; padding:.5rem .6rem; font-size:.82rem; color:#12142b; text-align:center}
+@media (max-width:600px){
+  .hero.hero-img{min-height:240px; border-radius:18px}
+  .hero-tiles{grid-template-columns:repeat(2, 1fr)}
+  .hero-tile img{height:96px}
+}

@@ -1494,8 +1494,11 @@
       ['#stShipN', si.ship_note, 'الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.'],
       ['#stPayN', si.pay_note, 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.'],
       ['#stFootN', si.foot_note, 'شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة'],
-      ['#stFreeMin', si.free_ship_min, '0']
+      ['#stFreeMin', si.free_ship_min, '0'],
+      ['#stHeroImg', si.hero_image, ''],
+      ['#stHeroLink', si.hero_link, '']
     ];
+    if ($('#stHeroItems')) $('#stHeroItems').value = si.hero_items || '';
     txt.forEach(function (t) {
       var el = $(t[0]);
       if (el) el.value = t[1] || el.value || t[2];
@@ -1527,7 +1530,10 @@
       ['ship_note', ($('#stShipN') || {}).value],
       ['pay_note', ($('#stPayN') || {}).value],
       ['foot_note', ($('#stFootN') || {}).value],
-      ['free_ship_min', (($('#stFreeMin') || {}).value || '0').replace(/\D/g, '') || '0']
+      ['free_ship_min', (($('#stFreeMin') || {}).value || '0').replace(/\D/g, '') || '0'],
+      ['hero_image', ($('#stHeroImg') || {}).value],
+      ['hero_link', ($('#stHeroLink') || {}).value],
+      ['hero_items', ($('#stHeroItems') || {}).value]
     ];
     Promise.all(pairs.map(function (p) { return SB.adminSaveSite(p[0], p[1] || ''); }))
       .then(function () {

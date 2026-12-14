@@ -615,6 +615,49 @@
         var hp = document.querySelector('.hero p');
         if (h1 && si.hero_title) h1.textContent = si.hero_title;
         if (hp && si.hero_sub) hp.innerHTML = esc(si.hero_sub) + ' — <b id="heroCount">' + (($('#heroCount') || {}).textContent || '') + '</b> منتج';
+
+        /* زرار «سجّل كمسوق» اتشال من البانر خلاص */
+        var cta = document.querySelector('.hero .hero-cta');
+        if (cta) cta.remove();
+
+        /* البانر: صورة + لينك (بيتحكم فيه الأدمن) */
+        var hero = document.querySelector('.hero');
+        var img = String(si.hero_image || '').trim();
+        var link = String(si.hero_link || '').trim();
+        if (hero && img) {
+          hero.classList.add('hero-img');
+          hero.style.backgroundImage = "linear-gradient(90deg, rgba(12,16,28,.72), rgba(12,16,28,.28)), url('" + img.replace(/'/g, '%27') + "')";
+          hero.style.backgroundSize = 'cover';
+          hero.style.backgroundPosition = 'center';
+        }
+        if (hero && link) {
+          hero.classList.add('hero-click');
+          hero.setAttribute('role', 'link');
+          hero.setAttribute('tabindex', '0');
+          var goHero = function () { location.href = link; };
+          hero.addEventListener('click', function (e) { if (!e.target.closest('a')) goHero(); });
+          hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') goHero(); });
+        }
+
+        /* عناصر تفاعلية تحت البانر: صورة|لينك|عنوان */
+        var raw = String(si.hero_items || '').trim();
+        if (hero && raw) {
+          var items = raw.split(/\n+/).map(function (ln) {
+            var p2 = String(ln).split('|');
+            return { img: (p2[0] || '').trim(), link: (p2[1] || '').trim(), title: (p2[2] || '').trim() };
+          }).filter(function (x) { return x.img; }).slice(0, 8);
+          if (items.length) {
+            var strip = document.createElement('div');
+            strip.className = 'hero-tiles';
+            strip.innerHTML = items.map(function (x) {
+              var href = x.link || '#';
+              return '<a class="hero-tile" href="' + esc(href) + '">' +
+                '<img src="' + esc(x.img) + '" alt="' + esc(x.title || '') + '" loading="lazy" />' +
+                (x.title ? '<b>' + esc(x.title) + '</b>' : '') + '</a>';
+            }).join('');
+            hero.parentNode.insertBefore(strip, hero.nextSibling);
+          }
+        }
       }).catch(function () {});
     }
 

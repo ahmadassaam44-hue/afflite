@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270123c6" />
-<link rel="stylesheet" href="assets/store.css?v=20270123c6" />  <link rel="manifest" href="manifest.css" />
+<link rel="stylesheet" href="assets/style.css?v=20270123c7" />
+<link rel="stylesheet" href="assets/store.css?v=20270123c7" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,9 +19,9 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270123c6" />
-<link rel="stylesheet" href="assets/dash.css?v=20270123c6" />
-<link rel="stylesheet" href="assets/chrome.css?v=20270123c6" />
+<link rel="stylesheet" href="assets/theme.css?v=20270123c7" />
+<link rel="stylesheet" href="assets/dash.css?v=20270123c7" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270123c7" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -393,6 +393,12 @@
           <label>رقم التليفون (اختياري)<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" /></label>
           <label class="full">عنوان الهيرو<input id="stHeroT" type="text" placeholder="منتجات بيتية وإلكترونيات بأسعار واضحة" /></label>
           <label class="full">سطر تحت الهيرو<input id="stHeroS" type="text" placeholder="الدفع عند الاستلام — شحن لكل المحافظات" /></label>
+          <label class="full">صورة البانر الرئيسي (لينك صورة)<input id="stHeroImg" type="url" dir="ltr" placeholder="https://…/banner.jpg" /></label>
+          <label class="full">لينك البانر — بيفتح لما العميل يضغط عليه<input id="stHeroLink" type="text" dir="ltr" placeholder="products.html أو https://…" /></label>
+          <label class="full">عناصر تفاعلية تحت البانر (كل سطر: صورة|لينك|عنوان)
+            <small>مثال: https://x.com/a.jpg|products.html|عروض النهاردة — سيبها فاضية لو مش عايزها.</small>
+            <textarea id="stHeroItems" rows="3" dir="ltr" placeholder="https://x.com/a.jpg|products.html|عروض النهاردة"></textarea>
+          </label>
           <label class="full">نص الشحن<input id="stShipN" type="text" placeholder="الشحن لكل المحافظات من 1 لـ 3 أيام" /></label>
           <label class="full">نص الدفع<input id="stPayN" type="text" placeholder="الدفع عند الاستلام" /></label>
           <label class="full">سطر الفوتر<input id="stFootN" type="text" placeholder="شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة" /></label>
@@ -582,12 +588,12 @@
   </div>
 </div>
 
-<script src="assets/eg-cities.js?v=20270123c6"></script>
-<script src="assets/i18n.js?v=20270123c6"></script>
-<script src="assets/sb.js?v=20270123c6"></script>
-<script src="assets/store.js?v=20270123c6"></script>
-<script src="assets/xlsx.full.min.js?v=20270123c6"></script>
-<script src="assets/admin.js?v=20270123c6"></script>
+<script src="assets/eg-cities.js?v=20270123c7"></script>
+<script src="assets/i18n.js?v=20270123c7"></script>
+<script src="assets/sb.js?v=20270123c7"></script>
+<script src="assets/store.js?v=20270123c7"></script>
+<script src="assets/xlsx.full.min.js?v=20270123c7"></script>
+<script src="assets/admin.js?v=20270123c7"></script>
 <script>
 /* حرس الصفحة البيضا — لو الصفحة مظهرتش بعد 7 ثواني بنعرض كارت واضح بدل شاشة فاضية */
 (function(){
