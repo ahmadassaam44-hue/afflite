@@ -1802,13 +1802,12 @@
 
     /* 2) الذكاء الاصطناعي الحقيقي — بيحسّن الرد لما يوصل */
     if (!window.SB || !SB.aiAsk) { finish(local || aiDeep(q), false); return; }
-    var tick = function (res) {
+    /* جولة 59: مفيش اسم موديل في الشات خالص — رسالة واحدة ثابتة للمستخدم */
+    var tick = function () {
       if (!wait) return;
       var tx = wait.querySelector('.ai-tx');
       if (!tx) return;
-      tx.textContent = (res && res.model)
-        ? ('بجهّز رد أدق… (' + String(res.model).split('/').pop() + ')')
-        : 'بجهّز رد أدق…';
+      tx.textContent = 'بجهّز رد أدق…';
     };
     var ctx = '';
     try { ctx = aiContext(); } catch (e) { ctx = ''; }

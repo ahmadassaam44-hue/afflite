@@ -1240,6 +1240,14 @@
   }
   /* بيرجع نص الرد، أو رسالة بادئة بـ⚠️ لو حصل خطأ.
      مضمون إنه مايقفش: سقف زمني ~24 ثانية، وبعدها محاولة تانية سريعة لو الفشل جه بدرّي. */
+  /* جولة 59: تنضيف أي اسم موديل أو تفاصيل تقنية من رد المساعد */
+  function aiClean(t) {
+    var out = String(t == null ? '' : t);
+    out = out.replace(/\b(gemini|llama|meta-llama|qwen|deepseek|mistral|mixtral|phi|gpt|claude|gemma|openrouter|gemini-flash|flash-latest)[-\w.:/]*/gi, '');
+    out = out.replace(/الموديل/g, 'المساعد').replace(/\bmodel\b/gi, '');
+    out = out.replace(/[ \t]{2,}/g, ' ').replace(/\s+([،.!؟])/g, '$1').replace(/^[\s:،-]+/, '');
+    return out.trim();
+  }
   function aiAsk(prompt, max, onTick) {
     var p = String(prompt == null ? '' : prompt);
     if (!p.trim()) return Promise.resolve('⚠️ السؤال فاضي');
@@ -1269,11 +1277,11 @@
       }).catch(function (e) { return { error: String((e && e.message) || e), quick: true }; });
     }
     return attempt().then(function (r1) {
-      if (r1 && r1.text) return r1.text;
-      if (!r1 || !r1.quick) return '⚠️ ' + ((r1 && r1.error) || 'مفيش رد');
+      if (r1 && r1.text) return aiClean(r1.text);
+      if (!r1 || !r1.quick) return '⚠️ ' + aiClean((r1 && r1.error) || 'مفيش رد');
       return attempt().then(function (r2) {
-        if (r2 && r2.text) return r2.text;
-        return '⚠️ ' + ((r2 && r2.error) || (r1 && r1.error) || 'مفيش رد');
+        if (r2 && r2.text) return aiClean(r2.text);
+        return '⚠️ ' + aiClean((r2 && r2.error) || (r1 && r1.error) || 'مفيش رد');
       });
     });
   }

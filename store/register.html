@@ -66,14 +66,14 @@
         <p class="acct-hint" id="acctHint"></p>
         <form id="regForm" novalidate>
           <label>الاسم بالكامل<input id="regName" type="text" autocomplete="name" placeholder="محمد أحمد علي" required /></label>
-          <label>الإيميل<input id="regMail" type="email" autocomplete="email" placeholder="name@mail.com" dir="ltr" style="text-align:left" required /></label>
+          <label>الإيميل<input id="regMail" name="email" type="email" autocomplete="username" placeholder="name@mail.com" dir="ltr" style="text-align:left" required /></label>
           <label>رقم الموبايل<input id="regPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required / maxlength="11" /></label>
           <label>رقم الواتساب <small style="font-weight:700; color:var(--muted)">(اختياري)</small>
             <input id="regWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx — لو مختلف" / maxlength="11" /></label>
           <label>المحافظة<select id="regGov" required><option value="">اختار المحافظة</option></select></label>
           <label>المدينة / المنطقة<select id="regCity" required><option value="">اختار المحافظة الأول</option></select></label>
-          <label>كلمة السر<input id="regPass" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل" required /></label>
-          <label>تأكيد كلمة السر<input id="regPass2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
+          <label>كلمة السر<input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل" required /></label>
+          <label>تأكيد كلمة السر<input id="regPass2" name="password2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
           <div class="team-box">
             <b class="team-h">🤝 التيم <small>(اختياري)</small></b>
             <label>كود إحالة المسوّق

@@ -1174,3 +1174,24 @@ input::placeholder, textarea::placeholder{color:#9aa4bb !important; font-weight:
 @media (prefers-reduced-motion:reduce){
   *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
 }
+
+/* ============================================================================
+   جولة 59 — رفع أيقونات الدعم والمساعد فوق شوية
+   (كانوا مغطّيين محتوى الرئيسية و«حسابي»، وعلى الموبايل فوق شريط التنقل السفلي)
+   ========================================================================== */
+.wa-fab{ inset-block-end:30px !important; }
+.bot-wrap{ inset-block-end:30px !important; }
+/* سكّر اللزق في الحواف على الموبايل وارفعه فوق الشريط السفلي */
+@media (max-width:820px){
+  .wa-fab{ inset-inline-start:10px !important; inset-block-end:calc(84px + env(safe-area-inset-bottom)) !important; }
+  .bot-wrap{ inset-inline-end:10px !important; inset-block-end:calc(84px + env(safe-area-inset-bottom)) !important; }
+  /* مساحة زيادة تحت الصفحة عشان مفيش حاجة تتغطى */
+  body.has-bottom-nav, body:has(.shop-bottom-nav){ padding-bottom:calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (min-width:821px){
+  /* الأيقونات تفضل بره نطاق قراءة المحتوى على الشاشات الكبيرة */
+  .wa-fab{ inset-inline-start:20px !important; }
+  .bot-wrap{ inset-inline-end:20px !important; }
+}
+/* صفحة الدعم/المساعد: من غير أيقونة عائمة فوق المحتوى */
+body[data-page="support"] .wa-fab{display:none !important}

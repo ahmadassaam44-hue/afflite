@@ -6,6 +6,18 @@
 
 DirectoryIndex index.html index.htm
 
+# ============================================================
+# إجبار HTTPS — بيمنع تحذير «متصفحك مش آمن / غيّر كلمة السر»
+# اللي كروم بيعرضه لما الباسورد يتكتب على http
+# ============================================================
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+
 AddType application/manifest+json .webmanifest
 
 # المانيفست بيتخدم بامتداد .css عشان حماية الاستضافة بتحجب .webmanifest/.json بدون كوكي
