@@ -2341,13 +2341,13 @@
         var ph0 = (($('#regPhone') || {}).value || '').replace(/\D/g, '');
         var bad = window.SB.pwProblem ? window.SB.pwProblem(v, mail, ph0) : '';
         if (bad) return { cls: 'bad', t: bad };
-        if (v.length >= 12 || /[^A-Za-z0-9\u0600-\u06FF]/.test(v)) return { cls: 'good', t: 'كلمة سر قوية ✅ المتصفح مش هيحذّرك' };
-        return { cls: 'good', t: 'تمام ✅ (الأقوى: 12 حرف + رمز)' };
+        if (v.length >= 12 || /[^A-Za-z0-9\u0600-\u06FF]/.test(v)) return { cls: 'good', t: 'قوية ✅' };
+        return { cls: 'good', t: 'تمام ✅' };
       };
       $('#regPass').addEventListener('input', function () {
         var r = pwScore(this.value);
         $('#pwHint').className = 'pw-hint ' + (this.value ? r.cls : '');
-        $('#pwHint').textContent = this.value ? r.t : 'اكتب 10 حروف على الأقل فيها حروف وأرقام — كده المتصفح مش هيحذّرك.';
+        $('#pwHint').textContent = this.value ? r.t : '';
       });
     }
 

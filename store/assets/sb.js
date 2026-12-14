@@ -6,6 +6,22 @@
    لو Supabase مش متاح بترجع لوضع المعاينة (DEMO).
    ========================================================================== */
 
+  /* ---------------- دومين واحد للموقع ----------------
+     أي حد يفتح من الدومين القديم بيتحوّل تلقائي للدومين الجديد. */
+  var CANON = 'https://lang.great-site.net';
+  (function () {
+    try {
+      var h = String(location.hostname || '').toLowerCase();
+      if (!h || h === 'localhost' || h === '127.0.0.1') return;
+      var isNew = /(^|\.)lang\.great-site\.net$/.test(h);
+      var isOld = /(^|\.)egtvpro\.ct\.ws$/.test(h);
+      if (!isNew && isOld) {
+        var path = location.pathname.replace(/^\/store(?=\/)/, '');
+        location.replace(CANON + path + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+
   /* ---------------- حرس الصفحة البيضا ----------------
      لو الصفحة ما اترندرش (خطأ JS أو النت قطع) بنعرض كارت واضح بدل شاشة بيضا. */
   (function () {
@@ -143,7 +159,8 @@
         return ns;
       });
     }).catch(function (e) {
-      clearSession();
+      /* مش بنمسح الجلسة على طول — بنعلّم إنها انتهت ونطلب تسجيل دخول بشكل واضح */
+      state.sessionDead = true;
       throw (e && e.message ? e : new Error('الجلسة انتهت — سجّل دخول تاني'));
     });
     refreshing.then(function () { refreshing = null; }, function () { refreshing = null; });
@@ -1412,7 +1429,10 @@
     var low = m.toLowerCase();
     if (!m) return 'حصل خطأ غير متوقع — جرّب تاني';
     if (/only the main account/.test(low)) return 'الحساب الأساسي بس هو اللي يقدر يعمل ده';
-    if (/not admin/.test(low)) return 'العملية دي للأدمن بس — سجّل دخول بحساب الأدمن';
+    if (/not admin/.test(low)) return state.sessionDead
+      ? 'جلستك انتهت — سجّل دخول تاني واضغط حفظ من جديد'
+      : 'العملية دي للأدمن بس — سجّل دخول بحساب الأدمن';
+    if (/login required|الجلسة انتهت/.test(low)) return 'جلستك انتهت — سجّل دخول تاني';
     if (/login required|jwt expired|invalid claim|session/.test(low)) return 'سجّل دخولك الأول';
     if (/not allowed/.test(low)) return 'مش مسموح لك بالعملية دي';
     if (/column .* does not exist|function .* does not exist|relation .* does not exist|is not unique|schema cache/.test(low)) {

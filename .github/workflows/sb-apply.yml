@@ -64,6 +64,7 @@ on:
       - 'supabase/migrations/20270228_ai_models_health.sql'
       - 'supabase/migrations/20270229_demo_product.sql'
       - 'supabase/migrations/20270301_hide_owner_from_admins.sql'
+      - 'supabase/migrations/20270302_admin_power.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -180,6 +181,7 @@ jobs:
               out['ai_health'] = q(open('supabase/migrations/20270228_ai_models_health.sql', encoding='utf-8').read(), 'ai_health_20270228')
               out['demo_sql'] = q(open('supabase/migrations/20270229_demo_product.sql', encoding='utf-8').read(), 'demo_product_20270229')
               out['hide_owner'] = q(open('supabase/migrations/20270301_hide_owner_from_admins.sql', encoding='utf-8').read(), 'hide_owner_20270301')
+              out['admin_power'] = q(open('supabase/migrations/20270302_admin_power.sql', encoding='utf-8').read(), 'admin_power_20270302')
               out['demo_prod'] = q("select uid, name, price_num, commission_num, is_active from public.products where uid = 'demo-admin-landing';", 'demo_product_check')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               # تركيب مفتاح المساعد فقط لو AI_KEY / GEMINI_KEY متعرّف في GitHub Secrets
