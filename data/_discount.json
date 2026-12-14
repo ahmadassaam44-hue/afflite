@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:15:34Z",
+ "at": "2026-12-14T00:16:58Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -2942,8 +2942,13 @@
  "probe_admin_deny": {
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: not admin\\nCONTEXT:  PL/pgSQL function admin_notify(text,text,text) line 6 at RAISE\\nSQL statement \\\"SELECT public.admin_notify('probe non admin','x',null)\\\"\\nPL/pgSQL function inline_code_block line 1 at PERFORM\\n\"}"
  },
+ "platforms": [
+  {
+   "keys": "shopmart,safqa,vendoor,timehand,m5zoon,ledger,angazny"
+  }
+ ],
  "probe_products": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  23503: insert or update on table \\\"products\\\" violates foreign key constraint \\\"products_platform_fkey\\\"\\nDETAIL:  Key (platform)=(site) is not present in table \\\"platforms\\\".\\nCONTEXT:  SQL statement \\\"insert into public.products (uid,name,price_num,cash"
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: products_delta=2 platform=angazny\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
  "users_now": [
   {
