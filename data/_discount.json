@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T02:09:03Z",
+ "at": "2026-12-14T02:11:27Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -48,10 +48,6 @@
   {
    "proname": "landing_public",
    "args": "p_code text"
-  },
-  {
-   "proname": "my_landing_save",
-   "args": "p_id bigint, p_product_id bigint, p_title text, p_headline text, p_sub text, p_price numeric, p_old_price numeric, p_image_url text, p_bullets jsonb, p_offer_text text, p_discount_pct numeric, p_active boolean"
   },
   {
    "proname": "my_landing_save",
@@ -1039,13 +1035,7 @@
    "c": "orders.visitor_id text"
   }
  ],
- "dupfns": [
-  {
-   "proname": "admin_update_product",
-   "n": 2,
-   "sigs": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric | p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean"
-  }
- ],
+ "dupfns": [],
  "fnschemas": [
   {
    "sch": "public",
@@ -3016,7 +3006,7 @@
    "probe_notifs": 0,
    "probe_orders": 0,
    "probe_payouts": 0,
-   "all_notifs": 7
+   "all_notifs": 10
   }
  ],
  "probe_price_comm": {
@@ -3056,7 +3046,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 31
+   "age_s": 174
   },
   {
    "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
@@ -3064,7 +3054,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 198
+   "age_s": 342
   },
   {
    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
@@ -3072,7 +3062,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 1287
+   "age_s": 1430
   },
   {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
@@ -3080,7 +3070,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 4119
+   "age_s": 4263
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3088,7 +3078,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 8545
+   "age_s": 8689
   }
  ],
  "ai_net": [
@@ -3096,19 +3086,19 @@
    "id": 132,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/H",
-   "age_s": 32
+   "age_s": 176
   },
   {
    "id": 131,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcj",
-   "age_s": 199
+   "age_s": 343
   },
   {
    "id": 130,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qP",
-   "age_s": 1288
+   "age_s": 1431
   }
  ],
  "ai_counts": [
@@ -3192,7 +3182,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 38
+   "age_s": 181
   },
   {
    "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
@@ -3202,7 +3192,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 205
+   "age_s": 349
   },
   {
    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
@@ -3212,7 +3202,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 1294
+   "age_s": 1437
   },
   {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
@@ -3222,7 +3212,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 4126
+   "age_s": 4270
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3232,7 +3222,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 8552
+   "age_s": 8696
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3242,7 +3232,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 17230
+   "age_s": 17374
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3252,7 +3242,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "Request contains an invalid argument.",
-   "age_s": 38495
+   "age_s": 38638
   },
   {
    "id": "2a87094e-b018-408e-aad5-638c052868f0",
@@ -3262,7 +3252,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 41365
+   "age_s": 41508
   }
  ],
  "rev_cols2": [
@@ -4372,7 +4362,7 @@
  "ai_cache_stats": [
   {
    "s": {
-    "hits": 0,
+    "hits": 1,
     "rows": 1,
     "last_at": "2026-12-14T02:09:50.855315+00:00"
    }
@@ -4398,36 +4388,38 @@
  "ai_probe_start": [
   {
    "r": {
-    "text": "تمام",
+    "id": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
+    "req": 133,
     "model": "gemini-3.5-flash",
-    "cached": true
+    "provider": "google"
    }
   }
  ],
  "ai_probe": {
-  "ms": 1153,
-  "job": null,
-  "status": "cached",
-  "model": null,
-  "text": "تمام",
+  "ms": 2880,
+  "job": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
+  "status": "done",
+  "model": "gemini-3.5-flash",
+  "text": "تمام 14386",
   "start": {
-   "text": "تمام",
+   "id": "91e125c8-02aa-40aa-a634-51c6092fd4f9",
+   "req": 133,
    "model": "gemini-3.5-flash",
-   "cached": true
+   "provider": "google"
   }
+ },
+ "google_authorize": {
+  "status": 302,
+  "location": "https://accounts.google.com/o/oauth2/v2/auth?client_id=898922356529-633i53uiqn9h2v8og1lrq9ukdg3u8k2c.apps.googleusercontent.com&redirect_to=https%3A%2F%2Fegytvp"
  },
  "google_auth": {
   "enabled": true,
   "has_client_id": true,
   "site_url": "https://wafirinhalk.ct.ws",
-  "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php",
+  "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php,https://egytvpro.ct.ws/**,https://egytvpro.ct.ws/login.html,https://egytvpro.ct.ws/register.html",
   "mailer_autoconfirm": true
  },
- "google_allowlist_patched": [
-  "https://egytvpro.ct.ws/**",
-  "https://egytvpro.ct.ws/login.html",
-  "https://egytvpro.ct.ws/register.html"
- ],
+ "google_allowlist_patched": [],
  "google_auth_after": {
   "enabled": true,
   "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php,https://egytvpro.ct.ws/**,https://egytvpro.ct.ws/login.html,https://egytvpro.ct.ws/register.html"
