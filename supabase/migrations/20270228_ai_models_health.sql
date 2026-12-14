@@ -21,7 +21,7 @@ returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   b text; k text; m text; mm text; mm2 text; req bigint; jid uuid; n int; goog boolean;
   custom text; models jsonb := '[]'::jsonb; ph text; cached text; cached_model text;
-  arr_google text[] := array['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash',
+  arr_google text[] := array['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.8-flash',
                              'gemini-3.5-flash-lite', 'gemini-2.0-flash'];
   good jsonb := '[]'::jsonb;
   arr_open text[] := array['meta-llama/llama-3.3-70b-instruct:free',
@@ -114,7 +114,8 @@ begin
     return jsonb_build_object('status', 'done', 'text', coalesce(j.answer, ''), 'model', j.models ->> j.mi);
   end if;
   if j.status = 'error' then
-    return jsonb_build_object('status', 'error', 'text', coalesce(j.error, 'خطأ غير معروف'));
+    /* جولة 59: رسالة واحدة لطيفة للمستخدم — من غير أي تفاصيل تقنية */
+    return jsonb_build_object('status', 'error', 'text', 'المساعد مش قادر يرد دلوقتي — جرّب تاني بعد شوية');
   end if;
 
   models  := j.models;
@@ -141,7 +142,7 @@ begin
     if j.req2 is null
        and coalesce(j.hedge_mi, 0) = 0
        and (j.mi + 1) < jsonb_array_length(models)
-       and now() - j.created_at > interval '3.5 seconds' then
+       and now() - j.created_at > interval '1.5 seconds' then
       next_mi := j.mi + 1;
       mm  := models ->> next_mi;
       req := public._ai_fire_plain(j.prompt, mm, j.max_tokens);
@@ -151,7 +152,7 @@ begin
     end if;
 
     /* 4) عدّى 12 ثانية من غير رد → ننقل للي بعده */
-    if now() - j.created_at > interval '12 seconds' then
+    if now() - j.created_at > interval '8 seconds' then
       if j.req2 is not null then
         next_mi := coalesce(j.hedge_mi, j.mi + 1) + 1;
       else
@@ -165,7 +166,7 @@ begin
         update public.ai_jobs
            set mi = next_mi, req_id = req, req2 = null, hedge_mi = null,
                status = 'pending', tries = 0, created_at = now(),
-               error = 'الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده'
+               error = 'الموديل ماردّش في الوقت — جرّبنا اللي بعده'
          where id = p_id;
         return jsonb_build_object('status', 'pending', 'model', mm, 'timeout_prev', true);
       end if;
