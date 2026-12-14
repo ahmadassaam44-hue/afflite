@@ -1,9 +1,4 @@
 {
- "at": "2026-12-14T21:10:59Z",
- "rows": [
-  {
-   "k": "final",
-   "v": "0 orders / 2 marketers / 2 users / 159 products / 2 admins / my_notifs=yes"
-  }
- ]
+ "at": "2026-12-14T23:22:15Z",
+ "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function string_agg(integer, unknown) does not exist\\nLINE 7: select 'settings_keys', coalesce((select string_agg(distinct k, ', ') from public.app_settings s, lateral (select 1) x(k)),'-');\\n                                                 ^\\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\\n\"}"
 }
