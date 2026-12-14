@@ -83,7 +83,7 @@ jobs:
         env:
           SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
-          AI_KEY: ${{ secrets.AI_KEY || secrets.GEMINI_KEY || secrets.GEMINI_API_KEY || secrets.GOOGLE_AI_KEY }}
+          AI_KEY: ${{ secrets.AI_KEY || secrets.AI_KEY_1 || secrets.AIKEY || secrets.AI_API_KEY || secrets.ASSISTANT_KEY || secrets.GEMINI_KEY || secrets.GEMINI_KEY_1 || secrets.GEMINI_API_KEY || secrets.GOOGLE_AI_KEY || secrets.GOOGLE_KEY || secrets.OPENROUTER_KEY || secrets.OPENROUTER_API_KEY || secrets.OR_KEY }}
           AI_BASE: ${{ secrets.AI_BASE }}
         run: |
           python3 - <<'PY'
@@ -187,17 +187,32 @@ jobs:
               _ai_base = (os.environ.get('AI_BASE') or '').strip()
               if _ai_key:
                   _esc = _ai_key.replace("'", "''")
+                  # نوع المزّود بيتحدد من شكل المفتاح
+                  if not _ai_base:
+                      _ai_base = ('https://openrouter.ai/api/v1'
+                                  if _ai_key.startswith('sk-or-')
+                                  else 'https://generativelanguage.googleapis.com')
                   out['ai_key_set'] = q(
                       "insert into public.app_settings(key, value) values ('ai_key', '%s') "
                       "on conflict (key) do update set value = excluded.value;" % _esc,
                       'ai_key_update')
-                  if _ai_base:
-                      out['ai_base_set'] = q(
-                          "insert into public.app_settings(key, value) values ('ai_base', '%s') "
-                          "on conflict (key) do update set value = excluded.value;" % _ai_base.replace("'", "''"),
-                          'ai_base_update')
+                  out['ai_base_set'] = q(
+                      "insert into public.app_settings(key, value) values ('ai_base', '%s') "
+                      "on conflict (key) do update set value = excluded.value;" % _ai_base.replace("'", "''"),
+                      'ai_base_update')
+                  if _ai_key.startswith('sk-or-'):
+                      _models = ('["google/gemini-2.0-flash-exp:free","meta-llama/llama-3.3-70b-instruct:free",'
+                                 '"qwen/qwen-2.5-72b-instruct:free","deepseek/deepseek-chat-v3-0324:free",'
+                                 '"microsoft/phi-4-reasoning:free"]')
+                      out['ai_models_set'] = q(
+                          "insert into public.app_settings(key, value) values ('ai_models', '%s') "
+                          "on conflict (key) do update set value = excluded.value;" % _models,
+                          'ai_models_update')
                   # نظّف بلوكات الموديلات عشان السلسلة تبدأ نضيفة بالمفتاح الجديد
                   q("delete from public.ai_model_health;", 'ai_health_reset')
+                  out['ai_provider'] = 'openrouter' if _ai_key.startswith('sk-or-') else 'google'
+              else:
+                  out['ai_key_set'] = None
               # تحديث باسورد الأدمن فقط لو ADMIN_PASS متعرف في GitHub Secrets (بدون كلمات سر مكتوبة في الكود)
               _admin_pw = (os.environ.get('ADMIN_PASS') or '').strip()
               if _admin_pw:
