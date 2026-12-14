@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T12:03:26Z",
+ "at": "2026-12-14T12:19:05Z",
  "uploaded": 106,
  "failed": [],
  "removed_stale": [],
@@ -10,11 +10,11 @@
   },
   "products.html": {
    "local": 5671,
-   "remote": 5671
+   "remote": 0
   },
   "product.html": {
    "local": 6453,
-   "remote": 6453
+   "remote": 0
   },
   "order.html": {
    "local": 5963,
@@ -26,7 +26,7 @@
   },
   "register.html": {
    "local": 9501,
-   "remote": 0
+   "remote": 9501
   },
   "forgot.html": {
    "local": 4192,
@@ -41,8 +41,8 @@
    "remote": 53411
   },
   ".htaccess": {
-   "local": 2580,
-   "remote": 2580
+   "local": 2686,
+   "remote": 2686
   },
   "cash.html": {
    "local": 11616,
@@ -90,7 +90,7 @@
   },
   "manifest.webmanifest": {
    "local": 1346,
-   "remote": 0
+   "remote": 1346
   },
   "sw.js": {
    "local": 1840,
