@@ -1,16 +1,11 @@
 {
- "at": "2026-12-14T12:40:54Z",
+ "at": "2026-12-14T12:45:38Z",
  "rows": [
   {
-   "uid": "demo-admin-landing",
-   "platform": "shopmart",
-   "name": "منتج تجربة — أدمن لاند (Test)",
-   "price_num": "199",
-   "commission_num": "40",
-   "stock_num": "999",
-   "is_active": true,
-   "short_code": "ADMDEMO",
-   "rank_num": 1
+   "p3": {
+    "model": "gemini-3.5-flash",
+    "status": "pending"
+   }
   }
  ]
 }
