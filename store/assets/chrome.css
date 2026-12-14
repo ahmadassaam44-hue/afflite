@@ -1494,3 +1494,7 @@ input:focus, select:focus, textarea:focus{
   .hero-tiles{grid-template-columns:repeat(2, 1fr)}
   .hero-tile img{height:96px}
 }
+
+/* شريط المنتجات الأفقي: اتجاه ثابت من الشمال لليمين والكروت نفسها RTL */
+.hs-track{direction:ltr}
+.hs-track > .card, .hs-track > *{direction:rtl}

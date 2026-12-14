@@ -2144,3 +2144,19 @@
   });
   window.__ownerAdminLoad = load;
 })();
+
+/* ===== المساعد الذكي يظهر للحساب الأساسي بس ===== */
+(function () {
+  'use strict';
+  function gate() {
+    if (!window.SB || !window.SB.isOwner) return;
+    window.SB.isOwner().then(function (yes) {
+      if (yes) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.adm-tab[data-t="ai"]'), function (el) { el.style.display = 'none'; });
+      var pane = document.getElementById('ap-ai');
+      if (pane) pane.hidden = true;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-t="ai"]'), function (el) { el.style.display = 'none'; });
+    }).catch(function () {});
+  }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(gate, 900); });
+})();

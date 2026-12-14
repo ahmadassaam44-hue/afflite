@@ -383,6 +383,17 @@
     paintShopBadges();
     marqueeTopbar();
     markNavMarketer();
+    /* الإشعارات للمسوّق المسجّل بس — العميل العادي والزائر مبيشوفهاش */
+    var nw = document.querySelector('.notif-wrap');
+    if (nw) {
+      nw.style.display = 'none';
+      var uu = window.SB.user ? window.SB.user() : null;
+      if (uu && window.SB.confirmMarketer) {
+        window.SB.confirmMarketer().then(function (yes) {
+          nw.style.display = yes ? '' : 'none';
+        }).catch(function () {});
+      }
+    }
   }
 
   /* حفظ كود الإحالة اللي جاي في اللينك — شغال دايم (مش 30 يوم) */
@@ -737,6 +748,8 @@
       var track = hs.querySelector('.hs-track');
       var prev = hs.querySelector('.hs-prev'), next = hs.querySelector('.hs-next');
       if (!track) return;
+      /* الاتجاه معكوس: الشريط بيمشي من الشمال لليمين (‹ يرجّع، › يقدّم) */
+      track.setAttribute('dir', 'ltr');
       function step(dir) {
         var card = track.querySelector('.card');
         var w = card ? card.getBoundingClientRect().width + 14 : 240;
@@ -744,12 +757,13 @@
         if (typeof track.scrollBy === 'function') track.scrollBy({ left: by, behavior: 'smooth' });
         else track.scrollLeft = (track.scrollLeft || 0) + by;
       }
-      prev && prev.addEventListener('click', function () { step(1); });
-      next && next.addEventListener('click', function () { step(-1); });
+      prev && prev.addEventListener('click', function () { step(-1); });
+      next && next.addEventListener('click', function () { step(1); });
       function upd() {
-        var max = track.scrollWidth - track.clientWidth - 4;
-        if (prev) prev.classList.toggle('off', track.scrollLeft >= max);
-        if (next) next.classList.toggle('off', track.scrollLeft <= 4);
+        var sl = Math.max(0, track.scrollLeft);
+        var max = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+        if (prev) prev.classList.toggle('off', sl <= 4);
+        if (next) next.classList.toggle('off', sl >= max);
       }
       track.addEventListener('scroll', upd);
       setTimeout(upd, 300);

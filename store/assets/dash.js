@@ -1874,6 +1874,23 @@
       (faq.length ? 'أسئلة وأجوبة رسمية من الإدارة:\n' + faq.join('\n') + '\n' : '') +
       'لو السؤال عن حاجة مش موجودة، قول إنك مش متأكد وسيبه للدعم.';
   }
+  /* إجابة من أسئلة وأجوبة الإدارة بس — من غير أي ردود محفوظة */
+  function aiFaqOnly(q) {
+    var faq = [];
+    try { faq = (ST.faq || []).filter(function (f) { return f && f.q && (f.a || f.answer); }); } catch (e) { faq = []; }
+    if (!faq.length) return '';
+    var t = String(q || '').toLowerCase();
+    var best = null, bestScore = 0;
+    faq.forEach(function (f) {
+      var s2 = String(f.q).toLowerCase();
+      var score = 0;
+      s2.split(/\s+/).forEach(function (w) { if (w.length > 2 && t.indexOf(w) >= 0) score++; });
+      if (score > bestScore) { bestScore = score; best = f; }
+    });
+    if (!best || bestScore < 2) return '';
+    return String(best.a || best.answer || '').trim();
+  }
+
   function aiAsk(text) {
     var q = String(text || '').trim();
     if (!q || ST.aiBusy) return;
@@ -1881,9 +1898,9 @@
     if ($('#aiInput')) $('#aiInput').value = '';
     ST.aiBusy = true;
 
-    /* 1) رد محلي جاهز بيظهر على طول (مفيش انتظار) */
+    /* مفيش ردود جاهزة — بس الأجوبة الرسمية اللي الأدمن كتبها، أو رد المساعد بعد ما يفكر */
     var local = '';
-    try { local = aiLocal(q) || ''; } catch (e) { local = ''; }
+    try { local = aiFaqOnly(q) || ''; } catch (e) { local = ''; }
     var node = null;
     if (local) node = aiBubble('bot', local);
     var wait = null;
@@ -1907,7 +1924,11 @@
       wait = null;
       var t = String(txt || '').trim().replace(/^⚠️\s*/, '');
       var bad = !t || /not admin|مفيش مفتاح|مفتاح الذكاء|error|خطأ غير معروف|مقدرناش|فشل/i.test(t);
-      if (bad) t = aiDeep(q);
+      if (bad) {
+        var faqAns = '';
+        try { faqAns = aiFaqOnly(q) || ''; } catch (e2) { faqAns = ''; }
+        t = faqAns || 'مش عندي إجابة للموضوع ده في بيانات المتجر. اسأل بطريقة تانية أو كلّم الدعم من تبويب «الدعم».';
+      }
       if (node) {                       /* الرد الأذكى حل مكان الرد السريع */
         if (t !== local) aiBubbleSet(node, t);
         if (isAi && ST.aiVoice) aiSpeak(t);

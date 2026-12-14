@@ -74,3 +74,18 @@ AddType application/javascript .js
 </IfModule>
 
 # جولة 58: كاش طويل للـstatic + ضغط (deflate/brotli) — تم التحقق بالنشر
+
+# ── منع الشاشات القديمة: HTML والملفات الأساسية ممنوع تتكاش ──────────────
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+  <FilesMatch "^(sw\.js|assets/(store|sb|dash|admin|shop|storemode|i18n)\.js)$">
+    Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+  <FilesMatch "\.(css|png|jpg|jpeg|webp|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
