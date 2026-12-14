@@ -1,9 +1,13 @@
 {
- "at": "2026-12-14T11:32:13Z",
- "uploaded": 105,
+ "at": "2026-12-14T11:41:28Z",
+ "uploaded": 104,
  "failed": [
   [
    "/egytvpro.ct.ws/htdocs/store/assets/icons/favicon-32.png",
+   "553 Can't open that file: Permission denied"
+  ],
+  [
+   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
    "553 Can't open that file: Permission denied"
   ]
  ],
@@ -35,7 +39,7 @@
   },
   "forgot.html": {
    "local": 4195,
-   "remote": 4195
+   "remote": 0
   },
   "reset.html": {
    "local": 4679,
@@ -51,7 +55,7 @@
   },
   "cash.html": {
    "local": 11631,
-   "remote": 11631
+   "remote": 0
   },
   "admin.html": {
    "local": 43589,
