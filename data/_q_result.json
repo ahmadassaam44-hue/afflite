@@ -1,82 +1,54 @@
 {
- "at": "2026-12-14T12:54:18Z",
+ "at": "2026-12-14T13:00:19Z",
  "rows": [
   {
    "i": 0,
    "st": "start",
-   "mdl": "gemini-3.5-flash",
+   "mdl": "gemini-flash-latest",
    "note": "",
    "txt": ""
   },
   {
    "i": 1,
    "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
+   "mdl": "gemini-flash-latest",
+   "note": "true",
    "txt": ""
   },
   {
    "i": 2,
    "st": "pending",
-   "mdl": "gemini-3.5-flash",
+   "mdl": "gemini-flash-latest",
    "note": "",
    "txt": ""
   },
   {
    "i": 3,
    "st": "pending",
-   "mdl": "gemini-3.5-flash",
+   "mdl": "gemini-flash-latest",
    "note": "",
    "txt": ""
   },
   {
    "i": 4,
    "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
    "txt": ""
   },
   {
    "i": 5,
    "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
    "txt": ""
   },
   {
    "i": 6,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
+   "st": "error",
+   "mdl": null,
    "note": "",
-   "txt": ""
-  },
-  {
-   "i": 7,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 8,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 9,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
-  },
-  {
-   "i": 10,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "note": "",
-   "txt": ""
+   "txt": "الموديل ماردّش — جرّب تاني بعد شوية"
   }
  ]
 }
