@@ -1,39 +1,23 @@
 {
- "at": "2026-12-14T14:57:41Z",
+ "at": "2026-12-14T18:40:45Z",
  "rows": [
   {
-   "r": [
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem",
-     "id": 272,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem",
-     "id": 271,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem",
-     "id": 270,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"أهلاً بك! اختيار جملة إعلانية يعت",
-     "id": 269,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"عشان أكتب لك أحسن جملة إعلانية، د",
-     "id": 268,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"بما إن الجمل الإعلانية بتختلف باخ",
-     "id": 267,
-     "status_code": 200
-    }
-   ]
+   "r": {
+    "admins": [
+     {
+      "len": 19,
+      "email": "wafferlyx@gmail.com",
+      "is_owner": false
+     },
+     {
+      "len": 14,
+      "email": "admin@lang.com",
+      "is_owner": true
+     }
+    ],
+    "fn_ship_src": true,
+    "has_is_admin": 0
+   }
   }
  ]
 }
