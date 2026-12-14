@@ -831,3 +831,16 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
     padding:.16rem .62rem; font-size:.7rem; font-weight:900; white-space:nowrap;
   }
 }
+
+/* جولة 59: ملخص الفلوس الأوتوماتيكي */
+#moneyBox .money-foot{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:.7rem}
+#moneyBox .money-foot>div{background:#f8faff; border:1px solid #e9edf9; border-radius:12px; padding:.55rem .65rem}
+#moneyBox .money-foot small{display:block; color:#8b92ab; font-size:.7rem; font-weight:800; margin-bottom:.2rem}
+#moneyBox .money-foot b{font-size:.98rem; font-weight:900; color:#101a33}
+#moneyBox td:last-child b{color:#0f7a4a}
+#moneyBox tr.today td{background:#f4fffb}
+#moneyBox tr.today td:first-child b{color:#0f766e}
+@media (max-width:700px){
+  #moneyBox .money-foot{grid-template-columns:1fr}
+  #moneyTable{font-size:.78rem}
+}

@@ -7,9 +7,9 @@
 <meta name="description" content="حساب العميل في لانج-lang — تابع رصيد الكاش باك، استخدمه كخصم على أوردراتك، اطلب سحب، واطلب أي منتج." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270123ad" />
-<link rel="stylesheet" href="assets/store.css?v=20270123ad" />
-<link rel="stylesheet" href="assets/theme.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/style.css?v=20270123ae" />
+<link rel="stylesheet" href="assets/store.css?v=20270123ae" />
+<link rel="stylesheet" href="assets/theme.css?v=20270123ae" />
 <style>
   .acc-wrap{max-width:900px; margin:1rem auto 2.5rem; padding:0 1rem}
   .acc-card{background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1.1rem 1.2rem; box-shadow:0 14px 34px rgba(15,20,45,.07); margin-bottom:1rem}
@@ -62,6 +62,12 @@
   .acc-g{display:flex; align-items:center; justify-content:center; gap:.45rem; margin-top:0; padding:.6rem .8rem; font-size:.88rem}
   .acc-g .g-ic{width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:#fff;
     border:1px solid #e2e6f3; font-weight:900; color:#ea4335; font-size:.8rem}
+  .acc-money{display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:0 0 .9rem}
+  .am-row{background:#f6fffd; border:1px solid #d8f5ee; border-radius:12px; padding:.5rem .6rem}
+  .am-row span{display:block; color:#6b7f8a; font-size:.7rem; font-weight:800; margin-bottom:.15rem}
+  .am-row b{font-size:.98rem; font-weight:900; color:#0f766e}
+  .am-note{grid-column:1/-1; color:#8b92ab; font-size:.7rem; font-weight:800}
+  @media (max-width:700px){ .acc-money{grid-template-columns:1fr 1fr} }
   .acc-role{display:inline-block; vertical-align:middle; background:#e6fffb; color:#0f766e; border:1px solid #b7f0e6;
     border-radius:999px; padding:.1rem .6rem; font-size:.7rem; font-weight:900; margin-inline-start:.3rem}
   .acc-linkbar{display:flex; gap:.4rem; flex-wrap:wrap; margin:.1rem 0 .9rem}
@@ -77,7 +83,7 @@
     .acc-form{grid-template-columns:1fr}
   }
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270123ae" />
 </head>
 <body data-page="account">
 
@@ -159,6 +165,14 @@
         <div class="acc-stat"><small>محجوز للسحب</small><b id="stHeld">٠ ج</b></div>
         <div class="acc-stat"><small>إجمالي كاش باك</small><b id="stTotal">٠ ج</b></div>
       </div>
+      <div class="acc-money" id="accMoney">
+        <div class="am-row"><span>كاش باك النهاردة</span><b id="amToday">٠ ج</b></div>
+        <div class="am-row"><span>كاش باك الشهر ده</span><b id="amMonth">٠ ج</b></div>
+        <div class="am-row"><span>كاش باك السنة دي</span><b id="amYear">٠ ج</b></div>
+        <div class="am-row"><span>إجمالي طلباتك</span><b id="amOrders">٠</b></div>
+        <small class="am-note" id="amNote">بيتحسب أوتوماتيك من أوردراتك</small>
+      </div>
+
       <div class="acc-tabs" id="accTabs">
         <button type="button" class="on" data-panel="pOrders">طلباتي</button>
         <button type="button" data-panel="pWithdraw">اسحب رصيدي</button>
@@ -220,8 +234,8 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/i18n.js?v=20270123ad"></script>
-<script src="assets/sb.js?v=20270123ad"></script>
+<script src="assets/i18n.js?v=20270123ae"></script>
+<script src="assets/sb.js?v=20270123ae"></script>
 <script>
 (function () {
   'use strict';
@@ -284,6 +298,18 @@
     $('#stPend').textContent = money(w.pending);
     $('#stHeld').textContent = money(w.held);
     $('#stTotal').textContent = money(w.total);
+
+    /* ملخص الفلوس الأوتوماتيكي (النهاردة / الشهر / السنة) */
+    if (SB.custMoneySummary) {
+      SB.custMoneySummary().then(function (ms) {
+        if (!ms || !ms.ok) return;
+        if ($('#amToday')) $('#amToday').textContent = money((ms.today || {}).cashback);
+        if ($('#amMonth')) $('#amMonth').textContent = money((ms.month || {}).cashback);
+        if ($('#amYear')) $('#amYear').textContent = money((ms.year || {}).cashback);
+        if ($('#amOrders')) $('#amOrders').textContent = Number(ms.orders_all || 0).toLocaleString('ar-EG');
+        if ($('#amNote')) $('#amNote').textContent = 'بيتحسب أوتوماتيك — الكاش باك بيتاح بعد ' + (ms.hold_days || 14) + ' يوم من التسليم';
+      }).catch(function () {});
+    }
 
     var os = d.orders || [];
     $('#accOrders').innerHTML = os.length ? os.map(function (o) {

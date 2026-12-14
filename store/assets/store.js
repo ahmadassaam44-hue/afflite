@@ -288,6 +288,11 @@
     } catch (e) {}
   })();
 
+  /* علامة body.with-fabs: بندّي مساحة تحت المحتوى عشان الأزرار العائمة */
+  function markFabs() {
+    try { document.body.classList.add('with-fabs'); } catch (e) {}
+  }
+
   /* شريط تنقل سفلي للموبايل (زي المتاجر الكبيرة) */
   function renderBottomNav() {
     if (document.querySelector('.shop-bottom-nav')) return;
@@ -304,6 +309,8 @@
       '<a href="cart.html" class="bn-cart"><span>🛒</span>السلة<i class="bn-badge" id="bnCartN">0</i></a>' +
       '<a href="wishlist.html"><span>❤️</span>المفضلة</a>' +
       '<a href="' + (u ? hubUrl() : 'login.html') + '"><span>👤</span>حسابي</a>';
+    document.body.classList.add('has-bottom-nav');
+    markFabs();
     document.body.appendChild(nav);
     paintBottomBadges();
   }
@@ -319,6 +326,7 @@
     if (chromeDone) { paintActions(); return; }
     chromeDone = true;
     renderBottomNav();
+    markFabs();
 
     var here = (location.pathname.split('/').pop() || 'index.html');
     var nav = $('#mainNav');
@@ -2147,7 +2155,8 @@
       var code = ($('#rsCode').value || '').replace(/\D/g, '');
       var p1 = $('#rsPass').value, p2 = $('#rsPass2').value;
       if (code.length !== 6) return (err.textContent = 'اكتب الكود المكوّن من 6 أرقام');
-      if (p1.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
+      if (p1.length < 8) return (err.textContent = 'كلمة السر لازم 8 حروف على الأقل (حروف وأرقام)');
+      if (!/[A-Za-z\u0600-\u06FF]/.test(p1) || !/[0-9]/.test(p1)) return (err.textContent = 'خلي كلمة السر فيها حروف وأرقام مع بعض');
       if (p1 !== p2) return (err.textContent = 'الكلمتين مش متطابقتين');
       var btn = $('#rsBtn'); btn.disabled = true; btn.textContent = 'بنحفظ…';
       window.SB.verifyRecovery(mail, code)
@@ -2280,6 +2289,22 @@
     };
     paintAcct();
 
+    /* مؤشر قوة كلمة السر — بيقلل تحذير المتصفح ويوضّح المطلوب */
+    if ($('#regPass') && $('#pwHint')) {
+      var pwScore = function (v) {
+        v = String(v || '');
+        if (v.length < 8) return { cls: 'bad', t: 'أقل من 8 حروف — كده ضعيفة والمتصفح بيحذّر منها.' };
+        if (!/[A-Za-z\u0600-\u06FF]/.test(v) || !/[0-9]/.test(v)) return { cls: 'bad', t: 'ضيف أرقام أو حروف مع بعض — كده أقوى.' };
+        if (v.length >= 12 || /[^A-Za-z0-9\u0600-\u06FF]/.test(v)) return { cls: 'good', t: 'كلمة سر قوية ✅' };
+        return { cls: 'good', t: 'تمام ✅ (الأقوى: 12 حرف + رمز)' };
+      };
+      $('#regPass').addEventListener('input', function () {
+        var r = pwScore(this.value);
+        $('#pwHint').className = 'pw-hint ' + (this.value ? r.cls : '');
+        $('#pwHint').textContent = this.value ? r.t : 'اكتب 8 حروف على الأقل فيها حروف وأرقام — كده المتصفح مش هيحذّرك.';
+      });
+    }
+
     /* كود الإحالة: بيتعبى تلقائي من لينك المسوّق لو مفيش */
     if ($('#regRef') && !$('#regRef').value && refCode()) $('#regRef').value = refCode();
     /* رسالة رجوع من جوجل */
@@ -2333,7 +2358,8 @@
       if (wa && !/^01[0-9]{9}$/.test(wa)) return (err.textContent = 'رقم الواتساب لازم 11 رقم ويبدأ بـ 01 (أو سيبه فاضي)');
       if (!gov) return (err.textContent = 'اختار المحافظة');
       if (!city) return (err.textContent = 'اختار المدينة / المنطقة');
-      if (pw.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
+      if (pw.length < 8) return (err.textContent = 'كلمة السر لازم 8 حروف على الأقل (حروف وأرقام) — كلمات السر القصيرة هي اللي بتخلي المتصفح يحذّرك');
+      if (!/[A-Za-z\u0600-\u06FF]/.test(pw) || !/[0-9]/.test(pw)) return (err.textContent = 'خلي كلمة السر فيها حروف وأرقام مع بعض — أقوى وبيوقف تحذير المتصفح');
       if (pw !== pw2) return (err.textContent = 'كلمة السر وتأكيدها مش زي بعض');
       var btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
       window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: teamRef,

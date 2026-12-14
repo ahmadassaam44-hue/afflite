@@ -1170,6 +1170,9 @@
   function landingPublic(code) { return rpc('landing_public', { p_code: String(code || '') }); }
 
   function myWallet() { return rpc('my_wallet', {}).catch(function () { return null; }); }
+  /* جولة 59: ملخص الفلوس الأوتوماتيكي (يومي/شهري/سنوي + كاش باك) */
+  function myMoneySummary() { return rpc('my_money_summary', {}).catch(function () { return null; }); }
+  function custMoneySummary() { return rpc('cust_money_summary', {}).catch(function () { return null; }); }
   function myBonus() { return rpc('my_bonus', {}).catch(function () { return null; }); }
   function bonusTiers() { return rpc('bonus_tiers_list', {}).catch(function () { return []; }); }
   function requestPayout(amount, method, account, accountName) {
@@ -1568,6 +1571,8 @@
     teamMembers: teamMembers,
     teamStats: teamStats,
     myWallet: myWallet,
+    myMoneySummary: myMoneySummary,
+    custMoneySummary: custMoneySummary,
     myCustomers: myCustomers, customerSave: customerSave,
     orderDetail: orderDetail, orderMsgSend: orderMsgSend, adminUnreadMsgs: adminUnreadMsgs,
     adminCustomerCashback: adminCustomerCashback,

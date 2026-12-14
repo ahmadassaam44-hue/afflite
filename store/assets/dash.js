@@ -1414,6 +1414,7 @@
     }).catch(function () {});
     paintPayouts();
     paintBonus();
+    paintMoneySummary();
   }
   /* خصومات الشحن على المسوّق (أوردرات أكّدها بنفسه ومرجعتش) */
   function paintShipCharges() {
@@ -1459,6 +1460,38 @@
         }).join('');
       }).catch(function () {});
     }
+  }
+
+  /* جولة 59: ملخص الفلوس — بيتحسب أوتوماتيك من السيرفر (يومي/شهري/سنوي) */
+  function moneyRow(label, o, cls) {
+    o = o || {};
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td><b>' + label + '</b></td>' +
+      '<td>' + Number(o.orders || 0).toLocaleString('ar-EG') + '</td>' +
+      '<td>' + money(o.commission || 0) + '</td>' +
+      '<td>' + money(o.bonus || 0) + '</td>' +
+      '<td>' + money(o.cashback || 0) + '</td>' +
+      '<td><b>' + money(o.total || 0) + '</b></td></tr>';
+  }
+  function paintMoneySummary() {
+    if (!window.SB || !SB.myMoneySummary) return;
+    SB.myMoneySummary().then(function (d) {
+      if (!d || !d.ok) return;
+      var tb = $('#moneyRows');
+      if (tb) {
+        tb.innerHTML = moneyRow('النهاردة', d.today, 'today') +
+                       moneyRow('الشهر ده', d.month) +
+                       moneyRow('السنة دي', d.year);
+      }
+      var w = d.wallet || {};
+      if ($('#mAvail')) $('#mAvail').textContent = money(w.available || 0);
+      if ($('#mPend')) $('#mPend').textContent = money(w.pending || 0);
+      var cb = d.cashback || {};
+      if ($('#mCash')) $('#mCash').textContent = money(cb.available || 0);
+      if ($('#moneyAt')) {
+        var t = new Date();
+        $('#moneyAt').textContent = 'آخر تحديث ' + t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      }
+    }).catch(function () {});
   }
 
   function paintPayouts() {
@@ -1981,6 +2014,7 @@
 
     paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile(); paintTrack();
     setInterval(refreshNotifs, 60000);
+    setInterval(paintMoneySummary, 60000);   /* الفلوس بتتحدّث لوحدها كل دقيقة */
     paintReports(); paintTeam(); paintShipping(); paintTopWidgets(); paintRequests();
     loadShip();
     loadCalc();

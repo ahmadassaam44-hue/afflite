@@ -1195,3 +1195,11 @@ input::placeholder, textarea::placeholder{color:#9aa4bb !important; font-weight:
 }
 /* صفحة الدعم/المساعد: من غير أيقونة عائمة فوق المحتوى */
 body[data-page="support"] .wa-fab{display:none !important}
+
+/* جولة 59: مساحة أمان تحت المحتوى عشان أزرار الدعم/المساعد ما يغطوش حاجة */
+@media (max-width:820px){
+  body.with-fabs main, body.with-fabs .acc-wrap, body.with-fabs .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media (min-width:821px){
+  body.with-fabs main, body.with-fabs .acc-wrap, body.with-fabs .wrap{padding-bottom:70px}
+}
