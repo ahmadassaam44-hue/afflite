@@ -1,49 +1,110 @@
 {
- "at": "2026-12-14T13:18:37Z",
+ "at": "2026-12-14T13:24:31Z",
  "rows": [
   {
-   "r": [
-    {
-     "c": "{   \"error\": {     \"code\": 400,     \"message\": \"Request contains an invalid argument.\",     \"status\": \"INVALID_ARGUMENT\"   } } ",
-     "id": 182,
-     "status_code": 400
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"كمثرى\",             \"thoughtSignature\": \"EqQBCqEBAVjV",
-     "id": 181,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
-     "id": 179,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 400,     \"message\": \"Request contains an invalid argument.\",     \"status\": \"INVALID_ARGUMENT\"   } } ",
-     "id": 177,
-     "status_code": 400
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"توت\",             \"thoughtSignature\": \"EqQBCqEBAVjVB3",
-     "id": 176,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
-     "id": 175,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
-     "id": 174,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a",
-     "id": 173,
-     "status_code": 503
-    }
-   ]
+   "i": 0,
+   "st": "start",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 1,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 2,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 3,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 4,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 5,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 6,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 7,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 8,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 9,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 10,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 11,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 12,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 13,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 14,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
   }
  ]
 }
