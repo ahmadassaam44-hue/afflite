@@ -107,16 +107,14 @@
     catch (e) { return n.toLocaleString('ar-EG') + ' ج'; }
   }
 
-  /* هيدر متجر المسوّق (الاسم + 3 صور التريند) في صفحة تفاصيل المنتج */
-  function paintHero(st) {
-    if (document.getElementById('mkHero')) return;
+  /* صور «تريند» (3 صور/منتجات) — بتستخدم في هيدر الرئيسية وصفحة المنتج */
+  function heroTiles(st) {
     st = st || {};
     var prods = Array.isArray(st.products) ? st.products : [];
     var bn = (Array.isArray(st.banner) ? st.banner : []).filter(function (x) {
       return x && (x.kind === 'image' ? x.url : x.id != null);
     }).slice(0, 3);
-    var wa = String(st.support_wa || st.support_phone || '').replace(/\D/g, '');
-    var tiles = bn.map(function (it) {
+    return bn.map(function (it) {
       if (it.kind === 'product') {
         var pd = prods.filter(function (x) { return String(x.id) === String(it.id); })[0];
         if (!pd) return '';
@@ -129,6 +127,29 @@
       return '<a class="hz" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
         '<span class="hz-badge">تريند 🔥</span><img src="' + esc(it.url) + '" alt="" loading="lazy" /></a>';
     }).join('');
+  }
+
+  /* رئيسية متجر المسوّق (shop.html): نحط صور التريند جوه هيدر المتجر */
+  function fillHomeHero(st) {
+    var box = document.getElementById('heroTrends');
+    var hero = document.getElementById('shopHero');
+    if (!box || !hero) return;
+    var html = '';
+    try { html = heroTiles(st); } catch (e) { html = ''; }
+    if (!html && !!box.innerHTML.trim()) { hero.hidden = false; return; }   /* فيه صور جاهزة */
+    if (!html) { box.hidden = true; return; }
+    box.innerHTML = html;
+    box.hidden = false;
+    var wa = document.getElementById('heroWa');
+    hero.hidden = !(html || (wa && !wa.hidden));
+  }
+
+  /* هيدر متجر المسوّق (الاسم + 3 صور التريند) — مستخدم لو الصفحة مفيهاش هيدر جاهز */
+  function paintHero(st) {
+    if (document.getElementById('mkHero')) return;
+    st = st || {};
+    var wa = String(st.support_wa || st.support_phone || '').replace(/\D/g, '');
+    var tiles = heroTiles(st);
 
     /* مفيش صور ومفيش واتساب → مفيش هيدر خالص (مش بنسيب شريط فاضي) */
     if (!tiles && !wa) return;
@@ -157,6 +178,12 @@
       document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (st.theme || 'violet');
       var t = document.querySelector('title');
       if (t) document.title = (t.textContent || '').replace(/\|.*$/, '| ' + (st.name || 'متجري'));
+      /* رئيسية متجر المسوّق: هيدر التريند (3 صور) — وبس هنا */
+      if (/shop\.html/i.test(location.pathname) || /\/$/.test(location.pathname) || /index\.html$/i.test(location.pathname)) {
+        fillHomeHero(st);
+        setTimeout(function () { fillHomeHero(st); }, 700);
+        setTimeout(function () { fillHomeHero(st); }, 1800);
+      }
       /* صفحة تفاصيل المنتج: من غير بلوك «تريند»/الهيدر المصوّر — بس هيدر المتجر فوق */
       if (/product\.html/i.test(location.pathname)) {
         Array.prototype.forEach.call(document.querySelectorAll('#mkHero, .mk-hero-wrap'),
