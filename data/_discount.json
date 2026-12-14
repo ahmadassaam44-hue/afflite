@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T02:05:46Z",
+ "at": "2026-12-14T02:09:03Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -48,6 +48,10 @@
   {
    "proname": "landing_public",
    "args": "p_code text"
+  },
+  {
+   "proname": "my_landing_save",
+   "args": "p_id bigint, p_product_id bigint, p_title text, p_headline text, p_sub text, p_price numeric, p_old_price numeric, p_image_url text, p_bullets jsonb, p_offer_text text, p_discount_pct numeric, p_active boolean"
   },
   {
    "proname": "my_landing_save",
@@ -1035,7 +1039,13 @@
    "c": "orders.visitor_id text"
   }
  ],
- "dupfns": [],
+ "dupfns": [
+  {
+   "proname": "admin_update_product",
+   "n": 2,
+   "sigs": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric | p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean"
+  }
+ ],
  "fnschemas": [
   {
    "sch": "public",
@@ -1045,7 +1055,7 @@
   {
    "sch": "public",
    "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric"
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean"
   },
   {
    "sch": "public",
@@ -1219,10 +1229,10 @@
    "prosrc": "\ndeclare me text; rc text; amt numeric; st text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  st := coalesce(trim(p_status), '');\n  if st not in ('مقبول', 'مرفوض', 'قيد المراجعة', 'مدفوع') then raise exception 'حالة غير معروفة'; end if;\n\n  update public.payouts set status = st, admin_note = nullif(trim(coalesce(p_note, '')), ''),\n         processed_at = case when st in ('مقبول', 'مرفوض', 'مدفوع') then now() else null end,\n         updated_at = now()\n   where id = p_id\n   returning marketer_ref, amount into rc, amt;\n\n  -- لو اتحول: بنعلّم العمولات إنها مدفوعة (بس مش بنحذف أي حاجة)\n  if st in ('مقبول', 'مدفوع') and rc is not null then\n    update public.commissions set status = 'paid', updated_at = now()\n     where marketer_ref = rc and status = 'confirmed';\n  end if;\n\n  return true;\nend "
   },
   {
-   "oid": "78082",
+   "oid": "78172",
    "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
-   "prosrc": "\ndeclare me text; pairs jsonb := '{}'::jsonb; set_list text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n\n  if coalesce(trim(coalesce(p_name, '')), '') <> '' then\n    pairs := pairs || jsonb_build_object('name', quote_literal(trim(p_name)));\n  end if;\n  if p_price is not null then\n    pairs := pairs || jsonb_build_object('price_num', quote_literal(p_price));\n    pairs := pairs || jsonb_build_object('price_text', quote_literal(trim(to_char(p_price, 'FM999999990')) || ' جنيه'));\n  end if;\n  if p_stock is not null then\n    pairs := pairs || jsonb_build_object('stock_num', quote_literal(p_stock));\n    pairs := pairs || jsonb_build_object('stock', quote_literal(p_stock::int));\n  end if;\n  if p_commission is not null then\n    pairs := pairs || jsonb_build_object('commission_num', quote_literal(p_commission));\n    pairs := pairs || jsonb_build_object('commission', quote_literal(p_commission));\n  end if;\n  if p_cashback is not null then\n    pairs := pairs || jsonb_build_object('cashback_extra_num', quote_literal(p_cashback));\n  end if;\n  if coalesce(trim(coalesce(p_category, '')), '') <> '' then\n    pairs := pairs || jsonb_build_object('category', quote_literal(trim(p_category)));\n  end if;\n  if p_active is not null then\n    pairs := pairs || jsonb_build_object('is_active', case when p_active then 'true' else 'false' end);\n  end if;\n  pairs := pairs || jsonb_build_object('updated_at', 'now()');\n\n  select string_agg(format('%I = %s', e.key, e.value), ', ' order by e.key)\n    into set_list\n    from jsonb_each_text(pairs) e\n   where e.key = any (public._prod_cols());\n  if coalesce(set_list, '') = '' then raise exception 'nothing to update'; end if;\n  execute format('update public.products set %s where uid = %L', set_list, p_uid);\n\n  return jsonb_build_object('ok', true);\nend "
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
+   "prosrc": "\ndeclare me text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  update public.products\n     set name = coalesce(nullif(trim(p_name), ''), name),\n         price_num = coalesce(p_price, price_num),\n         price_text = case when p_price is null then price_text else trim(to_char(p_price, 'FM999999990')) || ' جنيه' end,\n         stock_num = coalesce(p_stock, stock_num),\n         commission_num = coalesce(p_commission, commission_num, cashback_num),\n         cashback_num = coalesce(p_commission, cashback_num),\n         cashback_extra_num = coalesce(p_cashback, cashback_extra_num),\n         category = coalesce(nullif(trim(p_category), ''), category),\n         is_active = coalesce(p_active, is_active),\n         updated_at = now()\n   where uid = p_uid;\n  return jsonb_build_object('ok', true);\nend "
   }
  ],
  "ordersid": [
@@ -1604,7 +1614,7 @@
   },
   {
    "proname": "admin_update_product",
-   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean, p_commission numeric DEFAULT NULL::numeric"
+   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_commission numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean"
   },
   {
    "proname": "admin_user_delete",
@@ -1617,6 +1627,10 @@
   {
    "proname": "admin_users_list",
    "fargs": "p_query text DEFAULT NULL::text"
+  },
+  {
+   "proname": "ai_cache_stats",
+   "fargs": ""
   },
   {
    "proname": "ai_chat",
@@ -2310,7 +2324,7 @@
   },
   {
    "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
    "auth_ok": true,
    "anon_ok": true
   },
@@ -2329,6 +2343,12 @@
   {
    "proname": "admin_users_list",
    "args": "p_query text",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
+   "proname": "ai_cache_stats",
+   "args": "",
    "auth_ok": true,
    "anon_ok": true
   },
@@ -2956,7 +2976,7 @@
    "email": "admin@lang.com",
    "is_owner": true,
    "granted_by": "system",
-   "created_at": "2026-12-14 01:48:39.870319+00"
+   "created_at": "2026-12-14 02:09:34.896522+00"
   }
  ],
  "mk_cols3": [
@@ -3031,12 +3051,28 @@
  ],
  "ai_jobs": [
   {
+   "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 31
+  },
+  {
+   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 198
+  },
+  {
    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 1067
+   "age_s": 1287
   },
   {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
@@ -3044,7 +3080,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 3899
+   "age_s": 4119
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3052,49 +3088,33 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 8325
-  },
-  {
-   "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
-   "status": "done",
-   "mi": 0,
-   "model": "gemini-3.5-flash",
-   "err": "",
-   "age_s": 17003
-  },
-  {
-   "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
-   "status": "done",
-   "mi": 1,
-   "model": "gemini-3.5-flash-lite",
-   "err": "Request contains an invalid argument.",
-   "age_s": 38268
+   "age_s": 8545
   }
  ],
  "ai_net": [
   {
+   "id": 132,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3sSCaBJEec9dakPPkSXDuWXHPgtD/H",
+   "age_s": 32
+  },
+  {
+   "id": 131,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3sFW3pOVZezlmn3QwNJDAAxH4P3pcj",
+   "age_s": 199
+  },
+  {
    "id": 130,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qP",
-   "age_s": 1067
-  },
-  {
-   "id": 129,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYy",
-   "age_s": 3900
-  },
-  {
-   "id": 128,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66E",
-   "age_s": 8326
+   "age_s": 1288
   }
  ],
  "ai_counts": [
   {
-   "n": 70,
-   "done": 53,
+   "n": 72,
+   "done": 55,
    "err": 11
   }
  ],
@@ -3165,6 +3185,26 @@
  ],
  "ai_jobs2": [
   {
+   "id": "315a6f67-27cc-4bea-b2cb-f7920056e263",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 38
+  },
+  {
+   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 205
+  },
+  {
    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
    "status": "done",
    "mi": 0,
@@ -3172,7 +3212,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 1071
+   "age_s": 1294
   },
   {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
@@ -3182,7 +3222,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 3904
+   "age_s": 4126
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3192,7 +3232,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 8330
+   "age_s": 8552
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3202,7 +3242,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 17008
+   "age_s": 17230
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3212,7 +3252,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "Request contains an invalid argument.",
-   "age_s": 38272
+   "age_s": 38495
   },
   {
    "id": "2a87094e-b018-408e-aad5-638c052868f0",
@@ -3222,27 +3262,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 41142
-  },
-  {
-   "id": "4792b3c0-f5aa-42ae-b260-fa5abbf0d617",
-   "status": "done",
-   "mi": 0,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "",
-   "age_s": 42469
-  },
-  {
-   "id": "e9462c92-cdb1-4b1b-ad37-729cee9ed0b5",
-   "status": "done",
-   "mi": 1,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "Request contains an invalid argument.",
-   "age_s": 45528
+   "age_s": 41365
   }
  ],
  "rev_cols2": [
@@ -3615,7 +3635,7 @@
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read",
+   "policyname": "cat_read",
    "cmd": "SELECT",
    "roles": "{public}",
    "qual": "true",
@@ -3623,7 +3643,7 @@
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read",
+   "policyname": "categories_public_read",
    "cmd": "SELECT",
    "roles": "{public}",
    "qual": "true",
@@ -3799,17 +3819,17 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public read",
+   "policyname": "reviews_public_read",
    "cmd": "SELECT",
-   "roles": "{public}",
+   "roles": "{anon,authenticated}",
    "qual": "true",
    "with_check": null
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read",
+   "policyname": "public read",
    "cmd": "SELECT",
-   "roles": "{anon,authenticated}",
+   "roles": "{public}",
    "qual": "true",
    "with_check": null
   },
@@ -3831,17 +3851,17 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read",
+   "policyname": "ship_read",
    "cmd": "SELECT",
-   "roles": "{public}",
+   "roles": "{anon,authenticated}",
    "qual": "true",
    "with_check": null
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read",
+   "policyname": "shipping_rates_public_read",
    "cmd": "SELECT",
-   "roles": "{anon,authenticated}",
+   "roles": "{public}",
    "qual": "true",
    "with_check": null
   },
@@ -3863,6 +3883,15 @@
   }
  ],
  "tbl_grants": [
+  {
+   "tablename": "ai_cache",
+   "rowsecurity": true,
+   "policies": 0,
+   "anon_sel": true,
+   "auth_sel": true,
+   "auth_ins": true,
+   "auth_upd": true
+  },
   {
    "tablename": "ai_jobs",
    "rowsecurity": true,
@@ -4327,20 +4356,33 @@
    "has_items": true
   }
  ],
- "ai_hedge_cols": [],
- "ai_cache_tbl": [
+ "ai_hedge_cols": [
   {
-   "has_cache": false
+   "column_name": "hedge_mi"
+  },
+  {
+   "column_name": "req2"
   }
  ],
- "ai_cache_stats": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.ai_cache_stats() does not exist\\nLINE 1: select public.ai_cache_stats() as s;\\n               ^\\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\\n\"}"
- },
+ "ai_cache_tbl": [
+  {
+   "has_cache": true
+  }
+ ],
+ "ai_cache_stats": [
+  {
+   "s": {
+    "hits": 0,
+    "rows": 1,
+    "last_at": "2026-12-14T02:09:50.855315+00:00"
+   }
+  }
+ ],
  "ai_speed7d": [
   {
    "status": "done",
-   "n": 53,
-   "avg_sec": "10.38"
+   "n": 55,
+   "avg_sec": "10.22"
   },
   {
    "status": "error",
@@ -4356,24 +4398,22 @@
  "ai_probe_start": [
   {
    "r": {
-    "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
-    "req": 131,
+    "text": "تمام",
     "model": "gemini-3.5-flash",
-    "provider": "google"
+    "cached": true
    }
   }
  ],
  "ai_probe": {
-  "ms": 2220,
-  "job": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
-  "status": "done",
-  "model": "gemini-3.5-flash",
+  "ms": 1153,
+  "job": null,
+  "status": "cached",
+  "model": null,
   "text": "تمام",
   "start": {
-   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
-   "req": 131,
+   "text": "تمام",
    "model": "gemini-3.5-flash",
-   "provider": "google"
+   "cached": true
   }
  },
  "google_auth": {
@@ -4382,5 +4422,14 @@
   "site_url": "https://wafirinhalk.ct.ws",
   "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php",
   "mailer_autoconfirm": true
+ },
+ "google_allowlist_patched": [
+  "https://egytvpro.ct.ws/**",
+  "https://egytvpro.ct.ws/login.html",
+  "https://egytvpro.ct.ws/register.html"
+ ],
+ "google_auth_after": {
+  "enabled": true,
+  "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php,https://egytvpro.ct.ws/**,https://egytvpro.ct.ws/login.html,https://egytvpro.ct.ws/register.html"
  }
 }
