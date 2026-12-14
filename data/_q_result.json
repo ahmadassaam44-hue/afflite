@@ -1,0 +1,239 @@
+{
+ "at": "2026-12-14T12:38:48Z",
+ "rows": [
+  {
+   "column_name": "uid",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "def": ""
+  },
+  {
+   "column_name": "platform",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "def": ""
+  },
+  {
+   "column_name": "ext_id",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "def": ""
+  },
+  {
+   "column_name": "name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "def": ""
+  },
+  {
+   "column_name": "sku",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "''::text"
+  },
+  {
+   "column_name": "price_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "def": "0"
+  },
+  {
+   "column_name": "price_text",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "''::text"
+  },
+  {
+   "column_name": "commission_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "def": "0"
+  },
+  {
+   "column_name": "stock_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "def": "0"
+  },
+  {
+   "column_name": "images",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  },
+  {
+   "column_name": "videos",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  },
+  {
+   "column_name": "files",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  },
+  {
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "''::text"
+  },
+  {
+   "column_name": "seller",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "''::text"
+  },
+  {
+   "column_name": "sizes",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  },
+  {
+   "column_name": "colors",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  },
+  {
+   "column_name": "source_url",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "''::text"
+  },
+  {
+   "column_name": "extra",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'{}'::jsonb"
+  },
+  {
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "def": "now()"
+  },
+  {
+   "column_name": "rank_num",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "def": "0"
+  },
+  {
+   "column_name": "country",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "'مصر'::text"
+  },
+  {
+   "column_name": "category",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": "''::text"
+  },
+  {
+   "column_name": "has_images",
+   "data_type": "boolean",
+   "is_nullable": "YES",
+   "def": "true"
+  },
+  {
+   "column_name": "video_url",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "drive_url",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "specs",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'{}'::jsonb"
+  },
+  {
+   "column_name": "material",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "warranty",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "brand",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "tags",
+   "data_type": "ARRAY",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "bundle_uids",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  },
+  {
+   "column_name": "short_code",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "cashback_num",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "is_active",
+   "data_type": "boolean",
+   "is_nullable": "NO",
+   "def": "true"
+  },
+  {
+   "column_name": "cashback_extra_num",
+   "data_type": "numeric",
+   "is_nullable": "NO",
+   "def": "0"
+  },
+  {
+   "column_name": "details",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "notes",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "old_price",
+   "data_type": "numeric",
+   "is_nullable": "YES",
+   "def": ""
+  },
+  {
+   "column_name": "qty_offers",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "def": "'[]'::jsonb"
+  }
+ ]
+}
