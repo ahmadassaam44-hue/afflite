@@ -41,9 +41,10 @@ jobs:
              'pwd':(os.environ.get('FTP_PASS') or '').strip(),
              'root':'/egytvpro.ct.ws/htdocs'},
             {'name':'new',
-             'host':(os.environ.get('FTP_HOST1') or '').strip(),
-             'user':(os.environ.get('FTP_USER1') or '').strip(),
-             'pwd':(os.environ.get('FTP_PASS1') or '').strip(),
+             'host':(os.environ.get('FTP_HOST1') or os.environ.get('FTP_HOST') or '').strip(),
+             'user':(os.environ.get('FTP_USER1') or os.environ.get('FTP_USER') or '').strip(),
+             'pwd':(os.environ.get('FTP_PASS1') or os.environ.get('FTP_PASS') or '').strip(),
+             'domain':'lang.great-site.net',
              'root':None},
           ]
 
@@ -55,7 +56,21 @@ jobs:
               except Exception: pass
               return ftp
 
-          def detect_root(ftp):
+          def listdir(ftp, p):
+              try:
+                  ftp.cwd(p)
+                  return ftp.nlst()
+              except Exception:
+                  return []
+
+          def detect_root(ftp, domain=None):
+              if domain:
+                  for c in ['/'+domain+'/htdocs','/'+domain+'/public_html','/'+domain, '/'+domain+'/htdocs/']:
+                      try:
+                          ftp.cwd(c)
+                          return c.rstrip('/')
+                      except Exception:
+                          continue
               for c in ['/htdocs','/public_html','/www','/httpdocs','/wwwroot','']:
                   try:
                       ftp.cwd(c if c else '/')
@@ -75,7 +90,8 @@ jobs:
               except Exception as e:
                   r['error']=str(e)[:200]
                   return r
-              root = t['root'] if t['root'] is not None else detect_root(ftp)
+              root = t['root'] if t['root'] is not None else detect_root(ftp, t.get('domain'))
+              r['rootdirs'] = listdir(ftp, '/')[:40]
               made=set()
               def relogin():
                   nonlocal ftp
