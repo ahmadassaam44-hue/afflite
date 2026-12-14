@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T12:41:34Z",
+ "at": "2026-12-14T12:48:34Z",
  "steps": [
   {
    "step": "migration",
@@ -405,8 +405,7 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
+   "ok": true
   },
   {
    "step": "app_admins_list",
@@ -759,28 +758,40 @@
  "ai_live_poll1": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
-    "status": "error"
+    "model": "gemini-3.5-flash",
+    "hedged": true,
+    "status": "pending",
+    "hedge_model": "gemini-flash-latest"
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
-    "status": "error"
+    "model": "gemini-3.8-flash",
+    "status": "pending",
+    "timeout_prev": true
    }
   }
  ],
  "ai_live_poll3": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
-    "status": "error"
+    "model": "gemini-3.8-flash",
+    "hedged": true,
+    "status": "pending",
+    "hedge_model": "gemini-3.5-flash-lite"
    }
   }
  ],
  "ai_dbg_jobs": [
+  {
+   "id": "dfc6bb96-4aa0-4179-b920-3148fc258bd3",
+   "status": "pending",
+   "err": "الموديل ماردّش في الوقت — جرّبنا اللي بعده",
+   "req_id": 160,
+   "model": "gemini-3.8-flash"
+  },
   {
    "id": "cd6e3d80-28c2-4c35-a054-a2a5bb0942ae",
    "status": "error",
@@ -794,16 +805,14 @@
    "err": "Request contains an invalid argument.",
    "req_id": 150,
    "model": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": "d534d63d-59ff-47e6-bc19-e9cafd833bcb",
-   "status": "pending",
-   "err": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
-   "req_id": 145,
-   "model": "gemini-3.8-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 158,
+   "status_code": null,
+   "c": null
+  },
   {
    "id": 157,
    "status_code": 404,
@@ -813,25 +822,21 @@
    "id": 156,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمولتك = عمولة القطعة × الكمية (تقدر تزوّد أو تقلل عن الرقم الاسترشادي للإدارة، مثلاً لو حددت 300 ج وبِعت قطعتين = 600 ج).\\nوده غير مبالغ الكاش"
-  },
-  {
-   "id": 155,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمولتك = (عمولة القطعة اللي بتحددها سواء زوّدت أو قلّلت عن الرقم الاسترشادي) × الكمية المباعة. \\nالكاش باك والبونص اليومي/الشهري بيتحسبوا مبالغ"
   }
  ],
  "ai_live_poll4": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
-    "status": "error"
+    "model": "gemini-2.0-flash",
+    "status": "pending",
+    "timeout_prev": true
    }
   }
  ],
  "ai_live_poll5": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
+    "text": "الموديل ماردّش — جرّب تاني بعد شوية",
     "status": "error"
    }
   }
@@ -839,7 +844,7 @@
  "ai_live_poll6": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
+    "text": "المساعد مش قادر يرد دلوقتي — جرّب تاني بعد شوية",
     "status": "error"
    }
   }
@@ -847,26 +852,26 @@
  "ai_live_poll7": [
   {
    "r": {
-    "text": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
+    "text": "المساعد مش قادر يرد دلوقتي — جرّب تاني بعد شوية",
     "status": "error"
    }
   }
  ],
  "ai_dbg_resp2": [
   {
-   "id": 157,
+   "id": 162,
    "status_code": 404,
-   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you t"
+   "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interact"
   },
   {
-   "id": 156,
+   "id": 161,
    "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمولتك = عمولة القطعة × الكمية (تقدر تزوّد أو تقلل عن الرقم الاسترشادي للإدارة، مثلاً لو حددت 300 ج وبِعت قطعتين = 600 ج).\\nوده غير مبالغ الكاش"
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"برتقان\",\n            \"thoughtSignature\": \"EqMBCqABAVjVB3vX/gKQwfxT/grUiuivhs52hQ3TUQAElBRuJiCDZmsnALIARhzauW1gDPiuOQgxqKmNaM75H4Ah3SYgrDLq8ITKR"
   },
   {
-   "id": 155,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمولتك = (عمولة القطعة اللي بتحددها سواء زوّدت أو قلّلت عن الرقم الاسترشادي) × الكمية المباعة. \\nالكاش باك والبونص اليومي/الشهري بيتحسبوا مبالغ"
+   "id": 160,
+   "status_code": null,
+   "c": null
   }
  ],
  "ai_cfg": [
@@ -890,6 +895,12 @@
  "ai_jobs_last": [
   {
    "status": "error",
+   "err": "الموديل ماردّش في الوقت — جرّبنا اللي بعده",
+   "model": "gemini-2.0-flash",
+   "created_at": "2026-12-14 12:50:16.234957+00"
+  },
+  {
+   "status": "error",
    "err": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
    "model": "gemini-2.5-flash",
    "created_at": "2026-12-14 12:28:17.165702+00"
@@ -899,12 +910,6 @@
    "err": "Request contains an invalid argument.",
    "model": "gemini-3.5-flash-lite",
    "created_at": "2026-12-14 12:16:46.56904+00"
-  },
-  {
-   "status": "pending",
-   "err": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
-   "model": "gemini-3.8-flash",
-   "created_at": "2026-12-14 12:15:13.727067+00"
   }
  ],
  "admin_accounts": [
@@ -916,14 +921,14 @@
  ],
  "auth_insert": [
   {
-   "id": "0046b1ba-601a-4e09-8622-b2f25fc68530",
+   "id": "ee84c263-2f4e-44be-898d-13f1e1d228c5",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "0046b1ba-601a-4e09-8622-b2f25fc68530"
+   "user_id": "ee84c263-2f4e-44be-898d-13f1e1d228c5"
   }
  ],
  "short_codes": [
@@ -1114,19 +1119,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -1134,7 +1131,15 @@
   },
   {
    "tablename": "orders",
+   "policyname": "orders_guest_insert"
+  },
+  {
+   "tablename": "orders",
    "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
@@ -1150,11 +1155,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_views",
@@ -1162,11 +1167,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public update"
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public read"
   },
   {
    "tablename": "products",
@@ -1174,11 +1179,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -1186,7 +1191,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "services",
@@ -1426,7 +1431,13 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": null,
+ "t_admin_update_noop": [
+  {
+   "ok": {
+    "ok": true
+   }
+  }
+ ],
  "app_admins": [
   {
    "email": "wafferlyx@gmail.com",
@@ -1434,7 +1445,7 @@
   },
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 12:42:17.679469+00"
+   "created_at": "2026-12-14 12:49:12.260175+00"
   }
  ],
  "admin_auth_user": [
@@ -1478,9 +1489,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "43EFB34",
+    "ref_code": "05FA47D",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T12:44:35.71089+00:00",
+    "created_at": "2026-12-14T12:51:31.515301+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1777,7 +1788,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "930CB37"
+   "rc": "82025E3"
   }
  ],
  "t_cleanup_smoke": [
