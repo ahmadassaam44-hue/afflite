@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T02:35:59Z",
+ "at": "2026-12-14T11:21:47Z",
  "uploaded": 106,
  "failed": [],
  "removed_stale": [],
@@ -13,8 +13,8 @@
    "remote": 5594
   },
   "product.html": {
-   "local": 6365,
-   "remote": 6365
+   "local": 6403,
+   "remote": 6403
   },
   "order.html": {
    "local": 5966,
@@ -34,7 +34,7 @@
   },
   "reset.html": {
    "local": 4679,
-   "remote": 4679
+   "remote": 0
   },
   "marketer.html": {
    "local": 53279,
