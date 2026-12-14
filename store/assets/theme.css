@@ -723,3 +723,13 @@ body:not(.is-mkt) [data-comm],
 body:not(.is-mkt) .comm-only{display:none !important}
 /* الأرقام والأسعار تبقى بخط واحد واضح */
 .price, .money, .kpi b, .cs-row b, .mcat-money b{font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate}
+/* توحيد الأيقونات: نفس المقاس والمحاذاة في كل الموقع */
+.ic, .ic-btn, .ds-tab .ic, .adm-tab .ic, .nav-ic, .np-ic, .kpi .ic{
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Tajawal',sans-serif;
+  line-height:1; font-size:1.05em; min-width:1.35em; vertical-align:middle;
+}
+.btn .ic, .ic-btn{font-size:1.1rem}
+.ds-tab .ic, .adm-tab .ic{font-size:1.15rem}
+/* مسافات الأيقونة جوه النص */
+.ic + span, .ic + b, .ic + em{margin-inline-start:.35rem}

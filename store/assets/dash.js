@@ -155,6 +155,15 @@
       var el = $(sel); if (el) el.value = link || 'سجّل دخولك تاني لتحميل كود الإحالة';
     });
     if ($('#refCodeBig')) $('#refCodeBig').textContent = p.ref_code || '—';
+    /* المفضلة جوه اللوحة بتفتح على متجر المسوّق نفسه */
+    if (p.ref_code) {
+      try {
+        Array.prototype.forEach.call(document.querySelectorAll('a[href="wishlist.html"], a[href^="wishlist.html?"]'), function (a) {
+          a.setAttribute('href', 'wishlist.html?r=' + encodeURIComponent(p.ref_code));
+        });
+        if (window.localStorage) localStorage.setItem('ds_ref', String(p.ref_code).toUpperCase());
+      } catch (e) {}
+    }
     var txt = 'جرّب المنتجات دي من لانج-lang: ' + (link || '');
     if ($('#shareWa')) $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     if ($('#shareFb')) $('#shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link || location.origin);
