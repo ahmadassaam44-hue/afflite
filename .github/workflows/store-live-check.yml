@@ -34,18 +34,32 @@ jobs:
               except Exception as e:
                   return 0, str(e)
           checks = {}
-          for p in ['index.html', 'account.html', 'cash.html', 'cart.html', 'product.html']:
+          pages = ['index.html', 'account.html', 'login.html', 'register.html', 'marketer.html',
+                   'products.html', 'product.html', 'forgot.html', 'reset.html']
+          for p in pages:
               st, t = get(p)
-              checks[p] = {'status': st, 'len': len(t),
-                           'head_note': 'head-note' in t,
-                           'admin_link': 'admin.html' in t,
-                           'ver': '20270122zd' in t}
-          st, t = get('assets/store.js')
-          checks['assets/store.js'] = {'status': st, 'len': len(t),
-                                       'head_note': 'head-note' in t,
-                                       'tbAdmin_visible': "id=\"tbAdmin\"" in t}
+              checks[p] = {'status': st, 'len': len(t), 'ver_ad': '20270123ad' in t}
+          checks['register.html']['acct_switch'] = 'id="acctSwitch"' in get('register.html')[1]
+          checks['register.html']['login_link'] = 'login.html' in get('register.html')[1]
+          checks['account.html']['pane_new'] = 'acc-pane-new' in get('account.html')[1]
+          checks['account.html']['google'] = 'gAccBtn' in get('account.html')[1]
+          checks['login.html']['newacct'] = 'newacct' in get('login.html')[1]
+          css = get('assets/chrome.css')[1]
+          checks['assets/chrome.css'] = {'status': get('assets/chrome.css')[0], 'len': len(css),
+                                         'img_caps': 'سقف نهائي لصور المنتجات' in css,
+                                         'polish': 'UI/UX polish' in css}
+          js = get('assets/store.js')[1]
+          checks['assets/store.js'] = {'status': get('assets/store.js')[0], 'len': len(js),
+                                       'pagination': 'SHOWN' in js and 'moreBtn' in js,
+                                       'cust_route': "account.html" in js}
+          dj = get('assets/dash.js')[1]
+          checks['assets/dash.js'] = {'status': get('assets/dash.js')[0], 'len': len(dj),
+                                      'guard': 'account.html?customer=1' in dj}
+          sbj = get('assets/sb.js')[1]
+          checks['assets/sb.js'] = {'status': get('assets/sb.js')[0], 'len': len(sbj),
+                                    'types': 'account_type' in sbj, 'recovery': 'type=recovery' in sbj}
           st, t = get('sw.js')
-          checks['sw.js'] = {'status': st, 'len': len(t), 'ver': 'ds-v52' in t}
+          checks['sw.js'] = {'status': st, 'len': len(t), 'ver': 'ds-v77' in t}
           out['checks'] = checks
           json.dump(out, open('data/_live_check.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           print(json.dumps(out, ensure_ascii=False, indent=1))
