@@ -1,22 +1,10 @@
 {
- "at": "2026-12-14T18:40:45Z",
+ "at": "2026-12-14T18:41:54Z",
  "rows": [
   {
    "r": {
-    "admins": [
-     {
-      "len": 19,
-      "email": "wafferlyx@gmail.com",
-      "is_owner": false
-     },
-     {
-      "len": 14,
-      "email": "admin@lang.com",
-      "is_owner": true
-     }
-    ],
-    "fn_ship_src": true,
-    "has_is_admin": 0
+    "ship": "CREATE OR REPLACE FUNCTION public.admin_save_shipping(p_gov text, p_price numeric, p_days text DEFAULT NULL::text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\n     declare me text;\n     begin\n       me := lower(coalesce(auth.jwt() ->> 'email',''));\n       if not exists (select 1 from public.app_admins where lower(email) = me) then\n         raise exception 'not admin';\n       end if;\n       insert into public.shipping_rates(gov, price, days) values (trim(p_gov), coalesce(p_price,0), nullif(trim(coalesce(p_days,'')),''))\n         on conflict (gov) do update set price = excluded.price, days = coalesce(excluded.days, public.shipping_rates.days);\n       return true;\n     end $function$\n",
+    "my_email": "CREATE OR REPLACE FUNCTION public.my_email()\n RETURNS text\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\n  select lower(coalesce(auth.jwt() ->> 'email', ''))\n$function$\n"
    }
   }
  ]
