@@ -1,14 +1,14 @@
 select * from (
- select 'rls' k, string_agg(c.relname||':rls='||c.relrowsecurity::text, ', ' order by c.relname) v
- from pg_class c join pg_namespace n on n.oid=c.relnamespace
- where n.nspname='public' and c.relname in ('notifications','orders','commissions','marketers','customers','customer_cashback','profiles')
+ select 'rls' k, (select string_agg(c.relname||':rls='||c.relrowsecurity::text, ', ' order by c.relname)
+   from pg_class c join pg_namespace n on n.oid=c.relnamespace
+   where n.nspname='public' and c.relname in ('notifications','orders','commissions','marketers','customers','customer_cashback','profiles')) v
  union all
- select 'policies', coalesce(string_agg(p.polname||'['||p.polcmd||']'||pg_get_expr(p.polqual, p.polrelid), ' | '),'-')
- from pg_policy p join pg_class c on c.oid=p.polrelid where c.relname='notifications'
+ select 'notif_policies', (select coalesce(string_agg(p.polname::text||'['||p.polcmd::text||']'||coalesce(pg_get_expr(p.polqual, p.polrelid),''), ' | '),'-')
+   from pg_policy p join pg_class c on c.oid=p.polrelid where c.relname='notifications')
  union all
- select 'notif_fns', coalesce(string_agg(p.proname||'('||pg_get_function_identity_arguments(p.oid)||')', ', '),'-')
- from pg_proc p join pg_namespace n on n.oid=p.pronamespace
- where n.nspname='public' and p.prosrc ilike '%notifications%'
+ select 'notif_fns', (select coalesce(string_agg(p.proname||'('||pg_get_function_identity_arguments(p.oid)||')', ', '),'-')
+   from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+   where n.nspname='public' and p.prosrc ilike '%notifications%')
  union all
  select 'counts', (select 'orders='||count(*) from orders)||' '||(select 'marketers='||count(*) from marketers)||' '||
    (select 'customers='||count(*) from customers)||' '||(select 'commissions='||count(*) from commissions)||' '||
