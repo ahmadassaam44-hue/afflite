@@ -1,12 +1,12 @@
 {
- "at": "2026-12-14T13:08:46Z",
+ "at": "2026-12-14T13:26:46Z",
  "uploaded": 106,
  "failed": [],
  "removed_stale": [],
  "checks": {
   "index.html": {
    "local": 4154,
-   "remote": 0
+   "remote": 4154
   },
   "products.html": {
    "local": 5671,
@@ -42,11 +42,11 @@
   },
   ".htaccess": {
    "local": 3189,
-   "remote": 3189
+   "remote": 0
   },
   "cash.html": {
    "local": 11616,
-   "remote": 11616
+   "remote": 0
   },
   "admin.html": {
    "local": 43574,
@@ -94,7 +94,7 @@
   },
   "sw.js": {
    "local": 1840,
-   "remote": 0
+   "remote": 1840
   },
   "assets/icons/icon-192.png": {
    "local": 5032,
