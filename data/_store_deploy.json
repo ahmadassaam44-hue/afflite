@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:58:24Z",
+ "at": "2026-12-14T02:06:26Z",
  "uploaded": 106,
  "failed": [],
  "removed_stale": [],
@@ -21,12 +21,12 @@
    "remote": 5966
   },
   "login.html": {
-   "local": 4890,
-   "remote": 4890
+   "local": 6526,
+   "remote": 6526
   },
   "register.html": {
-   "local": 6628,
-   "remote": 6628
+   "local": 8090,
+   "remote": 8090
   },
   "forgot.html": {
    "local": 4195,
@@ -69,16 +69,16 @@
    "remote": 143490
   },
   "assets/store.js": {
-   "local": 131939,
-   "remote": 131939
+   "local": 137751,
+   "remote": 137751
   },
   "assets/store.css": {
    "local": 33628,
    "remote": 33628
   },
   "assets/sb.js": {
-   "local": 68349,
-   "remote": 68349
+   "local": 75572,
+   "remote": 75572
   },
   "assets/theme.css": {
    "local": 34764,
