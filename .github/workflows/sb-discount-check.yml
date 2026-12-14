@@ -353,6 +353,19 @@ jobs:
               }
           except Exception as _e:
               out['google_allowlist_error'] = str(_e)[:300]
+          # --- ترتيب المنتجات: المشاهدات والمبيعات الحقيقية + أعمدة اللون/المقاس ---
+          q("select proname, pg_get_function_identity_arguments(oid) args from pg_proc "
+            "where pronamespace='public'::regnamespace and proname in "
+            "('products_stats','products_ranked','product_hit') order by 1;",'sort_fns')
+          q("select column_name from information_schema.columns where table_schema='public' "
+            "and table_name='orders' and column_name in ('color','size') order by 1;",'order_vars_cols')
+          q("select to_regclass('public.product_hits') is not null as has_hits;",'hits_tbl')
+          _hit1 = q("select public.product_hit('__probe__') as v;",'hit_probe1')
+          _hit2 = q("select public.product_hit('__probe__') as v;",'hit_probe2')
+          q("select count(*)::int n from public.product_hits where uid='__probe__';",'hits_probe_rows')
+          q("delete from public.product_hits where uid='__probe__';",'hits_probe_clean')
+          q("select uid, sold, views, reviews, rating from public.products_stats() "
+            "order by views desc limit 3;",'stats_top')
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps(out,ensure_ascii=False)[:1200])
           PYEOF
