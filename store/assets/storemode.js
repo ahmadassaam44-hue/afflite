@@ -9,6 +9,8 @@
   /* main=1 → لينك مسوّق على الموقع الأساسي: بنحسب له الأوردر بس مش بنغيّر شكل الصفحة */
   if (qs.get('main') === '1') {
     try { var _r = String(qs.get('r') || qs.get('ref') || '').toUpperCase(); if (_r) localStorage.setItem('ds_ref', _r); } catch (e) {}
+    /* لينك مسوّق بسعر: الصفحة بشكل الموقع الأساسي — هيدر وفوتر عاديين */
+    try { document.documentElement.classList.remove('sm'); } catch (e) {}
     return;
   }
   var REF = String(qs.get('r') || qs.get('ref') || '').toUpperCase();
