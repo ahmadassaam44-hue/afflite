@@ -1,17 +1,11 @@
 select * from (
- select 'rls' k, (select string_agg(c.relname||':rls='||c.relrowsecurity::text, ', ' order by c.relname)
-   from pg_class c join pg_namespace n on n.oid=c.relnamespace
-   where n.nspname='public' and c.relname in ('notifications','orders','commissions','marketers','customers','customer_cashback','profiles')) v
+ select 'src_'||p.proname k, left(regexp_replace(p.prosrc,'\s+',' ','g'), 900) v
+ from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+ where n.nspname='public' and p.proname in ('orders_notify_marketer','payouts_notify_marketer','notifications_push','products_notify_marketers','notify_admins','admin_notify')
  union all
- select 'notif_policies', (select coalesce(string_agg(p.polname::text||'['||p.polcmd::text||']'||coalesce(pg_get_expr(p.polqual, p.polrelid),''), ' | '),'-')
-   from pg_policy p join pg_class c on c.oid=p.polrelid where c.relname='notifications')
+ select 'users', string_agg(email||'/'||coalesce(raw_user_meta_data->>'full_name','-'), ' | ') from auth.users
  union all
- select 'notif_fns', (select coalesce(string_agg(p.proname||'('||pg_get_function_identity_arguments(p.oid)||')', ', '),'-')
-   from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-   where n.nspname='public' and p.prosrc ilike '%notifications%')
+ select 'marketers', (select string_agg(coalesce(email,'-')||':'||coalesce(ref_code,'-'), ' | ') from marketers)
  union all
- select 'counts', (select 'orders='||count(*) from orders)||' '||(select 'marketers='||count(*) from marketers)||' '||
-   (select 'customers='||count(*) from customers)||' '||(select 'commissions='||count(*) from commissions)||' '||
-   (select 'products='||count(*) from products)||' '||(select 'notifications='||count(*) from notifications)||' '||
-   (select 'auth_users='||count(*) from auth.users)||' '||(select 'profiles='||count(*) from profiles)
+ select 'customers', (select string_agg(coalesce(email,'-')||':'||coalesce(phone,'-'), ' | ') from customers)
 ) x;
