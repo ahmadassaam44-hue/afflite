@@ -1,13 +1,4 @@
 {
- "at": "2026-12-14T20:28:05Z",
- "rows": [
-  {
-   "k": "notif_cols",
-   "v": "id:bigint, user_email:text, title:text, body:text, read:boolean, created_at:timestamp with time zone"
-  },
-  {
-   "k": "tables",
-   "v": "ai_cache,ai_jobs,ai_model_health,app_admins,app_docs,app_settings,bonus_grants,bonus_tiers,bot_faq,categories,commissions,cust_requests,cust_withdrawals,customer_cashback,customers,homepage_slides,landing_pages,marketer_products,marketer_stores,marketers,notifications,order_messages,orders,payouts,platforms,product_hits,product_requests,product_views,products,profiles,reviews,services,shipping,shipping_rates,site_news,site_stats,site_users,tickets"
-  }
- ]
+ "at": "2026-12-14T20:29:10Z",
+ "error": "{\"message\":\"Failed to run sql query: ERROR:  42725: operator is not unique: text || \\\"char\\\"\\nLINE 6:  select 'policies', coalesce(string_agg(p.polname||'['||p.polcmd||']'||pg_get_expr(p.polqual, p.polrelid), ' | '),'-')\\n                                                              ^\\nHINT:  Could not choose a best candidate operator. You might need to add explicit type casts.\\n\"}"
 }
