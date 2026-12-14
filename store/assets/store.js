@@ -1541,15 +1541,33 @@
       $('#sortSel').onchange = function () { state.sort = this.value; SHOWN = PAGE; paint(); };
     }
 
-    window.SB.allProducts().then(function (all) { window.__all = all; paint(); })
-      .catch(function (e) {
-        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
+    /* 1) لو فيه نسخة محفوظة بنرسمها فورًا (الصفحة مش بتفضل فاضية) */
+    var cached = window.SB.allProductsCached ? window.SB.allProductsCached() : null;
+    if (cached && cached.length) { window.__all = cached; paint(); }
+    else if (grid && !grid.children.length) {
+      grid.innerHTML = Array(6).join('<div class="sk-card" aria-hidden="true"></div>');
+    }
+    /* 2) بنجيب الأحدث؛ لو النت وقع بنعرض زرار إعادة المحاولة */
+    function loadProducts(force) {
+      if (grid && !grid.querySelector('.card')) {
+        grid.innerHTML = Array(6).join('<div class="sk-card" aria-hidden="true"></div>');
+      }
+      return window.SB.allProducts(force).then(function (all) {
+        window.__all = all || []; paint();
+      }).catch(function (e) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">المنتجات مش راضية تتحمل دلوقتي — اتأكد من النت وجرّب تاني.' +
+          '<br><button type="button" class="btn btn-brand btn-sm" id="prodRetry" style="margin-top:.6rem">جرّب تاني</button></div>';
+        var b = document.getElementById('prodRetry');
+        if (b) b.onclick = function () { loadProducts(true); };
       });
+    }
+    loadProducts(false);
     /* أرقام المبيعات والتقييمات للترتيب — لو مش متاحة بنرتب بالبدائل */
     if (window.SB.productsStats) {
       window.SB.productsStats().then(function (rows) {
         (rows || []).forEach(function (r) { stats[String(r.uid)] = r; });
-        paint();
+        /* مش بنعيد رسم الصفحة إلا لو الترتيب محتاج الأرقام دي */
+        if (state.sort === 'rate' || state.sort === 'views' || state.sort === 'best') paint();
       }).catch(function () {});
     }
 

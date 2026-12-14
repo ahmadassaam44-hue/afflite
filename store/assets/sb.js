@@ -83,6 +83,32 @@
     n = Number(n) || 0;
     return n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ج';
   }
+  /* ---------------- شبكة أمان للتحميل ----------------
+     مهلة زمنية + إعادة محاولة + كاش محلي، عشان المنتجات تظهر دايمًا. */
+  function fetchTO(url, opts, ms) {
+    opts = opts || {};
+    if (typeof AbortController === 'undefined' || opts.signal) return fetch(url, opts);
+    var ac = new AbortController();
+    opts.signal = ac.signal;
+    var t = setTimeout(function () { try { ac.abort(); } catch (e) {} }, ms || 18000);
+    return fetch(url, opts).then(function (r) { clearTimeout(t); return r; },
+      function (e) { clearTimeout(t); throw e; });
+  }
+  function retry(fn, tries, delay) {
+    tries = tries || 1; delay = delay || 700;
+    return fn().catch(function (e) {
+      if (tries <= 1) throw e;
+      return new Promise(function (res) { setTimeout(res, delay); })
+        .then(function () { return retry(fn, tries - 1, delay * 2); });
+    });
+  }
+  function cacheGet(k) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && v.at) ? v : null; } catch (e) { return null; }
+  }
+  function cacheSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify({ at: Date.now(), v: v })); } catch (e) {}
+  }
+
   function uid() {
     return 'ds-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
   }
@@ -378,53 +404,75 @@
   function listProducts(o) {
     o = o || {};
     var limit = o.limit || 24, offset = o.offset || 0;
-    return ping().then(function (mode) {
-      if (mode === 'demo') return { rows: [], total: 0, demo: true };
-      var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,is_active',
-        'order=rank_num.asc.nullslast,updated_at.desc'];
-      if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
-      return fetch(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
-        headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
-      }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        var total = totalFrom(r);
-        return r.json().then(function (rows) {
-          rows = rows.filter(function (r) { return r.is_active !== false; });
-          return { rows: rows.map(function (raw) {
-            var p = mapProduct(raw);
-            p.active = true;
-            return p;
-          }), total: total, demo: false };
+    var ck = 'ds_list_' + limit + '_' + offset + '_' + (o.q || '');
+    var hit = cacheGet(ck);
+    if (hit && !o.fresh && (Date.now() - hit.at) < 180000) return Promise.resolve(hit.v);
+    var run = function () {
+      return ping().then(function (mode) {
+        if (mode === 'demo') return { rows: [], total: 0, demo: true };
+        var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,is_active',
+          'order=rank_num.asc.nullslast,updated_at.desc'];
+        if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
+        return fetchTO(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
+          headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
+        }, 18000).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          var total = totalFrom(r);
+          return r.json().then(function (rows) {
+            rows = (rows || []).filter(function (x) { return x.is_active !== false; });
+            return { rows: rows.map(function (raw) {
+              var p = mapProduct(raw);
+              p.active = true;
+              return p;
+            }), total: total, demo: false };
+          });
         });
       });
-    });
+    };
+    return retry(run, 3, 700).then(function (res) { cacheSet(ck, res); return res; })
+      .catch(function (e) { if (hit) return hit.v; throw e; });
   }
 
   /* ---------------- منتج واحد + منتجات مشابهة ---------------- */
   var allCache = null;
+  var ALL_KEY = 'ds_all_products_v2';
+  function allProductsCached() {
+    if (allCache) return allCache;
+    var hit = cacheGet(ALL_KEY);
+    if (hit && hit.v && hit.v.length) { allCache = hit.v; return allCache; }
+    return null;
+  }
   function allProducts(force) {
     if (!force && allCache) return Promise.resolve(allCache);
-    return ping().then(function (mode) {
-      if (mode === 'demo') return [];
-      var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
-        '&limit=600&order=rank_num.asc.nullslast';
-      return fetch(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() })
-        .then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (rows) {
-          rows = rows.filter(function (r) { return r.is_active !== false; });
-          allCache = rows.map(function (raw) {
-            var p = mapProduct(raw);
-            p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
-            p.short_code = raw.short_code || '';
-            p.colors = (Array.isArray(raw.colors) ? raw.colors : []).filter(Boolean);
-            p.sizes = (Array.isArray(raw.sizes) ? raw.sizes : []).filter(Boolean);
-            p.material = raw.material || '';
-            p.warranty = raw.warranty || '';
-            p.active = raw.is_active !== false;
-            return p;
-          });
-          return allCache;
-        });
+    var run = function () {
+      return ping().then(function (mode) {
+        if (mode === 'demo') return [];
+        var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
+          '&limit=600&order=rank_num.asc.nullslast';
+        return fetchTO(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() }, 20000)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      });
+    };
+    return retry(run, 3, 800).then(function (rows) {
+      rows = (rows || []).filter(function (r) { return r.is_active !== false; });
+      allCache = rows.map(function (raw) {
+        var p = mapProduct(raw);
+        p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
+        p.short_code = raw.short_code || '';
+        p.colors = (Array.isArray(raw.colors) ? raw.colors : []).filter(Boolean);
+        p.sizes = (Array.isArray(raw.sizes) ? raw.sizes : []).filter(Boolean);
+        p.material = raw.material || '';
+        p.warranty = raw.warranty || '';
+        p.active = raw.is_active !== false;
+        return p;
+      });
+      cacheSet(ALL_KEY, allCache);
+      return allCache;
+    }).catch(function (e) {
+      /* فشل النت؟ بنعرض آخر نسخة محفوظة بدل شاشة فاضية */
+      var hit = cacheGet(ALL_KEY);
+      if (hit && hit.v && hit.v.length) { allCache = hit.v; return allCache; }
+      throw e;
     });
   }
 
@@ -1683,6 +1731,8 @@
     myNotifs: myNotifs,
     isMktConfirmed: isMktConfirmed,
     confirmMarketer: confirmMarketer,
+    allProductsCached: allProductsCached,
+    retry: retry,
     notifsRead: notifsRead,
     adminNotify: adminNotify,
     visitorId: visitorId,
