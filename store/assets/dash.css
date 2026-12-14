@@ -846,60 +846,29 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 }
 
 /* ==========================================================
-   جولة 61: لوحة المسوّق والأدمن على الموبايل
-   القائمة بقت «شريط جانبي ثابت» في الجنب (زي الكمبيوتر) —
-   مش بتفتح فوق المحتوى خالص، ومعاها المحتوى والأرقام المهمة.
+   جولة 62: قايمة اللوحة على الموبايل = درج جانبي
+   بتفتح من الجنب، تختار منها، تتقفل لوحدها وتفتح الصفحة.
    ========================================================== */
 @media (max-width:820px){
-  /* --- القايمة الجانبية: عمود ثابت 76px --- */
   .dash-side, .adm-side{
-    position:fixed !important; inset-inline-start:0 !important; top:0 !important; bottom:0 !important;
-    height:100vh !important; width:76px !important; flex:0 0 76px !important;
-    padding:.5rem .22rem calc(.6rem + env(safe-area-inset-bottom)) !important;
-    margin:0 !important; border-radius:0 !important; border:0 !important;
-    border-inline-end:1px solid rgba(255,255,255,.08) !important;
-    overflow-y:auto !important; overflow-x:hidden !important;
-    transform:none !important; z-index:60 !important;
-    box-shadow:2px 0 14px rgba(10,14,25,.16) !important;
-    -webkit-overflow-scrolling:touch;
+    position:fixed !important;
+    inset-inline-start:0 !important; top:0 !important;
+    height:100vh !important; width:min(80vw, 296px) !important; flex:0 0 auto !important;
+    z-index:95 !important; overflow-y:auto !important;
+    transition:transform .22s ease !important;
+    box-shadow:0 16px 44px rgba(10,14,25,.34) !important;
   }
-  html[dir=rtl] .dash-side, html[dir=rtl] .adm-side{transform:none !important}
-  .dash-side::-webkit-scrollbar, .adm-side::-webkit-scrollbar{width:0; display:none}
+  html[dir=rtl] .dash-side, html[dir=rtl] .adm-side{transform:translateX(105%)}
+  html:not([dir=rtl]) .dash-side, html:not([dir=rtl]) .adm-side{transform:translateX(-105%)}
+  .dash-side.open, .adm-side.open{transform:none !important}
+  .dash-mask, .adm-mask{z-index:90 !important}
+  .dash-burger{display:grid !important; place-items:center}
+  .ds-close{display:block !important}
+  .dash-main, .adm-main{margin-inline-start:0 !important; width:auto !important; max-width:none !important}
 
-  /* كل زرار: أيقونة فوق واسم صغير تحتها */
-  .dash-side .ds-nav, .adm-side .ds-nav{display:flex; flex-direction:column; gap:.18rem; padding-bottom:1rem}
-  .dash-side .ds-tab, .adm-side .ds-tab{
-    flex-direction:column !important; justify-content:center !important; align-items:center !important;
-    gap:.15rem !important; padding:.45rem .05rem !important; border-radius:12px !important;
-    font-size:.56rem !important; line-height:1.2 !important; text-align:center !important;
-    min-height:50px;
-  }
-  .dash-side .ds-tab .ic, .adm-side .ds-tab .ic{width:auto !important; flex:0 0 auto !important; font-size:1.15rem !important}
-  .dash-side .ds-tab span:not(.ic), .adm-side .ds-tab span:not(.ic){
-    display:block !important; flex:none !important; font-size:.56rem !important; font-weight:800 !important;
-    max-width:68px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  /* الحاجات اللي ملهاش لازمة في العمود الضيّق */
-  .dash-side .ds-user, .adm-side .ds-user,
-  .dash-side .ds-user-info, .adm-side .ds-user-info,
-  .dash-side .ds-sec, .adm-side .ds-sec,
-  .dash-side .ds-logo b, .adm-side .ds-logo b,
-  .dash-side .ds-logo small, .adm-side .ds-logo small,
-  .dash-side .ds-close, .adm-side .ds-close,
-  .dash-side .pill-n, .adm-side .pill-n{display:none !important}
-  .dash-side .ds-brand, .adm-side .ds-brand{justify-content:center; padding:.15rem 0 .55rem}
-  .dash-side .logo-mark, .adm-side .logo-mark{width:34px; height:34px; border-radius:11px; font-size:.85rem}
-  /* مفيش فتح فوق المحتوى ولا ماسك */
-  .dash-burger, .dash-mask, .adm-mask{display:none !important}
-  body.ds-open .dash-side, body.ds-open .adm-side{
-    width:76px !important; flex-basis:76px !important; box-shadow:2px 0 14px rgba(10,14,25,.16) !important;
-  }
-
-  /* --- المحتوى جنب القايمة --- */
-  .dash-main, .adm-main{margin-inline-start:76px !important; width:auto !important; max-width:none !important}
+  /* المحتوى نفسه */
   .dash-top, .adm-main .dash-top{
-    position:sticky; top:0; z-index:30; padding:.5rem .55rem !important; gap:.4rem;
-    flex-wrap:wrap; border-radius:0;
+    padding:.5rem .55rem !important; gap:.4rem; flex-wrap:wrap; border-radius:0;
   }
   .dash-top-title{flex:1 1 auto; min-width:0}
   .dash-top-title b{font-size:.9rem !important}
@@ -908,8 +877,6 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   .dash-top-actions .btn{white-space:nowrap; padding:.35rem .55rem; font-size:.75rem}
   .dash-top-actions .ic-btn{width:34px; height:34px; flex:0 0 34px}
   .role-chip{display:none !important}
-
-  /* --- المحتوى نفسه: أرقام واضحة ٢ في الصف --- */
   .dash-content, .adm-main .dash-content{padding:.7rem .6rem 2rem !important}
   .dash-box, .panel{padding:.7rem .65rem !important; border-radius:14px !important; margin-bottom:.7rem}
   .db-head{gap:.35rem; flex-wrap:wrap}
@@ -925,19 +892,11 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   .calc-grid{grid-template-columns:1fr !important}
   .db-actions{width:100%}
   .db-actions input[type=search]{width:100%; min-width:0}
-  .mini-list .ml-row, .dash-list-row{flex-wrap:wrap; gap:.3rem}
-  .modal-card, .ds-modal, .dash-modal{max-width:calc(100vw - 1.6rem) !important}
 }
-
-/* شاشات صغيرة جدًا (320–380px) */
 @media (max-width:380px){
-  .dash-side, .adm-side{width:66px !important; flex-basis:66px !important}
-  .dash-main, .adm-main{margin-inline-start:66px !important}
-  .dash-side .ds-tab span:not(.ic), .adm-side .ds-tab span:not(.ic){font-size:.5rem !important; max-width:58px}
+  .dash-side, .adm-side{width:86vw !important}
   .kpi b{font-size:.92rem !important}
 }
-
-/* شاشات كبيرة: سايد بار واسع ومحتوى مريح */
 @media (min-width:1200px){
   .dash-side, .adm-side{width:290px; flex:0 0 290px}
   .dash-content, .adm-main .dash-content{padding:1.2rem 1.4rem 1.8rem}

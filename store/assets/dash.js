@@ -365,6 +365,23 @@
     { k: 'gift',   l: 'هدايا',              m: ['gift', 'هدايا'] }
   ];
   var MCAT_OTHER = { k: 'other', l: 'أقسام أخرى' };
+  /* لينك صفحة المنتج زي ما العميل بيشوفها (بكود المسوّق عشان الطلب يتحسبله) */
+  function b64u(v) {
+    try {
+      return btoa(unescape(encodeURIComponent(String(v))))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) { return ''; }
+  }
+  function custHref(p, price) {
+    var ref = (ST.profile && ST.profile.ref_code) ? String(ST.profile.ref_code) : '';
+    var code = p && (p.short_code || p.code) ? String(p.short_code || p.code) : '';
+    var href = code ? ('s.html?c=' + encodeURIComponent(code))
+                    : (b64u(p.uid) ? ('s.html?p=' + b64u(p.uid)) : 'products.html');
+    if (ref) href += '&r=' + encodeURIComponent(ref);
+    if (price) href += '&pr=' + encodeURIComponent(price);
+    return href;
+  }
+
   function mcatOf(p) {
     var raw = String((p && p.category) || '').toLowerCase();
     if (!raw) return MCAT_OTHER;
@@ -529,6 +546,7 @@
           '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
           '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
           '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-slprice="' + esc(p.uid) + '" title="حدّد السعر وخُد اللينك" aria-label="حدّد السعر وخُد اللينك">🔗</button>' +
+          '<a class="btn btn-soft btn-sm mcat-ic" target="_blank" rel="noopener" href="' + esc(custHref(p)) + '" title="افتح صفحة المنتج زي العميل" aria-label="معاينة كعميل">👁️</a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -623,6 +641,7 @@
         '<button type="button" class="btn btn-brand" data-corder="' + esc(p.uid) + '">اطلب الأوردر</button>' +
         '<button type="button" class="btn btn-soft" id="pvCopy2">🔗 انسخ اللينك</button>' +
         '<a class="btn btn-soft" id="pvOpen" href="#" target="_blank" rel="noopener">افتح بالسعر ده ↗</a>' +
+        '<a class="btn btn-soft" id="pvCust" href="' + esc(custHref(p)) + '" target="_blank" rel="noopener">👁️ زي العميل</a>' +
       '</div>';
     openModal('prodView');
     bindSellBox(p);
