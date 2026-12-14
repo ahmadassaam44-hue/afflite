@@ -1,11 +1,11 @@
 {
- "at": "2026-12-14T18:43:31Z",
+ "at": "2026-12-14T18:53:59Z",
  "targets": {
   "main": {
    "skipped": "new-only في رسالة الكوميت — مش بنرفع على القديم"
   },
   "new": {
-   "at": "2026-12-14T18:43:31Z",
+   "at": "2026-12-14T18:53:59Z",
    "uploaded": 106,
    "failed": [],
    "checks": {
@@ -82,8 +82,8 @@
      "remote": 33628
     },
     "assets/sb.js": {
-     "local": 86038,
-     "remote": 0
+     "local": 86170,
+     "remote": 86170
     },
     "assets/theme.css": {
      "local": 39612,
