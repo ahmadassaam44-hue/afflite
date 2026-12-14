@@ -1,10 +1,64 @@
 {
- "at": "2026-12-14T12:45:38Z",
+ "at": "2026-12-14T12:46:38Z",
  "rows": [
   {
-   "p3": {
-    "model": "gemini-3.5-flash",
-    "status": "pending"
+   "diag": {
+    "jobs": [
+     {
+      "id": "dfc6bb96-4aa0-4179-b920-3148fc258bd3",
+      "err": "",
+      "model": "gemini-3.5-flash",
+      "status": "pending",
+      "created_at": "2026-12-14T12:45:39.41645+00:00"
+     },
+     {
+      "id": "cd6e3d80-28c2-4c35-a054-a2a5bb0942ae",
+      "err": "الموديل ماردّش في 12 ثانية — جرّبنا اللي بعده",
+      "model": "gemini-2.5-flash",
+      "status": "error",
+      "created_at": "2026-12-14T12:28:17.165702+00:00"
+     },
+     {
+      "id": "9afd3cee-7e25-4f24-879d-415a43163f16",
+      "err": "Request contains an invalid argument.",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "created_at": "2026-12-14T12:16:46.56904+00:00"
+     }
+    ],
+    "resp": [
+     {
+      "c": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer avai",
+      "id": 157,
+      "status_code": 404
+     },
+     {
+      "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمو",
+      "id": 156,
+      "status_code": 200
+     },
+     {
+      "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمو",
+      "id": 155,
+      "status_code": 200
+     },
+     {
+      "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمو",
+      "id": 154,
+      "status_code": 200
+     },
+     {
+      "c": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Sp",
+      "id": 153,
+      "status_code": 503
+     },
+     {
+      "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عمو",
+      "id": 152,
+      "status_code": 200
+     }
+    ],
+    "health": []
    }
   }
  ]
