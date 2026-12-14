@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T13:12:39Z",
+ "at": "2026-12-14T13:17:35Z",
  "rows": [
   {
    "i": 0,
@@ -60,19 +60,40 @@
   {
    "i": 8,
    "st": "pending",
-   "mdl": "gemini-flash-latest",
+   "mdl": "gemini-3.5-flash",
    "note": "true",
    "txt": ""
   },
   {
    "i": 9,
    "st": "pending",
-   "mdl": "gemini-flash-lite-latest",
+   "mdl": "gemini-3.5-flash-lite",
    "note": "true",
    "txt": ""
   },
   {
    "i": 10,
+   "st": "pending",
+   "mdl": "gemini-flash-latest",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 11,
+   "st": "pending",
+   "mdl": "gemini-flash-lite-latest",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 12,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 13,
    "st": "error",
    "mdl": null,
    "note": "",
