@@ -1,33 +1,16 @@
 {
- "at": "2026-12-14T12:40:13Z",
+ "at": "2026-12-14T12:40:54Z",
  "rows": [
   {
-   "key": "shopmart",
-   "name": "شوب مارت"
-  },
-  {
-   "key": "safqa",
-   "name": "صفقة"
-  },
-  {
-   "key": "vendoor",
-   "name": "فين-دور"
-  },
-  {
-   "key": "timehand",
-   "name": "تايم هاند"
-  },
-  {
-   "key": "m5zoon",
-   "name": "مخزون"
-  },
-  {
-   "key": "ledger",
-   "name": "ليدجر"
-  },
-  {
-   "key": "angazny",
-   "name": "أنجزني"
+   "uid": "demo-admin-landing",
+   "platform": "shopmart",
+   "name": "منتج تجربة — أدمن لاند (Test)",
+   "price_num": "199",
+   "commission_num": "40",
+   "stock_num": "999",
+   "is_active": true,
+   "short_code": "ADMDEMO",
+   "rank_num": 1
   }
  ]
 }
