@@ -1,7 +1,12 @@
 {
- "at": "2026-12-14T11:21:47Z",
- "uploaded": 106,
- "failed": [],
+ "at": "2026-12-14T11:32:13Z",
+ "uploaded": 105,
+ "failed": [
+  [
+   "/egytvpro.ct.ws/htdocs/store/assets/icons/favicon-32.png",
+   "553 Can't open that file: Permission denied"
+  ]
+ ],
  "removed_stale": [],
  "checks": {
   "index.html": {
@@ -9,12 +14,12 @@
    "remote": 4145
   },
   "products.html": {
-   "local": 5594,
-   "remote": 5594
+   "local": 5674,
+   "remote": 5674
   },
   "product.html": {
-   "local": 6403,
-   "remote": 6403
+   "local": 6468,
+   "remote": 6468
   },
   "order.html": {
    "local": 5966,
@@ -34,11 +39,11 @@
   },
   "reset.html": {
    "local": 4679,
-   "remote": 0
+   "remote": 4679
   },
   "marketer.html": {
    "local": 53279,
-   "remote": 53279
+   "remote": 0
   },
   ".htaccess": {
    "local": 1556,
@@ -69,16 +74,16 @@
    "remote": 145114
   },
   "assets/store.js": {
-   "local": 137751,
-   "remote": 137751
+   "local": 140962,
+   "remote": 140962
   },
   "assets/store.css": {
    "local": 33628,
-   "remote": 33628
+   "remote": 0
   },
   "assets/sb.js": {
-   "local": 75572,
-   "remote": 75572
+   "local": 76593,
+   "remote": 76593
   },
   "assets/theme.css": {
    "local": 34764,
