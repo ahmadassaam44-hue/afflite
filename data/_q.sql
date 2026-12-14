@@ -1,3 +1,4 @@
+-- sb-query check
 select jsonb_build_object(
   'ai_model', (select value from public.app_settings where key='ai_model'),
   'poll_17s', position('17 seconds' in pg_get_functiondef('public.ai_chat_poll(uuid)'::regprocedure)) > 0,
