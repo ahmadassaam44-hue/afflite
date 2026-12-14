@@ -22,6 +22,7 @@ jobs:
       - name: تحقّق
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
@@ -29,7 +30,8 @@ jobs:
           import os, ftplib, posixpath, json, time, hashlib, io
           import os, ftplib, posixpath, json, time, hashlib, io
           HOST=os.environ['FTP_HOST']; USER=os.environ['FTP_USER']; PASS=os.environ['FTP_PASS']
-          ROOTS=[('main','/egytvpro.ct.ws/htdocs'),('new','/lang.great-site.net/htdocs')]
+          _msg=(os.environ.get('COMMIT_MSG') or '').lower()
+          ROOTS=[('new','/lang.great-site.net/htdocs')] if 'new-only' in _msg else [('main','/egytvpro.ct.ws/htdocs'),('new','/lang.great-site.net/htdocs')]
           root=ROOTS[0][1]
           files=['index.html','products.html','product.html','order.html','login.html','register.html',
                  'account.html','marketer.html','forgot.html','reset.html','sw.js','.htaccess',
@@ -100,6 +102,7 @@ jobs:
               res['sites'][name]={'ok':sum(1 for v in out.values() if v['same']), 'total':len(out),
                                   'fixed':fixed, 'diff':[k for k,v in out.items() if not v['same']], 'checks':out}
               if name=='main': main_out=out; main_fixed=fixed
+              elif not main_out: main_out=out; main_fixed=fixed
           out=main_out; fixed=main_fixed
           res['checks']=out
           res['ok']=sum(1 for v in out.values() if v['same'])
@@ -133,3 +136,5 @@ jobs:
 # t: 1803
 
 # t: 1806
+
+# t: 1825
