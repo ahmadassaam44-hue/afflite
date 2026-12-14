@@ -1,8 +1,8 @@
 {
- "at": "2026-12-14T13:55:20Z",
+ "at": "2026-12-14T14:06:31Z",
  "targets": {
   "main": {
-   "at": "2026-12-14T13:55:20Z",
+   "at": "2026-12-14T14:06:31Z",
    "uploaded": 106,
    "failed": [],
    "checks": {
@@ -12,7 +12,7 @@
     },
     "products.html": {
      "local": 5671,
-     "remote": 0
+     "remote": 5671
     },
     "product.html": {
      "local": 6453,
@@ -40,7 +40,7 @@
     },
     "marketer.html": {
      "local": 54612,
-     "remote": 54612
+     "remote": 0
     },
     ".htaccess": {
      "local": 3189,
@@ -64,7 +64,7 @@
     },
     "assets/shop.js": {
      "local": 15837,
-     "remote": 0
+     "remote": 15837
     },
     "assets/dash.js": {
      "local": 149959,
@@ -76,15 +76,15 @@
     },
     "assets/store.css": {
      "local": 33628,
-     "remote": 0
+     "remote": 33628
     },
     "assets/sb.js": {
      "local": 79763,
      "remote": 79763
     },
     "assets/theme.css": {
-     "local": 37917,
-     "remote": 37917
+     "local": 38552,
+     "remote": 38552
     },
     "assets/style.css": {
      "local": 40842,
@@ -112,7 +112,7 @@
    "removed_stale": []
   },
   "new": {
-   "at": "2026-12-14T13:57:26Z",
+   "at": "2026-12-14T14:08:49Z",
    "uploaded": 0,
    "failed": [],
    "checks": {},
@@ -133,7 +133,7 @@
   },
   "products.html": {
    "local": 5671,
-   "remote": 0
+   "remote": 5671
   },
   "product.html": {
    "local": 6453,
@@ -161,7 +161,7 @@
   },
   "marketer.html": {
    "local": 54612,
-   "remote": 54612
+   "remote": 0
   },
   ".htaccess": {
    "local": 3189,
@@ -185,7 +185,7 @@
   },
   "assets/shop.js": {
    "local": 15837,
-   "remote": 0
+   "remote": 15837
   },
   "assets/dash.js": {
    "local": 149959,
@@ -197,15 +197,15 @@
   },
   "assets/store.css": {
    "local": 33628,
-   "remote": 0
+   "remote": 33628
   },
   "assets/sb.js": {
    "local": 79763,
    "remote": 79763
   },
   "assets/theme.css": {
-   "local": 37917,
-   "remote": 37917
+   "local": 38552,
+   "remote": 38552
   },
   "assets/style.css": {
    "local": 40842,
