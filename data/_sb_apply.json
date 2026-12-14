@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T20:36:19Z",
+ "at": "2026-12-14T23:27:23Z",
  "steps": [
   {
    "step": "migration",
@@ -252,6 +252,10 @@
    "ok": true
   },
   {
+   "step": "hero_banner_20270304",
+   "ok": true
+  },
+  {
    "step": "demo_product_check",
    "ok": true
   },
@@ -413,8 +417,7 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
+   "ok": true
   },
   {
    "step": "app_admins_list",
@@ -560,8 +563,8 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 2,
-    "stores": 0,
+    "users": 5,
+    "stores": 1,
     "landings": 0
    }
   }
@@ -621,6 +624,7 @@
   }
  ],
  "notifs_links": [],
+ "hero_banner": [],
  "demo_prod": [],
  "ai_key_set": null,
  "admin_pw_sync": {
@@ -639,17 +643,29 @@
      "bot_faq": 0,
      "payouts": 0,
      "products": 159,
-     "settings": 14,
-     "marketers": 2,
+     "settings": 15,
+     "marketers": 4,
      "customer_cashback": 0
     },
     "emails": [
+     {
+      "e": "admin@lang.com",
+      "n": 1
+     },
+     {
+      "e": "essahm827@gmail.com",
+      "n": 1
+     },
+     {
+      "e": "ahmadassaam44@gmail.com",
+      "n": 1
+     },
      {
       "e": "wafferlyx@gmail.com",
       "n": 1
      },
      {
-      "e": "admin@lang.com",
+      "e": "asd@gmail.com",
       "n": 1
      }
     ],
@@ -658,8 +674,8 @@
      "version": "1.3"
     },
     "auth_diag": {
-     "users": 2,
-     "identities": 2,
+     "users": 5,
+     "identities": 5,
      "auth_triggers": []
     },
     "null_diff": null,
@@ -681,7 +697,7 @@
      "uid"
     ],
     "admin_orders": 0,
-    "admin_stores": 0,
+    "admin_stores": 1,
     "ai_status_ok": true,
     "admin_payouts": 0,
     "auth_role_cfg": [
@@ -702,7 +718,7 @@
     "categories_all": 9,
     "cust_cb_lookup": "{\"ok\": true, \"paid\": 0, \"rows\": [], \"phone\": \"01000000000\", \"pending\": 0, \"available\": 0}",
     "admin_customers": 0,
-    "admin_marketers": 2,
+    "admin_marketers": 4,
     "auth_users_cols": [
      "instance_id:uuid",
      "id:uuid",
@@ -740,7 +756,7 @@
      "deleted_at:timestamp with time zone",
      "is_anonymous:boolean"
     ],
-    "admin_users_list": 2,
+    "admin_users_list": 5,
     "auth_identities_cols": [
      "provider_id:text",
      "user_id:uuid",
@@ -933,14 +949,14 @@
  ],
  "auth_insert": [
   {
-   "id": "391453d4-0748-4263-97b2-5ac9acce6c14",
+   "id": "b6fff80a-ceeb-488b-8b88-01eefee1a8a7",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "391453d4-0748-4263-97b2-5ac9acce6c14"
+   "user_id": "b6fff80a-ceeb-488b-8b88-01eefee1a8a7"
   }
  ],
  "short_codes": [
@@ -966,7 +982,7 @@
   ],
   "marketers": [
    {
-    "n": 2
+    "n": 4
    }
   ],
   "profiles": [
@@ -1107,11 +1123,11 @@
   },
   {
    "tablename": "categories",
-   "policyname": "cat_read"
+   "policyname": "categories_public_read"
   },
   {
    "tablename": "categories",
-   "policyname": "categories_public_read"
+   "policyname": "cat_read"
   },
   {
    "tablename": "commissions",
@@ -1131,15 +1147,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -1147,19 +1159,23 @@
   },
   {
    "tablename": "orders",
+   "policyname": "orders_own_read"
+  },
+  {
+   "tablename": "orders",
    "policyname": "orders_guest_insert"
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "payouts",
-   "policyname": "payouts_own_read"
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_insert"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_read"
   },
   {
    "tablename": "platforms",
@@ -1175,10 +1191,6 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public write"
-  },
-  {
-   "tablename": "product_views",
    "policyname": "public read"
   },
   {
@@ -1186,16 +1198,12 @@
    "policyname": "public update"
   },
   {
+   "tablename": "product_views",
+   "policyname": "public write"
+  },
+  {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_read"
   },
   {
    "tablename": "reviews",
@@ -1203,7 +1211,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_read"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public insert"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public read"
   },
   {
    "tablename": "services",
@@ -1443,7 +1459,13 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": null,
+ "t_admin_update_noop": [
+  {
+   "ok": {
+    "ok": true
+   }
+  }
+ ],
  "app_admins": [
   {
    "email": "wafferlyx@gmail.com",
@@ -1451,7 +1473,7 @@
   },
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 20:37:21.309509+00"
+   "created_at": "2026-12-14 23:28:02.009271+00"
   }
  ],
  "admin_auth_user": [
@@ -1472,7 +1494,7 @@
  ],
  "auth_users_total": [
   {
-   "n": 2
+   "n": 5
   }
  ],
  "mk_profile_cols": [
@@ -1495,9 +1517,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "DFCA6D0",
+    "ref_code": "E81A780",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T20:40:15.479582+00:00",
+    "created_at": "2026-12-14T23:30:21.73953+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1678,7 +1700,7 @@
  ],
  "t_admin_lists": [
   {
-   "marketers": 2,
+   "marketers": 4,
    "is_admin": "true",
    "del_fn": "admin_order_delete"
   }
@@ -1782,8 +1804,11 @@
     "hero_sub": "الدفع عند الاستلام — شحن لكل المحافظات ",
     "pay_note": "الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.",
     "foot_note": "شحن لكل المحافظات — دفع عند الاستلام",
+    "hero_link": "",
     "ship_note": "الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.",
-    "site_name": "لانج-lang",
+    "site_name": "لانج-LANG",
+    "hero_image": "",
+    "hero_items": "",
     "hero_title": "منتجات بيتية وإلكترونيات بأسعار واضحة",
     "site_phone": "",
     "support_wa": "01507778077",
@@ -1794,7 +1819,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "7AF9BDB"
+   "rc": "B074B40"
   }
  ],
  "t_cleanup_smoke": [
