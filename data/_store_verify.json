@@ -1,18 +1,13 @@
 {
- "at": "2026-12-14T19:55:10Z",
+ "at": "2026-12-14T20:01:23Z",
  "sites": {
   "main": {
-   "ok": 18,
+   "ok": 19,
    "total": 19,
    "fixed": [
-    "products.html",
-    "account.html",
-    ".htaccess",
-    "assets/store.css"
-   ],
-   "diff": [
     "marketer.html"
    ],
+   "diff": [],
    "checks": {
     "index.html": {
      "local": "3ab2bf718849dca55180ef67dff08c19",
@@ -21,10 +16,8 @@
     },
     "products.html": {
      "local": "7972ed449a41701ab290c67bc058ba28",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "7972ed449a41701ab290c67bc058ba28",
-     "same": true,
-     "upload": "ok"
+     "remote": "7972ed449a41701ab290c67bc058ba28",
+     "same": true
     },
     "product.html": {
      "local": "350e6b31523b1a10d410fb07ce736a58",
@@ -48,16 +41,14 @@
     },
     "account.html": {
      "local": "ab961385ab698b29404c84c85ebbb56e",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "ab961385ab698b29404c84c85ebbb56e",
-     "same": true,
-     "upload": "ok"
+     "remote": "ab961385ab698b29404c84c85ebbb56e",
+     "same": true
     },
     "marketer.html": {
      "local": "c439cb2d003b5d2f2b9f2476aedbd926",
      "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-     "same": false,
+     "remote_after": "c439cb2d003b5d2f2b9f2476aedbd926",
+     "same": true,
      "upload": "ok"
     },
     "forgot.html": {
@@ -77,10 +68,8 @@
     },
     ".htaccess": {
      "local": "f6e9e2bb8be32154941af17b1644d40d",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "f6e9e2bb8be32154941af17b1644d40d",
-     "same": true,
-     "upload": "ok"
+     "remote": "f6e9e2bb8be32154941af17b1644d40d",
+     "same": true
     },
     "assets/store.js": {
      "local": "b759d40cc0ecfe4fea4cb82de671219e",
@@ -104,10 +93,8 @@
     },
     "assets/store.css": {
      "local": "7b3d51765dafd2d7a9c5db7a3e0184d3",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "7b3d51765dafd2d7a9c5db7a3e0184d3",
-     "same": true,
-     "upload": "ok"
+     "remote": "7b3d51765dafd2d7a9c5db7a3e0184d3",
+     "same": true
     },
     "assets/dash.css": {
      "local": "1b2d31f6230ffc4df88fdb9e07fb83b2",
@@ -124,9 +111,7 @@
   "new": {
    "ok": 19,
    "total": 19,
-   "fixed": [
-    "assets/sb.js"
-   ],
+   "fixed": [],
    "diff": [],
    "checks": {
     "index.html": {
@@ -201,10 +186,8 @@
     },
     "assets/sb.js": {
      "local": "2e33ce7dbadb1c391924131b215bdc51",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "2e33ce7dbadb1c391924131b215bdc51",
-     "same": true,
-     "upload": "ok"
+     "remote": "2e33ce7dbadb1c391924131b215bdc51",
+     "same": true
     },
     "assets/chrome.css": {
      "local": "761d5c3aa2ca5ececcff9a66d4fdb2ff",
@@ -237,10 +220,8 @@
   },
   "products.html": {
    "local": "7972ed449a41701ab290c67bc058ba28",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "7972ed449a41701ab290c67bc058ba28",
-   "same": true,
-   "upload": "ok"
+   "remote": "7972ed449a41701ab290c67bc058ba28",
+   "same": true
   },
   "product.html": {
    "local": "350e6b31523b1a10d410fb07ce736a58",
@@ -264,16 +245,14 @@
   },
   "account.html": {
    "local": "ab961385ab698b29404c84c85ebbb56e",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "ab961385ab698b29404c84c85ebbb56e",
-   "same": true,
-   "upload": "ok"
+   "remote": "ab961385ab698b29404c84c85ebbb56e",
+   "same": true
   },
   "marketer.html": {
    "local": "c439cb2d003b5d2f2b9f2476aedbd926",
    "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-   "same": false,
+   "remote_after": "c439cb2d003b5d2f2b9f2476aedbd926",
+   "same": true,
    "upload": "ok"
   },
   "forgot.html": {
@@ -293,10 +272,8 @@
   },
   ".htaccess": {
    "local": "f6e9e2bb8be32154941af17b1644d40d",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "f6e9e2bb8be32154941af17b1644d40d",
-   "same": true,
-   "upload": "ok"
+   "remote": "f6e9e2bb8be32154941af17b1644d40d",
+   "same": true
   },
   "assets/store.js": {
    "local": "b759d40cc0ecfe4fea4cb82de671219e",
@@ -320,10 +297,8 @@
   },
   "assets/store.css": {
    "local": "7b3d51765dafd2d7a9c5db7a3e0184d3",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "7b3d51765dafd2d7a9c5db7a3e0184d3",
-   "same": true,
-   "upload": "ok"
+   "remote": "7b3d51765dafd2d7a9c5db7a3e0184d3",
+   "same": true
   },
   "assets/dash.css": {
    "local": "1b2d31f6230ffc4df88fdb9e07fb83b2",
@@ -336,15 +311,10 @@
    "same": true
   }
  },
- "ok": 18,
+ "ok": 19,
  "total": 19,
  "fixed": [
-  "products.html",
-  "account.html",
-  ".htaccess",
-  "assets/store.css"
- ],
- "diff": [
   "marketer.html"
- ]
+ ],
+ "diff": []
 }
