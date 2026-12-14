@@ -250,20 +250,24 @@
 
   /* ---------------- فحص الاتصال ---------------- */
   function ping(tryNo) {
-    if (state.mode !== 'unknown') return Promise.resolve(state.mode);
+    /* الوضع المحسوب بيفضل صالح 45 ثانية بس — عشان لو النت فصل لحظة الصفحة مترجعش فاضية للآخر */
+    if (state.mode !== 'unknown' && state.modeAt && (Date.now() - state.modeAt) < 45000) {
+      return Promise.resolve(state.mode);
+    }
     tryNo = tryNo || 1;
-    return fetch(CONFIG.url + '/rest/v1/products?select=uid&limit=1', { headers: headers() })
+    return fetchTO(CONFIG.url + '/rest/v1/products?select=uid&limit=1', { headers: headers() }, 12000)
       .then(function (r) {
         /* أي رد من السيرفر (حتى 401/403) معناها الاتصال شغّال */
         state.mode = (r.ok || r.status === 401 || r.status === 403 || r.status === 400 || r.status === 416) ? 'online' : 'demo';
+        state.modeAt = Date.now();
         if (!r.ok) state.error = 'HTTP ' + r.status;
         return state.mode;
       })
       .catch(function (e) {
         state.error = (e && e.message) || 'لا يوجد اتصال';
-        if (tryNo >= 2) { state.mode = 'demo'; return state.mode; }
-        /* محاولة تانية بعد لحظة قبل ما نحكم إنه أوفلاين */
-        return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return ping(tryNo + 1); });
+        if (tryNo >= 3) { state.mode = 'demo'; state.modeAt = Date.now(); return state.mode; }
+        /* محاولة تانية وتالتة قبل ما نحكم إنه أوفلاين */
+        return new Promise(function (res) { setTimeout(res, 700 * tryNo); }).then(function () { return ping(tryNo + 1); });
       });
   }
 

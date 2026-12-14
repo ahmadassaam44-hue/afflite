@@ -133,17 +133,18 @@
     if (w) { var m = wishRead().length; w.textContent = m ? m.toLocaleString('en-US') : '0'; w.classList.toggle('on', m > 0); }
   }
 
-  function shopBarHtml() {
+  function shopBarHtml(skipNotif) {
     return '<div class="shop-bar">' +
       '<a class="ic-btn" href="cart.html" aria-label="سلة التسوق" title="سلة التسوق">🛒' +
         '<em class="ic-badge" id="cartBadge"></em></a>' +
       '<a class="ic-btn" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️' +
         '<em class="ic-badge" id="wishBadge"></em></a>' +
-      '<div class="notif-wrap">' +
-        '<button type="button" class="ic-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">🔔' +
-          '<em class="ic-badge" id="notifBadge"></em></button>' +
-        '<div class="notif-pop" id="notifPop" hidden></div>' +
-      '</div>' +
+      (skipNotif ? '' :
+        '<div class="notif-wrap">' +
+          '<button type="button" class="ic-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">🔔' +
+            '<em class="ic-badge" id="notifBadge"></em></button>' +
+          '<div class="notif-pop" id="notifPop" hidden></div>' +
+        '</div>') +
       '<button type="button" class="ic-btn ic-dl" id="pwaInstall" aria-label="تحميل التطبيق" ' +
         'title="تحميل التطبيق على الموبايل">⤓</button>' +
     '</div>';
@@ -282,6 +283,8 @@
 
   /* روابط الهيدر العلوي: بتختفي أزرار الدخول والتسجيل لما العميل يكون داخل بحسابه */
   function paintTopLinks() {
+    /* الشريط العلوي بقى شريط متحرك — مفيش لينكات دخول/تسجيل/واتساب فيه */
+    return;
     var bar = document.querySelector('.topbar .tb-links');
     if (!bar) return;
     var u = window.SB.user();
@@ -322,6 +325,47 @@
     return 'account.html';
   }
 
+  /* ---------- الشريط العلوي: شريط متحرك بلون واحد ---------- */
+  var _mqDone = false;
+  function marqueeTopbar() {
+    var bar = document.querySelector('.topbar');
+    if (!bar || _mqDone) return;
+    var promo = bar.querySelector('.tb-promo');
+    var links = bar.querySelector('.tb-links');
+    /* تسجيل الدخول / سجّل كمسوق / واتساب اتشالوا من الشريط */
+    if (links && links.parentNode) links.parentNode.removeChild(links);
+    if (!promo) return;
+    _mqDone = true;
+    var html = promo.innerHTML;
+    promo.innerHTML = html + html + html;
+    promo.classList.add('mq-track');
+    bar.classList.add('mq-bar');
+  }
+
+  /* ---------- لينك المسوّق في القائمة: «سجّل كمسوق» قبل التسجيل ---------- */
+  var _mktNavState = null;
+  function markNavMarketer() {
+    var apply = function (isMkt) {
+      _mktNavState = !!isMkt;
+      var links = document.querySelectorAll('#mainNav a[href="marketer.html"], .shop-bottom-nav a[href="marketer.html"]');
+      Array.prototype.forEach.call(links, function (a) {
+        a.textContent = isMkt ? 'لوحة المسوّق' : 'سجّل كمسوق';
+        if (!isMkt) a.setAttribute('href', 'register.html?as=marketer');
+        else a.setAttribute('href', 'marketer.html');
+      });
+      /* كارت «حسابي»: لو مش مسوّق بيبقى دعوة للتسجيل */
+      var accBtn = document.getElementById('accMktCta');
+      if (accBtn) {
+        accBtn.textContent = isMkt ? 'افتح لوحة المسوّق ‹' : 'سجّل كمسوق مجانًا ‹';
+        accBtn.setAttribute('href', isMkt ? 'marketer.html' : 'register.html?as=marketer');
+        accBtn.hidden = false;
+      }
+    };
+    if (!window.SB || !window.SB.user || !window.SB.user()) { apply(false); return; }
+    if (_mktNavState !== null) { apply(_mktNavState); return; }
+    if (window.SB.isMarketer) window.SB.isMarketer().then(apply).catch(function () { apply(false); });
+  }
+
   function paintActions() {
     paintTopLinks();
     var u0 = window.SB.user();
@@ -330,8 +374,15 @@
     var acts = $('#navActions');
     if (!acts) { paintShopBadges(); return; }
     var u = window.SB.user();
-    acts.innerHTML = shopBarHtml();
-    wireShop();
+    var isHome = (document.body.getAttribute('data-page') === 'home');
+    /* مش بنعيد بناء الهيدر لو موجود — التحديث بيبقى على العدادات بس (مفيش رفة) */
+    if (!acts.querySelector('.shop-bar')) {
+      acts.innerHTML = shopBarHtml(isHome);
+      wireShop();
+    }
+    paintShopBadges();
+    marqueeTopbar();
+    markNavMarketer();
   }
 
   /* حفظ كود الإحالة اللي جاي في اللينك — شغال دايم (مش 30 يوم) */
@@ -475,12 +526,8 @@
       paintActions();
       return window.SB.countProducts();
     }).then(function (n) {
+      /* عدد المنتجات مش بيغير شكل القائمة — منعًا لإعادة الرسم المتكرر */
       productsCount = n || 0;
-      if (productsCount > 0 && nav && !nav.querySelector('a[href="products.html"]')) {
-        nav.innerHTML = NAV.filter(function (m) { return !m.optional || productsCount > 0; }).map(function (m) {
-          return '<a class="navlink' + (m.href === here ? ' active' : '') + '" href="' + m.href + '">' + m.label + '</a>';
-        }).join('');
-      }
     });
   }
 
@@ -2841,6 +2888,8 @@
   /* ---------------- التشغيل ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
     renderChrome();
+    /* الشريط المتحرك + مسمى «سجّل كمسوق/لوحة المسوّق» بيشتغلوا في كل الصفحات */
+    try { marqueeTopbar(); markNavMarketer(); } catch (e) {}
     initPWA();
     if (window.SB && window.SB.allProducts) {
       window.SB.allProducts().then(function (rows) { window.__all = rows || []; }).catch(function () {});

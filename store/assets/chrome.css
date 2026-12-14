@@ -1228,20 +1228,6 @@ body[data-page="support"] .wa-fab{display:none !important}
   .search input{padding:.55rem .8rem !important}
   .search .btn-cta{padding:.45rem .8rem !important; font-size:.8rem !important}
 
-  /* شريط كاش باك/عمولة = سطر واحد */
-  .topbar{
-    flex-wrap:wrap !important; gap:.3rem !important;
-    padding:.34rem .55rem !important; font-size:.7rem !important;
-  }
-  .topbar .tb-promo{
-    display:flex !important; flex-wrap:nowrap !important; align-items:center;
-    gap:.4rem !important; white-space:nowrap; overflow:hidden; min-width:0; flex:1 1 100%;
-  }
-  .topbar .tb-promo a{white-space:nowrap; font-size:.7rem !important; display:inline-flex; align-items:center; gap:.2rem}
-  .topbar .tb-promo a span{display:none !important}
-  .topbar .tb-promo .ps-dot{display:none !important}
-  .topbar .tb-links{flex:0 0 auto; white-space:nowrap; font-size:.7rem}
-  .topbar .tb-links a{padding:.15rem .45rem !important}
 }
 
 /* هيكل تحميل ناعم بدل الفراغ */
@@ -1253,8 +1239,124 @@ body[data-page="support"] .wa-fab{display:none !important}
 @keyframes skSh{from{background-position:200% 0} to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){ .sk-card{animation:none} }
 
-/* على الموبايل الصغير: سطر واحد نضيف (الكاش باك بس) */
-@media (max-width:430px){
-  .topbar .tb-promo a:nth-of-type(2){display:none !important}
-  .topbar .tb-promo a b{font-weight:800}
+
+/* ==========================================================
+   جولة 65: هوية بصرية موحّدة + هيدر سطر واحد
+   - شريط علوي متحرك بلون واحد (كاش باك/عمولة)
+   - اللوجو من غير كلمة «لانج-lang»
+   - البحث جوه نفس سطر السلة والمفضلة
+   - الألوان: بنفسجي واحد أساسي + رصاصي داكن
+   ========================================================== */
+:root{
+  --ds-brand:#5b4bff;
+  --ds-brand-2:#7c5cff;
+  --ds-ink:#12142b;
+  --ds-muted:#6b7280;
+  --ds-line:#e8eaf3;
+  --ds-bg:#f5f6fb;
 }
+body{background:var(--ds-bg)}
+
+/* ---- الشريط العلوي المتحرك ---- */
+.topbar .tb-links{display:none !important}
+.topbar.mq-bar{
+  display:block !important; position:relative; overflow:hidden;
+  background:var(--ds-ink) !important; color:#f4f5fb !important;
+  border:0 !important; padding:.42rem 0 !important; text-align:start;
+}
+.topbar.mq-bar .tb-promo.mq-track{
+  display:inline-flex !important; align-items:center; gap:2.6rem !important;
+  white-space:nowrap; padding-inline-start:1rem;
+  animation:dsMq 30s linear infinite; will-change:transform;
+}
+.topbar.mq-bar .tb-promo.mq-track > a{
+  display:inline-flex !important; align-items:center; gap:.35rem;
+  color:#ffffff !important; font-size:.76rem !important; font-weight:800;
+  text-decoration:none; white-space:nowrap;
+}
+.topbar.mq-bar .tb-promo.mq-track > a span{
+  display:inline !important; color:#aab0c8 !important; font-size:.72rem; font-weight:600;
+}
+.topbar.mq-bar .tb-promo .ps-dot{display:none !important}
+.topbar.mq-bar:hover .mq-track{animation-play-state:paused}
+@keyframes dsMq{from{transform:translateX(0)} to{transform:translateX(-33.3333%)}}
+@media (prefers-reduced-motion:reduce){ .topbar.mq-bar .tb-promo.mq-track{animation:none} }
+
+/* ---- الهيدر: سطر واحد (لوجو + بحث + أيقونات) ---- */
+header.site{
+  background:#fff !important;
+  border-bottom:1px solid var(--ds-line) !important;
+  box-shadow:0 2px 10px rgba(18,20,43,.05) !important;
+}
+header.site .header-in{
+  display:flex !important; flex-wrap:nowrap !important;
+  align-items:center !important; gap:.5rem !important;
+  padding:.5rem clamp(.5rem, 2vw, .9rem) !important;
+  max-width:1240px; margin:0 auto;
+}
+header.site .logo-name, header.site .logo-sub{display:none !important}
+header.site .logo{flex:0 0 auto; padding:0 !important; background:none !important; border:0 !important}
+header.site .logo-mark{
+  width:40px !important; height:40px !important; border-radius:12px !important;
+  font-size:1rem !important;
+  background:linear-gradient(135deg,#ffc93c,#ffb300) !important;
+  color:#231a06 !important; box-shadow:0 4px 12px rgba(255,193,60,.3) !important;
+}
+header.site .search{
+  order:0 !important; flex:1 1 auto !important; min-width:0 !important;
+  margin:0 !important; display:flex; align-items:center; gap:.3rem;
+  background:#f4f5fa !important; border:1px solid var(--ds-line) !important;
+  border-radius:12px !important; padding:.15rem .15rem .15rem .5rem;
+}
+header.site .search input{
+  background:transparent !important; border:0 !important; color:var(--ds-ink) !important;
+  padding:.5rem .4rem !important; font-size:.9rem; min-width:0; width:100%;
+}
+header.site .search .btn, header.site .search .btn-cta{
+  background:linear-gradient(135deg,var(--ds-brand),var(--ds-brand-2)) !important;
+  color:#fff !important; border:0 !important; border-radius:10px !important;
+  padding:.42rem .8rem !important; font-size:.8rem !important; font-weight:800;
+  box-shadow:none !important; white-space:nowrap;
+}
+header.site .nav-actions{
+  order:1 !important; flex:0 0 auto !important;
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  align-items:center !important; gap:.3rem !important; margin:0 !important;
+}
+header.site .nav-actions > *,
+header.site .nav-actions .notif-wrap .ic-btn{
+  flex:0 0 auto !important; width:38px !important; height:38px !important; min-width:38px !important;
+  border-radius:12px !important; border:1px solid var(--ds-line) !important;
+  background:#fff !important; color:var(--ds-ink) !important;
+  font-size:.98rem !important; box-shadow:none !important;
+}
+header.site .nav-actions .ic-dl{
+  background:linear-gradient(135deg,var(--ds-brand),var(--ds-brand-2)) !important;
+  color:#fff !important; border:0 !important;
+}
+header.site .mainnav{background:#fff !important; border-top:1px solid var(--ds-line) !important}
+header.site .navlink{color:#4b5563 !important; font-size:.86rem !important; padding:.45rem .7rem !important}
+header.site .navlink.active{background:var(--ds-brand) !important; color:#fff !important}
+
+/* أسعار وأزرار بنفس الهوية */
+.btn-brand, .btn-cta{background:linear-gradient(135deg,var(--ds-brand),var(--ds-brand-2)) !important; border:0 !important; color:#fff !important}
+.price b, .card-price b, .pdp-price{color:var(--ds-ink)}
+.shop-bottom-nav a.is-on{color:var(--ds-brand)}
+
+@media (max-width:900px){
+  header.site .header-in{gap:.35rem !important; padding:.45rem .5rem !important}
+  header.site .logo-mark{width:36px !important; height:36px !important}
+  header.site .nav-actions > *,
+  header.site .nav-actions .notif-wrap .ic-btn{width:34px !important; height:34px !important; min-width:34px !important; font-size:.92rem !important}
+  header.site .search{flex:1 1 auto !important}
+  header.site .search .btn{padding:.38rem .6rem !important; font-size:.74rem !important}
+  header.site .navlink{font-size:.8rem !important}
+}
+@media (max-width:380px){
+  header.site .search .btn{display:none}
+  header.site .nav-actions > *{width:32px !important; height:32px !important; min-width:32px !important}
+}
+
+/* صور المنتجات: مكان محجوز عشان الصفحة ما ترفّش وقت التحميل */
+.card-img img, .mcat-img img, .np-card img, .pdp-media img{background:#f4f5fa}
+img[loading="lazy"]{background:#f4f5fa}
