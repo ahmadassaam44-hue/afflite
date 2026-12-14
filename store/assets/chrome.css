@@ -935,30 +935,50 @@ body[data-page="product"] .hero-trends,
 body[data-page="product"] .shop-hero{display:none !important}
 
 /* ============================================================================
-   صور المنتجات: تبان كاملة (مش مقصوصة) + مقاس متوسط في نص الكارد
+   صور المنتجات: كاملة من غير قص + مقاس متوسط في نص الكارد
    ========================================================================== */
-.card-img, .pv-img, .mcat-img, .lp-thumb, .prod-main-wrap, .pdp-imgwrap,
-.bundle-item, .cart-item .ci-img{
+/* 1) صناديق الصورة الكبيرة بس */
+.card-img, .pv-img, .mcat-img, .lp-thumb, .prod-main-wrap, .pdp-imgwrap{
   background:#fff !important;
   display:grid !important; place-items:center !important;
   padding:.55rem !important; overflow:hidden;
 }
 .card-img{aspect-ratio:1/1 !important}
-.card-img img, .pv-img img, .mcat-img img, .lp-thumb img, .thumbs img,
-.bundle-item img, .cart-item img, .of-prod img, .p-img img, .mp-card img,
-.prod-main-img, .pdp-img, .lp-up img{
+
+/* 2) الصورة الرئيسية للكارت/الصفحة: contain ومتوسطة */
+.card-img img, .pv-img img, .mcat-img img, .p-img img, .mp-card img,
+.prod-main-img, .pdp-img{
   width:100% !important; height:100% !important;
   object-fit:contain !important; object-position:center !important;
   mix-blend-mode:normal !important; background:#fff !important;
   border-radius:10px;
 }
-/* «متوسطة»: متملّيش الكارد للآخر ومتبقاش صغيرة */
 .card-img img{max-width:90% !important; max-height:90% !important; margin:auto !important}
-.card-img{min-height:0}
-.thumbs img{width:64px !important; height:64px !important; flex:0 0 auto}
 .pdp-img{max-height:min(58vh,430px) !important; height:auto !important; max-width:100% !important; margin:auto}
-.prod-main-img, .lp-up img{max-height:420px !important; height:auto !important; margin:auto}
-/* التريند/البانرات: كوفر عادي (مش صور منتجات) */
+.prod-main-img{max-height:420px !important; height:auto !important; margin:auto}
+
+/* 3) الصور الصغيرة (الباندل/السلة/القطع الاختيارية): مقاس صغير ثابت — ممنوع تكبر */
+.thumbs img{width:64px !important; height:64px !important; flex:0 0 auto}
+.pdp-media .thumbs img{width:64px !important; height:64px !important; object-fit:contain !important; background:#fff !important; padding:2px}
+.bundle-item img{
+  width:56px !important; height:56px !important; min-width:56px !important; max-width:56px !important;
+  flex:0 0 56px !important; object-fit:contain !important; background:#fbfaff !important;
+  border-radius:12px; padding:3px;
+}
+.bundle-item{display:flex !important; align-items:center !important; gap:.6rem !important; padding:.5rem .7rem !important}
+.bundle-item b{max-width:170px}
+.cart-item img, .cart-item .ci-img img{
+  width:64px !important; height:64px !important; min-width:64px !important; max-width:64px !important;
+  flex:0 0 64px !important; object-fit:contain !important; background:#f7f8f8 !important;
+  border-radius:8px; padding:3px;
+}
+.of-prod img{
+  width:46px !important; height:46px !important; min-width:46px !important; max-width:46px !important;
+  flex:0 0 46px !important; object-fit:contain !important; background:#fff !important; padding:2px;
+}
+.lp-thumb img{width:100% !important; height:100% !important; object-fit:cover !important}
+
+/* 4) البانرات/التريند: كوفر عادي (مش صور منتجات) */
 .hero-trends .hz img, .shop-gallery img, .lp-cover img{object-fit:cover !important}
 
 /* ============================================================================
