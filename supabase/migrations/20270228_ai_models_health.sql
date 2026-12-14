@@ -21,8 +21,8 @@ returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   b text; k text; m text; mm text; mm2 text; req bigint; jid uuid; n int; goog boolean;
   custom text; models jsonb := '[]'::jsonb; ph text; cached text; cached_model text;
-  arr_google text[] := array['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-latest',
-                             'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
+  arr_google text[] := array['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite',
+                             'gemini-3.8-flash', 'gemini-flash-lite-latest'];
   good jsonb := '[]'::jsonb;
   arr_open text[] := array['meta-llama/llama-3.3-70b-instruct:free',
                            'deepseek/deepseek-chat-v3-0324:free',
@@ -153,7 +153,7 @@ begin
     end if;
 
     /* 4) عدّى 12 ثانية من غير رد → ننقل للي بعده */
-    if clock_timestamp() - j.created_at > interval '14 seconds' then
+    if clock_timestamp() - j.created_at > interval '17 seconds' then
       if j.req2 is not null then
         next_mi := coalesce(j.hedge_mi, j.mi + 1) + 1;
       else
@@ -165,7 +165,10 @@ begin
                     then public._ai_fire_plain(j.prompt, mm, j.max_tokens)
                     else public._ai_fire(j.prompt, mm, j.max_tokens) end;
         update public.ai_jobs
-           set mi = next_mi, req_id = req, req2 = j.req_id, hedge_mi = model_at,
+           /* بنحتفظ بطلب الاحتياط لو موجود (ده اللي بيرد فعلاً)، وإلا بالطلب الحالي */
+           set mi = next_mi, req_id = req,
+               req2 = coalesce(j.req2, j.req_id),
+               hedge_mi = case when j.req2 is not null then coalesce(j.hedge_mi, j.mi + 1) else model_at end,
                status = 'pending', tries = 0, created_at = now(),
                error = 'الموديل ماردّش في الوقت — جرّبنا اللي بعده'
          where id = p_id;
@@ -306,8 +309,8 @@ update public.app_settings set value = 'gemini-3.5-flash' where key = 'ai_model'
 
 
 -- الموديل الافتراضي: اللي جوجل نفسها بتقول عليه في رسالة الـ404 (gemini-3.8-flash)
-update public.app_settings set value = 'gemini-3.8-flash' where key = 'ai_model';
-insert into public.app_settings(key, value) values ('ai_model', 'gemini-3.8-flash')
+update public.app_settings set value = 'gemini-3.5-flash' where key = 'ai_model';
+insert into public.app_settings(key, value) values ('ai_model', 'gemini-3.5-flash')
   on conflict (key) do update set value = excluded.value;
 -- صفّر أي بلوك قديم عشان السلسلة تبدأ نضيفة
 delete from public.ai_model_health;
