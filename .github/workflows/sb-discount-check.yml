@@ -126,6 +126,41 @@ jobs:
             "has_function_privilege('anon', p.oid, 'EXECUTE') anon_ok "
             "from pg_proc p where p.pronamespace='public'::regnamespace order by 1;",'fn_grants')
           q("select email, coalesce(is_owner,false) is_owner, granted_by, created_at from public.app_admins order by is_owner desc, email;",'admins_now')
+          # ---- probe إشعارات المسوّقين (كله جوه DO + rollback فمفيش بيانات بتتسجل)
+          q("select column_name from information_schema.columns where table_schema='public' "
+            "and table_name='marketers' and column_name in ('email','ref_code','name') order by 1;",'mk_cols3')
+          q("do $$ declare n0 int; n1 int; n2 int; oid bigint; em text; begin "
+            "select lower(m.email) into em from public.marketers m where upper(coalesce(m.ref_code,''))='C7962E8' limit 1; "
+            "select count(*) into n0 from public.notifications where lower(user_email)=lower(coalesce(em,'')); "
+            "insert into public.orders (marketer_ref,pname,customer_name,city,total,status,customer_phone) "
+            "values ('C7962E8','probe notify','probe','القاهرة',1,'new','01000000000') returning id into oid; "
+            "select count(*) into n1 from public.notifications where lower(user_email)=lower(coalesce(em,'')); "
+            "update public.orders set status='confirmed' where id=oid; "
+            "select count(*) into n2 from public.notifications where lower(user_email)=lower(coalesce(em,'')); "
+            "raise exception 'orders_delta ins=% upd=%', n1-n0, n2-n1; end $$;",'probe_orders')
+          q("do $$ declare n0 int; n1 int; pid bigint; em text; begin "
+            "select lower(m.email) into em from public.marketers m where upper(coalesce(m.ref_code,''))='C7962E8' limit 1; "
+            "select count(*) into n0 from public.notifications where lower(user_email)=lower(coalesce(em,'')); "
+            "insert into public.payouts (marketer_ref,marketer_email,amount,status) "
+            "values ('C7962E8',em,50,'pending') returning id into pid; "
+            "update public.payouts set status='paid' where id=pid; "
+            "select count(*) into n1 from public.notifications where lower(user_email)=lower(coalesce(em,'')); "
+            "raise exception 'payout_delta=%', n1-n0; end $$;",'probe_payout')
+          q("do $$ declare n int; begin "
+            "perform set_config('request.jwt.claims', json_build_object('email','admin@lang.com')::text, true); "
+            "select public.admin_notify('probe admin','probe body',null) into n; "
+            "raise exception 'admin_notify n=%', n; end $$;",'probe_admin')
+          q("do $$ begin "
+            "perform set_config('request.jwt.claims', json_build_object('email','asd@gmail.com')::text, true); "
+            "perform public.admin_notify('probe non admin','x',null); "
+            "raise exception 'SHOULD NOT HAPPEN'; end $$;",'probe_admin_deny')
+          q("do $$ declare n0 int; n1 int; begin "
+            "select count(*) into n0 from public.notifications; "
+            "insert into public.products (uid,name,price_num,cashback_num,is_active) "
+            "values ('probe-notify','probe product',100,0,false); "
+            "select count(*) into n1 from public.notifications; "
+            "raise exception 'products_delta=%', n1-n0; end $$;",'probe_products')
+
           q("select u.email, u.created_at, u.last_sign_in_at, "
             "exists(select 1 from public.app_admins a where lower(a.email)=lower(u.email)) is_admin, "
             "exists(select 1 from public.marketers m where lower(m.email)=lower(u.email)) is_marketer "
