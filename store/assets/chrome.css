@@ -945,7 +945,7 @@ body[data-page="product"] .shop-hero{display:none !important}
 }
 .card-img{aspect-ratio:1/1 !important}
 .card-img img, .pv-img img, .mcat-img img, .lp-thumb img, .thumbs img,
-.bundle-item img, .cart-item img, .of-prod img,
+.bundle-item img, .cart-item img, .of-prod img, .p-img img, .mp-card img,
 .prod-main-img, .pdp-img, .lp-up img{
   width:100% !important; height:100% !important;
   object-fit:contain !important; object-position:center !important;
