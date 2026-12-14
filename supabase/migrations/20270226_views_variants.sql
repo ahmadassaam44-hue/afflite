@@ -37,7 +37,10 @@ grant execute on function public.product_hit(text) to anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 2) products_stats: مبيعات حقيقية + مشاهدات حقيقية + تقييمات
+--    (لازم drop لأن عدد أعمدة الإخراج اتغيّر — الدالة بترجع تتزرع فورًا بصلاحياتها)
 -- ---------------------------------------------------------------------------
+drop function if exists public.products_stats();
+drop function if exists public.products_ranked(text, int);
 create or replace function public.products_stats()
 returns table(uid text, sold bigint, reviews bigint, rating numeric, views bigint)
 language sql security definer set search_path = public stable as $fn$
