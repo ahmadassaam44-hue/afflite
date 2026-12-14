@@ -5,6 +5,46 @@
    commissions (marketer_ref…) / payouts. والخدمات في جدول services الجديد.
    لو Supabase مش متاح بترجع لوضع المعاينة (DEMO).
    ========================================================================== */
+
+  /* ---------------- حرس الصفحة البيضا ----------------
+     لو الصفحة ما اترندرش (خطأ JS أو النت قطع) بنعرض كارت واضح بدل شاشة بيضا. */
+  (function () {
+    if (window.__dsGuardOn) return;
+    window.__dsGuardOn = true;
+    var fired = false;
+    function visibleBoot() {
+      var b = document.querySelector('.boot, .adm-boot, .dash-boot, #admBoot, #boot');
+      if (!b) return false;
+      try { return b.offsetParent !== null && !b.hidden; } catch (e) { return false; }
+    }
+    function showCard() {
+      if (fired) return;
+      var body = document.body;
+      if (!body) return;
+      var txt = String(body.innerText || body.textContent || '').replace(/\s+/g, '');
+      if (txt.length > 120 || visibleBoot()) return;
+      fired = true;
+      var d = document.createElement('div');
+      d.id = 'dsGuard';
+      d.innerHTML =
+        '<div class="dsg-card">' +
+          '<span class="dsg-ic">⚠️</span>' +
+          '<b>الصفحة مش راضية تفتح</b>' +
+          '<p>ممكن النت يكون قطع، أو الصفحة محتاجة تحديث. جرّب تاني — بياناتك محفوظة.</p>' +
+          '<button type="button" id="dsgReload">🔄 جرّب تاني</button>' +
+          '<a href="index.html">رجوع للمتجر</a>' +
+        '</div>';
+      body.appendChild(d);
+      var b2 = d.querySelector('#dsgReload');
+      if (b2) b2.onclick = function () { location.reload(); };
+    }
+    window.addEventListener('error', function () { setTimeout(showCard, 2500); });
+    window.addEventListener('unhandledrejection', function () { setTimeout(showCard, 4000); });
+    function arm() { setTimeout(showCard, 12000); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
+    else arm();
+  })();
+
 (function (w) {
   'use strict';
 
@@ -472,6 +512,37 @@
         return d;
       });
     });
+  }
+
+
+  /* ---------------- سياسة كلمة السر القوية ----------------
+     جوجل (Password Manager) بيحذّر المستخدم لو كلمة السر اتسرّبت قبل كده،
+     فبنمنع من الأساس الكلمات المشهورة/المتسرّبة والقصيرة.
+     بترجع '' لو الكلمة مقبولة، أو رسالة عربية تشرح المطلوب. */
+  var WEAK_PW = ['password','passw0rd','p@ssword','123456','1234567','12345678','123456789','1234567890',
+    'qwerty','qwerty123','1q2w3e4r','1qaz2wsx','zaq12wsx','asdfghjkl','abc123','abcd1234','a1234567',
+    'iloveyou','iloveyou1','admin','admin123','administrator','welcome','welcome1','letmein','monkey',
+    'dragon','sunshine','princess','football','baseball','superman','batman','master','shadow','michael',
+    'jordan23','000000','111111','666666','123123','112233','121212','test','test1','test12','test123',
+    'test1234','test12345','test123456','tester123','demo1234','demo12345','qwertyuiop','pass1234',
+    'egypt123','cairo123','lang1234','shop1234','store123','marketer1','user1234','aaa111','abc12345'];
+
+  function pwProblem(pw, email, phone) {
+    var v = String(pw == null ? '' : pw);
+    var low = v.toLowerCase();
+    if (v.length < 10) return 'كلمة السر لازم 10 حروف على الأقل (متصفحك بيحذّر من الكلمات القصيرة)';
+    if (!/[A-Za-z\u0600-\u06FF]/.test(v) || !/[0-9]/.test(v)) return 'خلي كلمة السر فيها حروف وأرقام مع بعض';
+    if (WEAK_PW.indexOf(low) >= 0) return 'كلمة السر دي مشهورة وموجودة في قوايم التسريبات — اختار كلمة تانية';
+    if (/^(.)\1+$/.test(v)) return 'كلمة السر كلها نفس الحرف — ضعيفة جدًا';
+    if (/(.)\1{2,}/.test(v)) return 'ممنوع نفس الحرف يتكرر 3 مرات ورا بعض';
+    if (/(0123456789|1234567890|9876543210|12345678|qwertyuiop|asdfghjkl|abcdefgh)/i.test(low)) return 'ممنوع أرقام أو حروف متسلسلة زي 1234567890';
+    if (/^[0-9]+$/.test(v)) return 'كلمة السر كلها أرقام — ضعيفة جدًا';
+    var em = String(email || '').split('@')[0].toLowerCase();
+    if (em && em.length >= 4 && low.indexOf(em) >= 0) return 'متحطش إيميلك جوه كلمة السر';
+    var phn = String(phone || '').replace(/\D/g, '');
+    if (phn && phn.length >= 8 && low.indexOf(phn) >= 0) return 'متحطش رقم موبايلك جوه كلمة السر';
+    if (low.indexOf('test') >= 0 || low.indexOf('demo') >= 0) return 'كلمة السر دي شكلها تجريبية ومتسرّبة — اختار كلمة أقوى';
+    return '';
   }
 
   function updatePassword(pass) {
@@ -1538,6 +1609,7 @@
     resetPassword: resetPassword,
     verifyRecovery: verifyRecovery,
     updatePassword: updatePassword,
+    pwProblem: pwProblem,
     countProducts: countProducts,
     productsStats: productsStats,
     productHit: productHit,

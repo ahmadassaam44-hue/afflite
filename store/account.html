@@ -144,7 +144,7 @@
             <label>الاسم<input id="suName" type="text" placeholder="اسمك بالكامل" required /></label>
             <label>الموبايل<input id="suPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" required / maxlength="11" /></label>
             <label class="full">الإيميل<input id="suEmail" name="email" type="email" autocomplete="username" dir="ltr" placeholder="name@mail.com" required /></label>
-            <label class="full">الباسورد<input id="suPass" name="new-password" type="password" autocomplete="new-password" dir="ltr" placeholder="8 حروف على الأقل" required /></label>
+            <label class="full">الباسورد<input id="suPass" name="new-password" type="password" autocomplete="new-password" dir="ltr" placeholder="10 حروف على الأقل (حروف وأرقام)" required /></label>
             <div class="full"><button class="acc-btn acc-btn-new" id="suBtn" type="submit">اعمل حساب عميل</button></div>
           </form>
           <div class="acc-msg" id="suMsg"></div>
@@ -383,7 +383,8 @@
     var pass = $('#suPass').value;
     if (nm.length < 3) return msg($('#suMsg'), 'اكتب اسمك بالكامل', false);
     if (!/^01[0-9]{9}$/.test(ph)) return msg($('#suMsg'), 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01', false);
-    if (pass.length < 8) return msg($('#suMsg'), 'الباسورد لازم 8 حروف على الأقل', false);
+    var pwBad = SB.pwProblem ? SB.pwProblem(pass, mail, ph) : '';
+    if (pwBad) return msg($('#suMsg'), pwBad, false);
     btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
     SB.signUp(mail, pass, nm, ph, { account_type: 'customer' }).then(function (d) {
       /* الدخول تلقائي بعد التسجيل — ولو مفيش session بنعمل دخول مباشر */
