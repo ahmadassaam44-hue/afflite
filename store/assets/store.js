@@ -883,6 +883,8 @@
       : window.SB.getProduct(uid);
     loader.then(function (p) {
       if (!p) { box.innerHTML = '<div class="empty">المنتج مش موجود — يمكن اتشال. <a href="products.html">شوف المنتجات</a></div>'; return; }
+      /* عدّاد المشاهدات: بيخلّي ترتيب «الأكثر مشاهدة» حقيقي */
+      try { if (window.SB.productHit) window.SB.productHit(p.uid || p.key || uid); } catch (e) {}
       if (pinned > 0) p.pinned = pinned;
       /* العميل اللي برا (لينك مسوّق) بيشوف السعر + العمولة الاسترشادية.
          المسوّق من جوه لوحته بيشوف السعر الأساسي والعمولة منفصلين. */
@@ -1214,6 +1216,7 @@
     if (!modal) return;
     var curName = p.name, curPrice = sell, curImg = p.image_url || ((p.images && p.images[0]) || '');
     var isBundle = false;
+    var VAR = { color: '', size: '' };   /* اختيارات العميل: اللون والمقاس */
     var cbUnit = Math.max(0, cbOfProduct(p));
     if ($('#coCbBox')) {
       $('#coCbBox').hidden = !(cbUnit > 0);
@@ -1239,10 +1242,36 @@
     }
     function paintProd() {
       if (!$('#coProd')) return;
+      var vars = [VAR.color ? ('اللون: ' + VAR.color) : '', VAR.size ? ('المقاس: ' + VAR.size) : '']
+        .filter(Boolean).join(' · ');
       $('#coProd').innerHTML = (curImg ? '<img src="' + esc(curImg) + '" alt="" />' : '') +
-        '<div><b>' + esc(curName) + '</b><small>' + window.SB.money(curPrice) + ' · الدفع عند الاستلام</small></div>';
+        '<div><b>' + esc(curName) + '</b><small>' + window.SB.money(curPrice) + ' · الدفع عند الاستلام' +
+        (vars ? '<br><span class="co-var-line">' + esc(vars) + '</span>' : '') + '</small></div>';
     }
     paintProd();
+
+    /* ---------------- اللون والمقاس (لو المنتج فيه اختيارات) ---------------- */
+    function paintVariants() {
+      var host = $('#coVariants');
+      if (!host) return;
+      var cols = (p.colors || []).filter(Boolean);
+      var szs = (p.sizes || []).filter(Boolean);
+      if (!cols.length && !szs.length) { host.hidden = true; host.innerHTML = ''; return; }
+      host.hidden = false;
+      var opts = function (arr) {
+        return arr.map(function (x) {
+          var v = String(typeof x === 'object' ? (x.name || x.value || x.label || '') : x);
+          return '<option value="' + esc(v) + '">' + esc(v) + '</option>';
+        }).join('');
+      };
+      host.innerHTML =
+        (cols.length ? '<label>اللون<select id="coColor"><option value="">اختار اللون</option>' + opts(cols) + '</select></label>' : '') +
+        (szs.length ? '<label>المقاس<select id="coSize"><option value="">اختار المقاس</option>' + opts(szs) + '</select></label>' : '');
+      if ($('#coColor')) $('#coColor').onchange = function () { VAR.color = this.value; paintProd(); };
+      if ($('#coSize')) $('#coSize').onchange = function () { VAR.size = this.value; paintProd(); };
+    }
+    paintVariants();
+
     fillGovs($('#coGov'));
     if ($('#coCity')) fillCities($('#coCity'), '');
     if ($('#coGov')) $('#coGov').onchange = function () {
@@ -1352,6 +1381,17 @@
       if (!gov) return fail('اختار المحافظة');
       if (!city) return fail('اختار المدينة / المنطقة — أو اختار «أخرى» واكتبها');
       if (!isBundle && qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
+      /* اللون والمقاس: لازم يختار لو المنتج فيه اختيارات */
+      var hasCols = !!((p.colors || []).filter(Boolean).length);
+      var hasSizes = !!((p.sizes || []).filter(Boolean).length);
+      if (hasCols) {
+        VAR.color = ($('#coColor') || {}).value || '';
+        if (!VAR.color) { var se = $('#coColor'); if (se) se.focus(); return fail('اختار اللون الأول'); }
+      }
+      if (hasSizes) {
+        VAR.size = ($('#coSize') || {}).value || '';
+        if (!VAR.size) { var se2 = $('#coSize'); if (se2) se2.focus(); return fail('اختار المقاس الأول'); }
+      }
       var payInfo = ($('#coPayInfo') ? ($('#coPayInfo').value || '').trim() : '');
       if (cbUnit > 0 && cashMode() === 'customer' && !isBundle && payInfo.length < 4) {
         return fail('اكتب رقم المحفظة أو انستا باي اللي تستلم عليه الكاش باك');
@@ -1372,6 +1412,7 @@
       window.SB.createOrder({
         key: p.key, name: curName, qty: qty, price: unitPrice, shipping: ship,
         total: grand, customer_name: nm.trim(), phone: ph,
+        color: VAR.color || null, size: VAR.size || null,
         gov: gov, city: gov + ' — ' + city, address: addr, note: note,
         image_url: p.image_url || '', markup: 0, commission: 0,
         cashback_amount: cbTotal, cashback_mode: cbTotal > 0 ? mode : 'self',
@@ -1391,6 +1432,9 @@
             '<div class="ok-box">تم إرسال طلبك ✅ رقم الطلب: <b>#' +
             esc(ord.order_no || ord.id || '') + '</b><br>هنتواصل معاك على ' +
             esc(ph) + ' لتأكيد الطلب قبل الشحن.' +
+            ((VAR.color || VAR.size)
+              ? '<br>الاختيارات: ' + esc([VAR.color ? ('لون ' + VAR.color) : '', VAR.size ? ('مقاس ' + VAR.size) : ''].filter(Boolean).join(' — '))
+              : '') +
             (cbTotal > 0
               ? (mode === 'discount'
                   ? '<br>كاش باك المنتج اتخصم من قيمة الأوردر ✅'
@@ -1407,7 +1451,7 @@
   }
 
   function pageProducts() {
-    var state = { q: qs('q'), cat: qs('cat'), min: 0, max: 0, sort: qs('sort') || 'sold' };
+    var state = { q: qs('q'), cat: qs('cat'), min: 0, max: 0, sort: qs('sort') || 'new' };
     var form = $('#prodSearch');
     var grid = $('#prodGrid');
     var stats = {};   /* uid → { sold, reviews, rating } */
@@ -1472,10 +1516,16 @@
         return (Number(rb.rating) || 0) - (Number(ra.rating) || 0) ||
                (Number(rb.reviews) || 0) - (Number(ra.reviews) || 0);
       });
-      /* الأكثر مبيعًا (الافتراضي) */
+      /* الأكثر مشاهدة: عدد مشاهدات المنتج الحقيقية */
+      if (by === 'views') return rows.sort(function (a, b) {
+        var va = Number((stats[a.uid] || {}).views) || 0, vb = Number((stats[b.uid] || {}).views) || 0;
+        return vb - va || String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+      });
+      /* الأكثر مبيعًا: مبيعات الموقع الحقيقية (من الأوردرات) */
       return rows.sort(function (a, b) {
         var sa = stats[a.uid] || {}, sb2 = stats[b.uid] || {};
         return (Number(sb2.sold) || 0) - (Number(sa.sold) || 0) ||
+               (Number(sb2.views) || 0) - (Number(sa.views) || 0) ||
                (Number(a.rank == null ? 999 : a.rank) - Number(b.rank == null ? 999 : b.rank));
       });
     }

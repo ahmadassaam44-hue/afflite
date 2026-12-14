@@ -266,6 +266,25 @@
   }
 
   /* أرقام المبيعات والتقييمات لكل منتج (للترتيب في صفحة المنتجات) */
+  /* عدّاد مشاهدات المنتج — مرة واحدة لكل منتج كل ساعة في نفس الجهاز */
+  function productHit(uid) {
+    var k = String(uid || '').trim();
+    if (!k) return Promise.resolve(0);
+    var ck = 'ds_hit:' + k;
+    try {
+      var last = Number(localStorage.getItem(ck) || 0);
+      if (last && (Date.now() - last) < 3600000) return Promise.resolve(0);
+      localStorage.setItem(ck, String(Date.now()));
+    } catch (e) {}
+    return ping().then(function (mode) {
+      if (mode === 'demo') return 0;
+      return fetch(CONFIG.url + '/rest/v1/rpc/product_hit', {
+        method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ p_uid: k })
+      }).then(function (r) { return r.ok ? r.json() : 0; }).catch(function () { return 0; });
+    }).catch(function () { return 0; });
+  }
+
   function productsStats() {
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
@@ -563,6 +582,8 @@
       city: o.city || o.gov || '',
       address: o.address || '',
       note: o.note || '',
+      color: o.color ? String(o.color).slice(0, 40) : null,
+      size: o.size ? String(o.size).slice(0, 40) : null,
       image_url: o.image_url || null,
       market_price: o.market_price != null ? o.market_price : null,
       markup: o.markup || 0,
@@ -1471,6 +1492,7 @@
     updatePassword: updatePassword,
     countProducts: countProducts,
     productsStats: productsStats,
+    productHit: productHit,
     productPlats: productPlats,
     platName: platName,
     myProfile: myProfile,
