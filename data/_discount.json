@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:14:12Z",
+ "at": "2026-12-14T00:15:34Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -2943,7 +2943,7 @@
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: not admin\\nCONTEXT:  PL/pgSQL function admin_notify(text,text,text) line 6 at RAISE\\nSQL statement \\\"SELECT public.admin_notify('probe non admin','x',null)\\\"\\nPL/pgSQL function inline_code_block line 1 at PERFORM\\n\"}"
  },
  "probe_products": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  23502: null value in column \\\"ext_id\\\" of relation \\\"products\\\" violates not-null constraint\\nDETAIL:  Failing row contains (probe-notify, site, null, probe product, , 100, , 0, 0, [], [], [], , , [], [], , {}, 2026-12-14 00:14:47.387793+00, 0, مصر, , t, "
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  23503: insert or update on table \\\"products\\\" violates foreign key constraint \\\"products_platform_fkey\\\"\\nDETAIL:  Key (platform)=(site) is not present in table \\\"platforms\\\".\\nCONTEXT:  SQL statement \\\"insert into public.products (uid,name,price_num,cash"
  },
  "users_now": [
   {
