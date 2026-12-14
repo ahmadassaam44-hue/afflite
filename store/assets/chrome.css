@@ -1252,3 +1252,9 @@ body[data-page="support"] .wa-fab{display:none !important}
 }
 @keyframes skSh{from{background-position:200% 0} to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){ .sk-card{animation:none} }
+
+/* على الموبايل الصغير: سطر واحد نضيف (الكاش باك بس) */
+@media (max-width:430px){
+  .topbar .tb-promo a:nth-of-type(2){display:none !important}
+  .topbar .tb-promo a b{font-weight:800}
+}
