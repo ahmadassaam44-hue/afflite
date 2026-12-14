@@ -1070,7 +1070,9 @@
           var el = $('#pdComm');
           if (!yes || !el) return;
           if (!window.SB.user()) return;
+          /* لو اللينك بسعر مثبّت: عمولته = السعر اللي حدده - سعر الكتالوج (نفس حساب السيرفر) */
           var c = Number(p.commission) || 0, cb = cbOfProduct(p);
+          if (pinned > 0) c = Math.min(Math.max(0, Math.round(pinned - basePrice)), Math.round(basePrice) * 2);
           if (!c && !cb) return;
           el.innerHTML = '🧑‍💼 عمولتك: <b>' + window.SB.money(c) + '</b> للقطعة' +
             (cb ? ' · كاش باك العميل <b>' + window.SB.money(cb) + '</b>' : '');
