@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T14:58:54Z",
+ "at": "2026-12-14T18:43:31Z",
  "steps": [
   {
    "step": "migration",
@@ -248,6 +248,10 @@
    "ok": true
   },
   {
+   "step": "admin_power_20270302",
+   "ok": true
+  },
+  {
    "step": "demo_product_check",
    "ok": true
   },
@@ -409,8 +413,7 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
+   "ok": true
   },
   {
    "step": "app_admins_list",
@@ -609,6 +612,21 @@
    }
   }
  ],
+ "admin_power": [
+  {
+   "r": {
+    "check_20270302": {
+     "admins": [
+      "wafferlyx@gmail.com",
+      "admin@lang.com"
+     ],
+     "is_admin_fn": 1,
+     "my_email_fallback": true,
+     "ship_uses_is_admin": true
+    }
+   }
+  }
+ ],
  "demo_prod": [
   {
    "uid": "demo-admin-landing",
@@ -641,11 +659,11 @@
     },
     "emails": [
      {
-      "e": "asd@gmail.com",
+      "e": "wafferlyx@gmail.com",
       "n": 1
      },
      {
-      "e": "wafferlyx@gmail.com",
+      "e": "asd@gmail.com",
       "n": 1
      },
      {
@@ -773,35 +791,34 @@
  "ai_live_poll1": [
   {
    "r": {
-    "note": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "model": "gemini-3.8-flash",
-    "status": "pending"
+    "text": "عشان أكتب لك أحسن جملة إعلانية، ده بيعتمد على شخصية العطر (رجالي، نسائي، شرقي، فريش). بس دي مجموعة خيارات متنوعة تخطف الأنظار، اختار منها اللي يناسبك:\n\n**للفخامة والتميز:**\n* \"عطر يروي قصتك.. دون أن تنطق بكلمة.\"\n* \"بصمتك الخاصة.. في كل مكان تروحه.\"\n* \"الفخامة.. في زجاجة.\"\n\n**للجاذبية والثقة:**\n* \"دع عطرك.. يسبق حضورك.\"\n* \"سحر يدوم.. وينطق بالأنقة.\"\n* \"لأنه ليس مجرد عطر.. إنه هويتك.\"\n\n**قصيرة ومباشرة (تنفع للإنسان السريع على السوشيال ميديا):**\n* \"عطر يفرض حضوره.\"\n* \"رائحة تلامس الروح.\"\n* \"قصة حب.. من أول رشة.\"\n\nلو تحب، قولي ريحة العطر إيه (عود، ورود، فواكه، خشبي) وأنا أظبطهالك خصيصاً على مقاسه!",
+    "model": "gemini-flash-lite-latest",
+    "status": "done"
    }
   }
  ],
  "ai_live_poll2": [
   {
    "r": {
-    "note": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+    "text": "عشان أكتب لك أحسن جملة إعلانية، ده بيعتمد على شخصية العطر (رجالي، نسائي، شرقي، فريش). بس دي مجموعة خيارات متنوعة تخطف الأنظار، اختار منها اللي يناسبك:\n\n**للفخامة والتميز:**\n* \"عطر يروي قصتك.. دون أن تنطق بكلمة.\"\n* \"بصمتك الخاصة.. في كل مكان تروحه.\"\n* \"الفخامة.. في زجاجة.\"\n\n**للجاذبية والثقة:**\n* \"دع عطرك.. يسبق حضورك.\"\n* \"سحر يدوم.. وينطق بالأنقة.\"\n* \"لأنه ليس مجرد عطر.. إنه هويتك.\"\n\n**قصيرة ومباشرة (تنفع للإنسان السريع على السوشيال ميديا):**\n* \"عطر يفرض حضوره.\"\n* \"رائحة تلامس الروح.\"\n* \"قصة حب.. من أول رشة.\"\n\nلو تحب، قولي ريحة العطر إيه (عود، ورود، فواكه، خشبي) وأنا أظبطهالك خصيصاً على مقاسه!",
     "model": "gemini-flash-lite-latest",
-    "status": "pending"
+    "status": "done"
    }
   }
  ],
  "ai_live_poll3": [
   {
    "r": {
-    "note": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "text": "عشان أكتب لك أحسن جملة إعلانية، ده بيعتمد على شخصية العطر (رجالي، نسائي، شرقي، فريش). بس دي مجموعة خيارات متنوعة تخطف الأنظار، اختار منها اللي يناسبك:\n\n**للفخامة والتميز:**\n* \"عطر يروي قصتك.. دون أن تنطق بكلمة.\"\n* \"بصمتك الخاصة.. في كل مكان تروحه.\"\n* \"الفخامة.. في زجاجة.\"\n\n**للجاذبية والثقة:**\n* \"دع عطرك.. يسبق حضورك.\"\n* \"سحر يدوم.. وينطق بالأنقة.\"\n* \"لأنه ليس مجرد عطر.. إنه هويتك.\"\n\n**قصيرة ومباشرة (تنفع للإنسان السريع على السوشيال ميديا):**\n* \"عطر يفرض حضوره.\"\n* \"رائحة تلامس الروح.\"\n* \"قصة حب.. من أول رشة.\"\n\nلو تحب، قولي ريحة العطر إيه (عود، ورود، فواكه، خشبي) وأنا أظبطهالك خصيصاً على مقاسه!",
     "model": "gemini-flash-lite-latest",
-    "retry": true,
-    "status": "pending"
+    "status": "done"
    }
   }
  ],
  "ai_dbg_jobs": [
   {
    "id": "a73ef402-de1b-42ef-a85f-b3d3370acd93",
-   "status": "pending",
+   "status": "done",
    "err": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
    "req_id": 275,
    "model": "gemini-flash-lite-latest"
@@ -823,6 +840,11 @@
  ],
  "ai_dbg_resp": [
   {
+   "id": 275,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"عشان أكتب لك أحسن جملة إعلانية، ده بيعتمد على شخصية العطر (رجالي، نسائي، شرقي، فريش). بس دي مجموعة خيارات متنوعة تخطف الأنظار، اختار منها اللي "
+  },
+  {
    "id": 274,
    "status_code": 503,
    "c": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
@@ -831,21 +853,14 @@
    "id": 273,
    "status_code": 429,
    "c": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
-  },
-  {
-   "id": 272,
-   "status_code": 503,
-   "c": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
   }
  ],
  "ai_live_poll4": [
   {
    "r": {
-    "http": 200,
     "text": "عشان أكتب لك أحسن جملة إعلانية، ده بيعتمد على شخصية العطر (رجالي، نسائي، شرقي، فريش). بس دي مجموعة خيارات متنوعة تخطف الأنظار، اختار منها اللي يناسبك:\n\n**للفخامة والتميز:**\n* \"عطر يروي قصتك.. دون أن تنطق بكلمة.\"\n* \"بصمتك الخاصة.. في كل مكان تروحه.\"\n* \"الفخامة.. في زجاجة.\"\n\n**للجاذبية والثقة:**\n* \"دع عطرك.. يسبق حضورك.\"\n* \"سحر يدوم.. وينطق بالأنقة.\"\n* \"لأنه ليس مجرد عطر.. إنه هويتك.\"\n\n**قصيرة ومباشرة (تنفع للإنسان السريع على السوشيال ميديا):**\n* \"عطر يفرض حضوره.\"\n* \"رائحة تلامس الروح.\"\n* \"قصة حب.. من أول رشة.\"\n\nلو تحب، قولي ريحة العطر إيه (عود، ورود، فواكه، خشبي) وأنا أظبطهالك خصيصاً على مقاسه!",
     "model": "gemini-flash-lite-latest",
-    "status": "done",
-    "fallback": true
+    "status": "done"
    }
   }
  ],
@@ -940,14 +955,14 @@
  ],
  "auth_insert": [
   {
-   "id": "fa581dca-e790-4505-ae2a-c4b015b31a82",
+   "id": "ab953625-8631-4163-b90b-04a0f69c966f",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "fa581dca-e790-4505-ae2a-c4b015b31a82"
+   "user_id": "ab953625-8631-4163-b90b-04a0f69c966f"
   }
  ],
  "short_codes": [
@@ -1138,19 +1153,11 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_read"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_own_read"
+   "tablename": "notifications",
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "orders",
@@ -1158,7 +1165,15 @@
   },
   {
    "tablename": "orders",
+   "policyname": "orders_guest_insert"
+  },
+  {
+   "tablename": "orders",
    "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
@@ -1174,11 +1189,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_views",
@@ -1186,11 +1201,11 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public update"
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public read"
   },
   {
    "tablename": "products",
@@ -1198,11 +1213,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
+   "policyname": "reviews_public_write"
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_write"
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -1210,7 +1225,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "services",
@@ -1450,7 +1465,13 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": null,
+ "t_admin_update_noop": [
+  {
+   "ok": {
+    "ok": true
+   }
+  }
+ ],
  "app_admins": [
   {
    "email": "wafferlyx@gmail.com",
@@ -1458,22 +1479,22 @@
   },
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 14:59:59.10137+00"
+   "created_at": "2026-12-14 18:44:10.454708+00"
   }
  ],
  "admin_auth_user": [
-  {
-   "email": "admin@lang.com",
-   "has_password": true,
-   "confirmed": true,
-   "last_sign_in_at": "2026-12-12 22:23:02.903858+00",
-   "banned": false
-  },
   {
    "email": "wafferlyx@gmail.com",
    "has_password": false,
    "confirmed": true,
    "last_sign_in_at": "2026-12-14 12:34:16.120261+00",
+   "banned": false
+  },
+  {
+   "email": "admin@lang.com",
+   "has_password": true,
+   "confirmed": true,
+   "last_sign_in_at": "2026-12-12 22:23:02.903858+00",
    "banned": false
   }
  ],
@@ -1502,9 +1523,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "AD995F7",
+    "ref_code": "D28A322",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T15:02:56.153263+00:00",
+    "created_at": "2026-12-14T18:46:25.930934+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1748,8 +1769,8 @@
  "t_product_money": [
   {
    "v": {
-    "cashback": 70,
-    "commission": 70
+    "cashback": 22,
+    "commission": 0
    }
   }
  ],
@@ -1801,7 +1822,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "02AD628"
+   "rc": "1424FCB"
   }
  ],
  "t_cleanup_smoke": [
