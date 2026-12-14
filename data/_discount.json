@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:12:25Z",
+ "at": "2026-12-14T00:14:12Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -2943,7 +2943,7 @@
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: not admin\\nCONTEXT:  PL/pgSQL function admin_notify(text,text,text) line 6 at RAISE\\nSQL statement \\\"SELECT public.admin_notify('probe non admin','x',null)\\\"\\nPL/pgSQL function inline_code_block line 1 at PERFORM\\n\"}"
  },
  "probe_products": {
-  "error": "{\"message\":\"Failed to run sql query: ERROR:  23502: null value in column \\\"platform\\\" of relation \\\"products\\\" violates not-null constraint\\nDETAIL:  Failing row contains (probe-notify, null, null, probe product, , 100, , 0, 0, [], [], [], , , [], [], , {}, 2026-12-14 00:13:25.186362+00, 0, مصر, , t"
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  23502: null value in column \\\"ext_id\\\" of relation \\\"products\\\" violates not-null constraint\\nDETAIL:  Failing row contains (probe-notify, site, null, probe product, , 100, , 0, 0, [], [], [], , , [], [], , {}, 2026-12-14 00:14:47.387793+00, 0, مصر, , t, "
  },
  "users_now": [
   {
