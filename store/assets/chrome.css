@@ -1265,9 +1265,11 @@ body{background:var(--ds-bg)}
   border:0 !important; padding:.42rem 0 !important; text-align:start;
 }
 .topbar.mq-bar .tb-promo.mq-track{
-  display:inline-flex !important; align-items:center; gap:2.6rem !important;
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  align-items:center !important; gap:2.4rem !important;
+  width:max-content !important; min-width:max-content;
   white-space:nowrap; padding-inline-start:1rem;
-  animation:dsMq 30s linear infinite; will-change:transform;
+  animation:dsMq 34s linear infinite; will-change:transform;
 }
 .topbar.mq-bar .tb-promo.mq-track > a{
   display:inline-flex !important; align-items:center; gap:.35rem;
@@ -1279,7 +1281,7 @@ body{background:var(--ds-bg)}
 }
 .topbar.mq-bar .tb-promo .ps-dot{display:none !important}
 .topbar.mq-bar:hover .mq-track{animation-play-state:paused}
-@keyframes dsMq{from{transform:translateX(0)} to{transform:translateX(-33.3333%)}}
+@keyframes dsMq{from{transform:translateX(0)} to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){ .topbar.mq-bar .tb-promo.mq-track{animation:none} }
 
 /* ---- الهيدر: سطر واحد (لوجو + بحث + أيقونات) ---- */
@@ -1304,6 +1306,7 @@ header.site .logo-mark{
 }
 header.site .search{
   order:0 !important; flex:1 1 auto !important; min-width:0 !important;
+  max-width:min(100%, 560px) !important;
   margin:0 !important; display:flex; align-items:center; gap:.3rem;
   background:#f4f5fa !important; border:1px solid var(--ds-line) !important;
   border-radius:12px !important; padding:.15rem .15rem .15rem .5rem;
@@ -1323,12 +1326,22 @@ header.site .nav-actions{
   display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
   align-items:center !important; gap:.3rem !important; margin:0 !important;
 }
-header.site .nav-actions > *,
+header.site .nav-actions > .shop-bar{
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  align-items:center !important; gap:.3rem !important;
+  width:auto !important; height:auto !important; min-width:0 !important; max-width:none !important;
+  border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important;
+}
+header.site .nav-actions .ic-btn,
 header.site .nav-actions .notif-wrap .ic-btn{
   flex:0 0 auto !important; width:38px !important; height:38px !important; min-width:38px !important;
   border-radius:12px !important; border:1px solid var(--ds-line) !important;
   background:#fff !important; color:var(--ds-ink) !important;
   font-size:.98rem !important; box-shadow:none !important;
+}
+header.site .nav-actions .notif-wrap{
+  width:auto !important; height:auto !important; min-width:0 !important;
+  border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important;
 }
 header.site .nav-actions .ic-dl{
   background:linear-gradient(135deg,var(--ds-brand),var(--ds-brand-2)) !important;
@@ -1346,7 +1359,7 @@ header.site .navlink.active{background:var(--ds-brand) !important; color:#fff !i
 @media (max-width:900px){
   header.site .header-in{gap:.35rem !important; padding:.45rem .5rem !important}
   header.site .logo-mark{width:36px !important; height:36px !important}
-  header.site .nav-actions > *,
+  header.site .nav-actions .ic-btn,
   header.site .nav-actions .notif-wrap .ic-btn{width:34px !important; height:34px !important; min-width:34px !important; font-size:.92rem !important}
   header.site .search{flex:1 1 auto !important}
   header.site .search .btn{padding:.38rem .6rem !important; font-size:.74rem !important}
@@ -1354,9 +1367,60 @@ header.site .navlink.active{background:var(--ds-brand) !important; color:#fff !i
 }
 @media (max-width:380px){
   header.site .search .btn{display:none}
-  header.site .nav-actions > *{width:32px !important; height:32px !important; min-width:32px !important}
+  header.site .nav-actions .ic-btn,
+  header.site .nav-actions .notif-wrap .ic-btn{width:32px !important; height:32px !important; min-width:32px !important}
 }
 
 /* صور المنتجات: مكان محجوز عشان الصفحة ما ترفّش وقت التحميل */
 .card-img img, .mcat-img img, .np-card img, .pdp-media img{background:#f4f5fa}
 img[loading="lazy"]{background:#f4f5fa}
+
+/* ==========================================================
+   جولة 66: تثبيت التخطيط لكل الشاشات
+   - مفيش قص من الشمال ولا سكرول أفقي في الصفحة
+   - الفوتر من غير مساحات فاضية
+   - البحث أضيق والأيقونات ظاهرة
+   ========================================================== */
+html, body{max-width:100%; overflow-x:hidden}
+body{overscroll-behavior-x:none}
+.wrap, main, .container{width:100%; max-width:1240px; margin-inline:auto; padding-inline:clamp(.6rem, 2vw, 1rem)}
+main{overflow-x:clip}
+.hslide{overflow:hidden; max-width:100%}
+.hs-track{overflow-x:auto; overscroll-behavior-x:contain}
+
+/* الفوتر: مفيش فراغ كبير */
+footer.site-foot, .shop-foot{margin-top:1.6rem !important}
+footer.site-foot .foot-top, .shop-foot .foot-top{
+  padding:1.5rem clamp(.7rem, 2vw, 1rem) 1rem !important;
+  gap:1.1rem 1.4rem !important; align-items:start !important;
+}
+footer.site-foot .foot-bottom, .shop-foot .foot-bottom{
+  padding:.75rem .9rem 1rem !important; margin-top:0 !important;
+  display:flex !important; flex-wrap:wrap; gap:.4rem;
+}
+.site-foot .foot-bottom.wrap{display:flex !important; justify-content:space-between; align-items:center}
+.site-foot .foot-top.wrap{
+  display:grid !important; grid-template-columns:1.6fr 1fr 1fr 1fr !important;
+  width:100% !important; max-width:1240px !important; margin-inline:auto !important; padding-inline:1rem !important;
+}
+.foot-brand p{margin:.5rem 0 0 !important; line-height:1.8 !important}
+
+/* التابلت واللابتوب: شبكات مرنة */
+@media (max-width:1024px){
+  .wrap, main, .container{padding-inline:clamp(.6rem, 2.4vw, 1rem)}
+  header.site .mainnav-in{overflow-x:auto; flex-wrap:nowrap !important; scrollbar-width:none}
+  header.site .mainnav-in::-webkit-scrollbar{display:none}
+}
+@media (max-width:760px){
+  footer.site-foot .foot-top.wrap, .shop-foot .foot-top.wrap{
+    grid-template-columns:1fr 1fr !important; gap:.9rem 1rem !important;
+  }
+  .foot-brand{grid-column:1/-1}
+  .foot-brand p{font-size:.8rem !important; max-width:none !important}
+  footer.site-foot .foot-bottom, .shop-foot .foot-bottom{font-size:.74rem !important}
+}
+@media (max-width:430px){
+  footer.site-foot .foot-top.wrap, .shop-foot .foot-top.wrap{grid-template-columns:1fr !important}
+  .foot-col h4{font-size:.86rem !important; margin-bottom:.3rem !important}
+  .foot-col a{font-size:.82rem !important; padding:.15rem 0 !important}
+}

@@ -337,7 +337,7 @@
     if (!promo) return;
     _mqDone = true;
     var html = promo.innerHTML;
-    promo.innerHTML = html + html + html;
+    promo.innerHTML = html + html;
     promo.classList.add('mq-track');
     bar.classList.add('mq-bar');
   }
