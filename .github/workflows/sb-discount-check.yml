@@ -199,6 +199,16 @@ jobs:
           q("select email, coalesce(parent_ref,'') parent_ref, ref_code from public.marketers order by created_at limit 5;",'mk_team')
           q("select column_name, data_type from information_schema.columns where table_schema='public' and table_name='reviews' order by 1;",'rev_cols')
           q("select type, count(*) n from public.commissions group by 1;",'comm_types')
+          q("select id, status, mi, length(coalesce(prompt,'')) plen, left(coalesce(prompt,''),70) p, "
+            "left(coalesce(answer,''),80) a, left(coalesce(error,''),90) e, "
+            "extract(epoch from (now()-created_at))::int age_s from public.ai_jobs order by created_at desc limit 8;",'ai_jobs2')
+          q("select column_name from information_schema.columns where table_schema='public' "
+            "and table_name='reviews' order by 1;",'rev_cols2')
+          q("select proname, prosrc from pg_proc where pronamespace='public'::regnamespace "
+            "and proname in ('ai_resp','ai_post','ai_pick_text') order by 1;",'ai_helpers')
+          q("select coalesce(status,'') st, count(*) n from public.orders group by 1 order by 2 desc;",'order_status')
+          q("select count(*) n from public.marketers where coalesce(parent_ref,'') <> '';",'team_n')
+          q("select key, left(coalesce(value,''),50) v from public.app_settings order by key;",'settings_keys')
           q("select proname, pg_get_function_identity_arguments(oid) args, prosrc from pg_proc "
             "where pronamespace='public'::regnamespace and proname in "
             "('am_i_marketer','my_products','marketer_products_list') order by 1;",'mk_src')

@@ -1387,9 +1387,10 @@
   }
 
   function pageProducts() {
-    var state = { q: qs('q'), cat: qs('cat') };
+    var state = { q: qs('q'), cat: qs('cat'), min: 0, max: 0, sort: qs('sort') || 'sold' };
     var form = $('#prodSearch');
     var grid = $('#prodGrid');
+    var stats = {};   /* uid → { sold, reviews, rating } */
 
     if (form) form.onsubmit = function (e) {
       e.preventDefault();
@@ -1397,11 +1398,67 @@
       paint();
     };
     if ($('#qInput') && state.q) $('#qInput').value = state.q;
+    if ($('#sortSel')) {
+      $('#sortSel').value = state.sort;
+      $('#sortSel').onchange = function () { state.sort = this.value; paint(); };
+    }
 
     window.SB.allProducts().then(function (all) { window.__all = all; paint(); })
       .catch(function (e) {
         grid.innerHTML = '<div class="empty" style="grid-column:1/-1">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
       });
+    /* أرقام المبيعات والتقييمات للترتيب — لو مش متاحة بنرتب بالبدائل */
+    if (window.SB.productsStats) {
+      window.SB.productsStats().then(function (rows) {
+        (rows || []).forEach(function (r) { stats[String(r.uid)] = r; });
+        paint();
+      }).catch(function () {});
+    }
+
+    ['#filtMin', '#filtMax'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); applyPrice(); } });
+    });
+    function applyPrice() {
+      state.min = Math.max(0, Number(($('#filtMin') || {}).value) || 0);
+      state.max = Math.max(0, Number(($('#filtMax') || {}).value) || 0);
+      paint();
+    }
+    if ($('#filtApply')) $('#filtApply').onclick = applyPrice;
+    if ($('#filtClear')) $('#filtClear').onclick = function () {
+      state.cat = ''; state.min = 0; state.max = 0; state.q = '';
+      if ($('#filtMin')) $('#filtMin').value = '';
+      if ($('#filtMax')) $('#filtMax').value = '';
+      if ($('#qInput')) $('#qInput').value = '';
+      paint();
+    };
+    if ($('#filtToggle')) $('#filtToggle').onclick = function () {
+      var card = $('#filtCard');
+      if (!card) return;
+      var on = card.classList.toggle('open');
+      this.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+
+    function sortRows(rows) {
+      var by = state.sort;
+      if (by === 'high') return rows.sort(function (a, b) { return (Number(b.price) || 0) - (Number(a.price) || 0); });
+      if (by === 'low') return rows.sort(function (a, b) { return (Number(a.price) || 0) - (Number(b.price) || 0); });
+      if (by === 'new') return rows.sort(function (a, b) {
+        return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+      });
+      if (by === 'rate') return rows.sort(function (a, b) {
+        var ra = stats[a.uid] || {}, rb = stats[b.uid] || {};
+        return (Number(rb.rating) || 0) - (Number(ra.rating) || 0) ||
+               (Number(rb.reviews) || 0) - (Number(ra.reviews) || 0);
+      });
+      /* الأكثر مبيعًا (الافتراضي) */
+      return rows.sort(function (a, b) {
+        var sa = stats[a.uid] || {}, sb2 = stats[b.uid] || {};
+        return (Number(sb2.sold) || 0) - (Number(sa.sold) || 0) ||
+               (Number(a.rank == null ? 999 : a.rank) - Number(b.rank == null ? 999 : b.rank));
+      });
+    }
 
     function paint() {
       var all = window.__all || [];
@@ -1409,27 +1466,50 @@
       var rows = [];
       all.forEach(function (p) {
         if (state.cat && catOf(p).key !== state.cat) return;
+        var pr = Number(p.price) || 0;
+        if (state.min > 0 && pr < state.min) return;
+        if (state.max > 0 && pr > state.max) return;
         if (!terms.length) { rows.push(p); return; }
         var hay = (String(p.name || '') + ' ' + String(p.category || '') + ' ' + String(p.description || '')).toLowerCase();
         var hits = terms.filter(function (t) { return hay.indexOf(t) >= 0; }).length;
         if (hits) { p.__hits = hits; rows.push(p); }
       });
       if (terms.length) rows.sort(function (a, b) { return (b.__hits || 0) - (a.__hits || 0); });
+      else sortRows(rows);
       var cl = $('#countLine');
       if (cl) cl.textContent = rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج' : '';
       grid.innerHTML = rows.length ? rows.map(productCard).join('')
-        : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مطابقة.</div>';
-      var chips = $('#catChips');
-      if (chips) {
+        : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مطابقة — جرّب تشيل الفلاتر.</div>';
+
+      /* الأقسام بعدد المنتجات (نفس شكل الفلتر) */
+      var box = $('#filtCats');
+      if (box) {
         var counts = {};
         all.forEach(function (p) { var c = catOf(p); counts[c.key] = (counts[c.key] || 0) + 1; });
-        var list = [{ key: '', label: 'كل المنتجات' }].concat(
-          CATS.filter(function (c) { return counts[c.key]; })
+        var list = [{ key: '', label: 'كل المنتجات', n: all.length }].concat(
+          CATS.filter(function (c) { return counts[c.key]; }).map(function (c) { return { key: c.key, label: c.label, n: counts[c.key] }; })
         );
-        chips.innerHTML = list.map(function (c) {
-          return '<a class="chip' + ((state.cat || '') === c.key ? ' active' : '') +
-            '" href="products.html' + (c.key ? '?cat=' + encodeURIComponent(c.key) : '') + '">' + esc(c.label) + '</a>';
+        box.innerHTML = list.map(function (c) {
+          return '<button type="button" class="fc-row' + ((state.cat || '') === c.key ? ' on' : '') +
+            '" data-fcat="' + esc(c.key) + '"><span>' + esc(c.label) + '</span><i>' + c.n.toLocaleString('ar-EG') + '</i></button>';
         }).join('');
+        box.onclick = function (e) {
+          var b = e.target.closest && e.target.closest('[data-fcat]');
+          if (!b) return;
+          state.cat = b.getAttribute('data-fcat');
+          paint();
+        };
+      }
+      /* شرائح الأقسام القديمة لو الصفحة فيها */
+      var chips = $('#catChips');
+      if (chips) {
+        var cnt2 = {};
+        all.forEach(function (p) { var c = catOf(p); cnt2[c.key] = (cnt2[c.key] || 0) + 1; });
+        chips.innerHTML = [{ key: '', label: 'كل المنتجات' }].concat(CATS.filter(function (c) { return cnt2[c.key]; }))
+          .map(function (c) {
+            return '<a class="chip' + ((state.cat || '') === c.key ? ' active' : '') +
+              '" href="products.html' + (c.key ? '?cat=' + encodeURIComponent(c.key) : '') + '">' + esc(c.label) + '</a>';
+          }).join('');
       }
     }
   }

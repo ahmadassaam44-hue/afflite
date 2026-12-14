@@ -250,6 +250,18 @@
     };
   }
 
+  /* أرقام المبيعات والتقييمات لكل منتج (للترتيب في صفحة المنتجات) */
+  function productsStats() {
+    return ping().then(function (mode) {
+      if (mode === 'demo') return [];
+      return fetch(CONFIG.url + '/rest/v1/rpc/products_stats', {
+        method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
+      }).then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) { return Array.isArray(rows) ? rows : []; })
+        .catch(function () { return []; });
+    });
+  }
+
   function countProducts() {
     return ping().then(function (mode) {
       if (mode === 'demo') return 0;
@@ -1283,6 +1295,7 @@
     verifyRecovery: verifyRecovery,
     updatePassword: updatePassword,
     countProducts: countProducts,
+    productsStats: productsStats,
     productPlats: productPlats,
     platName: platName,
     myProfile: myProfile,

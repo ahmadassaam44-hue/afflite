@@ -57,10 +57,44 @@
       </div>
     </div>
 
-    <p class="count-line" id="countLine"></p>
-    <div class="chip-row" id="catChips"></div>
-    <div class="grid" id="prodGrid"></div>
-    <div class="more-row"><button class="btn btn-brand" id="moreBtn" type="button" style="display:none">عرض المزيد</button></div>
+    <div class="pl-wrap">
+      <button type="button" class="filt-toggle" id="filtToggle" aria-expanded="false">🎛️ الفلاتر والترتيب</button>
+      <aside class="filt-card" id="filtCard">
+        <div class="filt-head">
+          <b>فلترة النتائج</b>
+          <button type="button" class="filt-clear" id="filtClear">مسح</button>
+        </div>
+        <div class="filt-sec">
+          <h4>الأقسام</h4>
+          <div class="filt-cats" id="filtCats"></div>
+        </div>
+        <div class="filt-sec">
+          <h4>نطاق السعر (ج)</h4>
+          <div class="filt-price">
+            <input id="filtMin" type="number" inputmode="numeric" min="0" placeholder="من" aria-label="أقل سعر" />
+            <span>—</span>
+            <input id="filtMax" type="number" inputmode="numeric" min="0" placeholder="إلى" aria-label="أعلى سعر" />
+          </div>
+          <button type="button" class="filt-apply" id="filtApply">طبّق</button>
+        </div>
+      </aside>
+      <div class="pl-main">
+        <div class="pl-bar">
+          <p class="count-line" id="countLine"></p>
+          <label class="sort-box">ترتيب حسب
+            <select id="sortSel" aria-label="ترتيب المنتجات">
+              <option value="sold">الأكثر مبيعًا</option>
+              <option value="new">الأحدث</option>
+              <option value="high">الأعلى سعرًا</option>
+              <option value="low">الأقل سعرًا</option>
+              <option value="rate">الأكثر تقييمًا</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="prodGrid"></div>
+        <div class="more-row"><button class="btn btn-brand" id="moreBtn" type="button" style="display:none">عرض المزيد</button></div>
+      </div>
+    </div>
   </div>
 </main>
 
