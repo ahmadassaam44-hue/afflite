@@ -933,3 +933,102 @@ body[data-page="product"] .mk-hero-wrap,
 body[data-page="product"] #mkHero,
 body[data-page="product"] .hero-trends,
 body[data-page="product"] .shop-hero{display:none !important}
+
+/* ============================================================================
+   صور المنتجات: تبان كاملة (مش مقصوصة) + مقاس متوسط في نص الكارد
+   ========================================================================== */
+.card-img, .pv-img, .mcat-img, .lp-thumb, .prod-main-wrap, .pdp-imgwrap,
+.bundle-item, .cart-item .ci-img{
+  background:#fff !important;
+  display:grid !important; place-items:center !important;
+  padding:.55rem !important; overflow:hidden;
+}
+.card-img{aspect-ratio:1/1 !important}
+.card-img img, .pv-img img, .mcat-img img, .lp-thumb img, .thumbs img,
+.bundle-item img, .cart-item img, .of-prod img,
+.prod-main-img, .pdp-img, .lp-up img{
+  width:100% !important; height:100% !important;
+  object-fit:contain !important; object-position:center !important;
+  mix-blend-mode:normal !important; background:#fff !important;
+  border-radius:10px;
+}
+/* «متوسطة»: متملّيش الكارد للآخر ومتبقاش صغيرة */
+.card-img img{max-width:90% !important; max-height:90% !important; margin:auto !important}
+.card-img{min-height:0}
+.thumbs img{width:64px !important; height:64px !important; flex:0 0 auto}
+.pdp-img{max-height:min(58vh,430px) !important; height:auto !important; max-width:100% !important; margin:auto}
+.prod-main-img, .lp-up img{max-height:420px !important; height:auto !important; margin:auto}
+/* التريند/البانرات: كوفر عادي (مش صور منتجات) */
+.hero-trends .hz img, .shop-gallery img, .lp-cover img{object-fit:cover !important}
+
+/* ============================================================================
+   تظبيط الشاشات: موبايل صغير / موبايل / تابلت / لابتوب / شاشة كبيرة
+   ========================================================================== */
+html{overflow-x:hidden}
+body{max-width:100%}
+*, *::before, *::after{box-sizing:border-box}
+img, video, iframe{max-width:100%}
+.wrap, main, .container{max-width:100%}
+
+/* شبكات المنتجات: تملأ الشاشة بمقاسات معقولة */
+.grid, .cat-grid, .shop-grid, .prod-grid, #prodGrid, #shopGrid, #bestGrid{
+  grid-template-columns:repeat(auto-fill,minmax(clamp(150px, 44vw, 230px), 1fr));
+  gap:clamp(.55rem, 1.4vw, 1rem);
+}
+.pl-wrap{grid-template-columns:263px minmax(0,1fr)}
+
+/* أزرار مريحة للمس */
+.btn, .btn-cta, .fc-row, .filt-toggle, .oauth-btn, .ds-tab, .shop-order, .pdp-cta{min-height:40px}
+
+/* الداشبورد (مسوّق/أدمن): عمود واحد على الموبايل وتابات بتنزلق */
+@media (max-width:980px){
+  .dash-shell{display:block !important}
+  .dash-side{position:sticky !important; top:0 !important; z-index:40; width:auto !important;
+    display:flex !important; gap:.4rem; overflow-x:auto; padding:.5rem .6rem !important;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .dash-side::-webkit-scrollbar{display:none}
+  .dash-side .ds-tab{flex:0 0 auto; white-space:nowrap; padding:.5rem .7rem !important; font-size:.82rem}
+  .dash-side .ds-tab span:not(.ic){display:inline}
+  .dash-main{padding:.8rem .7rem 3rem !important}
+  .ds-grid, .adm-grid, .cards-3, .cards-2{grid-template-columns:1fr !important}
+  .pdp{grid-template-columns:1fr !important}
+  .pl-wrap{grid-template-columns:1fr !important}
+}
+@media (max-width:760px){
+  .topbar .tb-promo span{display:none}
+  .mainnav-in{overflow-x:auto; flex-wrap:nowrap !important; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .mainnav-in::-webkit-scrollbar{display:none}
+  .mainnav a{flex:0 0 auto; white-space:nowrap}
+  .nav-in, .nav-inner, .site-head .nav{flex-wrap:wrap; gap:.5rem}
+  .page-title{font-size:clamp(1.1rem,4.6vw,1.5rem)}
+  .hero-trends{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+  .ds-modal{padding:0 !important}
+  .ds-sheet, .ds-sheet-md, .ds-sheet-lg{
+    max-width:100% !important; width:100% !important; margin:auto 0 0 !important;
+    max-height:92vh !important; overflow:auto; border-radius:18px 18px 0 0 !important}
+  .pdp-media .thumbs img{width:56px !important; height:56px !important}
+  .tbl-wrap, .table-wrap, .adm-table-wrap{overflow-x:auto}
+  table.adm-table, table.ds-table{min-width:560px}
+  .card-actions{grid-template-columns:1fr 1fr !important}
+}
+@media (max-width:480px){
+  .grid, .cat-grid, .shop-grid, #prodGrid, #shopGrid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .card-img img{max-width:94% !important; max-height:94% !important}
+  .card-body, .card-body2{padding:.6rem .6rem .7rem !important}
+  .card-name{font-size:.88rem !important; line-height:1.5}
+  .price{font-size:1.02rem !important}
+  .hero-trends{grid-template-columns:1fr 1fr; gap:.4rem}
+  .hero-trends .hz{height:clamp(104px,30vw,150px) !important}
+  .wrap{padding-inline:.65rem}
+  .auth-card, .filt-card{padding:.8rem !important; border-radius:16px !important}
+  .qty-btn, .qty-row button{min-width:38px; min-height:38px}
+}
+@media (min-width:1440px){
+  .wrap, main > .wrap{max-width:1360px}
+  .grid, #prodGrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
+/* لمس: مفيش هوفر بيلزق */
+@media (hover:none){
+  .card:hover{transform:none !important}
+  .card-quick{display:none !important}
+}
