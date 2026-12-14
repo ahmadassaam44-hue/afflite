@@ -1,5 +1,8 @@
 {
- "at": "2026-12-14T12:07:37Z",
+ "at": "2026-12-14T12:09:27Z",
+ "fixed": [
+  "register.html"
+ ],
  "checks": {
   "index.html": {
    "local": "4b3b52cce9ed24cc94adfb590e081d78",
@@ -28,8 +31,13 @@
   },
   "register.html": {
    "local": "b6d20af6a384a536bc44fe9f5f1ee4b6",
-   "remote": "d41d8cd98f00b204e9800998ecf8427e",
-   "same": false
+   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
+   "remote_after": "b6d20af6a384a536bc44fe9f5f1ee4b6",
+   "same": true,
+   "upload": [
+    "/egytvpro.ct.ws/htdocs",
+    "/egytvpro.ct.ws/htdocs/store"
+   ]
   },
   "account.html": {
    "local": "c858abe5fa523592ae66c031a4ab6550",
@@ -48,61 +56,98 @@
   },
   "reset.html": {
    "local": "1ba9cc32ca1c8cc7c8883ef19e917532",
-   "remote": "ERR:[Errno 104] Connection reset by peer",
-   "same": false
+   "remote": "1ba9cc32ca1c8cc7c8883ef19e917532",
+   "same": true
   },
   "sw.js": {
    "local": "e4a7b868ec439288def907ab5c9e151c",
-   "remote": "ERR:421 Timeout - try typing a little faster",
-   "same": false
+   "remote": "e4a7b868ec439288def907ab5c9e151c",
+   "same": true
   },
   ".htaccess": {
    "local": "4c022205d9bd276544280d9fbb248230",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:[Errno 104] Connection reset by peer",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:421 Timeout - try typing a little faster",
+    "ERR:"
+   ]
   },
   "assets/store.js": {
    "local": "ccef150d93e1156491c7a7b5081907f2",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   },
   "assets/dash.js": {
    "local": "64b3f274cbc107230afd6e947b206db1",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   },
   "assets/sb.js": {
    "local": "5b4dbcf8d274f26717d28d90770f3a9d",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   },
   "assets/chrome.css": {
    "local": "7ddb990ecba4131e479f9e2c86ec1eaa",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   },
   "assets/store.css": {
    "local": "7b3d51765dafd2d7a9c5db7a3e0184d3",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   },
   "assets/dash.css": {
    "local": "eb298e7bd20c8ec2d1c76b88edd25c77",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   },
   "manifest.webmanifest": {
    "local": "dda28b906796a2425d082103b923881d",
-   "remote": "ERR:",
-   "same": false
+   "remote_before": "ERR:",
+   "remote_after": "ERR:",
+   "same": false,
+   "upload": [
+    "ERR:",
+    "ERR:"
+   ]
   }
  },
- "ok": 8,
+ "ok": 11,
  "total": 19,
  "diff": [
-  "register.html",
-  "reset.html",
-  "sw.js",
   ".htaccess",
   "assets/store.js",
   "assets/dash.js",
