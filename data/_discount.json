@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:16:58Z",
+ "at": "2026-12-14T00:18:54Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -2950,6 +2950,15 @@
  "probe_products": {
   "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: products_delta=2 platform=angazny\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
  },
+ "probe_clean": [
+  {
+   "probe_products": 0,
+   "probe_notifs": 0,
+   "probe_orders": 0,
+   "probe_payouts": 0,
+   "all_notifs": 2
+  }
+ ],
  "users_now": [
   {
    "email": "asd@gmail.com",
