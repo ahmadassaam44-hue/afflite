@@ -65,12 +65,20 @@ jobs:
 
           def detect_root(ftp, domain=None):
               if domain:
-                  for c in ['/'+domain+'/htdocs','/'+domain+'/public_html','/'+domain, '/'+domain+'/htdocs/']:
+                  for c in ['/'+domain+'/htdocs','/'+domain+'/public_html']:
                       try:
                           ftp.cwd(c)
                           return c.rstrip('/')
                       except Exception:
-                          continue
+                          # المجلد مش موجود؟ نعمله ونستخدمه (مش نرفع بره htdocs)
+                          try:
+                              ftp.cwd('/'+domain)
+                              try: ftp.mkd(c.rsplit('/',1)[1])
+                              except Exception: pass
+                              ftp.cwd(c)
+                              return c.rstrip('/')
+                          except Exception:
+                              continue
               for c in ['/htdocs','/public_html','/www','/httpdocs','/wwwroot','']:
                   try:
                       ftp.cwd(c if c else '/')
@@ -135,12 +143,31 @@ jobs:
                                   ok=True; break
                               except Exception as e:
                                   last=str(e)[:80]
+                                  # ملف متقفل على السيرفر: نجرب chmod ثم حذف ثم رفع
+                                  if '553' in last or 'Permission' in last:
+                                      for cmd in [('SITE CHMOD 777 '+target), None]:
+                                          try:
+                                              if cmd: ftp.sendcmd(cmd)
+                                              else: ftp.delete(target)
+                                          except Exception: pass
+                                      try:
+                                          with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh,blocksize=65536)
+                                          ok=True; break
+                                      except Exception as e3:
+                                          last=str(e3)[:80]
                                   try: relogin()
                                   except Exception as e2: last+=' | '+str(e2)[:60]; time.sleep(3)
                           if ok: sent.append(base.replace(root or '','')+'/'+rel)
                           else: failed.append([target,last])
                           time.sleep(0.02)
               removal=[]
+              if t.get('domain') and root and root.rstrip('/').endswith('htdocs'):
+                  stray_root='/'+t['domain']
+                  for dirpath,_d,files in os.walk('store'):
+                      for f in files:
+                          rel=os.path.relpath(os.path.join(dirpath,f),'store').replace(os.sep,'/')
+                          try: ftp.delete(posixpath.join(stray_root,rel)); removal.append('stray:'+rel)
+                          except Exception: pass
               for stale in ['services.html','assets/demo.js']:
                   for base in bases:
                       try: ftp.delete(posixpath.join(base,stale)); removal.append(posixpath.join(base,stale))
