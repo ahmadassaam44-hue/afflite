@@ -535,7 +535,16 @@
     if (WEAK_PW.indexOf(low) >= 0) return 'كلمة السر دي مشهورة وموجودة في قوايم التسريبات — اختار كلمة تانية';
     if (/^(.)\1+$/.test(v)) return 'كلمة السر كلها نفس الحرف — ضعيفة جدًا';
     if (/(.)\1{2,}/.test(v)) return 'ممنوع نفس الحرف يتكرر 3 مرات ورا بعض';
-    if (/(0123456789|1234567890|9876543210|12345678|qwertyuiop|asdfghjkl|abcdefgh)/i.test(low)) return 'ممنوع أرقام أو حروف متسلسلة زي 1234567890';
+    var BAD_SUB = ['password', 'passw0rd', 'p@ssword', '123456', '1234567', 'qwerty', 'iloveyou',
+      'welcome', 'letmein', 'monkey', 'dragon', 'admin', 'abcdef', 'aaa111', 'abc123', 'abcd1234',
+      '000000', '111111', '666666', 'asdfgh', 'zxcvbn', 'test123', 'test12', 'demo123', 'egypt123',
+      'cairo123', 'lang1234', 'marketer', 'qwertyuiop'];
+    for (var bi = 0; bi < BAD_SUB.length; bi++) {
+      if (low.indexOf(BAD_SUB[bi]) >= 0) {
+        return 'كلمة السر فيها جزء مشهور وموجود في التسريبات (' + BAD_SUB[bi] + ') — غيّره';
+      }
+    }
+    if (/(0123456789|1234567890|9876543210|0987654321)/i.test(low)) return 'ممنوع أرقام متسلسلة زي 1234567890';
     if (/^[0-9]+$/.test(v)) return 'كلمة السر كلها أرقام — ضعيفة جدًا';
     var em = String(email || '').split('@')[0].toLowerCase();
     if (em && em.length >= 4 && low.indexOf(em) >= 0) return 'متحطش إيميلك جوه كلمة السر';
