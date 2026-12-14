@@ -1,13 +1,13 @@
 {
- "at": "2026-12-14T18:03:27Z",
+ "at": "2026-12-14T18:07:11Z",
  "sites": {
   "main": {
-   "ok": 18,
+   "ok": 19,
    "total": 19,
-   "fixed": [],
-   "diff": [
+   "fixed": [
     "account.html"
    ],
+   "diff": [],
    "checks": {
     "index.html": {
      "local": "1b22d8aa9114169d45a3d21eb584f3ff",
@@ -42,8 +42,8 @@
     "account.html": {
      "local": "800cf0e6056d83e2069db6a855b2a235",
      "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-     "same": false,
+     "remote_after": "800cf0e6056d83e2069db6a855b2a235",
+     "same": true,
      "upload": "ok"
     },
     "marketer.html": {
@@ -246,8 +246,8 @@
   "account.html": {
    "local": "800cf0e6056d83e2069db6a855b2a235",
    "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-   "same": false,
+   "remote_after": "800cf0e6056d83e2069db6a855b2a235",
+   "same": true,
    "upload": "ok"
   },
   "marketer.html": {
@@ -311,10 +311,10 @@
    "same": true
   }
  },
- "ok": 18,
+ "ok": 19,
  "total": 19,
- "fixed": [],
- "diff": [
+ "fixed": [
   "account.html"
- ]
+ ],
+ "diff": []
 }
