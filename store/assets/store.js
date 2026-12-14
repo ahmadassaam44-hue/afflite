@@ -844,6 +844,11 @@
   /* ---------------- صفحة المنتج (زي أمازون/نون) ---------------- */
   function pageProduct() {
     var box = $('#productDetail');
+    /* صفحة تفاصيل المنتج من غير بلوك الفلترة/المسح (خصوصًا في متجر المسوّق) */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#filtCard, #filtToggle, .filt-card, .filt-toggle, .filt-clear, .pl-wrap'),
+      function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+    );
     var uid = decId(qs('p') || '') || qs('id') || qs('uid');
     if (!box) return;
     if (!uid) { box.innerHTML = '<div class="empty">اختار منتج من <a href="products.html">المنتجات</a>.</div>'; return; }
