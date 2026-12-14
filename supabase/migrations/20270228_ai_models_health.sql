@@ -83,7 +83,7 @@ begin
     select coalesce(jsonb_agg(t.value order by t.ord), '[]'::jsonb) into good
       from jsonb_array_elements_text(models) with ordinality as t(value, ord)
      where not exists (select 1 from public.ai_model_health h
-                        where h.model = t.value and h.blocked_until > now());
+                        where h.model = t.value and h.blocked_until > clock_timestamp());
     if jsonb_array_length(good) > 0 then models := good; end if;
   exception when others then null;
   end;
@@ -142,7 +142,7 @@ begin
     if j.req2 is null
        and coalesce(j.hedge_mi, 0) = 0
        and (j.mi + 1) < jsonb_array_length(models)
-       and now() - j.created_at > interval '1.5 seconds' then
+       and clock_timestamp() - j.created_at > interval '1.5 seconds' then
       next_mi := j.mi + 1;
       mm  := models ->> next_mi;
       req := public._ai_fire_plain(j.prompt, mm, j.max_tokens);
@@ -152,7 +152,7 @@ begin
     end if;
 
     /* 4) عدّى 12 ثانية من غير رد → ننقل للي بعده */
-    if now() - j.created_at > interval '8 seconds' then
+    if clock_timestamp() - j.created_at > interval '8 seconds' then
       if j.req2 is not null then
         next_mi := coalesce(j.hedge_mi, j.mi + 1) + 1;
       else
@@ -268,7 +268,7 @@ begin
     begin
       insert into public.ai_model_health(model, fails, last_error, blocked_until)
       values (models ->> model_at, 1, left(coalesce(err, ''), 240),
-              now() + case when coalesce(err, '') ~* '(404|no longer available|not supported|invalid argument)'
+              clock_timestamp() + case when coalesce(err, '') ~* '(404|no longer available|not supported|invalid argument)'
                            then interval '6 hours' else interval '5 minutes' end)
       on conflict (model) do update
         set fails = public.ai_model_health.fails + 1,
