@@ -1060,3 +1060,117 @@ img, video, iframe{max-width:100%}
   padding:0 .6rem; font-family:inherit; font-weight:800; background:#fff; color:#141a2e}
 .co-vars select:focus{outline:none; border-color:#0d9488; box-shadow:0 0 0 3px rgba(13,148,136,.12)}
 .co-var-line{display:inline-block; margin-top:.2rem; font-weight:900; color:#0d9488}
+
+/* ============================================================================
+   جولة 58: سقف نهائي لصور المنتجات — ممنوع أي صورة ضخمة في أي كارت أو شيت
+   (الصورة بتتلاءم كاملة contain ومتوسطة، ومابتزيدش عن الحد ده)
+   ========================================================================== */
+.card-img{max-height:240px !important}
+.card-img img{max-width:86% !important; max-height:86% !important}
+
+/* كتالوج المسوّق + شيت تفاصيل المنتج */
+.mcat-img{max-height:176px !important}
+.mcat-img img{max-height:160px !important; max-width:100% !important; height:auto !important}
+.pv-img{max-width:118px !important; max-height:118px !important; flex:0 0 118px !important; height:auto !important}
+.pv-img img{max-height:104px !important; height:auto !important; width:auto !important; max-width:100% !important}
+
+/* مصغّرات: المنتجات الجديدة/الموجودة/السلة/الباندل/القطع الاختيارية */
+.np-card img, .mp-card img, .of-prod img, .cat-row img, .cart-item img,
+.bundle-item img, .lp-thumb img, .mcat-img img, .pv-img img{
+  max-height:120px !important;
+}
+.of-prod img, .mp-card img, .cat-row img, .cart-item img, .bundle-item img{max-width:120px !important}
+
+@media (max-width:768px){
+  /* على الموبايل: الصورة فوق النص ومحدودة — ممنوع تتمدد على العرض كله */
+  .pv-top{flex-direction:column !important; align-items:stretch !important}
+  .pv-img{width:auto !important; max-width:min(78%,170px) !important; max-height:170px !important;
+          flex:none !important; margin:0 auto !important; aspect-ratio:auto !important}
+  .pv-img img{max-height:150px !important}
+  .mcat-img{max-height:auto !important}
+  .mcat-img img{max-height:140px !important}
+  .card-img{max-height:190px !important}
+}
+
+/* ============================================================================
+   جولة 58 — UI/UX polish موحّد لكل الصفحات
+   (زراير + حقول + كروت + مسافات + لمس + فوكس + موبايل)
+   ========================================================================== */
+:root{
+  --ui-radius:14px;
+  --ui-radius-sm:10px;
+  --ui-line:#e7ebf3;
+  --ui-ink:#111a33;
+  --ui-muted:#6b7590;
+  --ui-brand:#0f766e;
+  --ui-brand-ink:#0b5f59;
+}
+
+/* 1) خطوط أنعم وتنفّس أحسن */
+body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+
+/* 2) الزراير: ارتفاع وشكل واحد في كل الموقع */
+.btn, .acc-btn, button.btn, a.btn{
+  border-radius:12px !important;
+  font-weight:900 !important;
+  letter-spacing:0 !important;
+  transition:transform .12s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+}
+.btn:hover:not(:disabled){ transform:translateY(-1px); }
+.btn:active:not(:disabled){ transform:translateY(0) scale(.99); }
+.btn:focus-visible, .acc-btn:focus-visible, .ic-btn:focus-visible,
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline:2px solid rgba(13,148,136,.55); outline-offset:2px;
+}
+.btn-brand, .btn-cta{ box-shadow:0 8px 18px rgba(15,118,110,.18); }
+.btn-brand:hover, .btn-cta:hover{ box-shadow:0 12px 24px rgba(15,118,110,.24); }
+.btn[disabled], .btn:disabled{opacity:.55; cursor:not-allowed; transform:none !important; box-shadow:none !important}
+
+/* 3) الحقول: شكل واحد + واضح إنه قابل للكتابة */
+input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number],
+input[type=search], input[type=url], select, textarea, .acc-form input, .of-grid input, .of-grid select{
+  border-radius:12px !important;
+  border:1.5px solid var(--ui-line) !important;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input:focus, select:focus, textarea:focus{
+  border-color:#14b8a6 !important;
+  box-shadow:0 0 0 4px rgba(20,184,166,.13) !important;
+  outline:none !important;
+}
+input::placeholder, textarea::placeholder{color:#9aa4bb !important; font-weight:600}
+
+/* 4) كروت وصناديق: نفس الإحساس */
+.card, .dash-box, .acc-card, .auth-card, .p-card, .dbox{
+  border-radius:16px !important;
+}
+
+/* 5) عناوين الصفحات: تدرّج واضح */
+.page-title{ letter-spacing:-.2px; }
+.page-sub{ color:var(--ui-muted); line-height:1.9; }
+.crumb a{color:var(--ui-brand); text-decoration:none; font-weight:800}
+.crumb a:hover{text-decoration:underline}
+
+/* 6) جداول: تمرير سلس على الموبايل */
+.dash-table-wrap, .table-wrap, .of-table, .adm-table{ -webkit-overflow-scrolling:touch; }
+
+/* 7) الموبايل: مقاسات لمس مريحة + منع الزوم في الأيفون */
+@media (max-width:768px){
+  input, select, textarea{ font-size:16px !important; }
+  .btn, button{ min-height:42px; }
+  .btn-sm{ min-height:36px !important; }
+  .page-title{ font-size:1.28rem !important; }
+  .page-head-row{ gap:.5rem; }
+  .wrap, .acc-wrap, .dash-content{ padding-inline:.85rem !important; }
+  .card-media{ border-radius:14px 14px 0 0; }
+}
+@media (max-width:520px){
+  .acc-grid2, .acc-form{ grid-template-columns:1fr !important; }
+  .newacct-row{ grid-template-columns:1fr !important; }
+  .acct-switch{ grid-template-columns:1fr !important; }
+}
+
+/* 8) تقليل الحركة للناس اللي بتفضل كده */
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+}

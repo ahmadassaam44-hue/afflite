@@ -1954,6 +1954,24 @@
     var isAdm = false;
     try { if (SB.amIAdmin) isAdm = await SB.amIAdmin(); } catch (e) {}
     if (isAdm) { showAdminOnly(); return; }
+    /* جولة 58: حساب العميل العادي ممنوع يدخل لوحة المسوّق — بنرجّعه لحسابه */
+    var _acct = '';
+    try { _acct = (SB.accountType && SB.accountType()) || ''; } catch (e2) {}
+    if (_acct === 'customer') { location.replace('account.html?customer=1'); return; }
+    if (!_acct && SB.role) {
+      /* مش معروف نوعه؟ بنتأكد في الخلفية من غير ما نعطّل رسم اللوحة */
+      setTimeout(function () {
+        SB.role().then(function (rl) {
+          if (rl !== 'customer') return;
+          /* نتأكد تاني إن مفيش صف مسوّق فعلاً (عشان أي مشكلة شبكة ميطيّرش مسوّق من لوحته) */
+          return SB.myProfile().then(function (pr) {
+            if (pr && pr.ref_code) return;
+            try { SB.setAccountType('customer'); } catch (e4) {}
+            location.replace('account.html?customer=1');
+          });
+        }).catch(function () {});
+      }, 1500);
+    }
     var initial = (location.hash || '').replace('#', '') || 'overview';
     go(initial, true);
 

@@ -509,14 +509,50 @@
       }
       return rest('marketers?select=*&email=eq.' + encodeURIComponent(u.email)).then(function (rows) {
         profileCache = (rows && rows[0]) || null;
-        if (profileCache && profileCache.ref_code) return profileCache;
-        /* مفيش صف مسوّق؟ نعمله صف + كود تتبع تلقائي (مفيش حذف أي بيانات) */
-        return rpc('my_ensure_marketer', {}).then(function (row) {
-          if (row && row.ref_code) profileCache = row;
-          return profileCache;
-        }).catch(function () { return profileCache; });
+        return profileCache;
       }).catch(function () { return null; });
     });
+  }
+
+  /* تحويل الحساب لحساب مسوّق (بيتعمل بس لما المستخدم يطلب كده) */
+  function ensureMarketer() {
+    var u = user();
+    if (!u || !u.email) return Promise.reject(new Error('سجّل دخول الأول'));
+    return rpc('my_ensure_marketer', {}).then(function (row) {
+      if (row && row.ref_code) profileCache = row;
+      return row || profileCache;
+    });
+  }
+
+  /* نوع الحساب اللي المستخدم اختاره في التسجيل */
+  function accountType() {
+    var u = user(), meta = (u && u.user_metadata) || {};
+    if (meta.account_type === 'marketer' || meta.account_type === 'customer') return meta.account_type;
+    var ls = '';
+    try { ls = localStorage.getItem('ds_acct') || ''; } catch (e) {}
+    return (ls === 'marketer' || ls === 'customer') ? ls : '';
+  }
+  function setAccountType(t) {
+    try { localStorage.setItem('ds_acct', t === 'marketer' ? 'marketer' : 'customer'); } catch (e) {}
+  }
+  /* الدور الحقيقي: admin / marketer / customer / guest */
+  function role() {
+    var u = user();
+    if (!u) return Promise.resolve('guest');
+    return amIAdmin().then(function (adm) {
+      if (adm) return 'admin';
+      return myProfile().then(function (pr) {
+        if (pr && pr.ref_code) return 'marketer';
+        if (accountType() === 'marketer') {
+          return ensureMarketer().then(function (r) { return (r && r.ref_code) ? 'marketer' : 'customer'; })
+            .catch(function () { return 'customer'; });
+        }
+        return accountType() === 'customer' ? 'customer' : 'customer';
+      }).catch(function () { return accountType() === 'marketer' ? 'marketer' : 'customer'; });
+    }).catch(function () { return 'customer'; });
+  }
+  function homeFor(r) {
+    return r === 'admin' ? 'admin.html' : (r === 'marketer' ? 'marketer.html' : 'account.html');
   }
 
   function clearProfileCache() { profileCache = null; }
@@ -812,6 +848,7 @@
       return authCall('signup', { email: email, password: pass, data: {
         full_name: name, phone: phone || '', whatsapp: extra.whatsapp || '',
         gov: extra.gov || '', city: extra.city || '',
+        account_type: extra.account_type === 'marketer' ? 'marketer' : (extra.account_type === 'customer' ? 'customer' : ''),
         parent_ref: extra.parent_ref || '' } })
         .then(function (d) {
           if (d && d.access_token) {
@@ -913,8 +950,8 @@
     return v;
   }
   function oauthNext() {
-    var v = 'marketer.html';
-    try { v = localStorage.getItem(oauthNextKey()) || v; localStorage.removeItem(oauthNextKey()); } catch (e) {}
+    var v = '';
+    try { v = localStorage.getItem(oauthNextKey()) || ''; localStorage.removeItem(oauthNextKey()); } catch (e) {}
     return v;
   }
 
@@ -1496,6 +1533,11 @@
     productPlats: productPlats,
     platName: platName,
     myProfile: myProfile,
+    ensureMarketer: ensureMarketer,
+    accountType: accountType,
+    setAccountType: setAccountType,
+    role: role,
+    homeFor: homeFor,
     clearProfileCache: clearProfileCache,
     saveProfile: saveProfile,
     siteInfo: siteInfo,
@@ -1588,24 +1630,32 @@
 
   /* رجعنا من جوجل؟ الهاش فيه التوكن → نحوّله لجلسة، نثبّت كود التيم لو موجود،
      وبعدين نروح للصفحة اللي كان بيحاول يدخلها. */
-  if (/(^|[#&])access_token=/.test(String(location.hash || ''))) {
+  var _hash = String(location.hash || '');
+  if (/(^|[#&])access_token=/.test(_hash)) {
     w.__googleBusy = true;
     adoptHashSession().then(function (sess) {
       if (!sess) { w.__googleBusy = false; return; }
+      /* استعادة كلمة السر (type=recovery) أو صفحة إعادة التعيين: نفضل في مكاننا */
+      if (/(^|[#&])type=recovery/.test(_hash) || /reset\.html/i.test(location.pathname)) {
+        w.__googleBusy = false;
+        return;
+      }
       var ref = '';
       try { ref = refCode() || ''; } catch (e) {}
-      var chain = Promise.resolve();
-      if (ref) chain = updateUserMeta({ parent_ref: String(ref).toUpperCase() }).then(function () {
-        return rpc('my_ensure_marketer', {}).catch(function () { return null; });
-      });
-      return chain.then(function () {
+      var want = accountType();          /* اختار «مسوّق» وقت التسجيل؟ */
+      var meta = { account_type: want || 'customer' };
+      if (ref) meta.parent_ref = String(ref).toUpperCase();
+      return updateUserMeta(meta).catch(function () { return null; }).then(function () {
+        if (want !== 'marketer') return null;
+        return ensureMarketer().catch(function () { return null; });
+      }).then(function () {
         var next = oauthNext();
-        if (next && next !== 'marketer.html') { location.href = next; return; }
-        return amIAdmin().then(function (yes) { location.href = yes ? 'admin.html' : 'marketer.html'; })
-          .catch(function () { location.href = 'marketer.html'; });
+        if (next) { location.href = next; return; }
+        return role().then(function (r) { location.href = homeFor(r); })
+          .catch(function () { location.href = want === 'marketer' ? 'marketer.html' : 'account.html'; });
       }).then(function () { w.__googleBusy = false; }, function () { w.__googleBusy = false; });
     });
-  } else if (/(^|[#&])error=/.test(String(location.hash || ''))) {
+  } else if (/(^|[#&])error=/.test(_hash)) {
     adoptHashSession();
   }
 })(window);

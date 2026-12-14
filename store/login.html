@@ -8,9 +8,9 @@
 <title>تسجيل الدخول | لانج-lang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270123ac" />
-<link rel="stylesheet" href="assets/store.css?v=20270123ac" />  <link rel="manifest" href="manifest.css" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/store.css?v=20270123ad" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270123ac" />
-<link rel="stylesheet" href="assets/chrome.css?v=20270123ac" />
+<link rel="stylesheet" href="assets/theme.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270123ad" />
 </head>
 <body data-page="login">
-<div class="topbar"><span class="tb-promo" id="tbPromo"><a href="cash.html"><b>💰 كاش باك لحد ٤٪ على كل أوردر</b><span> بيترجع لمحفظتك</span></a><i class="ps-dot"></i><a href="affiliate.html"><b>🤝 اكسب عمولة من كل طلب</b><span> سجّل كمسوّق مجانًا</span></a></span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
+<div class="topbar"><span class="tb-promo" id="tbPromo"><a href="cash.html"><b>💰 كاش باك لحد ٤٪ على كل أوردر</b><span> بيترجع لمحفظتك</span></a><i class="ps-dot"></i><a href="affiliate.html"><b>🤝 اكسب عمولة من كل طلب</b><span> سجّل كمسوّق مجانًا</span></a></span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html?as=marketer">سجّل كمسوق</a></span></div>
 
 <header class="site">
   <div class="header-in">
@@ -46,7 +46,7 @@
     <div class="page-head">
       <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>تسجيل الدخول</b></div>
       <div class="page-head-row">
-        <div><h1 class="page-title">تسجيل الدخول</h1><p class="page-sub">ادخل على حسابك — الدخول بيفتح لوحة المسوّق وكل صفحاتك.</p></div>
+        <div><h1 class="page-title">تسجيل الدخول</h1><p class="page-sub">دي صفحة <b>الدخول</b> لحساب موجود (مش تسجيل جديد) — بنوجّهك أوتوماتيك للوحة حسابك: مسوّق ← لوحة المسوّق، عميل ← حسابي، أدمن ← لوحة الأدمن.</p></div>
         <div class="page-actions"><a class="btn btn-soft btn-sm" href="products.html">تصفح المنتجات</a></div>
       </div>
     </div>
@@ -71,13 +71,19 @@
       <button type="button" class="oauth-btn" id="btnGoogle"><span class="g-ic">G</span> كمّل بحساب جوجل</button>
       <p class="oauth-note" id="gNote" hidden></p>
 
-      <p class="auth-links">
-        <a href="forgot.html">نسيت كلمة السر؟</a> ·
-        <a href="register.html">افتح حساب جديد</a>
-      </p>
-      <p class="auth-links" style="margin-top:.3rem">
-        <a href="register.html" class="tb-join-link">انضم كمسوّق واكسب من كل طلب</a>
-      </p>
+      <p class="auth-links"><a href="forgot.html">نسيت كلمة السر؟</a></p>
+
+      <div class="newacct">
+        <p class="newacct-t">معندكش حساب؟ اعمل واحد — اختار نوعك:</p>
+        <div class="newacct-row">
+          <a class="newacct-b cust" href="register.html?as=customer">
+            <b>🛍️ حساب عميل</b><small>أشتري وأتابع أوردراتي</small>
+          </a>
+          <a class="newacct-b mark" href="register.html?as=marketer">
+            <b>🤝 حساب مسوّق</b><small>أبيع وأكسب عمولة</small>
+          </a>
+        </div>
+      </div>
     </div>
     </div>
   </div>
@@ -86,6 +92,16 @@
 <footer class="site-foot" id="siteFoot"></footer>
 
 <style>
+.newacct{margin-top:.9rem; border-top:1px dashed #e6e9f5; padding-top:.8rem}
+.newacct-t{margin:0 0 .5rem; font-size:.8rem; font-weight:900; color:#6b7280; text-align:center}
+.newacct-row{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
+.newacct-b{display:flex; flex-direction:column; gap:.15rem; text-decoration:none; border:1.5px solid #e6e9f5;
+  border-radius:14px; padding:.6rem .65rem; background:#fff; transition:.15s}
+.newacct-b b{font-size:.88rem; font-weight:900; color:#1f2540}
+.newacct-b small{font-size:.7rem; font-weight:800; color:#8b92ab}
+.newacct-b:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(20,25,60,.08)}
+.newacct-b.cust:hover{border-color:#0d9488}
+.newacct-b.mark:hover{border-color:#5b4bff}
 .remember{display:flex; gap:.45rem; align-items:center; font-size:.86rem; font-weight:800; color:#3b4360; margin:.25rem 0 .1rem; cursor:pointer}
 .remember input{width:17px; height:17px; accent-color:#0d9488; cursor:pointer}
 .remember-hint{margin:0 0 .55rem; font-size:.75rem; font-weight:700; color:#8b92ab}
@@ -100,8 +116,8 @@
   border:1px solid #e6e9f5; font-weight:900; font-size:.85rem; color:#4285f4}
 .oauth-note{margin:.55rem 0 0; font-size:.78rem; font-weight:800; color:#b42318; line-height:1.7}
 </style>
-<script src="assets/i18n.js?v=20270123ac"></script>
-<script src="assets/sb.js?v=20270123ac"></script>
-<script src="assets/store.js?v=20270123ac"></script>
+<script src="assets/i18n.js?v=20270123ad"></script>
+<script src="assets/sb.js?v=20270123ad"></script>
+<script src="assets/store.js?v=20270123ad"></script>
 </body>
 </html>

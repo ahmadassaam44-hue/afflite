@@ -254,6 +254,14 @@
     };
   }
 
+  /* لينك «حسابي»: المسوّق على لوحته، والعميل على حسابه (تفريق واضح بين النوعين) */
+  function hubUrl() {
+    try {
+      if (window.SB && window.SB.accountType && window.SB.accountType() === 'marketer') return 'marketer.html';
+    } catch (e) {}
+    return 'account.html';
+  }
+
   function paintActions() {
     paintTopLinks();
     var u0 = window.SB.user();
@@ -263,9 +271,9 @@
     if (!acts) { paintShopBadges(); return; }
     var u = window.SB.user();
     acts.innerHTML = shopBarHtml() + (u
-      ? '<a class="ic-btn" href="account.html" aria-label="حسابي" title="' +
+      ? '<a class="ic-btn" href="' + hubUrl() + '" aria-label="حسابي" title="' +
           esc(u.email || 'حسابي') + '">👤</a>'
-      : '<a class="ic-btn" href="account.html" aria-label="دخول / حسابي" title="دخول / حسابي">👤</a>');
+      : '<a class="ic-btn" href="login.html" aria-label="دخول / حسابي" title="دخول / حسابي">👤</a>');
     wireShop();
   }
 
@@ -295,7 +303,7 @@
       '<a href="products.html"><span>🗂️</span>الأقسام</a>' +
       '<a href="cart.html" class="bn-cart"><span>🛒</span>السلة<i class="bn-badge" id="bnCartN">0</i></a>' +
       '<a href="wishlist.html"><span>❤️</span>المفضلة</a>' +
-      '<a href="' + (u ? 'marketer.html' : 'login.html') + '"><span>👤</span>حسابي</a>';
+      '<a href="' + (u ? hubUrl() : 'login.html') + '"><span>👤</span>حسابي</a>';
     document.body.appendChild(nav);
     paintBottomBadges();
   }
@@ -1454,7 +1462,8 @@
     var state = { q: qs('q'), cat: qs('cat'), min: 0, max: 0, sort: qs('sort') || 'new' };
     var form = $('#prodSearch');
     var grid = $('#prodGrid');
-    var stats = {};   /* uid → { sold, reviews, rating } */
+    var stats = {};   /* uid → صفحة عرض على دفعات: مش بنرندر 600 كارت مرة واحدة */
+    var PAGE = 24, SHOWN = 24;
 
     if (form) form.onsubmit = function (e) {
       e.preventDefault();
@@ -1464,7 +1473,7 @@
     if ($('#qInput') && state.q) $('#qInput').value = state.q;
     if ($('#sortSel')) {
       $('#sortSel').value = state.sort;
-      $('#sortSel').onchange = function () { state.sort = this.value; paint(); };
+      $('#sortSel').onchange = function () { state.sort = this.value; SHOWN = PAGE; paint(); };
     }
 
     window.SB.allProducts().then(function (all) { window.__all = all; paint(); })
@@ -1489,9 +1498,16 @@
       state.max = Math.max(0, Number(($('#filtMax') || {}).value) || 0);
       paint();
     }
-    if ($('#filtApply')) $('#filtApply').onclick = applyPrice;
+    function resetPage() { SHOWN = PAGE; }
+    if ($('#filtApply')) $('#filtApply').onclick = function () { resetPage(); applyPrice(); };
+    if ($('#moreBtn')) $('#moreBtn').onclick = function () {
+      SHOWN += PAGE;
+      state.__keep = true;
+      paint();
+      state.__keep = false;
+    };
     if ($('#filtClear')) $('#filtClear').onclick = function () {
-      state.cat = ''; state.min = 0; state.max = 0; state.q = '';
+      state.cat = ''; state.min = 0; state.max = 0; state.q = ''; SHOWN = PAGE;
       if ($('#filtMin')) $('#filtMin').value = '';
       if ($('#filtMax')) $('#filtMax').value = '';
       if ($('#qInput')) $('#qInput').value = '';
@@ -1547,9 +1563,22 @@
       if (terms.length) rows.sort(function (a, b) { return (b.__hits || 0) - (a.__hits || 0); });
       else sortRows(rows);
       var cl = $('#countLine');
-      if (cl) cl.textContent = rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج' : '';
-      grid.innerHTML = rows.length ? rows.map(productCard).join('')
+      /* بنعرض على دفعات (24 منتج) — أسرع بكتير في الرندر مع نفس النتيجة */
+      if (SHOWN > rows.length && !state.__keep) SHOWN = PAGE;
+      var part = rows.slice(0, SHOWN);
+      if (cl) {
+        cl.textContent = rows.length
+          ? ('بنعرض ' + part.length.toLocaleString('ar-EG') + ' من ' + rows.length.toLocaleString('ar-EG') + ' منتج')
+          : '';
+      }
+      grid.innerHTML = rows.length ? part.map(productCard).join('')
         : '<div class="empty" style="grid-column:1/-1">مفيش منتجات مطابقة — جرّب تشيل الفلاتر.</div>';
+      var more = $('#moreBtn');
+      if (more) {
+        var rest = rows.length - part.length;
+        more.hidden = rest <= 0;
+        more.textContent = rest > 0 ? ('شوف ' + Math.min(PAGE, rest) + ' منتج كمان (' + rest + ' فاضل)') : '';
+      }
 
       /* الأقسام بعدد المنتجات (نفس شكل الفلتر) */
       var box = $('#filtCats');
@@ -1567,6 +1596,7 @@
           var b = e.target.closest && e.target.closest('[data-fcat]');
           if (!b) return;
           state.cat = b.getAttribute('data-fcat');
+          SHOWN = PAGE;
           paint();
         };
       }
@@ -1999,7 +2029,7 @@
   function pageLogin() {
     var f = $('#formIn');
     if (!f) return;
-    var next = qs('next') || 'marketer.html';
+    var next = qs('next') || '';
     /* جايّ من لوحة الأدمن بدون صلاحية */
     if (qs('e') === 'notadmin') {
       var errBox = $('#inErr');
@@ -2065,12 +2095,13 @@
       try { localStorage.setItem('ds_remember', keep ? '1' : '0'); } catch (x) {}
       window.SB.signIn($('#inMail').value.trim(), $('#inPass').value, keep)
         .then(function () {
-          /* الأدمن بيفتح لوحة الأدمن على طول (إلا لو فيه صفحة محددة في اللينك) */
-          if (!qs('next') && window.SB.adminCheck) {
-            return window.SB.adminCheck().then(function () { location.href = 'admin.html'; })
-              .catch(function () { location.href = next; });
-          }
-          location.href = next;
+          /* التوجيه حسب نوع الحساب: أدمن → لوحة الأدمن · مسوّق → لوحة المسوّق · عميل → حسابي */
+          var nx = qs('next');
+          if (nx) { location.href = nx; return; }
+          if (!window.SB.role) { location.href = 'marketer.html'; return; }
+          return window.SB.role().then(function (r) {
+            location.href = window.SB.homeFor ? window.SB.homeFor(r) : (r === 'marketer' ? 'marketer.html' : 'account.html');
+          }).catch(function () { location.href = 'account.html'; });
         })
         .catch(function (x) { btn.disabled = false; btn.textContent = 'دخول'; err.textContent = x.message; });
     };
@@ -2222,6 +2253,33 @@
     var err = $('#regErr');
     fillGovs($('#regGov'));
     if ($('#regGov')) $('#regGov').onchange = function () { fillCities($('#regCity'), this.value); };
+    /* ---------------- نوع الحساب: عميل ولا مسوّق ---------------- */
+    var ACCT = (qs('as') === 'marketer') ? 'marketer' : 'customer';
+    function paintAcct() {
+      var sw = $('#acctSwitch');
+      if (sw) Array.prototype.forEach.call(sw.querySelectorAll('[data-acct]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-acct') === ACCT);
+        b.setAttribute('aria-selected', b.getAttribute('data-acct') === ACCT ? 'true' : 'false');
+      });
+      var hint = $('#acctHint');
+      if (hint) hint.textContent = ACCT === 'marketer'
+        ? 'حساب مسوّق: هتجيب كود تتبع ولينك متجر، وتقدر تحدد سعر البيع وتكسب عمولة على كل أوردر.'
+        : 'حساب عميل: بتشتري عادي، وتتابع أوردراتك والكاش باك في «حسابي» — من غير أي التزام.';
+      if ($('#regBtn')) $('#regBtn').textContent = ACCT === 'marketer' ? 'افتح حساب مسوّق' : 'افتح حساب عميل';
+      if ($('#regTitle')) $('#regTitle').textContent = ACCT === 'marketer' ? 'افتح حساب مسوّق' : 'افتح حساب عميل جديد';
+      if ($('#regSub')) $('#regSub').innerHTML = ACCT === 'marketer'
+        ? 'سجّل مرة واحدة، وخد كود «التيم» بتاعك ولينك متجرك — كل طلب يجي منه بيتسجل باسمك بعمولته. <a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a>'
+        : 'حساب عميل بيشتري، ويتابع أوردراته والكاش باك في «حسابي». <a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a>';
+      try { window.SB.setAccountType(ACCT); } catch (e) {}
+    }
+    if ($('#acctSwitch')) $('#acctSwitch').onclick = function (e) {
+      var b = e.target.closest && e.target.closest('[data-acct]');
+      if (!b) return;
+      ACCT = b.getAttribute('data-acct');
+      paintAcct();
+    };
+    paintAcct();
+
     /* كود الإحالة: بيتعبى تلقائي من لينك المسوّق لو مفيش */
     if ($('#regRef') && !$('#regRef').value && refCode()) $('#regRef').value = refCode();
     /* رسالة رجوع من جوجل */
@@ -2240,9 +2298,10 @@
           try { localStorage.setItem('ds_ref', ref); } catch (e) {}
           try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
         }
+        try { window.SB.setAccountType(ACCT); } catch (e) {}
         gReg.disabled = true;
         gReg.innerHTML = '<span class="g-ic">G</span> بنحوّلك على جوجل…';
-        window.SB.signInWithGoogle('marketer.html').catch(function (x) {
+        window.SB.signInWithGoogle(ACCT === 'marketer' ? 'marketer.html' : 'account.html').catch(function (x) {
           gReg.disabled = false;
           gReg.innerHTML = '<span class="g-ic">G</span> سجّل بجوجل في ثانية';
           if (note) { note.hidden = false; note.textContent = x.message || 'مش قادر أفتح جوجل دلوقتي'; }
@@ -2277,10 +2336,24 @@
       if (pw.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
       if (pw !== pw2) return (err.textContent = 'كلمة السر وتأكيدها مش زي بعض');
       var btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
-      window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: teamRef }).then(function () {
+      window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: teamRef,
+                                         account_type: ACCT }).then(function () {
+        try { window.SB.setAccountType(ACCT); } catch (e) {}
+        /* لو الحساب محتاج تفعيل من الإيميل: مفيش جلسة دلوقتي → بنقوله يراجع بريده */
+        if (!window.SB.user()) return null;
+        if (ACCT === 'customer') {
+          /* حساب عميل: نسجّل بيانات العميل ونروح «حسابي» — مش لوحة المسوّق */
+          return (window.SB.custProfileSave ? window.SB.custProfileSave(nm, ph).catch(function () { return null; }) : Promise.resolve())
+            .then(function () { location.href = 'account.html'; });
+        }
+        return (window.SB.ensureMarketer ? window.SB.ensureMarketer().catch(function () { return null; }) : Promise.resolve())
+          .then(function () { location.href = 'marketer.html'; });
+      }).then(function (went) {
+        if (went !== null) return;   /* اتحوّل خلاص */
+        var toHome = ACCT === 'marketer' ? 'marketer.html' : 'account.html';
         $('#regForm').innerHTML = '<div class="ok-box">تم إنشاء حسابك ✅<br>' +
-          (window.SB.user() ? 'تقدر تدخل على <a href="marketer.html">لوحة المسوّق</a> على طول.' :
-            'راجع بريدك وفعّل الحساب، وبعدها <a href="login.html">ادخل من هنا</a>.') + '</div>';
+          'راجع بريدك وفعّل الحساب، وبعدها <a href="login.html">ادخل من هنا</a> وهنوديك على ' +
+          (ACCT === 'marketer' ? 'لوحة المسوّق' : '<a href="account.html">حسابي</a>') + ' تلقائيًا.</div>';
       }).catch(function (x) { btn.disabled = false; btn.textContent = 'افتح الحساب'; err.textContent = x.message; });
     };
   }

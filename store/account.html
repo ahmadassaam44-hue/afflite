@@ -6,10 +6,10 @@
 <title>حسابي | لانج-lang</title>
 <meta name="description" content="حساب العميل في لانج-lang — تابع رصيد الكاش باك، استخدمه كخصم على أوردراتك، اطلب سحب، واطلب أي منتج." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270123ac" />
-<link rel="stylesheet" href="assets/store.css?v=20270123ac" />
-<link rel="stylesheet" href="assets/theme.css?v=20270123ac" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/store.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/theme.css?v=20270123ad" />
 <style>
   .acc-wrap{max-width:900px; margin:1rem auto 2.5rem; padding:0 1rem}
   .acc-card{background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1.1rem 1.2rem; box-shadow:0 14px 34px rgba(15,20,45,.07); margin-bottom:1rem}
@@ -42,13 +42,42 @@
   .acc-tag.paid{background:#eef0ff; color:#4b3bff}
   .acc-tag.no{background:#fdecef; color:#a5163a}
   .acc-empty{color:#8b92ab; font-weight:800; font-size:.86rem; padding:.8rem; text-align:center; background:#fbfcff; border:1px dashed #e6e9f5; border-radius:14px}
+
+  /* ---- تفريق واضح: دخول ≠ حساب جديد ---- */
+  .acc-pane{position:relative; border-radius:18px; padding:1rem .95rem 1.1rem; border:1.5px solid #e6e9f5; background:#fff}
+  .acc-pane-login{background:#fbfcff; border-color:#e3e7f5}
+  .acc-pane-new{background:linear-gradient(180deg,#f4fffb,#ffffff 55%); border-color:#b8ecdf; box-shadow:0 12px 30px rgba(13,148,136,.10)}
+  .acc-pane-head{display:flex; gap:.6rem; align-items:center; margin-bottom:.8rem}
+  .acc-pane-ic{width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:12px; font-size:1.05rem;
+    background:#eef1ff; border:1px solid #dfe4ff}
+  .acc-pane-new .acc-pane-ic{background:#dcfce7; border-color:#b7f0d8}
+  .acc-pane-head h2{margin:0; font-family:var(--font-head); font-size:1rem; color:#141a33}
+  .acc-pane-head small{display:block; color:#8b92ab; font-weight:800; font-size:.74rem; margin-top:.15rem}
+  .acc-new-badge{position:absolute; top:-11px; inset-inline-end:14px; background:#0d9488; color:#fff;
+    font-size:.68rem; font-weight:900; border-radius:999px; padding:.16rem .6rem; box-shadow:0 6px 14px rgba(13,148,136,.28)}
+  .acc-btn-login{background:#151b30}
+  .acc-btn-new{background:linear-gradient(135deg,#0d9488,#10b981)}
+  .acc-pane-foot{display:flex; flex-direction:column; gap:.5rem; margin-top:.7rem}
+  .acc-pane-foot a{font-size:.82rem; font-weight:800; color:#0f766e; text-decoration:none}
+  .acc-g{display:flex; align-items:center; justify-content:center; gap:.45rem; margin-top:0; padding:.6rem .8rem; font-size:.88rem}
+  .acc-g .g-ic{width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:#fff;
+    border:1px solid #e2e6f3; font-weight:900; color:#ea4335; font-size:.8rem}
+  .acc-role{display:inline-block; vertical-align:middle; background:#e6fffb; color:#0f766e; border:1px solid #b7f0e6;
+    border-radius:999px; padding:.1rem .6rem; font-size:.7rem; font-weight:900; margin-inline-start:.3rem}
+  .acc-linkbar{display:flex; gap:.4rem; flex-wrap:wrap; margin:.1rem 0 .9rem}
+  .acc-linkbar a{text-decoration:none; border:1px solid #e6e9f5; background:#fff; border-radius:999px;
+    padding:.35rem .8rem; font-size:.78rem; font-weight:900; color:#3a4363}
+  .acc-linkbar a:hover{border-color:#0d9488; color:#0f766e}
+  .acc-linkbar a.solid{background:#0d9488; border-color:#0d9488; color:#fff}
+  .acc-pane-note{margin:.7rem 0 0; font-size:.78rem; font-weight:800; color:#6b7280}
+  .acc-pane-note a{color:#0f766e}
   @media (max-width:700px){
     .acc-grid2{grid-template-columns:1fr}
     .acc-stats{grid-template-columns:1fr 1fr}
     .acc-form{grid-template-columns:1fr}
   }
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20270123ac" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270123ad" />
 </head>
 <body data-page="account">
 
@@ -70,39 +99,60 @@
   <!-- ============ الدخول / إنشاء حساب ============ -->
   <section id="accGate" hidden>
     <div class="acc-card">
-      <h1>👤 حسابي</h1>
-      <p class="acc-hint">حساب العميل منفصل تمامًا عن حساب المسوّق: بتتابع منه رصيد الكاش باك، تستخدمه كخصم على أوردراتك، تطلب سحب، أو تطلب منتج مش موجود.</p>
+      <h1>👤 حسابي — حساب عميل</h1>
+      <p class="acc-hint" id="accIntro">حساب العميل منفصل تمامًا عن حساب المسوّق: بتتابع منه <b>رصيد الكاش باك</b> وأوردراتك، وبتستخدمه كخصم على أوردراتك. لو أنت مسوّق وعايز لوحتك، <a href="marketer.html">ادخل من هنا</a>.</p>
+
       <div class="acc-grid2">
-        <div>
-          <h2>تسجيل دخول</h2>
+        <!-- ======= دخول (لحساب موجود) ======= -->
+        <div class="acc-pane acc-pane-login">
+          <div class="acc-pane-head">
+            <span class="acc-pane-ic">🔑</span>
+            <div>
+              <h2>تسجيل الدخول</h2>
+              <small>عندك حساب بالفعل؟ ادخل من هنا</small>
+            </div>
+          </div>
           <form class="acc-form" id="lgForm" autocomplete="on">
             <label class="full">الإيميل<input id="lgEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
             <label class="full">الباسورد<input id="lgPass" type="password" dir="ltr" placeholder="••••••••" required /></label>
-            <div class="full"><button class="acc-btn" id="lgBtn" type="submit">دخول</button></div>
-            <div class="full"><a href="forgot.html" style="font-size:.82rem;font-weight:800;color:#5b4bff">نسيت الباسورد؟</a></div>
+            <div class="full"><button class="acc-btn acc-btn-login" id="lgBtn" type="submit">دخول على حسابي</button></div>
           </form>
           <div class="acc-msg" id="lgMsg"></div>
+          <div class="acc-pane-foot">
+            <a href="forgot.html">نسيت الباسورد؟</a>
+            <button type="button" class="acc-btn ghost acc-g" id="gAccBtn"><span class="g-ic">G</span> دخول بجوجل</button>
+          </div>
         </div>
-        <div>
-          <h2>حساب عميل جديد</h2>
+
+        <!-- ======= حساب جديد (للزائر الجديد) ======= -->
+        <div class="acc-pane acc-pane-new">
+          <span class="acc-new-badge">جديد</span>
+          <div class="acc-pane-head">
+            <span class="acc-pane-ic">✨</span>
+            <div>
+              <h2>حساب عميل جديد</h2>
+              <small>مفيش حساب؟ اعمل واحد في ٣٠ ثانية</small>
+            </div>
+          </div>
           <form class="acc-form" id="suForm" autocomplete="on">
             <label>الاسم<input id="suName" type="text" placeholder="اسمك بالكامل" required /></label>
             <label>الموبايل<input id="suPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" required / maxlength="11" /></label>
             <label class="full">الإيميل<input id="suEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
             <label class="full">الباسورد<input id="suPass" type="password" dir="ltr" placeholder="8 حروف على الأقل" required /></label>
-            <div class="full"><button class="acc-btn" id="suBtn" type="submit">اعمل حساب عميل</button></div>
+            <div class="full"><button class="acc-btn acc-btn-new" id="suBtn" type="submit">اعمل حساب عميل</button></div>
           </form>
           <div class="acc-msg" id="suMsg"></div>
+          <p class="acc-pane-note">عايز تبيع وتكسب عمولة؟ <a href="register.html?as=marketer">سجّل حساب مسوّق</a> — لوحة وحدها.</p>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- ============ لوحة العميل ============ -->
   <section id="accDash" hidden>
     <div class="acc-card">
-      <h1>حسابي</h1>
+      <h1>حسابي <span class="acc-role" id="accRole">عميل</span></h1>
       <p class="acc-hint" id="accWho"></p>
+      <div class="acc-linkbar" id="accLinkBar"></div>
       <div class="acc-stats">
         <div class="acc-stat"><small>الرصيد المتاح</small><b id="stAvail">٠ ج</b></div>
         <div class="acc-stat"><small>هيتاح بعد التسليم</small><b id="stPend">٠ ج</b></div>
@@ -170,8 +220,8 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/i18n.js?v=20270123ac"></script>
-<script src="assets/sb.js?v=20270123ac"></script>
+<script src="assets/i18n.js?v=20270123ad"></script>
+<script src="assets/sb.js?v=20270123ad"></script>
 <script>
 (function () {
   'use strict';
@@ -210,6 +260,17 @@
     if (/reject|ملغ|مرفوض/i.test(st)) return '<span class="acc-tag no">' + esc(st) + '</span>';
     return '<span class="acc-tag ok">' + esc(st) + '</span>';
   }
+
+  /* شريط نوع الحساب: تفريق واضح إن ده حساب عميل، وطريق لوحة المسوّق للمسوّقين */
+  function paintRoleBar() {
+    var bar = $('#accLinkBar');
+    if (!bar) return;
+    bar.innerHTML = '<a class="solid" href="products.html">🛍️ تصفح المنتجات</a>' +
+      '<a href="cash.html">💰 الكاش باك</a>' +
+      '<a href="support.html">🎧 الدعم</a>' +
+      '<a href="register.html?as=marketer">🤝 عايز تكون مسوّق؟</a>';
+  }
+  paintRoleBar();
 
   function paint(d) {
     ME = d;
@@ -260,6 +321,17 @@
     });
   }
 
+  /* ---- دخول بجوجل (حساب عميل) ---- */
+  if ($('#gAccBtn')) $('#gAccBtn').onclick = function () {
+    var b = this;
+    b.disabled = true;
+    try { SB.setAccountType('customer'); } catch (e) {}
+    SB.signInWithGoogle('account.html').catch(function (x) {
+      b.disabled = false;
+      msg($('#lgMsg'), 'مقدرناش نكمل بجوجل: ' + (x.message || x), false);
+    });
+  };
+
   /* ---- تسجيل دخول ---- */
   $('#lgForm').onsubmit = function (e) {
     e.preventDefault();
@@ -267,6 +339,7 @@
     btn.disabled = true; btn.textContent = 'بندخل…';
     msg($('#lgMsg'), '');
     SB.signIn($('#lgEmail').value.trim(), $('#lgPass').value).then(function () {
+      try { SB.setAccountType('customer'); } catch (e) {}
       location.reload();
     }).catch(function (x) {
       btn.disabled = false; btn.textContent = 'دخول';
@@ -286,7 +359,7 @@
     if (!/^01[0-9]{9}$/.test(ph)) return msg($('#suMsg'), 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01', false);
     if (pass.length < 8) return msg($('#suMsg'), 'الباسورد لازم 8 حروف على الأقل', false);
     btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
-    SB.signUp(mail, pass, nm, ph, {}).then(function (d) {
+    SB.signUp(mail, pass, nm, ph, { account_type: 'customer' }).then(function (d) {
       /* الدخول تلقائي بعد التسجيل — ولو مفيش session بنعمل دخول مباشر */
       var go = SB.user() ? Promise.resolve() : SB.signIn(mail, pass).catch(function () {});
       return go.then(function () {

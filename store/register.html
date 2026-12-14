@@ -8,9 +8,9 @@
 <title>تسجيل مسوّق جديد | لانج-lang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270123ac" />
-<link rel="stylesheet" href="assets/store.css?v=20270123ac" />  <link rel="manifest" href="manifest.css" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/store.css?v=20270123ad" />  <link rel="manifest" href="manifest.css" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,11 +18,11 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270123ac" />
-<link rel="stylesheet" href="assets/chrome.css?v=20270123ac" />
+<link rel="stylesheet" href="assets/theme.css?v=20270123ad" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270123ad" />
 </head>
 <body data-page="register">
-<div class="topbar"><span class="tb-promo" id="tbPromo"><a href="cash.html"><b>💰 كاش باك لحد ٤٪ على كل أوردر</b><span> بيترجع لمحفظتك</span></a><i class="ps-dot"></i><a href="affiliate.html"><b>🤝 اكسب عمولة من كل طلب</b><span> سجّل كمسوّق مجانًا</span></a></span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html">سجّل كمسوق</a></span></div>
+<div class="topbar"><span class="tb-promo" id="tbPromo"><a href="cash.html"><b>💰 كاش باك لحد ٤٪ على كل أوردر</b><span> بيترجع لمحفظتك</span></a><i class="ps-dot"></i><a href="affiliate.html"><b>🤝 اكسب عمولة من كل طلب</b><span> سجّل كمسوّق مجانًا</span></a></span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html?as=marketer">سجّل كمسوق</a></span></div>
 
 <header class="site">
   <div class="header-in">
@@ -45,8 +45,8 @@
       <div class="crumb"><a href="index.html">الرئيسية</a><i>‹</i><b>افتح حساب مسوّق</b></div>
       <div class="page-head-row">
         <div>
-          <h1 class="page-title">افتح حساب مسوّق</h1>
-          <p class="page-sub">سجّل مرة واحدة، وخد رابط إحالة خاص بيك — كل طلب يجي منه بيتسجل باسمك بعمولته.</p>
+          <h1 class="page-title" id="regTitle">افتح حسابك في المنصة</h1>
+          <p class="page-sub" id="regSub">اختار نوع حسابك الأول: عميل بيشتري ويتابع أوردراته، أو مسوّق بيبيع ويكسب عمولة. <a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a></p>
         </div>
         <div class="page-actions"><a class="btn btn-soft btn-sm" href="how.html">ازاي اشتغل؟</a><a class="btn btn-soft btn-sm" href="login.html">عندي حساب</a></div>
       </div>
@@ -55,6 +55,15 @@
     <div class="auth-wrap">
       <div class="auth-card">
 
+        <div class="acct-switch" id="acctSwitch" role="tablist" aria-label="نوع الحساب">
+          <button type="button" data-acct="customer" role="tab">
+            <b>🛍️ عميل</b><small>أشتري وأتابع أوردراتي والكاش باك</small>
+          </button>
+          <button type="button" data-acct="marketer" role="tab">
+            <b>🤝 مسوّق</b><small>أبيع وأكسب عمولة + متجر خاص</small>
+          </button>
+        </div>
+        <p class="acct-hint" id="acctHint"></p>
         <form id="regForm" novalidate>
           <label>الاسم بالكامل<input id="regName" type="text" autocomplete="name" placeholder="محمد أحمد علي" required /></label>
           <label>الإيميل<input id="regMail" type="email" autocomplete="email" placeholder="name@mail.com" dir="ltr" style="text-align:left" required /></label>
@@ -90,6 +99,15 @@
 <footer class="site-foot" id="siteFoot"></footer>
 
 <style>
+.acct-switch{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:0 0 .5rem}
+.acct-switch button{display:flex; flex-direction:column; align-items:flex-start; gap:.15rem; text-align:start;
+  border:1.5px solid #e6e9f5; background:#fff; border-radius:14px; padding:.7rem .8rem; font-family:inherit;
+  cursor:pointer; transition:.15s}
+.acct-switch button b{font-size:.95rem; font-weight:900; color:#20263f}
+.acct-switch button small{font-size:.72rem; font-weight:700; color:#8b92ab; line-height:1.5}
+.acct-switch button.on{border-color:#0d9488; background:#f0fdfa; box-shadow:0 6px 16px rgba(13,148,136,.12)}
+.acct-switch button.on b{color:#0f766e}
+.acct-hint{margin:0 0 .9rem; font-size:.78rem; font-weight:800; color:#0f766e; line-height:1.7}
 .team-box{margin:.9rem 0 .2rem; padding:.8rem .85rem; border:1px dashed #d9dff0; border-radius:14px; background:#fafbff}
 .team-h{display:block; font-size:.92rem; font-weight:900; color:#20263f; margin-bottom:.45rem}
 .team-h small{font-weight:700; color:#8b92ab}
@@ -108,9 +126,9 @@
 .oauth-note{margin:.55rem 0 0; font-size:.78rem; font-weight:800; color:#b42318; line-height:1.7}
 .oauth-hint{margin:.5rem 0 0; font-size:.74rem; font-weight:700; color:#8b92ab}
 </style>
-<script src="assets/eg-cities.js?v=20270123ac"></script>
-<script src="assets/i18n.js?v=20270123ac"></script>
-<script src="assets/sb.js?v=20270123ac"></script>
-<script src="assets/store.js?v=20270123ac"></script>
+<script src="assets/eg-cities.js?v=20270123ad"></script>
+<script src="assets/i18n.js?v=20270123ad"></script>
+<script src="assets/sb.js?v=20270123ad"></script>
+<script src="assets/store.js?v=20270123ad"></script>
 </body>
 </html>
