@@ -1,12 +1,12 @@
 {
- "at": "2026-12-14T12:33:43Z",
+ "at": "2026-12-14T13:08:46Z",
  "uploaded": 106,
  "failed": [],
  "removed_stale": [],
  "checks": {
   "index.html": {
    "local": 4154,
-   "remote": 4154
+   "remote": 0
   },
   "products.html": {
    "local": 5671,
@@ -34,7 +34,7 @@
   },
   "reset.html": {
    "local": 4700,
-   "remote": 0
+   "remote": 4700
   },
   "marketer.html": {
    "local": 54623,
@@ -77,8 +77,8 @@
    "remote": 33628
   },
   "assets/sb.js": {
-   "local": 79754,
-   "remote": 79754
+   "local": 79763,
+   "remote": 79763
   },
   "assets/theme.css": {
    "local": 34764,
@@ -94,7 +94,7 @@
   },
   "sw.js": {
    "local": 1840,
-   "remote": 1840
+   "remote": 0
   },
   "assets/icons/icon-192.png": {
    "local": 5032,
