@@ -29,7 +29,8 @@ jobs:
           import os, ftplib, posixpath, json, time, hashlib, io
           import os, ftplib, posixpath, json, time, hashlib, io
           HOST=os.environ['FTP_HOST']; USER=os.environ['FTP_USER']; PASS=os.environ['FTP_PASS']
-          root='/egytvpro.ct.ws/htdocs'
+          ROOTS=[('main','/egytvpro.ct.ws/htdocs'),('new','/lang.great-site.net/htdocs')]
+          root=ROOTS[0][1]
           files=['index.html','products.html','product.html','order.html','login.html','register.html',
                  'account.html','marketer.html','forgot.html','reset.html','sw.js','.htaccess',
                  'assets/store.js','assets/dash.js','assets/sb.js','assets/chrome.css','assets/store.css',
@@ -40,7 +41,8 @@ jobs:
               return f
           def md5_local(p):
               return hashlib.md5(open('store/'+p,'rb').read()).hexdigest()
-          def remote_md5(p, retries=3):
+          def remote_md5(p, retries=3, root=None):
+              root=root or ROOTS[0][1]
               last='ERR'
               for _ in range(retries):
                   f=None
@@ -57,7 +59,8 @@ jobs:
                       except Exception: pass
                       time.sleep(2)
               return last
-          def push(p, retries=3):
+          def push(p, retries=3, root=None):
+              root=root or ROOTS[0][1]
               last='ERR'
               for _ in range(retries):
                   f=None
@@ -78,27 +81,34 @@ jobs:
                       except Exception: pass
                       time.sleep(2)
               return last
-          out={}; fixed=[]
-          for p in files:
-              try: l=md5_local(p)
-              except Exception: continue
-              r=remote_md5(p)
-              if l!=r:
-                  up=push(p)
-                  r2=remote_md5(p)
-                  out[p]={'local':l,'remote_before':r,'remote_after':r2,'same':l==r2,'upload':up}
-                  if l==r2: fixed.append(p)
-              else:
-                  out[p]={'local':l,'remote':r,'same':True}
-              print(p, 'OK' if out[p]['same'] else 'DIFF', flush=True)
-          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'sites':{}}
+          main_out={}; main_fixed=[]
+          for name,rroot in ROOTS:
+              out={}; fixed=[]
+              for p in files:
+                  try: l=md5_local(p)
+                  except Exception: continue
+                  r=remote_md5(p, root=rroot)
+                  if l!=r:
+                      up=push(p, root=rroot)
+                      r2=remote_md5(p, root=rroot)
+                      out[p]={'local':l,'remote_before':r,'remote_after':r2,'same':l==r2,'upload':up}
+                      if l==r2: fixed.append(p)
+                  else:
+                      out[p]={'local':l,'remote':r,'same':True}
+                  print(name, p, 'OK' if out[p]['same'] else 'DIFF', flush=True)
+              res['sites'][name]={'ok':sum(1 for v in out.values() if v['same']), 'total':len(out),
+                                  'fixed':fixed, 'diff':[k for k,v in out.items() if not v['same']], 'checks':out}
+              if name=='main': main_out=out; main_fixed=fixed
+          out=main_out; fixed=main_fixed
           res['checks']=out
           res['ok']=sum(1 for v in out.values() if v['same'])
           res['total']=len(out)
           res['fixed']=fixed
           res['diff']=[k for k,v in out.items() if not v['same']]
           json.dump(res,open('data/_store_verify.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
-          print(json.dumps({'ok':res['ok'],'total':res['total'],'fixed':fixed,'diff':res['diff']},ensure_ascii=False))
+          print(json.dumps({'ok':res['ok'],'total':res['total'],'fixed':fixed,'diff':res['diff'],
+                            'sites':{k:{'ok':v['ok'],'total':v['total'],'diff':v['diff']} for k,v in res['sites'].items()}},ensure_ascii=False))
       - name: حفظ
         if: always()
         run: |
@@ -115,3 +125,5 @@ jobs:
 # t: 1357
 
 # t: 1409
+
+# t: 1442
