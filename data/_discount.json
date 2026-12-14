@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:44:09Z",
+ "at": "2026-12-14T01:52:02Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -1045,7 +1045,7 @@
   {
    "sch": "public",
    "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean"
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric"
   },
   {
    "sch": "public",
@@ -1178,7 +1178,7 @@
    "oid": "77200",
    "proname": "marketer_confirm_order",
    "args": "p_id bigint",
-   "prosrc": "\ndeclare rc text; o public.orders%rowtype; d jsonb; st text; days int; eta int; ship numeric;\nbegin\n  rc := public.my_ref_code();\n  if coalesce(rc, '') = '' then raise exception 'login required'; end if;\n\n  select * into o from public.orders where id = p_id;\n  if o.id is null then raise exception 'order not found'; end if;\n  if coalesce(o.marketer_ref, '') <> rc then raise exception 'not allowed'; end if;\n\n  d := to_jsonb(o);\n  st := coalesce(d ->> 'status', '');\n  if st in ('تم الشحن', 'تم التسليم', 'مرتجع', 'ملغي', 'مرتجع للعميل', 'لا يرد') then\n    raise exception 'order already processed';\n  end if;\n\n  ship := coalesce((d ->> 'ship_fee')::numeric, 0);\n\n  /* مدة الشحن: أقل يوم من مدة المحافظة المسجلة */\n  select coalesce(max(nullif(regexp_replace(coalesce(sr.days, ''), '\\D', '', 'g'), '')::int), 3)\n    into days\n    from public.shipping_rates sr\n   where sr.gov = split_part(coalesce(d ->> 'city', ''), ' — ', 1);\n  eta := greatest(1, coalesce(days, 3) - 1);\n\n  update public.orders\n     set status = 'مؤكد',\n         mk_confirmed = true,\n         mk_confirmed_at = now(),\n         mk_ship_liability = ship,\n         ship_eta_days = eta\n   where id = p_id;\n\n  return jsonb_build_object('ok', true, 'id', p_id, 'status', 'مؤكد',\n                            'ship_liability', ship, 'eta_days', eta);\nend "
+   "prosrc": "\ndeclare rc text; o public.orders%rowtype; d jsonb; st text; days int; eta int; ship numeric; mk text;\nbegin\n  rc := public.my_ref_code();\n  if coalesce(rc, '') = '' then raise exception 'login required'; end if;\n\n  select * into o from public.orders where id = p_id;\n  if o.id is null then raise exception 'order not found'; end if;\n  if coalesce(o.marketer_ref, '') <> rc then raise exception 'not allowed'; end if;\n\n  d := to_jsonb(o);\n  st := coalesce(d ->> 'status', '');\n  if st in ('تم الشحن', 'تم التسليم', 'مرتجع', 'ملغي', 'مرتجع للعميل', 'لا يرد') then\n    raise exception 'order already processed';\n  end if;\n\n  ship := coalesce((d ->> 'ship_fee')::numeric, 0);\n\n  select coalesce(max(nullif(regexp_replace(coalesce(sr.days, ''), '\\D', '', 'g'), '')::int), 3)\n    into days\n    from public.shipping_rates sr\n   where sr.gov = split_part(coalesce(d ->> 'city', ''), ' — ', 1);\n  eta := greatest(1, coalesce(days, 3) - 1);\n\n  update public.orders\n     set status = 'مؤكد',\n         mk_confirmed = true,\n         mk_confirmed_at = now(),\n         mk_ship_liability = ship,\n         ship_eta_days = eta\n   where id = p_id;\n\n  select coalesce(m.name, m.email, '') into mk from public.marketers m\n   where upper(coalesce(m.ref_code, '')) = upper(rc) limit 1;\n\n  /* الأدمن لازم يعرف إن المسوّق أكّد الأوردر بنفسه */\n  perform public.notify_admins(\n    'أوردر اتأكد من المسوّق ✅',\n    'الأوردر ' || coalesce(d ->> 'order_no', p_id::text) ||\n    ' («' || left(coalesce(d ->> 'pname', ''), 50) || '») أكّده المسوّق ' || coalesce(mk, rc) ||\n    ' بنفسه. الشحن ' || coalesce(ship, 0)::text || ' ج على مسؤوليته لو العميل مستلمش.');\n\n  return jsonb_build_object('ok', true, 'id', p_id, 'status', 'مؤكد',\n                            'ship_liability', ship, 'eta_days', eta);\nend "
   },
   {
    "oid": "77201",
@@ -1219,10 +1219,10 @@
    "prosrc": "\ndeclare me text; rc text; amt numeric; st text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  st := coalesce(trim(p_status), '');\n  if st not in ('مقبول', 'مرفوض', 'قيد المراجعة', 'مدفوع') then raise exception 'حالة غير معروفة'; end if;\n\n  update public.payouts set status = st, admin_note = nullif(trim(coalesce(p_note, '')), ''),\n         processed_at = case when st in ('مقبول', 'مرفوض', 'مدفوع') then now() else null end,\n         updated_at = now()\n   where id = p_id\n   returning marketer_ref, amount into rc, amt;\n\n  -- لو اتحول: بنعلّم العمولات إنها مدفوعة (بس مش بنحذف أي حاجة)\n  if st in ('مقبول', 'مدفوع') and rc is not null then\n    update public.commissions set status = 'paid', updated_at = now()\n     where marketer_ref = rc and status = 'confirmed';\n  end if;\n\n  return true;\nend "
   },
   {
-   "oid": "77981",
+   "oid": "78082",
    "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
-   "prosrc": "\ndeclare me text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n  update public.products\n     set name = coalesce(nullif(trim(p_name), ''), name),\n         price_num = coalesce(p_price, price_num),\n         price_text = case when p_price is null then price_text else trim(to_char(p_price, 'FM999999990')) || ' جنيه' end,\n         stock_num = coalesce(p_stock, stock_num),\n         commission_num = coalesce(p_commission, commission_num, cashback_num),\n         cashback_num = coalesce(p_commission, cashback_num),\n         cashback_extra_num = coalesce(p_cashback, cashback_extra_num),\n         category = coalesce(nullif(trim(p_category), ''), category),\n         is_active = coalesce(p_active, is_active),\n         updated_at = now()\n   where uid = p_uid;\n  return jsonb_build_object('ok', true);\nend "
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
+   "prosrc": "\ndeclare me text; pairs jsonb := '{}'::jsonb; set_list text;\nbegin\n  me := lower(coalesce(auth.jwt() ->> 'email', ''));\n  if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if;\n\n  if coalesce(trim(coalesce(p_name, '')), '') <> '' then\n    pairs := pairs || jsonb_build_object('name', quote_literal(trim(p_name)));\n  end if;\n  if p_price is not null then\n    pairs := pairs || jsonb_build_object('price_num', quote_literal(p_price));\n    pairs := pairs || jsonb_build_object('price_text', quote_literal(trim(to_char(p_price, 'FM999999990')) || ' جنيه'));\n  end if;\n  if p_stock is not null then\n    pairs := pairs || jsonb_build_object('stock_num', quote_literal(p_stock));\n    pairs := pairs || jsonb_build_object('stock', quote_literal(p_stock::int));\n  end if;\n  if p_commission is not null then\n    pairs := pairs || jsonb_build_object('commission_num', quote_literal(p_commission));\n    pairs := pairs || jsonb_build_object('commission', quote_literal(p_commission));\n  end if;\n  if p_cashback is not null then\n    pairs := pairs || jsonb_build_object('cashback_extra_num', quote_literal(p_cashback));\n  end if;\n  if coalesce(trim(coalesce(p_category, '')), '') <> '' then\n    pairs := pairs || jsonb_build_object('category', quote_literal(trim(p_category)));\n  end if;\n  if p_active is not null then\n    pairs := pairs || jsonb_build_object('is_active', case when p_active then 'true' else 'false' end);\n  end if;\n  pairs := pairs || jsonb_build_object('updated_at', 'now()');\n\n  select string_agg(format('%I = %s', e.key, e.value), ', ' order by e.key)\n    into set_list\n    from jsonb_each_text(pairs) e\n   where e.key = any (public._prod_cols());\n  if coalesce(set_list, '') = '' then raise exception 'nothing to update'; end if;\n  execute format('update public.products set %s where uid = %L', set_list, p_uid);\n\n  return jsonb_build_object('ok', true);\nend "
   }
  ],
  "ordersid": [
@@ -1294,6 +1294,11 @@
   {
    "proname": "notifications_push",
    "a": "p_email text, p_title text, p_body text",
+   "prosecdef": true
+  },
+  {
+   "proname": "notify_admins",
+   "a": "p_title text, p_body text",
    "prosecdef": true
   },
   {
@@ -1599,7 +1604,7 @@
   },
   {
    "proname": "admin_update_product",
-   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_commission numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean"
+   "fargs": "p_uid text, p_name text DEFAULT NULL::text, p_price numeric DEFAULT NULL::numeric, p_stock numeric DEFAULT NULL::numeric, p_cashback numeric DEFAULT NULL::numeric, p_category text DEFAULT NULL::text, p_active boolean DEFAULT NULL::boolean, p_commission numeric DEFAULT NULL::numeric"
   },
   {
    "proname": "admin_user_delete",
@@ -1902,6 +1907,10 @@
    "fargs": "p_email text, p_title text, p_body text"
   },
   {
+   "proname": "notify_admins",
+   "fargs": "p_title text, p_body text"
+  },
+  {
    "proname": "only_digits",
    "fargs": "p text"
   },
@@ -1967,6 +1976,10 @@
   },
   {
    "proname": "products_notify_marketers",
+   "fargs": ""
+  },
+  {
+   "proname": "products_stats",
    "fargs": ""
   },
   {
@@ -2297,7 +2310,7 @@
   },
   {
    "proname": "admin_update_product",
-   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_commission numeric, p_cashback numeric, p_category text, p_active boolean",
+   "args": "p_uid text, p_name text, p_price numeric, p_stock numeric, p_cashback numeric, p_category text, p_active boolean, p_commission numeric",
    "auth_ok": true,
    "anon_ok": true
   },
@@ -2752,6 +2765,12 @@
    "anon_ok": true
   },
   {
+   "proname": "notify_admins",
+   "args": "p_title text, p_body text",
+   "auth_ok": false,
+   "anon_ok": false
+  },
+  {
    "proname": "only_digits",
    "args": "p text",
    "auth_ok": true,
@@ -2854,6 +2873,12 @@
    "anon_ok": true
   },
   {
+   "proname": "products_stats",
+   "args": "",
+   "auth_ok": true,
+   "anon_ok": true
+  },
+  {
    "proname": "profiles_touch",
    "args": "",
    "auth_ok": true,
@@ -2931,7 +2956,7 @@
    "email": "admin@lang.com",
    "is_owner": true,
    "granted_by": "system",
-   "created_at": "2026-12-14 01:01:27.435896+00"
+   "created_at": "2026-12-14 01:48:39.870319+00"
   }
  ],
  "mk_cols3": [
@@ -2971,7 +2996,7 @@
    "probe_notifs": 0,
    "probe_orders": 0,
    "probe_payouts": 0,
-   "all_notifs": 4
+   "all_notifs": 7
   }
  ],
  "probe_price_comm": {
@@ -3006,12 +3031,20 @@
  ],
  "ai_jobs": [
   {
+   "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
+   "status": "done",
+   "mi": 0,
+   "model": "gemini-3.5-flash",
+   "err": "",
+   "age_s": 241
+  },
+  {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
    "status": "done",
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 2626
+   "age_s": 3074
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3019,7 +3052,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 7052
+   "age_s": 7499
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3027,7 +3060,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 15730
+   "age_s": 16177
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3035,41 +3068,33 @@
    "mi": 1,
    "model": "gemini-3.5-flash-lite",
    "err": "Request contains an invalid argument.",
-   "age_s": 36994
-  },
-  {
-   "id": "2a87094e-b018-408e-aad5-638c052868f0",
-   "status": "done",
-   "mi": 0,
-   "model": "gemini-3.5-flash",
-   "err": "",
-   "age_s": 39864
+   "age_s": 37442
   }
  ],
  "ai_net": [
   {
+   "id": 130,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qP",
+   "age_s": 241
+  },
+  {
    "id": 129,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYy",
-   "age_s": 2627
+   "age_s": 3074
   },
   {
    "id": 128,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66E",
-   "age_s": 7053
-  },
-  {
-   "id": 127,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tYf8/mwbimzE4soBjQoMYNrCd5iKW",
-   "age_s": 15731
+   "age_s": 7500
   }
  ],
  "ai_counts": [
   {
-   "n": 69,
-   "done": 52,
+   "n": 70,
+   "done": 53,
    "err": 11
   }
  ],
@@ -3140,6 +3165,16 @@
  ],
  "ai_jobs2": [
   {
+   "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 245
+  },
+  {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
    "status": "done",
    "mi": 0,
@@ -3147,7 +3182,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 2634
+   "age_s": 3078
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3157,7 +3192,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 7060
+   "age_s": 7503
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3167,7 +3202,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 15738
+   "age_s": 16181
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3177,7 +3212,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "Request contains an invalid argument.",
-   "age_s": 37002
+   "age_s": 37446
   },
   {
    "id": "2a87094e-b018-408e-aad5-638c052868f0",
@@ -3187,7 +3222,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 39872
+   "age_s": 40316
   },
   {
    "id": "4792b3c0-f5aa-42ae-b260-fa5abbf0d617",
@@ -3197,7 +3232,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 41199
+   "age_s": 41642
   },
   {
    "id": "e9462c92-cdb1-4b1b-ad37-729cee9ed0b5",
@@ -3207,17 +3242,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "Request contains an invalid argument.",
-   "age_s": 44258
-  },
-  {
-   "id": "3f9328c7-d893-476c-8ced-6e7725137672",
-   "status": "done",
-   "mi": 1,
-   "plen": 24,
-   "p": "اكتب كلمة واحدة بس: تمام",
-   "a": "تمام",
-   "e": "Request contains an invalid argument.",
-   "age_s": 48031
+   "age_s": 44702
   }
  ],
  "rev_cols2": [
@@ -3337,6 +3362,44 @@
   {
    "key": "support_wa",
    "v": "01507778077"
+  }
+ ],
+ "stats_rows": [
+  {
+   "uid": "shopmart#24d7061c-8984-4a45-a2d2-4860bdab7c97",
+   "sold": 0,
+   "reviews": 0,
+   "rating": "0"
+  },
+  {
+   "uid": "safqa#696289aa7fd9c61da9457f7f",
+   "sold": 0,
+   "reviews": 0,
+   "rating": "0"
+  },
+  {
+   "uid": "safqa#6a0b8487f8838175016d6983",
+   "sold": 0,
+   "reviews": 0,
+   "rating": "0"
+  },
+  {
+   "uid": "shopmart#226ab4ec-4063-43b2-b341-e2f84c8fc632",
+   "sold": 0,
+   "reviews": 0,
+   "rating": "0"
+  }
+ ],
+ "probe_team_ref": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: team_ref_ok=1\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
+ },
+ "probe_confirm_notify": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  P0001: admin_notif delta=1 status=مؤكد\\nCONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE\\n\"}"
+ },
+ "probe_confirm_clean": [
+  {
+   "o": 0,
+   "n": 0
   }
  ],
  "mk_src": [
