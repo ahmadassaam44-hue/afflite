@@ -1,0 +1,71 @@
+name: تحقّق من الملفات على السيرفر
+
+# بيقارن الملفات المحلية بالسيرفر بالهاش (md5) — مش بيعتمد على حجم الملف
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/store-verify.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'store-verify')
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تحقّق
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib, posixpath, json, time, hashlib, io
+          res={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+          ftp=ftplib.FTP(os.environ['FTP_HOST'],timeout=240)
+          ftp.login(os.environ['FTP_USER'],os.environ['FTP_PASS'])
+          root='/egytvpro.ct.ws/htdocs'
+          files=['index.html','products.html','product.html','order.html','login.html','register.html',
+                 'account.html','marketer.html','forgot.html','reset.html','sw.js','.htaccess',
+                 'assets/store.js','assets/dash.js','assets/sb.js','assets/chrome.css','assets/store.css',
+                 'assets/dash.css','manifest.webmanifest']
+          def md5_local(p):
+              return hashlib.md5(open('store/'+p,'rb').read()).hexdigest()
+          def md5_remote(p):
+              buf=io.BytesIO()
+              try:
+                  ftp.retrbinary('RETR '+posixpath.join(root,p), buf.write)
+              except Exception as e:
+                  return 'ERR:'+str(e)[:40]
+              return hashlib.md5(buf.getvalue()).hexdigest()
+          out={}
+          for p in files:
+              try: l=md5_local(p)
+              except Exception: continue
+              r=md5_remote(p)
+              out[p]={'local':l,'remote':r,'same':l==r}
+          res['checks']=out
+          res['ok']=sum(1 for v in out.values() if v['same'])
+          res['total']=len(out)
+          res['diff']=[k for k,v in out.items() if not v['same']]
+          json.dump(res,open('data/_store_verify.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+          print(json.dumps({'ok':res['ok'],'total':res['total'],'diff':res['diff']},ensure_ascii=False))
+          try: ftp.quit()
+          except Exception: pass
+          PY
+      - name: حفظ
+        if: always()
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_store_verify.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "نتيجة التحقق [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
+
+# trigger
