@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T12:33:46Z",
+ "at": "2026-12-14T12:41:34Z",
  "steps": [
   {
    "step": "migration",
@@ -237,8 +237,11 @@
   },
   {
    "step": "ai_health_20270228",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  23502: null value in column \\\"platform\\\" of relation \\\"products\\\" violates not-null constraint\\nDETAIL:  Failing row contains (demo-admin-landing, null, null, منتج تجربة — أدمن لاند (Test), , 199, 199 جنيه, 40, 999, [\\\"/assets/icons/icon-192.png\\\"], [], [], منتج تجريبي من الأدمن عشان تجرّب عل..., , [], [], , {}, 2026-12-14 12:34:59.091077+00, 1, مصر, تج"
+   "ok": true
+  },
+  {
+   "step": "demo_product_20270229",
+   "ok": true
   },
   {
    "step": "demo_product_check",
@@ -402,7 +405,8 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": true
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
   },
   {
    "step": "app_admins_list",
@@ -548,7 +552,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 3,
+    "users": 4,
     "stores": 3,
     "landings": 2
    }
@@ -572,12 +576,35 @@
   {
    "check_20270227": {
     "money_fn": 2,
-    "demo_product": 0
+    "demo_product": 1
    }
   }
  ],
- "ai_health": null,
- "demo_prod": [],
+ "ai_health": [
+  {
+   "check_20270228": {
+    "health_table": true,
+    "models_blocked": ""
+   }
+  }
+ ],
+ "demo_sql": [
+  {
+   "check_20270229": {
+    "demo": 1,
+    "short_code": "ADMDEMO"
+   }
+  }
+ ],
+ "demo_prod": [
+  {
+   "uid": "demo-admin-landing",
+   "name": "منتج تجربة — أدمن لاند (Test)",
+   "price_num": "199",
+   "commission_num": "40",
+   "is_active": true
+  }
+ ],
  "admin_pw_sync": {
   "ok": true,
   "skipped": "ADMIN_PASS secret not set"
@@ -593,7 +620,7 @@
      "orders": 4,
      "bot_faq": 0,
      "payouts": 0,
-     "products": 159,
+     "products": 160,
      "settings": 14,
      "marketers": 4,
      "customer_cashback": 4
@@ -654,7 +681,7 @@
     ],
     "admin_faq_list": 0,
     "admin_landings": 2,
-    "admin_products": 159,
+    "admin_products": 160,
     "cashback_stats": {
      "paid": 0,
      "rows": 4,
@@ -716,7 +743,7 @@
      "id:uuid"
     ],
     "admin_customer_cashback": 4,
-    "admin_overview_products": 159
+    "admin_overview_products": 160
    }
   }
  ],
@@ -889,25 +916,25 @@
  ],
  "auth_insert": [
   {
-   "id": "09f651f3-66dc-4d64-a020-e6eef96f961d",
+   "id": "0046b1ba-601a-4e09-8622-b2f25fc68530",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "09f651f3-66dc-4d64-a020-e6eef96f961d"
+   "user_id": "0046b1ba-601a-4e09-8622-b2f25fc68530"
   }
  ],
  "short_codes": [
   {
-   "with_code": 159
+   "with_code": 160
   }
  ],
  "counts": {
   "products": [
    {
-    "n": 159
+    "n": 160
    }
   ],
   "services": [
@@ -938,8 +965,8 @@
  },
  "cashback": [
   {
-   "n": 159,
-   "s": 18269
+   "n": 160,
+   "s": 18284
   }
  ],
  "payouts_cols": [
@@ -1087,19 +1114,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "orders",
    "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
@@ -1110,12 +1133,16 @@
    "policyname": "orders_public_insert"
   },
   {
-   "tablename": "payouts",
-   "policyname": "payouts_own_insert"
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "payouts",
    "policyname": "payouts_own_read"
+  },
+  {
+   "tablename": "payouts",
+   "policyname": "payouts_own_insert"
   },
   {
    "tablename": "platforms",
@@ -1131,10 +1158,6 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
-  },
-  {
-   "tablename": "product_views",
    "policyname": "public write"
   },
   {
@@ -1142,16 +1165,12 @@
    "policyname": "public read"
   },
   {
+   "tablename": "product_views",
+   "policyname": "public update"
+  },
+  {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -1159,7 +1178,15 @@
   },
   {
    "tablename": "reviews",
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
    "policyname": "public read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -1171,11 +1198,11 @@
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "ship_read"
+   "policyname": "shipping_rates_public_read"
   },
   {
    "tablename": "shipping_rates",
-   "policyname": "shipping_rates_public_read"
+   "policyname": "ship_read"
   },
   {
    "tablename": "site_news",
@@ -1386,7 +1413,7 @@
  "admin_email": "admin@lang.com",
  "t_admin_products": [
   {
-   "n": 159
+   "n": 160
   }
  ],
  "t_admin_products_search": [
@@ -1399,13 +1426,7 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": [
-  {
-   "ok": {
-    "ok": true
-   }
-  }
- ],
+ "t_admin_update_noop": null,
  "app_admins": [
   {
    "email": "wafferlyx@gmail.com",
@@ -1413,7 +1434,7 @@
   },
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 12:34:49.245083+00"
+   "created_at": "2026-12-14 12:42:17.679469+00"
   }
  ],
  "admin_auth_user": [
@@ -1457,9 +1478,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "31109C8",
+    "ref_code": "43EFB34",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T12:37:28.631692+00:00",
+    "created_at": "2026-12-14T12:44:35.71089+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1756,7 +1777,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "4639F23"
+   "rc": "930CB37"
   }
  ],
  "t_cleanup_smoke": [
