@@ -729,6 +729,18 @@
   }
 
   /* ---------------- أيقونات السلة/المفضلة/الإشعارات فوق ---------------- */
+  /* رسم قائمة الإشعارات جوه البوب */
+  function renderNotifPop(pop) {
+    if (!pop) return;
+    var list = ST.notifs || [];
+    pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
+      (list.length ? list.slice(0, 8).map(function (n) {
+        return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
+          '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
+      }).join('') : '<div class="dash-empty" style="padding:1rem">مفيش إشعارات جديدة.</div>') +
+      '</div>';
+  }
+
   /* الإشعارات: تعليم كمقروءة + تحديث كل دقيقة */
   function markNotifsRead() {
     var unread = (ST.notifs || []).filter(function (n) { return !n.read; });
@@ -738,6 +750,7 @@
       var nb = $('#notifBadge');
       if (nb) { nb.textContent = ''; nb.classList.remove('on'); }
       if ($('#navNotifs')) $('#navNotifs').textContent = '';
+      renderNotifPop($('#notifPop'));
       paintNotifs();
     }).catch(function () {});
   }
@@ -750,6 +763,8 @@
       var nb = $('#notifBadge');
       if (nb) { nb.textContent = after ? after.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', after > 0); }
       if ($('#navNotifs')) $('#navNotifs').textContent = after ? String(after) : '';
+      var pop = $('#notifPop');
+      if (pop && !pop.hidden) renderNotifPop(pop);
       if (after > before) toast('عندك إشعار جديد 🔔');
       paintNotifs();
     }).catch(function () {});
@@ -774,13 +789,8 @@
         e.stopPropagation();
         pop.hidden = !pop.hidden;
         if (!pop.hidden) {
+          renderNotifPop(pop);
           markNotifsRead();
-          pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
-            ((ST.notifs || []).length ? ST.notifs.slice(0, 6).map(function (n) {
-              return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
-                '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
-            }).join('') : '<div class="dash-empty" style="padding:1rem">مفيش إشعارات جديدة.</div>') +
-            '</div>';
         }
       });
       document.addEventListener('click', function (e) {
