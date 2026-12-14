@@ -18,7 +18,7 @@
     if (!v) return '—';
     var d = new Date(v);
     if (isNaN(d)) return '—';
-    try { return d.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+    try { return d.toLocaleDateString('ar-EG-u-nu-latn', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
     catch (e) { return d.toISOString().slice(0, 10); }
   }
   function toast(msg) {
@@ -204,7 +204,7 @@
         '<td>' + esc(o.pname || '—') +
           (o.mk_confirmed ? '<br><small style="color:#0f766e;font-weight:900">✔ أكده المسوّق بنفسه — الشحن عليه ' + esc(String(o.mk_ship_liability || 0)) + ' ج' + (o.ship_eta_days ? ' · ' + esc(String(o.ship_eta_days)) + ' يوم شحن' : '') + '</small>' : '') +
           ((o.items && o.items.length > 1)
-            ? '<br><small style="color:#0f766e; font-weight:900">' + o.items.length.toLocaleString('ar-EG') + ' منتجات في أوردر واحد</small>' +
+            ? '<br><small style="color:#0f766e; font-weight:900">' + o.items.length.toLocaleString('en-US') + ' منتجات في أوردر واحد</small>' +
               '<br><small style="color:#8b92ab">' + esc(o.items.map(function (x) {
                 return (x.name || 'منتج') + ' ×' + (x.qty || 1);
               }).join(' · ').slice(0, 100)) + '</small>'
@@ -525,7 +525,7 @@
     SB.adminProductRequests().then(function (rows) {
       rows = rows || [];
       var pend = rows.filter(function (r) { return (r.status || 'قيد المراجعة') === 'قيد المراجعة'; }).length;
-      if ($('#reqCount')) $('#reqCount').textContent = pend ? pend.toLocaleString('ar-EG') : '';
+      if ($('#reqCount')) $('#reqCount').textContent = pend ? pend.toLocaleString('en-US') : '';
       box.innerHTML = rows.length ? rows.map(function (r) {
         return '<div class="req-item">' +
           '<div class="req-top"><b>' + esc(r.name || 'منتج') + '</b>' +

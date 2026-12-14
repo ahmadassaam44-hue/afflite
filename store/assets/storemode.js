@@ -105,8 +105,8 @@
   }
   function money(v) {
     var n = Number(v) || 0;
-    try { return window.SB && SB.money ? SB.money(n) : n.toLocaleString('ar-EG') + ' ج'; }
-    catch (e) { return n.toLocaleString('ar-EG') + ' ج'; }
+    try { return window.SB && SB.money ? SB.money(n) : n.toLocaleString('en-US') + ' ج'; }
+    catch (e) { return n.toLocaleString('en-US') + ' ج'; }
   }
 
   /* صور «تريند» (3 صور/منتجات) — بتستخدم في هيدر الرئيسية وصفحة المنتج */

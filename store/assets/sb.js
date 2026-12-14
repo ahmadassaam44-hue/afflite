@@ -81,7 +81,7 @@
   }
   function money(n) {
     n = Number(n) || 0;
-    return n.toLocaleString('ar-EG', { maximumFractionDigits: 2 }) + ' ج';
+    return n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ج';
   }
   function uid() {
     return 'ds-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
@@ -893,9 +893,15 @@
     if (!u || !u.email) return Promise.resolve([]);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      return rest('notifications?select=id,title,body,read,created_at&user_email=eq.' +
-        encodeURIComponent(u.email) + '&order=created_at.desc&limit=50')
-        .catch(function () { return []; });
+      /* الإشعارات بقت من دالة آمنة: بترجّع إشعارات الحساب الحالي بس (كل مسوّق لوحده) */
+      return rpc('my_notifs', { p_limit: 50 }).then(function (rows) {
+        if (rows && rows.length !== undefined) return rows;
+        return [];
+      }).catch(function () {
+        return rest('notifications?select=id,title,body,read,created_at,link&user_email=eq.' +
+          encodeURIComponent(u.email) + '&order=created_at.desc&limit=50')
+          .catch(function () { return []; });
+      });
     });
   }
 
@@ -1215,6 +1221,17 @@
     return rpc('admin_product_save', { p_uid: uid || null, p: data || {} });
   }
   function adminProductDelete(uid) { return rpc('admin_product_delete', { p_uid: uid }); }
+  /* علامة «مسوّق متأكد» — بتتحط مرة واحدة بعد التحقق من السيرفر، والواجهة بتعتمد عليها */
+  var _mktOk = null;
+  function isMktConfirmed() { return _mktOk === true; }
+  function confirmMarketer() {
+    if (_mktOk !== null) return Promise.resolve(_mktOk);
+    return isMarketer().then(function (yes) {
+      _mktOk = !!yes;
+      try { document.body.classList.toggle('is-mkt', _mktOk); } catch (e) {}
+      return _mktOk;
+    }).catch(function () { _mktOk = false; return false; });
+  }
   function isMarketer() {
     return rpc('am_i_marketer').then(function (v) { return v === true || v === 'true'; }).catch(function () { return false; });
   }
@@ -1664,6 +1681,8 @@
     myStats: myStats,
     myCommissions: myCommissions,
     myNotifs: myNotifs,
+    isMktConfirmed: isMktConfirmed,
+    confirmMarketer: confirmMarketer,
     notifsRead: notifsRead,
     adminNotify: adminNotify,
     visitorId: visitorId,

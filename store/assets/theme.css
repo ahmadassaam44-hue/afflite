@@ -713,3 +713,13 @@ details summary{min-height:40px; display:flex; align-items:center}
   border-radius:14px; margin-bottom:.6rem; box-shadow:0 10px 22px rgba(91,75,255,.26);
 }
 .dsg-card a{display:block; color:#5b4bff; font-weight:900; font-size:.86rem; text-decoration:none}
+/* أزرار جوه تفاصيل الإشعار */
+.np-acts{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.7rem}
+.np-acts .np-go{flex:1 1 auto; justify-content:center}
+.np-acts .np-ok{flex:0 0 auto}
+/* العمولة للمسوّق المتأكد بس — العميل أو الزائر مش بيشوف أي عمولة */
+body:not(.is-mkt) .pd-comm,
+body:not(.is-mkt) [data-comm],
+body:not(.is-mkt) .comm-only{display:none !important}
+/* الأرقام والأسعار تبقى بخط واحد واضح */
+.price, .money, .kpi b, .cs-row b, .mcat-money b{font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate}

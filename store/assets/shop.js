@@ -14,6 +14,12 @@
     });
   }
   function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  function qs(k) {
+    try {
+      var m = new RegExp('[?&]' + k + '=([^&]*)').exec(location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    } catch (e) { return ''; }
+  }
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function cart() { var a = read(CART_KEY, []); return Array.isArray(a) ? a : []; }
@@ -26,8 +32,8 @@
     var c = cart().reduce(function (s, i) { return s + (Number(i.qty) || 1); }, 0);
     var w = (read(WISH_KEY, []) || []).length;
     var cb = $('#cartBadge'), wb = $('#wishBadge');
-    if (cb) { cb.textContent = c ? c.toLocaleString('ar-EG') : ''; cb.classList.toggle('on', c > 0); }
-    if (wb) { wb.textContent = w ? w.toLocaleString('ar-EG') : ''; wb.classList.toggle('on', w > 0); }
+    if (cb) { cb.textContent = c ? c.toLocaleString('en-US') : ''; cb.classList.toggle('on', c > 0); }
+    if (wb) { wb.textContent = w ? w.toLocaleString('en-US') : ''; wb.classList.toggle('on', w > 0); }
   }
 
   /* ---------------- السلة ---------------- */
@@ -62,7 +68,7 @@
         '<div class="ci-body"><b>' + esc(it.name) + '</b>' +
           '<small>' + money(it.price) + ' للقطعة' + (Number(it.qty) > 1 ? ' · خصم 7% على التانية' : '') + '</small>' +
           '<div class="qty-stepper" style="margin-top:.35rem">' +
-            '<button type="button" data-act="minus">−</button><span>' + (Number(it.qty) || 1).toLocaleString('ar-EG') + '</span>' +
+            '<button type="button" data-act="minus">−</button><span>' + (Number(it.qty) || 1).toLocaleString('en-US') + '</span>' +
             '<button type="button" data-act="plus">+</button></div>' +
         '</div>' +
         '<div style="text-align:center"><div class="ci-total">' + money(l.total) + '</div>' +
@@ -119,9 +125,18 @@
           box.innerHTML = '<div class="empty" style="grid-column:1/-1">المنتجات اللي في المفضلة مش متاحة حاليًا.</div>';
           return;
         }
+        /* لينك المسوّق: بيفتح المنتج جوه متجره هو (وبيتحسب له) */
+        var MREF = (qs('r') || qs('ref') || '').toUpperCase();
+        try { MREF = MREF || String(localStorage.getItem('ds_ref') || '').toUpperCase(); } catch (e) {}
+        function mkLink(p) {
+          if (!MREF) return 'product.html?p=' + b64(p.key);
+          var code = p.short_code || p.code || '';
+          return 's.html?' + (code ? ('c=' + encodeURIComponent(code)) : ('p=' + b64(p.key))) +
+            '&r=' + encodeURIComponent(MREF);
+        }
         box.innerHTML = list.map(function (p) {
           var img = (p.images && p.images[0]) || p.image_url || '';
-          var link = 'product.html?p=' + b64(p.key);
+          var link = mkLink(p);
           return '<div class="card" style="display:flex; flex-direction:column">' +
             '<a class="card-img" href="' + link + '">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" />' : '') + '</a>' +
             '<div class="card-body"><h3 class="card-title"><a href="' + link + '">' + esc(p.name) + '</a></h3>' +
@@ -129,6 +144,7 @@
               '<div style="display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem">' +
                 '<button type="button" class="btn btn-brand btn-sm" data-add="' + esc(p.key) + '">أضف للسلة</button>' +
                 '<button type="button" class="btn btn-ghost2 btn-sm" data-del="' + esc(p.key) + '">إزالة</button>' +
+                (MREF ? '<a class="btn btn-soft btn-sm" href="' + esc(link) + '">🛍️ افتح في متجري</a>' : '') +
               '</div></div></div>';
         }).join('');
         $$('[data-add]', box).forEach(function (b) {
@@ -225,10 +241,10 @@
       var freeMin = Number(window.__freeShipMin) || 0;
       var ship = (freeMin > 0 && goods >= freeMin) ? 0 : shipOf(gov);
       var useBal = balUse(goods + ship);
-      var unitsLabel = units.toLocaleString('ar-EG');
+      var unitsLabel = units.toLocaleString('en-US');
       var headName = items.length === 1
         ? items[0].name
-        : ('سلة — ' + items.length.toLocaleString('ar-EG') + ' منتجات');
+        : ('سلة — ' + items.length.toLocaleString('en-US') + ' منتجات');
       var oneOrder = SB.createOrder({
         key: 'cart:' + Date.now(),
         platform: 'store',
@@ -260,7 +276,7 @@
           box.hidden = false; box.className = 'ok-box';
           box.innerHTML = '<b>تم تسجيل طلبك ✅</b>' +
             (o && (o.order_no || o.id) ? ' رقم الطلب: <b>#' + esc(String(o.order_no || o.id)) + '</b>' : '') + '<br>' +
-            'عدد المنتجات: <b>' + items.length.toLocaleString('ar-EG') + '</b> (' + unitsLabel + ' قطعة)' +
+            'عدد المنتجات: <b>' + items.length.toLocaleString('en-US') + '</b> (' + unitsLabel + ' قطعة)' +
             (items.length > 1 ? ' — كلهم في <b>أوردر واحد</b> وشحن واحد' : '') + '<br>' +
             'الشحن: <b>' + (ship ? money(ship) : 'مجاني') + '</b>' +
             (items.length > 1 ? ' <small>(مرة واحدة للطلب كله)</small>' : '') + '<br>' +

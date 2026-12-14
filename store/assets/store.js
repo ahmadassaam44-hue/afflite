@@ -129,8 +129,8 @@
   function paintShopBadges() {
     paintBottomBadges();
     var c = $('#cartBadge') || $('#shopCartN'), w = $('#wishBadge') || $('#shopWishN');
-    if (c) { var n = cartCount(); c.textContent = n ? n.toLocaleString('ar-EG') : '0'; c.classList.toggle('on', n > 0); }
-    if (w) { var m = wishRead().length; w.textContent = m ? m.toLocaleString('ar-EG') : '0'; w.classList.toggle('on', m > 0); }
+    if (c) { var n = cartCount(); c.textContent = n ? n.toLocaleString('en-US') : '0'; c.classList.toggle('on', n > 0); }
+    if (w) { var m = wishRead().length; w.textContent = m ? m.toLocaleString('en-US') : '0'; w.classList.toggle('on', m > 0); }
   }
 
   function shopBarHtml() {
@@ -160,9 +160,9 @@
       if (isNaN(d.getTime())) return '';
       var mins = Math.round((Date.now() - d.getTime()) / 60000);
       if (mins < 1) return 'دلوقتي';
-      if (mins < 60) return 'قبل ' + mins.toLocaleString('ar-EG') + ' دقيقة';
-      if (mins < 1440) return 'قبل ' + Math.round(mins / 60).toLocaleString('ar-EG') + ' ساعة';
-      return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+      if (mins < 60) return 'قبل ' + mins.toLocaleString('en-US') + ' دقيقة';
+      if (mins < 1440) return 'قبل ' + Math.round(mins / 60).toLocaleString('en-US') + ' ساعة';
+      return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
     }
     function listView() {
       pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
@@ -175,6 +175,16 @@
           : '<div class="empty" style="padding:1rem">مفيش إشعارات جديدة لحد دلوقتي.</div>') +
         '<a class="np-more" href="marketer.html">لوحة المسوّق ‹</a></div>';
     }
+    function notifLink(n) {
+      if (!n) return '';
+      var l = String(n.link || '').trim();
+      if (l) return l;
+      var t = String((n.title || '') + ' ' + (n.body || ''));
+      if (/سحب|محفظة|تحويل|بونص/.test(t)) return 'marketer.html#wallet';
+      if (/منتج|كتالوج/.test(t)) return 'marketer.html#catalog';
+      if (/طلب|أوردر|اوردر|شحن|حالة/.test(t)) return 'marketer.html#orders';
+      return 'marketer.html';
+    }
     function detailView(idx) {
       var n = NOTIFS[idx] || {};
       pop.innerHTML = '<div class="np-head np-head2"><button type="button" class="np-back" id="npBack" aria-label="رجوع">›</button>' +
@@ -183,7 +193,10 @@
           '<b class="np-t">' + esc(n.title || 'إشعار') + '</b>' +
           '<i class="np-when">' + esc(fmtWhen(n.created_at)) + '</i>' +
           '<p class="np-full">' + esc(String(n.body || 'مفيش تفاصيل إضافية.')).replace(/\n/g, '<br>') + '</p>' +
-          '<button type="button" class="btn btn-soft btn-sm np-ok" id="npOk">تم</button>' +
+          '<div class="np-acts">' +
+            (notifLink(n) ? '<a class="btn btn-brand btn-sm np-go" href="' + esc(notifLink(n)) + '">افتح الصفحة ‹</a>' : '') +
+            '<button type="button" class="btn btn-soft btn-sm np-ok" id="npOk">تم</button>' +
+          '</div>' +
         '</div>';
       var back = document.getElementById('npBack');
       var ok = document.getElementById('npOk');
@@ -194,7 +207,7 @@
         try { window.SB.notifsRead(n.id); } catch (e) {}
         var un = NOTIFS.filter(function (x) { return !x.read; }).length;
         var nb = $('#notifBadge');
-        if (nb) { nb.textContent = un ? un.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', un > 0); }
+        if (nb) { nb.textContent = un ? un.toLocaleString('en-US') : ''; nb.classList.toggle('on', un > 0); }
       }
     }
     pop.addEventListener('click', function (e) {
@@ -217,7 +230,7 @@
         window.SB.myNotifs().then(function (rows) {
           var unread = (rows || []).filter(function (n) { return !n.read; }).length;
           var nb = $('#notifBadge');
-          if (nb) { nb.textContent = unread ? unread.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', unread > 0); }
+          if (nb) { nb.textContent = unread ? unread.toLocaleString('en-US') : ''; nb.classList.toggle('on', unread > 0); }
           done(rows || []);
         }).catch(function () { done([]); });
       }
@@ -229,7 +242,7 @@
       window.SB.myNotifs().then(function (rows) {
         var unread = (rows || []).filter(function (n) { return !n.read; }).length;
         var nb = $('#notifBadge');
-        if (nb) { nb.textContent = unread ? unread.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', unread > 0); }
+        if (nb) { nb.textContent = unread ? unread.toLocaleString('en-US') : ''; nb.classList.toggle('on', unread > 0); }
       }).catch(function () {});
     }
   }
@@ -559,7 +572,7 @@
     }
 
     window.SB.allProducts().then(function (all) {
-      if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('ar-EG');
+      if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('en-US');
       if (!all.length) { box.innerHTML = '<div class="empty">مفيش منتجات متاحة حاليًا.</div>'; return; }
 
       /* شرائح عامة: أحدث / الأكثر مبيعاً / الأكثر مشاهدة */
@@ -610,7 +623,7 @@
         return '<div class="cat-sec">' +
           '<div class="sec-title"><h2>' + esc(g.cat.label) + '</h2>' +
             '<a href="category.html?c=' + encodeURIComponent(k) + '">اكتشف المزيد (' +
-            g.rows.length.toLocaleString('ar-EG') + ') ‹</a></div>' +
+            g.rows.length.toLocaleString('en-US') + ') ‹</a></div>' +
           '<div class="hslide">' +
             '<button type="button" class="hs-btn hs-prev" aria-label="السابق">‹</button>' +
             '<div class="hs-track">' + rows.map(productCard).join('') + '</div>' +
@@ -689,7 +702,7 @@
         '<div class="rev-summary">' +
           '<div class="rev-avg"><b>' + (count ? avg.toFixed(1) : '—') + '</b>' +
             '<span class="rev-stars">' + starsHtml(avg) + '</span>' +
-            '<small>' + count.toLocaleString('ar-EG') + ' تقييم</small></div>' +
+            '<small>' + count.toLocaleString('en-US') + ' تقييم</small></div>' +
           '<div class="rev-dist">' + dist + '</div>' +
         '</div>' +
         (count ? '<div class="rev-list">' + list + '</div>'
@@ -890,7 +903,7 @@
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
         cardSpecs(p) +
         '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
-          (stock > 0 ? 'متاح ' + stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+          (stock > 0 ? 'متاح ' + stock.toLocaleString('en-US') + ' قطعة' : 'نفدت الكمية') + '</div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
           (offPct ? '<s class="price-old">' + window.SB.money(p.old_price) + '</s>' : '') +
           (cbOfProduct(p) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(cbOfProduct(p)) + '</span>' : '') + '</div>' +
@@ -1015,7 +1028,7 @@
         ['المتجر', 'لانج'],
         ['كود المنتج', p.ext_id || p.key || '—'],
         ['القسم', catOf(p).label],
-        [T('pd.stock','المخزون'), stock > 0 ? stock.toLocaleString('ar-EG') + ' ' + T('pd.pcs','قطعة') : T('prod.out','نفدت الكمية')],
+        [T('pd.stock','المخزون'), stock > 0 ? stock.toLocaleString('en-US') + ' ' + T('pd.pcs','قطعة') : T('prod.out','نفدت الكمية')],
         [T('pd.pay','الدفع'), T('pd.cod','عند الاستلام')],
         [T('pd.ship','التوصيل'), T('pd.allgov','لكل محافظات مصر')],
         [T('pd.updated','آخر تحديث'), (p.updated_at || '').slice(0, 10) || '—']
@@ -1032,7 +1045,7 @@
       var saveAmt = offP ? Math.max(0, (Number(p.old_price) || 0) - Number(sell) || 0) : 0;
       var facts =
         '<ul class="pdp-facts">' +
-          '<li><span>الكمية المتاحة</span><b>' + (stock > 0 ? stock.toLocaleString('ar-EG') + ' قطعة' : 'نفدت') + '</b></li>' +
+          '<li><span>الكمية المتاحة</span><b>' + (stock > 0 ? stock.toLocaleString('en-US') + ' قطعة' : 'نفدت') + '</b></li>' +
           '<li><span>مدة التوصيل</span><b>2 – 5 أيام</b></li>' +
           '<li><span>الضمان</span><b>' + esc(p.warranty || 'حسب المنتج') + '</b></li>' +
         '</ul>';
@@ -1227,7 +1240,7 @@
         if (lt) {
           var line = lineOf(qty);
           lt.innerHTML = qty > 1
-            ? 'الإجمالي لـ ' + qty.toLocaleString('ar-EG') + ' قطعة: <b>' + window.SB.money(line.total) + '</b>' +
+            ? 'الإجمالي لـ ' + qty.toLocaleString('en-US') + ' قطعة: <b>' + window.SB.money(line.total) + '</b>' +
               ' <small>(توفير ' + window.SB.money(line.save) + ')</small>'
             : '';
         }
@@ -1620,7 +1633,7 @@
       var part = rows.slice(0, SHOWN);
       if (cl) {
         cl.textContent = rows.length
-          ? ('بنعرض ' + part.length.toLocaleString('ar-EG') + ' من ' + rows.length.toLocaleString('ar-EG') + ' منتج')
+          ? ('بنعرض ' + part.length.toLocaleString('en-US') + ' من ' + rows.length.toLocaleString('en-US') + ' منتج')
           : '';
       }
       grid.innerHTML = rows.length ? part.map(productCard).join('')
@@ -1642,7 +1655,7 @@
         );
         box.innerHTML = list.map(function (c) {
           return '<button type="button" class="fc-row' + ((state.cat || '') === c.key ? ' on' : '') +
-            '" data-fcat="' + esc(c.key) + '"><span>' + esc(c.label) + '</span><i>' + c.n.toLocaleString('ar-EG') + '</i></button>';
+            '" data-fcat="' + esc(c.key) + '"><span>' + esc(c.label) + '</span><i>' + c.n.toLocaleString('en-US') + '</i></button>';
         }).join('');
         box.onclick = function (e) {
           var b = e.target.closest && e.target.closest('[data-fcat]');
@@ -1697,14 +1710,14 @@
 
       function tile(c, n) {
         return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
-          '<b>' + esc(c.label) + '</b><span>' + n.toLocaleString('ar-EG') + ' منتج</span></a>';
+          '<b>' + esc(c.label) + '</b><span>' + n.toLocaleString('en-US') + ' منتج</span></a>';
       }
 
       if (tiles) {
         tiles.hidden = !!key;           /* اختار قسم؟ يبقى الكروت متظهرش */
         tiles.innerHTML = key ? '' : list.map(function (c) {
           return '<a class="cat-tile" href="category.html?c=' + encodeURIComponent(c.key) + '">' +
-            '<b>' + esc(c.label) + '</b><span>' + (counts[c.key] || 0).toLocaleString('ar-EG') + ' منتج</span></a>';
+            '<b>' + esc(c.label) + '</b><span>' + (counts[c.key] || 0).toLocaleString('en-US') + ' منتج</span></a>';
         }).join('');
       }
 
@@ -1722,8 +1735,8 @@
 
       if (cl) {
         cl.textContent = key
-          ? (rows.length ? 'بنعرض ' + rows.length.toLocaleString('ar-EG') + ' منتج في القسم' : '')
-          : (all.length ? all.length.toLocaleString('ar-EG') + ' منتج في ' + list.length.toLocaleString('ar-EG') + ' قسم — اختار قسم تعرض منتجاته' : '');
+          ? (rows.length ? 'بنعرض ' + rows.length.toLocaleString('en-US') + ' منتج في القسم' : '')
+          : (all.length ? all.length.toLocaleString('en-US') + ' منتج في ' + list.length.toLocaleString('en-US') + ' قسم — اختار قسم تعرض منتجاته' : '');
       }
 
       if (grid) {
@@ -2019,13 +2032,17 @@
     window.SB.myStats().then(function (s) {
       s = s || {};
       var kp = [
-        ['طلباتي', (s.orders_count || 0).toLocaleString('ar-EG'), 'accent'],
+        ['طلباتي', (s.orders_count || 0).toLocaleString('en-US'), 'accent'],
         ['قيمة الطلبات', window.SB.money(s.orders_total || 0), ''],
-        ['اتسلّم', (s.delivered_count || 0).toLocaleString('ar-EG'), 'ok'],
+        ['اتسلّم', (s.delivered_count || 0).toLocaleString('en-US'), 'ok'],
         ['عمولة مؤكدة', window.SB.money(s.earned || 0), 'gold'],
         ['عمولة معلّقة', window.SB.money(s.pending || 0), ''],
-        ['زيارات اللينك', (s.clicks || 0).toLocaleString('ar-EG'), '']
+        ['زيارات اللينك', (s.clicks || 0).toLocaleString('en-US'), '']
       ];
+      /* العمولة للمسوّق المسجّل بس — العميل أو الزائر مش بيشوفها */
+      if (!window.SB.isMktConfirmed || !window.SB.isMktConfirmed()) {
+        kp = kp.filter(function (k) { return !/عمولة/.test(k[0]); });
+      }
       var box = $('#mkKpis');
       if (box) box.innerHTML = kp.map(function (k) {
         return '<div class="kpi ' + k[2] + '"><b>' + k[1] + '</b><small>' + k[0] + '</small></div>';
@@ -2042,7 +2059,7 @@
       tb.innerHTML = rows.map(function (o) {
         var item = (o.items && o.items[0] && o.items[0].name) || '—';
         var d = o.created_at ? new Date(o.created_at) : null;
-        var date = d ? d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '—';
+        var date = d ? d.toLocaleDateString('ar-EG-u-nu-latn') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—';
         return '<tr><td>' + esc(o.code || '—') + '</td><td>' + esc(o.customer_name || '—') + '</td>' +
           '<td title="' + esc(item) + '">' + esc(item.length > 34 ? item.slice(0, 34) + '…' : item) + '</td>' +
           '<td>' + window.SB.money(o.total) + '</td>' +
@@ -2817,6 +2834,8 @@
       }).catch(function () {});
     }
     var page = document.body.getAttribute('data-page');
+    /* نتأكد إن الحساب مسوّق فعلاً قبل أي عرض للعمولة */
+    try { if (window.SB && SB.confirmMarketer && SB.user && SB.user()) SB.confirmMarketer(); } catch (e0) {}
     var run = function () { bootPage(page); };
     loadCats().then(run).catch(run);
   });
