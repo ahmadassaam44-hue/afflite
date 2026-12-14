@@ -1429,9 +1429,13 @@
     var low = m.toLowerCase();
     if (!m) return 'حصل خطأ غير متوقع — جرّب تاني';
     if (/only the main account/.test(low)) return 'الحساب الأساسي بس هو اللي يقدر يعمل ده';
-    if (/not admin/.test(low)) return state.sessionDead
-      ? 'جلستك انتهت — سجّل دخول تاني واضغط حفظ من جديد'
-      : 'العملية دي للأدمن بس — سجّل دخول بحساب الأدمن';
+    if (/not admin/.test(low)) {
+      var _s = getSession();
+      var dead = state.sessionDead || !_s || !_s.access_token || _s.access_token === CONFIG.anon;
+      return dead
+        ? 'جلستك انتهت — سجّل دخول تاني واضغط حفظ من جديد'
+        : 'العملية دي للأدمن بس — سجّل دخول بحساب الأدمن';
+    }
     if (/login required|الجلسة انتهت/.test(low)) return 'جلستك انتهت — سجّل دخول تاني';
     if (/login required|jwt expired|invalid claim|session/.test(low)) return 'سجّل دخولك الأول';
     if (/not allowed/.test(low)) return 'مش مسموح لك بالعملية دي';
