@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:52:02Z",
+ "at": "2026-12-14T02:05:46Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -3036,7 +3036,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 241
+   "age_s": 1067
   },
   {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
@@ -3044,7 +3044,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 3074
+   "age_s": 3899
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3052,7 +3052,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 7499
+   "age_s": 8325
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3060,7 +3060,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 16177
+   "age_s": 17003
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3068,7 +3068,7 @@
    "mi": 1,
    "model": "gemini-3.5-flash-lite",
    "err": "Request contains an invalid argument.",
-   "age_s": 37442
+   "age_s": 38268
   }
  ],
  "ai_net": [
@@ -3076,19 +3076,19 @@
    "id": 130,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qP",
-   "age_s": 241
+   "age_s": 1067
   },
   {
    "id": 129,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYy",
-   "age_s": 3074
+   "age_s": 3900
   },
   {
    "id": 128,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66E",
-   "age_s": 7500
+   "age_s": 8326
   }
  ],
  "ai_counts": [
@@ -3172,7 +3172,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 245
+   "age_s": 1071
   },
   {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
@@ -3182,7 +3182,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 3078
+   "age_s": 3904
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3192,7 +3192,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 7503
+   "age_s": 8330
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3202,7 +3202,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 16181
+   "age_s": 17008
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3212,7 +3212,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "Request contains an invalid argument.",
-   "age_s": 37446
+   "age_s": 38272
   },
   {
    "id": "2a87094e-b018-408e-aad5-638c052868f0",
@@ -3222,7 +3222,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 40316
+   "age_s": 41142
   },
   {
    "id": "4792b3c0-f5aa-42ae-b260-fa5abbf0d617",
@@ -3232,7 +3232,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "",
-   "age_s": 41642
+   "age_s": 42469
   },
   {
    "id": "e9462c92-cdb1-4b1b-ad37-729cee9ed0b5",
@@ -3242,7 +3242,7 @@
    "p": "اكتب كلمة واحدة بس: تمام",
    "a": "تمام",
    "e": "Request contains an invalid argument.",
-   "age_s": 44702
+   "age_s": 45528
   }
  ],
  "rev_cols2": [
@@ -4326,5 +4326,61 @@
    "proname": "admin_orders_full",
    "has_items": true
   }
- ]
+ ],
+ "ai_hedge_cols": [],
+ "ai_cache_tbl": [
+  {
+   "has_cache": false
+  }
+ ],
+ "ai_cache_stats": {
+  "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.ai_cache_stats() does not exist\\nLINE 1: select public.ai_cache_stats() as s;\\n               ^\\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\\n\"}"
+ },
+ "ai_speed7d": [
+  {
+   "status": "done",
+   "n": 53,
+   "avg_sec": "10.38"
+  },
+  {
+   "status": "error",
+   "n": 11,
+   "avg_sec": "20.33"
+  },
+  {
+   "status": "pending",
+   "n": 6,
+   "avg_sec": null
+  }
+ ],
+ "ai_probe_start": [
+  {
+   "r": {
+    "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+    "req": 131,
+    "model": "gemini-3.5-flash",
+    "provider": "google"
+   }
+  }
+ ],
+ "ai_probe": {
+  "ms": 2220,
+  "job": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+  "status": "done",
+  "model": "gemini-3.5-flash",
+  "text": "تمام",
+  "start": {
+   "id": "8eba60a5-f570-40dc-ab16-8db520dbc05e",
+   "req": 131,
+   "model": "gemini-3.5-flash",
+   "provider": "google"
+  }
+ },
+ "google_auth": {
+  "enabled": true,
+  "has_client_id": true,
+  "site_url": "https://wafirinhalk.ct.ws",
+  "uri_allow_list": "https://wafirinhalk.ct.ws/reset.php,https://wafirinhalk.ct.ws/google_callback.php",
+  "mailer_autoconfirm": true
+ }
 }
