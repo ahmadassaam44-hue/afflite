@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T18:43:31Z",
+ "at": "2026-12-14T20:36:19Z",
  "steps": [
   {
    "step": "migration",
@@ -240,15 +240,15 @@
    "ok": true
   },
   {
-   "step": "demo_product_20270229",
-   "ok": true
-  },
-  {
    "step": "hide_owner_20270301",
    "ok": true
   },
   {
    "step": "admin_power_20270302",
+   "ok": true
+  },
+  {
+   "step": "notifs_links_20270303",
    "ok": true
   },
   {
@@ -413,7 +413,8 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": true
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
   },
   {
    "step": "app_admins_list",
@@ -559,9 +560,9 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 4,
-    "stores": 3,
-    "landings": 2
+    "users": 2,
+    "stores": 0,
+    "landings": 0
    }
   }
  ],
@@ -583,7 +584,7 @@
   {
    "check_20270227": {
     "money_fn": 2,
-    "demo_product": 1
+    "demo_product": 0
    }
   }
  ],
@@ -592,14 +593,6 @@
    "check_20270228": {
     "health_table": true,
     "models_blocked": ""
-   }
-  }
- ],
- "demo_sql": [
-  {
-   "check_20270229": {
-    "demo": 1,
-    "short_code": "ADMDEMO"
    }
   }
  ],
@@ -627,15 +620,8 @@
    }
   }
  ],
- "demo_prod": [
-  {
-   "uid": "demo-admin-landing",
-   "name": "منتج تجربة — أدمن لاند (Test)",
-   "price_num": "199",
-   "commission_num": "40",
-   "is_active": true
-  }
- ],
+ "notifs_links": [],
+ "demo_prod": [],
  "ai_key_set": null,
  "admin_pw_sync": {
   "ok": true,
@@ -649,25 +635,17 @@
      "admin@lang.com"
     ],
     "counts": {
-     "orders": 4,
+     "orders": 0,
      "bot_faq": 0,
      "payouts": 0,
-     "products": 160,
+     "products": 159,
      "settings": 14,
-     "marketers": 4,
-     "customer_cashback": 4
+     "marketers": 2,
+     "customer_cashback": 0
     },
     "emails": [
      {
       "e": "wafferlyx@gmail.com",
-      "n": 1
-     },
-     {
-      "e": "asd@gmail.com",
-      "n": 1
-     },
-     {
-      "e": "zxc@gmail.com",
       "n": 1
      },
      {
@@ -680,8 +658,8 @@
      "version": "1.3"
     },
     "auth_diag": {
-     "users": 4,
-     "identities": 4,
+     "users": 2,
+     "identities": 2,
      "auth_triggers": []
     },
     "null_diff": null,
@@ -702,8 +680,8 @@
      "role",
      "uid"
     ],
-    "admin_orders": 4,
-    "admin_stores": 3,
+    "admin_orders": 0,
+    "admin_stores": 0,
     "ai_status_ok": true,
     "admin_payouts": 0,
     "auth_role_cfg": [
@@ -712,19 +690,19 @@
      "supabase_auth_admin=search_path=auth;idle_in_transaction_session_timeout=60000;log_statement=none"
     ],
     "admin_faq_list": 0,
-    "admin_landings": 2,
-    "admin_products": 160,
+    "admin_landings": 0,
+    "admin_products": 159,
     "cashback_stats": {
      "paid": 0,
-     "rows": 4,
-     "pending": 924,
+     "rows": 0,
+     "pending": 0,
      "available": 0,
      "products_cb": 0
     },
     "categories_all": 9,
     "cust_cb_lookup": "{\"ok\": true, \"paid\": 0, \"rows\": [], \"phone\": \"01000000000\", \"pending\": 0, \"available\": 0}",
-    "admin_customers": 4,
-    "admin_marketers": 4,
+    "admin_customers": 0,
+    "admin_marketers": 2,
     "auth_users_cols": [
      "instance_id:uuid",
      "id:uuid",
@@ -762,7 +740,7 @@
      "deleted_at:timestamp with time zone",
      "is_anonymous:boolean"
     ],
-    "admin_users_list": 4,
+    "admin_users_list": 2,
     "auth_identities_cols": [
      "provider_id:text",
      "user_id:uuid",
@@ -774,8 +752,8 @@
      "email:text",
      "id:uuid"
     ],
-    "admin_customer_cashback": 4,
-    "admin_overview_products": 160
+    "admin_customer_cashback": 0,
+    "admin_overview_products": 159
    }
   }
  ],
@@ -955,25 +933,25 @@
  ],
  "auth_insert": [
   {
-   "id": "ab953625-8631-4163-b90b-04a0f69c966f",
+   "id": "391453d4-0748-4263-97b2-5ac9acce6c14",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "ab953625-8631-4163-b90b-04a0f69c966f"
+   "user_id": "391453d4-0748-4263-97b2-5ac9acce6c14"
   }
  ],
  "short_codes": [
   {
-   "with_code": 160
+   "with_code": 159
   }
  ],
  "counts": {
   "products": [
    {
-    "n": 160
+    "n": 159
    }
   ],
   "services": [
@@ -983,12 +961,12 @@
   ],
   "orders": [
    {
-    "n": 4
+    "n": 0
    }
   ],
   "marketers": [
    {
-    "n": 4
+    "n": 2
    }
   ],
   "profiles": [
@@ -1004,8 +982,8 @@
  },
  "cashback": [
   {
-   "n": 160,
-   "s": 18284
+   "n": 159,
+   "s": 18269
   }
  ],
  "payouts_cols": [
@@ -1153,11 +1131,15 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
+   "policyname": "notifs_own_update"
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_update"
+   "policyname": "notifs_own_read"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
@@ -1166,10 +1148,6 @@
   {
    "tablename": "orders",
    "policyname": "orders_guest_insert"
-  },
-  {
-   "tablename": "orders",
-   "policyname": "orders_owner_select"
   },
   {
    "tablename": "orders",
@@ -1189,11 +1167,11 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_views",
@@ -1201,23 +1179,15 @@
   },
   {
    "tablename": "product_views",
-   "policyname": "public update"
+   "policyname": "public read"
   },
   {
    "tablename": "product_views",
-   "policyname": "public read"
+   "policyname": "public update"
   },
   {
    "tablename": "products",
    "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "reviews_public_write"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -1226,6 +1196,14 @@
   {
    "tablename": "reviews",
    "policyname": "reviews_public_read"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -1452,7 +1430,7 @@
  "admin_email": "admin@lang.com",
  "t_admin_products": [
   {
-   "n": 160
+   "n": 159
   }
  ],
  "t_admin_products_search": [
@@ -1465,13 +1443,7 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": [
-  {
-   "ok": {
-    "ok": true
-   }
-  }
- ],
+ "t_admin_update_noop": null,
  "app_admins": [
   {
    "email": "wafferlyx@gmail.com",
@@ -1479,28 +1451,28 @@
   },
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 18:44:10.454708+00"
+   "created_at": "2026-12-14 20:37:21.309509+00"
   }
  ],
  "admin_auth_user": [
-  {
-   "email": "wafferlyx@gmail.com",
-   "has_password": false,
-   "confirmed": true,
-   "last_sign_in_at": "2026-12-14 12:34:16.120261+00",
-   "banned": false
-  },
   {
    "email": "admin@lang.com",
    "has_password": true,
    "confirmed": true,
    "last_sign_in_at": "2026-12-12 22:23:02.903858+00",
    "banned": false
+  },
+  {
+   "email": "wafferlyx@gmail.com",
+   "has_password": false,
+   "confirmed": true,
+   "last_sign_in_at": "2026-12-14 12:34:16.120261+00",
+   "banned": false
   }
  ],
  "auth_users_total": [
   {
-   "n": 4
+   "n": 2
   }
  ],
  "mk_profile_cols": [
@@ -1523,9 +1495,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "D28A322",
+    "ref_code": "DFCA6D0",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T18:46:25.930934+00:00",
+    "created_at": "2026-12-14T20:40:15.479582+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1674,7 +1646,7 @@
  ],
  "t_admin_customers": [
   {
-   "n": 4
+   "n": 0
   }
  ],
  "t_prod_sig": [
@@ -1706,7 +1678,7 @@
  ],
  "t_admin_lists": [
   {
-   "marketers": 4,
+   "marketers": 2,
    "is_admin": "true",
    "del_fn": "admin_order_delete"
   }
@@ -1769,8 +1741,8 @@
  "t_product_money": [
   {
    "v": {
-    "cashback": 22,
-    "commission": 0
+    "cashback": 70,
+    "commission": 70
    }
   }
  ],
@@ -1822,7 +1794,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "1424FCB"
+   "rc": "7AF9BDB"
   }
  ],
  "t_cleanup_smoke": [
