@@ -1,8 +1,10 @@
-select jsonb_build_object(
-  'fns_with_jwt_email', (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-                         where n.nspname='public' and p.prosrc like '%auth.jwt() ->> ''email''%'),
-  'total_admin_fns', (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-                      where n.nspname='public' and p.proname like 'admin%'),
-  'sample', (select jsonb_agg(p.proname) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-             where n.nspname='public' and p.proname like 'admin%' limit 20)
-) as r;
+with t as (
+  select table_schema, table_name from information_schema.tables
+  where table_schema in ('public') and table_type='BASE TABLE'
+)
+select * from (
+  select 'notif_cols' k, string_agg(column_name||':'||data_type, ', ' order by ordinal_position) v
+  from information_schema.columns where table_schema='public' and table_name='notifications'
+  union all
+  select 'tables', string_agg(table_name, ',' order by table_name) from t
+) x;
