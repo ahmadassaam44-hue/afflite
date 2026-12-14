@@ -152,7 +152,7 @@ begin
     end if;
 
     /* 4) عدّى 12 ثانية من غير رد → ننقل للي بعده */
-    if clock_timestamp() - j.created_at > interval '8 seconds' then
+    if clock_timestamp() - j.created_at > interval '14 seconds' then
       if j.req2 is not null then
         next_mi := coalesce(j.hedge_mi, j.mi + 1) + 1;
       else

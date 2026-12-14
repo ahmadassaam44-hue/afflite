@@ -1261,17 +1261,17 @@
         /* رد من الكاش → فوري من غير polling */
         if (st.cached && st.text) return { text: st.text };
         return new Promise(function (resolve) {
-          var tries = 0, deadline = Date.now() + 20000;
+          var tries = 0, deadline = Date.now() + 28000;
           function tick() {
             tries++;
             aiChatPoll(st.id).then(function (res) {
               if (res && res.status === 'done') return resolve({ text: res.text || '' });
               if (res && res.status === 'error') return resolve({ error: res.text || 'مفيش رد', quick: Date.now() - startedAt < 9000 });
               if (onTick) { try { onTick(res || {}); } catch (e) {} }
-              if (Date.now() > deadline || tries > 30) return resolve({ error: 'الموديل بطيء — جرّب تاني', quick: false });
+              if (Date.now() > deadline || tries > 40) return resolve({ error: 'المساعد بطيء شوية — جرّب تاني', quick: false });
               setTimeout(tick, 700);
             }).catch(function () {
-              if (Date.now() > deadline || tries > 30) return resolve({ error: 'النت اتقطع', quick: false });
+              if (Date.now() > deadline || tries > 40) return resolve({ error: 'النت اتقطع', quick: false });
               setTimeout(tick, 900);
             });
           }
