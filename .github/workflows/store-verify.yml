@@ -44,16 +44,38 @@ jobs:
               except Exception as e:
                   return 'ERR:'+str(e)[:40]
               return hashlib.md5(buf.getvalue()).hexdigest()
-          out={}
+          bases=[root, root+'/store']
+          def push(p):
+              ok=[]
+              for b in bases:
+                  tgt=posixpath.join(b,p)
+                  try:
+                      try: ftp.delete(tgt)
+                      except Exception: pass
+                      with open('store/'+p,'rb') as fh: ftp.storbinary('STOR '+tgt,fh)
+                      ok.append(b)
+                  except Exception as e:
+                      ok.append('ERR:'+str(e)[:40])
+              return ok
+          out={}; fixed=[]
           for p in files:
               try: l=md5_local(p)
               except Exception: continue
               r=md5_remote(p)
-              out[p]={'local':l,'remote':r,'same':l==r}
+              if l!=r:
+                  # الملف على السيرفر مش متطابق: نمسحه ونرفعه تاني وبعدين نقارن
+                  up=push(p)
+                  r2=md5_remote(posixpath.join(root,p).replace(root+'/',''))
+                  out[p]={'local':l,'remote_before':r,'remote_after':r2,'same':l==r2,'upload':up}
+                  if l==r2: fixed.append(p)
+              else:
+                  out[p]={'local':l,'remote':r,'same':True}
+          res['fixed']=fixed
           res['checks']=out
           res['ok']=sum(1 for v in out.values() if v['same'])
           res['total']=len(out)
           res['diff']=[k for k,v in out.items() if not v['same']]
+          print('اتصلح',fixed)
           json.dump(res,open('data/_store_verify.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps({'ok':res['ok'],'total':res['total'],'diff':res['diff']},ensure_ascii=False))
           try: ftp.quit()
@@ -68,4 +90,4 @@ jobs:
           git commit -m "نتيجة التحقق [skip ci]"
           for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
 
-# trigger
+# trigger 2
