@@ -198,13 +198,28 @@
   }
   /* fetch بيجدد التوكن لو السيرفر رجّع 401 (JWT expired) ويعيد المحاولة مرة واحدة */
   function apiFetch(url, build) {
-    return ensureToken().then(function () { return fetch(url, build()); }).then(function (r) {
+    /* مهلة زمنية على كل طلب — عشان الصفحة ما تعلّقش لو السيرفر بطيء */
+    function go() { var o = build(); return fetchTO(url, o, 20000); }
+    return ensureToken().then(go).then(function (r) {
       if (r.status !== 401) return r;
-      return refreshSession().then(function () { return fetch(url, build()); });
+      /* التوكن بايت؟ بنجدده مرة، ولو فشل بنكمّل بالتوكن العام */
+      return refreshSession().then(go, function () {}).then(function (r2) {
+        if (r2 && r2.status !== 401) return r2;
+        try { clearSession(); } catch (e) {}
+        var o = build();
+        o.headers = o.headers || {};
+        o.headers.Authorization = 'Bearer ' + CONFIG.anon;
+        return fetchTO(url, o, 20000);
+      });
     });
   }
 
   /* ---------------- REST ---------------- */
+  function headersAnon(extra) {
+    var h = { apikey: CONFIG.anon, Authorization: 'Bearer ' + CONFIG.anon };
+    if (extra) { for (var k in extra) h[k] = extra[k]; }
+    return h;
+  }
   function headers(extra) {
     var s = getSession();
     var h = { apikey: CONFIG.anon, Authorization: 'Bearer ' + ((s && s.access_token) || CONFIG.anon) };
@@ -255,7 +270,7 @@
       return Promise.resolve(state.mode);
     }
     tryNo = tryNo || 1;
-    return fetchTO(CONFIG.url + '/rest/v1/products?select=uid&limit=1', { headers: headers() }, 12000)
+    return fetchTO(CONFIG.url + '/rest/v1/products?select=uid&limit=1', { headers: headersAnon() }, 12000)
       .then(function (r) {
         /* أي رد من السيرفر (حتى 401/403) معناها الاتصال شغّال */
         state.mode = (r.ok || r.status === 401 || r.status === 403 || r.status === 400 || r.status === 416) ? 'online' : 'demo';
@@ -418,7 +433,7 @@
           'order=rank_num.asc.nullslast,updated_at.desc'];
         if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
         return fetchTO(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
-          headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
+          headers: headersAnon({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
         }, 18000).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           var total = totalFrom(r);
@@ -453,7 +468,7 @@
         if (mode === 'demo') return [];
         var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
           '&limit=600&order=rank_num.asc.nullslast';
-        return fetchTO(CONFIG.url + '/rest/v1/products?' + qs, { headers: headers() }, 20000)
+        return fetchTO(CONFIG.url + '/rest/v1/products?' + qs, { headers: headersAnon() }, 20000)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
       });
     };
@@ -483,8 +498,8 @@
   function getProduct(uid) {
     return ping().then(function (mode) {
       if (mode === 'demo') return null;
-      return fetch(CONFIG.url + '/rest/v1/products?select=*&uid=eq.' + encodeURIComponent(uid) + '&limit=1',
-        { headers: headers() }).then(function (r) { return r.ok ? r.json() : []; })
+      return fetchTO(CONFIG.url + '/rest/v1/products?select=*&uid=eq.' + encodeURIComponent(uid) + '&limit=1',
+        { headers: headersAnon() }, 18000).then(function (r) { return r.ok ? r.json() : []; })
         .then(function (rows) {
           if (!rows.length) return null;
           var raw = rows[0], p = mapProduct(raw);

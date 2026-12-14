@@ -103,7 +103,7 @@
 <main class="acc-wrap">
 
   <!-- ============ الدخول / إنشاء حساب ============ -->
-  <section id="accGate" hidden>
+  <section id="accGate">
     <div class="acc-card">
       <h1>👤 حسابي — حساب عميل</h1>
       <p class="hint">حساب العميل منفصل عن حساب المسوّق — من هنا تتابع الكاش باك وأوردراتك.</p>
@@ -343,6 +343,10 @@
       $('#accDash').hidden = true;
       $('#accGate').hidden = false;
       if (e && /login required/i.test(e.message || '')) return;
+      if (e && /marketer|مسوّق/i.test(e.message || '')) {
+        msg($('#lgMsg'), 'الحساب ده حساب مسوّق — افتح لوحة المسوّق من القايمة فوق.', false);
+        return;
+      }
       msg($('#lgMsg'), 'مقدرناش نحمّل حسابك: ' + (e.message || e), false);
     });
   }
@@ -470,8 +474,13 @@
 
   tabs();
 
-  if (SB.user()) loadDash();
-  else { $('#accGate').hidden = false; $('#accDash').hidden = true; }
+  if (SB.user()) {
+    /* حرس: لو التحميل اتأخر أكتر من 8 ثواني نعرض شاشة الدخول بدل فاضي */
+    var _guard = setTimeout(function () {
+      if ($('#accDash').hidden && $('#accGate').hidden) { $('#accGate').hidden = false; }
+    }, 8000);
+    loadDash().then(function () { clearTimeout(_guard); }, function () { clearTimeout(_guard); });
+  } else { $('#accGate').hidden = false; $('#accDash').hidden = true; }
 })();
 </script>
 <script>

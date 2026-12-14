@@ -2407,12 +2407,20 @@
         : 'حساب عميل بيشتري، ويتابع أوردراته والكاش باك في «حسابي». <a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a>';
       try { window.SB.setAccountType(ACCT); } catch (e) {}
     }
-    if ($('#acctSwitch')) $('#acctSwitch').onclick = function (e) {
-      var b = e.target.closest && e.target.closest('[data-acct]');
-      if (!b) return;
-      ACCT = b.getAttribute('data-acct');
-      paintAcct();
-    };
+    /* صفحة «سجّل كمسوق» مخصوصة للمسوّقين بس — مفيش اختيار حساب عميل منها */
+    var MARKETER_ONLY = (qs('as') === 'marketer');
+    if (MARKETER_ONLY) {
+      var sw0 = $('#acctSwitch');
+      if (sw0) sw0.hidden = true;
+    } else if ($('#acctSwitch')) {
+      $('#acctSwitch').onclick = function (e) {
+        var b = e.target.closest && e.target.closest('[data-acct]');
+        if (!b) return;
+        ACCT = b.getAttribute('data-acct');
+        paintAcct();
+      };
+    }
+    ACCT = MARKETER_ONLY ? 'marketer' : ACCT;
     paintAcct();
 
     /* مؤشر قوة كلمة السر — بيقلل تحذير المتصفح ويوضّح المطلوب */
