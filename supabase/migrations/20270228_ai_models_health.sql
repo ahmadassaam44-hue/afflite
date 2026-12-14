@@ -21,8 +21,8 @@ returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   b text; k text; m text; mm text; mm2 text; req bigint; jid uuid; n int; goog boolean;
   custom text; models jsonb := '[]'::jsonb; ph text; cached text; cached_model text;
-  arr_google text[] := array['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.8-flash',
-                             'gemini-3.5-flash-lite', 'gemini-2.0-flash'];
+  arr_google text[] := array['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-latest',
+                             'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
   good jsonb := '[]'::jsonb;
   arr_open text[] := array['meta-llama/llama-3.3-70b-instruct:free',
                            'deepseek/deepseek-chat-v3-0324:free',
@@ -302,6 +302,14 @@ grant execute on function public.ai_chat_poll(uuid) to anon, authenticated;
 -- شيل أسماء موديلات ميتة من إعدادات الأدمن (عشان السلسلة تبدأ بموديل شغّال)
 delete from public.app_settings where key = 'ai_models';
 update public.app_settings set value = 'gemini-3.5-flash' where key = 'ai_model' and value in ('', 'gemini-2.5-flash');
+
+
+-- الموديل الافتراضي: اللي جوجل نفسها بتقول عليه في رسالة الـ404 (gemini-3.8-flash)
+update public.app_settings set value = 'gemini-3.8-flash' where key = 'ai_model';
+insert into public.app_settings(key, value) values ('ai_model', 'gemini-3.8-flash')
+  on conflict (key) do update set value = excluded.value;
+-- صفّر أي بلوك قديم عشان السلسلة تبدأ نضيفة
+delete from public.ai_model_health;
 
 select jsonb_build_object(
   'health_table', to_regclass('public.ai_model_health') is not null,
