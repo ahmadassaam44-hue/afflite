@@ -1,19 +1,13 @@
-drop table if exists tt;
-create temp table tt(i int, st text, mdl text, note text, txt text);
-insert into tt(i, st, mdl, note, txt)
-select 0, 'start', s->>'model', '', left(coalesce(s->>'text',''), 60)
-  from (select public.ai_chat_start('قول كلمة واحدة بس: فراولة ' || floor(random()*9999999)::text, 32) as s) q;
-do $$
-declare j uuid; i int; rr jsonb;
-begin
-  select id into j from public.ai_jobs order by created_at desc limit 1;
-  for i in 1..25 loop
-    perform pg_sleep(2);
-    rr := public.ai_chat_poll(j);
-    insert into tt values (i, rr->>'status', rr->>'model',
-                           left(coalesce(rr->>'note', rr->>'timeout_prev',''), 60),
-                           left(coalesce(rr->>'text',''), 120));
-    exit when rr->>'status' in ('done','error');
-  end loop;
-end $$;
-select i, st, mdl, note, txt from tt where st <> 'pending' or i in (1,5,10,15,20) order by i;
+with j as (select * from public.ai_jobs order by created_at desc limit 1)
+select jsonb_build_object(
+  'job', (select id from j),
+  'req_id', (select req_id from j),
+  'req2', (select req2 from j),
+  'hedge_mi', (select hedge_mi from j),
+  'mi', (select mi from j),
+  'status', (select status from j),
+  'resp1_code', (select status_code from net._http_response where id = (select req_id from j)),
+  'resp2_code', (select status_code from net._http_response where id = (select req2 from j)),
+  'ai_resp1_null', (select public.ai_resp((select req_id from j)) is null),
+  'ai_resp2_null', (select public.ai_resp((select req2 from j)) is null)
+) as chk;
