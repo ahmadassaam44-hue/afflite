@@ -56,7 +56,14 @@ jobs:
                           with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
                           sent.append(base.replace(root,'')+'/'+rel)
                       except Exception as e:
-                          failed.append([target,str(e)[:90]])
+                          # ملف قديم مقفول (553 Permission denied): نمسحه ونرفع تاني
+                          try:
+                              try: ftp.delete(target)
+                              except Exception: pass
+                              with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
+                              sent.append(base.replace(root,'')+'/'+rel)
+                          except Exception as e2:
+                              failed.append([target, (str(e)[:50] + ' | ' + str(e2)[:60])])
           removed=[]
           for stale in ['services.html','assets/demo.js']:
               for base in bases:
