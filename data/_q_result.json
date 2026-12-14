@@ -1,39 +1,222 @@
 {
- "at": "2026-12-14T13:25:35Z",
+ "at": "2026-12-14T13:30:02Z",
  "rows": [
   {
-   "r": [
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"خوخ\",             \"thoughtSignature\": \"EqMBCqABAVjVB3tT8vK5Ti+gR8YaqPPgL1YhcU9AapFk",
-     "id": 190,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"خوخ\",             \"thoughtSignature\": \"EqQBCqEBAVjVB3vk0k2SzYKT31YmpUjZNZwhEWfZl6cO",
-     "id": 189,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"خوخ\",             \"thoughtSignature\": \"EqMBCqABAVjVB3tvwNTf6XlniX8gMF2D+E86tqEmCH/m",
-     "id": 187,
-     "status_code": 200
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"U",
-     "id": 185,
-     "status_code": 503
-    },
-    {
-     "c": "{   \"error\": {     \"code\": 400,     \"message\": \"Request contains an invalid argument.\",     \"status\": \"INVALID_ARGUMENT\"   } } ",
-     "id": 182,
-     "status_code": 400
-    },
-    {
-     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"كمثرى\",             \"thoughtSignature\": \"EqQBCqEBAVjVB3taduWeK2JakqX3KhB/Bf7xP2SMPv",
-     "id": 181,
-     "status_code": 200
-    }
-   ]
+   "i": 0,
+   "st": "start",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 1,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 2,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 3,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 4,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 5,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 6,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 7,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 8,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash",
+   "note": "",
+   "txt": ""
+  },
+  {
+   "i": 9,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 10,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 11,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 12,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 13,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 14,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 15,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 16,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 17,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 18,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 19,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 20,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 21,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 22,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 23,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 24,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 25,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 26,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 27,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 28,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 29,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
+  },
+  {
+   "i": 30,
+   "st": "pending",
+   "mdl": "gemini-3.5-flash-lite",
+   "note": "true",
+   "txt": ""
   }
  ]
 }
