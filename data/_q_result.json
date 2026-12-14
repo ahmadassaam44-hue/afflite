@@ -1,17 +1,9 @@
 {
- "at": "2026-12-14T23:24:28Z",
+ "at": "2026-12-14T23:31:18Z",
  "rows": [
   {
-   "k": "site_info",
-   "v": " select jsonb_build_object( 'site_name', coalesce((select value from public.app_settings where key = 'site_name'), 'لانج-lang'), 'support_wa', coalesce((select value from public.app_settings where key = 'support_wa'), ''), 'support_email', coalesce((select value from public.app_settings where key = 'support_email'), ''), 'site_phone', coalesce((select value from public.app_settings where key = 'site_phone'), ''), 'hero_title', coalesce((select value from public.app_settings where key = 'hero_title'), ''), 'hero_sub', coalesce((select value from public.app_settings where key = 'hero_sub'), ''), 'ship_note', coalesce((select value from public.app_settings where key = 'ship_note'), ''), 'pay_note', coalesce((select value from public.app_settings where key = 'pay_note'), ''), 'foot_note', coalesce((select value from public.app_settings where key = 'foot_note'), ''), 'free_ship_min', coalesce((select value from public.app_settings where key = 'free_ship_min'), '0')); "
-  },
-  {
-   "k": "save_site",
-   "v": " declare me text; k text; begin me := lower(coalesce(public.my_email(), '')); if not exists (select 1 from public.app_admins where lower(email) = me) then raise exception 'not admin'; end if; k := trim(coalesce(p_key, '')); if k not in ('site_name','support_wa','support_email','site_phone', 'hero_title','hero_sub','ship_note','pay_note','foot_note','free_ship_min') then raise exception 'مفتاح غير معروف'; end if; insert into public.app_settings(key, value) values (k, coalesce(p_value, '')) on conflict (key) do update set value = excluded.value; return true; end "
-  },
-  {
-   "k": "settings_cols",
-   "v": "key:text, value:text, updated_at:timestamp with time zone"
+   "k": "admin",
+   "v": "admin@lang.com | confirmed=true, wafferlyx@gmail.com | confirmed=true"
   }
  ]
 }
