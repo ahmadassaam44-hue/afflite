@@ -864,7 +864,11 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   .dash-mask, .adm-mask{z-index:90 !important}
   .dash-burger{display:grid !important; place-items:center}
   .ds-close{display:block !important}
-  .dash-main, .adm-main{margin-inline-start:0 !important; width:auto !important; max-width:none !important}
+  .dash-main, .adm-main{
+    margin-inline-start:0 !important; width:auto !important; max-width:none !important;
+    flex:1 1 100% !important; visibility:visible !important; opacity:1 !important; transform:none !important;
+  }
+  .dash-shell{display:flex !important; min-height:100vh}
 
   /* المحتوى نفسه */
   .dash-top, .adm-main .dash-top{

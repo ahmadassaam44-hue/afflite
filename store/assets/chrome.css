@@ -1002,14 +1002,8 @@ img, video, iframe{max-width:100%}
 
 /* الداشبورد (مسوّق/أدمن): عمود واحد على الموبايل وتابات بتنزلق */
 @media (max-width:980px){
-  .dash-shell{display:block !important}
-  .dash-side{position:sticky !important; top:0 !important; z-index:40; width:auto !important;
-    display:flex !important; gap:.4rem; overflow-x:auto; padding:.5rem .6rem !important;
-    -webkit-overflow-scrolling:touch; scrollbar-width:none}
-  .dash-side::-webkit-scrollbar{display:none}
-  .dash-side .ds-tab{flex:0 0 auto; white-space:nowrap; padding:.5rem .7rem !important; font-size:.82rem}
-  .dash-side .ds-tab span:not(.ic){display:inline}
-  .dash-main{padding:.8rem .7rem 3rem !important}
+  /* اللوحة (مسوّق/أدمن) بتتحكم فيها dash.css بالكامل — درج جانبي بيتقفل بعد الاختيار.
+     شيلنا من هنا .dash-shell/.dash-side/.dash-main عشان ما تتعارضش معاها. */
   .ds-grid, .adm-grid, .cards-3, .cards-2{grid-template-columns:1fr !important}
   .pdp{grid-template-columns:1fr !important}
   .pl-wrap{grid-template-columns:1fr !important}
