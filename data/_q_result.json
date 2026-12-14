@@ -1,119 +1,39 @@
 {
- "at": "2026-12-14T14:56:36Z",
+ "at": "2026-12-14T14:57:41Z",
  "rows": [
   {
-   "i": 0,
-   "st": "start",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 1,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 2,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 3,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 4,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 5,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 6,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 7,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 8,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash",
-   "txt": ""
-  },
-  {
-   "i": 9,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 10,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 11,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 12,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 13,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 14,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 15,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 16,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 17,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
-  },
-  {
-   "i": 18,
-   "st": "pending",
-   "mdl": "gemini-3.5-flash-lite",
-   "txt": ""
+   "r": [
+    {
+     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem",
+     "id": 272,
+     "status_code": 503
+    },
+    {
+     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem",
+     "id": 271,
+     "status_code": 503
+    },
+    {
+     "c": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem",
+     "id": 270,
+     "status_code": 503
+    },
+    {
+     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"أهلاً بك! اختيار جملة إعلانية يعت",
+     "id": 269,
+     "status_code": 200
+    },
+    {
+     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"عشان أكتب لك أحسن جملة إعلانية، د",
+     "id": 268,
+     "status_code": 200
+    },
+    {
+     "c": "{   \"candidates\": [     {       \"content\": {         \"parts\": [           {             \"text\": \"بما إن الجمل الإعلانية بتختلف باخ",
+     "id": 267,
+     "status_code": 200
+    }
+   ]
   }
  ]
 }
