@@ -156,8 +156,8 @@ jobs:
             "raise exception 'SHOULD NOT HAPPEN'; end $$;",'probe_admin_deny')
           q("do $$ declare n0 int; n1 int; begin "
             "select count(*) into n0 from public.notifications; "
-            "insert into public.products (uid,name,price_num,cashback_num,is_active,platform) "
-            "values ('probe-notify','probe product',100,0,false,'site'); "
+            "insert into public.products (uid,name,price_num,cashback_num,is_active,platform,ext_id) "
+            "values ('probe-notify','probe product',100,0,false,'site','probe-ext'); "
             "select count(*) into n1 from public.notifications; "
             "raise exception 'products_delta=%', n1-n0; end $$;",'probe_products')
 
