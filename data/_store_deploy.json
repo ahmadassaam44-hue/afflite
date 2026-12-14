@@ -1,10 +1,27 @@
 {
- "at": "2026-12-14T14:06:31Z",
+ "at": "2026-12-14T14:30:45Z",
  "targets": {
   "main": {
-   "at": "2026-12-14T14:06:31Z",
-   "uploaded": 106,
-   "failed": [],
+   "at": "2026-12-14T14:30:45Z",
+   "uploaded": 102,
+   "failed": [
+    [
+     "/egytvpro.ct.ws/htdocs/assets/icons/icon-180.png",
+     "553 Can't open that file: Permission denied"
+    ],
+    [
+     "/egytvpro.ct.ws/htdocs/assets/icons/icon-maskable-512.png",
+     "553 Can't open that file: Permission denied"
+    ],
+    [
+     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
+     "553 Can't open that file: Permission denied"
+    ],
+    [
+     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-512.png",
+     "553 Can't open that file: Permission denied"
+    ]
+   ],
    "checks": {
     "index.html": {
      "local": 4154,
@@ -24,7 +41,7 @@
     },
     "login.html": {
      "local": 7733,
-     "remote": 7733
+     "remote": 0
     },
     "register.html": {
      "local": 9892,
@@ -40,7 +57,7 @@
     },
     "marketer.html": {
      "local": 54612,
-     "remote": 0
+     "remote": 54612
     },
     ".htaccess": {
      "local": 3189,
@@ -80,7 +97,7 @@
     },
     "assets/sb.js": {
      "local": 79763,
-     "remote": 79763
+     "remote": 0
     },
     "assets/theme.css": {
      "local": 38552,
@@ -108,24 +125,147 @@
     "user": true,
     "pass": true
    },
+   "rootdirs": [],
    "root": "/egytvpro.ct.ws/htdocs",
    "removed_stale": []
   },
   "new": {
-   "at": "2026-12-14T14:08:49Z",
-   "uploaded": 0,
+   "at": "2026-12-14T14:34:17Z",
+   "uploaded": 106,
    "failed": [],
-   "checks": {},
+   "checks": {
+    "index.html": {
+     "local": 4154,
+     "remote": "ERR"
+    },
+    "products.html": {
+     "local": 5671,
+     "remote": "ERR"
+    },
+    "product.html": {
+     "local": 6453,
+     "remote": "ERR"
+    },
+    "order.html": {
+     "local": 5963,
+     "remote": "ERR"
+    },
+    "login.html": {
+     "local": 7733,
+     "remote": "ERR"
+    },
+    "register.html": {
+     "local": 9892,
+     "remote": "ERR"
+    },
+    "forgot.html": {
+     "local": 4192,
+     "remote": "ERR"
+    },
+    "reset.html": {
+     "local": 4700,
+     "remote": "ERR"
+    },
+    "marketer.html": {
+     "local": 54612,
+     "remote": "ERR"
+    },
+    ".htaccess": {
+     "local": 3189,
+     "remote": "ERR"
+    },
+    "cash.html": {
+     "local": 11616,
+     "remote": "ERR"
+    },
+    "admin.html": {
+     "local": 43466,
+     "remote": "ERR"
+    },
+    "shop.html": {
+     "local": 43008,
+     "remote": "ERR"
+    },
+    "assets/admin.js": {
+     "local": 117786,
+     "remote": "ERR"
+    },
+    "assets/shop.js": {
+     "local": 15837,
+     "remote": "ERR"
+    },
+    "assets/dash.js": {
+     "local": 149959,
+     "remote": "ERR"
+    },
+    "assets/store.js": {
+     "local": 150656,
+     "remote": "ERR"
+    },
+    "assets/store.css": {
+     "local": 33628,
+     "remote": "ERR"
+    },
+    "assets/sb.js": {
+     "local": 79763,
+     "remote": "ERR"
+    },
+    "assets/theme.css": {
+     "local": 38552,
+     "remote": "ERR"
+    },
+    "assets/style.css": {
+     "local": 40842,
+     "remote": "ERR"
+    },
+    "manifest.webmanifest": {
+     "local": 1346,
+     "remote": "ERR"
+    },
+    "sw.js": {
+     "local": 1840,
+     "remote": "ERR"
+    },
+    "assets/icons/icon-192.png": {
+     "local": 5032,
+     "remote": "ERR"
+    }
+   },
    "has": {
-    "host": false,
+    "host": true,
     "user": true,
     "pass": true
    },
-   "skipped": "مفيش بيانات استضافة"
+   "rootdirs": [
+    ".",
+    "..",
+    "egytvpro.ct.ws",
+    "dailystore.great-site.net",
+    "lang.great-site.net"
+   ],
+   "root": "/lang.great-site.net",
+   "removed_stale": []
   }
  },
- "uploaded": 106,
- "failed": [],
+ "uploaded": 208,
+ "failed": [
+  [
+   "/egytvpro.ct.ws/htdocs/assets/icons/icon-180.png",
+   "553 Can't open that file: Permission denied"
+  ],
+  [
+   "/egytvpro.ct.ws/htdocs/assets/icons/icon-maskable-512.png",
+   "553 Can't open that file: Permission denied"
+  ],
+  [
+   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
+   "553 Can't open that file: Permission denied"
+  ],
+  [
+   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-512.png",
+   "553 Can't open that file: Permission denied"
+  ]
+ ],
  "checks": {
   "index.html": {
    "local": 4154,
@@ -145,7 +285,7 @@
   },
   "login.html": {
    "local": 7733,
-   "remote": 7733
+   "remote": 0
   },
   "register.html": {
    "local": 9892,
@@ -161,7 +301,7 @@
   },
   "marketer.html": {
    "local": 54612,
-   "remote": 0
+   "remote": 54612
   },
   ".htaccess": {
    "local": 3189,
@@ -201,7 +341,7 @@
   },
   "assets/sb.js": {
    "local": 79763,
-   "remote": 79763
+   "remote": 0
   },
   "assets/theme.css": {
    "local": 38552,
