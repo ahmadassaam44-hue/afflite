@@ -1,4 +1,33 @@
 {
- "at": "2026-12-14T12:39:26Z",
- "error": "{\"message\":\"Failed to run sql query: ERROR:  23503: insert or update on table \\\"products\\\" violates foreign key constraint \\\"products_platform_fkey\\\"\\nDETAIL:  Key (platform)=(lang) is not present in table \\\"platforms\\\".\\n\"}"
+ "at": "2026-12-14T12:40:13Z",
+ "rows": [
+  {
+   "key": "shopmart",
+   "name": "شوب مارت"
+  },
+  {
+   "key": "safqa",
+   "name": "صفقة"
+  },
+  {
+   "key": "vendoor",
+   "name": "فين-دور"
+  },
+  {
+   "key": "timehand",
+   "name": "تايم هاند"
+  },
+  {
+   "key": "m5zoon",
+   "name": "مخزون"
+  },
+  {
+   "key": "ledger",
+   "name": "ليدجر"
+  },
+  {
+   "key": "angazny",
+   "name": "أنجزني"
+  }
+ ]
 }
