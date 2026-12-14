@@ -307,6 +307,34 @@ jobs:
               }
           except Exception as _e:
               out['google_auth'] = {'error': str(_e)[:200]}
+          # لينك الرجوع من جوجل لازم يكون مسموح في إعدادات المصادقة
+          try:
+              _cur = (out.get('google_auth') or {}).get('uri_allow_list') or ''
+              _need = ['https://egytvpro.ct.ws/**', 'https://egytvpro.ct.ws/login.html',
+                       'https://egytvpro.ct.ws/register.html']
+              _list = [x.strip() for x in _cur.split(',') if x.strip()]
+              _add = [u for u in _need if u not in _list]
+              if _add:
+                  _body = json.dumps({'uri_allow_list': ','.join(_list + _add)}).encode()
+                  _req = urllib.request.Request(
+                      'https://api.supabase.com/v1/projects/%s/config/auth' % REF,
+                      data=_body, method='PATCH',
+                      headers={'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json'})
+                  with urllib.request.urlopen(_req, timeout=60) as _r2:
+                      _r2.read()
+                  out['google_allowlist_patched'] = _add
+              else:
+                  out['google_allowlist_patched'] = []
+              _req = urllib.request.Request('https://api.supabase.com/v1/projects/%s/config/auth' % REF,
+                                            headers={'Authorization': 'Bearer ' + TOKEN})
+              with urllib.request.urlopen(_req, timeout=60) as _r3:
+                  _gc2 = json.loads(_r3.read().decode())
+              out['google_auth_after'] = {
+                  'enabled': _gc2.get('external_google_enabled'),
+                  'uri_allow_list': (_gc2.get('uri_allow_list') or '')[:500]
+              }
+          except Exception as _e:
+              out['google_allowlist_error'] = str(_e)[:300]
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps(out,ensure_ascii=False)[:1200])
           PYEOF
