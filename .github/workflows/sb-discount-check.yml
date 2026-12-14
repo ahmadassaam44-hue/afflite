@@ -255,6 +255,58 @@ jobs:
           q("select count(*) as n from public.shipping_rates;",'ship_count')
           q("select proname, position('items_count' in pg_get_functiondef(oid)) > 0 as has_items "
             "from pg_proc where pronamespace='public'::regnamespace and proname='admin_orders_full';",'ord_fn')
+          # --- سرعة المساعد الذكي: طلب حقيقي + قياس الزمن + الكاش والتسريع المتوازي ---
+          q("select column_name from information_schema.columns where table_schema='public' "
+            "and table_name='ai_jobs' and column_name in ('req2','hedge_mi') order by 1;",'ai_hedge_cols')
+          q("select to_regclass('public.ai_cache') is not null as has_cache;",'ai_cache_tbl')
+          q("select public.ai_cache_stats() as s;",'ai_cache_stats')
+          q("select status, count(*) n, round(avg(extract(epoch from (done_at-created_at)))::numeric,2) avg_sec "
+            "from public.ai_jobs where created_at > now() - interval '7 days' group by status order by 1;",'ai_speed7d')
+          # طلب حقيقي متزامن: بنسأل ونستنى لحد 20 ثانية ونسجل الزمن الفعلي
+          _t0 = time.time(); _jid = None; _res = None
+          _start = q("select public.ai_chat_start('اكتب كلمة واحدة بس: تمام', 24) as r;",'ai_probe_start')
+          try:
+              _rr = (_start or [{}])[0].get('r') or {}
+          except Exception:
+              _rr = {}
+          if _rr.get('text'):
+              _res = {'status': 'cached', 'text': _rr.get('text')}
+          elif _rr.get('id'):
+              _jid = _rr.get('id')
+              for _i in range(26):
+                  time.sleep(0.6)
+                  _p = q("select public.ai_chat_poll(%s::uuid) as p;" % ("'" + str(_jid) + "'"), '_poll')
+                  try:
+                      _pv = (_p or [{}])[0].get('p') or {}
+                  except Exception:
+                      _pv = {}
+                  if _pv.get('status') in ('done', 'error'):
+                      _res = _pv
+                      break
+          out['ai_probe'] = {
+              'ms': int((time.time() - _t0) * 1000),
+              'job': str(_jid) if _jid else None,
+              'status': (_res or {}).get('status'),
+              'model': (_res or {}).get('model'),
+              'text': ((_res or {}).get('text') or '')[:80],
+              'start': _rr
+          }
+          out.pop('_poll', None)
+          # إعدادات جوجل من إدارة Supabase (بدون أي مفاتيح سرية)
+          try:
+              _g = urllib.request.Request('https://api.supabase.com/v1/projects/%s/config/auth' % REF,
+                                          headers={'Authorization': 'Bearer ' + TOKEN})
+              with urllib.request.urlopen(_g, timeout=60) as _gr:
+                  _gc = json.loads(_gr.read().decode())
+              out['google_auth'] = {
+                  'enabled': _gc.get('external_google_enabled'),
+                  'has_client_id': bool(_gc.get('external_google_client_id')),
+                  'site_url': _gc.get('site_url'),
+                  'uri_allow_list': (_gc.get('uri_allow_list') or '')[:400],
+                  'mailer_autoconfirm': _gc.get('mailer_autoconfirm')
+              }
+          except Exception as _e:
+              out['google_auth'] = {'error': str(_e)[:200]}
           json.dump(out,open('data/_discount.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps(out,ensure_ascii=False)[:1200])
           PYEOF
