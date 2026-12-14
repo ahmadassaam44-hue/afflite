@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:42:11Z",
+ "at": "2026-12-14T01:44:09Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -3011,7 +3011,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 2483
+   "age_s": 2626
   },
   {
    "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
@@ -3019,7 +3019,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 6909
+   "age_s": 7052
   },
   {
    "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
@@ -3027,7 +3027,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 15587
+   "age_s": 15730
   },
   {
    "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
@@ -3035,7 +3035,7 @@
    "mi": 1,
    "model": "gemini-3.5-flash-lite",
    "err": "Request contains an invalid argument.",
-   "age_s": 36851
+   "age_s": 36994
   },
   {
    "id": "2a87094e-b018-408e-aad5-638c052868f0",
@@ -3043,7 +3043,7 @@
    "mi": 0,
    "model": "gemini-3.5-flash",
    "err": "",
-   "age_s": 39722
+   "age_s": 39864
   }
  ],
  "ai_net": [
@@ -3051,19 +3051,19 @@
    "id": 129,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYy",
-   "age_s": 2484
+   "age_s": 2627
   },
   {
    "id": 128,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66E",
-   "age_s": 6910
+   "age_s": 7053
   },
   {
    "id": 127,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tYf8/mwbimzE4soBjQoMYNrCd5iKW",
-   "age_s": 15588
+   "age_s": 15731
   }
  ],
  "ai_counts": [
@@ -3136,6 +3136,207 @@
   {
    "type": "direct",
    "n": 1
+  }
+ ],
+ "ai_jobs2": [
+  {
+   "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 2634
+  },
+  {
+   "id": "08937e71-fe1b-40c6-a2be-dd3b6264b66f",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 7060
+  },
+  {
+   "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 15738
+  },
+  {
+   "id": "4f3b10f5-a64b-4eb5-830b-692989f6aa12",
+   "status": "done",
+   "mi": 1,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "Request contains an invalid argument.",
+   "age_s": 37002
+  },
+  {
+   "id": "2a87094e-b018-408e-aad5-638c052868f0",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 39872
+  },
+  {
+   "id": "4792b3c0-f5aa-42ae-b260-fa5abbf0d617",
+   "status": "done",
+   "mi": 0,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "",
+   "age_s": 41199
+  },
+  {
+   "id": "e9462c92-cdb1-4b1b-ad37-729cee9ed0b5",
+   "status": "done",
+   "mi": 1,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "Request contains an invalid argument.",
+   "age_s": 44258
+  },
+  {
+   "id": "3f9328c7-d893-476c-8ced-6e7725137672",
+   "status": "done",
+   "mi": 1,
+   "plen": 24,
+   "p": "اكتب كلمة واحدة بس: تمام",
+   "a": "تمام",
+   "e": "Request contains an invalid argument.",
+   "age_s": 48031
+  }
+ ],
+ "rev_cols2": [
+  {
+   "column_name": "author"
+  },
+  {
+   "column_name": "body"
+  },
+  {
+   "column_name": "comment"
+  },
+  {
+   "column_name": "created_at"
+  },
+  {
+   "column_name": "id"
+  },
+  {
+   "column_name": "photos"
+  },
+  {
+   "column_name": "product_uid"
+  },
+  {
+   "column_name": "rating"
+  },
+  {
+   "column_name": "stars"
+  },
+  {
+   "column_name": "user_name"
+  }
+ ],
+ "ai_helpers": [
+  {
+   "proname": "ai_pick_text",
+   "prosrc": "\ndeclare ch jsonb; msg jsonb; txt text; f text;\nbegin\n  if p_body is null then return null; end if;\n  if jsonb_typeof(p_body -> 'choices') <> 'array' then return null; end if;\n  ch := p_body -> 'choices' -> 0;\n  if ch is null then return null; end if;\n  msg := ch -> 'message';\n\n  if msg is not null then\n    if jsonb_typeof(msg -> 'content') = 'array' then\n      select string_agg(coalesce(part ->> 'text', ''), ' ')\n        into txt from jsonb_array_elements(msg -> 'content') part;\n    elsif jsonb_typeof(msg -> 'content') = 'string' then\n      txt := msg ->> 'content';\n    end if;\n    if coalesce(trim(txt), '') = '' then\n      txt := coalesce(msg ->> 'reasoning', msg ->> 'reasoning_content');\n    end if;\n  end if;\n\n  if coalesce(trim(txt), '') = '' then\n    txt := coalesce(ch ->> 'text', ch -> 'delta' ->> 'content');\n  end if;\n\n  f := ch ->> 'finish_reason';\n  if coalesce(trim(txt), '') = '' and f = 'length' then\n    return '⌛ الرد اتقطع قبل ما يكمّل (max_tokens صغيرة) — جرّب تاني';\n  end if;\n\n  return nullif(trim(coalesce(txt, '')), '');\nend "
+  },
+  {
+   "proname": "ai_post",
+   "prosrc": "\ndeclare req bigint; sch text;\nbegin\n  foreach sch in array array['net', ''] loop\n    begin\n      if sch = '' then\n        execute 'select http_post(url := $1, headers := $2, body := $3)' into req\n          using p_url, p_headers, p_body;\n      else\n        execute format('select %I.http_post(url := $1, headers := $2, body := $3)', sch) into req\n          using p_url, p_headers, p_body;\n      end if;\n      exit;\n    exception when others then req := null;\n    end;\n  end loop;\n  return req;\nend "
+  },
+  {
+   "proname": "ai_resp",
+   "prosrc": "\ndeclare code int; content text; sch text; got boolean := false;\nbegin\n  if p_req is null then return null; end if;\n  foreach sch in array array['net', ''] loop\n    begin\n      if sch = '' then\n        execute 'select status_code, content from _http_response where id = $1' into code, content using p_req;\n      else\n        execute format('select status_code, content from %I._http_response where id = $1', sch) into code, content using p_req;\n      end if;\n      if code is not null then got := true; exit; end if;\n    exception when others then code := null; content := null;\n    end;\n  end loop;\n  if not got then return null; end if;\n  return jsonb_build_object('code', code, 'content', coalesce(content, ''));\nend "
+  }
+ ],
+ "order_status": [
+  {
+   "st": "تم التسليم",
+   "n": 3
+  },
+  {
+   "st": "جديد",
+   "n": 1
+  }
+ ],
+ "team_n": [
+  {
+   "n": 0
+  }
+ ],
+ "settings_keys": [
+  {
+   "key": "ai_base",
+   "v": "https://generativelanguage.googleapis.com"
+  },
+  {
+   "key": "ai_key",
+   "v": "AQ.Ab8RN6IHLKVkv1w1p1Uow8-OKkgVgMioTxbwuEvFN1Sdmt9"
+  },
+  {
+   "key": "ai_model",
+   "v": "gemini-3.5-flash"
+  },
+  {
+   "key": "ai_vision_model",
+   "v": "gemini-3.8-flash"
+  },
+  {
+   "key": "cashback_hold_days",
+   "v": "14"
+  },
+  {
+   "key": "foot_note",
+   "v": "شحن لكل المحافظات — دفع عند الاستلام"
+  },
+  {
+   "key": "hero_sub",
+   "v": "الدفع عند الاستلام — شحن لكل المحافظات "
+  },
+  {
+   "key": "hero_title",
+   "v": "منتجات بيتية وإلكترونيات بأسعار واضحة"
+  },
+  {
+   "key": "pay_note",
+   "v": "الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصل"
+  },
+  {
+   "key": "ship_note",
+   "v": "الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل."
+  },
+  {
+   "key": "site_name",
+   "v": "لانج-lang"
+  },
+  {
+   "key": "site_phone",
+   "v": ""
+  },
+  {
+   "key": "support_email",
+   "v": "wafferlyx@gmail.com"
+  },
+  {
+   "key": "support_wa",
+   "v": "01507778077"
   }
  ],
  "mk_src": [
