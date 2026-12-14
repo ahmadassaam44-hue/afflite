@@ -1,19 +1,6 @@
-drop table if exists tt;
-create temp table tt(i int, st text, mdl text, note text, txt text);
-insert into tt(i, st, mdl, note, txt)
-select 0, 'start', s->>'model', '', left(coalesce(s->>'text',''), 60)
-  from (select public.ai_chat_start('قول كلمة واحدة بس: بطيخ ' || floor(random()*9999999)::text, 32) as s) q;
-do $$
-declare j uuid; i int; rr jsonb;
-begin
-  select id into j from public.ai_jobs order by created_at desc limit 1;
-  for i in 1..30 loop
-    perform pg_sleep(2);
-    rr := public.ai_chat_poll(j);
-    insert into tt values (i, rr->>'status', rr->>'model',
-                           left(coalesce(rr->>'note', rr->>'hedged', rr->>'timeout_prev',''), 70),
-                           left(coalesce(rr->>'text',''), 110));
-    exit when rr->>'status' in ('done','error');
-  end loop;
-end $$;
-select i, st, mdl, note, txt from tt order by i;
+select jsonb_build_object(
+  'ai_model', (select value from public.app_settings where key='ai_model'),
+  'poll_17s', position('17 seconds' in pg_get_functiondef('public.ai_chat_poll(uuid)'::regprocedure)) > 0,
+  'start_plain', position('_ai_fire_plain' in pg_get_functiondef('public.ai_chat_start(text,int)'::regprocedure)) > 0,
+  'blocked_models', (select coalesce(jsonb_agg(model)::text,'') from public.ai_model_health)
+) as chk;
