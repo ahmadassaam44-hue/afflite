@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T11:32:05Z",
+ "at": "2026-12-14T11:37:11Z",
  "steps": [
   {
    "step": "migration",
@@ -228,8 +228,7 @@
   },
   {
    "step": "views_variants_20270226",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42P13: cannot change return type of existing function\\nDETAIL:  Row type defined by OUT parameters is different.\\nHINT:  Use DROP FUNCTION products_stats() first.\\n\"}"
+   "ok": true
   },
   {
    "step": "admin_rpc_smoke",
@@ -389,8 +388,7 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": false,
-   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
+   "ok": true
   },
   {
    "step": "app_admins_list",
@@ -882,14 +880,14 @@
  ],
  "auth_insert": [
   {
-   "id": "5aec1dea-5741-4e5e-81c4-5864223ad8cb",
+   "id": "fc1847c4-0845-43d9-9b60-4d191205e361",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "5aec1dea-5741-4e5e-81c4-5864223ad8cb"
+   "user_id": "fc1847c4-0845-43d9-9b60-4d191205e361"
   }
  ],
  "short_codes": [
@@ -1092,15 +1090,15 @@
   },
   {
    "tablename": "orders",
-   "policyname": "orders_own_read"
-  },
-  {
-   "tablename": "orders",
    "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
    "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_own_read"
   },
   {
    "tablename": "payouts",
@@ -1116,19 +1114,19 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
-  },
-  {
-   "tablename": "product_requests",
    "policyname": "pr_select"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public update"
+   "tablename": "product_requests",
+   "policyname": "pr_insert"
   },
   {
    "tablename": "product_views",
    "policyname": "public read"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public update"
   },
   {
    "tablename": "product_views",
@@ -1144,7 +1142,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "reviews_public_read"
+   "policyname": "public insert"
   },
   {
    "tablename": "reviews",
@@ -1152,7 +1150,7 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
+   "policyname": "reviews_public_read"
   },
   {
    "tablename": "services",
@@ -1364,6 +1362,16 @@
    "column_name": "order_no",
    "data_type": "bigint",
    "is_nullable": "YES"
+  },
+  {
+   "column_name": "color",
+   "data_type": "text",
+   "is_nullable": "YES"
+  },
+  {
+   "column_name": "size",
+   "data_type": "text",
+   "is_nullable": "YES"
   }
  ],
  "admin_email": "admin@lang.com",
@@ -1382,11 +1390,17 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": null,
+ "t_admin_update_noop": [
+  {
+   "ok": {
+    "ok": true
+   }
+  }
+ ],
  "app_admins": [
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 11:33:10.456178+00"
+   "created_at": "2026-12-14 11:37:51.94044+00"
   }
  ],
  "admin_auth_user": [
@@ -1423,9 +1437,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "ECF8E7B",
+    "ref_code": "C5BED48",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T11:35:48.122984+00:00",
+    "created_at": "2026-12-14T11:40:04.605413+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1669,8 +1683,8 @@
  "t_product_money": [
   {
    "v": {
-    "cashback": 70,
-    "commission": 70
+    "cashback": 22,
+    "commission": 0
    }
   }
  ],
@@ -1722,7 +1736,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "F9D7217"
+   "rc": "D6323CB"
   }
  ],
  "t_cleanup_smoke": [
