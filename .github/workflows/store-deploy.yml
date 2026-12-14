@@ -22,6 +22,7 @@ jobs:
           fetch-depth: 0
       - name: رفع
         env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASS: ${{ secrets.FTP_PASS }}
@@ -189,8 +190,13 @@ jobs:
               r.update(root=root, uploaded=len(sent), failed=failed, removed_stale=removal, checks=checks)
               return r
 
+          msg=(os.environ.get('COMMIT_MSG') or '').lower()
+          only_new = ('new-only' in msg) or ('new only' in msg)
           total=0; allfailed=[]
           for t in TARGETS:
+              if only_new and t['name']=='main':
+                  res['targets']['main']={'skipped':'new-only في رسالة الكوميت — مش بنرفع على القديم'}
+                  continue
               out=deploy(t)
               res['targets'][t['name']]=out
               total+=out.get('uploaded',0)
