@@ -162,6 +162,11 @@ jobs:
             "values ('probe-notify','probe product',100,0,false,pk,'probe-ext'); "
             "select count(*) into n1 from public.notifications; "
             "raise exception 'products_delta=% platform=%', n1-n0, pk; end $$;",'probe_products')
+          q("select (select count(*) from public.products where uid like 'probe%' or coalesce(ext_id,'')='probe-ext') probe_products, "
+            "(select count(*) from public.notifications where title ilike '%probe%' or body ilike '%probe%') probe_notifs, "
+            "(select count(*) from public.orders where pname='probe notify') probe_orders, "
+            "(select count(*) from public.payouts where amount=50 and status='paid' and marketer_ref='C7962E8') probe_payouts, "
+            "(select count(*) from public.notifications) all_notifs;",'probe_clean')
 
           q("select u.email, u.created_at, u.last_sign_in_at, "
             "exists(select 1 from public.app_admins a where lower(a.email)=lower(u.email)) is_admin, "
