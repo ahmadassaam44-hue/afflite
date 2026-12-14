@@ -1,60 +1,60 @@
 {
- "at": "2026-12-14T11:46:01Z",
+ "at": "2026-12-14T12:03:26Z",
  "uploaded": 106,
  "failed": [],
  "removed_stale": [],
  "checks": {
   "index.html": {
-   "local": 4145,
-   "remote": 4145
+   "local": 4154,
+   "remote": 4154
   },
   "products.html": {
-   "local": 5674,
-   "remote": 5674
+   "local": 5671,
+   "remote": 5671
   },
   "product.html": {
-   "local": 6468,
-   "remote": 0
+   "local": 6453,
+   "remote": 6453
   },
   "order.html": {
-   "local": 5966,
-   "remote": 5966
+   "local": 5963,
+   "remote": 5963
   },
   "login.html": {
-   "local": 6526,
-   "remote": 6526
+   "local": 7701,
+   "remote": 7701
   },
   "register.html": {
-   "local": 8090,
-   "remote": 8090
+   "local": 9501,
+   "remote": 0
   },
   "forgot.html": {
-   "local": 4195,
-   "remote": 4195
+   "local": 4192,
+   "remote": 4192
   },
   "reset.html": {
-   "local": 4679,
-   "remote": 4679
+   "local": 4676,
+   "remote": 4676
   },
   "marketer.html": {
-   "local": 53279,
-   "remote": 53279
+   "local": 53411,
+   "remote": 53411
   },
   ".htaccess": {
-   "local": 1556,
-   "remote": 1556
+   "local": 2580,
+   "remote": 2580
   },
   "cash.html": {
-   "local": 11631,
-   "remote": 11631
+   "local": 11616,
+   "remote": 11616
   },
   "admin.html": {
-   "local": 43589,
-   "remote": 43589
+   "local": 43574,
+   "remote": 43574
   },
   "shop.html": {
-   "local": 43023,
-   "remote": 43023
+   "local": 43008,
+   "remote": 43008
   },
   "assets/admin.js": {
    "local": 117820,
@@ -65,20 +65,20 @@
    "remote": 15837
   },
   "assets/dash.js": {
-   "local": 145114,
-   "remote": 145114
+   "local": 146136,
+   "remote": 146136
   },
   "assets/store.js": {
-   "local": 140962,
-   "remote": 140962
+   "local": 145618,
+   "remote": 145618
   },
   "assets/store.css": {
    "local": 33628,
    "remote": 33628
   },
   "assets/sb.js": {
-   "local": 76593,
-   "remote": 76593
+   "local": 78775,
+   "remote": 78775
   },
   "assets/theme.css": {
    "local": 34764,
@@ -90,7 +90,7 @@
   },
   "manifest.webmanifest": {
    "local": 1346,
-   "remote": 1346
+   "remote": 0
   },
   "sw.js": {
    "local": 1840,
