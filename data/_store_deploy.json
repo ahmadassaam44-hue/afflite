@@ -1,27 +1,127 @@
 {
- "at": "2026-12-14T14:30:45Z",
+ "at": "2026-12-14T14:37:20Z",
  "targets": {
   "main": {
-   "at": "2026-12-14T14:30:45Z",
-   "uploaded": 102,
-   "failed": [
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/icon-180.png",
-     "553 Can't open that file: Permission denied"
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/assets/icons/icon-maskable-512.png",
-     "553 Can't open that file: Permission denied"
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
-     "553 Can't open that file: Permission denied"
-    ],
-    [
-     "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-512.png",
-     "553 Can't open that file: Permission denied"
-    ]
+   "at": "2026-12-14T14:37:20Z",
+   "uploaded": 106,
+   "failed": [],
+   "checks": {
+    "index.html": {
+     "local": 4154,
+     "remote": 4154
+    },
+    "products.html": {
+     "local": 5671,
+     "remote": 0
+    },
+    "product.html": {
+     "local": 6453,
+     "remote": 6453
+    },
+    "order.html": {
+     "local": 5963,
+     "remote": 5963
+    },
+    "login.html": {
+     "local": 7733,
+     "remote": 7733
+    },
+    "register.html": {
+     "local": 9892,
+     "remote": 9892
+    },
+    "forgot.html": {
+     "local": 4192,
+     "remote": 4192
+    },
+    "reset.html": {
+     "local": 4700,
+     "remote": 4700
+    },
+    "marketer.html": {
+     "local": 54612,
+     "remote": 0
+    },
+    ".htaccess": {
+     "local": 3189,
+     "remote": 3189
+    },
+    "cash.html": {
+     "local": 11616,
+     "remote": 0
+    },
+    "admin.html": {
+     "local": 43466,
+     "remote": 0
+    },
+    "shop.html": {
+     "local": 43008,
+     "remote": 43008
+    },
+    "assets/admin.js": {
+     "local": 117786,
+     "remote": 0
+    },
+    "assets/shop.js": {
+     "local": 15837,
+     "remote": 15837
+    },
+    "assets/dash.js": {
+     "local": 149959,
+     "remote": 0
+    },
+    "assets/store.js": {
+     "local": 150656,
+     "remote": 0
+    },
+    "assets/store.css": {
+     "local": 33628,
+     "remote": 33628
+    },
+    "assets/sb.js": {
+     "local": 79763,
+     "remote": 79763
+    },
+    "assets/theme.css": {
+     "local": 38552,
+     "remote": 38552
+    },
+    "assets/style.css": {
+     "local": 40842,
+     "remote": 0
+    },
+    "manifest.webmanifest": {
+     "local": 1346,
+     "remote": 0
+    },
+    "sw.js": {
+     "local": 1840,
+     "remote": 1840
+    },
+    "assets/icons/icon-192.png": {
+     "local": 5032,
+     "remote": 5467
+    }
+   },
+   "has": {
+    "host": true,
+    "user": true,
+    "pass": true
+   },
+   "rootdirs": [
+    ".",
+    "..",
+    "egytvpro.ct.ws",
+    "dailystore.great-site.net",
+    "lang.great-site.net"
    ],
+   "root": "/egytvpro.ct.ws/htdocs",
+   "removed_stale": []
+  },
+  "new": {
+   "at": "2026-12-14T14:39:51Z",
+   "uploaded": 106,
+   "failed": [],
    "checks": {
     "index.html": {
      "local": 4154,
@@ -41,7 +141,7 @@
     },
     "login.html": {
      "local": 7733,
-     "remote": 0
+     "remote": 7733
     },
     "register.html": {
      "local": 9892,
@@ -97,7 +197,7 @@
     },
     "assets/sb.js": {
      "local": 79763,
-     "remote": 0
+     "remote": 79763
     },
     "assets/theme.css": {
      "local": 38552,
@@ -113,122 +213,11 @@
     },
     "sw.js": {
      "local": 1840,
-     "remote": 1840
+     "remote": 0
     },
     "assets/icons/icon-192.png": {
      "local": 5032,
      "remote": 5467
-    }
-   },
-   "has": {
-    "host": true,
-    "user": true,
-    "pass": true
-   },
-   "rootdirs": [],
-   "root": "/egytvpro.ct.ws/htdocs",
-   "removed_stale": []
-  },
-  "new": {
-   "at": "2026-12-14T14:34:17Z",
-   "uploaded": 106,
-   "failed": [],
-   "checks": {
-    "index.html": {
-     "local": 4154,
-     "remote": "ERR"
-    },
-    "products.html": {
-     "local": 5671,
-     "remote": "ERR"
-    },
-    "product.html": {
-     "local": 6453,
-     "remote": "ERR"
-    },
-    "order.html": {
-     "local": 5963,
-     "remote": "ERR"
-    },
-    "login.html": {
-     "local": 7733,
-     "remote": "ERR"
-    },
-    "register.html": {
-     "local": 9892,
-     "remote": "ERR"
-    },
-    "forgot.html": {
-     "local": 4192,
-     "remote": "ERR"
-    },
-    "reset.html": {
-     "local": 4700,
-     "remote": "ERR"
-    },
-    "marketer.html": {
-     "local": 54612,
-     "remote": "ERR"
-    },
-    ".htaccess": {
-     "local": 3189,
-     "remote": "ERR"
-    },
-    "cash.html": {
-     "local": 11616,
-     "remote": "ERR"
-    },
-    "admin.html": {
-     "local": 43466,
-     "remote": "ERR"
-    },
-    "shop.html": {
-     "local": 43008,
-     "remote": "ERR"
-    },
-    "assets/admin.js": {
-     "local": 117786,
-     "remote": "ERR"
-    },
-    "assets/shop.js": {
-     "local": 15837,
-     "remote": "ERR"
-    },
-    "assets/dash.js": {
-     "local": 149959,
-     "remote": "ERR"
-    },
-    "assets/store.js": {
-     "local": 150656,
-     "remote": "ERR"
-    },
-    "assets/store.css": {
-     "local": 33628,
-     "remote": "ERR"
-    },
-    "assets/sb.js": {
-     "local": 79763,
-     "remote": "ERR"
-    },
-    "assets/theme.css": {
-     "local": 38552,
-     "remote": "ERR"
-    },
-    "assets/style.css": {
-     "local": 40842,
-     "remote": "ERR"
-    },
-    "manifest.webmanifest": {
-     "local": 1346,
-     "remote": "ERR"
-    },
-    "sw.js": {
-     "local": 1840,
-     "remote": "ERR"
-    },
-    "assets/icons/icon-192.png": {
-     "local": 5032,
-     "remote": "ERR"
     }
    },
    "has": {
@@ -243,29 +232,12 @@
     "dailystore.great-site.net",
     "lang.great-site.net"
    ],
-   "root": "/lang.great-site.net",
+   "root": "/lang.great-site.net/htdocs",
    "removed_stale": []
   }
  },
- "uploaded": 208,
- "failed": [
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/icon-180.png",
-   "553 Can't open that file: Permission denied"
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/assets/icons/icon-maskable-512.png",
-   "553 Can't open that file: Permission denied"
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-180.png",
-   "553 Can't open that file: Permission denied"
-  ],
-  [
-   "/egytvpro.ct.ws/htdocs/store/assets/icons/icon-512.png",
-   "553 Can't open that file: Permission denied"
-  ]
- ],
+ "uploaded": 212,
+ "failed": [],
  "checks": {
   "index.html": {
    "local": 4154,
@@ -273,7 +245,7 @@
   },
   "products.html": {
    "local": 5671,
-   "remote": 5671
+   "remote": 0
   },
   "product.html": {
    "local": 6453,
@@ -285,7 +257,7 @@
   },
   "login.html": {
    "local": 7733,
-   "remote": 0
+   "remote": 7733
   },
   "register.html": {
    "local": 9892,
@@ -301,7 +273,7 @@
   },
   "marketer.html": {
    "local": 54612,
-   "remote": 54612
+   "remote": 0
   },
   ".htaccess": {
    "local": 3189,
@@ -309,11 +281,11 @@
   },
   "cash.html": {
    "local": 11616,
-   "remote": 11616
+   "remote": 0
   },
   "admin.html": {
    "local": 43466,
-   "remote": 43466
+   "remote": 0
   },
   "shop.html": {
    "local": 43008,
@@ -321,7 +293,7 @@
   },
   "assets/admin.js": {
    "local": 117786,
-   "remote": 117786
+   "remote": 0
   },
   "assets/shop.js": {
    "local": 15837,
@@ -329,11 +301,11 @@
   },
   "assets/dash.js": {
    "local": 149959,
-   "remote": 149959
+   "remote": 0
   },
   "assets/store.js": {
    "local": 150656,
-   "remote": 150656
+   "remote": 0
   },
   "assets/store.css": {
    "local": 33628,
@@ -341,7 +313,7 @@
   },
   "assets/sb.js": {
    "local": 79763,
-   "remote": 0
+   "remote": 79763
   },
   "assets/theme.css": {
    "local": 38552,
@@ -349,11 +321,11 @@
   },
   "assets/style.css": {
    "local": 40842,
-   "remote": 40842
+   "remote": 0
   },
   "manifest.webmanifest": {
    "local": 1346,
-   "remote": 1346
+   "remote": 0
   },
   "sw.js": {
    "local": 1840,
