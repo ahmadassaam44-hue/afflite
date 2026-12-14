@@ -188,6 +188,17 @@ jobs:
           q("select (select count(*) from public.orders where pname like 'probe price%') probe_orders, "
             "(select count(*) from public.commissions c join public.orders o on o.id=c.order_id "
             " where o.pname like 'probe price%') probe_comms;",'probe_price_clean')
+          q("select key, case when key ilike '%key%' then left(coalesce(value,''),4)||'…len='||length(coalesce(value,'')) else left(coalesce(value,''),60) end v "
+            "from public.app_settings where key ilike 'ai%' order by key;",'ai_settings')
+          q("select id, status, mi, models->>mi model, left(coalesce(error,''),140) err, "
+            "extract(epoch from (now()-created_at))::int age_s from public.ai_jobs order by created_at desc limit 5;",'ai_jobs')
+          q("select id, status_code, left(content,180) c, extract(epoch from (now()-created))::int age_s "
+            "from net._http_response order by id desc limit 3;",'ai_net')
+          q("select count(*) n, count(*) filter (where status='done') done, count(*) filter (where status='error') err "
+            "from public.ai_jobs where created_at > now() - interval '7 days';",'ai_counts')
+          q("select email, coalesce(parent_ref,'') parent_ref, ref_code from public.marketers order by created_at limit 5;",'mk_team')
+          q("select column_name, data_type from information_schema.columns where table_schema='public' and table_name='reviews' order by 1;",'rev_cols')
+          q("select type, count(*) n from public.commissions group by 1;",'comm_types')
           q("select proname, pg_get_function_identity_arguments(oid) args, prosrc from pg_proc "
             "where pronamespace='public'::regnamespace and proname in "
             "('am_i_marketer','my_products','marketer_products_list') order by 1;",'mk_src')
