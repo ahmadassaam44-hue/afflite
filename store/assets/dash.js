@@ -829,14 +829,39 @@
 
   /* ---------------- أيقونات السلة/المفضلة/الإشعارات فوق ---------------- */
   /* رسم قائمة الإشعارات جوه البوب */
+  function notifWhen(v) {
+    if (!v) return '';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return '';
+    var mins = Math.round((Date.now() - d.getTime()) / 60000);
+    if (mins < 1) return 'دلوقتي';
+    if (mins < 60) return 'قبل ' + mins.toLocaleString('ar-EG') + ' دقيقة';
+    if (mins < 1440) return 'قبل ' + Math.round(mins / 60).toLocaleString('ar-EG') + ' ساعة';
+    return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+  }
   function renderNotifPop(pop) {
     if (!pop) return;
     var list = ST.notifs || [];
     pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
-      (list.length ? list.slice(0, 8).map(function (n) {
-        return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
-          '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
+      (list.length ? list.slice(0, 12).map(function (n, i) {
+        return '<button type="button" class="np-item' + (n.read ? '' : ' new') + '" data-ni="' + i + '">' +
+          '<b>' + esc(n.title || 'إشعار') + '</b>' +
+          '<span>' + esc(String(n.body || '').slice(0, 80)) + '</span>' +
+          '<i class="np-when">' + esc(notifWhen(n.created_at)) + '</i></button>';
       }).join('') : '<div class="dash-empty" style="padding:1rem">مفيش إشعارات جديدة.</div>') +
+      '</div>';
+  }
+  /* الضغط على إشعار → يعرض محتواه كامل */
+  function renderNotifDetail(pop, idx) {
+    var n = (ST.notifs || [])[idx];
+    if (!pop || !n) return;
+    pop.innerHTML = '<div class="np-head np-head2"><button type="button" class="np-back" data-nb aria-label="رجوع">›</button>' +
+      '<span>تفاصيل الإشعار</span></div>' +
+      '<div class="np-body np-detail">' +
+        '<b class="np-t">' + esc(n.title || 'إشعار') + '</b>' +
+        '<i class="np-when">' + esc(notifWhen(n.created_at)) + '</i>' +
+        '<p class="np-full">' + esc(String(n.body || 'مفيش تفاصيل إضافية.')).replace(/\n/g, '<br>') + '</p>' +
+        '<button type="button" class="btn btn-soft btn-sm np-ok" data-nb>تم</button>' +
       '</div>';
   }
 
@@ -890,6 +915,22 @@
         if (!pop.hidden) {
           renderNotifPop(pop);
           markNotifsRead();
+        }
+      });
+      pop.addEventListener('click', function (e) {
+        var back = e.target.closest ? e.target.closest('[data-nb]') : null;
+        if (back) { renderNotifPop(pop); return; }
+        var it = e.target.closest ? e.target.closest('[data-ni]') : null;
+        if (!it) return;
+        var i = Number(it.getAttribute('data-ni'));
+        renderNotifDetail(pop, i);
+        var n = (ST.notifs || [])[i];
+        if (n && n.id && !n.read && SB.notifsRead) {
+          n.read = true;
+          try { SB.notifsRead(n.id); } catch (err) {}
+          var un = (ST.notifs || []).filter(function (x) { return !x.read; }).length;
+          var nb2 = $('#notifBadge');
+          if (nb2) { nb2.textContent = un ? un.toLocaleString('ar-EG') : ''; nb2.classList.toggle('on', un > 0); }
         }
       });
       document.addEventListener('click', function (e) {

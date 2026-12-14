@@ -621,3 +621,59 @@ header.site .search input, .search input{
 input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"]{
   background-color:transparent; -webkit-text-fill-color:initial;
 }
+
+/* ========== جولة 60: أيقونة تحميل التطبيق + تفاصيل الإشعارات + دليل التثبيت ========== */
+.ic-btn.ic-dl{
+  background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; border-color:transparent;
+  font-size:1.15rem; font-weight:900; line-height:1;
+}
+.ic-btn.ic-dl:hover{box-shadow:0 8px 20px rgba(91,75,255,.35); transform:translateY(-1px)}
+.ic-btn.ic-dl.is-done{background:#e9f9ef; color:#15803d; border-color:#c9efd8}
+.ic-btn.ic-dl[hidden]{display:none}
+
+.shop-bar .ic-btn{background:#f5f3ff}
+.shop-bar .ic-btn.ic-dl{background:linear-gradient(135deg,#5b4bff,#8b5cf6)}
+@media (max-width:520px){
+  .shop-bar{gap:.22rem}
+  .shop-bar .ic-btn{width:34px; height:34px; border-radius:11px; font-size:.98rem}
+  .shop-bar .ic-btn.ic-dl{font-size:1.05rem}
+}
+
+/* قايمة الإشعارات */
+.np-item{
+  display:block; width:100%; text-align:start; background:none; border:0; border-bottom:1px solid var(--line-soft);
+  padding:.62rem .9rem; cursor:pointer; font:inherit;
+}
+.np-item:hover{background:#f7f5ff}
+.np-item.new{background:#f8f6ff}
+.np-item b{display:block; font-size:.85rem; font-weight:900; margin-bottom:.2rem; color:var(--ink)}
+.np-item span{display:block; color:var(--muted); font-size:.79rem; font-weight:700; line-height:1.7}
+.np-when{display:block; margin-top:.28rem; font-size:.68rem; font-weight:800; color:#9aa0b8; font-style:normal}
+.np-head2{display:flex; align-items:center; gap:.5rem}
+.np-back{
+  background:#f2f1fb; border:0; width:26px; height:26px; border-radius:50%; cursor:pointer;
+  color:#5b4bff; font-weight:900; font-size:1rem; line-height:1; display:grid; place-items:center;
+}
+.np-detail{padding:.85rem .95rem 1rem}
+.np-t{display:block; font-size:.98rem; font-weight:900; color:var(--ink); margin-bottom:.25rem}
+.np-full{margin:.6rem 0 .8rem; font-size:.88rem; font-weight:600; line-height:1.95; color:#3a3f57; white-space:pre-wrap}
+.np-ok{width:100%; justify-content:center}
+
+/* دليل تحميل التطبيق */
+.pwa-lead{margin:0 0 .8rem; font-size:.85rem; font-weight:700; color:#5b6180; line-height:1.9}
+.pwa-now{
+  display:flex; width:100%; justify-content:center; align-items:center; gap:.4rem;
+  background:linear-gradient(135deg,#5b4bff,#8b5cf6); color:#fff; border:0; cursor:pointer;
+  font:inherit; font-weight:900; font-size:.95rem; padding:.7rem 1rem; border-radius:14px; margin-bottom:.9rem;
+  box-shadow:0 10px 22px rgba(91,75,255,.26);
+}
+.pwa-now[hidden]{display:none}
+.pwa-sec{border:1px solid #eceafd; border-radius:16px; padding:.75rem .85rem; margin-bottom:.6rem; background:#fbfaff}
+.pwa-sec h4{margin:0 0 .55rem; font-size:.88rem; font-weight:900; color:#241f4d; display:flex; align-items:center; gap:.4rem}
+.pwa-os{font-size:1rem}
+.pwa-step{display:flex; align-items:flex-start; gap:.55rem; font-size:.83rem; font-weight:700; color:#3d4260; line-height:1.85; margin-bottom:.35rem}
+.pwa-step b{
+  flex:0 0 22px; width:22px; height:22px; border-radius:50%; background:#efeaff; color:#5b4bff;
+  display:grid; place-items:center; font-size:.76rem; font-weight:900; margin-top:.15rem;
+}
+.pwa-card{max-width:460px; max-height:88vh; overflow:auto}

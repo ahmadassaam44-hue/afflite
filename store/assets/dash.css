@@ -844,3 +844,96 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   #moneyBox .money-foot{grid-template-columns:1fr}
   #moneyTable{font-size:.78rem}
 }
+
+/* ==========================================================
+   جولة 60: الموبايل — القائمة الجانبية بقت عمود ثابت على الجنب
+   (زي الكمبيوتر) بدل ما تفتح فوق المحتوى، وبتتوسّع بالزرار لو حبيت
+   ========================================================== */
+@media (max-width:980px){
+  .dash-side{
+    position:fixed; inset-inline-start:0; top:0; bottom:0; height:100vh;
+    width:64px; flex:0 0 64px; padding:.7rem .3rem 1rem; overflow:hidden;
+    transform:none !important; box-shadow:none; border-inline-end:1px solid rgba(255,255,255,.08);
+    z-index:80; scrollbar-width:none;
+  }
+  html[dir=rtl] .dash-side{transform:none !important}
+  .dash-side::-webkit-scrollbar{width:0}
+  .dash-side .ds-user-info,
+  .dash-side .ds-sec,
+  .dash-side .ds-tab span:not(.ic),
+  .dash-side .ds-tab .pill-n,
+  .dash-side .ds-logo b,
+  .dash-side .ds-logo small,
+  .dash-side .ds-close{display:none}
+  .dash-side .ds-brand{justify-content:center; padding:.2rem 0 .7rem}
+  .dash-side .ds-user{justify-content:center; padding:.35rem; margin-bottom:.4rem}
+  .dash-side .ds-ava{width:32px; height:32px; flex:0 0 32px; font-size:.8rem}
+  .dash-side .ds-tab{justify-content:center; padding:.62rem 0; border-radius:12px}
+  .dash-side .ds-tab .ic{width:auto; flex:0 0 auto; font-size:1.12rem}
+  .dash-side .ds-nav{gap:.2rem; padding-bottom:2rem}
+  .dash-main{margin-inline-start:64px}
+
+  /* لما تتوسّع (زرار ☰) بترجع كاملة بالكتابة فوق المحتوى */
+  body.ds-open .dash-side{
+    width:min(82vw,268px); padding:.9rem .7rem 1.2rem; overflow-y:auto;
+    box-shadow:0 16px 40px rgba(10,14,25,.3); z-index:90;
+  }
+  body.ds-open .dash-side .ds-user-info,
+  body.ds-open .dash-side .ds-sec,
+  body.ds-open .dash-side .ds-tab span:not(.ic),
+  body.ds-open .dash-side .ds-tab .pill-n,
+  body.ds-open .dash-side .ds-logo b,
+  body.ds-open .dash-side .ds-logo small,
+  body.ds-open .dash-side .ds-close{display:revert}
+  body.ds-open .dash-side .ds-tab{justify-content:flex-start; padding:.62rem .7rem}
+  body.ds-open .dash-side .ds-tab span:not(.ic){flex:1}
+
+  /* أهم التفاصيل تحت: أرقام أوضح وأصغر على الموبايل */
+  .dash-content{padding:.85rem .8rem 1.6rem}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem}
+  .kpi{padding:.65rem .7rem; border-radius:13px}
+  .kpi b{font-size:1.12rem}
+  .kpi span,.kpi small{font-size:.7rem}
+  .dash-top{padding:.55rem .6rem; gap:.5rem; flex-wrap:wrap}
+  .dash-top-title b{font-size:.95rem}
+  .role-chip{font-size:.7rem; padding:.2rem .5rem}
+  .dash-top-actions{gap:.3rem; flex:1 1 100%; overflow-x:auto; padding-bottom:.15rem}
+  .dash-top-actions .btn{white-space:nowrap}
+  .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .dash-table{min-width:560px}
+  .dash-box{padding:.75rem .8rem; border-radius:14px}
+  .db-head{flex-wrap:wrap; gap:.4rem}
+}
+@media (max-width:600px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track-grid{grid-template-columns:1fr}
+  .calc-grid{grid-template-columns:1fr}
+}
+
+/* نفس الفكرة للوحة الأدمن */
+@media (max-width:900px){
+  .adm-side{
+    position:fixed; inset-inline-start:0; top:0; bottom:0; height:100vh;
+    width:64px; flex:0 0 64px; padding:.7rem .3rem 1rem; overflow:hidden;
+    transform:none !important; box-shadow:none; z-index:80;
+  }
+  html[dir=rtl] .adm-side{transform:none !important}
+  .adm-side .ds-user-info, .adm-side .ds-sec, .adm-side .ds-tab span:not(.ic),
+  .adm-side .ds-logo b, .adm-side .ds-logo small, .adm-side .ds-close{display:none}
+  .adm-side .ds-brand{justify-content:center; padding:.2rem 0 .7rem}
+  .adm-side .ds-tab{justify-content:center; padding:.62rem 0}
+  .adm-side .ds-tab .ic{width:auto; flex:0 0 auto; font-size:1.12rem}
+  .adm-main{margin-inline-start:64px}
+  .adm-main .dash-burger{display:grid !important; place-items:center}
+  body.ds-open .adm-side{
+    width:min(82vw,272px); padding:.9rem .7rem 1.2rem; overflow-y:auto;
+    box-shadow:0 16px 40px rgba(10,14,25,.3); z-index:90;
+  }
+  body.ds-open .adm-side .ds-user-info,
+  body.ds-open .adm-side .ds-sec,
+  body.ds-open .adm-side .ds-tab span:not(.ic),
+  body.ds-open .adm-side .ds-logo b,
+  body.ds-open .adm-side .ds-logo small,
+  body.ds-open .adm-side .ds-close{display:revert}
+  body.ds-open .adm-side .ds-tab{justify-content:flex-start; padding:.62rem .7rem}
+}

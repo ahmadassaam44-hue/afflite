@@ -144,6 +144,8 @@
           '<em class="ic-badge" id="notifBadge"></em></button>' +
         '<div class="notif-pop" id="notifPop" hidden></div>' +
       '</div>' +
+      '<button type="button" class="ic-btn ic-dl" id="pwaInstall" aria-label="تحميل التطبيق" ' +
+        'title="تحميل التطبيق على الموبايل">⤓</button>' +
     '</div>';
   }
 
@@ -151,6 +153,54 @@
     paintShopBadges();
     var btn = $('#notifBtn'), pop = $('#notifPop');
     if (!btn || !pop) return;
+    var NOTIFS = [];
+    function fmtWhen(v) {
+      if (!v) return '';
+      var d = new Date(v);
+      if (isNaN(d.getTime())) return '';
+      var mins = Math.round((Date.now() - d.getTime()) / 60000);
+      if (mins < 1) return 'دلوقتي';
+      if (mins < 60) return 'قبل ' + mins.toLocaleString('ar-EG') + ' دقيقة';
+      if (mins < 1440) return 'قبل ' + Math.round(mins / 60).toLocaleString('ar-EG') + ' ساعة';
+      return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+    }
+    function listView() {
+      pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
+        (NOTIFS.length ? NOTIFS.slice(0, 20).map(function (n, i) {
+          return '<button type="button" class="np-item' + (n.read ? '' : ' new') + '" data-ni="' + i + '">' +
+            '<b>' + esc(n.title || 'إشعار') + '</b>' +
+            '<span>' + esc(String(n.body || '').slice(0, 80)) + '</span>' +
+            '<i class="np-when">' + esc(fmtWhen(n.created_at)) + '</i></button>';
+        }).join('')
+          : '<div class="empty" style="padding:1rem">مفيش إشعارات جديدة لحد دلوقتي.</div>') +
+        '<a class="np-more" href="marketer.html">لوحة المسوّق ‹</a></div>';
+    }
+    function detailView(idx) {
+      var n = NOTIFS[idx] || {};
+      pop.innerHTML = '<div class="np-head np-head2"><button type="button" class="np-back" id="npBack" aria-label="رجوع">›</button>' +
+        '<span>تفاصيل الإشعار</span></div>' +
+        '<div class="np-body np-detail">' +
+          '<b class="np-t">' + esc(n.title || 'إشعار') + '</b>' +
+          '<i class="np-when">' + esc(fmtWhen(n.created_at)) + '</i>' +
+          '<p class="np-full">' + esc(String(n.body || 'مفيش تفاصيل إضافية.')).replace(/\n/g, '<br>') + '</p>' +
+          '<button type="button" class="btn btn-soft btn-sm np-ok" id="npOk">تم</button>' +
+        '</div>';
+      var back = document.getElementById('npBack');
+      var ok = document.getElementById('npOk');
+      if (back) back.onclick = listView;
+      if (ok) ok.onclick = function () { pop.hidden = true; };
+      if (n.id && !n.read) {
+        n.read = true;
+        try { window.SB.notifsRead(n.id); } catch (e) {}
+        var un = NOTIFS.filter(function (x) { return !x.read; }).length;
+        var nb = $('#notifBadge');
+        if (nb) { nb.textContent = un ? un.toLocaleString('ar-EG') : ''; nb.classList.toggle('on', un > 0); }
+      }
+    }
+    pop.addEventListener('click', function (e) {
+      var it = e.target.closest ? e.target.closest('[data-ni]') : null;
+      if (it) { detailView(Number(it.getAttribute('data-ni'))); return; }
+    });
     btn.onclick = function (e) {
       e.stopPropagation();
       pop.hidden = !pop.hidden;
@@ -158,13 +208,10 @@
         pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body"><div class="empty" style="padding:1rem">بنحمّل…</div></div>';
         var u = window.SB.user();
         var done = function (rows) {
-          pop.innerHTML = '<div class="np-head">الإشعارات</div><div class="np-body">' +
-            (rows.length ? rows.slice(0, 6).map(function (n) {
-              return '<div class="np-item' + (n.read ? '' : ' new') + '"><b>' + esc(n.title || 'إشعار') + '</b>' +
-                '<span>' + esc(String(n.body || '').slice(0, 90)) + '</span></div>';
-            }).join('')
-              : '<div class="empty" style="padding:1rem">مفيش إشعارات جديدة — تابع طلباتك من لوحة المسوّق.</div>') +
-            '<a class="np-more" href="marketer.html">لوحة المسوّق ‹</a></div>';
+          NOTIFS = (rows || []).map(function (n) {
+            return { id: n.id, title: n.title, body: n.body, read: !!n.read, created_at: n.created_at };
+          });
+          listView();
         };
         if (!u) return done([]);
         window.SB.myNotifs().then(function (rows) {
@@ -176,7 +223,7 @@
       }
     };
     document.addEventListener('click', function (e) {
-      if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) pop.hidden = true;
+      if (!pop.hidden && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) pop.hidden = true;
     });
     if (window.SB.user()) {
       window.SB.myNotifs().then(function (rows) {
@@ -270,10 +317,7 @@
     var acts = $('#navActions');
     if (!acts) { paintShopBadges(); return; }
     var u = window.SB.user();
-    acts.innerHTML = shopBarHtml() + (u
-      ? '<a class="ic-btn" href="' + hubUrl() + '" aria-label="حسابي" title="' +
-          esc(u.email || 'حسابي') + '">👤</a>'
-      : '<a class="ic-btn" href="login.html" aria-label="دخول / حسابي" title="دخول / حسابي">👤</a>');
+    acts.innerHTML = shopBarHtml();
     wireShop();
   }
 
@@ -2581,7 +2625,7 @@
     }).join('\n');
     return 'إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\n' +
       'قواعد: ارد بالعربي المصري، ودود، قصير (سطرين لـ 3 بالكتير)، من غير مقدمات. ' +
-      'متقولش إنك ذكاء اصطناعي ولا موديل ولا تذكر الشركة المزوّدة. ' +
+      'متقولش إنك موديل ولا تذكر الشركة المزوّدة. ' +
       'ماتخترعش أسعار أو مواعيد؛ لو الرقم مش موجود في المعلومات قول للعميل يفتح صفحة المنتج أو الدعم. ' +
       'الشحن لكل محافظات مصر 1–3 أيام عمل، الدفع عند الاستلام، الاستبدال خلال 14 يوم.\n' +
       (all ? ('\nمنتجات موجودة عندنا (اسم — سعر):\n' + all + '\n') : '') +
@@ -2658,29 +2702,19 @@
     botShell();
   });
 
-  /* ---------------- تثبيت التطبيق (أندرويد / آيفون / كمبيوتر) ---------------- */
+  /* ---------------- تحميل التطبيق (أندرويد / آيفون / كمبيوتر) ---------------- */
   var installEvt = null;
-  /* تسجيل مبكر للـService Worker — شرط أساسي إن زرار التثبيت يشتغل فورًا */
+  /* تسجيل مبكر للـService Worker — شرط أساسي إن التثبيت يشتغل فورًا */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
   }
-  /* لازم نسجّل المستمع بدري جدًا — Chrome بيطلق الحدث قبل DOMContentLoaded */
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     installEvt = e;
-    try {
-      $$('#pwaInstall').forEach(function (b) { b.hidden = false; });
-      var strip = document.querySelector('.pwa-strip');
-      if (strip) strip.hidden = false;
-    } catch (err) {}
   });
   window.addEventListener('appinstalled', function () {
     installEvt = null;
-    try {
-      $$('#pwaInstall').forEach(function (b) { b.hidden = true; });
-      var strip = document.querySelector('.pwa-strip');
-      if (strip) strip.hidden = true;
-    } catch (err) {}
+    try { var b = document.getElementById('pwaInstall'); if (b) b.classList.add('is-done'); } catch (err) {}
     toast2('تم تثبيت التطبيق ✅');
   });
 
@@ -2694,81 +2728,77 @@
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
 
-  function pwaBtnHtml() {
-    return '<button type="button" class="pwa-btn" id="pwaInstall" hidden>📲 ثبّت التطبيق على جهازك</button>';
-  }
+  function step(n, t) { return '<div class="pwa-step"><b>' + n + '</b><span>' + t + '</span></div>'; }
 
-  function iosSheet() {
-    var box = $('#pwaSheet');
+  function guideSheet() {
+    var box = document.getElementById('pwaSheet');
     if (box) { box.classList.add('on'); return; }
     box = document.createElement('div');
-    box.className = 'pwa-sheet on';
+    box.className = 'pwa-sheet';
     box.id = 'pwaSheet';
     box.innerHTML =
-      '<div class="pwa-card">' +
+      '<div class="pwa-card" role="dialog" aria-modal="true" aria-label="تحميل التطبيق">' +
         '<button type="button" class="pwa-x" id="pwaX" aria-label="إغلاق">✕</button>' +
-        '<h3>ثبّت التطبيق</h3>' +
-        '<div class="pwa-steps">' +
-          '<div><b>1</b> اضغط <b>مشاركة</b> ⬆️</div>' +
-          '<div><b>2</b> اختار <b>إضافة إلى الشاشة الرئيسية</b></div>' +
-          '<div><b>3</b> اضغط <b>إضافة</b></div>' +
+        '<h3>حمّل تطبيق لانج على موبايلك</h3>' +
+        '<p class="pwa-lead">بعد التحميل هتلاقي أيقونة التطبيق على شاشة موبايلك وتفتح المتجر على طول — أسرع وأسهل من المتصفح.</p>' +
+        '<button type="button" class="pwa-now" id="pwaNow" hidden>⬇️ ثبّت التطبيق دلوقتي</button>' +
+        '<div class="pwa-sec">' +
+          '<h4><span class="pwa-os">🤖</span> أندرويد (كروم / سامسونج / أوبرا)</h4>' +
+          step('1', 'افتح المتجر من متصفح <b>Chrome</b> أو <b>Samsung Internet</b>.') +
+          step('2', 'اضغط علامة <b>⋮</b> (ثلاث نقط) فوق على يمين الشاشة.') +
+          step('3', 'اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.') +
+          step('4', 'اضغط <b>«تثبيت»</b> — الأيقونة هتنزل على شاشة موبايلك.') +
         '</div>' +
-        '<p class="pwa-note">لو مش لاقي زرار التثبيت في المتصفح: من القائمة ⋮ اختار «تثبيت التطبيق».</p>' +
+        '<div class="pwa-sec">' +
+          '<h4><span class="pwa-os">🍎</span> آيفون / آيباد (سفاري)</h4>' +
+          step('1', 'افتح المتجر من متصفح <b>Safari</b> — مش كروم.') +
+          step('2', 'اضغط زرار <b>المشاركة</b> ⬆️ تحت في النص.') +
+          step('3', 'انزل لتحت واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.') +
+          step('4', 'اضغط <b>«إضافة»</b> فوق على اليمين — الأيقونة هتظهر على الشاشة.') +
+        '</div>' +
+        '<div class="pwa-sec">' +
+          '<h4><span class="pwa-os">💻</span> كمبيوتر</h4>' +
+          step('1', 'من كروم: فيه أيقونة <b>⊕</b> صغيرة في شريط العنوان — اضغطها.') +
+          step('2', 'أو من القائمة ⋮ اختار <b>«تثبيت التطبيق»</b>.') +
+        '</div>' +
+        '<p class="pwa-note">ملحوظة: التطبيق مش محتاج تحميل من المتاجر — بيشتغل من المتصفح مباشرة وبياخد مساحة صغيرة جدًا.</p>' +
       '</div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
       if (e.target === box || e.target.id === 'pwaX') box.classList.remove('on');
     });
-  }
-
-  /* الضغط على الزرار: برومبت التثبيت الحقيقي فورًا لو متاح */
-  function doInstall() {
-    if (installEvt) {
-      var ev = installEvt;
+    var now = document.getElementById('pwaNow');
+    if (now) now.onclick = function () {
+      if (!installEvt) return;
       try {
-        ev.prompt();
-        if (ev.userChoice && ev.userChoice.then) {
-          ev.userChoice.then(function (c) {
-            if (c && c.outcome === 'accepted') toast2('بنجهّز التطبيق… ✅');
-            installEvt = null;
+        installEvt.prompt();
+        if (installEvt.userChoice && installEvt.userChoice.then) {
+          installEvt.userChoice.then(function (c) {
+            if (c && c.outcome === 'accepted') { toast2('بنجهّز التطبيق… ✅'); box.classList.remove('on'); }
           }).catch(function () {});
         }
-      } catch (e) { iosSheet(); }
-      return;
-    }
-    iosSheet();
+      } catch (e) {}
+    };
+  }
+
+  function openInstall() {
+    guideSheet();
+    var now = document.getElementById('pwaNow');
+    if (now) now.hidden = !installEvt;
   }
 
   function initPWA() {
-    if (isStandalone()) return;
-
-    var btns = [];
-    function addBtn(host) {
-      if (!host) return;
-      var b = document.createElement('div');
-      b.innerHTML = pwaBtnHtml();
-      var el = b.firstChild;
-      host.appendChild(el);
-      el.hidden = false;
-      btns.push(el);
-      el.onclick = function () { doInstall(el); };
+    if (isStandalone()) {
+      var b0 = document.getElementById('pwaInstall');
+      if (b0) b0.hidden = true;
+      return;
     }
-    var footCol = document.querySelector('#siteFoot .wrap > div:last-child');
-    if (footCol) addBtn(footCol);
-    var bar = $('#homeSearch');
-    if (bar && bar.parentNode) {
-      var strip = document.createElement('div');
-      strip.className = 'pwa-strip';
-      bar.parentNode.insertBefore(strip, bar.nextSibling);
-      addBtn(strip);
-    }
-
-    /* لو الحدث وصل قبل الـDOM بنعرض الزرار على طول */
-    btns.forEach(function (b) { b.hidden = false; });
-    if (installEvt) {
-      var strip2 = document.querySelector('.pwa-strip');
-      if (strip2) strip2.hidden = false;
-    }
+    /* زرار واحد بس (أيقونة التحميل) في الهيدر — وبيشتغل بالتفويض عشان الهيدر بيتعاد رسمه */
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#pwaInstall')) { e.preventDefault(); openInstall(); }
+    });
   }
 
   /* ---------------- التشغيل ---------------- */
