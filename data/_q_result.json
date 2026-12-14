@@ -1,4 +1,57 @@
 {
- "at": "2026-12-14T18:47:22Z",
- "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function \\\"public.admin_products_save(jsonb)\\\" does not exist\\nLINE 4:   'products_save_uses_my_email', (select position('public.my_email()' in pg_get_functiondef('public.admin_products_save(jsonb)'::regprocedure))>0),\\n                                                                                                    ^\\n\"}"
+ "at": "2026-12-14T18:48:18Z",
+ "rows": [
+  {
+   "r": {
+    "sample": [
+     "admin_add_category",
+     "admin_add_product",
+     "admin_cashback_stats",
+     "admin_cust_queue",
+     "admin_cust_set",
+     "admin_customer_cashback",
+     "admin_customers",
+     "admin_delete_category",
+     "admin_faq_list",
+     "admin_landings",
+     "admin_mark_cb_paid",
+     "admin_marketer_delete",
+     "admin_marketers",
+     "admin_notify",
+     "admin_order_delete",
+     "admin_orders",
+     "admin_orders_full",
+     "admin_overview",
+     "admin_payouts",
+     "admin_product",
+     "admin_product_delete",
+     "admin_product_requests",
+     "admin_product_save",
+     "admin_products",
+     "admin_products_import",
+     "admin_rename_category",
+     "admin_reply_request",
+     "admin_save_ai",
+     "admin_save_faq",
+     "admin_save_shipping",
+     "admin_save_site",
+     "admin_save_vision",
+     "admin_set_bundle",
+     "admin_set_discount",
+     "admin_set_order_status",
+     "admin_set_payout",
+     "admin_set_qty_offers",
+     "admin_stores",
+     "admin_toggle_faq",
+     "admin_unread_msgs",
+     "admin_update_product",
+     "admin_user_delete",
+     "admin_user_save",
+     "admin_users_list"
+    ],
+    "total_admin_fns": 44,
+    "fns_with_jwt_email": 1
+   }
+  }
+ ]
 }
