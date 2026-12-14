@@ -927,3 +927,9 @@ img, video, iframe{max-width:100%}
 }
 .pdp-media .thumbs img{background:#fff}
 .cat-grid .card-img, .pv-img{background:#fff !important}
+
+/* صفحة تفاصيل المنتج: مفيش بلوك تريند/هيرو فوق — المنتج يبدأ على طول */
+body[data-page="product"] .mk-hero-wrap,
+body[data-page="product"] #mkHero,
+body[data-page="product"] .hero-trends,
+body[data-page="product"] .shop-hero{display:none !important}

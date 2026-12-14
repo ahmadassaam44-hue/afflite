@@ -157,8 +157,11 @@
       document.body.className = document.body.className.replace(/theme-\w+/g, '') + ' theme-' + (st.theme || 'violet');
       var t = document.querySelector('title');
       if (t) document.title = (t.textContent || '').replace(/\|.*$/, '| ' + (st.name || 'متجري'));
-      /* هيدر المتجر (الاسم + صور التريند) على صفحة تفاصيل المنتج */
-      if (/product\.html/i.test(location.pathname)) paintHero(st);
+      /* صفحة تفاصيل المنتج: من غير بلوك «تريند»/الهيدر المصوّر — بس هيدر المتجر فوق */
+      if (/product\.html/i.test(location.pathname)) {
+        Array.prototype.forEach.call(document.querySelectorAll('#mkHero, .mk-hero-wrap'),
+          function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); });
+      }
       /* فوتر المسوّق: على السلة والمفضلة بس (صفحة المنتج بدون فوتر) */
       if (document.getElementById('shopFoot') && window.StoreFoot && !/product\.html/i.test(location.pathname)) {
         window.StoreFoot.paint(document.getElementById('shopFoot'), st);
