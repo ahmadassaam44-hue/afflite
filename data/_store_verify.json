@@ -1,15 +1,13 @@
 {
- "at": "2026-12-14T19:08:21Z",
+ "at": "2026-12-14T19:15:15Z",
  "sites": {
   "main": {
-   "ok": 18,
+   "ok": 19,
    "total": 19,
    "fixed": [
-    "assets/dash.js"
-   ],
-   "diff": [
     "account.html"
    ],
+   "diff": [],
    "checks": {
     "index.html": {
      "local": "7a54810fcc75890980e20eae1b3a534e",
@@ -44,8 +42,8 @@
     "account.html": {
      "local": "db38b9a4cbf74087fe5ecbe509126dd0",
      "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-     "same": false,
+     "remote_after": "db38b9a4cbf74087fe5ecbe509126dd0",
+     "same": true,
      "upload": "ok"
     },
     "marketer.html": {
@@ -80,10 +78,8 @@
     },
     "assets/dash.js": {
      "local": "744a57d961fd1ebe2c6cfffa58526b68",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "744a57d961fd1ebe2c6cfffa58526b68",
-     "same": true,
-     "upload": "ok"
+     "remote": "744a57d961fd1ebe2c6cfffa58526b68",
+     "same": true
     },
     "assets/sb.js": {
      "local": "2e33ce7dbadb1c391924131b215bdc51",
@@ -115,11 +111,7 @@
   "new": {
    "ok": 19,
    "total": 19,
-   "fixed": [
-    "order.html",
-    "login.html",
-    "account.html"
-   ],
+   "fixed": [],
    "diff": [],
    "checks": {
     "index.html": {
@@ -139,17 +131,13 @@
     },
     "order.html": {
      "local": "df22d059dcae6f6ca321863f03d472f0",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "df22d059dcae6f6ca321863f03d472f0",
-     "same": true,
-     "upload": "ok"
+     "remote": "df22d059dcae6f6ca321863f03d472f0",
+     "same": true
     },
     "login.html": {
      "local": "e6d926f7ca938fff1edc8b95822d4b74",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "e6d926f7ca938fff1edc8b95822d4b74",
-     "same": true,
-     "upload": "ok"
+     "remote": "e6d926f7ca938fff1edc8b95822d4b74",
+     "same": true
     },
     "register.html": {
      "local": "0c39d17c8d16524722bab7f04b026c4a",
@@ -158,10 +146,8 @@
     },
     "account.html": {
      "local": "db38b9a4cbf74087fe5ecbe509126dd0",
-     "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-     "remote_after": "db38b9a4cbf74087fe5ecbe509126dd0",
-     "same": true,
-     "upload": "ok"
+     "remote": "db38b9a4cbf74087fe5ecbe509126dd0",
+     "same": true
     },
     "marketer.html": {
      "local": "f83ab70bca8db0446e52b2f445eaf814",
@@ -260,8 +246,8 @@
   "account.html": {
    "local": "db38b9a4cbf74087fe5ecbe509126dd0",
    "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "d41d8cd98f00b204e9800998ecf8427e",
-   "same": false,
+   "remote_after": "db38b9a4cbf74087fe5ecbe509126dd0",
+   "same": true,
    "upload": "ok"
   },
   "marketer.html": {
@@ -296,10 +282,8 @@
   },
   "assets/dash.js": {
    "local": "744a57d961fd1ebe2c6cfffa58526b68",
-   "remote_before": "d41d8cd98f00b204e9800998ecf8427e",
-   "remote_after": "744a57d961fd1ebe2c6cfffa58526b68",
-   "same": true,
-   "upload": "ok"
+   "remote": "744a57d961fd1ebe2c6cfffa58526b68",
+   "same": true
   },
   "assets/sb.js": {
    "local": "2e33ce7dbadb1c391924131b215bdc51",
@@ -327,12 +311,10 @@
    "same": true
   }
  },
- "ok": 18,
+ "ok": 19,
  "total": 19,
  "fixed": [
-  "assets/dash.js"
- ],
- "diff": [
   "account.html"
- ]
+ ],
+ "diff": []
 }
