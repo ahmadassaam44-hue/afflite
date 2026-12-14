@@ -398,7 +398,8 @@
   function mkPriceSet(p, v) {
     var m = mkPriceMap(), k = mkPriceKey(p);
     v = Math.round(Number(v) || 0);
-    if (v > 0 && v >= Math.round(priceOf(p))) m[k] = v; else delete m[k];
+    var base = Math.round(priceOf(p));
+    if (v > 0 && v >= base && v <= base * 3) m[k] = v; else delete m[k];
     try { localStorage.setItem('ds_mk_prices', JSON.stringify(m)); } catch (e) {}
   }
   /* السعر اللي بيتباع بيه للعميل: اللي المسوّق حدده، ولو مفيش → السعر + العمولة */
@@ -595,13 +596,13 @@
           '<small>غيّره براحتك قبل ما تاخد اللينك — السعر بيتحفظ في اللينك وكل واحد يفتحه يشوفه</small></div>' +
         '<div class="pv-sell-row">' +
           '<span class="pv-cur">ج</span>' +
-          '<input id="pvSell" type="number" inputmode="numeric" min="' + Math.round(price) + '" step="1" value="' + sell + '" />' +
+          '<input id="pvSell" type="number" inputmode="numeric" min="' + Math.round(price) + '" max="' + Math.round(price) * 3 + '" step="1" value="' + sell + '" />' +
           '<button type="button" class="btn btn-soft btn-sm" id="pvSellReset">السعر المقترح</button>' +
         '</div>' +
         '<div class="pv-sell-meta">' +
           'سعر الكتالوج <b>' + money(price) + '</b>' +
-          ' · العمولة الاسترشادية <b>' + (comm ? money(comm) : '—') + '</b>' +
-          ' · الفرق عن المقترح <b id="pvSellDiff">—</b>' +
+          ' · عمولتك على القطعة <b id="pvSellMine" class="good">' + money(sell - Math.round(price)) + '</b>' +
+          ' · المقترح <b>' + money(Math.round(price) + comm) + '</b>' +
         '</div>' +
         '<div class="pv-linkrow"><input id="pvLink" readonly value="' + esc(shortForProductAt(p, sell)) + '" />' +
           '<button type="button" class="btn btn-brand btn-sm" id="pvCopy">🔗 انسخ اللينك</button></div>' +
@@ -635,18 +636,21 @@
     function refresh() {
       var v = Math.round(Number(inp.value) || 0);
       var sell = v > 0 ? v : mkSell(p);
-      var diff = sell - (base + comm);
-      var d = $('#pvSellDiff');
-      if (d) {
-        d.textContent = diff === 0 ? 'مطابق للمقترح' : (diff > 0 ? '+' + money(diff) : '-' + money(Math.abs(diff)));
-        d.className = diff < 0 ? 'bad' : (diff > 0 ? 'good' : '');
-      }
+      /* عمولته على القطعة = السعر اللي حدده - سعر الكتالوج (بحد أقصى ضعف سعر الكتالوج) */
+      var mine = Math.min(Math.max(0, sell - base), base * 2);
+      var m = $('#pvSellMine');
+      if (m) { m.textContent = money(mine); m.className = mine > 0 ? 'good' : ''; }
       var lk = $('#pvLink');
       if (lk) lk.value = shortForProductAt(p, sell);
       var op = $('#pvOpen');
       if (op) op.setAttribute('href', prodHref(p, sell));
       var w = $('#pvSellWarn');
-      if (w) w.hidden = !(v > 0 && v < base);
+      if (w) {
+        var low = (v > 0 && v < base), high = (v > base * 3);
+        w.hidden = !(low || high);
+        w.textContent = low ? 'السعر أقل من سعر الكتالوج — ارفعه شوية.'
+          : (high ? 'أقصى سعر ' + money(base * 3) + ' (٣ أضعاف سعر الكتالوج).' : '');
+      }
     }
     inp.addEventListener('input', function () {
       mkPriceSet(p, inp.value);
