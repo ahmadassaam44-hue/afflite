@@ -1844,7 +1844,7 @@
     };
     var ctx = '';
     try { ctx = aiContext(); } catch (e) { ctx = ''; }
-    SB.aiAsk(ctx + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 800, tick)
+    SB.aiAsk(ctx + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 320, tick)
       .then(function (t) { finish(t, true); })
       .catch(function (e) { finish(local || ('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')), false); });
   }
