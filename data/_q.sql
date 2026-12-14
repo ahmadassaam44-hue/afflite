@@ -2,7 +2,7 @@ drop table if exists tt;
 create temp table tt(i int, st text, mdl text, note text, txt text);
 insert into tt(i, st, mdl, note, txt)
 select 0, 'start', s->>'model', '', left(coalesce(s->>'text',''), 60)
-  from (select public.ai_chat_start('قول كلمة واحدة بس: كمثرى ' || floor(random()*9999999)::text, 32) as s) q;
+  from (select public.ai_chat_start('قول كلمة واحدة بس: خوخ ' || floor(random()*9999999)::text, 32) as s) q;
 do $$
 declare j uuid; i int; rr jsonb;
 begin
