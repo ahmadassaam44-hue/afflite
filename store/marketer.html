@@ -89,13 +89,13 @@
       <!-- نظرة عامة (فيها التقارير العامة) -->
       <section class="pane on" id="pane-overview">
         <div class="dash-box" id="trackBox">
-          <div class="db-head"><h3>كود التتبع واللينك القصير</h3><span class="tag info">مهم جدًا</span></div>
+          <div class="db-head"><h3>كود التتبع واللينك</h3><span class="tag info">مهم جدًا</span></div>
           <div class="track-grid">
             <div class="track-code"><small>كود التتبع بتاعك</small><b id="refCodeBig">—</b></div>
             <div class="track-links">
-              <label>لينك المتجر القصير<input id="refShort" readonly dir="ltr" /></label>
+              <label>لينك المتجر<input id="refShort" readonly dir="ltr" /></label>
               <div class="db-actions">
-                <button type="button" class="btn btn-brand btn-sm" id="copyShort">انسخ اللينك القصير</button>
+                <button type="button" class="btn btn-brand btn-sm" id="copyShort">انسخ اللينك</button>
                 <button type="button" class="btn btn-soft btn-sm" id="copyCode">انسخ الكود</button>
               </div>
             </div>
@@ -358,8 +358,8 @@
           <form id="stForm" class="of-grid" autocomplete="off">
             <label>اسم المتجر<input id="stName" type="text" placeholder="اسم متجرك" /></label>
             <label>جملة قصيرة<input id="stTagline" type="text" placeholder="مثال: أحسن أسعار مستلزمات البيت" /></label>
-            <label>رقم الدعم<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
-            <label>واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
+            <label>رقم الدعم<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" / maxlength="11" /></label>
+            <label>واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" / maxlength="11" /></label>
             <label>لون المتجر
               <select id="stTheme">
                 <option value="violet">بنفسجي</option>
@@ -421,7 +421,7 @@
             <label class="full">لينكات الفوتر (كل سطر: الاسم | اللينك)
               <textarea id="stFootLinks" rows="3" dir="ltr" placeholder="سياسة الاستبدال | /returns.html&#10;كلمنا | https://wa.me/201000000000"></textarea>
             </label>
-            <label>واتساب<input id="stFootWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+            <label>واتساب<input id="stFootWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" /></label>
             <label>فيسبوك (لينك)<input id="stFootFb" type="text" placeholder="https://facebook.com/…" dir="ltr" /></label>
             <label>انستجرام (لينك)<input id="stFootIg" type="text" placeholder="https://instagram.com/…" dir="ltr" /></label>
             <label>تيكتوك (لينك)<input id="stFootTt" type="text" placeholder="https://tiktok.com/@…" dir="ltr" /></label>
@@ -487,9 +487,9 @@
         <div class="dash-box">
           <div class="db-head"><h3>الشغل بيمشي إزاي؟</h3><span class="hint" style="margin:0">6 خطوات وبس</span></div>
           <ol class="guide-steps">
-            <li><b>1) خُد كودك ولينكك</b><span>من «نظرة عامة» هتلاقي كود التتبع واللينك القصير. انسخهم وابعتهم لأي حد.</span></li>
+            <li><b>1) خُد كودك ولينكك</b><span>من «نظرة عامة» هتلاقي كود التتبع واللينك. انسخهم وابعتهم لأي حد.</span></li>
             <li><b>2) اختار المنتج</b><span>من «كتالوج المنتجات» شوف عمولة كل منتج وكاش باكه وسعره وتوفره، ورتّب بالأعلى عمولة.</span></li>
-            <li><b>3) ابعت اللينك</b><span>زرار 🔗 جنب أي منتج بينسخ لينك قصير للمنتج بكودك — العميل يفتح ويطلب على طول.</span></li>
+            <li><b>3) ابعت اللينك</b><span>زرار 🔗 جنب أي منتج بتفتح منه السعر واللينك بكودك — العميل يفتح ويطلب على طول.</span></li>
             <li><b>4) سجّل الأوردر</b><span>لو العميل كلّمك مباشرة، اضغط «أوردر جديد» وسجّل بياناته — الأوردر بيتحسب لك.</span></li>
             <li><b>5) تابع الحالة</b><span>من «طلباتي» بتشوف كل مرحلة: قيد التأكيد → مؤكد → تم الشحن → تم التسليم.</span></li>
             <li><b>6) اقبض</b><span>عمولتك بتتأكد فور التسليم، وبعدها تطلب سحب من المحفظة والأدمن يحوّل. الكاش باك بيتاح بعد 14 يوم من التسليم.</span></li>
@@ -550,7 +550,7 @@
     <div id="mkConfirmInfo" style="margin-bottom:.6rem"></div>
     <div class="id-box" id="mkConfirmWarn" style="border-color:#fca5a5; background:#fef2f2; color:#7f1d1d"></div>
     <div class="ds-sheet-foot">
-      <button type="button" class="btn btn-brand" id="mkConfirmGo">أكد الأوردر</button>
+      <button type="button" class="btn btn-brand" id="mkConfirmGo">فهمت خلاص ✅ أكد الأوردر</button>
       <button type="button" class="btn btn-ghost2" id="mkConfirmCancel">إلغاء</button>
     </div>
   </div>
@@ -630,7 +630,7 @@
       <label class="full">لينك الصورة<input id="lpImg" type="url" placeholder="https://…" dir="ltr" /></label>
       <label class="full">نص العرض<input id="lpOffer" type="text" placeholder="مثال: الخصم ساري لحد آخر الشهر" /></label>
       <label class="full">رقم واتساب البائع (بيظهر في «كلم البائع» على صفحة العرض)
-        <input id="lpWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" />
+        <input id="lpWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" />
       </label>
       <label class="full">مميزات (كل ميزة في سطر)<textarea id="lpBullets" rows="3" placeholder="خامة ممتازة&#10;توصيل سريع"></textarea></label>
       <label class="full">صور المعرض (كل صورة في سطر — أول صورة هي الأساسية)
@@ -693,7 +693,7 @@
       <p class="of-sec">بيانات العميل والتوصيل</p>
       <div class="of-grid">
         <label>اسم العميل<input id="ofCust" type="text" placeholder="اسم العميل" /></label>
-        <label>موبايل العميل<input id="ofPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
+        <label>موبايل العميل<input id="ofPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" / maxlength="11" /></label>
         <label>المحافظة<select id="ofGov"></select></label>
         <label>المدينة / المنطقة<select id="ofCity"></select></label>
         <label class="full">تفاصيل العنوان (اختياري)<input id="ofAddr" type="text" placeholder="الشارع وعلامة مميزة" /></label>

@@ -519,9 +519,16 @@
   }
 
   function refCode() {
+    var ls = '';
+    try { ls = localStorage.getItem('ds_ref') || ''; } catch (e) {}
+    if (ls) return String(ls).toUpperCase();
+    try {
+      var m = /(?:^|;\s*)ds_ref=([^;]+)/.exec(document.cookie || '');
+      if (m && m[1]) return decodeURIComponent(m[1]).toUpperCase();
+    } catch (e) {}
     var p = profileCache;
     if (p && p.ref_code) return p.ref_code;
-    try { return localStorage.getItem('ds_ref') || ''; } catch (e) { return ''; }
+    return '';
   }
 
   /* ---------------- الأوردرات (أعمدة السكيما القديمة) ---------------- */
@@ -1061,26 +1068,44 @@
       try { return JSON.parse(t) || {}; } catch (e) { return { status: 'error', text: 'رد غير مفهوم' }; }
     }).catch(function (e) { return { status: 'error', text: String(e.message || e) }; });
   }
-  /* بيرجع نص الرد، أو رسالة بادئة بـ⚠️ لو حصل خطأ */
+  /* بيرجع نص الرد، أو رسالة بادئة بـ⚠️ لو حصل خطأ.
+     مضمون إنه مايقفش: سقف زمني ~24 ثانية، وبعدها محاولة تانية سريعة لو الفشل جه بدرّي. */
   function aiAsk(prompt, max, onTick) {
-    return aiChatStart(prompt, max).then(function (st) {
-      if (!st || st.error) return '⚠️ ' + ((st && st.error) || 'مش قادر أبدأ الطلب');
-      var tries = 0;
-      return new Promise(function (resolve) {
-        function tick() {
-          tries++;
-          aiChatPoll(st.id).then(function (res) {
-            if (res && res.status === 'done') return resolve(res.text || '');
-            if (res && res.status === 'error') return resolve('⚠️ ' + (res.text || 'مفيش رد'));
-            if (tries > 42) return resolve('⌛ الموديل بطيء — جرّب تاني');
-            if (onTick) { try { onTick(res || {}); } catch (e) {} }
-            setTimeout(tick, 1400);
-          });
-        }
-        setTimeout(tick, 1200);
+    var p = String(prompt == null ? '' : prompt);
+    if (!p.trim()) return Promise.resolve('⚠️ السؤال فاضي');
+    function attempt() {
+      var startedAt = Date.now();
+      return aiChatStart(p, max).then(function (st) {
+        if (!st || st.error) return { error: (st && st.error) || 'مش قادر أبدأ الطلب', quick: Date.now() - startedAt < 6000 };
+        return new Promise(function (resolve) {
+          var tries = 0, deadline = Date.now() + 24000;
+          function tick() {
+            tries++;
+            aiChatPoll(st.id).then(function (res) {
+              if (res && res.status === 'done') return resolve({ text: res.text || '' });
+              if (res && res.status === 'error') return resolve({ error: res.text || 'مفيش رد', quick: Date.now() - startedAt < 9000 });
+              if (onTick) { try { onTick(res || {}); } catch (e) {} }
+              if (Date.now() > deadline || tries > 22) return resolve({ error: 'الموديل بطيء — جرّب تاني', quick: false });
+              setTimeout(tick, 1200);
+            }).catch(function () {
+              if (Date.now() > deadline || tries > 22) return resolve({ error: 'النت اتقطع', quick: false });
+              setTimeout(tick, 1500);
+            });
+          }
+          setTimeout(tick, 900);
+        });
+      }).catch(function (e) { return { error: String((e && e.message) || e), quick: true }; });
+    }
+    return attempt().then(function (r1) {
+      if (r1 && r1.text) return r1.text;
+      if (!r1 || !r1.quick) return '⚠️ ' + ((r1 && r1.error) || 'مفيش رد');
+      return attempt().then(function (r2) {
+        if (r2 && r2.text) return r2.text;
+        return '⚠️ ' + ((r2 && r2.error) || (r1 && r1.error) || 'مفيش رد');
       });
     });
   }
+
   function aiDiag() {
     return fetch(CONFIG.url + '/rest/v1/rpc/ai_diag', {
       method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
@@ -1088,6 +1113,34 @@
       try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'رد غير مفهوم' }; }
     }).catch(function (e) { return { ok: false, error: String(e.message || e) }; });
   }
+
+  /* ---------------- حقول الموبايل: أرقام بس وبحد أقصى 11 رقم ---------------- */
+  (function phoneGuard() {
+    if (window.__phoneGuardOn) return;
+    window.__phoneGuardOn = true;
+    function isPhone(el) {
+      if (!el || el.tagName !== 'INPUT') return false;
+      if (el.type === 'tel') return true;
+      var id = String(el.id || '');
+      var ph = String(el.getAttribute('placeholder') || '');
+      if (/phone|mobile|whats/i.test(id)) return true;
+      if (/(^|\b)(wa|wb)$/i.test(id)) return true;
+      return /01x|موبايل|واتساب|تليفون/.test(ph);
+    }
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!isPhone(el)) return;
+      var v = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 11);
+      if (v !== el.value) el.value = v;
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!isPhone(el)) return;
+      if (e.key && e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey && !e.metaKey) {
+        if (!/[+\s-]/.test(e.key)) e.preventDefault();
+      }
+    }, true);
+  })();
 
   /* ---------------- RPC موحّد ---------------- */
   /* تحويل أخطاء السيرفر (إنجليزي/تقني) لرسالة عربية مفهومة تظهر للمستخدم */

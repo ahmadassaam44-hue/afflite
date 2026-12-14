@@ -42,9 +42,22 @@
 
   /* كود الإحالة: بيتحفظ أول ما حد ييجي من رابط مسوّق، وبيفضل معاه في كل طلب */
   function refCode() {
-    var r = qs('ref');
-    if (r) { try { localStorage.setItem('ds_ref', r); } catch (e) {} return r; }
-    try { return localStorage.getItem('ds_ref') || ''; } catch (e) { return ''; }
+    var r = qs('ref') || qs('r');
+    if (r) {
+      r = String(r).toUpperCase();
+      try { localStorage.setItem('ds_ref', r); } catch (e) {}
+      try { document.cookie = 'ds_ref=' + encodeURIComponent(r) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+      return r;
+    }
+    try {
+      var ls = localStorage.getItem('ds_ref');
+      if (ls) return String(ls).toUpperCase();
+    } catch (e) {}
+    try {
+      var m = /(?:^|;\s*)ds_ref=([^;]+)/.exec(document.cookie || '');
+      if (m && m[1]) return decodeURIComponent(m[1]).toUpperCase();
+    } catch (e) {}
+    return '';
   }
 
   function toast(msg) {
@@ -2104,6 +2117,8 @@
     var err = $('#regErr');
     fillGovs($('#regGov'));
     if ($('#regGov')) $('#regGov').onchange = function () { fillCities($('#regCity'), this.value); };
+    /* كود الإحالة: بيتعبى تلقائي من لينك المسوّق لو مفيش */
+    if ($('#regRef') && !$('#regRef').value && refCode()) $('#regRef').value = refCode();
     f.onsubmit = function (e) {
       e.preventDefault();
       err.textContent = '';
@@ -2112,7 +2127,8 @@
           wa = ($('#regWa') ? $('#regWa').value.trim().replace(/\s|-/g, '') : ''),
           gov = $('#regGov') ? $('#regGov').value : '',
           city = $('#regCity') ? $('#regCity').value : '',
-          pw = $('#regPass').value, pw2 = $('#regPass2').value;
+          pw = $('#regPass').value, pw2 = $('#regPass2').value,
+          teamRef = ($('#regRef') ? String($('#regRef').value || '').trim().toUpperCase() : '') || refCode();
       if (nm.length < 3) return (err.textContent = 'اكتب اسمك بالكامل');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return (err.textContent = 'الإيميل مش صحيح');
       if (!/^01[0-9]{9}$/.test(ph)) return (err.textContent = 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
@@ -2122,7 +2138,7 @@
       if (pw.length < 6) return (err.textContent = 'كلمة السر 6 حروف على الأقل');
       if (pw !== pw2) return (err.textContent = 'كلمة السر وتأكيدها مش زي بعض');
       var btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
-      window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: refCode() }).then(function () {
+      window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: teamRef }).then(function () {
         $('#regForm').innerHTML = '<div class="ok-box">تم إنشاء حسابك ✅<br>' +
           (window.SB.user() ? 'تقدر تدخل على <a href="marketer.html">لوحة المسوّق</a> على طول.' :
             'راجع بريدك وفعّل الحساب، وبعدها <a href="login.html">ادخل من هنا</a>.') + '</div>';

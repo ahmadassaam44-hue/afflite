@@ -57,6 +57,7 @@ on:
       - 'supabase/migrations/20270221_fix_save_paths.sql'
       - 'supabase/migrations/20270222_marketer_notifications.sql'
       - 'supabase/migrations/20270223_marketer_price_commission.sql'
+      - 'supabase/migrations/20270224_team_ref_admin_notify_stats.sql'
       - '.github/scripts/smoke_admin.sql'
 
 permissions:
@@ -164,6 +165,7 @@ jobs:
               q(open('supabase/migrations/20270221_fix_save_paths.sql', encoding='utf-8').read(), 'fix_save_paths_20270221')
               q(open('supabase/migrations/20270222_marketer_notifications.sql', encoding='utf-8').read(), 'marketer_notifications_20270222')
               q(open('supabase/migrations/20270223_marketer_price_commission.sql', encoding='utf-8').read(), 'marketer_price_commission_20270223')
+              q(open('supabase/migrations/20270224_team_ref_admin_notify_stats.sql', encoding='utf-8').read(), 'team_ref_admin_stats_20270224')
               # اختبار حقيقي: نسأل المساعد ونستنى الرد من المزوّد
               # تحديث باسورد الأدمن فقط لو ADMIN_PASS متعرف في GitHub Secrets (بدون كلمات سر مكتوبة في الكود)
               _admin_pw = (os.environ.get('ADMIN_PASS') or '').strip()

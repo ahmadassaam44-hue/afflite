@@ -126,7 +126,7 @@
         <p class="hint" style="margin:.2rem 0 .7rem">اكتب الإيميل والموبايل والاسم، وحدد لو الحساب أدمن. لو الإيميل موجود بيتحدّث (الموبايل/الاسم/الباسورد لو كتبته)، ولو جديد بيتعمل حساب باسورد.</p>
         <form class="form2" id="acForm" autocomplete="off">
           <label>الإيميل<input id="acEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
-          <label>الموبايل<input id="acPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" /></label>
+          <label>الموبايل<input id="acPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" / maxlength="11" /></label>
           <label>الاسم<input id="acName" type="text" placeholder="اسم صاحب الحساب" /></label>
           <label>الباسورد (لو حساب جديد أو عايز تغيّره)<input id="acPass" type="text" dir="ltr" placeholder="8 حروف على الأقل" /></label>
           <label>الصلاحية
@@ -381,9 +381,9 @@
         <p class="hint" style="margin:0 0 .7rem">البيانات دي بتظهر في الهيدر والفوتر وفي زرار «الدعم المباشر» في لوحة المسوّق.</p>
         <div class="ask-grid">
           <label>اسم المتجر<input id="stName" type="text" placeholder="لانج-lang" /></label>
-          <label>رقم واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+          <label>رقم واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" /></label>
           <label>إيميل الدعم<input id="stMail" type="email" placeholder="support@example.com" dir="ltr" /></label>
-          <label>رقم التليفون (اختياري)<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" /></label>
+          <label>رقم التليفون (اختياري)<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" /></label>
           <label class="full">عنوان الهيرو<input id="stHeroT" type="text" placeholder="منتجات بيتية وإلكترونيات بأسعار واضحة" /></label>
           <label class="full">سطر تحت الهيرو<input id="stHeroS" type="text" placeholder="الدفع عند الاستلام — شحن لكل المحافظات" /></label>
           <label class="full">نص الشحن<input id="stShipN" type="text" placeholder="الشحن لكل المحافظات من 1 لـ 3 أيام" /></label>

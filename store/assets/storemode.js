@@ -6,6 +6,11 @@
 (function () {
   'use strict';
   var qs = new URLSearchParams(location.search);
+  /* main=1 → لينك مسوّق على الموقع الأساسي: بنحسب له الأوردر بس مش بنغيّر شكل الصفحة */
+  if (qs.get('main') === '1') {
+    try { var _r = String(qs.get('r') || qs.get('ref') || '').toUpperCase(); if (_r) localStorage.setItem('ds_ref', _r); } catch (e) {}
+    return;
+  }
   var REF = String(qs.get('r') || qs.get('ref') || '').toUpperCase();
   if (!REF) return;
   window.__storeMode = true;
@@ -125,6 +130,8 @@
         '<span class="hz-badge">تريند 🔥</span><img src="' + esc(it.url) + '" alt="" loading="lazy" /></a>';
     }).join('');
 
+    /* مفيش صور ومفيش واتساب → مفيش هيدر خالص (مش بنسيب شريط فاضي) */
+    if (!tiles && !wa) return;
     var hero = document.createElement('div');
     hero.className = 'mk-hero-wrap';
     hero.id = 'mkHero';

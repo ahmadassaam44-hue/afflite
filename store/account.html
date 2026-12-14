@@ -87,7 +87,7 @@
           <h2>حساب عميل جديد</h2>
           <form class="acc-form" id="suForm" autocomplete="on">
             <label>الاسم<input id="suName" type="text" placeholder="اسمك بالكامل" required /></label>
-            <label>الموبايل<input id="suPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+            <label>الموبايل<input id="suPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" required / maxlength="11" /></label>
             <label class="full">الإيميل<input id="suEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
             <label class="full">الباسورد<input id="suPass" type="password" dir="ltr" placeholder="8 حروف على الأقل" required /></label>
             <div class="full"><button class="acc-btn" id="suBtn" type="submit">اعمل حساب عميل</button></div>
@@ -157,7 +157,7 @@
         <p class="acc-hint">الاسم والموبايل اللي بيتواصل عليه فريقنا — ليهم علاقة برصيد الكاش باك بتاعك.</p>
         <form class="acc-form" id="prForm">
           <label>الاسم<input id="prName" type="text" /></label>
-          <label>الموبايل<input id="prPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" /></label>
+          <label>الموبايل<input id="prPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" / maxlength="11" /></label>
           <div class="full"><button class="acc-btn" id="prBtn" type="submit">حفظ البيانات</button></div>
         </form>
         <div class="acc-msg" id="prMsg"></div>

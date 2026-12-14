@@ -70,7 +70,7 @@
     <form class="panel form2" id="cartForm" style="margin-top:1rem">
       <h2 id="checkout" style="grid-column:1/-1; font-family:var(--font-head); font-size:1.1rem; margin:0 0 .3rem">بيانات التوصيل</h2>
       <label>اسمك بالكامل<input id="cName" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي" required /></label>
-      <label>رقم الموبايل<input id="cPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required /></label>
+      <label>رقم الموبايل<input id="cPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" required / maxlength="11" /></label>
       <label>المحافظة<select id="cGov" required></select></label>
       <label>المدينة / المنطقة<select id="cCity" required></select></label>
       <label class="full">العنوان بالتفصيل (اختياري)<textarea id="cAddress" rows="2" placeholder="الشارع، رقم العمارة، علامة مميزة"></textarea></label>

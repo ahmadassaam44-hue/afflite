@@ -88,6 +88,8 @@
     var href = 'product.html?p=' + b64e(uid);
     if (ref) href += '&ref=' + encodeURIComponent(ref);
     if (p > 0) href += '&price=' + encodeURIComponent(p);
+    /* main=1 → الصفحة تفتح بشكل الموقع الأساسي (مش ثيم متجر المسوّق) */
+    href += '&main=1';
     return href;
   }
 

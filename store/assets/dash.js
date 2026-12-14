@@ -587,7 +587,7 @@
       ['عمولة الأوردر بعد التسليم', money(comm)],
       ['كاش باك القطعة (زيادة)', cbOf(p) ? '+' + money(cbOf(p)) : '—'],
       ['المخزون', stock == null ? 'متاح' : (stock > 0 ? stock + ' قطعة' : 'خلص حاليًا')],
-      ['كود اللينك القصير', p.short_code || 'بيتولد تلقائي']
+      ['كود اللينك', p.short_code || 'بيتولد تلقائي']
     ];
     var sell = mkSell(p);
     var sellBlock =
@@ -621,7 +621,7 @@
       rows.map(function (r) { return '<div class="ov-row"><span>' + esc(r[0]) + '</span><b dir="auto">' + esc(r[1]) + '</b></div>'; }).join('') +
       '<div class="ds-sheet-foot">' +
         '<button type="button" class="btn btn-brand" data-corder="' + esc(p.uid) + '">اطلب الأوردر</button>' +
-        '<button type="button" class="btn btn-soft" id="pvCopy2">🔗 انسخ اللينك القصير</button>' +
+        '<button type="button" class="btn btn-soft" id="pvCopy2">🔗 انسخ اللينك</button>' +
         '<a class="btn btn-soft" id="pvOpen" href="#" target="_blank" rel="noopener">افتح بالسعر ده ↗</a>' +
       '</div>';
     openModal('prodView');
@@ -1236,10 +1236,11 @@
     var warn = $('#mkConfirmWarn');
     if (warn) {
       warn.innerHTML =
-        '<b>قبل ما تأكد: </b>' +
+        '<b>⚠️ اقرا ده قبل ما تأكد:</b>' +
+        '<br>• لو أكدت الأوردر، <b>قيمة الشحن ' + money(ship) + ' هتتخصم منك</b> لو العميل مستلمش الطلب.' +
         '<br>• الأوردر هيطلع <b>بدون تأكيد مع العميل</b> (مش هنكلمه يتأكد).' +
-        '<br>• لو العميل مستلمش الطلب: <b>قيمة الشحن ' + money(ship) + ' هتتخصم منك</b>.' +
-        '<br>• ومدة الشحن بتقل <b>يوم واحد</b> عشان تطلع أسرع.';
+        '<br>• مدة الشحن بتقل <b>يوم واحد</b> عشان تطلع أسرع.' +
+        '<br>• لما تدوس «فهمت خلاص» الأوردر بيتسجل مؤكد و<b>الأدمن بيوصله إشعار</b>.';
     }
     openModal('mkConfirmDlg');
   }
@@ -1258,12 +1259,12 @@
     var btn = $('#mkConfirmGo');
     btn.disabled = true; btn.textContent = 'بنأكد…';
     SB.marketerConfirmOrder(id).then(function () {
-      btn.disabled = false; btn.textContent = 'أكد الأوردر';
+      btn.disabled = false; btn.textContent = 'فهمت خلاص ✅ أكد الأوردر';
       closeModal('mkConfirmDlg');
-      toast('الأوردر اتأكد ✅ هيطلع على طول');
+      toast('الأوردر اتأكد ✅ والأدمن وصله إشعار');
       refreshOrders();
     }).catch(function (x) {
-      btn.disabled = false; btn.textContent = 'أكد الأوردر';
+      btn.disabled = false; btn.textContent = 'فهمت خلاص ✅ أكد الأوردر';
       toast('مقدرناش نأكد: ' + (x.message || x));
     });
   });
@@ -1602,7 +1603,7 @@
           '<div class="mcat-actions">' +
             '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>' +
             '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
-            '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" aria-label="لينك قصير">🔗</button>' +
+            '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" aria-label="لينك المنتج">🔗</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -1640,7 +1641,7 @@
         return '• ' + p.name + ' — سعر ' + money(priceOf(p)) +
           (commOf(p) ? ' · عمولتك/قطعة +' + money(commOf(p)) : '') +
           (p.stock != null ? ' · متاح ' + Number(p.stock) + ' قطعة' : '') +
-          ' · لينك قصير: ' + (p.short_code || 'بيتولد لما تفتح المنتج');
+          ' · لينك المنتج: ' + (p.short_code || 'بيتولد لما تفتح المنتج');
       }).join('\n') + '\nتحب تطلب أي واحد فيهم؟ افتح الكتالوج واضغط «اطلب».';
     }
 
@@ -1665,8 +1666,8 @@
     }
     if (/لينك|رابط|كود|تتبع|referral/.test(t)) {
       return 'كود التتبع بتاعك: ' + ((ST.profile && ST.profile.ref_code) || '—') +
-        '\nلينك المتجر القصير: ' + shortForStore() +
-        '\nوفي كل منتج زرار 🔗 بتفتح منه «سعر البيع للعميل»: غيّر السعر، وخُد لينك قصير فيه السعر ده — وكل اللي يفتح اللينك يشوفه. أي أوردر ييجي من اللينكات دي بيتحسب لك.';
+        '\nلينك المتجر: ' + shortForStore() +
+        '\nوفي كل منتج زرار 🔗 بتفتح منه «سعر البيع للعميل»: غيّر السعر، وخُد لينك فيه السعر ده — وكل اللي يفتح اللينك يشوفه. أي أوردر ييجي من اللينكات دي بيتحسب لك.';
     }
     if (/قبض|سحب|تحويل|فلوس|دفع/.test(t)) {
       return 'التحويل بيتم بعد تأكيد العمولات على المحفظة أو الحساب اللي في بياناتك.\n' +
@@ -1720,7 +1721,7 @@
     }
     if (/ازاي|إزاي|شرح|بتشتغل|أبدأ|ابدأ/.test(t)) {
       return 'الطريق كله 6 خطوات:\n1) خُد كودك ولينك متجرك من «نظرة عامة».\n2) اختار منتج من الكتالوج.\n' +
-        '3) ابعت اللينك القصير أو سجّل الأوردر بنفسك.\n4) العميل يستلم.\n5) عمولتك تتأكد فور التسليم.\n6) اسحب من المحفظة.';
+        '3) ابعت اللينك أو سجّل الأوردر بنفسك.\n4) العميل يستلم.\n5) عمولتك تتأكد فور التسليم.\n6) اسحب من المحفظة.';
     }
     if (/سعر|بكام|كام/.test(t)) {
       var n = (ST.products || []).length;
@@ -1777,7 +1778,7 @@
   function renderAiSugg() {
     var box = $('#aiSugg');
     if (!box) return;
-    var S = ['رشّحلي منتج رابح', 'إزاي بتتحسب عمولتي؟', 'الشحن بكام؟', 'إمتى بقبض؟', 'ابعتلي اللينك القصير'];
+    var S = ['رشّحلي منتج رابح', 'إزاي بتتحسب عمولتي؟', 'الشحن بكام؟', 'إمتى بقبض؟', 'ابعتلي اللينك'];
     (ST.faq || []).slice(0, 3).forEach(function (f) { if (f.q) S.push(String(f.q).slice(0, 40)); });
     box.innerHTML = S.map(function (t) {
       return '<button type="button" class="ai-chip" data-aiq="' + esc(t) + '">' + esc(t) + '</button>';

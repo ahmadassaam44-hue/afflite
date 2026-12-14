@@ -889,3 +889,25 @@ img, video, iframe{max-width:100%}
   .filt-price input, .sort-box select{background:#151a2e; border-color:#2b3355; color:#e8ecff}
   .filt-toggle{background:#151a2e; border-color:#2b3355; color:#e8ecff}
 }
+
+/* ============================================================================
+   هيدر متجر المسوّق: من غير خلفية بنفسجي — الصور واخدة المساحة كلها
+   ========================================================================== */
+.mk-hero-wrap{padding-inline:clamp(.4rem,1.5vw,.9rem)}
+.shop-hero{background:none !important; box-shadow:none !important; padding:0 !important; border-radius:0; margin:0 0 .8rem}
+.shop-hero .hero-wa{position:absolute; inset-inline-start:.5rem; top:.5rem; z-index:4}
+.hero-trends{gap:.55rem}
+.hero-trends .hz{
+  border:0 !important; background:#eef0f8 !important; border-radius:16px !important;
+  height:clamp(170px,20vw,265px) !important; overflow:hidden;
+}
+.hero-trends .hz img{
+  width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:center; mix-blend-mode:normal !important;
+  background:transparent !important;
+}
+.hero-trends .hz-cap{background:linear-gradient(to top,rgba(6,8,22,.88),rgba(6,8,22,0))}
+.hero-trends .hz-badge{background:rgba(255,255,255,.95); color:#20263f}
+@media (max-width:700px){
+  .hero-trends .hz{height:clamp(112px,31vw,168px) !important; border-radius:12px !important}
+}
