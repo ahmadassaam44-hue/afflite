@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:00:49Z",
+ "at": "2026-12-14T01:48:01Z",
  "steps": [
   {
    "step": "migration",
@@ -219,6 +219,10 @@
    "ok": true
   },
   {
+   "step": "team_ref_admin_stats_20270224",
+   "ok": true
+  },
+  {
    "step": "admin_rpc_smoke",
    "ok": true
   },
@@ -376,7 +380,8 @@
   },
   {
    "step": "t_admin_update_noop",
-   "ok": true
+   "ok": false,
+   "error": "{\"message\":\"Failed to run sql query: ERROR:  42883: function public.admin_update_product(text, text, numeric, numeric, numeric, numeric, text, boolean) does not exist\\nLINE 1: select set_config('request.jwt.claims', '{\\\"email\\\":\\\"admin@lang.com\\\"}', false); select public.admin_update_product((select uid from public.products order by rank_num nulls last limit 1), null::text, null::numeric, null::nu"
   },
   {
    "step": "app_admins_list",
@@ -522,7 +527,7 @@
  "ov_smoke": [
   {
    "s": {
-    "users": 4,
+    "users": 5,
     "stores": 2,
     "landings": 2
    }
@@ -558,12 +563,16 @@
      "payouts": 0,
      "products": 159,
      "settings": 14,
-     "marketers": 2,
+     "marketers": 3,
      "customer_cashback": 4
     },
     "emails": [
      {
       "e": "asd@gmail.com",
+      "n": 1
+     },
+     {
+      "e": "zxc@gmail.com",
       "n": 1
      },
      {
@@ -584,8 +593,8 @@
      "version": "1.3"
     },
     "auth_diag": {
-     "users": 4,
-     "identities": 4,
+     "users": 5,
+     "identities": 5,
      "auth_triggers": []
     },
     "null_diff": null,
@@ -628,7 +637,7 @@
     "categories_all": 9,
     "cust_cb_lookup": "{\"ok\": true, \"paid\": 0, \"rows\": [], \"phone\": \"01000000000\", \"pending\": 0, \"available\": 0}",
     "admin_customers": 4,
-    "admin_marketers": 2,
+    "admin_marketers": 3,
     "auth_users_cols": [
      "instance_id:uuid",
      "id:uuid",
@@ -666,7 +675,7 @@
      "deleted_at:timestamp with time zone",
      "is_anonymous:boolean"
     ],
-    "admin_users_list": 4,
+    "admin_users_list": 5,
     "auth_identities_cols": [
      "provider_id:text",
      "user_id:uuid",
@@ -686,8 +695,8 @@
  "ai_live_start": [
   {
    "r": {
-    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
-    "req": 129,
+    "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
+    "req": 130,
     "model": "gemini-3.5-flash",
     "provider": "google"
    }
@@ -724,6 +733,13 @@
  ],
  "ai_dbg_jobs": [
   {
+   "id": "131aacb0-4f2b-4194-aea8-d6de9d911460",
+   "status": "done",
+   "err": "",
+   "req_id": 130,
+   "model": "gemini-3.5-flash"
+  },
+  {
    "id": "26c84be3-e21a-4090-9ecd-d14c53959ffb",
    "status": "done",
    "err": "",
@@ -736,16 +752,14 @@
    "err": "",
    "req_id": 128,
    "model": "gemini-3.5-flash"
-  },
-  {
-   "id": "21e783fd-c088-4afc-b5fb-8a6c7ee95187",
-   "status": "done",
-   "err": "",
-   "req_id": 127,
-   "model": "gemini-3.5-flash"
   }
  ],
  "ai_dbg_resp": [
+  {
+   "id": 130,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qPrx4daLr5skd7ktg86452tAxZG/a4P/0ljijAWjQTCPMjMyyVP30OHOUyUtg1"
+  },
   {
    "id": 129,
    "status_code": 200,
@@ -755,11 +769,6 @@
    "id": 128,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66EMTQsFwfU/ISSKXEW4HdszPXl0xvsyZSwW5UeL9AEfkT0bACyF+CcdBOi7eOC"
-  },
-  {
-   "id": 127,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tYf8/mwbimzE4soBjQoMYNrCd5iKWaI30cEaxdO95BnKTmPjhD4wkRB9iun+QbZp+CeW+VvRhH5WZq5V3mjpIsuCo"
   }
  ],
  "ai_live_poll4": [
@@ -800,6 +809,11 @@
  ],
  "ai_dbg_resp2": [
   {
+   "id": 130,
+   "status_code": 200,
+   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vgO3GwwJze9QIzknfEFaGjW1ga+qPrx4daLr5skd7ktg86452tAxZG/a4P/0ljijAWjQTCPMjMyyVP30OHOUyUtg1"
+  },
+  {
    "id": 129,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3szTdE3G2oXOckNW6oLJ2eIgQXvFYyG2+rdorYIijdXVoRDoAHPw8wfRJWS99HgqKFozPPPjioawOpRRxpMYYvJZ8u"
@@ -808,11 +822,6 @@
    "id": 128,
    "status_code": 200,
    "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"Eq0BCqoBAVjVB3vxvdBr0laCCvZFA+LEEYgqK+de66EMTQsFwfU/ISSKXEW4HdszPXl0xvsyZSwW5UeL9AEfkT0bACyF+CcdBOi7eOC"
-  },
-  {
-   "id": 127,
-   "status_code": 200,
-   "c": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"تمام\",\n            \"thoughtSignature\": \"EqwBCqkBAVjVB3tYf8/mwbimzE4soBjQoMYNrCd5iKWaI30cEaxdO95BnKTmPjhD4wkRB9iun+QbZp+CeW+VvRhH5WZq5V3mjpIsuCo"
   }
  ],
  "ai_cfg": [
@@ -838,6 +847,12 @@
    "status": "done",
    "err": "",
    "model": "gemini-3.5-flash",
+   "created_at": "2026-12-14 01:48:44.377829+00"
+  },
+  {
+   "status": "done",
+   "err": "",
+   "model": "gemini-3.5-flash",
    "created_at": "2026-12-14 01:01:31.490645+00"
   },
   {
@@ -845,12 +860,6 @@
    "err": "",
    "model": "gemini-3.5-flash",
    "created_at": "2026-12-13 23:47:45.853621+00"
-  },
-  {
-   "status": "done",
-   "err": "",
-   "model": "gemini-3.5-flash",
-   "created_at": "2026-12-13 21:23:07.78363+00"
   }
  ],
  "admin_accounts": [
@@ -867,14 +876,14 @@
  ],
  "auth_insert": [
   {
-   "id": "b4279e0a-29d1-48e6-adda-2b6e5e5ae28c",
+   "id": "d9c7eabb-0925-4c91-afb0-09f23fa9b851",
    "email": "smoke-user@test.local",
    "pw_ok": true
   }
  ],
  "auth_identity": [
   {
-   "user_id": "b4279e0a-29d1-48e6-adda-2b6e5e5ae28c"
+   "user_id": "d9c7eabb-0925-4c91-afb0-09f23fa9b851"
   }
  ],
  "short_codes": [
@@ -900,7 +909,7 @@
   ],
   "marketers": [
    {
-    "n": 2
+    "n": 3
    }
   ],
   "profiles": [
@@ -1065,19 +1074,19 @@
   },
   {
    "tablename": "notifications",
-   "policyname": "notifs_own_read"
-  },
-  {
-   "tablename": "notifications",
    "policyname": "notifs_own_update"
   },
   {
-   "tablename": "orders",
-   "policyname": "orders_public_insert"
+   "tablename": "notifications",
+   "policyname": "notifs_own_read"
   },
   {
    "tablename": "orders",
    "policyname": "orders_owner_select"
+  },
+  {
+   "tablename": "orders",
+   "policyname": "orders_public_insert"
   },
   {
    "tablename": "orders",
@@ -1101,11 +1110,15 @@
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_insert"
+   "policyname": "pr_select"
   },
   {
    "tablename": "product_requests",
-   "policyname": "pr_select"
+   "policyname": "pr_insert"
+  },
+  {
+   "tablename": "product_views",
+   "policyname": "public write"
   },
   {
    "tablename": "product_views",
@@ -1116,11 +1129,11 @@
    "policyname": "public update"
   },
   {
-   "tablename": "product_views",
-   "policyname": "public write"
+   "tablename": "products",
+   "policyname": "public read"
   },
   {
-   "tablename": "products",
+   "tablename": "reviews",
    "policyname": "public read"
   },
   {
@@ -1129,15 +1142,11 @@
   },
   {
    "tablename": "reviews",
-   "policyname": "public insert"
-  },
-  {
-   "tablename": "reviews",
-   "policyname": "public read"
-  },
-  {
-   "tablename": "reviews",
    "policyname": "reviews_public_write"
+  },
+  {
+   "tablename": "reviews",
+   "policyname": "public insert"
   },
   {
    "tablename": "services",
@@ -1367,17 +1376,11 @@
    "n": 1
   }
  ],
- "t_admin_update_noop": [
-  {
-   "ok": {
-    "ok": true
-   }
-  }
- ],
+ "t_admin_update_noop": null,
  "app_admins": [
   {
    "email": "admin@lang.com",
-   "created_at": "2026-12-14 01:01:27.435896+00"
+   "created_at": "2026-12-14 01:48:39.870319+00"
   }
  ],
  "admin_auth_user": [
@@ -1391,7 +1394,7 @@
  ],
  "auth_users_total": [
   {
-   "n": 4
+   "n": 5
   }
  ],
  "mk_profile_cols": [
@@ -1414,9 +1417,9 @@
     "email": "smoke-prof@test.local",
     "phone": "01011112222",
     "status": "approved",
-    "ref_code": "3C5D5DF",
+    "ref_code": "5AFCE97",
     "whatsapp": "01011112222",
-    "created_at": "2026-12-14T01:03:39.907043+00:00",
+    "created_at": "2026-12-14T01:50:53.088566+00:00",
     "clicks_count": 0,
     "orders_count": 0,
     "paid_commission": 0,
@@ -1597,7 +1600,7 @@
  ],
  "t_admin_lists": [
   {
-   "marketers": 2,
+   "marketers": 3,
    "is_admin": "true",
    "del_fn": "admin_order_delete"
   }
@@ -1660,8 +1663,8 @@
  "t_product_money": [
   {
    "v": {
-    "cashback": 17,
-    "commission": 0
+    "cashback": 70,
+    "commission": 70
    }
   }
  ],
@@ -1713,7 +1716,7 @@
  ],
  "t_ensure_marketer": [
   {
-   "rc": "38CDC93"
+   "rc": "5F5FB93"
   }
  ],
  "t_cleanup_smoke": [
