@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:18:54Z",
+ "at": "2026-12-14T00:47:33Z",
  "fn": [
   {
    "proname": "admin_set_discount",
@@ -2957,6 +2957,155 @@
    "probe_orders": 0,
    "probe_payouts": 0,
    "all_notifs": 2
+  }
+ ],
+ "mk_src": [
+  {
+   "proname": "am_i_marketer",
+   "args": "",
+   "prosrc": "\n  select exists (\n    select 1 from public.marketers m\n     where lower(m.email) = lower(coalesce(auth.jwt() ->> 'email', '')))\n"
+  }
+ ],
+ "mk_tables": [
+  {
+   "c": "marketer_products.active boolean"
+  },
+  {
+   "c": "marketer_products.bullets jsonb"
+  },
+  {
+   "c": "marketer_products.color text"
+  },
+  {
+   "c": "marketer_products.colors jsonb"
+  },
+  {
+   "c": "marketer_products.created_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_products.description text"
+  },
+  {
+   "c": "marketer_products.id bigint"
+  },
+  {
+   "c": "marketer_products.image_url text"
+  },
+  {
+   "c": "marketer_products.images jsonb"
+  },
+  {
+   "c": "marketer_products.material text"
+  },
+  {
+   "c": "marketer_products.name text"
+  },
+  {
+   "c": "marketer_products.old_price numeric"
+  },
+  {
+   "c": "marketer_products.place text"
+  },
+  {
+   "c": "marketer_products.price numeric"
+  },
+  {
+   "c": "marketer_products.qty_offers jsonb"
+  },
+  {
+   "c": "marketer_products.ref_code text"
+  },
+  {
+   "c": "marketer_products.sizes jsonb"
+  },
+  {
+   "c": "marketer_products.sort integer"
+  },
+  {
+   "c": "marketer_products.source_uid text"
+  },
+  {
+   "c": "marketer_products.stock numeric"
+  },
+  {
+   "c": "marketer_products.updated_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_products.views bigint"
+  },
+  {
+   "c": "marketer_products.warranty text"
+  },
+  {
+   "c": "marketer_stores.active boolean"
+  },
+  {
+   "c": "marketer_stores.banner jsonb"
+  },
+  {
+   "c": "marketer_stores.created_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_stores.footer jsonb"
+  },
+  {
+   "c": "marketer_stores.images jsonb"
+  },
+  {
+   "c": "marketer_stores.name text"
+  },
+  {
+   "c": "marketer_stores.pixels jsonb"
+  },
+  {
+   "c": "marketer_stores.ref_code text"
+  },
+  {
+   "c": "marketer_stores.support_phone text"
+  },
+  {
+   "c": "marketer_stores.support_wa text"
+  },
+  {
+   "c": "marketer_stores.tagline text"
+  },
+  {
+   "c": "marketer_stores.theme text"
+  },
+  {
+   "c": "marketer_stores.updated_at timestamp with time zone"
+  },
+  {
+   "c": "marketer_stores.views bigint"
+  }
+ ],
+ "mk_fns2": [
+  {
+   "proname": "admin_marketer_delete"
+  },
+  {
+   "proname": "admin_marketers"
+  },
+  {
+   "proname": "am_i_marketer"
+  },
+  {
+   "proname": "fn_marketer_order_count"
+  },
+  {
+   "proname": "marketer_confirm_order"
+  },
+  {
+   "proname": "my_ensure_marketer"
+  },
+  {
+   "proname": "orders_notify_marketer"
+  },
+  {
+   "proname": "payouts_notify_marketer"
+  },
+  {
+   "proname": "products_notify_marketers"
   }
  ],
  "users_now": [
