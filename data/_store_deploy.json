@@ -1,10 +1,31 @@
 {
- "at": "2026-12-15T02:26:23Z",
+ "at": "2026-12-15T02:31:49Z",
  "targets": {
   "lang": {
-   "at": "2026-12-15T02:26:23Z",
+   "at": "2026-12-15T02:31:49Z",
    "uploaded": 55,
-   "failed": [],
+   "failed": [
+    [
+     "/htdocs/assets/logo-affiliate.png",
+     "verify/upload: hash still differs after repair attempt 3"
+    ],
+    [
+     "/htdocs/assets/icons/icon-180.png",
+     "verify/upload: hash still differs after repair attempt 3"
+    ],
+    [
+     "/htdocs/assets/icons/icon-192.png",
+     "verify/upload: hash still differs after repair attempt 3"
+    ],
+    [
+     "/htdocs/assets/icons/icon-512.png",
+     "verify/upload: 550 Can't open /htdocs/assets/icons/icon-512.png: Permission denied"
+    ],
+    [
+     "/htdocs/assets/icons/icon-maskable-512.png",
+     "verify/upload: hash still differs after repair attempt 3"
+    ]
+   ],
    "checks": {
     ".htaccess": {
      "sha256_local": "aaf52a59ba677c68b8b709a4c8717cc667c249f4f4f3bbc0e330d41b066420b6",
@@ -253,8 +274,8 @@
     },
     "assets/icons/favicon-32.png": {
      "sha256_local": "23845f0589cb4863ddf61c8ca0cb6e612a4652b8067a753d8147c3494567d6b7",
-     "sha256_remote": "e1ec1ec36b777943af98dd89cc47bda547d658146ddcd12bb15e061937072b0b",
-     "same": false
+     "sha256_remote": "23845f0589cb4863ddf61c8ca0cb6e612a4652b8067a753d8147c3494567d6b7",
+     "same": true
     },
     "assets/icons/icon-180.png": {
      "sha256_local": "ced4cbb85a072206aff724c389e4ba967a8bcd0f9fe7dc1a17f48718f0c4861b",
@@ -298,10 +319,9 @@
    "root": "/htdocs",
    "removed_stale": [],
    "verified_files": 55,
-   "verified_same": 49,
+   "verified_same": 50,
    "verified_diff": [
     "assets/logo-affiliate.png",
-    "assets/icons/favicon-32.png",
     "assets/icons/icon-180.png",
     "assets/icons/icon-192.png",
     "assets/icons/icon-512.png",
@@ -310,7 +330,28 @@
   }
  },
  "uploaded": 55,
- "failed": [],
+ "failed": [
+  [
+   "/htdocs/assets/logo-affiliate.png",
+   "verify/upload: hash still differs after repair attempt 3"
+  ],
+  [
+   "/htdocs/assets/icons/icon-180.png",
+   "verify/upload: hash still differs after repair attempt 3"
+  ],
+  [
+   "/htdocs/assets/icons/icon-192.png",
+   "verify/upload: hash still differs after repair attempt 3"
+  ],
+  [
+   "/htdocs/assets/icons/icon-512.png",
+   "verify/upload: 550 Can't open /htdocs/assets/icons/icon-512.png: Permission denied"
+  ],
+  [
+   "/htdocs/assets/icons/icon-maskable-512.png",
+   "verify/upload: hash still differs after repair attempt 3"
+  ]
+ ],
  "checks": {
   ".htaccess": {
    "sha256_local": "aaf52a59ba677c68b8b709a4c8717cc667c249f4f4f3bbc0e330d41b066420b6",
@@ -559,8 +600,8 @@
   },
   "assets/icons/favicon-32.png": {
    "sha256_local": "23845f0589cb4863ddf61c8ca0cb6e612a4652b8067a753d8147c3494567d6b7",
-   "sha256_remote": "e1ec1ec36b777943af98dd89cc47bda547d658146ddcd12bb15e061937072b0b",
-   "same": false
+   "sha256_remote": "23845f0589cb4863ddf61c8ca0cb6e612a4652b8067a753d8147c3494567d6b7",
+   "same": true
   },
   "assets/icons/icon-180.png": {
    "sha256_local": "ced4cbb85a072206aff724c389e4ba967a8bcd0f9fe7dc1a17f48718f0c4861b",
