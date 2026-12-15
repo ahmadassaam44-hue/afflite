@@ -324,7 +324,7 @@
   /* ---------- الشريط العلوي: شريط متحرك بلون واحد ---------- */
   var _mqDone = false;
   function marqueeTopbar() {
-    var bar = document.querySelector('.topbar');
+    var bar = document.querySelector('.topbar') || document.querySelector('.promo-strip');
     if (!bar || _mqDone) return;
     var promo = bar.querySelector('.tb-promo');
     var links = bar.querySelector('.tb-links');
@@ -458,8 +458,8 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><span class="logo-mark">L</span>' +
-              '<span><b>لانج-lang</b></span></a>' +
+            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20270124a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
+              '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
           '<div class="foot-col"><h4>' + esc(T('foot.store', 'المتجر')) + '</h4>' +
@@ -760,8 +760,8 @@
       var track = hs.querySelector('.hs-track');
       var prev = hs.querySelector('.hs-prev'), next = hs.querySelector('.hs-next');
       if (!track) return;
-      /* الاتجاه معكوس: الشريط بيمشي من الشمال لليمين (‹ يرجّع، › يقدّم) */
-      track.setAttribute('dir', 'ltr');
+      /* ترتيب RTL: أول منتج يبدأ من اليمين، والسهم الأيسر يقدّم للسحب لليسار. */
+      track.setAttribute('dir', 'rtl');
       function step(dir) {
         var card = track.querySelector('.card');
         var w = card ? card.getBoundingClientRect().width + 14 : 240;
@@ -769,13 +769,16 @@
         if (typeof track.scrollBy === 'function') track.scrollBy({ left: by, behavior: 'smooth' });
         else track.scrollLeft = (track.scrollLeft || 0) + by;
       }
-      prev && prev.addEventListener('click', function () { step(-1); });
-      next && next.addEventListener('click', function () { step(1); });
+      prev && prev.addEventListener('click', function () { step(1); });
+      next && next.addEventListener('click', function () { step(-1); });
       function upd() {
-        var sl = Math.max(0, track.scrollLeft);
         var max = Math.max(0, track.scrollWidth - track.clientWidth - 4);
-        if (prev) prev.classList.toggle('off', sl <= 4);
-        if (next) next.classList.toggle('off', sl >= max);
+        /* دعم اختلاف scrollLeft بين محركات المتصفح في حاويات RTL */
+        var sl = track.scrollLeft;
+        var atStart = Math.abs(sl) <= 4;
+        var atEnd = Math.abs(Math.abs(sl) - max) <= 4 || Math.abs(sl) >= max - 4;
+        if (prev) prev.classList.toggle('off', atEnd);
+        if (next) next.classList.toggle('off', atStart);
       }
       track.addEventListener('scroll', upd);
       setTimeout(upd, 300);

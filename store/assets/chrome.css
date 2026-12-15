@@ -1259,30 +1259,33 @@ body{background:var(--ds-bg)}
 
 /* ---- الشريط العلوي المتحرك ---- */
 .topbar .tb-links{display:none !important}
-.topbar.mq-bar{
+.topbar.mq-bar, .promo-strip.mq-bar{
   display:block !important; position:relative; overflow:hidden;
   background:var(--ds-ink) !important; color:#f4f5fb !important;
   border:0 !important; padding:.42rem 0 !important; text-align:start;
 }
-.topbar.mq-bar .tb-promo.mq-track{
+.topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
   display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
   align-items:center !important; gap:2.4rem !important;
   width:max-content !important; min-width:max-content;
   white-space:nowrap; padding-inline-start:1rem;
   animation:dsMq 34s linear infinite; will-change:transform;
 }
-.topbar.mq-bar .tb-promo.mq-track > a{
+.topbar.mq-bar .tb-promo.mq-track > a, .promo-strip.mq-bar .tb-promo.mq-track > a{
   display:inline-flex !important; align-items:center; gap:.35rem;
   color:#ffffff !important; font-size:.76rem !important; font-weight:800;
   text-decoration:none; white-space:nowrap;
 }
-.topbar.mq-bar .tb-promo.mq-track > a span{
+.topbar.mq-bar .tb-promo.mq-track > a span, .promo-strip.mq-bar .tb-promo.mq-track > a span{
   display:inline !important; color:#aab0c8 !important; font-size:.72rem; font-weight:600;
 }
-.topbar.mq-bar .tb-promo .ps-dot{display:none !important}
+.topbar.mq-bar .tb-promo .ps-dot, .promo-strip.mq-bar .tb-promo .ps-dot{display:none !important}
+.promo-strip.mq-bar{overflow:hidden; padding:0; background:var(--ds-ink) !important}
+.promo-strip.mq-bar .promo-in{display:block; max-width:none; padding:.42rem 0; overflow:hidden}
+.promo-strip.mq-bar:hover .mq-track{animation-play-state:paused}
 .topbar.mq-bar:hover .mq-track{animation-play-state:paused}
 @keyframes dsMq{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){ .topbar.mq-bar .tb-promo.mq-track{animation:none} }
+@media (prefers-reduced-motion:reduce){ .topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{animation:none} }
 
 /* ---- الهيدر: سطر واحد (لوجو + بحث + أيقونات) ---- */
 header.site{
@@ -1495,8 +1498,8 @@ input:focus, select:focus, textarea:focus{
   .hero-tile img{height:96px}
 }
 
-/* شريط المنتجات الأفقي: اتجاه ثابت من الشمال لليمين والكروت نفسها RTL */
-.hs-track{direction:ltr}
+/* شرائح المنتجات RTL: تبدأ من اليمين وتتحرك لليسار، سهم بكل طرف */
+.hs-track{direction:rtl !important; padding-left:.1rem !important; padding-right:.1rem !important}
 .hs-track > .card, .hs-track > *{direction:rtl}
 
 /* ==========================================================
@@ -1506,7 +1509,7 @@ input:focus, select:focus, textarea:focus{
 @media (min-width:1025px){
   header.site .header-in{
     display:grid !important;
-    grid-template-columns:56px minmax(0,1fr) auto !important;
+    grid-template-columns:80px minmax(0,1fr) auto !important;
     align-items:center !important; gap:.8rem !important;
   }
   header.site .logo{justify-self:start}
@@ -1517,21 +1520,24 @@ input:focus, select:focus, textarea:focus{
   header.site .nav-actions{justify-self:end !important; margin:0 !important}
 }
 
-/* أسهم شريط المنتجات: الاتنين على الشمال */
+/* سهم رجوع على اليمين وسهم متابعة على الشمال */
 .hslide{position:relative; padding-left:0}
-.hslide .hs-btn{
-  position:absolute !important; top:50%; transform:translateY(-50%);
-  z-index:5; background:rgba(255,255,255,.96) !important;
-  box-shadow:0 6px 18px rgba(18,20,43,.16) !important;
-}
-.hslide .hs-prev{left:.3rem !important; right:auto !important}
-.hslide .hs-next{left:3rem !important; right:auto !important}
-.hs-track{padding-left:6.2rem !important}
-@media (max-width:900px){
-  .hslide .hs-btn{display:none !important}
-  .hs-track{padding-left:.1rem !important}
-}
+.hslide .hs-btn{z-index:5; flex:0 0 36px; width:36px; height:36px}
+.hslide .hs-prev{order:0}
+.hslide .hs-track{order:1}
+.hslide .hs-next{order:2}
+@media (max-width:900px){.hslide .hs-btn{display:none !important}}
 
 /* هيكل تحميل على شكل كروت في سطر */
 .sk-row{display:flex; gap:.8rem; overflow:hidden; margin:.6rem 0 1rem}
 .sk-row .sk-card{flex:0 0 210px; width:210px; height:280px}
+
+/* شعار Lang Affiliate الجديد على كل هيدرات المتجر العامة */
+header.site .logo{display:flex !important; align-items:center; justify-content:center; flex:0 0 auto}
+header.site .site-logo-img{display:block; width:76px; height:56px; object-fit:contain}
+@media (max-width:700px){header.site .site-logo-img{width:58px;height:44px}}
+
+.ds-logo .dash-logo-img{display:block;width:82px;height:58px;object-fit:contain}
+.foot-logo .foot-logo-img{display:block;width:120px;height:82px;object-fit:contain}
+
+@media (min-width:1025px){header.site .header-in{grid-template-columns:80px minmax(0,1fr) auto !important}}
