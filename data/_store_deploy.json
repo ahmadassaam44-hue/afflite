@@ -1,10 +1,14 @@
 {
- "at": "2026-12-15T21:13:09Z",
+ "at": "2026-12-15T21:17:56Z",
  "targets": {
   "lang": {
-   "at": "2026-12-15T21:13:09Z",
-   "uploaded": 67,
+   "at": "2026-12-15T21:17:56Z",
+   "uploaded": 68,
    "failed": [
+    [
+     "/lang.great-site.net/htdocs/assets/lang-logo-footer-v2.png",
+     "verify/upload: hash still differs after repair attempt 3"
+    ],
     [
      "/lang.great-site.net/htdocs/assets/lang-logo-purple-footer.png",
      "verify/upload: hash still differs after repair attempt 3"
@@ -51,8 +55,8 @@
      "same": true
     },
     "account.html": {
-     "sha256_local": "62097fe78accc627124e9a4c05c559b46e640e01df56888669433c32a98c4222",
-     "sha256_remote": "62097fe78accc627124e9a4c05c559b46e640e01df56888669433c32a98c4222",
+     "sha256_local": "67ad4d7d0d110766f7b21ac29fca4473991a4a1699f895bc421f07c3325787c1",
+     "sha256_remote": "67ad4d7d0d110766f7b21ac29fca4473991a4a1699f895bc421f07c3325787c1",
      "same": true
     },
     "admin.html": {
@@ -71,8 +75,8 @@
      "same": true
     },
     "cash.html": {
-     "sha256_local": "1a56da066d8bf932072d146c5c08de6328ee000fb3dcb6fbe3e310f2c196c634",
-     "sha256_remote": "1a56da066d8bf932072d146c5c08de6328ee000fb3dcb6fbe3e310f2c196c634",
+     "sha256_local": "47dcb3c572f42537cfb81a3a1ce2981e917dea24452977efeda25491b2865107",
+     "sha256_remote": "47dcb3c572f42537cfb81a3a1ce2981e917dea24452977efeda25491b2865107",
      "same": true
     },
     "category.html": {
@@ -230,6 +234,11 @@
      "sha256_remote": "504b15608cc0592517abab42be8dfc1c8f4ba3084e1e71dcc20b2de2f40319c8",
      "same": true
     },
+    "assets/lang-logo-footer-v2.png": {
+     "sha256_local": "9d1f2c5f723dccd3f4eb7121b8a98d01014a97c29250edfc4da40e4fcbcda8b9",
+     "sha256_remote": "f0f9f90221a4f07ea2feb0d848b76f188b1ff225f102e0483015d9f0859eb378",
+     "same": false
+    },
     "assets/lang-logo-purple-footer.png": {
      "sha256_local": "9d1f2c5f723dccd3f4eb7121b8a98d01014a97c29250edfc4da40e4fcbcda8b9",
      "sha256_remote": "f0f9f90221a4f07ea2feb0d848b76f188b1ff225f102e0483015d9f0859eb378",
@@ -276,8 +285,8 @@
      "same": true
     },
     "assets/store.js": {
-     "sha256_local": "e00aa79a0e5b679d997d4d14a282cf5ad3ae464af9b35a8dd7cb8fb0e2bc21da",
-     "sha256_remote": "e00aa79a0e5b679d997d4d14a282cf5ad3ae464af9b35a8dd7cb8fb0e2bc21da",
+     "sha256_local": "f14966796719e27bb797fb9ed9965adacbd5bf5dfdf45f675b38153bfdef9c5e",
+     "sha256_remote": "f14966796719e27bb797fb9ed9965adacbd5bf5dfdf45f675b38153bfdef9c5e",
      "same": true
     },
     "assets/storefoot.js": {
@@ -363,9 +372,10 @@
    "root": "/lang.great-site.net/htdocs",
    "transport": "ftps",
    "removed_stale": [],
-   "verified_files": 61,
+   "verified_files": 62,
    "verified_same": 54,
    "verified_diff": [
+    "assets/lang-logo-footer-v2.png",
     "assets/lang-logo-purple-footer.png",
     "assets/lang-logo-purple.png",
     "assets/icons/favicon-purple-32.png",
@@ -384,8 +394,12 @@
    ]
   }
  },
- "uploaded": 67,
+ "uploaded": 68,
  "failed": [
+  [
+   "/lang.great-site.net/htdocs/assets/lang-logo-footer-v2.png",
+   "verify/upload: hash still differs after repair attempt 3"
+  ],
   [
    "/lang.great-site.net/htdocs/assets/lang-logo-purple-footer.png",
    "verify/upload: hash still differs after repair attempt 3"
@@ -432,8 +446,8 @@
    "same": true
   },
   "account.html": {
-   "sha256_local": "62097fe78accc627124e9a4c05c559b46e640e01df56888669433c32a98c4222",
-   "sha256_remote": "62097fe78accc627124e9a4c05c559b46e640e01df56888669433c32a98c4222",
+   "sha256_local": "67ad4d7d0d110766f7b21ac29fca4473991a4a1699f895bc421f07c3325787c1",
+   "sha256_remote": "67ad4d7d0d110766f7b21ac29fca4473991a4a1699f895bc421f07c3325787c1",
    "same": true
   },
   "admin.html": {
@@ -452,8 +466,8 @@
    "same": true
   },
   "cash.html": {
-   "sha256_local": "1a56da066d8bf932072d146c5c08de6328ee000fb3dcb6fbe3e310f2c196c634",
-   "sha256_remote": "1a56da066d8bf932072d146c5c08de6328ee000fb3dcb6fbe3e310f2c196c634",
+   "sha256_local": "47dcb3c572f42537cfb81a3a1ce2981e917dea24452977efeda25491b2865107",
+   "sha256_remote": "47dcb3c572f42537cfb81a3a1ce2981e917dea24452977efeda25491b2865107",
    "same": true
   },
   "category.html": {
@@ -611,6 +625,11 @@
    "sha256_remote": "504b15608cc0592517abab42be8dfc1c8f4ba3084e1e71dcc20b2de2f40319c8",
    "same": true
   },
+  "assets/lang-logo-footer-v2.png": {
+   "sha256_local": "9d1f2c5f723dccd3f4eb7121b8a98d01014a97c29250edfc4da40e4fcbcda8b9",
+   "sha256_remote": "f0f9f90221a4f07ea2feb0d848b76f188b1ff225f102e0483015d9f0859eb378",
+   "same": false
+  },
   "assets/lang-logo-purple-footer.png": {
    "sha256_local": "9d1f2c5f723dccd3f4eb7121b8a98d01014a97c29250edfc4da40e4fcbcda8b9",
    "sha256_remote": "f0f9f90221a4f07ea2feb0d848b76f188b1ff225f102e0483015d9f0859eb378",
@@ -657,8 +676,8 @@
    "same": true
   },
   "assets/store.js": {
-   "sha256_local": "e00aa79a0e5b679d997d4d14a282cf5ad3ae464af9b35a8dd7cb8fb0e2bc21da",
-   "sha256_remote": "e00aa79a0e5b679d997d4d14a282cf5ad3ae464af9b35a8dd7cb8fb0e2bc21da",
+   "sha256_local": "f14966796719e27bb797fb9ed9965adacbd5bf5dfdf45f675b38153bfdef9c5e",
+   "sha256_remote": "f14966796719e27bb797fb9ed9965adacbd5bf5dfdf45f675b38153bfdef9c5e",
    "same": true
   },
   "assets/storefoot.js": {
