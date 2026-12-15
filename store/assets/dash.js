@@ -8,6 +8,47 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var SB = window.SB;
 
+  /* PWA: نافذة التثبيت تظهر مباشرة من أول ضغطة، مع إرشاد واضح للأجهزة التي لا تدعم prompt. */
+  var dashboardInstallEvent = null, dashboardInstallBusy = false;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    dashboardInstallEvent = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    dashboardInstallEvent = null;
+    $$('.dash-app-install').forEach(function (box) { box.classList.add('is-installed'); });
+  });
+  document.addEventListener('click', function (e) {
+    var button = e.target && e.target.closest ? e.target.closest('[data-install-app]') : null;
+    if (!button || dashboardInstallBusy) return;
+    e.preventDefault();
+    if (!dashboardInstallEvent) {
+      var help = $('.app-install-help', button.closest('.app-install-banner'));
+      if (help) { help.hidden = false; button.textContent = 'اتبع خطوات الإضافة للشاشة الرئيسية'; }
+      else toast('افتح من Chrome أو Safari واتبع خطوات إضافة الموقع للشاشة الرئيسية.');
+      return;
+    }
+    var promptEvent = dashboardInstallEvent;
+    dashboardInstallEvent = null;
+    dashboardInstallBusy = true;
+    try {
+      promptEvent.prompt();
+      Promise.resolve(promptEvent.userChoice).then(function (choice) {
+        dashboardInstallBusy = false;
+        if (choice && choice.outcome === 'accepted') toast('بنجهّز التطبيق… ✅');
+        else {
+          var help = $('.app-install-help', button.closest('.app-install-banner'));
+          if (help) help.hidden = false;
+        }
+      }).catch(function () { dashboardInstallBusy = false; });
+    } catch (err) { dashboardInstallBusy = false; }
+  });
+  if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) {
+    document.addEventListener('DOMContentLoaded', function () {
+      $$('.dash-app-install').forEach(function (box) { box.hidden = true; });
+    });
+  }
+
   var ST = {
     me: null, profile: null, orders: [], stats: null,
     comms: [], notifs: [], products: [],

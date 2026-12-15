@@ -1643,3 +1643,77 @@ header.site .nav-actions .ic-dl svg{display:block;width:23px;height:23px;fill:no
   .card .price{font-size:1rem}
   .card .card-actions a{font-size:.78rem;padding:.35rem}
 }
+
+/* الرئيسية الجديدة: مساحة عرض كبيرة يسارها واختصارات واضحة بجانبها، على نسق المتاجر الحديثة. */
+.hero.hero-slider:not([hidden]){display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);gap:12px;height:330px;overflow:visible;border-radius:22px}
+.hero-viewport{grid-column:2;grid-row:1;min-width:0;height:100%;overflow:hidden;border-radius:22px;background:#f5f4fa}
+.hero-track{border-radius:22px}
+.hero-slide{border-radius:22px}
+.hero-product-slide{padding:1rem 3.4rem}
+.hero-shortcuts{grid-column:1;grid-row:1;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:.6rem;min-width:0}
+.hero-shortcut{display:flex;align-items:center;gap:.7rem;min-width:0;padding:1rem;border:1px solid #e9e4f2;border-radius:18px;background:#fff;color:#25113d;text-decoration:none;box-shadow:0 5px 16px rgba(39,18,67,.06);transition:transform .18s,box-shadow .18s}
+.hero-shortcut:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(39,18,67,.12)}
+.hero-shortcut>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:.12rem;min-width:0}
+.hero-shortcut b{font-size:clamp(.88rem,1.2vw,1.05rem);font-weight:900;line-height:1.35}
+.hero-shortcut small{color:#767086;font-size:.75rem;font-weight:700;line-height:1.45}
+.hero-shortcut>i{font-style:normal;font-size:1.35rem;color:#6a36a2}
+.shortcut-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#ead8f3;color:#4b176f;font-size:1.35rem;font-weight:900}
+.hero-shortcut-deal{background:#35105b;border-color:#35105b;color:#fff}
+.hero-shortcut-deal small,.hero-shortcut-deal>i{color:#eadcf4}
+.hero-shortcut-deal .shortcut-icon{background:#d4a7e2;color:#35105b}
+.hero-shortcut-new{background:#f5edf7}
+.hero-shortcut-all .shortcut-icon{background:#f2e8f6}
+.hero-prev{left:12px;right:auto}
+.hero-next{right:calc(25% + 18px);left:auto}
+.hero-dots{left:37.5%}
+
+/* بطاقة تثبيت التطبيق — زر واحد يفتح نافذة التثبيت أو تعليمات الجهاز. */
+.app-install-banner{position:relative;display:flex;align-items:center;gap:1rem;margin:1rem 0 1.2rem;padding:1rem 1.2rem;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:20px;background:linear-gradient(105deg,#35105b 0%,#54207d 56%,#6b2c87 100%);color:#fff;box-shadow:0 10px 24px rgba(53,16,91,.15)}
+.app-install-banner:after{content:'';position:absolute;width:190px;height:190px;inset-inline-end:24%;top:-130px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.app-install-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid rgba(255,255,255,.32);border-radius:16px;background:rgba(255,255,255,.13);font-size:1.8rem;font-weight:900}
+.app-install-copy{display:flex;flex:1;flex-direction:column;gap:.18rem;min-width:0}
+.app-install-copy b{font-size:1.05rem;font-weight:900;line-height:1.4}
+.app-install-copy>span{color:#eadff1;font-size:.82rem;font-weight:700;line-height:1.55}
+.app-install-button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;flex:0 0 auto;min-height:44px;padding:.55rem 1rem;border:0;border-radius:13px;background:#fff;color:#35105b;font-family:inherit;font-size:.88rem;font-weight:900;cursor:pointer;box-shadow:0 5px 15px rgba(16,5,28,.18);transition:transform .15s,box-shadow .15s}
+.app-install-button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,5,28,.25)}
+.app-install-button>span{font-size:1.1rem}
+.app-install-help{flex:1 0 100%;margin:0;color:#f1e8f5;font-size:.78rem;font-weight:700;line-height:1.75}
+.dash-app-install{margin:0 0 .9rem}
+
+/* إبقاء مزايا الشحن والدفع في صف واحد على الموبايل. */
+.benefits.benefits-2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.55rem!important}
+.benefits.benefits-2 .benefit{display:flex;align-items:center;gap:.4rem;min-width:0;padding:.55rem .6rem!important}
+.benefits.benefits-2 .benefit>div{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;white-space:normal}
+.benefits.benefits-2 .benefit>div b{font-size:.83rem;line-height:1.4}
+.benefits.benefits-2 .benefit>div span{font-size:.7rem;line-height:1.35;color:#687087}
+
+/* نص البحث أسود حتى مع تفعيل الوضع الداكن في الجهاز. */
+header.site .search input,header.site .search input:focus{color:#111!important;-webkit-text-fill-color:#111!important;caret-color:#111!important}
+header.site .search input::placeholder{color:#7c829a!important;-webkit-text-fill-color:#7c829a!important}
+
+@media(max-width:700px){
+  .hero.hero-slider:not([hidden]){grid-template-columns:minmax(0,1fr);gap:.55rem;height:auto;overflow:visible;margin:8px auto 14px}
+  .hero-viewport{grid-column:1;grid-row:1;height:210px;border-radius:16px}
+  .hero-track,.hero-slide{border-radius:16px}
+  .hero-product-slide{padding:.65rem 2.7rem;gap:.55rem}
+  .hero-shortcuts{grid-column:1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:.35rem}
+  .hero-shortcut{gap:.35rem;justify-content:center;padding:.5rem .35rem;border-radius:13px;text-align:center}
+  .hero-shortcut>span:nth-child(2){align-items:center}
+  .hero-shortcut b{font-size:.72rem;white-space:nowrap}
+  .hero-shortcut small,.hero-shortcut>i{display:none}
+  .shortcut-icon{flex-basis:29px;width:29px;height:29px;border-radius:9px;font-size:1rem}
+  .hero-prev{left:6px;right:auto}
+  .hero-next{right:6px;left:auto}
+  .hero-dots{left:50%}
+  .benefits.benefits-2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.35rem!important}
+  .benefits.benefits-2 .benefit{gap:.28rem;padding:.42rem .38rem!important;border-radius:12px}
+  .benefits.benefits-2 .benefit>span:first-child{font-size:1.05rem!important}
+  .benefits.benefits-2 .benefit>div b{font-size:clamp(.62rem,2.8vw,.76rem);white-space:nowrap}
+  .benefits.benefits-2 .benefit>div span{display:none!important}
+  .app-install-banner{gap:.55rem;margin:.7rem 0 .9rem;padding:.7rem;border-radius:15px}
+  .app-install-icon{flex-basis:38px;width:38px;height:38px;border-radius:12px;font-size:1.35rem}
+  .app-install-copy b{font-size:clamp(.72rem,3.3vw,.88rem)}
+  .app-install-copy>span{font-size:.68rem;line-height:1.35}
+  .app-install-button{min-height:38px;padding:.45rem .6rem;border-radius:11px;font-size:.72rem;white-space:nowrap}
+}
+@media(max-width:420px){.benefits.benefits-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.benefits.benefits-2 .benefit{min-width:0}}

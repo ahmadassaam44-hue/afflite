@@ -3074,7 +3074,7 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest('#pwaInstall')) { e.preventDefault(); openInstall(); }
+      if (t.closest('#pwaInstall, [data-install-app]')) { e.preventDefault(); openInstall(); }
     });
   }
 
