@@ -21,17 +21,16 @@ jobs:
           fetch-depth: 0
       - name: تحقّق
         env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_HOST: ${{ secrets.FTP_HOST1 || secrets.FTP_Host1 || secrets.FTP_HOST_1 || secrets.FTP_SERVER1 || secrets.FTP_Server1 || secrets.FTP_HOSTNAME1 }}
+          FTP_USER: ${{ secrets.FTP_USER1 || secrets.FTP_Username1 || secrets.FTP_USER_1 || secrets.FTP_USERNAME1 }}
+          FTP_PASS: ${{ secrets.FTP_PASS1 || secrets.FTP_Password1 || secrets.FTP_PASS_1 || secrets.FTP_PASSWORD1 }}
         run: |
           python3 - <<'PY'
           import os, ftplib, posixpath, json, time, hashlib, io
           import os, ftplib, posixpath, json, time, hashlib, io
           HOST=os.environ['FTP_HOST']; USER=os.environ['FTP_USER']; PASS=os.environ['FTP_PASS']
-          _msg=(os.environ.get('COMMIT_MSG') or '').lower()
-          ROOTS=[('new','/htdocs')] if 'new-only' in _msg else [('main','/egytvpro.ct.ws/htdocs'),('new','/htdocs')]
+          # التحقق يقرأ Lang فقط؛ لا يفحص أو يرفع ملفات إلى الاستضافة القديمة.
+          ROOTS=[('lang','/htdocs')]
           root=ROOTS[0][1]
           files=['index.html','products.html','product.html','order.html','login.html','register.html',
                  'account.html','marketer.html','forgot.html','reset.html','sw.js','.htaccess',
