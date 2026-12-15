@@ -1523,9 +1523,9 @@ input:focus, select:focus, textarea:focus{
 /* سهم رجوع على اليمين وسهم متابعة على الشمال */
 .hslide{position:relative; padding-left:0}
 .hslide .hs-btn{z-index:5; flex:0 0 36px; width:36px; height:36px}
-.hslide .hs-prev{order:0}
+.hslide .hs-next{order:0}
 .hslide .hs-track{order:1}
-.hslide .hs-next{order:2}
+.hslide .hs-prev{order:2}
 @media (max-width:900px){.hslide .hs-btn{display:none !important}}
 
 /* هيكل تحميل على شكل كروت في سطر */
@@ -1580,7 +1580,7 @@ header.site .site-logo-img{display:block; width:76px; height:56px; object-fit:co
   box-shadow:0 5px 16px rgba(18,20,43,.16);cursor:pointer;place-items:center;
 }
 .hero-slider.has-multiple .hero-arrow{display:grid}
-.hero-prev{right:12px}.hero-next{left:12px}
+.hero-next{right:12px;left:auto}.hero-prev{left:12px;right:auto}
 .hero-dots{position:absolute;z-index:5;bottom:10px;left:50%;display:flex;gap:6px;transform:translateX(-50%)}
 .hero-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#9ca3af;cursor:pointer;transition:width .2s,background .2s}
 .hero-dot.on{width:22px;background:#5b4bff}
@@ -1590,6 +1590,32 @@ header.site .site-logo-img{display:block; width:76px; height:56px; object-fit:co
   .hero-product-art{flex-basis:44%;border-radius:13px}
   .hero-product-info{gap:.45rem}
   .hero-arrow{width:34px;height:34px;font-size:1.2rem}
-  .hero-prev{right:6px}.hero-next{left:6px}
+  .hero-next{right:6px;left:auto}.hero-prev{left:6px;right:auto}
 }
 @media(prefers-reduced-motion:reduce){.hero-track{scroll-behavior:auto}}
+
+/* الشريط شفاف بالكامل: المنتجات أو الصور فقط، بلا صندوق أبيض أو ظل */
+.hero.hero-slider{background:transparent !important;border:0 !important;box-shadow:none !important}
+.hero-slide,.hero-product-art,.hero-image-slide img{background:transparent !important}
+.hero-product-art{border-radius:0 !important}
+
+/* تقدّم سلايدر المنتجات من الزر اليمين، والرجوع من الزر الشمال */
+.hslide .hs-next{order:0}.hslide .hs-track{order:1}.hslide .hs-prev{order:2}
+.hs-track{scrollbar-width:none !important}
+.hs-track::-webkit-scrollbar{display:none !important;height:0 !important}
+.card-img.img-failed:before{content:'🛍️';font-size:2rem;opacity:.55}
+
+/* المزايا في صف واحد على الشاشات الواسعة */
+.benefits.benefits-2{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:.65rem !important}
+.benefits.benefits-2 .benefit{min-width:0;padding:.6rem .8rem;box-shadow:none}
+.benefits.benefits-2 .benefit>span:first-child{flex:0 0 auto}
+.benefits.benefits-2 .benefit>div{display:flex;align-items:baseline;gap:.38rem;min-width:0;white-space:nowrap}
+.benefits.benefits-2 .benefit>div b,.benefits.benefits-2 .benefit>div span{display:inline !important;margin:0;font-size:.86rem}
+@media(max-width:700px){.benefits.benefits-2{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:.45rem !important}.benefits.benefits-2 .benefit{padding:.45rem}.benefits.benefits-2 .benefit>div{gap:.22rem;white-space:normal;flex-wrap:wrap}.benefits.benefits-2 .benefit>div b,.benefits.benefits-2 .benefit>div span{font-size:.74rem}}
+@media(max-width:420px){.benefits.benefits-2{grid-template-columns:1fr !important}.benefits.benefits-2 .benefit>div{flex-wrap:nowrap;white-space:nowrap}}
+
+/* أيقونة تثبيت/تحميل بارزة وواضحة */
+header.site .nav-actions .ic-dl{width:42px !important;height:42px !important;background:linear-gradient(145deg,#4738f5,#8b5cf6) !important;color:#fff !important;border:0 !important;box-shadow:0 5px 14px rgba(91,75,255,.34) !important}
+header.site .nav-actions .ic-dl svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){header.site .nav-actions .ic-dl{width:36px !important;height:36px !important}header.site .nav-actions .ic-dl svg{width:21px;height:21px}}
+/* Benefits text/icons aligned on the same row */

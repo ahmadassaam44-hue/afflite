@@ -142,7 +142,7 @@
       /* الإشعارات اتشالت من المتجر — موجودة في لوحة المسوّق بس */
 
       '<button type="button" class="ic-btn ic-dl" id="pwaInstall" aria-label="تحميل التطبيق" ' +
-        'title="تحميل التطبيق على الموبايل">⤓</button>' +
+        'title="تحميل التطبيق على الموبايل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg></button>' +
     '</div>';
   }
 
@@ -734,6 +734,9 @@
     } catch (e0) {}
 
     function paintHome(all) {
+      all = all || [];
+      var withImages = all.filter(function (p) { return p && p.image_url; });
+      if (withImages.length) all = withImages;
       paintHero(all);
       if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('en-US');
       if (!all.length) { box.innerHTML = '<div class="empty">مفيش منتجات متاحة حاليًا.</div>'; return; }
@@ -745,9 +748,9 @@
           '<div class="sec-title"><h2>' + esc(title) + '</h2>' +
             '<a href="' + moreHref + '">' + esc(moreLabel || 'كل المنتجات') + ' ‹</a></div>' +
           '<div class="hslide">' +
-            '<button type="button" class="hs-btn hs-prev" aria-label="السابق">‹</button>' +
+            '<button type="button" class="hs-btn hs-prev" aria-label="رجوع">›</button>' +
             '<div class="hs-track">' + rows.map(productCard).join('') + '</div>' +
-            '<button type="button" class="hs-btn hs-next" aria-label="التالي">›</button>' +
+            '<button type="button" class="hs-btn hs-next" aria-label="تقديم">‹</button>' +
           '</div>' +
         '</div>';
       }
@@ -788,9 +791,9 @@
             '<a href="category.html?c=' + encodeURIComponent(k) + '">اكتشف المزيد (' +
             g.rows.length.toLocaleString('en-US') + ') ‹</a></div>' +
           '<div class="hslide">' +
-            '<button type="button" class="hs-btn hs-prev" aria-label="السابق">‹</button>' +
+            '<button type="button" class="hs-btn hs-prev" aria-label="رجوع">›</button>' +
             '<div class="hs-track">' + rows.map(productCard).join('') + '</div>' +
-            '<button type="button" class="hs-btn hs-next" aria-label="التالي">›</button>' +
+            '<button type="button" class="hs-btn hs-next" aria-label="تقديم">‹</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -832,12 +835,12 @@
       next && next.addEventListener('click', function () { step(-1); });
       function upd() {
         var max = Math.max(0, track.scrollWidth - track.clientWidth - 4);
-        /* دعم اختلاف scrollLeft بين محركات المتصفح في حاويات RTL */
+        /* أزرار التقديم على اليمين والرجوع على اليسار في ترتيب RTL. */
         var sl = track.scrollLeft;
         var atStart = Math.abs(sl) <= 4;
         var atEnd = Math.abs(Math.abs(sl) - max) <= 4 || Math.abs(sl) >= max - 4;
-        if (prev) prev.classList.toggle('off', atEnd);
-        if (next) next.classList.toggle('off', atStart);
+        if (prev) prev.classList.toggle('off', atStart);
+        if (next) next.classList.toggle('off', atEnd);
       }
       track.addEventListener('scroll', upd);
       setTimeout(upd, 300);
@@ -1063,7 +1066,7 @@
     var orderHref = 'order.html?prod=' + encId(p.key) +
       '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
     var img = p.image_url
-      ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+      ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'img-failed\')" />'
       : '<span class="p-ph">🛍️</span>';
     var stock = Number(p.stock) || 0;
     var offPct = offOf(p);
