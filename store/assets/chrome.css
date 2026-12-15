@@ -1775,3 +1775,6 @@ header.site .site-logo-img{width:128px !important;height:auto !important;max-hei
 .foot-logo-img{width:120px !important;height:auto !important}
 .dash-logo-img{width:110px !important;height:auto !important}
 @media (max-width:700px){header.site .site-logo-img{width:108px !important;height:auto !important;max-height:52px !important}}
+
+/* لوجو الفوتر البنفسجي على بطاقة بيضاء 2026-12-15 */
+.foot-logo-img{background:#fff !important;border-radius:14px !important;padding:6px 10px !important;box-sizing:border-box !important}
