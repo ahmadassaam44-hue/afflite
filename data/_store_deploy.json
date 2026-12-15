@@ -1,8 +1,8 @@
 {
- "at": "2026-12-15T02:15:34Z",
+ "at": "2026-12-15T02:26:23Z",
  "targets": {
   "lang": {
-   "at": "2026-12-15T02:15:34Z",
+   "at": "2026-12-15T02:26:23Z",
    "uploaded": 55,
    "failed": [],
    "checks": {
@@ -98,8 +98,8 @@
     },
     "product.html": {
      "sha256_local": "4db09a9897f2d0143da81bbbea56206dfbd94d2585123b4763633fc8b741da39",
-     "sha256_remote": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-     "same": false
+     "sha256_remote": "4db09a9897f2d0143da81bbbea56206dfbd94d2585123b4763633fc8b741da39",
+     "same": true
     },
     "products.html": {
      "sha256_local": "da07b1bb79f0a0bd17cad1f7bce097e291b3ccec72131c2402dd7556ea271b9f",
@@ -298,9 +298,8 @@
    "root": "/htdocs",
    "removed_stale": [],
    "verified_files": 55,
-   "verified_same": 48,
+   "verified_same": 49,
    "verified_diff": [
-    "product.html",
     "assets/logo-affiliate.png",
     "assets/icons/favicon-32.png",
     "assets/icons/icon-180.png",
@@ -405,8 +404,8 @@
   },
   "product.html": {
    "sha256_local": "4db09a9897f2d0143da81bbbea56206dfbd94d2585123b4763633fc8b741da39",
-   "sha256_remote": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "same": false
+   "sha256_remote": "4db09a9897f2d0143da81bbbea56206dfbd94d2585123b4763633fc8b741da39",
+   "same": true
   },
   "products.html": {
    "sha256_local": "da07b1bb79f0a0bd17cad1f7bce097e291b3ccec72131c2402dd7556ea271b9f",
