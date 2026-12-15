@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#5b4bff" />
 <title>جاري التحويل… | لانج-lang</title>
-<link rel="stylesheet" href="assets/style.css?v=20261111g" />
-<link rel="stylesheet" href="assets/theme.css?v=20261111g" />
+<link rel="stylesheet" href="assets/style.css?v=20261111h" />
+<link rel="stylesheet" href="assets/theme.css?v=20261111h" />
 <style>
   body{display:grid;place-items:center;min-height:100vh;background:#f5f4fb;margin:0;font-family:'Tajawal','Cairo',system-ui,sans-serif}
   .sl-box{background:#fff;border:1px solid #e8e6f5;border-radius:20px;padding:1.6rem 1.4rem;text-align:center;max-width:340px;box-shadow:0 18px 40px rgba(20,20,60,.08)}
@@ -17,7 +17,7 @@
   .sl-box a{display:inline-block;margin-top:.9rem;background:#5b4bff;color:#fff;text-decoration:none;border-radius:12px;padding:.6rem 1.1rem;font-weight:800;font-size:.88rem}
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="stylesheet" href="assets/chrome.css?v=20261111g" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261111h" />
 </head>
 <body>
 <div class="sl-box" id="slBox">
@@ -81,6 +81,12 @@
   if (ref) {
     try { localStorage.setItem('ds_ref', ref); } catch (e) {}
     try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+  }
+
+  /* لينك التتبع العام من لوحة المسوّق لا يحمل منتجًا؛ افتح متجره بدل رسالة نقص كود المنتج. */
+  if (ref && !code && !raw) {
+    go('shop.html?r=' + encodeURIComponent(ref));
+    return;
   }
 
   function target(uid, name, price) {
