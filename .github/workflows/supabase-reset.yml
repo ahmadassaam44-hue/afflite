@@ -11,13 +11,10 @@ name: تصفير وتهيئة Supabase (كل حاجة مرة واحدة)
 on:
   workflow_dispatch:
     inputs:
-      wipe:
-        description: 'تصفير بيانات المتجر قبل التهيئة'
-        type: boolean
-        default: true
-  push:
-    paths:
-      - '.github/workflows/supabase-reset.yml'
+      confirm:
+        description: 'اكتب RESET-SUPABASE للتأكيد — تشغيل مدمر'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -29,10 +26,10 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-reset')
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'RESET-SUPABASE'
     timeout-minutes: 25
     env:
-      WIPE: ${{ github.event_name == 'workflow_dispatch' && (inputs.wipe && '1' || '0') || '1' }}
+      WIPE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
