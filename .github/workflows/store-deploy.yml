@@ -195,11 +195,25 @@ jobs:
                       try: remote_hash=digest_remote(rel)
                       except Exception: pass
                       if remote_hash != local_hash:
-                          try:
-                              with open(local,'rb') as fh: ftp.storbinary('STOR '+posixpath.join(root or '/',rel),fh)
-                              remote_hash=digest_remote(rel)
-                          except Exception as e:
-                              failed.append([posixpath.join(root or '/',rel),'verify/upload: '+str(e)[:80]])
+                          last=''
+                          for repair in range(3):
+                              try:
+                                  target=posixpath.join(root or '/',rel)
+                                  # Replace stale/locked targets explicitly, then verify the bytes again.
+                                  try: ftp.delete(target)
+                                  except Exception: pass
+                                  time.sleep(0.5)
+                                  with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
+                                  time.sleep(0.5)
+                                  remote_hash=digest_remote(rel)
+                                  if remote_hash == local_hash: break
+                                  last='hash still differs after repair attempt '+str(repair+1)
+                              except Exception as e:
+                                  last=str(e)[:80]
+                                  try: ftp=connect(t)
+                                  except Exception: pass
+                          if remote_hash != local_hash:
+                              failed.append([posixpath.join(root or '/',rel),'verify/upload: '+last])
                       checks[rel]={'sha256_local':local_hash,'sha256_remote':remote_hash,'same':local_hash==remote_hash}
                       inventory.append(rel)
               try: ftp.quit()
