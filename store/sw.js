@@ -4,7 +4,7 @@ var SHELL = [
   './index.html', './products.html', './product.html', './category.html', './shop.html',
   './affiliate.html', './how.html', './privacy.html', './terms.html', './returns.html',
   './assets/style.css', './assets/store.css', './assets/chrome.css',
-  './assets/sb.js', './assets/store.js', './assets/logo-affiliate.png', './manifest.webmanifest'
+  './assets/sb.js', './assets/store.js', './assets/lang-logo-purple.png?v=20261215f', './manifest.webmanifest'
 ];
 var PRIVATE = /(admin|marketer|account|cart|order|order-view|login|register|forgot|reset|cash|l|s)\.html$/;
 self.addEventListener('install', function (e) {
