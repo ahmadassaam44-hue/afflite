@@ -26,7 +26,8 @@ jobs:
 
           token = (os.environ.get('SB_TOKEN') or '').strip()
           if not token:
-              raise SystemExit('SUPABASE_ACCESS_TOKEN is not configured')
+              print('::error::SUPABASE_ACCESS_TOKEN is not configured')
+              raise SystemExit(1)
           endpoint = 'https://api.supabase.com/v1/projects/hbhuxhphlpgwqynstytw/config/auth'
 
           def request(method, payload=None):
@@ -40,7 +41,11 @@ jobs:
                       raw = response.read().decode('utf-8', 'replace')
                       return json.loads(raw) if raw else {}
               except urllib.error.HTTPError as exc:
-                  print(exc.read().decode('utf-8', 'replace')[:1000])
+                  detail = exc.read().decode('utf-8', 'replace')[:800]
+                  print('::error::Supabase auth config HTTP ' + str(exc.code) + ': ' + detail)
+                  raise
+              except Exception as exc:
+                  print('::error::Supabase auth config request failed: ' + repr(exc)[:500])
                   raise
 
           config = request('GET')
@@ -69,5 +74,6 @@ jobs:
           print('google_enabled:', bool(verified.get('external_google_enabled')))
           print('canonical_redirects_present:', not missing)
           if missing or verified.get('site_url') != 'https://lang.great-site.net':
-              raise SystemExit('Google OAuth canonical redirect configuration did not verify')
+              print('::error::Canonical auth config check failed: site_url=' + str(verified.get('site_url')) + ', missing=' + repr(missing))
+              raise SystemExit(1)
           PY
