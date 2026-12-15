@@ -750,7 +750,7 @@
         touchStart = null;
         if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
         suppressSlideClickUntil = Date.now() + 650;
-        goToSlide(currentIndex + (dx < 0 ? 1 : -1), true);
+        goToSlide(currentIndex + (dx < 0 ? -1 : 1), true);
       }, { passive: true });
       track.addEventListener('click', function (e) {
         if (Date.now() < suppressSlideClickUntil) { e.preventDefault(); e.stopPropagation(); }
