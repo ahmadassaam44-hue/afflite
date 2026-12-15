@@ -1072,7 +1072,8 @@
   function oauthNextKey() { return 'ds_oauth_next'; }
   /* اللينك اللي جوجل هيرجعنا عليه: login.html (نفس المجلد) */
   function googleUrl(next) {
-    var back = siteBase() + 'login.html?google=1';
+    /* ثبّت الرجوع على الدومين الحالي الرسمي بدل أي دومين استضافة قديم أو موقوف. */
+    var back = CANON + '/login.html?google=1';
     if (next) back += '&next=' + encodeURIComponent(next);
     return CONFIG.url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back);
   }

@@ -1,0 +1,73 @@
+name: Fix Google sign-in redirect domain
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fix-google-auth-domain.yml'
+      - 'store/assets/sb.js'
+
+permissions:
+  contents: read
+
+jobs:
+  fix-auth-domain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'google-auth-domain')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set and verify the canonical Google OAuth redirect domain
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          token = (os.environ.get('SB_TOKEN') or '').strip()
+          if not token:
+              raise SystemExit('SUPABASE_ACCESS_TOKEN is not configured')
+          endpoint = 'https://api.supabase.com/v1/projects/hbhuxhphlpgwqynstytw/config/auth'
+
+          def request(method, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              headers = {'Authorization': 'Bearer ' + token}
+              if data is not None:
+                  headers['Content-Type'] = 'application/json'
+              req = urllib.request.Request(endpoint, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as response:
+                      raw = response.read().decode('utf-8', 'replace')
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as exc:
+                  print(exc.read().decode('utf-8', 'replace')[:1000])
+                  raise
+
+          config = request('GET')
+          current = config.get('uri_allow_list') or ''
+          entries = current if isinstance(current, list) else [x.strip() for x in current.split(',') if x.strip()]
+          required = [
+              'https://lang.great-site.net/**',
+              'https://lang.great-site.net/login.html',
+              'https://lang.great-site.net/register.html',
+              'https://lang.great-site.net/account.html',
+              'https://lang.great-site.net/marketer.html'
+          ]
+          for uri in required:
+              if uri not in entries:
+                  entries.append(uri)
+
+          updated = request('PATCH', {
+              'site_url': 'https://lang.great-site.net',
+              'uri_allow_list': ','.join(entries)
+          })
+          verified = request('GET')
+          final_allow = verified.get('uri_allow_list') or ''
+          final_entries = final_allow if isinstance(final_allow, list) else [x.strip() for x in final_allow.split(',') if x.strip()]
+          missing = [uri for uri in required if uri not in final_entries]
+          print('site_url:', verified.get('site_url'))
+          print('google_enabled:', bool(verified.get('external_google_enabled')))
+          print('canonical_redirects_present:', not missing)
+          if missing or verified.get('site_url') != 'https://lang.great-site.net':
+              raise SystemExit('Google OAuth canonical redirect configuration did not verify')
+          PY

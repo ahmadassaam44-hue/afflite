@@ -31,7 +31,7 @@ env:
   SUPABASE_PROJECT_REF: hbhuxhphlpgwqynstytw
   SUPABASE_URL: https://hbhuxhphlpgwqynstytw.supabase.co
   # عنوان الموقع اللي بيرجع له رابط استعادة كلمة السر
-  SITE_URL: https://wafirinhalk.ct.ws
+  SITE_URL: https://lang.great-site.net
   # تسجيل الدخول بجوجل (اختياري): لو الاتنين موجودين في GitHub Secrets بيتفعّل في Supabase
   # إعادة تشغيل بعد إضافة secrets جوجل (تعليق فقط)
   GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -120,7 +120,7 @@ jobs:
           # جوجل بيعمل حساب جديد عند أول دخول، ومع تقفيل التسجيل Supabase بيرفضه، فالتقفيل بيتشال لما جوجل يكون مفعّل
           google_on=false
           if [ -n "$GOOGLE_CLIENT_ID" ] && [ -n "$GOOGLE_CLIENT_SECRET" ]; then google_on=true; fi
-          body=$(jq -n --arg site "$SITE_URL" --arg allow "$SITE_URL/reset.php,$SITE_URL/google_callback.php" \
+          body=$(jq -n --arg site "$SITE_URL" --arg allow "$SITE_URL/**" \
             --arg tpl "$tpl" --arg subj "$subj" --arg gid "$GOOGLE_CLIENT_ID" --arg gsec "$GOOGLE_CLIENT_SECRET" --argjson gon "$google_on" \
             '{disable_signup: (($gon) | not), site_url: $site, uri_allow_list: $allow, mailer_templates_recovery_content: $tpl, mailer_subjects_recovery: $subj}
              + (if $gon then {external_google_enabled: true, external_google_client_id: $gid, external_google_secret: $gsec} else {} end)')

@@ -296,7 +296,7 @@ jobs:
           # تأكيد إن زرار جوجل بيرجّع لموقعنا (302 على accounts.google.com)
           try:
               _anon = re.search(r"anon:\s*'([^']+)'", open('store/assets/sb.js', encoding='utf-8').read()).group(1)
-              _back = 'https://egytvpro.ct.ws/login.html?google=1'
+              _back = 'https://lang.great-site.net/login.html?google=1'
               _au = ('https://hbhuxhphlpgwqynstytw.supabase.co/auth/v1/authorize?provider=google&redirect_to='
                      + urllib.parse.quote(_back, safe=''))
               class _NoRedir(urllib.request.HTTPRedirectHandler):
@@ -328,8 +328,8 @@ jobs:
           # لينك الرجوع من جوجل لازم يكون مسموح في إعدادات المصادقة
           try:
               _cur = (out.get('google_auth') or {}).get('uri_allow_list') or ''
-              _need = ['https://egytvpro.ct.ws/**', 'https://egytvpro.ct.ws/login.html',
-                       'https://egytvpro.ct.ws/register.html']
+              _need = ['https://lang.great-site.net/**', 'https://lang.great-site.net/login.html',
+                       'https://lang.great-site.net/register.html']
               _list = [x.strip() for x in _cur.split(',') if x.strip()]
               _add = [u for u in _need if u not in _list]
               if _add:
