@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/style.css?v=20261111i" />
-<link rel="stylesheet" href="assets/store.css?v=20261111i" />
+<link rel="stylesheet" href="assets/store.css?v=20261111j" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=20261111i" />
 <link rel="stylesheet" href="assets/theme.css?v=20261111i" />
@@ -91,7 +91,7 @@ body.lp-lock .lp-sticky{display:none !important}
 .lp-sticky .btn{padding:.65rem 1.2rem; border-radius:13px; font-weight:900}
 @media (max-width:820px){ .lp-sticky{display:flex} }
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20261111i" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261111k" />
 </head>
 <body data-page="landing">
 <div class="topbar"><span class="tb-links"><a id="lpTopWa" href="#" target="_blank" rel="noopener" hidden>💬 كلم البائع</a></span></div>
@@ -232,6 +232,11 @@ body.lp-lock .lp-sticky{display:none !important}
   function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
   var qs = new URLSearchParams(location.search);
   var code = (qs.get('c') || qs.get('code') || '').toUpperCase();
+  var visitorRef = (qs.get('ref') || qs.get('r') || '').trim().toUpperCase();
+  if (visitorRef) {
+    try { localStorage.setItem('ds_ref', visitorRef); } catch (e) {}
+    try { document.cookie = 'ds_ref=' + encodeURIComponent(visitorRef) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+  }
   var LP = null, SHIP = {};
   var TIER = { qty: 1, price: 0 };   /* العرض المختار */
   var EXTRAS = [];                   /* منتجات الأبسل اللي اتضافت */
@@ -588,7 +593,7 @@ body.lp-lock .lp-sticky{display:none !important}
       items: items,
       markup: 0, commission: 0, cashback_mode: 'self',
       customer_name: nm, phone: ph, gov: gov, city: city ? (city + ' — ' + gov) : gov,
-      address: $('#fAddr').value.trim(), note: noteTxt, ref: LP.ref_code || null
+      address: $('#fAddr').value.trim(), note: noteTxt, ref: visitorRef || LP.ref_code || null
     }).then(function () {
       btn.disabled = false; btn.textContent = 'تأكيد الطلب';
       try { if (window.DSPixels) window.DSPixels.purchase({ value: goods + ship }); } catch (e) {}

@@ -1,0 +1,42 @@
+name: Apply referral link click counter
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'supabase/migrations/20270305_ref_link_clicks.sql'
+      - '.github/workflows/apply-ref-link-clicks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'track-ref-clicks')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply only the referral-click RPC migration
+        env:
+          SB_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          token = (os.environ.get('SB_TOKEN') or '').strip()
+          if not token:
+              raise SystemExit('SUPABASE_ACCESS_TOKEN is not configured')
+          sql = open('supabase/migrations/20270305_ref_link_clicks.sql', encoding='utf-8').read()
+          req = urllib.request.Request(
+              'https://api.supabase.com/v1/projects/hbhuxhphlpgwqynstytw/database/query',
+              data=json.dumps({'query': sql}).encode(),
+              headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'},
+              method='POST')
+          try:
+              with urllib.request.urlopen(req, timeout=240) as response:
+                  print('Referral click-count migration applied; HTTP', response.status)
+          except urllib.error.HTTPError as exc:
+              print(exc.read().decode('utf-8', 'replace')[:1000])
+              raise SystemExit('Referral click-count migration failed')
+          PY

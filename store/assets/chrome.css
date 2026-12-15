@@ -1724,9 +1724,10 @@ header.site .search input::placeholder{color:#7c829a!important;-webkit-text-fill
   gap:10px;width:calc(100% - 2rem);max-width:1400px;height:auto;margin:12px auto 20px;overflow:visible;border-radius:22px;
 }
 .hero.hero-slider .hero-viewport{display:block;grid-column:1;grid-row:1;width:100%;height:100%;overflow:hidden;border-radius:22px;background:transparent}
-.hero.hero-slider .hero-track{width:100%;height:100%;border-radius:22px}
+.hero.hero-slider .hero-track{width:100%;height:100%;border-radius:22px;touch-action:pan-y}
 .hero.hero-slider .hero-slide{width:100%;height:100%;min-width:100%;padding:0!important;border-radius:22px}
 .hero.hero-slider .hero-image-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:transparent}
+.hero.hero-slider .hero-product-slide img{object-fit:contain;background:#f5f6f8}
 .hero.hero-slider .hero-shortcuts{display:grid!important;grid-column:1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:.6rem;min-width:0}
 .hero.hero-slider .hero-arrow{top:calc(clamp(220px,24vw,340px) / 2)}
 .hero.hero-slider .hero-dots{top:calc(clamp(220px,24vw,340px) - 24px);bottom:auto;left:50%}
@@ -1736,4 +1737,20 @@ header.site .search input::placeholder{color:#7c829a!important;-webkit-text-fill
   .hero.hero-slider .hero-shortcuts{gap:.35rem}
   .hero.hero-slider .hero-arrow{top:115px}
   .hero.hero-slider .hero-dots{top:202px;bottom:auto}
+}
+
+/* إبراز خيارات المساعدة للزوار: أزرار واضحة بنص ظاهر على الشاشات الصغيرة والكبيرة. */
+.wa-fab,.bot-fab{
+  min-height:48px; padding:.7rem 1rem; border:2px solid rgba(255,255,255,.9);
+  font-size:.92rem; font-weight:900; box-shadow:0 12px 28px rgba(15,23,42,.24);
+}
+.wa-fab{z-index:100; color:#08331a}
+.bot-wrap{z-index:101}
+.bot-fab{min-width:48px}
+@media(max-width:520px){
+  .wa-fab{inset-inline-start:10px!important; padding:.62rem .82rem!important; border-radius:999px!important}
+  .wa-fab .wa-tx{display:inline!important}
+  .bot-wrap{inset-inline-end:10px!important}
+  .bot-fab{padding:.62rem .82rem!important; border-radius:999px!important}
+  .bot-fab-tx{display:inline!important}
 }

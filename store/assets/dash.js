@@ -255,6 +255,7 @@
     if ($('#kSales')) $('#kSales').textContent = money(sales);
     if ($('#kPending')) $('#kPending').textContent = money(pending);
     if ($('#kEarned')) $('#kEarned').textContent = money(earned);
+    if ($('#linkClicks')) $('#linkClicks').textContent = Number(s.clicks != null ? s.clicks : p.clicks_count || 0).toLocaleString('en-US');
     if ($('#wPending')) $('#wPending').textContent = money(pending);
     if ($('#wConfirmed')) $('#wConfirmed').textContent = money(earned);
     if ($('#wPaid')) $('#wPaid').textContent = money(paid);
@@ -2417,7 +2418,8 @@
     if (!box) return;
     var ls = (STORE.landings || []);
     box.innerHTML = ls.length ? ls.map(function (l) {
-      var url = baseUrl() + 'l.html?c=' + encodeURIComponent(l.code);
+      var ref = (ST.profile && ST.profile.ref_code) || '';
+      var url = baseUrl() + 'l.html?c=' + encodeURIComponent(l.code) + (ref ? '&ref=' + encodeURIComponent(ref) : '');
       var st = STATS.landings[String(l.id)] || {};
       return '<div class="mp-card' + (l.active === false ? ' off' : '') + '" data-lid="' + esc(l.id) + '">' +
         '<span class="mp-noimg">🔗</span>' +

@@ -60,6 +60,12 @@
     return '';
   }
 
+  function withReferral(href) {
+    var ref = refCode();
+    if (!ref) return href;
+    return href + (href.indexOf('?') >= 0 ? '&' : '?') + 'ref=' + encodeURIComponent(ref);
+  }
+
   function toast(msg) {
     var t = $('#toast2');
     if (!t) { t = document.createElement('div'); t.id = 'toast2'; t.className = 'toast2'; document.body.appendChild(t); }
@@ -263,6 +269,15 @@
       e.preventDefault();
       if (CUST && CUST.open) CUST.open({ name: b.getAttribute('data-bundle-order'), total: Number(b.getAttribute('data-bundle-total')) || 0 });
       else toast2('افتح صفحة المنتج الأول عشان تطلب البندل');
+      return;
+    }
+    var addCart = t.closest('[data-cart-add]');
+    if (addCart) {
+      e.preventDefault();
+      var cartKey = addCart.getAttribute('data-cart-add');
+      var cartProduct = (window.__all || []).filter(function (p) { return String(p.key || p.uid) === String(cartKey); })[0];
+      if (!cartProduct || !(Number(cartProduct.stock) > 0)) return toast2('المنتج غير متاح حاليًا');
+      cartAdd(cartProduct, 1);
       return;
     }
     var w = t.closest('[data-wish]');
@@ -639,6 +654,7 @@
       var dots = document.getElementById('heroDots');
       if (!hero || !track) return;
       all = all || [];
+      if (track._heroTimer) { clearInterval(track._heroTimer); track._heroTimer = null; }
       var slides = [], picked = [];
       var lines = String(heroSettings.hero_items || '').split(/\n+/);
       lines.forEach(function (line) {
@@ -647,7 +663,7 @@
         if (/^(product|p):/i.test(line)) {
           var p = findHeroProduct(all, line.replace(/^(product|p):/i, ''));
           if (p && p.image_url && picked.indexOf(String(p.key)) < 0) {
-            slides.push({ type: 'image', src: heroUrl(p.image_url), href: 'product.html?p=' + encId(p.key) });
+            slides.push({ type: 'image', product: true, src: heroUrl(p.image_url), href: withReferral('product.html?p=' + encId(p.key)) });
             picked.push(String(p.key));
           }
           return;
@@ -656,16 +672,21 @@
         if (src) slides.push({ type: 'image', src: heroUrl(src), href: heroUrl(parts[1] || 'products.html') });
       });
       var mainImage = String(heroSettings.hero_image || '').trim();
-      if (mainImage) slides.unshift({ type: 'image', src: heroUrl(mainImage), href: heroUrl(heroSettings.hero_link || 'products.html') });
-      /* عند عدم وجود صور مخصصة، نعرض صور المنتجات فقط، بلا اسم أو سعر. */
-      if (!slides.length) {
-        all.slice(0, 6).forEach(function (p) {
-          if (p && p.image_url) slides.push({ type: 'image', src: heroUrl(p.image_url), href: 'product.html?p=' + encId(p.key) });
-        });
-      }
+      if (mainImage && !slides.length) slides.push({ type: 'image', src: heroUrl(mainImage), href: heroUrl(heroSettings.hero_link || 'products.html') });
+      /* نعرض 3 شرائح كحد أقصى، ونكملها بصور منتجات المتجر عند نقص الصور المختارة. */
+      var seenHeroSrc = {};
+      slides.forEach(function (slide) { if (slide.src) seenHeroSrc[slide.src] = true; });
+      all.forEach(function (p) {
+        if (slides.length >= 3 || !p || !p.image_url) return;
+        var key = String(p.key || p.uid || p.id || ''), src = heroUrl(p.image_url);
+        if (!key || picked.indexOf(key) >= 0 || seenHeroSrc[src]) return;
+        slides.push({ type: 'image', product: true, src: src, href: withReferral('product.html?p=' + encId(p.key || p.uid || p.id)) });
+        picked.push(key); seenHeroSrc[src] = true;
+      });
+      if (slides.length > 3) slides = slides.slice(0, 3);
 
       track.innerHTML = slides.map(function (item, i) {
-        return '<a class="hero-slide hero-image-slide" href="' + esc(item.href || 'products.html') + '" aria-label="عرض الصورة">' +
+        return '<a class="hero-slide hero-image-slide' + (item.product ? ' hero-product-slide' : '') + '" href="' + esc(item.href || 'products.html') + '" aria-label="عرض الصورة">' +
           '<img src="' + esc(item.src) + '" alt="" ' + (i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' /></a>';
       }).join('');
       hero.hidden = !slides.length;
@@ -678,6 +699,7 @@
       function syncHero() {
         var w = track.clientWidth || 1, count = track.querySelectorAll('.hero-slide').length;
         var index = Math.max(0, Math.min(count - 1, Math.round(Math.abs(track.scrollLeft) / w)));
+        currentIndex = index;
         if (dots) Array.prototype.forEach.call(dots.querySelectorAll('.hero-dot'), function (d, i) { d.classList.toggle('on', i === index); });
       }
       function refreshHeroControls() {
@@ -699,11 +721,11 @@
             var fallback = null;
             for (var i = 0; i < all.length; i++) {
               var p = all[i], src = p && p.image_url ? heroUrl(p.image_url) : '';
-              if (src && !badHeroImages[src]) { fallback = { src: src, href: 'product.html?p=' + encId(p.key) }; break; }
+              if (src && !badHeroImages[src]) { fallback = { src: src, href: withReferral('product.html?p=' + encId(p.key)) }; break; }
             }
             if (fallback) {
               var a = document.createElement('a');
-              a.className = 'hero-slide hero-image-slide';
+              a.className = 'hero-slide hero-image-slide hero-product-slide';
               a.href = fallback.href;
               a.setAttribute('aria-label', 'عرض الصورة');
               a.innerHTML = '<img src="' + esc(fallback.src) + '" alt="" loading="eager" />';
@@ -716,23 +738,48 @@
       }
       Array.prototype.forEach.call(track.querySelectorAll('.hero-image-slide img'), bindHeroImage);
       var prev = hero.querySelector('.hero-prev'), next = hero.querySelector('.hero-next');
-      function scrollHero(left) {
-        if (typeof track.scrollBy === 'function') track.scrollBy({ left: left, behavior: 'smooth' });
-        else track.scrollLeft = (track.scrollLeft || 0) + left;
+      var currentIndex = 0;
+      function goToSlide(index, smooth) {
+        var count = track.querySelectorAll('.hero-slide').length;
+        if (count < 2) return;
+        currentIndex = (Number(index) % count + count) % count;
+        var left = -currentIndex * (track.clientWidth || 1);
+        if (typeof track.scrollTo === 'function') track.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' });
+        else track.scrollLeft = left;
+        if (dots) Array.prototype.forEach.call(dots.querySelectorAll('[data-slide]'), function (dot, i) {
+          dot.classList.toggle('on', i === currentIndex);
+        });
       }
-      /* السلايدر RTL: الزر الأيسر يقدّم إلى الشريحة التالية (scrollLeft سالب في RTL). */
-      if (prev) prev.onclick = function () { scrollHero(-track.clientWidth); };
-      if (next) next.onclick = function () { scrollHero(track.clientWidth); };
+      /* أزرار السلايدر RTL: السابق/التالي يتبعان ترتيب النقاط. */
+      if (prev) prev.onclick = function () { goToSlide(currentIndex + 1, true); };
+      if (next) next.onclick = function () { goToSlide(currentIndex - 1, true); };
       if (dots) dots.onclick = function (e) {
         var b = e.target.closest('[data-slide]');
-        if (b) {
-          var left = -Number(b.getAttribute('data-slide')) * track.clientWidth;
-          if (typeof track.scrollTo === 'function') track.scrollTo({ left: left, behavior: 'smooth' });
-          else track.scrollLeft = left;
-        }
+        if (b) goToSlide(Number(b.getAttribute('data-slide')), true);
       };
+      var touchStart = null, suppressSlideClickUntil = 0;
+      track.addEventListener('touchstart', function (e) {
+        var t = e.touches && e.touches[0];
+        if (t) touchStart = { x: t.clientX, y: t.clientY };
+      }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        if (!touchStart || !e.changedTouches || !e.changedTouches[0]) return;
+        var t = e.changedTouches[0], dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+        suppressSlideClickUntil = Date.now() + 650;
+        goToSlide(currentIndex + (dx < 0 ? 1 : -1), true);
+      }, { passive: true });
+      track.addEventListener('click', function (e) {
+        if (Date.now() < suppressSlideClickUntil) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
       track.onscroll = syncHero;
       syncHero();
+      if (track.querySelectorAll('.hero-slide').length > 1) {
+        track._heroTimer = setInterval(function () {
+          if (!document.hidden) goToSlide(currentIndex + 1, true);
+        }, 30000);
+      }
     }
     if (window.SB && window.SB.siteInfo) {
       window.SB.siteInfo().then(function (si) { heroSettings = si || {}; paintHero(window.__homeAll || []); }).catch(function () {});
@@ -1075,9 +1122,9 @@
   }
 
   function productCard(p) {
-    var href = 'product.html?p=' + encId(p.key);
-    var orderHref = 'order.html?prod=' + encId(p.key) +
-      '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price);
+    var href = withReferral('product.html?p=' + encId(p.key));
+    var orderHref = withReferral('order.html?prod=' + encId(p.key) +
+      '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price));
     var img = p.image_url
       ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'img-failed\')" />'
       : '<span class="p-ph">🛍️</span>';
@@ -1104,6 +1151,7 @@
         '<div class="card-actions">' +
           '<a class="btn-add" href="' + href + (stock > 0 ? '&order=1' : '') + '">اطلب الآن</a>' +
           '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
+          '<button type="button" class="btn-card-cart" data-cart-add="' + esc(p.key) + '" title="أضف للسلة" aria-label="أضف للسلة"' + (stock > 0 ? '' : ' disabled') + '>🛒</button>' +
         '</div>' +
       '</div></article>';
   }
@@ -2758,8 +2806,8 @@
           '<button type="submit" class="bot-send" aria-label="إرسال">إرسال</button>' +
         '</form>' +
       '</section>' +
-      '<button type="button" class="bot-fab" id="botFab" aria-label="مساعد المتجر">' +
-        '<span class="bot-fab-ic">💬</span><span class="bot-fab-tx">مساعد المتجر</span>' +
+      '<button type="button" class="bot-fab" id="botFab" aria-label="مساعد الذكاء الاصطناعي">' +
+        '<span class="bot-fab-ic">🤖</span><span class="bot-fab-tx">مساعد AI</span>' +
       '</button>';
     document.body.appendChild(wrap);
 

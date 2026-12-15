@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/style.css?v=20261111i" />
-<link rel="stylesheet" href="assets/store.css?v=20261111i" />
+<link rel="stylesheet" href="assets/store.css?v=20261111j" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=20261111i" />
 <link rel="stylesheet" href="assets/theme.css?v=20261111i" />
@@ -99,7 +99,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 .shop-acts .btn{font-size:.88rem; padding:.55rem .6rem; font-weight:900}
 .shop-order{flex:1 1 46%; font-weight:900}
 .shop-details{flex:1 1 34%}
-.shop-cart{flex:0 0 auto; padding-inline:.6rem; font-size:1rem}
+.shop-cart{width:100%; flex:none !important; margin-top:.35rem; padding:.55rem .6rem; font-size:.88rem; font-weight:900}
 .shop-sold{position:absolute; inset-inline-start:.5rem; top:.5rem; background:rgba(16,22,48,.72); color:#fff; border-radius:999px; padding:.16rem .5rem; font-size:.68rem; font-weight:900}
 .shop-empty{text-align:center; padding:2.2rem 1rem; color:#8b92ab; background:#fff; border:1px dashed #e2e6f3; border-radius:18px}
 .shop-faq{margin:1.2rem 0 0; background:#fff; border:1px solid #eef0fa; border-radius:18px; padding:.9rem 1rem}
@@ -116,7 +116,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20261111i" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261111k" />
 </head>
 <body data-page="shop">
 
@@ -270,7 +270,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
     return '<div class="card-specs">' + rows.map(function (r) { return '<div class="card-spec-row">' + r + '</div>'; }).join('') + '</div>';
   }
   function card(p) {
-    var landing = p.landing ? ('l.html?c=' + encodeURIComponent(p.landing)) : '';
+    var landing = p.landing ? ('l.html?c=' + encodeURIComponent(p.landing) + (ref ? '&ref=' + encodeURIComponent(ref) : '')) : '';
     var desc = String(p.description || '').replace(/\s+/g, ' ').trim();
     if (desc.length > 70) desc = desc.slice(0, 70).replace(/\s+\S*$/, '') + '…';
     var off = (p.old_price && Number(p.old_price) > Number(p.price))
@@ -294,9 +294,9 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
         '<div class="shop-acts">' +
           '<button type="button" class="btn btn-brand btn-sm shop-order" data-order="' + esc(p.id) + '">اطلب الآن</button>' +
           '<a class="btn btn-soft btn-sm shop-details" href="' + esc(detailsHref) + '">التفاصيل</a>' +
-          '<button type="button" class="btn btn-soft btn-sm shop-cart" data-add="' + esc(p.id) + '" title="أضف للسلة" aria-label="أضف للسلة">🛒</button>' +
           (landing ? '<a class="btn btn-soft btn-sm" href="' + esc(landing) + '">صفحة العرض</a>' : '') +
         '</div>' +
+        '<button type="button" class="btn btn-soft btn-sm shop-cart" data-add="' + esc(p.id) + '" title="أضف للسلة" aria-label="أضف للسلة">🛒 أضف للسلة</button>' +
       '</div></article>';
   }
 
@@ -541,7 +541,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
       (p.description ? '<p style="font-size:.9rem; color:#4b5563; line-height:1.9">' + esc(p.description) + '</p>' : '') +
       ((Array.isArray(p.bullets) && p.bullets.length) ? '<ul class="pv-list">' + p.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '');
     $('#pvLanding').hidden = !p.landing;
-    if (p.landing) $('#pvLanding').href = 'l.html?c=' + encodeURIComponent(p.landing);
+    if (p.landing) $('#pvLanding').href = 'l.html?c=' + encodeURIComponent(p.landing) + (ref ? '&ref=' + encodeURIComponent(ref) : '');
     $('#pvDialog').hidden = false;
   }
 
