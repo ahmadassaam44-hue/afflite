@@ -259,6 +259,7 @@
     if ($('#wConfirmed')) $('#wConfirmed').textContent = money(earned);
     if ($('#wPaid')) $('#wPaid').textContent = money(paid);
     if ($('#navOrders')) $('#navOrders').textContent = count;
+    if ($('#navOrdersBottom')) $('#navOrdersBottom').textContent = count;
     if ($('#navNotifs')) $('#navNotifs').textContent = ST.notifs.filter(function (n) { return !n.read; }).length;
   }
 
@@ -2044,6 +2045,8 @@
   /* ---------------- تشغيل ---------------- */
   /* شاشة دخول جوّه اللوحة بدل التحويل — مفيش شاشة بيضا في أي حالة */
   function showGate() {
+    var quickNav = $('#mktBottomNav');
+    if (quickNav) quickNav.hidden = true;
     var side = $('#dashSide');
     if (side) side.hidden = true;
     var top = document.querySelector('.dash-top-actions');
@@ -2065,6 +2068,8 @@
   }
 
   function showAdminOnly() {
+    var quickNav = $('#mktBottomNav');
+    if (quickNav) quickNav.hidden = true;
     var side = $('#dashSide');
     if (side) side.hidden = true;
     var top = document.querySelector('.dash-top-actions');
@@ -2085,6 +2090,8 @@
   }
 
   function showCrash(msg) {
+    var quickNav = $('#mktBottomNav');
+    if (quickNav) quickNav.hidden = true;
     var c = $('#dashContent');
     if (!c) return;
     c.innerHTML = '<div class="dash-box" style="max-width:560px; margin:2rem auto">' +

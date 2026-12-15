@@ -905,3 +905,30 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   .dash-side, .adm-side{width:290px; flex:0 0 290px}
   .dash-content, .adm-main .dash-content{padding:1.2rem 1.4rem 1.8rem}
 }
+
+/* تنقل سريع ثابت لمسوق الموبايل — أهم الأقسام من غير فتح الدرج الجانبي. */
+.mkt-bottom-nav{display:none}
+@media (max-width:820px){
+  .mkt-bottom-nav{
+    position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));gap:.1rem;
+    padding:.28rem .35rem calc(.28rem + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.97);border-top:1px solid #e6e8f2;
+    box-shadow:0 -6px 20px rgba(15,23,42,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+  }
+  .mkt-bottom-item{
+    position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;
+    border:0;border-radius:10px;background:transparent;color:#596078;font-family:inherit;
+    font-size:.65rem;font-weight:900;line-height:1.25;cursor:pointer;padding:.2rem .05rem
+  }
+  .mkt-bottom-item .ic{width:auto;flex:0 0 auto;font-size:1.05rem;line-height:1.1}
+  .mkt-bottom-item span:not(.ic){flex:0 1 auto;white-space:nowrap}
+  .mkt-bottom-item.on{color:#5b4bff;background:#f3f1ff}
+  .mkt-bottom-badge{
+    position:absolute;top:0;inset-inline-end:14%;min-width:15px;height:15px;padding:0 .2rem;
+    display:grid;place-items:center;border-radius:999px;background:#5b4bff;color:#fff;
+    font-size:.58rem;font-style:normal;font-weight:900
+  }
+  body.dash-body .dash-content{padding-bottom:calc(5.1rem + env(safe-area-inset-bottom))!important}
+  body.dash-body .dash-foot{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+}
