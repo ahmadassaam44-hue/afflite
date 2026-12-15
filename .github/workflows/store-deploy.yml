@@ -165,9 +165,23 @@ jobs:
                       for chunk in iter(lambda: fh.read(1024*1024), b''): h.update(chunk)
                   return h.hexdigest()
               def digest_remote(rel):
-                  buf=io.BytesIO()
-                  ftp.retrbinary('RETR '+posixpath.join(root or '/',rel),buf.write)
-                  return hashlib.sha256(buf.getvalue()).hexdigest()
+                  nonlocal ftp
+                  last=''
+                  for attempt in range(3):
+                      try:
+                          # The shared FTP host rate-limits rapid commands; throttle and reconnect on 421.
+                          time.sleep(0.35)
+                          buf=io.BytesIO()
+                          ftp.retrbinary('RETR '+posixpath.join(root or '/',rel),buf.write)
+                          return hashlib.sha256(buf.getvalue()).hexdigest()
+                      except Exception as e:
+                          last=str(e)[:100]
+                          try: ftp.close()
+                          except Exception: pass
+                          time.sleep(1.0 + attempt)
+                          try: ftp=connect(t)
+                          except Exception as e2: last=str(e2)[:100]
+                  raise RuntimeError(last or 'FTP content read failed')
               inventory=[]
               for dirpath,_dirs,names in os.walk('store'):
                   for name in sorted(names):
