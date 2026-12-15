@@ -468,7 +468,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20261111b" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20261111c" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
@@ -681,24 +681,47 @@
       }).join('') : '';
       hero.classList.toggle('has-multiple', slides.length > 1);
       track.scrollLeft = 0;
+      var badHeroImages = {};
       function syncHero() {
-        var w = track.clientWidth || 1;
-        var index = Math.max(0, Math.min(slides.length - 1, Math.round(Math.abs(track.scrollLeft) / w)));
+        var w = track.clientWidth || 1, count = track.querySelectorAll('.hero-slide').length;
+        var index = Math.max(0, Math.min(count - 1, Math.round(Math.abs(track.scrollLeft) / w)));
         if (dots) Array.prototype.forEach.call(dots.querySelectorAll('.hero-dot'), function (d, i) { d.classList.toggle('on', i === index); });
       }
-      Array.prototype.forEach.call(track.querySelectorAll('.hero-image-slide img'), function (img) {
+      function refreshHeroControls() {
+        var remaining = track.querySelectorAll('.hero-slide').length;
+        hero.hidden = !remaining;
+        if (dots) dots.innerHTML = remaining > 1 ? Array.prototype.map.call(track.querySelectorAll('.hero-slide'), function (_, i) {
+          return '<button type="button" class="hero-dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="الصورة ' + (i + 1) + '"></button>';
+        }).join('') : '';
+        hero.classList.toggle('has-multiple', remaining > 1);
+        syncHero();
+      }
+      function bindHeroImage(img) {
         img.onerror = function () {
+          var failedSrc = heroUrl(img.getAttribute('src') || img.src);
+          badHeroImages[failedSrc] = true;
           var slide = img.closest('.hero-slide');
           if (slide && slide.parentNode) slide.parentNode.removeChild(slide);
-          var remaining = track.querySelectorAll('.hero-slide').length;
-          hero.hidden = !remaining;
-          if (dots) dots.innerHTML = remaining > 1 ? Array.prototype.map.call(track.querySelectorAll('.hero-slide'), function (_, i) {
-            return '<button type="button" class="hero-dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="الصورة ' + (i + 1) + '"></button>';
-          }).join('') : '';
-          hero.classList.toggle('has-multiple', remaining > 1);
-          syncHero();
+          if (!track.querySelector('.hero-slide')) {
+            var fallback = null;
+            for (var i = 0; i < all.length; i++) {
+              var p = all[i], src = p && p.image_url ? heroUrl(p.image_url) : '';
+              if (src && !badHeroImages[src]) { fallback = { src: src, href: 'product.html?p=' + encId(p.key) }; break; }
+            }
+            if (fallback) {
+              var a = document.createElement('a');
+              a.className = 'hero-slide hero-image-slide';
+              a.href = fallback.href;
+              a.setAttribute('aria-label', 'عرض الصورة');
+              a.innerHTML = '<img src="' + esc(fallback.src) + '" alt="" loading="eager" />';
+              track.appendChild(a);
+              bindHeroImage(a.querySelector('img'));
+            }
+          }
+          refreshHeroControls();
         };
-      });
+      }
+      Array.prototype.forEach.call(track.querySelectorAll('.hero-image-slide img'), bindHeroImage);
       var prev = hero.querySelector('.hero-prev'), next = hero.querySelector('.hero-next');
       function scrollHero(left) {
         if (typeof track.scrollBy === 'function') track.scrollBy({ left: left, behavior: 'smooth' });
