@@ -1,14 +1,14 @@
 {
- "at": "2026-12-15T01:20:27Z",
+ "at": "2026-12-15T01:54:28Z",
  "targets": {
   "main": {
-   "at": "2026-12-15T01:20:27Z",
+   "at": "2026-12-15T01:54:28Z",
    "uploaded": 110,
    "failed": [],
    "checks": {
     "index.html": {
-     "local": 4112,
-     "remote": 4112
+     "local": 5399,
+     "remote": 5399
     },
     "products.html": {
      "local": 5636,
@@ -39,8 +39,8 @@
      "remote": 4666
     },
     "marketer.html": {
-     "local": 56582,
-     "remote": 56582
+     "local": 57376,
+     "remote": 57376
     },
     ".htaccess": {
      "local": 3853,
@@ -67,12 +67,12 @@
      "remote": 16715
     },
     "assets/dash.js": {
-     "local": 153887,
-     "remote": 153887
+     "local": 155947,
+     "remote": 155947
     },
     "assets/store.js": {
-     "local": 167425,
-     "remote": 167425
+     "local": 167445,
+     "remote": 167445
     },
     "assets/store.css": {
      "local": 33628,
@@ -92,11 +92,11 @@
     },
     "manifest.webmanifest": {
      "local": 1671,
-     "remote": 0
+     "remote": 1671
     },
     "sw.js": {
      "local": 1872,
-     "remote": 0
+     "remote": 1872
     },
     "assets/icons/icon-192.png": {
      "local": 16324,
@@ -113,19 +113,20 @@
     "..",
     "egytvpro.ct.ws",
     "dailystore.great-site.net",
-    "lang.great-site.net"
+    "lang.great-site.net",
+    "htdocs"
    ],
    "root": "/egytvpro.ct.ws/htdocs",
    "removed_stale": []
   },
   "new": {
-   "at": "2026-12-15T01:23:01Z",
+   "at": "2026-12-15T01:55:56Z",
    "uploaded": 110,
    "failed": [],
    "checks": {
     "index.html": {
-     "local": 4112,
-     "remote": 4112
+     "local": 5399,
+     "remote": 5399
     },
     "products.html": {
      "local": 5636,
@@ -156,12 +157,12 @@
      "remote": 4666
     },
     "marketer.html": {
-     "local": 56582,
-     "remote": 56582
+     "local": 57376,
+     "remote": 57376
     },
     ".htaccess": {
      "local": 3853,
-     "remote": 0
+     "remote": 3853
     },
     "cash.html": {
      "local": 12564,
@@ -169,7 +170,7 @@
     },
     "admin.html": {
      "local": 45916,
-     "remote": 0
+     "remote": 45916
     },
     "shop.html": {
      "local": 43019,
@@ -184,12 +185,12 @@
      "remote": 16715
     },
     "assets/dash.js": {
-     "local": 153887,
-     "remote": 153887
+     "local": 155947,
+     "remote": 155947
     },
     "assets/store.js": {
-     "local": 167425,
-     "remote": 167425
+     "local": 167445,
+     "remote": 167445
     },
     "assets/store.css": {
      "local": 33628,
@@ -205,7 +206,7 @@
     },
     "assets/style.css": {
      "local": 40842,
-     "remote": 0
+     "remote": 40842
     },
     "manifest.webmanifest": {
      "local": 1671,
@@ -217,7 +218,7 @@
     },
     "assets/icons/icon-192.png": {
      "local": 16324,
-     "remote": 0
+     "remote": 18672
     }
    },
    "has": {
@@ -230,7 +231,8 @@
     "..",
     "egytvpro.ct.ws",
     "dailystore.great-site.net",
-    "lang.great-site.net"
+    "lang.great-site.net",
+    "htdocs"
    ],
    "root": "/htdocs",
    "removed_stale": []
@@ -240,8 +242,8 @@
  "failed": [],
  "checks": {
   "index.html": {
-   "local": 4112,
-   "remote": 4112
+   "local": 5399,
+   "remote": 5399
   },
   "products.html": {
    "local": 5636,
@@ -272,8 +274,8 @@
    "remote": 4666
   },
   "marketer.html": {
-   "local": 56582,
-   "remote": 56582
+   "local": 57376,
+   "remote": 57376
   },
   ".htaccess": {
    "local": 3853,
@@ -300,12 +302,12 @@
    "remote": 16715
   },
   "assets/dash.js": {
-   "local": 153887,
-   "remote": 153887
+   "local": 155947,
+   "remote": 155947
   },
   "assets/store.js": {
-   "local": 167425,
-   "remote": 167425
+   "local": 167445,
+   "remote": 167445
   },
   "assets/store.css": {
    "local": 33628,
@@ -325,11 +327,11 @@
   },
   "manifest.webmanifest": {
    "local": 1671,
-   "remote": 0
+   "remote": 1671
   },
   "sw.js": {
    "local": 1872,
-   "remote": 0
+   "remote": 1872
   },
   "assets/icons/icon-192.png": {
    "local": 16324,
