@@ -3,9 +3,11 @@ name: مسح الموقع القديم من الاستضافة (النسخة م�
 # بيمسح /_old-site من السيرفر نهائيًا. النسخة الكاملة موجودة في الريبو: مجلد site/
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/ftp-purge-old.yml'
+    inputs:
+      confirm:
+        description: 'اكتب PURGE-OLD-SITE للتأكيد — تشغيل مدمر'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -13,7 +15,7 @@ permissions:
 jobs:
   purge:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'ftp-purge-old')
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'PURGE-OLD-SITE'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
