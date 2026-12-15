@@ -102,6 +102,19 @@
         .then(function () { return retry(fn, tries - 1, delay * 2); });
     });
   }
+  /* لو بيئة Supabase لسه ما حدّثتش schema cache لعمود Hot، ما نوقفش تحميل الكتالوج كله. */
+  function fetchProductsResponse(url, opts, ms) {
+    return fetchTO(url, opts, ms).then(function (r) {
+      if (r.ok) return r;
+      return r.clone().text().catch(function () { return ''; }).then(function (body) {
+        var missingHot = r.status === 400 && /hot/i.test(body) && /column|schema cache|42703|PGRST204/i.test(body);
+        if (!missingHot) return r;
+        var fallbackUrl = url.replace(/,hot(?=,|&)/i, '');
+        if (fallbackUrl === url) return r;
+        return fetchTO(fallbackUrl, opts, ms);
+      });
+    });
+  }
   function cacheGet(k) {
     try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && v.at) ? v : null; } catch (e) { return null; }
   }
@@ -432,7 +445,7 @@
         var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,hot,is_active',
           'order=rank_num.asc.nullslast,updated_at.desc'];
         if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
-        return fetchTO(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
+        return fetchProductsResponse(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
           headers: headersAnon({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
         }, 18000).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -468,7 +481,7 @@
         if (mode === 'demo') return [];
         var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,hot,updated_at,short_code,is_active,colors,sizes,material,warranty' +
           '&limit=600&order=rank_num.asc.nullslast';
-        return fetchTO(CONFIG.url + '/rest/v1/products?' + qs, { headers: headersAnon() }, 20000)
+        return fetchProductsResponse(CONFIG.url + '/rest/v1/products?' + qs, { headers: headersAnon() }, 20000)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
       });
     };
