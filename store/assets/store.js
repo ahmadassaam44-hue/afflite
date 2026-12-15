@@ -692,9 +692,13 @@
       track.scrollLeft = 0;
       var badHeroImages = {};
       function syncHero() {
-        var w = track.clientWidth || 1, count = track.querySelectorAll('.hero-slide').length;
+        var w = track.clientWidth || 1, slideNodes = track.querySelectorAll('.hero-slide'), count = slideNodes.length;
         var index = Math.max(0, Math.min(count - 1, Math.round(Math.abs(track.scrollLeft) / w)));
         currentIndex = index;
+        var activeImage = slideNodes[index] && slideNodes[index].querySelector('img');
+        if (activeImage && activeImage.naturalWidth && activeImage.naturalHeight) {
+          hero.style.setProperty('--hero-ratio', activeImage.naturalWidth + ' / ' + activeImage.naturalHeight);
+        }
       }
       function refreshHeroControls() {
         var remaining = track.querySelectorAll('.hero-slide').length;
@@ -702,6 +706,8 @@
         syncHero();
       }
       function bindHeroImage(img) {
+        img.onload = syncHero;
+        if (img.complete && img.naturalWidth) syncHero();
         img.onerror = function () {
           var failedSrc = heroUrl(img.getAttribute('src') || img.src);
           badHeroImages[failedSrc] = true;
