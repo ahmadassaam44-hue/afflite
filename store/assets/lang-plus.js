@@ -1,0 +1,501 @@
+/* lang-plus.js — إكمال نواقص مراجعة 2026-12-15 بنفس تصميم الموقع الحالي.
+   حدود موثقة: تذكير السلة واتساب يدوي بموافقة العميل (لا إرسال تلقائي)،
+   إشعارات المسوق تحديث سريع داخل الصفحة (Web Push الحقيقي محتاج VAPID + سيرفر إرسال)،
+   حالة تأكيد الواتساب وسجل النشاط بيتحفظوا في إعدادات الموقع المشتركة لو متاحة وإلا محلياً. */
+(function () {
+  'use strict';
+  var SB = window.SB || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  function toast(m) { var t = $('#toast2') || $('#toast'); if (t) { t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2400); } }
+  function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function encId(v) { try { return btoa(unescape(encodeURIComponent(String(v || '')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return encodeURIComponent(String(v || '')); } }
+  function waNum(p) { var n = String(p || '').replace(/\D/g, ''); if (n.indexOf('0') === 0) n = '2' + n; return n; }
+  var LOW = 5;
+
+  /* ---------- 1) اقتراحات البحث ---------- */
+  function searchSuggest() {
+    var inputs = $$('form.search input[type="search"], #qInput, #homeSearch input');
+    if (!inputs.length || !SB.allProducts) return;
+    SB.allProducts().then(function (all) {
+      var names = [], seen = {};
+      (all || []).forEach(function (p) {
+        [p.name, p.category].forEach(function (x) {
+          x = String(x || '').trim();
+          if (x && !seen[x]) { seen[x] = 1; names.push(x); }
+        });
+      });
+      var dl = document.createElement('datalist'); dl.id = 'langSuggest';
+      dl.innerHTML = names.slice(0, 400).map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+      document.body.appendChild(dl);
+      inputs.forEach(function (i) { i.setAttribute('list', 'langSuggest'); i.setAttribute('autocomplete', 'off'); });
+    }).catch(function () {});
+  }
+
+  /* ---------- 3) عدد الطلبات على الكروت من products_stats ---------- */
+  function soldCounts() {
+    if (!SB.productsStats) return;
+    SB.productsStats().then(function (rows) {
+      var map = {};
+      (rows || []).forEach(function (r) { map[String(r.uid)] = Number(r.sold) || 0; });
+      function paint() {
+        $$('[data-sold-for]').forEach(function (el) {
+          var n = map[el.getAttribute('data-sold-for')] || 0;
+          el.textContent = n > 0 ? '· اتطلب ' + n.toLocaleString('en-US') + ' مرة' : '';
+        });
+      }
+      paint();
+      new MutationObserver(paint).observe(document.body, { childList: true, subtree: true });
+    }).catch(function () {});
+  }
+
+  /* ---------- 4) تذكير سلة متروكة واتساب (يدوي بموافقة العميل) ---------- */
+  function cartReminder() {
+    var list = $('#cartList'); if (!list) return;
+    var cart = jget('ds_cart', []);
+    if (!cart.length || $('#langCartRemind')) return;
+    var box = document.createElement('div');
+    box.id = 'langCartRemind'; box.className = 'dash-box';
+    box.style.marginTop = '.8rem';
+    var saved = localStorage.getItem('ds_phone') || '';
+    box.innerHTML = '<div class="db-head"><h3>تذكير بالسلة على واتساب</h3></div>' +
+      '<p class="hint">سيب رقمك وابعت لنفسك تذكير بمنتجات سلتك عشان تكمل طلبك بعدين. مش بنبعت أي رسائل تلقائياً.</p>' +
+      '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' +
+      '<input id="langCartPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" dir="ltr" value="' + esc(saved) + '" style="flex:1;min-width:160px" />' +
+      '<button type="button" class="btn btn-brand btn-sm" id="langCartWa">ابعت التذكير واتساب</button></div>';
+    list.parentNode.insertBefore(box, list.nextSibling);
+    $('#langCartWa').onclick = function () {
+      var ph = ($('#langCartPhone').value || '').trim();
+      if (!/^01\d{9}$/.test(ph)) return toast('اكتب رقم موبايل صحيح 11 رقم');
+      try { localStorage.setItem('ds_phone', ph); } catch (e) {}
+      var items = jget('ds_cart', []).map(function (i) { return '• ' + i.name + ' ×' + (i.qty || 1); }).join('\n');
+      var msg = 'سلتك في لانج مستنياك 🛒\n' + items + '\nكمل طلبك من هنا: ' + location.origin + location.pathname.replace(/[^/]*$/, '') + 'cart.html';
+      window.open('https://wa.me/' + waNum(ph) + '?text=' + encodeURIComponent(msg), '_blank');
+    };
+  }
+
+  /* ---------- إعدادات مشتركة (مواعيد صرف / تأكيد واتساب / سجل نشاط) ---------- */
+  var siteCache = null;
+  function site() {
+    if (siteCache) return Promise.resolve(siteCache);
+    if (!SB.siteInfo) { siteCache = {}; return Promise.resolve(siteCache); }
+    return SB.siteInfo().then(function (v) { siteCache = v || {}; return siteCache; }).catch(function () { siteCache = {}; return siteCache; });
+  }
+  function saveSite(key, value) {
+    siteCache = siteCache || {}; siteCache[key] = value;
+    if (SB.adminSaveSite) return SB.adminSaveSite(key, value).catch(function () {});
+    return Promise.resolve();
+  }
+
+  /* ---------- 5) مكتبة مواد إعلان المسوق ---------- */
+  function adLibrary() {
+    var pane = $('#pane-catalog'); if (!pane || $('#langAdLib')) return;
+    var box = document.createElement('div');
+    box.className = 'dash-box'; box.id = 'langAdLib';
+    box.innerHTML = '<div class="db-head"><h3>📣 مواد إعلان جاهزة</h3><span class="hint" style="margin:0">اختار منتج وانسخ نص الإعلان برابطك</span></div>' +
+      '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><select id="langAdProd" style="flex:1;min-width:200px"><option>بنحمّل المنتجات…</option></select>' +
+      '<select id="langAdStyle"><option value="0">نص قصير</option><option value="1">نص بيعي</option><option value="2">نص كاش باك</option></select></div>' +
+      '<textarea id="langAdText" rows="5" readonly style="width:100%;margin-top:.6rem"></textarea>' +
+      '<div class="db-actions" style="margin-top:.5rem"><button type="button" class="btn btn-brand btn-sm" id="langAdCopy">انسخ النص</button>' +
+      '<a class="btn btn-soft btn-sm" id="langAdWa" target="_blank" rel="noopener">شارك واتساب</a>' +
+      '<a class="btn btn-soft btn-sm" id="langAdFb" target="_blank" rel="noopener">شارك فيسبوك</a></div>';
+    pane.insertBefore(box, pane.firstChild);
+    Promise.all([SB.allProducts ? SB.allProducts() : [], SB.myProfile ? SB.myProfile().catch(function () { return null; }) : null])
+      .then(function (res) {
+        var all = (res[0] || []).filter(function (p) { return Number(p.stock) > 0; });
+        var ref = (res[1] && res[1].ref_code) || '';
+        var sel = $('#langAdProd');
+        sel.innerHTML = all.map(function (p, i) { return '<option value="' + i + '">' + esc(p.name) + ' — ' + money(p.price) + '</option>'; }).join('');
+        function render() {
+          var p = all[Number(sel.value) || 0]; if (!p) return;
+          var base = location.origin + location.pathname.replace(/[^/]*$/, '');
+          var link = base + 's.html?' + (p.short_code ? 'c=' + encodeURIComponent(p.short_code) : 'p=' + encId(p.key)) + (ref ? '&r=' + encodeURIComponent(ref) : '');
+          var cb = Number(p.cashback) || 0;
+          var texts = [
+            p.name + ' بـ' + money(p.price) + ' بس 🔥\nدفع عند الاستلام وشحن لكل المحافظات.\nاطلب من هنا: ' + link,
+            'لو بتدور على ' + p.name + '، ده وقته ✅\nالسعر ' + money(p.price) + ' والدفع عند الاستلام، يعني تدفع لما يوصلك.\nاطلب دلوقتي: ' + link,
+            p.name + ' بـ' + money(p.price) + (cb ? ' وكمان كاش باك +' + money(cb) + ' يرجعلك 💚' : '') + '\nدفع عند الاستلام وشحن لكل المحافظات.\nاطلب من هنا: ' + link
+          ];
+          var t = texts[Number($('#langAdStyle').value) || 0];
+          $('#langAdText').value = t;
+          $('#langAdWa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
+          $('#langAdFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link) + '&quote=' + encodeURIComponent(t);
+        }
+        sel.onchange = render; $('#langAdStyle').onchange = render; render();
+        $('#langAdCopy').onclick = function () {
+          var v = $('#langAdText').value;
+          if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { toast('اتنسخ نص الإعلان ✅'); });
+          else { $('#langAdText').select(); document.execCommand('copy'); toast('اتنسخ ✅'); }
+        };
+      }).catch(function () {});
+  }
+
+  /* ---------- 6) إشعارات أسرع + صوت اختياري + شارة عنوان ---------- */
+  function notifBoost() {
+    if (!$('#pane-overview') || !SB.myNotifs) return;
+    var baseTitle = document.title, last = -1;
+    var soundOn = localStorage.getItem('ds_notif_sound') === '1';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn btn-soft btn-sm';
+    btn.textContent = soundOn ? '🔊 صوت الإشعارات شغال' : '🔇 فعّل صوت الإشعارات';
+    btn.style.margin = '.5rem 0';
+    btn.onclick = function () {
+      soundOn = !soundOn;
+      try { localStorage.setItem('ds_notif_sound', soundOn ? '1' : '0'); } catch (e) {}
+      btn.textContent = soundOn ? '🔊 صوت الإشعارات شغال' : '🔇 فعّل صوت الإشعارات';
+      if (soundOn) beep();
+    };
+    var anchor = $('#notifList');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
+    function beep() {
+      try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination); o.frequency.value = 880;
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        o.start(); o.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+    function tick() {
+      if (!SB.user || !SB.user()) return;
+      SB.myNotifs().then(function (rows) {
+        var unread = (rows || []).filter(function (n) { return !n.read; }).length;
+        document.title = unread ? '(' + unread + ') ' + baseTitle : baseTitle;
+        if (last >= 0 && unread > last) { toast('عندك إشعار جديد 🔔'); if (soundOn) beep(); }
+        last = unread;
+      }).catch(function () {});
+    }
+    tick(); setInterval(tick, 20000);
+  }
+
+  /* ---------- 7) مواعيد الصرف في المحفظة ---------- */
+  function payoutSchedule() {
+    var pane = $('#pane-wallet'); if (!pane || $('#langPayoutSched')) return;
+    site().then(function (si) {
+      var txt = si.payout_schedule || 'مواعيد الصرف بتتحدد من الإدارة — تابع هنا أي تحديث. (نص قابل للتعديل من الأدمن ← بيانات الموقع)';
+      var box = document.createElement('div');
+      box.className = 'dash-box'; box.id = 'langPayoutSched';
+      box.innerHTML = '<div class="db-head"><h3>🗓️ مواعيد صرف العمولات</h3></div><p class="hint" style="margin:0">' + esc(txt) + '</p>';
+      pane.insertBefore(box, pane.firstChild);
+    });
+  }
+
+  /* ---------- 8) حاسبة: إعلان + شحن + مرتجع ---------- */
+  function calcExtra() {
+    var grid = $('.calc-grid'); if (!grid || $('#cAd')) return;
+    grid.insertAdjacentHTML('beforeend',
+      '<label>تكلفة الإعلان الشهرية (جنيه)<input id="cAd" type="number" min="0" step="1" placeholder="0" /></label>' +
+      '<label>شحن المرتجع للطلب (جنيه)<input id="cShip" type="number" min="0" step="1" placeholder="0" /></label>' +
+      '<label>نسبة عدم الاستلام/المرتجع (%)<input id="cRet" type="number" min="0" max="100" step="1" placeholder="0" /></label>');
+    var out = $('.calc-out');
+    if (out) out.insertAdjacentHTML('beforeend',
+      '<div><small>تكلفة إعلان + شحن مرتجع</small><b id="cCosts">0 ج</b></div>' +
+      '<div><small>صافي ربحك المتوقع</small><b id="cNet">0 ج</b></div>');
+    var saved = jget('ds_calc_extra', {});
+    ['cAd', 'cShip', 'cRet'].forEach(function (id) { if (saved[id]) $('#' + id).value = saved[id]; });
+    function calc() {
+      var n = Number(($('#cOrders') || {}).value) || 0;
+      var cm = Number(($('#cComm') || {}).value) || 0;
+      var dv = Math.min(100, Math.max(0, Number(($('#cDeliv') || {}).value) || 0));
+      var ad = Number($('#cAd').value) || 0, ship = Number($('#cShip').value) || 0;
+      var ret = Math.min(100, Math.max(0, Number($('#cRet').value) || 0));
+      var delivered = n * dv / 100;
+      var returned = n * ret / 100;
+      var costs = ad + returned * ship;
+      var net = delivered * cm - costs;
+      if ($('#cCosts')) $('#cCosts').textContent = money(costs);
+      if ($('#cNet')) { $('#cNet').textContent = money(net); $('#cNet').style.color = net >= 0 ? '#0f766e' : '#dc2626'; }
+      jset('ds_calc_extra', { cAd: ad, cShip: ship, cRet: ret });
+    }
+    ['cOrders', 'cPrice', 'cComm', 'cDeliv', 'cAd', 'cShip', 'cRet'].forEach(function (id) {
+      var el = $('#' + id); if (el) el.addEventListener('input', calc);
+    });
+    calc();
+  }
+
+  /* ---------- 10) تأكيد واتساب قبل الشحن + مكالمات ---------- */
+  function waConfirmState() { return jget('ds_wa_confirm', {}); }
+  function waConfirmSave(map) {
+    jset('ds_wa_confirm', map);
+    saveSite('wa_confirmations', JSON.stringify(map));
+  }
+  function confirmMsg(o) {
+    return 'أهلاً ' + (o.customer_name || '') + ' 👋\nمعاك لانج بخصوص طلبك ' + (o.code || (o.order_no ? 'DS-' + o.order_no : '')) +
+      ' (' + (o.pname || 'منتج') + ') بإجمالي ' + money(o.total) + ' والدفع عند الاستلام.\n' +
+      'نأكد الطلب ونشحنه لحضرتك؟ رد علينا بـ«تمام» للتأكيد ✅';
+  }
+  function marketerWaButtons() {
+    var tb = $('#ordTable tbody'); if (!tb) return;
+    var map = waConfirmState();
+    $$('tr.ord-row', tb).forEach(function (row) {
+      if (row.querySelector('[data-lang-wa]')) return;
+      var phoneEl = row.children[2] ? row.children[2].querySelector('small') : null;
+      var phone = phoneEl ? phoneEl.textContent.trim() : '';
+      var id = row.getAttribute('data-ord') || '';
+      var name = row.children[2] ? row.children[2].childNodes[0].textContent.trim() : '';
+      var pname = row.children[1] ? row.children[1].childNodes[0].textContent.trim() : '';
+      var total = row.children[4] ? row.children[4].textContent.replace(/[^\d.]/g, '') : '';
+      var cell = row.children[5]; if (!cell || !phone) return;
+      var st = map[id] || {};
+      var html = '<br><button type="button" class="btn btn-soft btn-sm" data-lang-wa="' + esc(id) + '">💬 تأكيد واتساب</button>' +
+        (st.confirmed ? ' <small style="color:#0f766e;font-weight:900">✔ اتأكد واتساب</small>'
+          : (st.sent_at ? ' <small style="color:#b45309;font-weight:900">⏳ مستني رد العميل</small>' : ''));
+      cell.insertAdjacentHTML('beforeend', html);
+      var b = cell.querySelector('[data-lang-wa]');
+      b.onclick = function (e) {
+        e.stopPropagation();
+        var m = waConfirmState();
+        m[id] = { sent_at: Date.now(), confirmed: !!(m[id] && m[id].confirmed) };
+        waConfirmSave(m);
+        window.open('https://wa.me/' + waNum(phone) + '?text=' +
+          encodeURIComponent(confirmMsg({ customer_name: name, pname: pname, total: total, code: row.children[0].textContent.trim() })), '_blank');
+        toast('اتفتح واتساب — بعد رد العميل علّم التأكيد من الأدمن أو هنا');
+      };
+    });
+  }
+
+  /* ---------- أدمن: تصدير شحن + تأكيد واتساب + مكالمات + مخزون + سجل نشاط + مواعيد صرف ---------- */
+  function adminPlus() {
+    var pane = $('#ap-orders'); if (!pane) return;
+    var head = pane.querySelector('.db-head');
+    if (head && !$('#langShipExport')) {
+      head.insertAdjacentHTML('beforeend',
+        '<button type="button" class="btn btn-soft btn-sm" id="langShipExport">🚚 تصدير شركة الشحن Excel</button>');
+    }
+    /* صناديق تحت جدول الطلبات */
+    if (!$('#langCalls')) {
+      pane.insertAdjacentHTML('beforeend',
+        '<div class="panel" id="langCalls"><div class="db-head"><h3>📞 مكالمات تأكيد مطلوبة</h3>' +
+        '<span class="hint" style="margin:0">أوردرات اتبعت لها واتساب من أكتر من ساعة من غير تأكيد</span></div>' +
+        '<div id="langCallsList"><div class="dash-empty">بنحمّل…</div></div></div>' +
+        '<div class="panel" id="langLowStock"><div class="db-head"><h3>⚠️ تنبيهات مخزون منخفض</h3>' +
+        '<span class="hint" style="margin:0">منتجات باقي منها ' + LOW + ' قطع أو أقل</span></div>' +
+        '<div id="langLowList"><div class="dash-empty">بنحمّل…</div></div></div>' +
+        '<div class="panel" id="langActivity"><div class="db-head"><h3>🧾 سجل نشاط الأدمن</h3></div>' +
+        '<div id="langActList"><div class="dash-empty">لسه مفيش نشاط مسجل من الواجهة.</div></div></div>');
+    }
+    var orders = [];
+    function load() {
+      var get = SB.adminOrdersFull ? SB.adminOrdersFull() : SB.adminOrders();
+      return Promise.resolve(get).then(function (rows) {
+        orders = rows || [];
+        paintWa(); paintCalls();
+        return orders;
+      }).catch(function () { return []; });
+    }
+    function paintWa() {
+      var tb = $('#admOrdTable tbody'); if (!tb) return;
+      var map = waConfirmState();
+      $$('tr[data-id]', tb).forEach(function (row) {
+        if (row.querySelector('[data-lang-wa]')) return;
+        var id = row.getAttribute('data-id');
+        var o = orders.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!o) return;
+        var cell = row.children[6]; if (!cell) return;
+        var st = map[id] || {};
+        cell.insertAdjacentHTML('beforeend',
+          '<button type="button" class="btn btn-soft btn-sm" data-lang-wa="' + esc(id) + '">💬 تأكيد واتساب</button>' +
+          '<button type="button" class="btn btn-ghost2 btn-sm" data-lang-wa-ok="' + esc(id) + '">' + (st.confirmed ? '✔ اتأكد' : 'علّم مؤكد') + '</button>' +
+          (st.sent_at && !st.confirmed ? '<br><small style="color:#b45309;font-weight:900">⏳ واتساب اتبعت ومستني الرد</small>' : ''));
+        cell.querySelector('[data-lang-wa]').onclick = function () {
+          var m = waConfirmState();
+          m[id] = { sent_at: Date.now(), confirmed: !!(m[id] && m[id].confirmed) };
+          waConfirmSave(m);
+          window.open('https://wa.me/' + waNum(o.customer_phone) + '?text=' + encodeURIComponent(confirmMsg(o)), '_blank');
+          logActivity('بعت تأكيد واتساب لأوردر ' + (o.order_no ? 'DS-' + o.order_no : id));
+          paintCalls();
+        };
+        cell.querySelector('[data-lang-wa-ok]').onclick = function () {
+          var m = waConfirmState();
+          m[id] = { sent_at: (m[id] && m[id].sent_at) || Date.now(), confirmed: !(m[id] && m[id].confirmed), result: 'اتأكد' };
+          waConfirmSave(m);
+          logActivity((m[id].confirmed ? 'علّم تأكيد واتساب' : 'شال علامة تأكيد واتساب') + ' لأوردر ' + (o.order_no ? 'DS-' + o.order_no : id));
+          this.textContent = m[id].confirmed ? '✔ اتأكد' : 'علّم مؤكد';
+          paintCalls();
+        };
+      });
+    }
+    function paintCalls() {
+      var box = $('#langCallsList'); if (!box) return;
+      var map = waConfirmState(), now = Date.now();
+      var due = orders.filter(function (o) {
+        var st = map[String(o.id)] || {};
+        return st.sent_at && !st.confirmed && (now - st.sent_at) > 3600000 &&
+          ['تم الشحن', 'تم التسليم', 'ملغي', 'مرتجع'].indexOf(o.status || '') < 0;
+      });
+      box.innerHTML = due.length ? due.map(function (o) {
+        var st = map[String(o.id)] || {};
+        return '<div class="mini-item" style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.5rem 0;border-bottom:1px solid #eef0f7">' +
+          '<div><b>' + esc(o.customer_name || 'عميل') + '</b> · ' + esc(o.pname || '') + '<br><small>' +
+          esc(o.order_no ? 'DS-' + o.order_no : '') + ' · ' + esc(o.customer_phone || '') +
+          (st.result ? ' · آخر نتيجة: ' + esc(st.result) : '') + '</small></div>' +
+          '<div style="display:flex;gap:.35rem;flex-wrap:wrap">' +
+          '<a class="btn btn-brand btn-sm" href="tel:' + esc(o.customer_phone || '') + '">📞 اتصال</a>' +
+          ['اتأكد', 'مردش', 'طلب تأجيل', 'إلغاء'].map(function (r) {
+            return '<button type="button" class="btn btn-soft btn-sm" data-call-res="' + esc(o.id) + '|' + r + '">' + r + '</button>';
+          }).join('') + '</div></div>';
+      }).join('') : '<div class="dash-empty">مفيش مكالمات تأكيد مطلوبة دلوقتي ✅</div>';
+      $$('[data-call-res]', box).forEach(function (b) {
+        b.onclick = function () {
+          var parts = b.getAttribute('data-call-res').split('|');
+          var m = waConfirmState();
+          m[parts[0]] = m[parts[0]] || { sent_at: Date.now() };
+          m[parts[0]].result = parts[1];
+          if (parts[1] === 'اتأكد') m[parts[0]].confirmed = true;
+          waConfirmSave(m);
+          logActivity('نتيجة مكالمة تأكيد أوردر ' + parts[0] + ': ' + parts[1]);
+          paintCalls();
+        };
+      });
+    }
+    /* تحذير قبل الشحن من غير تأكيد */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-save]');
+      if (!b) return;
+      var id = b.getAttribute('data-save');
+      var sel = document.querySelector('[data-sel="' + id + '"]');
+      if (sel && sel.value === 'تم الشحن') {
+        var st = waConfirmState()[id] || {};
+        if (!st.confirmed && !confirm('الأوردر ده لسه ما اتأكدش واتساب مع العميل. تشحنه برضه؟')) {
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+          toast('اتوقف الشحن لحد تأكيد العميل');
+        }
+      }
+    }, true);
+    /* تصدير شركة الشحن */
+    var exp = $('#langShipExport');
+    if (exp) exp.onclick = function () {
+      load().then(function (rows) {
+        if (!rows.length) return toast('مفيش طلبات للتصدير');
+        var head2 = ['رقم الأوردر', 'اسم العميل', 'الموبايل', 'المحافظة', 'المدينة', 'العنوان', 'المنتج', 'الكمية', 'الإجمالي', 'الشحن', 'ملاحظات'];
+        var body = rows.map(function (o) {
+          var items = (o.items && o.items.length) ? o.items.map(function (x) { return x.name + ' ×' + (x.qty || 1); }).join(' + ') : (o.pname || '');
+          var qty = (o.items && o.items.length) ? o.items.reduce(function (a, x) { return a + (Number(x.qty) || 1); }, 0) : (o.qty || 1);
+          return [o.order_no ? 'DS-' + o.order_no : o.id, o.customer_name || '', o.customer_phone || '',
+            o.gov || o.city || '', o.city || '', o.address || '', items, qty,
+            Number(o.total) || 0, Number(o.ship_fee) || 0, o.note || o.status_reason || ''];
+        });
+        function saveCsv() {
+          var lines = [head2].concat(body).map(function (r) {
+            return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+          });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+          a.download = 'shipping-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+          document.body.appendChild(a); a.click(); a.remove();
+        }
+        if (window.XLSX) return writeXl();
+        var sc = document.createElement('script');
+        sc.src = 'assets/xlsx.full.min.js?v=20261215a';
+        sc.onload = writeXl; sc.onerror = saveCsv;
+        document.head.appendChild(sc);
+        function writeXl() {
+          try {
+            var ws = XLSX.utils.aoa_to_sheet([head2].concat(body));
+            var wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'طلبات الشحن');
+            XLSX.writeFile(wb, 'shipping-orders-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+            toast('اتنزّل ملف شركة الشحن ✅');
+            logActivity('صدّر طلبات شركة الشحن (' + rows.length + ' أوردر)');
+          } catch (e) { saveCsv(); }
+        }
+      });
+    };
+    /* مخزون منخفض */
+    if (SB.allProducts) SB.allProducts().then(function (all) {
+      var low = (all || []).filter(function (p) { return Number(p.stock) > 0 && Number(p.stock) <= LOW; })
+        .sort(function (a, b) { return Number(a.stock) - Number(b.stock); });
+      var out = (all || []).filter(function (p) { return Number(p.stock) <= 0; }).length;
+      var box = $('#langLowList'); if (!box) return;
+      box.innerHTML = (low.length ? low.slice(0, 30).map(function (p) {
+        return '<div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid #eef0f7"><span>' +
+          esc(p.name) + '</span><b style="color:#dc2626">باقي ' + Number(p.stock).toLocaleString('en-US') + '</b></div>';
+      }).join('') : '<div class="dash-empty">مفيش منتجات قربت تخلص ✅</div>') +
+        (out ? '<p class="hint">وفيه ' + out.toLocaleString('en-US') + ' منتج نفدت كميته.</p>' : '');
+    }).catch(function () {});
+    paintActivity();
+    load();
+    setInterval(function () { load(); }, 60000);
+    new MutationObserver(function () { paintWa(); }).observe($('#admOrdTable'), { childList: true, subtree: true });
+  }
+  function activityLog() { return jget('ds_admin_activity', []); }
+  function logActivity(text) {
+    var rows = activityLog();
+    rows.unshift({ at: new Date().toISOString(), who: (SB.user && SB.user() && SB.user().email) || 'أدمن', text: text });
+    rows = rows.slice(0, 200);
+    jset('ds_admin_activity', rows);
+    saveSite('admin_activity_log', JSON.stringify(rows));
+    paintActivity();
+  }
+  function paintActivity() {
+    var box = $('#langActList'); if (!box) return;
+    var rows = activityLog();
+    box.innerHTML = rows.length ? rows.slice(0, 50).map(function (r) {
+      return '<div style="padding:.4rem 0;border-bottom:1px solid #eef0f7"><b>' + esc(r.text) + '</b><br><small style="color:#8b92ab">' +
+        esc(r.who) + ' · ' + esc(new Date(r.at).toLocaleString('ar-EG')) + '</small></div>';
+    }).join('') : '<div class="dash-empty">لسه مفيش نشاط مسجل من الواجهة.</div>';
+  }
+  /* تسجيل إجراءات أدمن مهمة من الواجهة */
+  function activityHooks() {
+    if (!$('#ap-orders')) return;
+    document.addEventListener('click', function (e) {
+      var save = e.target.closest && e.target.closest('[data-save]');
+      if (save) {
+        var id = save.getAttribute('data-save');
+        var sel = document.querySelector('[data-sel="' + id + '"]');
+        setTimeout(function () { logActivity('غيّر حالة أوردر ' + id + ' إلى ' + (sel ? sel.value : '')); }, 800);
+      }
+      var del = e.target.closest && e.target.closest('[data-ordel]');
+      if (del) logActivity('طلب حذف أوردر ' + del.getAttribute('data-ordel'));
+    });
+    var stSave = $('#stSave');
+    if (stSave) stSave.addEventListener('click', function () {
+      setTimeout(function () { logActivity('حدّث بيانات الموقع'); }, 800);
+    });
+  }
+  /* مواعيد الصرف قابلة للتعديل من بيانات الموقع */
+  function payoutAdminField() {
+    var pane = $('#ap-site'); if (!pane || $('#stPayout')) return;
+    var grid = pane.querySelector('.ask-grid'); if (!grid) return;
+    grid.insertAdjacentHTML('beforeend',
+      '<label class="full">مواعيد صرف عمولات المسوّقين (بتظهر في محفظة المسوّق)' +
+      '<input id="stPayout" type="text" placeholder="مثال: الصرف كل خميس للطلبات المعتمدة قبل الأربعاء" /></label>');
+    site().then(function (si) { if (si.payout_schedule) $('#stPayout').value = si.payout_schedule; });
+    var save = $('#stSave');
+    if (save) save.addEventListener('click', function () {
+      var v = ($('#stPayout').value || '').trim();
+      if (v) saveSite('payout_schedule', v);
+    });
+  }
+  /* مخزون منخفض للمسوق */
+  function marketerLowStock() {
+    var pane = $('#pane-overview'); if (!pane || $('#langMkLow') || !SB.allProducts) return;
+    SB.allProducts().then(function (all) {
+      var low = (all || []).filter(function (p) { return Number(p.stock) > 0 && Number(p.stock) <= LOW; });
+      if (!low.length) return;
+      var box = document.createElement('div');
+      box.className = 'dash-box'; box.id = 'langMkLow';
+      box.innerHTML = '<div class="db-head"><h3>⚠️ منتجات قربت تخلص</h3></div>' +
+        low.slice(0, 10).map(function (p) {
+          return '<div style="display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid #eef0f7"><span>' +
+            esc(p.name) + '</span><b style="color:#dc2626">باقي ' + Number(p.stock).toLocaleString('en-US') + '</b></div>';
+        }).join('');
+      pane.appendChild(box);
+    }).catch(function () {});
+  }
+
+  function init() {
+    searchSuggest(); soldCounts(); cartReminder();
+    adLibrary(); notifBoost(); payoutSchedule(); calcExtra(); marketerLowStock();
+    adminPlus(); activityHooks(); payoutAdminField();
+    if ($('#ordTable')) {
+      marketerWaButtons();
+      new MutationObserver(marketerWaButtons).observe($('#ordTable'), { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

@@ -40,6 +40,53 @@
     } catch (e) { return t; }
   }
 
+  /* بحث عربي تقريبي: توحيد الهمزات والتاء المربوطة والألف المقصورة والتشكيل */
+  function normAr(v) {
+    return String(v || '').toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\w\u0600-\u06FF]+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    var dp = [], i, j;
+    for (i = 0; i <= b.length; i++) dp[i] = i;
+    for (i = 1; i <= a.length; i++) {
+      var prev = dp[0]; dp[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        var cur = dp[j];
+        dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+      }
+    }
+    return dp[b.length];
+  }
+  function fuzzyScore(hay, terms) {
+    var words = normAr(hay).split(/\s+/).filter(Boolean), score = 0;
+    terms.forEach(function (t) {
+      var best = 0;
+      words.forEach(function (w) {
+        if (w === t) best = Math.max(best, 10);
+        else if (w.indexOf(t) === 0 || t.indexOf(w) === 0) best = Math.max(best, 7);
+        else if (w.indexOf(t) >= 0) best = Math.max(best, 5);
+        else if (t.length >= 4 && lev(w, t) <= (t.length > 6 ? 2 : 1)) best = Math.max(best, 3);
+      });
+      score += best;
+    });
+    return score;
+  }
+  /* مقاسات صور Supabase Storage عند دعم التحويل، وإلا الصورة الأصلية */
+  function imgSrcset(url) {
+    var u = String(url || '');
+    if (u.indexOf('/storage/v1/object/public/') < 0) return '';
+    var base = u.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/');
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return [320, 480, 720].map(function (w) {
+      return base + sep + 'width=' + w + '&quality=75 ' + w + 'w';
+    }).join(', ');
+  }
+  var LOW_STOCK = 5; /* حد شارة «باقي قليل» */
+
   /* كود الإحالة: بيتحفظ أول ما حد ييجي من رابط مسوّق، وبيفضل معاه في كل طلب */
   function refCode() {
     var r = qs('ref') || qs('r');
@@ -476,7 +523,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20261215a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20261215c" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
@@ -1108,11 +1155,11 @@
     var orderHref = withReferral('order.html?prod=' + encId(p.key) +
       '&name=' + encodeURIComponent(p.name) + '&price=' + encodeURIComponent(p.price));
     var img = p.image_url
-      ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'img-failed\')" />'
+      ? '<img src="' + esc(p.image_url) + '"' + (imgSrcset(p.image_url) ? ' srcset="' + esc(imgSrcset(p.image_url)) + '" sizes="(max-width:640px) 50vw, 320px"' : '') + ' alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'img-failed\')" />'
       : '<span class="p-ph">🛍️</span>';
     var stock = Number(p.stock) || 0;
     var offPct = offOf(p);
-    return '<article class="card">' +
+    return '<article class="card" data-puid="' + esc(p.key) + '">' +
       '<div class="card-media">' +
         '<a class="card-img" href="' + href + '" aria-label="' + esc(p.name) + '">' + img +
           (stock <= 0 ? '<span class="badge-off" style="background:#6b7280">نفدت</span>'
@@ -1126,7 +1173,8 @@
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
         cardSpecs(p) +
         '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
-          (stock > 0 ? 'متاح ' + stock.toLocaleString('en-US') + ' قطعة' : 'نفدت الكمية') + '</div>' +
+          (stock > 0 ? 'متاح ' + stock.toLocaleString('en-US') + ' قطعة' + (stock <= LOW_STOCK ? ' <b style="color:#dc2626">· باقي قليل 🔥</b>' : '') : 'نفدت الكمية') +
+          ' <span class="card-sold" data-sold-for="' + esc(p.key) + '"></span></div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
           (offPct ? '<s class="price-old">' + window.SB.money(p.old_price) + '</s>' : '') +
           (cbOfProduct(p) > 0 ? '<span class="badge-cash">كاش باك +' + window.SB.money(cbOfProduct(p)) + '</span>' : '') + '</div>' +
@@ -1492,10 +1540,12 @@
         setTimeout(function () { CUST.open(null); }, 400);
       }
 
-      window.SB.listProducts({ limit: 12 }).then(function (r) {
+      window.SB.allProducts().then(function (all) {
         var g = $('#relGrid');
         if (!g) return;
-        var rows = (r.rows || []).filter(function (x) { return x.key !== p.key; }).slice(0, 8);
+        var same = (all || []).filter(function (x) { return x.key !== p.key && catOf(x).key === catOf(p).key; });
+        var rest = (all || []).filter(function (x) { return x.key !== p.key && catOf(x).key !== catOf(p).key; });
+        var rows = same.concat(rest).slice(0, 8);
         g.innerHTML = rows.length ? rows.map(productCard).join('')
           : '<div class="empty" style="grid-column:1/-1">' + T('pd.norel','مفيش منتجات مشابهة حاليًا.') + '</div>';
       });
@@ -1868,6 +1918,10 @@
       if (by === 'new') return rows.sort(function (a, b) {
         return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
       });
+      if (by === 'cashback') return rows.sort(function (a, b) {
+        return cbOfProduct(b) - cbOfProduct(a) ||
+               (Number(b.price) || 0) - (Number(a.price) || 0);
+      });
       if (by === 'rate') return rows.sort(function (a, b) {
         var ra = stats[a.uid] || {}, rb = stats[b.uid] || {};
         return (Number(rb.rating) || 0) - (Number(ra.rating) || 0) ||
@@ -1889,7 +1943,7 @@
 
     function paint() {
       var all = window.__all || [];
-      var terms = String(state.q || '').toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; });
+      var terms = normAr(state.q).split(/\s+/).filter(function (t) { return t.length > 1; });
       var rows = [];
       all.forEach(function (p) {
         if (state.sort === 'hot' && p.hot !== true) return;
@@ -1898,9 +1952,9 @@
         if (state.min > 0 && pr < state.min) return;
         if (state.max > 0 && pr > state.max) return;
         if (!terms.length) { rows.push(p); return; }
-        var hay = (String(p.name || '') + ' ' + String(p.category || '') + ' ' + String(p.description || '')).toLowerCase();
-        var hits = terms.filter(function (t) { return hay.indexOf(t) >= 0; }).length;
-        if (hits) { p.__hits = hits; rows.push(p); }
+        var hay = String(p.name || '') + ' ' + String(p.category || '') + ' ' + String(p.description || '');
+        var hits = fuzzyScore(hay, terms);
+        if (hits >= 3) { p.__hits = hits; rows.push(p); }
       });
       if (terms.length) rows.sort(function (a, b) { return (b.__hits || 0) - (a.__hits || 0); });
       else sortRows(rows);
