@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /marketer.html
+Disallow: /account.html
+Disallow: /cart.html
+Disallow: /order.html
+Disallow: /order-view.html
+Disallow: /cash.html
+Sitemap: https://lang.great-site.net/sitemap.xml
