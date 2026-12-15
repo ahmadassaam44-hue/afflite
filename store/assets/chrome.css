@@ -1498,3 +1498,40 @@ input:focus, select:focus, textarea:focus{
 /* شريط المنتجات الأفقي: اتجاه ثابت من الشمال لليمين والكروت نفسها RTL */
 .hs-track{direction:ltr}
 .hs-track > .card, .hs-track > *{direction:rtl}
+
+/* ==========================================================
+   جولة 68: هيدر موحّد في كل الصفحات + البحث في النص + أسهم على الشمال
+   ========================================================== */
+/* البحث في منتصف الهيدر على الديسكتوب */
+@media (min-width:1025px){
+  header.site .header-in{
+    display:grid !important;
+    grid-template-columns:56px minmax(0,1fr) auto !important;
+    align-items:center !important; gap:.8rem !important;
+  }
+  header.site .logo{justify-self:start}
+  header.site .search{
+    justify-self:center !important;
+    width:min(100%, 680px) !important; max-width:680px !important; margin:0 !important;
+  }
+  header.site .nav-actions{justify-self:end !important; margin:0 !important}
+}
+
+/* أسهم شريط المنتجات: الاتنين على الشمال */
+.hslide{position:relative; padding-left:0}
+.hslide .hs-btn{
+  position:absolute !important; top:50%; transform:translateY(-50%);
+  z-index:5; background:rgba(255,255,255,.96) !important;
+  box-shadow:0 6px 18px rgba(18,20,43,.16) !important;
+}
+.hslide .hs-prev{left:.3rem !important; right:auto !important}
+.hslide .hs-next{left:3rem !important; right:auto !important}
+.hs-track{padding-left:6.2rem !important}
+@media (max-width:900px){
+  .hslide .hs-btn{display:none !important}
+  .hs-track{padding-left:.1rem !important}
+}
+
+/* هيكل تحميل على شكل كروت في سطر */
+.sk-row{display:flex; gap:.8rem; overflow:hidden; margin:.6rem 0 1rem}
+.sk-row .sk-card{flex:0 0 210px; width:210px; height:280px}

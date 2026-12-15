@@ -139,12 +139,8 @@
         '<em class="ic-badge" id="cartBadge"></em></a>' +
       '<a class="ic-btn" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️' +
         '<em class="ic-badge" id="wishBadge"></em></a>' +
-      (skipNotif ? '' :
-        '<div class="notif-wrap">' +
-          '<button type="button" class="ic-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">🔔' +
-            '<em class="ic-badge" id="notifBadge"></em></button>' +
-          '<div class="notif-pop" id="notifPop" hidden></div>' +
-        '</div>') +
+      /* الإشعارات اتشالت من المتجر — موجودة في لوحة المسوّق بس */
+
       '<button type="button" class="ic-btn ic-dl" id="pwaInstall" aria-label="تحميل التطبيق" ' +
         'title="تحميل التطبيق على الموبايل">⤓</button>' +
     '</div>';
@@ -672,7 +668,14 @@
       }).catch(function () {});
     }
 
-    window.SB.allProducts().then(function (all) {
+    /* 1) بنعرض آخر نسخة محفوظة فورًا — الصفحة مش بتفضل فاضية */
+    try {
+      var cachedHome = window.SB.allProductsCached ? window.SB.allProductsCached() : null;
+      if (cachedHome && cachedHome.length) { window.__homeAll = cachedHome; }
+      else box.innerHTML = '<div class="sk-row">' + Array(5).join('<div class="sk-card" aria-hidden="true"></div>') + '</div>';
+    } catch (e0) {}
+
+    function paintHome(all) {
       if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('en-US');
       if (!all.length) { box.innerHTML = '<div class="empty">مفيش منتجات متاحة حاليًا.</div>'; return; }
 
@@ -734,10 +737,19 @@
       }).join('');
 
       wireSliders(box);
+    }
 
-    }).catch(function (e) {
-      box.innerHTML = '<div class="empty">تعذّر تحميل المنتجات: ' + esc(e.message) + '</div>';
-    });
+    function loadHome(force) {
+      return window.SB.allProducts(force).then(paintHome).catch(function (e) {
+        if (window.__homeAll && window.__homeAll.length) { paintHome(window.__homeAll); return; }
+        box.innerHTML = '<div class="empty">المنتجات مش راضية تتحمل دلوقتي — اتأكد من النت وجرّب تاني.' +
+          '<br><button type="button" class="btn btn-brand btn-sm" id="homeRetry" style="margin-top:.6rem">جرّب تاني</button></div>';
+        var b = document.getElementById('homeRetry');
+        if (b) b.onclick = function () { loadHome(true); };
+      });
+    }
+    if (window.__homeAll && window.__homeAll.length) paintHome(window.__homeAll);
+    loadHome(false);
   }
 
   /* أسهم السلايدرات الأفقية */
