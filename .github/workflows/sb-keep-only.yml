@@ -5,9 +5,11 @@ name: تنضيف المنتجات (نسيب بس اللي في التقرير)
 # الأول بيعمل نسخة احتياطية كاملة كـ artifact، وبعدين يحذف، وبعدين يطبع الأرقام.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/sb-keep-only.yml'
+    inputs:
+      confirm:
+        description: 'اكتب DELETE-PRODUCTS للتأكيد — تشغيل مدمر'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,7 +17,7 @@ permissions:
 jobs:
   clean:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'sb-keep-only')
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'DELETE-PRODUCTS'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
