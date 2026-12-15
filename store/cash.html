@@ -123,6 +123,13 @@
   function msg(box, text, cls) { var b = $(box); if (!b) return; b.className = 'cash-msg ' + (cls || ''); b.textContent = text; }
   function fmt(d) { try { return new Date(d).toLocaleDateString('ar-EG'); } catch (e) { return ''; } }
 
+  /* الكاش باك الخاص بالعملاء لا يُعرض للمسوّق؛ رصيده وسحبه من لوحة المسوّق فقط. */
+  if (SB.user && SB.user() && SB.role) {
+    SB.role().then(function (role) {
+      if (role === 'marketer') location.replace('marketer.html#wallet');
+      else if (role === 'admin') location.replace('admin.html');
+    }).catch(function () {});
+  }
   var phone = new URLSearchParams(location.search).get('p') || '';
   if (phone) $('#cbPhone').value = phone;
 

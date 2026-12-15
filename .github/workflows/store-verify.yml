@@ -31,7 +31,7 @@ jobs:
           import os, ftplib, posixpath, json, time, hashlib, io
           HOST=os.environ['FTP_HOST']; USER=os.environ['FTP_USER']; PASS=os.environ['FTP_PASS']
           _msg=(os.environ.get('COMMIT_MSG') or '').lower()
-          ROOTS=[('new','/lang.great-site.net/htdocs')] if 'new-only' in _msg else [('main','/egytvpro.ct.ws/htdocs'),('new','/lang.great-site.net/htdocs')]
+          ROOTS=[('new','/htdocs')] if 'new-only' in _msg else [('main','/egytvpro.ct.ws/htdocs'),('new','/htdocs')]
           root=ROOTS[0][1]
           files=['index.html','products.html','product.html','order.html','login.html','register.html',
                  'account.html','marketer.html','forgot.html','reset.html','sw.js','.htaccess',

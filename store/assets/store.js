@@ -343,17 +343,27 @@
   function markNavMarketer() {
     var apply = function (isMkt) {
       _mktNavState = !!isMkt;
+      var currentUser = !!(window.SB && window.SB.user && window.SB.user());
+      var acct = currentUser && window.SB.accountType ? window.SB.accountType() : '';
+      var upgrade = currentUser && !isMkt && acct === 'customer';
       var links = document.querySelectorAll('#mainNav a[href="marketer.html"], .shop-bottom-nav a[href="marketer.html"]');
       Array.prototype.forEach.call(links, function (a) {
-        a.textContent = isMkt ? 'لوحة المسوّق' : 'سجّل كمسوق';
-        if (!isMkt) a.setAttribute('href', 'register.html?as=marketer');
-        else a.setAttribute('href', 'marketer.html');
+        a.textContent = isMkt ? 'لوحة المسوّق' : (upgrade ? 'حوّل حسابك لمسوّق' : 'سجّل كمسوق');
+        a.setAttribute('href', isMkt ? 'marketer.html' : (upgrade ? 'account.html?upgrade=marketer' : 'register.html?as=marketer'));
       });
-      /* كارت «حسابي»: لو مش مسوّق بيبقى دعوة للتسجيل */
+      /* المسوّق يتعامل مع رصيده من لوحته؛ لا نعرض له صفحة كاش باك العميل. */
+      if (isMkt) Array.prototype.forEach.call(document.querySelectorAll('a[href^="cash.html"]'), function (a) {
+        a.href = 'marketer.html#wallet';
+        var b = a.querySelector('b'), span = a.querySelector('span');
+        if (b) b.textContent = '💰 اسحب أرباحك';
+        else a.textContent = '💰 محفظة المسوّق';
+        if (span) span.textContent = ' من لوحة المسوّق';
+      });
+      /* كارت «حسابي»: التسجيل للزائر، والتحويل بنفس البيانات للعميل المسجّل. */
       var accBtn = document.getElementById('accMktCta');
       if (accBtn) {
-        accBtn.textContent = isMkt ? 'افتح لوحة المسوّق ‹' : 'سجّل كمسوق مجانًا ‹';
-        accBtn.setAttribute('href', isMkt ? 'marketer.html' : 'register.html?as=marketer');
+        accBtn.textContent = isMkt ? 'افتح لوحة المسوّق ‹' : (upgrade ? 'حوّل حسابك لمسوّق ‹' : 'سجّل كمسوق مجانًا ‹');
+        accBtn.setAttribute('href', isMkt ? 'marketer.html' : (upgrade ? 'account.html?upgrade=marketer' : 'register.html?as=marketer'));
         accBtn.hidden = false;
       }
     };
@@ -709,8 +719,9 @@
         if (typeof track.scrollBy === 'function') track.scrollBy({ left: left, behavior: 'smooth' });
         else track.scrollLeft = (track.scrollLeft || 0) + left;
       }
-      if (prev) prev.onclick = function () { scrollHero(track.clientWidth); };
-      if (next) next.onclick = function () { scrollHero(-track.clientWidth); };
+      /* السلايدر RTL: الزر الأيسر يقدّم إلى الشريحة التالية (scrollLeft سالب في RTL). */
+      if (prev) prev.onclick = function () { scrollHero(-track.clientWidth); };
+      if (next) next.onclick = function () { scrollHero(track.clientWidth); };
       if (dots) dots.onclick = function (e) {
         var b = e.target.closest('[data-slide]');
         if (b) {
@@ -748,9 +759,9 @@
           '<div class="sec-title"><h2>' + esc(title) + '</h2>' +
             '<a href="' + moreHref + '">' + esc(moreLabel || 'كل المنتجات') + ' ‹</a></div>' +
           '<div class="hslide">' +
-            '<button type="button" class="hs-btn hs-prev" aria-label="رجوع">›</button>' +
+            '<button type="button" class="hs-btn hs-prev" aria-label="تقديم المنتجات">‹</button>' +
             '<div class="hs-track">' + rows.map(productCard).join('') + '</div>' +
-            '<button type="button" class="hs-btn hs-next" aria-label="تقديم">‹</button>' +
+            '<button type="button" class="hs-btn hs-next" aria-label="رجوع المنتجات">›</button>' +
           '</div>' +
         '</div>';
       }
@@ -791,9 +802,9 @@
             '<a href="category.html?c=' + encodeURIComponent(k) + '">اكتشف المزيد (' +
             g.rows.length.toLocaleString('en-US') + ') ‹</a></div>' +
           '<div class="hslide">' +
-            '<button type="button" class="hs-btn hs-prev" aria-label="رجوع">›</button>' +
+            '<button type="button" class="hs-btn hs-prev" aria-label="تقديم المنتجات">‹</button>' +
             '<div class="hs-track">' + rows.map(productCard).join('') + '</div>' +
-            '<button type="button" class="hs-btn hs-next" aria-label="تقديم">‹</button>' +
+            '<button type="button" class="hs-btn hs-next" aria-label="رجوع المنتجات">›</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -831,16 +842,17 @@
         if (typeof track.scrollBy === 'function') track.scrollBy({ left: by, behavior: 'smooth' });
         else track.scrollLeft = (track.scrollLeft || 0) + by;
       }
-      prev && prev.addEventListener('click', function () { step(1); });
-      next && next.addEventListener('click', function () { step(-1); });
+      /* RTL: السهم الأيسر يقدّم بصريًا إلى المنتجات التالية عبر قيمة scroll سالبة. */
+      prev && prev.addEventListener('click', function () { step(-1); });
+      next && next.addEventListener('click', function () { step(1); });
       function upd() {
         var max = Math.max(0, track.scrollWidth - track.clientWidth - 4);
         /* أزرار التقديم على اليمين والرجوع على اليسار في ترتيب RTL. */
         var sl = track.scrollLeft;
         var atStart = Math.abs(sl) <= 4;
         var atEnd = Math.abs(Math.abs(sl) - max) <= 4 || Math.abs(sl) >= max - 4;
-        if (prev) prev.classList.toggle('off', atStart);
-        if (next) next.classList.toggle('off', atEnd);
+        if (prev) prev.classList.toggle('off', atEnd);
+        if (next) next.classList.toggle('off', atStart);
       }
       track.addEventListener('scroll', upd);
       setTimeout(upd, 300);
@@ -1470,16 +1482,39 @@
     if (!modal) return;
     var curName = p.name, curPrice = sell, curImg = p.image_url || ((p.images && p.images[0]) || '');
     var isBundle = false;
-    var VAR = { color: '', size: '' };   /* اختيارات العميل: اللون والمقاس */
+    var VAR = { color: '', size: '' };   /* اختيارات الطلب: اللون والمقاس */
+    var isMarketerOrder = !!(window.SB.isMktConfirmed && window.SB.isMktConfirmed()) ||
+      (window.SB.accountType && window.SB.accountType() === 'marketer');
+    var marketerRef = '';
+    var roleChecked = !window.SB.user();
+    var roleReady = roleChecked ? Promise.resolve(false) : window.SB.isMarketer().then(function (yes) {
+      roleChecked = true;
+      isMarketerOrder = !!yes;
+      if (!isMarketerOrder) return false;
+      return window.SB.myProfile().then(function (profile) {
+        marketerRef = profile && profile.ref_code ? profile.ref_code : '';
+        if (window.SB.setAccountType) window.SB.setAccountType('marketer');
+        return true;
+      }).catch(function () { return true; });
+    }).catch(function () { roleChecked = true; return isMarketerOrder; });
     var cbUnit = Math.max(0, cbOfProduct(p));
     if ($('#coCbBox')) {
       $('#coCbBox').hidden = !(cbUnit > 0);
       if ($('#coCbVal')) $('#coCbVal').textContent = window.SB.money(cbUnit);
     }
     var cashMode = function () {
+      if (isMarketerOrder) return 'marketer';
       var r = document.querySelector('input[name="coCashMode"]:checked');
       return (r && r.value) || 'discount';
     };
+    roleReady.then(function () {
+      if ($('#coCashMarketerNote')) $('#coCashMarketerNote').hidden = !isMarketerOrder;
+      if (isMarketerOrder) {
+        document.querySelectorAll('.co-cash-opt, #coPayBox, #coBalBox').forEach(function (el) { el.hidden = true; });
+        if ($('#coCbBox')) $('#coCbBox').hidden = !(cbUnit > 0);
+      }
+      paint();
+    });
     var payBox = function () {
       var b = $('#coPayBox');
       if (!b) return;
@@ -1620,6 +1655,11 @@
     if (!form) return;
     form.onsubmit = function (e) {
       e.preventDefault();
+      if (!roleChecked) {
+        if ($('#coErr')) $('#coErr').textContent = 'بنتأكد من نوع الحساب…';
+        roleReady.then(function () { if (form.requestSubmit) form.requestSubmit(); });
+        return;
+      }
       var err = $('#coErr'), btn = $('#coSave');
       if (err) err.innerHTML = '';
       var nm = ($('#coName') || {}).value || '';
@@ -1647,7 +1687,7 @@
         if (!VAR.size) { var se2 = $('#coSize'); if (se2) se2.focus(); return fail('اختار المقاس الأول'); }
       }
       var payInfo = ($('#coPayInfo') ? ($('#coPayInfo').value || '').trim() : '');
-      if (cbUnit > 0 && cashMode() === 'customer' && !isBundle && payInfo.length < 4) {
+      if (!isMarketerOrder && cbUnit > 0 && cashMode() === 'customer' && !isBundle && payInfo.length < 4) {
         return fail('اكتب رقم المحفظة أو انستا باي اللي تستلم عليه الكاش باك');
       }
       var pTier = (typeof tierOf === 'function') ? tierOf(qty) : null;
@@ -1659,9 +1699,10 @@
       var mode = cashMode();
       var cbTotal = isBundle ? 0 : cbUnit * qty;
       var disc = mode === 'discount' ? cbTotal : 0;
-      var useBalSubmit = ($('#coUseBal') && $('#coUseBal').checked && !isBundle)
+      var useBalSubmit = (!isMarketerOrder && $('#coUseBal') && $('#coUseBal').checked && !isBundle)
         ? Math.min(BAL, Math.max(0, line.total + ship - disc)) : 0;
       var grand = Math.max(0, line.total + ship - disc - useBalSubmit);
+      if (isMarketerOrder && !marketerRef) return fail('مش قادرين نتحقق من كود المسوّق الآن. جرّب تاني بعد لحظات.');
       if (btn) { btn.disabled = true; btn.textContent = 'بنأكد الطلب…'; }
       window.SB.createOrder({
         key: p.key, name: curName, qty: qty, price: unitPrice, shipping: ship,
@@ -1669,9 +1710,9 @@
         color: VAR.color || null, size: VAR.size || null,
         gov: gov, city: gov + ' — ' + city, address: addr, note: note,
         image_url: p.image_url || '', markup: 0, commission: 0,
-        cashback_amount: cbTotal, cashback_mode: cbTotal > 0 ? mode : 'self',
-        cb_pay_info: (mode === 'customer' ? payInfo : null),
-        ref: refCode() || null
+        cashback_amount: cbTotal, cashback_mode: isMarketerOrder ? 'self' : (cbTotal > 0 ? mode : 'self'),
+        cb_pay_info: (!isMarketerOrder && mode === 'customer' ? payInfo : null),
+        ref: isMarketerOrder ? marketerRef : (refCode() || null)
       }).then(function (o) {
         modal.hidden = true; document.body.style.overflow = '';
         var ord = (o && o.row) ? o.row : (o || {});
@@ -1690,9 +1731,11 @@
               ? '<br>الاختيارات: ' + esc([VAR.color ? ('لون ' + VAR.color) : '', VAR.size ? ('مقاس ' + VAR.size) : ''].filter(Boolean).join(' — '))
               : '') +
             (cbTotal > 0
-              ? (mode === 'discount'
-                  ? '<br>كاش باك المنتج اتخصم من قيمة الأوردر ✅'
-                  : '<br>كاش باك المنتج <b>' + window.SB.money(cbTotal) + '</b> بيتاح في محفظتك بعد 14 يوم من التسليم.')
+              ? (isMarketerOrder
+                  ? '<br>كاش باك المنتج <b>' + window.SB.money(cbTotal) + '</b> هيتسجل في محفظة المسوّق بعد استحقاقه.'
+                  : (mode === 'discount'
+                    ? '<br>كاش باك المنتج اتخصم من قيمة الأوردر ✅'
+                    : '<br>كاش باك المنتج <b>' + window.SB.money(cbTotal) + '</b> بيتاح في محفظتك بعد 14 يوم من التسليم.'))
               : '') + '</div>');
           box.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -3008,9 +3051,17 @@
   }
 
   function openInstall() {
-    guideSheet();
-    var now = document.getElementById('pwaNow');
-    if (now) now.hidden = !installEvt;
+    /* لو المتصفح عرض التثبيت، افتح الطلب الأصلي فور أول ضغطة. الآيفون وغيره يعرض الدليل مباشرة. */
+    if (!installEvt) { guideSheet(); return; }
+    var promptEvent = installEvt;
+    installEvt = null;
+    try {
+      promptEvent.prompt();
+      Promise.resolve(promptEvent.userChoice).then(function (choice) {
+        if (choice && choice.outcome === 'accepted') toast2('بنجهّز التطبيق… ✅');
+        else guideSheet();
+      }).catch(function () { guideSheet(); });
+    } catch (e) { guideSheet(); }
   }
 
   function initPWA() {

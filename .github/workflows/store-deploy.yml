@@ -46,7 +46,7 @@ jobs:
              'user':(os.environ.get('FTP_USER1') or os.environ.get('FTP_USER') or '').strip(),
              'pwd':(os.environ.get('FTP_PASS1') or os.environ.get('FTP_PASS') or '').strip(),
              'domain':'lang.great-site.net',
-             'root':None},
+             'root':'/htdocs'},
           ]
 
           def connect(t):

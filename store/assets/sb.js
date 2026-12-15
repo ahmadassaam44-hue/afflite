@@ -683,8 +683,14 @@
     var u = user();
     if (!u || !u.email) return Promise.reject(new Error('سجّل دخول الأول'));
     return rpc('my_ensure_marketer', {}).then(function (row) {
-      if (row && row.ref_code) profileCache = row;
-      return row || profileCache;
+      row = row || profileCache;
+      if (row && row.ref_code) {
+        profileCache = row;
+        setAccountType('marketer');
+        /* احفظ نفس نوع الحساب في الجلسة والميتاداتا حتى لا يرجع للواجهة العادية. */
+        return updateUserMeta({ account_type: 'marketer' }).then(function () { return row; });
+      }
+      return row;
     });
   }
 
@@ -1101,7 +1107,16 @@
       headers: { apikey: CONFIG.anon, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
       body: JSON.stringify({ data: data || {} })
     }).then(function (r) { return r.text(); }).then(function (t) {
-      try { return JSON.parse(t); } catch (e) { return null; }
+      var updated = null;
+      try { updated = JSON.parse(t); } catch (e) {}
+      /* حدّث نسخة الجلسة فورًا؛ وإلا تظل metadata القديمة (customer) تغلب نوع الحساب المحفوظ محليًا. */
+      var s = getSession();
+      if (s && s.user) {
+        s.user = updated && updated.id ? updated : s.user;
+        s.user.user_metadata = Object.assign({}, (s.user.user_metadata || {}), data || {});
+        setSession(s);
+      }
+      return updated;
     }).catch(function () { return null; });
   }
   /* زرار «كمّل بجوجل» — بيرجع رسالة عربية لو المزوّد مش مفعّل */
@@ -1296,6 +1311,10 @@
     return isMarketer().then(function (yes) {
       _mktOk = !!yes;
       try { document.body.classList.toggle('is-mkt', _mktOk); } catch (e) {}
+      if (_mktOk && accountType() !== 'marketer') {
+        setAccountType('marketer');
+        updateUserMeta({ account_type: 'marketer' }).catch(function () {});
+      }
       return _mktOk;
     }).catch(function () { _mktOk = false; return false; });
   }

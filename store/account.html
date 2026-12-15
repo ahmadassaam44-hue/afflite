@@ -285,12 +285,32 @@
   function paintRoleBar() {
     var bar = $('#accLinkBar');
     if (!bar) return;
+    var loggedIn = !!(SB.user && SB.user());
     bar.innerHTML = '<a class="solid" href="products.html">🛍️ تصفح المنتجات</a>' +
       '<a href="cash.html">💰 الكاش باك</a>' +
       '<a href="support.html">🎧 الدعم</a>' +
-      '<a href="register.html?as=marketer">🤝 عايز تكون مسوّق؟</a>';
+      '<a id="accPromote" href="' + (loggedIn ? 'account.html?upgrade=marketer' : 'register.html?as=marketer') + '">' +
+      (loggedIn ? '🤝 حوّل حسابك لمسوّق بنفس بياناتك' : '🤝 سجّل كمسوّق') + '</a>';
   }
   paintRoleBar();
+  var promoteLink = $('#accPromote');
+  if (promoteLink) promoteLink.addEventListener('click', function (e) {
+    if (!SB.user()) return;
+    e.preventDefault();
+    var btn = this;
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'بنحوّل حسابك…';
+    var u = SB.user() || {}, meta = u.user_metadata || {};
+    var details = ME || { name: meta.full_name || '', phone: meta.phone || '' };
+    SB.ensureMarketer().then(function () {
+      return SB.saveProfile({ name: details.name || meta.full_name || '', phone: details.phone || meta.phone || '' }).catch(function () { return null; });
+    }).then(function () {
+      SB.setAccountType('marketer');
+      return SB.updateUserMeta ? SB.updateUserMeta({ account_type: 'marketer', full_name: details.name || meta.full_name || '', phone: details.phone || meta.phone || '' }) : null;
+    }).then(function () { location.replace('marketer.html'); }).catch(function (x) {
+      btn.removeAttribute('aria-disabled'); btn.textContent = 'تعذر التحويل — جرّب تاني';
+      msg('#prMsg', x && x.message ? x.message : 'مقدرناش نحول الحساب دلوقتي.', false);
+    });
+  });
 
   function paint(d) {
     ME = d;
@@ -481,11 +501,22 @@
   tabs();
 
   if (SB.user()) {
-    /* حرس: لو التحميل اتأخر أكتر من 8 ثواني نعرض شاشة الدخول بدل فاضي */
+    /* حوّل المسوّق/الأدمن تلقائيًا للوحة الصحيحة ولا تعرض له واجهة العميل والكاش باك. */
     var _guard = setTimeout(function () {
       if ($('#accDash').hidden && $('#accGate').hidden) { $('#accGate').hidden = false; }
     }, 8000);
-    loadDash().then(function () { clearTimeout(_guard); }, function () { clearTimeout(_guard); });
+    var _who = SB.role ? SB.role() : Promise.resolve('customer');
+    _who.then(function (role) {
+      if (role === 'marketer' || role === 'admin') {
+        clearTimeout(_guard);
+        location.replace(role === 'admin' ? 'admin.html' : 'marketer.html');
+        return;
+      }
+      loadDash().then(function () {
+        clearTimeout(_guard);
+        if (new URLSearchParams(location.search).get('upgrade') === 'marketer' && promoteLink) promoteLink.click();
+      }, function () { clearTimeout(_guard); });
+    }).catch(function () { loadDash().then(function () { clearTimeout(_guard); }, function () { clearTimeout(_guard); }); });
   } else { $('#accGate').hidden = false; $('#accDash').hidden = true; }
 })();
 </script>

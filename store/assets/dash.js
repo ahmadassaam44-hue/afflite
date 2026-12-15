@@ -2090,11 +2090,15 @@
     var isAdm = false;
     try { if (SB.amIAdmin) isAdm = await SB.amIAdmin(); } catch (e) {}
     if (isAdm) { showAdminOnly(); return; }
-    /* جولة 58: حساب العميل العادي ممنوع يدخل لوحة المسوّق — بنرجّعه لحسابه */
-    var _acct = '';
+    /* الدور الحقيقي من السيرفر هو المرجع: العميل يذهب لحسابه، والمسوّق يظل في لوحته حتى لو بقيت metadata قديمة. */
+    var _acct = '', _realRole = '';
     try { _acct = (SB.accountType && SB.accountType()) || ''; } catch (e2) {}
-    if (_acct === 'customer') { location.replace('account.html?customer=1'); return; }
-    if (!_acct && SB.role) {
+    try { _realRole = SB.role ? await SB.role() : _acct; } catch (e3) { _realRole = _acct; }
+    if (_realRole === 'customer' || (!_realRole && _acct === 'customer')) { location.replace('account.html?customer=1'); return; }
+    if (_realRole === 'marketer') {
+      try { if (SB.setAccountType) SB.setAccountType('marketer'); } catch (e4) {}
+    }
+    if (!_acct && !_realRole && SB.role) {
       /* مش معروف نوعه؟ بنتأكد في الخلفية من غير ما نعطّل رسم اللوحة */
       setTimeout(function () {
         SB.role().then(function (rl) {
