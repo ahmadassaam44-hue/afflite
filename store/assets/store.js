@@ -107,10 +107,13 @@
     return '';
   }
 
+  /* روابط التنقل الداخلية من المتجر الرئيسي مبتشيلش ref: وجوده في رابط
+     المنتج بيفتحه بهوية متجر المسوّق وبسعر مضاف عليه العمولة. الإحالة
+     محفوظة أصلاً في localStorage والكوكيز (ds_ref) وبتتحسب في الأوردر
+     من refCode()، وروابط المسوّق الخارجية اللي جاية بـref صريح من بره
+     بتفضل شغالة زي ما هي بهوية متجره. */
   function withReferral(href) {
-    var ref = refCode();
-    if (!ref) return href;
-    return href + (href.indexOf('?') >= 0 ? '&' : '?') + 'ref=' + encodeURIComponent(ref);
+    return href;
   }
 
   function toast(msg) {
