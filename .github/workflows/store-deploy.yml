@@ -119,7 +119,8 @@ jobs:
                           except Exception: pass
                       made.add(cur)
 
-              bases=[root, posixpath.join(root,'store')]
+              # User-requested deployment target is exactly Lang's /htdocs root; do not mirror to /htdocs/store.
+              bases=[root]
               sent=[]; failed=[]
               for base in bases:
                   for dirpath,_d,files in os.walk('store'):
@@ -153,33 +154,43 @@ jobs:
                           if ok: sent.append(base.replace(root or '','')+'/'+rel)
                           else: failed.append([target,last])
                           time.sleep(0.02)
+              # Avoid touching any path outside /htdocs and avoid destructive cleanup.
               removal=[]
-              if t.get('domain') and root and root.rstrip('/').endswith('htdocs'):
-                  stray_root='/'+t['domain']
-                  for dirpath,_d,files in os.walk('store'):
-                      for f in files:
-                          rel=os.path.relpath(os.path.join(dirpath,f),'store').replace(os.sep,'/')
-                          try: ftp.delete(posixpath.join(stray_root,rel)); removal.append('stray:'+rel)
-                          except Exception: pass
-              for stale in ['services.html','assets/demo.js']:
-                  for base in bases:
-                      try: ftp.delete(posixpath.join(base,stale)); removal.append(posixpath.join(base,stale))
-                      except Exception: pass
               checks={}
-              for rel in ['index.html','products.html','product.html','order.html','login.html','register.html',
-                          'forgot.html','reset.html','marketer.html','.htaccess',
-                          'cash.html','admin.html','shop.html','assets/admin.js','assets/shop.js','assets/dash.js',
-                          'assets/store.js','assets/store.css','assets/sb.js','assets/theme.css','assets/style.css',
-                          'manifest.webmanifest','sw.js','assets/icons/icon-192.png']:
-                  local='store/'+rel
-                  try: rmt=ftp.size(posixpath.join(root or '/',rel))
-                  except Exception: rmt='ERR'
-                  try: lsz=os.path.getsize(local)
-                  except Exception: lsz=None
-                  checks[rel]={'local':lsz,'remote':rmt}
+              # Verify every deployed file under /htdocs by content hash, not size or a hand-picked list.
+              import hashlib, io
+              def digest_local(path):
+                  h=hashlib.sha256()
+                  with open(path,'rb') as fh:
+                      for chunk in iter(lambda: fh.read(1024*1024), b''): h.update(chunk)
+                  return h.hexdigest()
+              def digest_remote(rel):
+                  buf=io.BytesIO()
+                  ftp.retrbinary('RETR '+posixpath.join(root or '/',rel),buf.write)
+                  return hashlib.sha256(buf.getvalue()).hexdigest()
+              inventory=[]
+              for dirpath,_dirs,names in os.walk('store'):
+                  for name in sorted(names):
+                      if name.startswith('.') and name != '.htaccess': continue
+                      local=os.path.join(dirpath,name)
+                      rel=os.path.relpath(local,'store').replace(os.sep,'/')
+                      local_hash=digest_local(local)
+                      remote_hash='MISSING'
+                      try: remote_hash=digest_remote(rel)
+                      except Exception: pass
+                      if remote_hash != local_hash:
+                          try:
+                              with open(local,'rb') as fh: ftp.storbinary('STOR '+posixpath.join(root or '/',rel),fh)
+                              remote_hash=digest_remote(rel)
+                          except Exception as e:
+                              failed.append([posixpath.join(root or '/',rel),'verify/upload: '+str(e)[:80]])
+                      checks[rel]={'sha256_local':local_hash,'sha256_remote':remote_hash,'same':local_hash==remote_hash}
+                      inventory.append(rel)
               try: ftp.quit()
               except Exception: pass
-              r.update(root=root, uploaded=len(sent), failed=failed, removed_stale=removal, checks=checks)
+              r.update(root=root, uploaded=len(sent), failed=failed, removed_stale=removal, checks=checks,
+                       verified_files=len(inventory), verified_same=sum(1 for v in checks.values() if v['same']),
+                       verified_diff=[k for k,v in checks.items() if not v['same']])
               return r
 
           total=0; allfailed=[]
@@ -194,6 +205,8 @@ jobs:
           json.dump(res,open('data/_store_deploy.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           for k,v in res['targets'].items():
               print(k,'->',{kk:vv for kk,vv in v.items() if kk not in ('checks','failed')},'failed',len(v.get('failed') or []))
+          if res['failed'] or any(v.get('verified_diff') for v in res['targets'].values()):
+              raise SystemExit('Lang /htdocs upload or full-file hash verification failed')
           PY
       - name: حفظ
         if: always()
