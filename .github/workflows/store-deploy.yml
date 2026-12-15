@@ -151,8 +151,23 @@ jobs:
                           if ok: sent.append(base.replace(root or '','')+'/'+rel)
                           else: failed.append([target,last])
                           time.sleep(0.02)
-              # Avoid touching any path outside /htdocs and avoid destructive cleanup.
+              # Remove only stale product SEO pages under /htdocs/p (products deleted 2026-12-15).
               removal=[]
+              try:
+                  pdir=posixpath.join(root or '/','p')
+                  try: names=ftp.nlst(pdir)
+                  except Exception: names=[]
+                  for nm in names:
+                      base=posixpath.basename(nm.rstrip('/'))
+                      if base.endswith('.html'):
+                          try:
+                              ftp.delete(posixpath.join(pdir,base)); removal.append('p/'+base)
+                          except Exception as e:
+                              failed.append([posixpath.join(pdir,base),'stale delete: '+str(e)[:80]])
+                  try: ftp.rmd(pdir)
+                  except Exception: pass
+              except Exception as e:
+                  failed.append(['p/','stale cleanup: '+str(e)[:80]])
               checks={}
               # Verify every deployed file under /htdocs by content hash, not size or a hand-picked list.
               import hashlib, io

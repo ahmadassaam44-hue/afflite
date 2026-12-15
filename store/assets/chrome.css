@@ -1769,3 +1769,9 @@ header.site .search input::placeholder{color:#7c829a!important;-webkit-text-fill
     min-width:0!important;margin:0!important;
   }
 }
+
+/* لوجو أكبر شوية بطلب المستخدم 2026-12-15 */
+header.site .site-logo-img{width:128px !important;height:auto !important;max-height:64px !important}
+.foot-logo-img{width:120px !important;height:auto !important}
+.dash-logo-img{width:110px !important;height:auto !important}
+@media (max-width:700px){header.site .site-logo-img{width:108px !important;height:auto !important;max-height:52px !important}}
