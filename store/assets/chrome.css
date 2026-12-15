@@ -1754,3 +1754,18 @@ header.site .search input::placeholder{color:#7c829a!important;-webkit-text-fill
   .bot-fab{padding:.62rem .82rem!important; border-radius:999px!important}
   .bot-fab-tx{display:inline!important}
 }
+
+/* البحث في صف مستقل أسفل عناصر الهيدر على الشاشات الصغيرة. */
+@media(max-width:700px){
+  header.site .header-in{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"logo actions" "search search";
+    align-items:center!important;gap:.45rem .5rem!important;
+  }
+  header.site .logo{grid-area:logo;justify-self:start}
+  header.site .nav-actions{grid-area:actions;justify-self:end}
+  header.site .search{
+    grid-area:search;justify-self:stretch!important;width:100%!important;max-width:none!important;
+    min-width:0!important;margin:0!important;
+  }
+}
