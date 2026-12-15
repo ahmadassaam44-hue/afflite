@@ -646,18 +646,6 @@
       $('#admSetup') && ($('#admSetup').hidden = false);
     });
 
-    $('#claimBtn') && $('#claimBtn').addEventListener('click', function () {
-      var b = this;
-      b.disabled = true; b.textContent = 'بنفعّل…';
-      SB.claimAdmin().then(function (ok) {
-        if (ok) { location.reload(); return; }
-        b.disabled = false; b.textContent = 'خلّي حسابي أدمن';
-        state('فيه أدمن متسجل بالفعل — كلّم الأدمن الحالي.', true);
-      }).catch(function (e) {
-        b.disabled = false; b.textContent = 'خلّي حسابي أدمن';
-        state('مقدرناش نفعّل الصلاحية: ' + String(e.message || e).slice(0, 80), true);
-      });
-    });
 
     $('#aiForm') && ($('#aiForm').onsubmit = function (e) {
       e.preventDefault();
@@ -825,10 +813,20 @@
     'active': 'active', 'ظاهر': 'active', 'ظاهر (1/0)': 'active', 'مفعل': 'active',
     'hot': 'hot', 'مميز': 'hot', 'مميز (1/0)': 'hot'
   };
+  var xlLoading = null;
   function xlReady() {
-    if (window.XLSX) return true;
-    toast('مكتبة الإكسل لسه بتحمّل — جرّب تاني بعد لحظة');
-    return false;
+    if (window.XLSX) return Promise.resolve(true);
+    if (!xlLoading) {
+      toast('بنحمّل مكتبة الإكسل…');
+      xlLoading = new Promise(function (resolve) {
+        var sc = document.createElement('script');
+        sc.src = 'assets/xlsx.full.min.js?v=20261215a';
+        sc.onload = function () { resolve(!!window.XLSX); };
+        sc.onerror = function () { xlLoading = null; toast('مقدرناش نحمّل مكتبة الإكسل'); resolve(false); };
+        document.head.appendChild(sc);
+      });
+    }
+    return xlLoading;
   }
   function xlLog(msg, cls) {
     var box = $('#xlLog');
@@ -858,7 +856,9 @@
     return dflt;
   }
   $('#xlTpl') && $('#xlTpl').addEventListener('click', function () {
-    if (!xlReady()) return;
+    xlReady().then(function (ok) { if (!ok) return; xlTemplate(); });
+  });
+  function xlTemplate() {
     var head = XL_COLS.map(function (c) { return c[1]; });
     var sample = ['', 'تيشيرت قطن', 350, 45, 15, 120, 'ملابس',
       'https://example.com/tee.jpg', 'https://example.com/tee-2.jpg',
@@ -883,11 +883,11 @@
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(help), 'شرح');
     XLSX.writeFile(wb, 'قالب-منتجات-لانج.xlsx');
     toast('القالب اتحمّل ✅ املا الصفوف وارفعه');
-  });
-
+  }
   $('#xlExport') && $('#xlExport').addEventListener('click', function () {
-    if (!xlReady()) return;
-    var b = this; b.disabled = true; b.textContent = 'بنحمّل المنتجات…';
+    var b = this;
+    xlReady().then(function (ok) { if (!ok) return;
+    b.disabled = true; b.textContent = 'بنحمّل المنتجات…';
     SB.adminProducts('').then(function (rows) {
       rows = rows || [];
       var head = XL_COLS.map(function (c) { return c[1]; });
@@ -909,12 +909,16 @@
       b.disabled = false; b.textContent = '📤 تحميل منتجاتي في شيت';
       xlLog('مقدرناش نحمّل المنتجات: ' + (e.message || e), 'bad');
     });
+    });
   });
 
   var XL_BUSY = false;
   function xlHandleFile(file) {
     if (!file || XL_BUSY) return;
-    if (!xlReady()) return;
+    xlReady().then(function (ok) { if (ok) xlHandleFileReady(file); });
+  }
+  function xlHandleFileReady(file) {
+    if (!file || XL_BUSY) return;
     var inp = $('#xlFile');
     XL_BUSY = true;
     xlLog('بنقرا الملف: ' + file.name + ' …');
@@ -1048,7 +1052,7 @@
     });
   }
   $('#acExport') && $('#acExport').addEventListener('click', function () {
-    if (!xlReady()) return;
+    xlReady().then(function (ok) { if (!ok) return;
     var head = ['الإيميل', 'الموبايل', 'الاسم', 'أدمن؟', 'مسوّق؟', 'مفعّل؟', 'اتعمل', 'آخر دخول'];
     var rows = [head].concat(USERS.map(function (u) {
       return [u.email || '', u.phone || '', u.name || '', u.is_admin ? 1 : 0,
@@ -1058,6 +1062,7 @@
     }));
     xlSave(rows, 'حسابات-الموقع-' + new Date().toISOString().slice(0, 10) + '.xlsx');
     toast('اتحمّل شيت الحسابات ✅');
+    });
   });
   $('#acReload') && $('#acReload').addEventListener('click', loadAccounts);
   $('#acSearch') && $('#acSearch').addEventListener('input', function () {

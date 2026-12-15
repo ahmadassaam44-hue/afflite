@@ -93,3 +93,9 @@ data/zz_cezma_index/
 
 # ملفات تشخيص مؤقتة (ممكن تحتوي بيانات)
 data/_sales_probe.json
+
+# مفاتيح لا تدخل Git أبداً
+data/_anon_key.json
+data/_safka_key.json
+data/*_key.json
+*_key.php

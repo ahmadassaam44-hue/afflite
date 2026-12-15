@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" role="img" aria-label="لانج Lang">
+  <rect x="8" y="18" width="104" height="104" rx="24" fill="#0b2a4a"/>
+  <path d="M38 52h44l-5 52a8 8 0 0 1-8 7H51a8 8 0 0 1-8-7L38 52z" fill="none" stroke="#14b8a6" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M50 52v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#14b8a6" stroke-width="7" stroke-linecap="round"/>
+  <path d="M56 72v24h18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="62" font-family="Cairo,Tajawal,Arial,sans-serif" font-size="44" font-weight="900" fill="#0b2a4a">لانج <tspan fill="#0f766e">Lang</tspan></text>
+  <text x="134" y="98" font-family="Cairo,Tajawal,Arial,sans-serif" font-size="19" font-weight="700" fill="#475569">متجر الكتروني • افلييت سيستم</text>
+</svg>

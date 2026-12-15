@@ -2,7 +2,7 @@
    sb.js — طبقة الاتصال بـ Supabase للمتجر (على السكيما القديمة)
    الجداول القديمة: products (uid, plat, id, name, category, price_num…) / orders
    (product_id, pname, customer_name, marketer_ref…) / marketers (ref_code…) /
-   commissions (marketer_ref…) / payouts. والخدمات في جدول services الجديد.
+   commissions (marketer_ref…) / payouts.
    لو Supabase مش متاح بترجع لوضع المعاينة (DEMO).
    ========================================================================== */
 
@@ -297,54 +297,6 @@
         /* محاولة تانية وتالتة قبل ما نحكم إنه أوفلاين */
         return new Promise(function (res) { setTimeout(res, 700 * tryNo); }).then(function () { return ping(tryNo + 1); });
       });
-  }
-
-  /* ---------------- خدمات ---------------- */
-  var platCache = null;
-
-  function listServices(o) {
-    o = o || {};
-    var limit = o.limit || 24, offset = o.offset || 0;
-    return ping().then(function (mode) {
-      if (mode === 'demo') {
-        var all = (w.DEMO && w.DEMO.services) || [];
-        var q = (o.q || '').trim().toLowerCase();
-        if (o.plat) all = all.filter(function (s) { return s.plat === o.plat; });
-        if (q) all = all.filter(function (s) { return (s.name + ' ' + s.plat).toLowerCase().indexOf(q) >= 0; });
-        return { rows: all.slice(offset, offset + limit), total: all.length, demo: true };
-      }
-      var qs = ['select=source_key,name,plat,type,price', 'active=eq.true', 'order=price.asc'];
-      if (o.plat) qs.push('plat=eq.' + encodeURIComponent(o.plat));
-      if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
-      return fetch(CONFIG.url + '/rest/v1/services?' + qs.join('&'), {
-        headers: headers({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
-      }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        var total = totalFrom(r);
-        return r.json().then(function (rows) { return { rows: rows, total: total, demo: false }; });
-      });
-    });
-  }
-
-  function plats() {
-    if (platCache) return Promise.resolve(platCache);
-    return ping().then(function (mode) {
-      if (mode === 'demo') {
-        platCache = (w.DEMO && w.DEMO.plats) || {};
-        return platCache;
-      }
-      var c = jget('ds_plats', null);
-      if (c && Date.now() - (c.at || 0) < 36e5) { platCache = c.data; return platCache; }
-      return fetch(CONFIG.url + '/rest/v1/services?select=plat&active=eq.true&limit=5000', { headers: headers() })
-        .then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (rows) {
-          var m = {};
-          rows.forEach(function (r) { m[r.plat || 'خدمات متنوعة'] = (m[r.plat || 'خدمات متنوعة'] || 0) + 1; });
-          platCache = m;
-          jset('ds_plats', { at: Date.now(), data: m });
-          return m;
-        });
-    });
   }
 
   /* ---------------- المنتجات (السكيما الحقيقية: products) ---------------- */
@@ -1618,11 +1570,7 @@
       body: JSON.stringify({ p_model: model || '' })
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
-  function claimAdmin() {
-    return fetch(CONFIG.url + '/rest/v1/rpc/claim_admin', {
-      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
-    }).then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return false; } });
-  }
+  /* claim_admin أُزيل من الواجهة 2026-12-15: منح الأدمن من لوحة Supabase فقط. */
   function setBundle(uid, uids) {
     return fetch(CONFIG.url + '/rest/v1/rpc/admin_set_bundle', {
       method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
@@ -1747,8 +1695,6 @@
     updateUserMeta: updateUserMeta,
     oauthError: oauthError,
     oauthNext: oauthNext,
-    listServices: listServices,
-    plats: plats,
     listProducts: listProducts,
     getProduct: getProduct,
     allProducts: allProducts,
@@ -1848,7 +1794,6 @@
     aiStatus: aiStatus,
     saveAi: saveAi,
     saveVision: saveVision,
-    claimAdmin: claimAdmin,
     setBundle: setBundle,
     productsByUids: productsByUids,
     rpc: rpc,

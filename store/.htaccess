@@ -38,54 +38,24 @@ AddType application/javascript .js
   </FilesMatch>
 </IfModule>
 
+
+# ── سياسة كاش موحدة + هيدرز أمان (2026-12-15) ─────────────────────────────
 <IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
   </FilesMatch>
-  # الملفات الثابتة بقت بكاش طويل: كل ملف عليه ?v=... في اللينك،
-  # فلما نغيّر النسخة المتصفح بيجيب نسخة جديدة تلقائيًا (سرعة تحميل كبيرة)
-  <FilesMatch "\.(css|js|webp|png|jpg|jpeg|svg|woff2?|ico)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+  <FilesMatch "^(sw\.js|assets/(store|sb|dash|admin|shop|storemode|i18n)\.js)$">
+    Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+  <FilesMatch "\.(css|png|jpg|jpeg|webp|svg|woff2?|ico)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   <FilesMatch "\.(json|webmanifest)$">
     Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
 </IfModule>
-
-# ضغط الملفات النصية (CSS/JS/HTML/SVG) — بيقلل الحجم ~70%
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
-  AddOutputFilterByType DEFLATE application/javascript application/json
-  AddOutputFilterByType DEFLATE application/manifest+json image/svg+xml
-  AddOutputFilterByType DEFLATE font/woff2
-  BrowserMatch ^Mozilla/4 gzip-only-text/html
-  BrowserMatch ^Mozilla/4\.0[678] no-gzip
-  BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
-</IfModule>
-<IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml
-</IfModule>
-
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/html "access plus 0 seconds"
-</IfModule>
-
-# جولة 58: كاش طويل للـstatic + ضغط (deflate/brotli) — تم التحقق بالنشر
-
-# ── منع الشاشات القديمة: HTML والملفات الأساسية ممنوع تتكاش ──────────────
-<IfModule mod_headers.c>
-  <FilesMatch "\.(html|htm)$">
-    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-  </FilesMatch>
-  <FilesMatch "^(sw\.js|assets/(store|sb|dash|admin|shop|storemode|i18n)\.js)$">
-    Header set Cache-Control "no-cache, must-revalidate, max-age=0"
-  </FilesMatch>
-  <FilesMatch "\.(css|png|jpg|jpeg|webp|svg|woff2?)$">
-    Header set Cache-Control "public, max-age=604800"
-  </FilesMatch>
-</IfModule>
+ErrorDocument 404 /404.html
