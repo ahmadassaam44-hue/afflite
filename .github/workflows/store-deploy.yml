@@ -1,6 +1,6 @@
 name: نشر المتجر إلى Lang /htdocs فقط
 
-# بيرفع مجلد store/ على الجذر وعلى /store/، وبيشيل الملفات اللي اتلغت (services.html و demo.js)
+# ينشر ملفات المتجر إلى جذر Lang المحدد فقط: /lang.great-site.net/htdocs
 on:
   workflow_dispatch:
   push:
@@ -38,7 +38,7 @@ jobs:
              'user':(os.environ.get('FTP_USER1') or '').strip(),
              'pwd':(os.environ.get('FTP_PASS1') or '').strip(),
              'domain':'lang.great-site.net',
-             'root':'/htdocs'},
+             'root':'/lang.great-site.net/htdocs'},
           ]
 
           def connect(t):
@@ -56,30 +56,6 @@ jobs:
               except Exception:
                   return []
 
-          def detect_root(ftp, domain=None):
-              if domain:
-                  for c in ['/'+domain+'/htdocs','/'+domain+'/public_html']:
-                      try:
-                          ftp.cwd(c)
-                          return c.rstrip('/')
-                      except Exception:
-                          # المجلد مش موجود؟ نعمله ونستخدمه (مش نرفع بره htdocs)
-                          try:
-                              ftp.cwd('/'+domain)
-                              try: ftp.mkd(c.rsplit('/',1)[1])
-                              except Exception: pass
-                              ftp.cwd(c)
-                              return c.rstrip('/')
-                          except Exception:
-                              continue
-              for c in ['/htdocs','/public_html','/www','/httpdocs','/wwwroot','']:
-                  try:
-                      ftp.cwd(c if c else '/')
-                      return c
-                  except Exception:
-                      continue
-              return ''
-
           def deploy(t):
               r={'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'uploaded':0,'failed':[],'checks':{},
                  'has':{'host':bool(t['host']),'user':bool(t['user']),'pass':bool(t['pwd'])}}
@@ -91,8 +67,18 @@ jobs:
               except Exception as e:
                   r['error']=str(e)[:200]
                   return r
-              root = t['root'] if t['root'] is not None else detect_root(ftp, t.get('domain'))
+              root = t['root']
               r['rootdirs'] = listdir(ftp, '/')[:40]
+              r['lang_domain_dirs'] = listdir(ftp, '/lang.great-site.net')[:40]
+              # Fail closed if the domain-specific web root is missing; never create or write to generic /htdocs.
+              try:
+                  ftp.cwd(root)
+                  r['root_preflight']='exists'
+              except Exception as e:
+                  r['error']='Lang document root unavailable: '+str(e)[:160]
+                  try: ftp.quit()
+                  except Exception: pass
+                  return r
               made=set()
               def relogin():
                   nonlocal ftp
@@ -119,7 +105,7 @@ jobs:
                           except Exception: pass
                       made.add(cur)
 
-              # User-requested deployment target is exactly Lang's /htdocs root; do not mirror to /htdocs/store.
+              # Single destination: lang.great-site.net/htdocs; no default /htdocs or /htdocs/store mirror.
               bases=[root]
               sent=[]; failed=[]
               for base in bases:
@@ -185,7 +171,7 @@ jobs:
               except Exception: pass
               ftp=connect(t)
               inventory=[]
-              # These legacy image filenames are locked by the shared host; all live references now use new v2 names.
+              # The host refuses exact replacement of these six existing PNGs; report them explicitly, outside the page-code hash gate.
               legacy_locked={
                   'assets/logo-affiliate.png','assets/icons/favicon-32.png','assets/icons/icon-180.png',
                   'assets/icons/icon-192.png','assets/icons/icon-512.png','assets/icons/icon-maskable-512.png'}
@@ -243,7 +229,8 @@ jobs:
               except Exception: pass
               r.update(root=root, uploaded=len(sent), failed=failed, removed_stale=removal, checks=checks,
                        verified_files=len(inventory), verified_same=sum(1 for v in checks.values() if v['same']),
-                       verified_diff=[k for k,v in checks.items() if not v['same']])
+                       verified_diff=[k for k,v in checks.items() if not v['same']],
+                       unverified_locked_assets=sorted(legacy_locked))
               return r
 
           total=0; allfailed=[]

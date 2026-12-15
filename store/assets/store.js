@@ -468,7 +468,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate-0b89e3.png?v=20270124a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20261111b" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
@@ -646,41 +646,34 @@
       var dots = document.getElementById('heroDots');
       if (!hero || !track) return;
       all = all || [];
-      var slides = [], explicitlyPicked = [];
+      var slides = [], picked = [];
       var lines = String(heroSettings.hero_items || '').split(/\n+/);
       lines.forEach(function (line) {
         line = String(line || '').trim();
         if (!line) return;
         if (/^(product|p):/i.test(line)) {
           var p = findHeroProduct(all, line.replace(/^(product|p):/i, ''));
-          if (p && explicitlyPicked.indexOf(String(p.key)) < 0) { slides.push({ type: 'product', product: p }); explicitlyPicked.push(String(p.key)); }
+          if (p && p.image_url && picked.indexOf(String(p.key)) < 0) {
+            slides.push({ type: 'image', src: heroUrl(p.image_url), href: 'product.html?p=' + encId(p.key) });
+            picked.push(String(p.key));
+          }
           return;
         }
-        var parts = line.split('|'), src = parts[0] || '';
-        src = src.replace(/^image:/i, '').trim();
+        var parts = line.split('|'), src = (parts[0] || '').replace(/^image:/i, '').trim();
         if (src) slides.push({ type: 'image', src: heroUrl(src), href: heroUrl(parts[1] || 'products.html') });
       });
       var mainImage = String(heroSettings.hero_image || '').trim();
       if (mainImage) slides.unshift({ type: 'image', src: heroUrl(mainImage), href: heroUrl(heroSettings.hero_link || 'products.html') });
-      /* وجود منتجات بشكل افتراضي يحمي السلايدر من أن يصبح فارغًا بسبب رابط صورة مكسور. */
-      if (!explicitlyPicked.length) {
-        all.slice(0, 6).forEach(function (p) { slides.push({ type: 'product', product: p }); });
+      /* عند عدم وجود صور مخصصة، نعرض صور المنتجات فقط، بلا اسم أو سعر. */
+      if (!slides.length) {
+        all.slice(0, 6).forEach(function (p) {
+          if (p && p.image_url) slides.push({ type: 'image', src: heroUrl(p.image_url), href: 'product.html?p=' + encId(p.key) });
+        });
       }
-      if (!slides.length && all.length) all.slice(0, 6).forEach(function (p) { slides.push({ type: 'product', product: p }); });
-      /* ابدأ بمنتج: صورة + اسم + سعر؛ صور البانر تأتي بعده كشرائح اختيارية. */
-      slides = slides.filter(function (x) { return x.type === 'product'; }).concat(
-        slides.filter(function (x) { return x.type === 'image'; })
-      );
 
-      track.innerHTML = slides.map(function (item) {
-        if (item.type === 'product') {
-          var p = item.product, href = 'product.html?p=' + encId(p.key), img = p.image_url || '';
-          return '<a class="hero-slide hero-product-slide" href="' + href + '">' +
-            '<span class="hero-product-art">' + (img ? '<img src="' + esc(heroUrl(img)) + '" alt="" loading="lazy" />' : '') +
-              '<span class="hero-product-placeholder" style="display:' + (img ? 'none' : 'grid') + '" aria-hidden="true">🛍️</span></span>' +
-            '<span class="hero-product-info"><b>' + esc(p.name || 'منتج') + '</b><strong>' + window.SB.money(p.price) + '</strong></span></a>';
-        }
-        return '<a class="hero-slide hero-image-slide" href="' + esc(item.href || 'products.html') + '" aria-label="عرض الصورة"><img src="' + esc(item.src) + '" alt="" loading="lazy" /></a>';
+      track.innerHTML = slides.map(function (item, i) {
+        return '<a class="hero-slide hero-image-slide" href="' + esc(item.href || 'products.html') + '" aria-label="عرض الصورة">' +
+          '<img src="' + esc(item.src) + '" alt="" ' + (i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' /></a>';
       }).join('');
       hero.hidden = !slides.length;
       if (dots) dots.innerHTML = slides.length > 1 ? slides.map(function (_, i) {
@@ -697,22 +690,14 @@
         img.onerror = function () {
           var slide = img.closest('.hero-slide');
           if (slide && slide.parentNode) slide.parentNode.removeChild(slide);
-          if (!track.querySelector('.hero-slide')) {
-            all.slice(0, 6).forEach(function (p) {
-              var a = document.createElement('a'); a.className = 'hero-slide hero-product-slide';
-              a.href = 'product.html?p=' + encId(p.key);
-              a.innerHTML = '<span class="hero-product-art">' + (p.image_url ? '<img src="' + esc(heroUrl(p.image_url)) + '" alt="" loading="lazy" />' : '') + '<span class="hero-product-placeholder" style="display:' + (p.image_url ? 'none' : 'grid') + '" aria-hidden="true">🛍️</span></span><span class="hero-product-info"><b>' + esc(p.name || 'منتج') + '</b><strong>' + window.SB.money(p.price) + '</strong></span>';
-              track.appendChild(a);
-            });
-            slides.length = track.querySelectorAll('.hero-slide').length;
-            if (dots) dots.innerHTML = '';
-            hero.classList.toggle('has-multiple', slides.length > 1);
-          }
+          var remaining = track.querySelectorAll('.hero-slide').length;
+          hero.hidden = !remaining;
+          if (dots) dots.innerHTML = remaining > 1 ? Array.prototype.map.call(track.querySelectorAll('.hero-slide'), function (_, i) {
+            return '<button type="button" class="hero-dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="الصورة ' + (i + 1) + '"></button>';
+          }).join('') : '';
+          hero.classList.toggle('has-multiple', remaining > 1);
           syncHero();
         };
-      });
-      Array.prototype.forEach.call(track.querySelectorAll('.hero-product-art img'), function (img) {
-        img.onerror = function () { img.style.display = 'none'; var ph = img.parentNode.querySelector('.hero-product-placeholder'); if (ph) ph.style.display = 'grid'; };
       });
       var prev = hero.querySelector('.hero-prev'), next = hero.querySelector('.hero-next');
       function scrollHero(left) {
@@ -2341,7 +2326,6 @@
     var f = $('#formIn');
     if (!f) return;
     var next = qs('next') || '';
-    if (window.SB.mountCaptcha) window.SB.mountCaptcha('inCaptcha');
     /* جايّ من لوحة الأدمن بدون صلاحية */
     if (qs('e') === 'notadmin') {
       var errBox = $('#inErr');
@@ -2402,15 +2386,10 @@
     f.onsubmit = function (e) {
       e.preventDefault();
       var err = $('#inErr'); err.textContent = '';
-      var captcha = '';
-      if (window.SB.captchaConfigured && window.SB.captchaConfigured()) {
-        try { captcha = window.SB.captchaToken('inCaptcha'); }
-        catch (x) { err.textContent = x.message; return; }
-      }
       var btn = $('#inBtn'); btn.disabled = true; btn.textContent = 'بندخل…';
       var keep = rm ? !!rm.checked : true;
       try { localStorage.setItem('ds_remember', keep ? '1' : '0'); } catch (x) {}
-      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value, keep, captcha)
+      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value, keep)
         .then(function () {
           /* التوجيه حسب نوع الحساب: أدمن → لوحة الأدمن · مسوّق → لوحة المسوّق · عميل → حسابي */
           var nx = qs('next');
@@ -2568,13 +2547,6 @@
   function pageRegister() {
     var f = $('#regForm');
     if (!f) return;
-    var regButton = $('#regBtn');
-    if (regButton) regButton.disabled = true;
-    if (window.SB.mountCaptcha) {
-      window.SB.mountCaptcha('regCaptcha').then(function (ok) {
-        if (regButton) regButton.disabled = !ok;
-      });
-    }
     var err = $('#regErr');
     fillGovs($('#regGov'));
     if ($('#regGov')) $('#regGov').onchange = function () { fillCities($('#regCity'), this.value); };
@@ -2638,14 +2610,34 @@
       var gE = window.SB.oauthError();
       if (gE && $('#regErr')) $('#regErr').textContent = gE;
     }
-    /* لا نعرض التسجيل بجوجل: مسار OAuth لا يمرر رمز Turnstile من هذا النموذج. */
+    /* التسجيل بجوجل: بنحفظ كود التيم الأول علشان يتحسب بعد ما يرجع */
     var gReg = $('#regGoogle');
     if (gReg) {
-      gReg.disabled = true;
-      var gRegNote = $('#regGNote');
-      if (gRegNote) {
-        gRegNote.hidden = false;
-        gRegNote.textContent = 'التسجيل بجوجل متوقف مؤقتًا لأن مسار OAuth لا يرسل رمز CAPTCHA. استخدم التسجيل بالإيميل والتحقق الأمني.';
+      gReg.onclick = function () {
+        var note = $('#regGNote');
+        if (note) { note.hidden = true; note.textContent = ''; }
+        var ref = ($('#regRef') ? String($('#regRef').value || '').trim().toUpperCase() : '') || refCode();
+        if (ref) {
+          try { localStorage.setItem('ds_ref', ref); } catch (e) {}
+          try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+        }
+        try { window.SB.setAccountType(ACCT); } catch (e) {}
+        gReg.disabled = true;
+        gReg.innerHTML = '<span class="g-ic">G</span> بنحوّلك على جوجل…';
+        window.SB.signInWithGoogle(ACCT === 'marketer' ? 'marketer.html' : 'account.html').catch(function (x) {
+          gReg.disabled = false;
+          gReg.innerHTML = '<span class="g-ic">G</span> سجّل بجوجل في ثانية';
+          if (note) { note.hidden = false; note.textContent = x.message || 'مش قادر أفتح جوجل دلوقتي'; }
+        });
+      };
+      if (window.SB.googleReady) {
+        window.SB.googleReady().then(function (ok) {
+          var note = $('#regGNote');
+          if (!ok && note) {
+            note.hidden = false;
+            note.textContent = 'التسجيل بجوجل مش مفعّل لسه على السيرفر — سجّل بالإيميل دلوقتي (وصاحب الموقع يفعّله من إعدادات Supabase).';
+          }
+        }).catch(function () {});
       }
     }
     f.onsubmit = function (e) {
@@ -2667,12 +2659,9 @@
       var pwBad = window.SB.pwProblem ? window.SB.pwProblem(pw, mail, ph) : '';
       if (pwBad) return (err.textContent = pwBad);
       if (pw !== pw2) return (err.textContent = 'كلمة السر وتأكيدها مش زي بعض');
-      var captcha;
-      try { captcha = window.SB.captchaToken('regCaptcha'); }
-      catch (x) { return (err.textContent = x.message); }
       var btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
       window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: teamRef,
-                                         account_type: ACCT, captcha_token: captcha }).then(function () {
+                                         account_type: ACCT }).then(function () {
         try { window.SB.setAccountType(ACCT); } catch (e) {}
         /* لو الحساب محتاج تفعيل من الإيميل: مفيش جلسة دلوقتي → بنقوله يراجع بريده */
         if (!window.SB.user()) return null;

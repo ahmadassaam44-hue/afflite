@@ -30,7 +30,7 @@ jobs:
           import os, ftplib, posixpath, json, time, hashlib, io
           HOST=os.environ['FTP_HOST']; USER=os.environ['FTP_USER']; PASS=os.environ['FTP_PASS']
           # التحقق يقرأ Lang فقط؛ لا يفحص أو يرفع ملفات إلى الاستضافة القديمة.
-          ROOTS=[('lang','/htdocs')]
+          ROOTS=[('lang','/lang.great-site.net/htdocs')]
           root=ROOTS[0][1]
           files=['index.html','products.html','product.html','order.html','login.html','register.html',
                  'account.html','marketer.html','forgot.html','reset.html','sw.js','.htaccess',
@@ -67,7 +67,7 @@ jobs:
                   f=None
                   try:
                       f=conn()
-                      for b in [root, root+'/store']:
+                      for b in [root]:
                           tgt=posixpath.join(b,p)
                           f.voidcmd('NOOP')
                           try: f.delete(tgt)
@@ -111,6 +111,7 @@ jobs:
           json.dump(res,open('data/_store_verify.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
           print(json.dumps({'ok':res['ok'],'total':res['total'],'fixed':fixed,'diff':res['diff'],
                             'sites':{k:{'ok':v['ok'],'total':v['total'],'diff':v['diff']} for k,v in res['sites'].items()}},ensure_ascii=False))
+          PY
       - name: حفظ
         if: always()
         run: |
