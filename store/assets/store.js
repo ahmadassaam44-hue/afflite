@@ -311,13 +311,8 @@
     };
   }
 
-  /* لينك «حسابي»: المسوّق على لوحته، والعميل على حسابه (تفريق واضح بين النوعين) */
-  function hubUrl() {
-    try {
-      if (window.SB && window.SB.accountType && window.SB.accountType() === 'marketer') return 'marketer.html';
-    } catch (e) {}
-    return 'account.html';
-  }
+  /* «حسابي» يفتح صفحة العميل دائمًا؛ لوحة المسوّق لها رابط مستقل في القائمة. */
+  function hubUrl() { return 'account.html'; }
 
   /* ---------- الشريط العلوي: شريط متحرك بلون واحد ---------- */
   var _mqDone = false;
