@@ -1,4 +1,4 @@
-name: نشر المتجر (الجذر + /store/)
+name: نشر المتجر إلى Lang /htdocs فقط
 
 # بيرفع مجلد store/ على الجذر وعلى /store/، وبيشيل الملفات اللي اتلغت (services.html و demo.js)
 on:
