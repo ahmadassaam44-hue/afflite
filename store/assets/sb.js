@@ -363,7 +363,7 @@
       category: p.category || '',
       rank: p.rank_num,
       updated_at: p.updated_at || '',
-      hot: Number(p.rank_num || 999) < 100
+      hot: p.hot === true || p.hot === 'true'
     };
   }
 
@@ -429,7 +429,7 @@
     var run = function () {
       return ping().then(function (mode) {
         if (mode === 'demo') return { rows: [], total: 0, demo: true };
-        var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,is_active',
+        var qs = ['select=uid,ext_id,name,price_num,price_text,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,hot,is_active',
           'order=rank_num.asc.nullslast,updated_at.desc'];
         if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
         return fetchTO(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
@@ -454,7 +454,7 @@
 
   /* ---------------- منتج واحد + منتجات مشابهة ---------------- */
   var allCache = null;
-  var ALL_KEY = 'ds_all_products_v2';
+  var ALL_KEY = 'ds_all_products_v3';
   function allProductsCached() {
     if (allCache) return allCache;
     var hit = cacheGet(ALL_KEY);
@@ -466,7 +466,7 @@
     var run = function () {
       return ping().then(function (mode) {
         if (mode === 'demo') return [];
-        var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty' +
+        var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,commission_num,cashback_num,cashback_extra_num,stock_num,images,description,category,rank_num,hot,updated_at,short_code,is_active,colors,sizes,material,warranty' +
           '&limit=600&order=rank_num.asc.nullslast';
         return fetchTO(CONFIG.url + '/rest/v1/products?' + qs, { headers: headersAnon() }, 20000)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });

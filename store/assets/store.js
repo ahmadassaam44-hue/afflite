@@ -141,8 +141,6 @@
         '<em class="ic-badge" id="wishBadge"></em></a>' +
       /* الإشعارات اتشالت من المتجر — موجودة في لوحة المسوّق بس */
 
-      '<button type="button" class="ic-btn ic-dl" id="pwaInstall" aria-label="تحميل التطبيق" ' +
-        'title="تحميل التطبيق على الموبايل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg></button>' +
     '</div>';
   }
 
@@ -1837,6 +1835,9 @@
 
     function sortRows(rows) {
       var by = state.sort;
+      if (by === 'hot') return rows.sort(function (a, b) {
+        return Number(a.rank == null ? 999 : a.rank) - Number(b.rank == null ? 999 : b.rank);
+      });
       if (by === 'high') return rows.sort(function (a, b) { return (Number(b.price) || 0) - (Number(a.price) || 0); });
       if (by === 'low') return rows.sort(function (a, b) { return (Number(a.price) || 0) - (Number(b.price) || 0); });
       if (by === 'new') return rows.sort(function (a, b) {
@@ -1866,6 +1867,7 @@
       var terms = String(state.q || '').toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; });
       var rows = [];
       all.forEach(function (p) {
+        if (state.sort === 'hot' && p.hot !== true) return;
         if (state.cat && catOf(p).key !== state.cat) return;
         var pr = Number(p.price) || 0;
         if (state.min > 0 && pr < state.min) return;
@@ -2367,7 +2369,7 @@
       var paintHint = function () {
         var h = $('#inRememberHint');
         if (h) h.textContent = rm.checked
-          ? 'هتفضل داخل على حسابك على الجهاز ده لحد ما تخرج بنفسك.'
+          ? 'فعّل هذا الخيار للاحتفاظ بتسجيل الدخول على هذا الجهاز.'
           : 'لو شلت العلامة، هتخرج لوحدك أول ما تقفل المتصفح.';
       };
       paintHint();
@@ -2582,13 +2584,12 @@
         b.setAttribute('aria-selected', b.getAttribute('data-acct') === ACCT ? 'true' : 'false');
       });
       var hint = $('#acctHint');
-      if (hint) hint.textContent = ACCT === 'marketer'
-        ? 'حساب مسوّق: هتجيب كود تتبع ولينك متجر، وتقدر تحدد سعر البيع وتكسب عمولة على كل أوردر.'
+      if (hint) hint.textContent = ACCT === 'marketer' ? ''
         : 'حساب عميل: بتشتري عادي، وتتابع أوردراتك والكاش باك في «حسابي» — من غير أي التزام.';
       if ($('#regBtn')) $('#regBtn').textContent = ACCT === 'marketer' ? 'افتح حساب مسوّق' : 'افتح حساب عميل';
       if ($('#regTitle')) $('#regTitle').textContent = ACCT === 'marketer' ? 'افتح حساب مسوّق' : 'افتح حساب عميل جديد';
       if ($('#regSub')) $('#regSub').innerHTML = ACCT === 'marketer'
-        ? 'سجّل مرة واحدة، وخد كود «التيم» بتاعك ولينك متجرك — كل طلب يجي منه بيتسجل باسمك بعمولته. <a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a>'
+        ? '<a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a>'
         : 'حساب عميل بيشتري، ويتابع أوردراته والكاش باك في «حسابي». <a href="login.html"><b>عندك حساب؟ سجّل دخول من هنا</b></a>';
       try { window.SB.setAccountType(ACCT); } catch (e) {}
     }
@@ -3073,6 +3074,9 @@
   }
 
   function initPWA() {
+    /* لوحة المسوّق لها زر تثبيت وإرشاد مستقلان في dash.js؛ لا نربط معالجًا ثانيًا لها. */
+    var page = document.body && document.body.getAttribute('data-page');
+    if (page === 'marketer' || page === 'admin') return;
     if (isStandalone()) {
       var b0 = document.getElementById('pwaInstall');
       if (b0) b0.hidden = true;

@@ -107,7 +107,12 @@
           <div class="app-install-icon" aria-hidden="true">▯</div>
           <div class="app-install-copy"><b>لوحتك معاك في كل مكان</b><span>تابع أوردراتك ومحفظتك بسرعة من موبايلك.</span></div>
           <button type="button" class="app-install-button" data-install-app><span aria-hidden="true">⬇</span> حمّل التطبيق</button>
-          <p class="app-install-help" hidden>على iPhone: افتح من Safari واضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». على Android: استخدم قائمة المتصفح واختر «تثبيت التطبيق».</p>
+          <div class="app-install-help" hidden>
+            <b>إضافة اللوحة إلى شاشة الموبايل</b>
+            <div class="install-help-platform install-help-android"><strong>🤖 أندرويد</strong><ol><li>افتح الصفحة في Chrome أو Samsung Internet.</li><li>اضغط ⋮ أعلى الشاشة.</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «تثبيت» أو «إضافة»، وستظهر الأيقونة على الشاشة.</li></ol></div>
+            <div class="install-help-platform install-help-ios"><strong>🍎 آيفون</strong><ol><li>افتح الصفحة في Safari (وليس Chrome).</li><li>اضغط زر المشاركة ⬆️ أسفل الشاشة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة» أعلى الشاشة.</li></ol></div>
+            <div class="install-help-platform install-help-other"><strong>💻 كمبيوتر</strong><ol><li>في Chrome أو Edge افتح قائمة المتصفح.</li><li>اختر «تثبيت التطبيق» أو «تثبيت هذا الموقع كتطبيق» ثم أكّد.</li></ol></div>
+          </div>
         </section>
 
         <div class="dash-box">
@@ -303,14 +308,12 @@
           <div class="db-head">
             <h3>مساعد الشغل</h3>
             <div class="db-actions">
-              <button type="button" class="btn btn-soft btn-sm" id="aiVoiceToggle">🔇 الصوت: مقفول</button>
               <button type="button" class="btn btn-ghost2 btn-sm" id="aiClear">مسح المحادثة</button>
             </div>
           </div>
           <div class="ai-chat" id="aiChat"></div>
           <div class="ai-sugg" id="aiSugg"></div>
           <form class="ai-form" id="aiForm" autocomplete="off">
-            <button type="button" class="ai-mic" id="aiMic" title="اتكلم بالميكروفون" aria-label="اتكلم">🎤</button>
             <input id="aiInput" type="text" placeholder="اسألني عن منتج، عمولة، شحن، أو قوللي «رشّحلي منتج رابح»…" />
             <button class="btn btn-brand btn-sm" type="submit">ابعت</button>
           </form>

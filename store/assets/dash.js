@@ -18,14 +18,27 @@
     dashboardInstallEvent = null;
     $$('.dash-app-install').forEach(function (box) { box.classList.add('is-installed'); });
   });
+  function showDashboardInstallHelp(button) {
+    var help = $('.app-install-help', button.closest('.app-install-banner'));
+    if (!help) return false;
+    help.hidden = false;
+    var ua = navigator.userAgent || '';
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    $$('.install-help-platform', help).forEach(function (item) {
+      item.hidden = (ios && !item.classList.contains('install-help-ios')) ||
+        (android && !item.classList.contains('install-help-android')) ||
+        (!ios && !android && !item.classList.contains('install-help-other'));
+    });
+    button.textContent = 'شاهد خطوات الإضافة';
+    return true;
+  }
   document.addEventListener('click', function (e) {
     var button = e.target && e.target.closest ? e.target.closest('[data-install-app]') : null;
     if (!button || dashboardInstallBusy) return;
     e.preventDefault();
     if (!dashboardInstallEvent) {
-      var help = $('.app-install-help', button.closest('.app-install-banner'));
-      if (help) { help.hidden = false; button.textContent = 'اتبع خطوات الإضافة للشاشة الرئيسية'; }
-      else toast('افتح من Chrome أو Safari واتبع خطوات إضافة الموقع للشاشة الرئيسية.');
+      if (!showDashboardInstallHelp(button)) toast('افتح من Chrome أو Safari واتبع خطوات إضافة الموقع للشاشة الرئيسية.');
       return;
     }
     var promptEvent = dashboardInstallEvent;
@@ -36,10 +49,7 @@
       Promise.resolve(promptEvent.userChoice).then(function (choice) {
         dashboardInstallBusy = false;
         if (choice && choice.outcome === 'accepted') toast('بنجهّز التطبيق… ✅');
-        else {
-          var help = $('.app-install-help', button.closest('.app-install-banner'));
-          if (help) help.hidden = false;
-        }
+        else showDashboardInstallHelp(button);
       }).catch(function () { dashboardInstallBusy = false; });
     } catch (err) { dashboardInstallBusy = false; }
   });
@@ -54,7 +64,7 @@
     comms: [], notifs: [], products: [],
     ordFilter: 'all', ordQuery: '',
     catKey: 'all', catLimit: 36, ordPre: null, ordItems: [],
-    faq: [], faqAt: 0, aiHist: [], aiVoice: false, aiBusy: false
+    faq: [], faqAt: 0, aiHist: [], aiBusy: false
   };
 
   function esc(v) {
@@ -1701,19 +1711,7 @@
       }
     } catch (e) {}
   }
-  function aiSpeak(text) {
-    if (!ST.aiVoice || !window.speechSynthesis) return;
-    try {
-      window.speechSynthesis.cancel();
-      var clean = String(text || '').replace(/[\u2190-\u2BFF\uD800-\uDFFF\u{1F000}-\u{1FAFF}]/gu, '').slice(0, 420);
-      var u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'ar-EG'; u.rate = 1; u.pitch = 1;
-      var vs = (window.speechSynthesis.getVoices() || []).filter(function (v) { return /^ar/i.test(v.lang); });
-      if (vs[0]) u.voice = vs[0];
-      window.speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-  function aiReply(text) { aiBubble('bot', text); if (ST.aiVoice) aiSpeak(text); }
+  function aiReply(text) { aiBubble('bot', text); }
 
   function aiTopPicks(n) {
     var byName = {};
@@ -1972,7 +1970,6 @@
       }
       if (node) {                       /* الرد الأذكى حل مكان الرد السريع */
         if (t !== local) aiBubbleSet(node, t);
-        if (isAi && ST.aiVoice) aiSpeak(t);
       } else {
         aiReply(t);
       }
@@ -2014,14 +2011,6 @@
     aiIntro();
     toast('اتمسحت المحادثة');
   });
-  if ($('#aiVoiceToggle')) {
-    $('#aiVoiceToggle').textContent = ST.aiVoice ? '🔊 الصوت: مفتوح' : '🔇 الصوت: مقفول';
-  }
-  if ($('#aiVoiceToggle')) $('#aiVoiceToggle').addEventListener('click', function () {
-    ST.aiVoice = !ST.aiVoice;
-    this.textContent = ST.aiVoice ? '🔊 الصوت: مفتوح' : '🔇 الصوت: مقفول';
-    if (!ST.aiVoice && window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-  });
   if ($('#aiRefresh')) $('#aiRefresh').addEventListener('click', function () { paintAiPicks(); toast('حدّثنا الترشيح'); });
   if ($('#aiAdvice')) $('#aiAdvice').addEventListener('click', function () {
     var picks = aiTopPicks(4);
@@ -2030,27 +2019,12 @@
       picks.map(function (r) { return r.p.name; }).join(' ، ');
     aiAsk(q);
   });
-  if ($('#aiMic')) $('#aiMic').addEventListener('click', function () {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return toast('المتصفح ده مش بيدعم الصوت — استخدم كروم');
-    try {
-      var rec = new SR();
-      rec.lang = 'ar-EG';
-      rec.interimResults = false;
-      rec.onresult = function (ev) {
-        var txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
-        if (txt) aiAsk(txt);
-      };
-      rec.onerror = function () { toast('مش سامعك — جرّب تاني'); };
-      rec.start();
-      toast('اتكلم دلوقتي…');
-    } catch (e) { toast('مقدرناش نفتح الميكروفون'); }
-  });
+
   function aiIntro() {
     var ref = (ST.profile && ST.profile.ref_code) || '';
     aiBubble('bot', 'أهلاً ' + ((ST.profile && ST.profile.name) || '') + ' 👋\n' +
       'أنا «مساعد لانج» — شغال معاك على طول وبدون أي مفتاح أو تكلفة: عارف المنتجات وعمولاتها وطلباتك' + (ref ? ' وكود التتبع ' + ref : '') + '.\n' +
-      'اسألني: «رشّحلي منتج رابح»، «إزاي بتتحسب عمولتي؟»، «الشحن بكام؟»، «إيه أخبار متجري؟» — وتقدر تكتب أو تتكلم بالميكروفون.');
+      'اسألني: «رشّحلي منتج رابح»، «إزاي بتتحسب عمولتي؟»، «الشحن بكام؟»، «إيه أخبار متجري؟» — واكتب سؤالك هنا في أي وقت.');
   }
   function loadFaq() {
     if (!window.SB || !SB.allFaq) { renderAiSugg(); return; }
