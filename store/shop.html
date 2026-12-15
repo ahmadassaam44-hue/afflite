@@ -216,7 +216,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 <script src="assets/i18n.js?v=20261215a"></script>
 <script src="assets/pixels.js?v=20261215a"></script>
 <script src="assets/storefoot.js?v=20261215a"></script>
-<script src="assets/sb.js?v=20261215a"></script>
+<script src="assets/sb.js?v=20261215d"></script>
 <script>
 (function () {
   'use strict';
@@ -537,7 +537,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
         return '<img src="' + esc(u) + '" alt="" data-pvimg="' + esc(u) + '"' + (i === 0 ? ' style="outline:2px solid var(--shop)"' : '') + ' />';
       }).join('') + '</div>' : '') +
       '<div class="shop-price" style="margin:.4rem 0"><b>' + money(p.price) + '</b>' + (p.old_price ? '<s>' + money(p.old_price) + '</s>' : '') +
-        (p.stock != null ? '<small style="color:#8b92ab"> · متاح ' + Number(p.stock) + '</small>' : '') + '</div>' +
+        (p.stock != null ? '<small style="color:#8b92ab"> · ' + (Number(p.stock) > 0 ? 'متاح' : 'نفدت') + '</small>' : '') + '</div>' +
       (p.description ? '<p style="font-size:.9rem; color:#4b5563; line-height:1.9">' + esc(p.description) + '</p>' : '') +
       ((Array.isArray(p.bullets) && p.bullets.length) ? '<ul class="pv-list">' + p.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '');
     $('#pvLanding').hidden = !p.landing;

@@ -1152,14 +1152,29 @@
   }
 
   /* ---------------- الـAI (مفتاح محفوظ في القاعدة، مش ظاهر لأي زمن) ---------------- */
+  /* نداء بمهلة قصوى: أي fetch يعلّق بيتلغي بدل ما يجمّد الواجهة للأبد */
+  function aiFetch(url, body, ms) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 12000) : null;
+    var opts = {
+      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body || {})
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r;
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
   function aiChat(prompt, max) {
     return ping().then(function (mode) {
       if (mode === 'demo') return '';
-      return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat', {
-        method: 'POST',
-        headers: headers({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify({ p_prompt: prompt, p_max: max || 400 })
-      }).then(function (r) { return r.text(); }).then(function (t) {
+      return aiFetch(CONFIG.url + '/rest/v1/rpc/ai_chat',
+        { p_prompt: prompt, p_max: max || 400 }, 60000)
+      .then(function (r) { return r.text(); }).then(function (t) {
         try { var v = JSON.parse(t); return typeof v === 'string' ? v : ''; } catch (e) { return ''; }
       }).catch(function () { return ''; });
     });
@@ -1392,20 +1407,17 @@
 
   /* ---------------- AI غير متزامن (start + poll) ---------------- */
   function aiChatStart(prompt, max) {
-    return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat_start', {
-      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ p_prompt: String(prompt || ''), p_max: max || 400 })
-    }).then(function (r) { return r.text(); }).then(function (t) {
+    return aiFetch(CONFIG.url + '/rest/v1/rpc/ai_chat_start',
+      { p_prompt: String(prompt || ''), p_max: max || 400 }, 15000)
+    .then(function (r) { return r.text(); }).then(function (t) {
       try { return JSON.parse(t) || {}; } catch (e) { return { error: 'رد غير مفهوم من السيرفر' }; }
-    }).catch(function (e) { return { error: String(e.message || e) }; });
+    }).catch(function (e) { return { error: 'مش قادر أوصل للمساعد — اتأكد من النت وجرّب تاني' }; });
   }
   function aiChatPoll(id) {
-    return fetch(CONFIG.url + '/rest/v1/rpc/ai_chat_poll', {
-      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ p_id: id })
-    }).then(function (r) { return r.text(); }).then(function (t) {
-      try { return JSON.parse(t) || {}; } catch (e) { return { status: 'error', text: 'رد غير مفهوم' }; }
-    }).catch(function (e) { return { status: 'error', text: String(e.message || e) }; });
+    return aiFetch(CONFIG.url + '/rest/v1/rpc/ai_chat_poll', { p_id: id }, 10000)
+    .then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t) || {}; } catch (e) { return { status: 'pending' }; }
+    }).catch(function (e) { return { status: 'pending' }; }); /* قطع لحظي = كمّل استطلاع، مش خطأ نهائي */
   }
   /* بيرجع نص الرد، أو رسالة بادئة بـ⚠️ لو حصل خطأ.
      مضمون إنه مايقفش: سقف زمني ~24 ثانية، وبعدها محاولة تانية سريعة لو الفشل جه بدرّي. */
@@ -1427,18 +1439,21 @@
         /* رد من الكاش → فوري من غير polling */
         if (st.cached && st.text) return { text: st.text };
         return new Promise(function (resolve) {
-          var tries = 0, deadline = Date.now() + 45000;
+          /* سلسلة الموديلات على السيرفر ممكن تاخد ~50 ثانية لما موديل يعلّق
+             ويتبدل ببديل، فالمهلة 105 ثواني بدل 45 اللي كانت بتقطع الرد قبل ما يوصل */
+          var tries = 0, deadline = Date.now() + 105000, wait = 900;
           function tick() {
             tries++;
             aiChatPoll(st.id).then(function (res) {
-              if (res && res.status === 'done') return resolve({ text: res.text || '' });
-              if (res && res.status === 'error') return resolve({ error: res.text || 'مفيش رد', quick: Date.now() - startedAt < 9000 });
+              if (res && res.status === 'done' && res.text) return resolve({ text: res.text });
+              if (res && res.status === 'error') return resolve({ error: res.text || 'مفيش رد', quick: Date.now() - startedAt < 20000 });
               if (onTick) { try { onTick(res || {}); } catch (e) {} }
-              if (Date.now() > deadline || tries > 60) return resolve({ error: 'المساعد بطيء شوية — جرّب تاني', quick: false });
-              setTimeout(tick, 700);
+              if (Date.now() > deadline) return resolve({ error: 'المساعد بطيء شوية — جرّب تاني', quick: false });
+              wait = Math.min(2500, Math.round(wait * 1.25)); /* تراجع تدريجي بدل ضرب السيرفر كل 700ms */
+              setTimeout(tick, wait);
             }).catch(function () {
-              if (Date.now() > deadline || tries > 60) return resolve({ error: 'النت اتقطع', quick: false });
-              setTimeout(tick, 900);
+              if (Date.now() > deadline) return resolve({ error: 'النت اتقطع', quick: false });
+              setTimeout(tick, 1500);
             });
           }
           setTimeout(tick, 350);
@@ -1448,7 +1463,8 @@
     return attempt().then(function (r1) {
       if (r1 && r1.text) return aiClean(r1.text);
       if (!r1 || !r1.quick) return '⚠️ ' + aiClean((r1 && r1.error) || 'مفيش رد');
-      return attempt().then(function (r2) {
+      /* فشل سريع (موديل وقع/rate limit): استنى لحظة وجرّب مرة كمان — السيرفر بيبدّل موديل بديل */
+      return new Promise(function (res) { setTimeout(res, 1800); }).then(attempt).then(function (r2) {
         if (r2 && r2.text) return aiClean(r2.text);
         return '⚠️ ' + aiClean((r2 && r2.error) || (r1 && r1.error) || 'مفيش رد');
       });
@@ -1456,9 +1472,7 @@
   }
 
   function aiDiag() {
-    return fetch(CONFIG.url + '/rest/v1/rpc/ai_diag', {
-      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
-    }).then(function (r) { return r.text(); }).then(function (t) {
+    return aiFetch(CONFIG.url + '/rest/v1/rpc/ai_diag', {}, 90000).then(function (r) { return r.text(); }).then(function (t) {
       try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'رد غير مفهوم' }; }
     }).catch(function (e) { return { ok: false, error: String(e.message || e) }; });
   }
@@ -1549,17 +1563,13 @@
   }
 
   function aiStatus() {
-    return fetch(CONFIG.url + '/rest/v1/rpc/ai_status', {
-      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
-    }).then(function (r) { return r.text(); }).then(function (t) {
+    return aiFetch(CONFIG.url + '/rest/v1/rpc/ai_status', {}, 20000).then(function (r) { return r.text(); }).then(function (t) {
       try { return JSON.parse(t); } catch (e) { return null; }
     }).catch(function () { return null; });
   }
   function saveAi(base, key, model) {
-    return fetch(CONFIG.url + '/rest/v1/rpc/admin_save_ai', {
-      method: 'POST', headers: headers({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ p_base: base, p_key: key, p_model: model })
-    }).then(function (r) {
+    return aiFetch(CONFIG.url + '/rest/v1/rpc/admin_save_ai',
+      { p_base: base, p_key: key, p_model: model }, 20000).then(function (r) {
       if (!r.ok) return r.text().then(function (t) { throw new Error(t.slice(0, 200)); });
       return true;
     });

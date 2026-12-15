@@ -1901,11 +1901,11 @@
       'اكتب أي حاجة منهم وأنا أجاوبك على طول.';
   }
   function aiContext() {
-    var picks = (ST.products || []).slice().sort(function (a, b) { return commOf(b) - commOf(a); }).slice(0, 25);
+    var picks = (ST.products || []).slice().sort(function (a, b) { return commOf(b) - commOf(a); }).slice(0, 12);
     var lines = picks.map(function (p) {
       return '- ' + p.name + ' | سعر ' + priceOf(p) + ' | عمولة ' + commOf(p) + ' | مخزون ' + (p.stock == null ? '?' : p.stock) + ' | قسم ' + mcatOf(p).l;
     });
-    var faq = (ST.faq || []).slice(0, 15).map(function (f) { return 'س: ' + f.q + ' | ج: ' + f.a; });
+    var faq = (ST.faq || []).slice(0, 6).map(function (f) { return 'س: ' + f.q + ' | ج: ' + f.a; });
     return 'انت مساعد مسوّقين في متجر مصري اسمه لانج. جاوب بالعربي المصري، بإيجاز وبأرقام.\n' +
       'عمولة المسوّق = عمولة القطعة اللي يختارها × الكمية. الإدارة بتحط رقم استرشادي، والمسوّق بيزوّد عليه أو يقلّل منه.\n' +
       'الكاش باك مبلغ زيادة منفصل عن العمولة، والبونص اليومي/الشهري زيادة كمان.\n' +
@@ -1934,10 +1934,13 @@
 
   function aiAsk(text) {
     var q = String(text || '').trim();
-    if (!q || ST.aiBusy) return;
+    if (!q) return;
+    /* سؤال جديد بيلغي انتظار اللي قبله بدل قفل الشات لحد ما AI يرد */
+    var seq = (ST.aiSeq = (ST.aiSeq || 0) + 1);
     aiBubble('me', q);
     if ($('#aiInput')) $('#aiInput').value = '';
     ST.aiBusy = true;
+    setTimeout(function () { if (seq === ST.aiSeq) ST.aiBusy = false; }, 12000);
 
     /* مفيش ردود جاهزة — بس الأجوبة الرسمية اللي الأدمن كتبها، أو رد المساعد بعد ما يفكر */
     var local = '';
@@ -1960,6 +1963,7 @@
     }
 
     var finish = function (txt, isAi) {
+      if (seq !== ST.aiSeq) { if (wait && wait.parentNode) wait.parentNode.removeChild(wait); return; }
       ST.aiBusy = false;
       if (wait && wait.parentNode) wait.parentNode.removeChild(wait);
       wait = null;
@@ -1988,7 +1992,7 @@
     };
     var ctx = '';
     try { ctx = aiContext(); } catch (e) { ctx = ''; }
-    SB.aiAsk(ctx + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 320, tick)
+    SB.aiAsk(ctx + '\nاكتب ردك النهائي بالعربي المصري في سطرين كحد أقصى، من غير مقدمات.\nسؤال المسوّق: ' + q, 220, tick)
       .then(function (t) { finish(t, true); })
       .catch(function (e) { finish(local || ('⚠️ ' + String((e && e.message) || e || 'خطأ غير معروف')), false); });
   }

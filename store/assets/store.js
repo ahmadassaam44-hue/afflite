@@ -1173,7 +1173,7 @@
         '<h3 class="card-name"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
         cardSpecs(p) +
         '<div class="stock ' + (stock > 0 ? 'ok' : 'out') + '">' +
-          (stock > 0 ? 'متاح ' + stock.toLocaleString('en-US') + ' قطعة' + (stock <= LOW_STOCK ? ' <b style="color:#dc2626">· باقي قليل 🔥</b>' : '') : 'نفدت الكمية') +
+          (stock > 0 ? 'متاح' + (stock <= LOW_STOCK ? ' <b style="color:#dc2626">· باقي قليل 🔥</b>' : '') : 'نفدت الكمية') +
           ' <span class="card-sold" data-sold-for="' + esc(p.key) + '"></span></div>' +
         '<div class="price-row"><span class="price">' + window.SB.money(p.price) + '</span>' +
           (offPct ? '<s class="price-old">' + window.SB.money(p.old_price) + '</s>' : '') +
@@ -1300,7 +1300,7 @@
         ['المتجر', 'لانج'],
         ['كود المنتج', p.ext_id || p.key || '—'],
         ['القسم', catOf(p).label],
-        [T('pd.stock','المخزون'), stock > 0 ? stock.toLocaleString('en-US') + ' ' + T('pd.pcs','قطعة') : T('prod.out','نفدت الكمية')],
+        [T('pd.stock','المخزون'), stock > 0 ? (stock <= LOW_STOCK ? 'باقي قليل 🔥' : 'متاح') : T('prod.out','نفدت الكمية')],
         [T('pd.pay','الدفع'), T('pd.cod','عند الاستلام')],
         [T('pd.ship','التوصيل'), T('pd.allgov','لكل محافظات مصر')],
         [T('pd.updated','آخر تحديث'), (p.updated_at || '').slice(0, 10) || '—']
@@ -1317,7 +1317,7 @@
       var saveAmt = offP ? Math.max(0, (Number(p.old_price) || 0) - Number(sell) || 0) : 0;
       var facts =
         '<ul class="pdp-facts">' +
-          '<li><span>الكمية المتاحة</span><b>' + (stock > 0 ? stock.toLocaleString('en-US') + ' قطعة' : 'نفدت') + '</b></li>' +
+          '<li><span>التوفر</span><b>' + (stock > 0 ? (stock <= LOW_STOCK ? 'باقي قليل 🔥' : 'متاح') : 'نفدت') + '</b></li>' +
           '<li><span>مدة التوصيل</span><b>2 – 5 أيام</b></li>' +
           '<li><span>الضمان</span><b>' + esc(p.warranty || 'حسب المنتج') + '</b></li>' +
         '</ul>';
@@ -1755,7 +1755,7 @@
       if (!/^01[0-9]{9}$/.test(ph)) return fail('رقم الموبايل لازم 11 رقم ويبدأ بـ 01');
       if (!gov) return fail('اختار المحافظة');
       if (!city) return fail('اختار المدينة / المنطقة — أو اختار «أخرى» واكتبها');
-      if (!isBundle && qty > stock) return fail('الكمية المتاحة ' + stock + ' قطعة بس');
+      if (!isBundle && qty > stock) return fail('الكمية دي أكبر من المتاح — قلّل الكمية وجرّب تاني');
       /* اللون والمقاس: لازم يختار لو المنتج فيه اختيارات */
       var hasCols = !!((p.colors || []).filter(Boolean).length);
       var hasSizes = !!((p.sizes || []).filter(Boolean).length);
@@ -2786,7 +2786,7 @@
   }
 
   /* ---------------- شات بوت العميل (المساعدة السريعة) ---------------- */
-  var BOT = { open: false, busy: false, hist: [] };
+  var BOT = { open: false, busy: false, hist: [], seq: 0 };
 
   /* محادثة كل زائر/مستخدم بتتحفظ لوحدها — مفيش مشاركة بين الناس */
   function botVisitor() {
@@ -2910,7 +2910,9 @@
     botPush('bot', 'أهلاً بيك في لانج-lang 👋\nاسألني عن أي منتج أو عن الشحن والدفع، وأنا أجاوبك على طول.');
   }
   function botAsk(q) {
-    if (!q || BOT.busy) return;
+    if (!q) return;
+    /* سؤال جديد بيلغي انتظار اللي قبله بدل ما الواجهة تقف لحد ما AI يرد */
+    var seq = ++BOT.seq;
     botPush('me', q);
     BOT.busy = true;
     var box = $('#botMsgs');
@@ -2932,6 +2934,7 @@
       if (localNode || !localText) return;
       if (dice && dice.parentNode) dice.parentNode.removeChild(dice);
       localNode = botPushNode(localText);
+      BOT.busy = false; /* الرد السريع ظهر — العميل يقدر يسأل تاني وAI بيحسّن في الخلفية */
     };
 
     /* لو الذكاء الاصطناعي مش متاح لأي سبب: الرد الجاهز */
@@ -2946,13 +2949,15 @@
     /* المساعد الذكي هو الأساس — الردود الجاهزة بتظهر بدري وبتتحسّن لما الرد يوصل */
     var prompt = botPrompt(q);
     var early = setTimeout(localShown, 1800);
+    setTimeout(function () { if (seq === BOT.seq) BOT.busy = false; }, 12000);
     var slow = setTimeout(function () {
       var t = dice && dice.querySelector('.bot-tx');
       if (t) t.textContent = 'بفكر… لحظة';
     }, 700);
 
-    window.SB.aiAsk(prompt, 500, function () {}).then(function (txt) {
+    window.SB.aiAsk(prompt, 260, function () {}).then(function (txt) {
       clearTimeout(slow); clearTimeout(early);
+      if (seq !== BOT.seq) return; /* جه سؤال أحدث — تجاهل الرد القديم */
       txt = String(txt || '').trim();
       var bad = !txt || txt.length < 2 || /^[⚠️⌛]/.test(txt) ||
         /مفيش رد|مش متاح|المفتاح|مفيش مفتاح|مقدرناش|مش قادر|جرّب تاني/.test(txt.slice(0, 60));
@@ -2964,20 +2969,21 @@
       botPush('bot', clean);
     }).catch(function () {
       clearTimeout(slow); clearTimeout(early);
+      if (seq !== BOT.seq) return;
       localFirst();
     });
   }
 
   /* سياق المتجر للذكاء الاصطناعي: منتجات + أسعار + أسئلة الأدمن + آخر الرسائل */
   function botPrompt(q) {
-    var all = (window.__all || []).slice(0, 24).map(function (p) {
+    var all = (window.__all || []).slice(0, 12).map(function (p) {
       return '- ' + p.name + ' — ' + (window.SB && SB.money ? SB.money(p.price) : (p.price + ' ج')) +
         (p.category ? (' (' + p.category + ')') : '') + (Number(p.stock) > 0 ? '' : ' — خلص');
     }).join('\n');
-    var faq = (window.__faq || []).slice(0, 12).map(function (f) {
+    var faq = (window.__faq || []).slice(0, 6).map(function (f) {
       return 'س: ' + f.q + '\nج: ' + f.a;
     }).join('\n');
-    var hist = BOT.hist.slice(-6).map(function (m) {
+    var hist = BOT.hist.slice(-4).map(function (m) {
       return (m.who === 'me' ? 'العميل: ' : 'المساعد: ') + String(m.text).slice(0, 220);
     }).join('\n');
     return 'إنت مساعد متجر «لانج-lang» للعملاء في مصر (ملابس وأدوات منزلية).\n' +
