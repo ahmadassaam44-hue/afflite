@@ -169,8 +169,7 @@ jobs:
                   last=''
                   for attempt in range(3):
                       try:
-                          # The shared FTP host rate-limits rapid commands; throttle and reconnect on 421.
-                          time.sleep(0.35)
+                          time.sleep(0.4)
                           buf=io.BytesIO()
                           ftp.retrbinary('RETR '+posixpath.join(root or '/',rel),buf.write)
                           return hashlib.sha256(buf.getvalue()).hexdigest()
@@ -182,6 +181,9 @@ jobs:
                           try: ftp=connect(t)
                           except Exception as e2: last=str(e2)[:100]
                   raise RuntimeError(last or 'FTP content read failed')
+              try: ftp.close()
+              except Exception: pass
+              ftp=connect(t)
               inventory=[]
               for dirpath,_dirs,names in os.walk('store'):
                   for name in sorted(names):
