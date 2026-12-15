@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#5b4bff" />
 <meta name="description" content="تسجيل الدخول — الدخول على حساب المسوّق ولوحة المتابعة." />
+<meta name="turnstile-site-key" content="" />
 <title>تسجيل الدخول | لانج-lang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,8 +16,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-  <link rel="apple-touch-icon" href="assets/icon-180-v2.png?v=20270124c" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png?v=20270124c" />
+  <link rel="apple-touch-icon" href="assets/icon-180-ced4c7.png?v=20270124c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-23845f.png?v=20270124c" />
 
 <link rel="stylesheet" href="assets/theme.css?v=20270124c" />
 <link rel="stylesheet" href="assets/chrome.css?v=20261111a" />
@@ -26,7 +27,7 @@
 
 <header class="site">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/logo-affiliate-v2.png?v=20270124c" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
+    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/logo-affiliate-0b89e3.png?v=20270124c" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
     <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
       <input name="q" type="search" placeholder="دوّر على منتج…" data-i18n-ph="search.ph" aria-label="بحث في المنتجات" />
       <button class="btn btn-cta" type="submit">بحث</button>
@@ -60,6 +61,7 @@
         </label>
         <label class="remember" for="inRemember"><input type="checkbox" id="inRemember" checked /> <span>تذكرني في هذا الجهاز</span></label>
         <p class="remember-hint" id="inRememberHint">لو شلت العلامة، هتخرج لوحدك أول ما تقفل المتصفح.</p>
+        <div class="captcha-box" id="inCaptcha"></div>
         <div class="err-line" id="inErr"></div>
         <button class="btn btn-cta" id="inBtn" type="submit">دخول</button>
       </form>

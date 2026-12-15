@@ -978,6 +978,63 @@
     });
   }
 
+  /* ---------------- Auth bot protection (Cloudflare Turnstile) ---------------- */
+  var captchaWidgets = {};
+  var captchaScriptPromise = null;
+  function captchaSiteKey() {
+    var meta = document.querySelector('meta[name="turnstile-site-key"]');
+    return meta ? String(meta.getAttribute('content') || '').trim() : '';
+  }
+  function captchaConfigured() { return !!captchaSiteKey(); }
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (captchaScriptPromise) return captchaScriptPromise;
+    captchaScriptPromise = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true; script.defer = true;
+      script.onload = function () {
+        if (window.turnstile) resolve(window.turnstile);
+        else reject(new Error('تعذّر تحميل التحقق الأمني'));
+      };
+      script.onerror = function () { reject(new Error('تعذّر تحميل التحقق الأمني')); };
+      document.head.appendChild(script);
+    });
+    return captchaScriptPromise;
+  }
+  function mountCaptcha(id) {
+    var host = document.getElementById(id), key = captchaSiteKey();
+    if (!host) return Promise.resolve(false);
+    if (!key) {
+      host.textContent = 'التسجيل الجديد متوقف حتى يضيف صاحب الموقع مفتاح Turnstile ويفعّل CAPTCHA على الخادم.';
+      host.style.cssText = 'margin:.6rem 0;padding:.7rem;border-radius:10px;background:#fff7e6;color:#845400;font-size:.82rem';
+      return Promise.resolve(false);
+    }
+    host.textContent = 'تحميل التحقق الأمني…';
+    return loadTurnstile().then(function (turnstile) {
+      host.textContent = '';
+      captchaWidgets[id] = turnstile.render(host, {
+        sitekey: key,
+        language: 'ar',
+        callback: function () {},
+        'expired-callback': function () { try { turnstile.reset(captchaWidgets[id]); } catch (e) {} },
+        'error-callback': function () { host.setAttribute('data-captcha-error', '1'); }
+      });
+      return true;
+    }).catch(function (e) {
+      host.textContent = e.message || 'تعذّر تحميل التحقق الأمني';
+      host.style.cssText = 'margin:.6rem 0;padding:.7rem;border-radius:10px;background:#fff0f0;color:#9b1c1c;font-size:.82rem';
+      return false;
+    });
+  }
+  function captchaToken(id) {
+    if (!captchaConfigured()) throw new Error('التسجيل الجديد متوقف لحين إعداد CAPTCHA من إعدادات الموقع.');
+    if (!window.turnstile || captchaWidgets[id] == null) throw new Error('انتظر تحميل التحقق الأمني ثم أعد المحاولة.');
+    var token = window.turnstile.getResponse(captchaWidgets[id]);
+    if (!token) throw new Error('أكمل التحقق الأمني أولًا.');
+    return token;
+  }
+
   /* ---------------- Auth ---------------- */
   function authCall(path, body) {
     return fetch(CONFIG.url + '/auth/v1/' + path, {
@@ -999,14 +1056,16 @@
     });
   }
 
-  function signIn(email, pass, remember) {
+  function signIn(email, pass, remember, captcha) {
     var keep = remember !== false;
     return ping().then(function (mode) {
       if (mode === 'demo') {
         setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: email.split('@')[0] } } }, keep);
         return getSession();
       }
-      return authCall('token?grant_type=password', { email: email, password: pass }).then(function (d) {
+      var payload = { email: email, password: pass };
+      if (captcha) payload.gotrue_meta_security = { captcha_token: captcha };
+      return authCall('token?grant_type=password', payload).then(function (d) {
         var s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user };
         setSession(s, keep);
         return s;
@@ -1021,7 +1080,8 @@
         setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: name } } });
         return { demo: true };
       }
-      return authCall('signup', { email: email, password: pass, data: {
+      if (!extra.captcha_token) throw new Error('لا يمكن إنشاء حساب قبل إكمال CAPTCHA.');
+      return authCall('signup', { email: email, password: pass, gotrue_meta_security: { captcha_token: extra.captcha_token }, data: {
         full_name: name, phone: phone || '', whatsapp: extra.whatsapp || '',
         gov: extra.gov || '', city: extra.city || '',
         account_type: extra.account_type === 'marketer' ? 'marketer' : (extra.account_type === 'customer' ? 'customer' : ''),
@@ -1724,6 +1784,9 @@
     user: user,
     signIn: signIn,
     signUp: signUp,
+    captchaConfigured: captchaConfigured,
+    mountCaptcha: mountCaptcha,
+    captchaToken: captchaToken,
     signOut: signOut,
     remembered: remembered,
     authSettings: authSettings,

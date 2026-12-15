@@ -1,6 +1,6 @@
 /* Service Worker — لانج
    استراتيجية: network-first لكل حاجة (عشان التحديثات تظهر فورًا)، وكاش للطوارئ + صور/أيقونات من الكاش. */
-var V = 'ds-v104';
+var V = 'ds-v105';
 var SHELL = [
   './account.html', './admin.html', './affiliate.html', './cart.html', './cash.html',
   './category.html', './forgot.html', './how.html', './index.html', './l.html', './login.html',
@@ -8,7 +8,7 @@ var SHELL = [
   './products.html', './register.html', './reset.html', './returns.html', './s.html', './shop.html',
   './support.html', './terms.html', './wishlist.html', './assets/theme.css', './assets/chrome.css', './assets/dash.css',
   './assets/sb.js', './assets/store.js', './assets/dash.js',
-  './assets/icon-192-v2.png', './assets/icon-512-v2.png', './assets/logo-affiliate-v2.png', './manifest.webmanifest'
+  './assets/icon-192-245355.png', './assets/icon-512-ae92bf.png', './assets/logo-affiliate-0b89e3.png', './manifest.webmanifest'
 ];
 
 self.addEventListener('install', function (e) {

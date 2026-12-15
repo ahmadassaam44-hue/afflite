@@ -468,7 +468,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate-v2.png?v=20270124a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate-0b89e3.png?v=20270124a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
@@ -2341,6 +2341,7 @@
     var f = $('#formIn');
     if (!f) return;
     var next = qs('next') || '';
+    if (window.SB.mountCaptcha) window.SB.mountCaptcha('inCaptcha');
     /* جايّ من لوحة الأدمن بدون صلاحية */
     if (qs('e') === 'notadmin') {
       var errBox = $('#inErr');
@@ -2401,10 +2402,15 @@
     f.onsubmit = function (e) {
       e.preventDefault();
       var err = $('#inErr'); err.textContent = '';
+      var captcha = '';
+      if (window.SB.captchaConfigured && window.SB.captchaConfigured()) {
+        try { captcha = window.SB.captchaToken('inCaptcha'); }
+        catch (x) { err.textContent = x.message; return; }
+      }
       var btn = $('#inBtn'); btn.disabled = true; btn.textContent = 'بندخل…';
       var keep = rm ? !!rm.checked : true;
       try { localStorage.setItem('ds_remember', keep ? '1' : '0'); } catch (x) {}
-      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value, keep)
+      window.SB.signIn($('#inMail').value.trim(), $('#inPass').value, keep, captcha)
         .then(function () {
           /* التوجيه حسب نوع الحساب: أدمن → لوحة الأدمن · مسوّق → لوحة المسوّق · عميل → حسابي */
           var nx = qs('next');
@@ -2562,6 +2568,13 @@
   function pageRegister() {
     var f = $('#regForm');
     if (!f) return;
+    var regButton = $('#regBtn');
+    if (regButton) regButton.disabled = true;
+    if (window.SB.mountCaptcha) {
+      window.SB.mountCaptcha('regCaptcha').then(function (ok) {
+        if (regButton) regButton.disabled = !ok;
+      });
+    }
     var err = $('#regErr');
     fillGovs($('#regGov'));
     if ($('#regGov')) $('#regGov').onchange = function () { fillCities($('#regCity'), this.value); };
@@ -2625,34 +2638,14 @@
       var gE = window.SB.oauthError();
       if (gE && $('#regErr')) $('#regErr').textContent = gE;
     }
-    /* التسجيل بجوجل: بنحفظ كود التيم الأول علشان يتحسب بعد ما يرجع */
+    /* لا نعرض التسجيل بجوجل: مسار OAuth لا يمرر رمز Turnstile من هذا النموذج. */
     var gReg = $('#regGoogle');
     if (gReg) {
-      gReg.onclick = function () {
-        var note = $('#regGNote');
-        if (note) { note.hidden = true; note.textContent = ''; }
-        var ref = ($('#regRef') ? String($('#regRef').value || '').trim().toUpperCase() : '') || refCode();
-        if (ref) {
-          try { localStorage.setItem('ds_ref', ref); } catch (e) {}
-          try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
-        }
-        try { window.SB.setAccountType(ACCT); } catch (e) {}
-        gReg.disabled = true;
-        gReg.innerHTML = '<span class="g-ic">G</span> بنحوّلك على جوجل…';
-        window.SB.signInWithGoogle(ACCT === 'marketer' ? 'marketer.html' : 'account.html').catch(function (x) {
-          gReg.disabled = false;
-          gReg.innerHTML = '<span class="g-ic">G</span> سجّل بجوجل في ثانية';
-          if (note) { note.hidden = false; note.textContent = x.message || 'مش قادر أفتح جوجل دلوقتي'; }
-        });
-      };
-      if (window.SB.googleReady) {
-        window.SB.googleReady().then(function (ok) {
-          var note = $('#regGNote');
-          if (!ok && note) {
-            note.hidden = false;
-            note.textContent = 'التسجيل بجوجل مش مفعّل لسه على السيرفر — سجّل بالإيميل دلوقتي (وصاحب الموقع يفعّله من إعدادات Supabase).';
-          }
-        }).catch(function () {});
+      gReg.disabled = true;
+      var gRegNote = $('#regGNote');
+      if (gRegNote) {
+        gRegNote.hidden = false;
+        gRegNote.textContent = 'التسجيل بجوجل متوقف مؤقتًا لأن مسار OAuth لا يرسل رمز CAPTCHA. استخدم التسجيل بالإيميل والتحقق الأمني.';
       }
     }
     f.onsubmit = function (e) {
@@ -2674,9 +2667,12 @@
       var pwBad = window.SB.pwProblem ? window.SB.pwProblem(pw, mail, ph) : '';
       if (pwBad) return (err.textContent = pwBad);
       if (pw !== pw2) return (err.textContent = 'كلمة السر وتأكيدها مش زي بعض');
+      var captcha;
+      try { captcha = window.SB.captchaToken('regCaptcha'); }
+      catch (x) { return (err.textContent = x.message); }
       var btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
       window.SB.signUp(mail, pw, nm, ph, { whatsapp: wa, gov: gov, city: city, parent_ref: teamRef,
-                                         account_type: ACCT }).then(function () {
+                                         account_type: ACCT, captcha_token: captcha }).then(function () {
         try { window.SB.setAccountType(ACCT); } catch (e) {}
         /* لو الحساب محتاج تفعيل من الإيميل: مفيش جلسة دلوقتي → بنقوله يراجع بريده */
         if (!window.SB.user()) return null;
