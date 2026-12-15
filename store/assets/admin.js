@@ -1489,8 +1489,6 @@
     if ($('#stMail')) $('#stMail').value = si.support_email || $('#stMail').value || '';
     if ($('#stPhone')) $('#stPhone').value = si.site_phone || $('#stPhone').value || '';
     var txt = [
-      ['#stHeroT', si.hero_title, 'منتجات بيتية وإلكترونيات بأسعار واضحة'],
-      ['#stHeroS', si.hero_sub, 'الدفع عند الاستلام — توصيل لكل المحافظات — طلب في دقيقة'],
       ['#stShipN', si.ship_note, 'الشحن لكل محافظات مصر، والوصول من 1 لـ 3 أيام عمل.'],
       ['#stPayN', si.pay_note, 'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك.'],
       ['#stFootN', si.foot_note, 'شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة'],
@@ -1525,8 +1523,6 @@
       ['support_wa', (($('#stWa') || {}).value || '').replace(/\D/g, '')],
       ['support_email', ($('#stMail') || {}).value],
       ['site_phone', (($('#stPhone') || {}).value || '').replace(/\D/g, '')],
-      ['hero_title', ($('#stHeroT') || {}).value],
-      ['hero_sub', ($('#stHeroS') || {}).value],
       ['ship_note', ($('#stShipN') || {}).value],
       ['pay_note', ($('#stPayN') || {}).value],
       ['foot_note', ($('#stFootN') || {}).value],

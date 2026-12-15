@@ -10,18 +10,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20270124a" />
-<link rel="stylesheet" href="assets/store.css?v=20270124a" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20270124b" />
+<link rel="stylesheet" href="assets/store.css?v=20270124b" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=20270124b" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=20270124b" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20270124a" />
-<link rel="stylesheet" href="assets/dash.css?v=20270124a" />
-<link rel="stylesheet" href="assets/chrome.css?v=20270124a" />
+<link rel="stylesheet" href="assets/theme.css?v=20270124b" />
+<link rel="stylesheet" href="assets/dash.css?v=20270124b" />
+<link rel="stylesheet" href="assets/chrome.css?v=20270124b" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -30,7 +30,7 @@
   <aside class="adm-side" id="admSide" aria-label="قائمة الإدارة">
     <div class="adm-brand">
       <a class="ds-logo" href="index.html" aria-label="المتجر">
-        <img src="assets/logo-affiliate.png?v=20270124a" alt="Lang Affiliate" class="dash-logo-img" width="76" height="56" />
+        <img src="assets/logo-affiliate.png?v=20270124b" alt="Lang Affiliate" class="dash-logo-img" width="76" height="56" />
         <span><b>لانج افلييت</b><small>لوحة الأدمن</small></span>
       </a>
       <button type="button" class="ds-close" id="admClose" aria-label="إغلاق القائمة">✕</button>
@@ -391,13 +391,11 @@
           <label>رقم واتساب الدعم<input id="stWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" /></label>
           <label>إيميل الدعم<input id="stMail" type="email" placeholder="support@example.com" dir="ltr" /></label>
           <label>رقم التليفون (اختياري)<input id="stPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr" / maxlength="11" /></label>
-          <label class="full">عنوان الهيرو<input id="stHeroT" type="text" placeholder="منتجات بيتية وإلكترونيات بأسعار واضحة" /></label>
-          <label class="full">سطر تحت الهيرو<input id="stHeroS" type="text" placeholder="الدفع عند الاستلام — شحن لكل المحافظات" /></label>
-          <label class="full">صورة البانر الرئيسي (لينك صورة)<input id="stHeroImg" type="url" dir="ltr" placeholder="https://…/banner.jpg" /></label>
-          <label class="full">لينك البانر — بيفتح لما العميل يضغط عليه<input id="stHeroLink" type="text" dir="ltr" placeholder="products.html أو https://…" /></label>
-          <label class="full">عناصر تفاعلية تحت البانر (كل سطر: صورة|لينك|عنوان)
-            <small>مثال: https://x.com/a.jpg|products.html|عروض النهاردة — سيبها فاضية لو مش عايزها.</small>
-            <textarea id="stHeroItems" rows="3" dir="ltr" placeholder="https://x.com/a.jpg|products.html|عروض النهاردة"></textarea>
+          <label class="full">صورة السلايدر (اختياري — صورة فقط)<input id="stHeroImg" type="url" dir="ltr" placeholder="https://…/banner.jpg" /></label>
+          <label class="full">لينك الصورة الرئيسية (اختياري)<input id="stHeroLink" type="text" dir="ltr" placeholder="products.html أو https://…" /></label>
+          <label class="full">شرائح السلايدر (كل سطر صورة|لينك أو product:معرّف المنتج)
+            <small>مثال صورة: https://x.com/a.jpg|products.html — أو منتج: product:معرّف-المنتج. العنوان النصي غير مستخدم.</small>
+            <textarea id="stHeroItems" rows="3" dir="ltr" placeholder="https://x.com/a.jpg|products.html&#10;product:معرّف-المنتج"></textarea>
           </label>
           <label class="full">نص الشحن<input id="stShipN" type="text" placeholder="الشحن لكل المحافظات من 1 لـ 3 أيام" /></label>
           <label class="full">نص الدفع<input id="stPayN" type="text" placeholder="الدفع عند الاستلام" /></label>
@@ -588,12 +586,12 @@
   </div>
 </div>
 
-<script src="assets/eg-cities.js?v=20270124a"></script>
-<script src="assets/i18n.js?v=20270124a"></script>
-<script src="assets/sb.js?v=20270124a"></script>
-<script src="assets/store.js?v=20270124a"></script>
-<script src="assets/xlsx.full.min.js?v=20270124a"></script>
-<script src="assets/admin.js?v=20270124a"></script>
+<script src="assets/eg-cities.js?v=20270124b"></script>
+<script src="assets/i18n.js?v=20270124b"></script>
+<script src="assets/sb.js?v=20270124b"></script>
+<script src="assets/store.js?v=20270124b"></script>
+<script src="assets/xlsx.full.min.js?v=20270124b"></script>
+<script src="assets/admin.js?v=20270124b"></script>
 <script>
 /* حرس الصفحة البيضا — لو الصفحة مظهرتش بعد 7 ثواني بنعرض كارت واضح بدل شاشة فاضية */
 (function(){

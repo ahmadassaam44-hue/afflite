@@ -614,58 +614,116 @@
     var box = ensureBox('homeSections');
     box.innerHTML = '<div class="empty">بنحمّل المنتجات…</div>';
 
-    /* نصوص الهيرو من إعدادات الأدمن */
-    if (window.SB && window.SB.siteInfo) {
-      window.SB.siteInfo().then(function (si) {
-        si = si || {};
-        var h1 = document.querySelector('.hero h1');
-        var hp = document.querySelector('.hero p');
-        if (h1 && si.hero_title) h1.textContent = si.hero_title;
-        if (hp && si.hero_sub) hp.innerHTML = esc(si.hero_sub) + ' — <b id="heroCount">' + (($('#heroCount') || {}).textContent || '') + '</b> منتج';
-
-        /* زرار «سجّل كمسوق» اتشال من البانر خلاص */
-        var cta = document.querySelector('.hero .hero-cta');
-        if (cta) cta.remove();
-
-        /* البانر: صورة + لينك (بيتحكم فيه الأدمن) */
-        var hero = document.querySelector('.hero');
-        var img = String(si.hero_image || '').trim();
-        var link = String(si.hero_link || '').trim();
-        if (hero && img) {
-          hero.classList.add('hero-img');
-          hero.style.backgroundImage = "linear-gradient(90deg, rgba(12,16,28,.72), rgba(12,16,28,.28)), url('" + img.replace(/'/g, '%27') + "')";
-          hero.style.backgroundSize = 'cover';
-          hero.style.backgroundPosition = 'center';
+    /* سلايدر الصورة/المنتج: بدون نصوص تسويقية، ويدعم صور الإدارة أو منتجات مختارة. */
+    var heroSettings = {};
+    function findHeroProduct(all, id) {
+      id = String(id || '').trim().toLowerCase();
+      if (!id) return null;
+      for (var i = 0; i < all.length; i++) {
+        var p = all[i];
+        if ([p.key, p.uid, p.id, p.short_code].some(function (v) { return String(v || '').toLowerCase() === id; })) return p;
+      }
+      return null;
+    }
+    function heroUrl(src) {
+      src = String(src || '').trim();
+      if (!src) return '';
+      try { return new URL(src, location.href).href; } catch (e) { return src; }
+    }
+    function paintHero(all) {
+      var hero = document.getElementById('homeHero');
+      var track = document.getElementById('heroSlides');
+      var dots = document.getElementById('heroDots');
+      if (!hero || !track) return;
+      all = all || [];
+      var slides = [], explicitlyPicked = [];
+      var lines = String(heroSettings.hero_items || '').split(/\n+/);
+      lines.forEach(function (line) {
+        line = String(line || '').trim();
+        if (!line) return;
+        if (/^(product|p):/i.test(line)) {
+          var p = findHeroProduct(all, line.replace(/^(product|p):/i, ''));
+          if (p && explicitlyPicked.indexOf(String(p.key)) < 0) { slides.push({ type: 'product', product: p }); explicitlyPicked.push(String(p.key)); }
+          return;
         }
-        if (hero && link) {
-          hero.classList.add('hero-click');
-          hero.setAttribute('role', 'link');
-          hero.setAttribute('tabindex', '0');
-          var goHero = function () { location.href = link; };
-          hero.addEventListener('click', function (e) { if (!e.target.closest('a')) goHero(); });
-          hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') goHero(); });
-        }
+        var parts = line.split('|'), src = parts[0] || '';
+        src = src.replace(/^image:/i, '').trim();
+        if (src) slides.push({ type: 'image', src: heroUrl(src), href: heroUrl(parts[1] || 'products.html') });
+      });
+      var mainImage = String(heroSettings.hero_image || '').trim();
+      if (mainImage) slides.unshift({ type: 'image', src: heroUrl(mainImage), href: heroUrl(heroSettings.hero_link || 'products.html') });
+      /* وجود منتجات بشكل افتراضي يحمي السلايدر من أن يصبح فارغًا بسبب رابط صورة مكسور. */
+      if (!explicitlyPicked.length) {
+        all.slice(0, 6).forEach(function (p) { slides.push({ type: 'product', product: p }); });
+      }
+      if (!slides.length && all.length) all.slice(0, 6).forEach(function (p) { slides.push({ type: 'product', product: p }); });
+      /* ابدأ بمنتج: صورة + اسم + سعر؛ صور البانر تأتي بعده كشرائح اختيارية. */
+      slides = slides.filter(function (x) { return x.type === 'product'; }).concat(
+        slides.filter(function (x) { return x.type === 'image'; })
+      );
 
-        /* عناصر تفاعلية تحت البانر: صورة|لينك|عنوان */
-        var raw = String(si.hero_items || '').trim();
-        if (hero && raw) {
-          var items = raw.split(/\n+/).map(function (ln) {
-            var p2 = String(ln).split('|');
-            return { img: (p2[0] || '').trim(), link: (p2[1] || '').trim(), title: (p2[2] || '').trim() };
-          }).filter(function (x) { return x.img; }).slice(0, 8);
-          if (items.length) {
-            var strip = document.createElement('div');
-            strip.className = 'hero-tiles';
-            strip.innerHTML = items.map(function (x) {
-              var href = x.link || '#';
-              return '<a class="hero-tile" href="' + esc(href) + '">' +
-                '<img src="' + esc(x.img) + '" alt="' + esc(x.title || '') + '" loading="lazy" />' +
-                (x.title ? '<b>' + esc(x.title) + '</b>' : '') + '</a>';
-            }).join('');
-            hero.parentNode.insertBefore(strip, hero.nextSibling);
+      track.innerHTML = slides.map(function (item) {
+        if (item.type === 'product') {
+          var p = item.product, href = 'product.html?p=' + encId(p.key), img = p.image_url || '';
+          return '<a class="hero-slide hero-product-slide" href="' + href + '">' +
+            '<span class="hero-product-art">' + (img ? '<img src="' + esc(heroUrl(img)) + '" alt="" loading="lazy" />' : '') +
+              '<span class="hero-product-placeholder" style="display:' + (img ? 'none' : 'grid') + '" aria-hidden="true">🛍️</span></span>' +
+            '<span class="hero-product-info"><b>' + esc(p.name || 'منتج') + '</b><strong>' + window.SB.money(p.price) + '</strong></span></a>';
+        }
+        return '<a class="hero-slide hero-image-slide" href="' + esc(item.href || 'products.html') + '" aria-label="عرض الصورة"><img src="' + esc(item.src) + '" alt="" loading="lazy" /></a>';
+      }).join('');
+      hero.hidden = !slides.length;
+      if (dots) dots.innerHTML = slides.length > 1 ? slides.map(function (_, i) {
+        return '<button type="button" class="hero-dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="الصورة ' + (i + 1) + '"></button>';
+      }).join('') : '';
+      hero.classList.toggle('has-multiple', slides.length > 1);
+      track.scrollLeft = 0;
+      function syncHero() {
+        var w = track.clientWidth || 1;
+        var index = Math.max(0, Math.min(slides.length - 1, Math.round(Math.abs(track.scrollLeft) / w)));
+        if (dots) Array.prototype.forEach.call(dots.querySelectorAll('.hero-dot'), function (d, i) { d.classList.toggle('on', i === index); });
+      }
+      Array.prototype.forEach.call(track.querySelectorAll('.hero-image-slide img'), function (img) {
+        img.onerror = function () {
+          var slide = img.closest('.hero-slide');
+          if (slide && slide.parentNode) slide.parentNode.removeChild(slide);
+          if (!track.querySelector('.hero-slide')) {
+            all.slice(0, 6).forEach(function (p) {
+              var a = document.createElement('a'); a.className = 'hero-slide hero-product-slide';
+              a.href = 'product.html?p=' + encId(p.key);
+              a.innerHTML = '<span class="hero-product-art">' + (p.image_url ? '<img src="' + esc(heroUrl(p.image_url)) + '" alt="" loading="lazy" />' : '') + '<span class="hero-product-placeholder" style="display:' + (p.image_url ? 'none' : 'grid') + '" aria-hidden="true">🛍️</span></span><span class="hero-product-info"><b>' + esc(p.name || 'منتج') + '</b><strong>' + window.SB.money(p.price) + '</strong></span>';
+              track.appendChild(a);
+            });
+            slides.length = track.querySelectorAll('.hero-slide').length;
+            if (dots) dots.innerHTML = '';
+            hero.classList.toggle('has-multiple', slides.length > 1);
           }
+          syncHero();
+        };
+      });
+      Array.prototype.forEach.call(track.querySelectorAll('.hero-product-art img'), function (img) {
+        img.onerror = function () { img.style.display = 'none'; var ph = img.parentNode.querySelector('.hero-product-placeholder'); if (ph) ph.style.display = 'grid'; };
+      });
+      var prev = hero.querySelector('.hero-prev'), next = hero.querySelector('.hero-next');
+      function scrollHero(left) {
+        if (typeof track.scrollBy === 'function') track.scrollBy({ left: left, behavior: 'smooth' });
+        else track.scrollLeft = (track.scrollLeft || 0) + left;
+      }
+      if (prev) prev.onclick = function () { scrollHero(track.clientWidth); };
+      if (next) next.onclick = function () { scrollHero(-track.clientWidth); };
+      if (dots) dots.onclick = function (e) {
+        var b = e.target.closest('[data-slide]');
+        if (b) {
+          var left = -Number(b.getAttribute('data-slide')) * track.clientWidth;
+          if (typeof track.scrollTo === 'function') track.scrollTo({ left: left, behavior: 'smooth' });
+          else track.scrollLeft = left;
         }
-      }).catch(function () {});
+      };
+      track.onscroll = syncHero;
+      syncHero();
+    }
+    if (window.SB && window.SB.siteInfo) {
+      window.SB.siteInfo().then(function (si) { heroSettings = si || {}; paintHero(window.__homeAll || []); }).catch(function () {});
     }
 
     /* 1) بنعرض آخر نسخة محفوظة فورًا — الصفحة مش بتفضل فاضية */
@@ -676,6 +734,7 @@
     } catch (e0) {}
 
     function paintHome(all) {
+      paintHero(all);
       if ($('#heroCount')) $('#heroCount').textContent = (all.length || 159).toLocaleString('en-US');
       if (!all.length) { box.innerHTML = '<div class="empty">مفيش منتجات متاحة حاليًا.</div>'; return; }
 
