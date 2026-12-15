@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15T16:04:00Z",
+ "at": "2026-12-15T16:21:32Z",
  "targets": {
   "lang": {
-   "at": "2026-12-15T16:04:00Z",
-   "uploaded": 55,
+   "at": "2026-12-15T16:21:32Z",
+   "uploaded": 56,
    "failed": [],
    "checks": {
     ".htaccess": {
@@ -119,6 +119,11 @@
     "returns.html": {
      "sha256_local": "249ba9e68346fbca4fd19b2de9ce1c6e6dae3b2e46d39aa3adb556e7830cce75",
      "sha256_remote": "249ba9e68346fbca4fd19b2de9ce1c6e6dae3b2e46d39aa3adb556e7830cce75",
+     "same": true
+    },
+    "robots.txt": {
+     "sha256_local": "dbf8b8fc5d89b925f1c2010ac778bf6e8c78e839754459ad89ddc6b56f721157",
+     "sha256_remote": "dbf8b8fc5d89b925f1c2010ac778bf6e8c78e839754459ad89ddc6b56f721157",
      "same": true
     },
     "s.html": {
@@ -273,8 +278,8 @@
    "root_preflight": "exists",
    "root": "/lang.great-site.net/htdocs",
    "removed_stale": [],
-   "verified_files": 49,
-   "verified_same": 49,
+   "verified_files": 50,
+   "verified_same": 50,
    "verified_diff": [],
    "unverified_locked_assets": [
     "assets/icons/favicon-32.png",
@@ -286,7 +291,7 @@
    ]
   }
  },
- "uploaded": 55,
+ "uploaded": 56,
  "failed": [],
  "checks": {
   ".htaccess": {
@@ -402,6 +407,11 @@
   "returns.html": {
    "sha256_local": "249ba9e68346fbca4fd19b2de9ce1c6e6dae3b2e46d39aa3adb556e7830cce75",
    "sha256_remote": "249ba9e68346fbca4fd19b2de9ce1c6e6dae3b2e46d39aa3adb556e7830cce75",
+   "same": true
+  },
+  "robots.txt": {
+   "sha256_local": "dbf8b8fc5d89b925f1c2010ac778bf6e8c78e839754459ad89ddc6b56f721157",
+   "sha256_remote": "dbf8b8fc5d89b925f1c2010ac778bf6e8c78e839754459ad89ddc6b56f721157",
    "same": true
   },
   "s.html": {
