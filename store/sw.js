@@ -1,8 +1,9 @@
 /* Service Worker — لانج
    استراتيجية: network-first لكل حاجة (عشان التحديثات تظهر فورًا)، وكاش للطوارئ + صور/أيقونات من الكاش. */
-var V = 'ds-v101';
+var V = 'ds-v102';
 var SHELL = [
-  './index.html', './assets/theme.css', './assets/sb.js', './assets/store.js',
+  './index.html', './assets/theme.css', './assets/chrome.css', './assets/dash.css',
+  './assets/sb.js', './assets/store.js', './assets/dash.js',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/logo-affiliate.png', './manifest.webmanifest'
 ];
 
