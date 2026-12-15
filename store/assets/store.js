@@ -697,7 +697,8 @@
         currentIndex = index;
         var activeImage = slideNodes[index] && slideNodes[index].querySelector('img');
         if (activeImage && activeImage.naturalWidth && activeImage.naturalHeight) {
-          hero.style.setProperty('--hero-ratio', activeImage.naturalWidth + ' / ' + activeImage.naturalHeight);
+          /* تقليل ارتفاع الإطار قليلًا مع الإبقاء على الصورة كاملة دون قص. */
+          hero.style.setProperty('--hero-ratio', activeImage.naturalWidth + ' / ' + (activeImage.naturalHeight * 0.96));
         }
       }
       function refreshHeroControls() {
