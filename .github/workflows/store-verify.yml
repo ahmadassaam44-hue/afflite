@@ -21,9 +21,9 @@ jobs:
           fetch-depth: 0
       - name: تحقّق
         env:
-          FTP_HOST: ${{ secrets.FTP_HOST1 || secrets.FTP_Host1 || secrets.FTP_HOST_1 || secrets.FTP_SERVER1 || secrets.FTP_Server1 || secrets.FTP_HOSTNAME1 }}
-          FTP_USER: ${{ secrets.FTP_USER1 || secrets.FTP_Username1 || secrets.FTP_USER_1 || secrets.FTP_USERNAME1 }}
-          FTP_PASS: ${{ secrets.FTP_PASS1 || secrets.FTP_Password1 || secrets.FTP_PASS_1 || secrets.FTP_PASSWORD1 }}
+          FTP_HOST: ${{ secrets.FTP_HOST1 || secrets.FTP_Host1 || secrets.FTP_HOST_1 || secrets.FTP_SERVER1 || secrets.FTP_Server1 || secrets.FTP_HOSTNAME1 || secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER1 || secrets.FTP_Username1 || secrets.FTP_USER_1 || secrets.FTP_USERNAME1 || secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS1 || secrets.FTP_Password1 || secrets.FTP_PASS_1 || secrets.FTP_PASSWORD1 || secrets.FTP_PASS }}
         run: |
           python3 - <<'PY'
           import os, ftplib, posixpath, json, time, hashlib, io
