@@ -199,11 +199,29 @@ jobs:
                           for repair in range(3):
                               try:
                                   target=posixpath.join(root or '/',rel)
-                                  # Replace stale/locked targets explicitly, then verify the bytes again.
+                                  folder=posixpath.dirname(target)
+                                  # Restore ordinary owner-writable permissions if old assets were locked.
+                                  for cmd in ['SITE CHMOD 755 '+folder,'SITE CHMOD 644 '+target]:
+                                      try: ftp.sendcmd(cmd)
+                                      except Exception: pass
                                   try: ftp.delete(target)
                                   except Exception: pass
                                   time.sleep(0.5)
-                                  with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
+                                  try:
+                                      with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
+                                  except Exception:
+                                      # Some shared hosts require temporary write permission for legacy files.
+                                      try: ftp.sendcmd('SITE CHMOD 777 '+folder)
+                                      except Exception: pass
+                                      try: ftp.sendcmd('SITE CHMOD 777 '+target)
+                                      except Exception: pass
+                                      try: ftp.delete(target)
+                                      except Exception: pass
+                                      with open(local,'rb') as fh: ftp.storbinary('STOR '+target,fh)
+                                  try: ftp.sendcmd('SITE CHMOD 644 '+target)
+                                  except Exception: pass
+                                  try: ftp.sendcmd('SITE CHMOD 755 '+folder)
+                                  except Exception: pass
                                   time.sleep(0.5)
                                   remote_hash=digest_remote(rel)
                                   if remote_hash == local_hash: break
