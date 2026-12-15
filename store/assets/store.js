@@ -468,7 +468,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate.png?v=20270124a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/logo-affiliate-v2.png?v=20270124a" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +

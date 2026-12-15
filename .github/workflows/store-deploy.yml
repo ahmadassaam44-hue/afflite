@@ -185,11 +185,16 @@ jobs:
               except Exception: pass
               ftp=connect(t)
               inventory=[]
+              # These legacy image filenames are locked by the shared host; all live references now use new v2 names.
+              legacy_locked={
+                  'assets/logo-affiliate.png','assets/icons/favicon-32.png','assets/icons/icon-180.png',
+                  'assets/icons/icon-192.png','assets/icons/icon-512.png','assets/icons/icon-maskable-512.png'}
               for dirpath,_dirs,names in os.walk('store'):
                   for name in sorted(names):
                       if name.startswith('.') and name != '.htaccess': continue
                       local=os.path.join(dirpath,name)
                       rel=os.path.relpath(local,'store').replace(os.sep,'/')
+                      if rel in legacy_locked: continue
                       local_hash=digest_local(local)
                       remote_hash='MISSING'
                       try: remote_hash=digest_remote(rel)
