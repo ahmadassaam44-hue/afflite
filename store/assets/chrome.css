@@ -1726,8 +1726,8 @@ header.site .search input::placeholder{color:#7c829a!important;-webkit-text-fill
 .hero.hero-slider .hero-viewport{display:block;grid-column:1;grid-row:1;width:100%;height:100%;overflow:hidden;border-radius:22px;background:transparent}
 .hero.hero-slider .hero-track{width:100%;height:100%;border-radius:22px;touch-action:pan-y}
 .hero.hero-slider .hero-slide{width:100%;height:100%;min-width:100%;padding:0!important;border-radius:22px}
-.hero.hero-slider .hero-image-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#f5f6f8}
-.hero.hero-slider .hero-product-slide img{object-fit:contain;object-position:center;background:#f5f6f8}
+.hero.hero-slider .hero-image-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#f5f6f8}
+.hero.hero-slider .hero-product-slide img{object-fit:cover;object-position:center;background:#f5f6f8}
 .hero.hero-slider .hero-shortcuts{display:grid!important;grid-column:1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;gap:.6rem;min-width:0}
 .hero.hero-slider .hero-arrow{top:calc(clamp(220px,24vw,340px) / 2)}
 .hero.hero-slider .hero-dots{top:calc(clamp(220px,24vw,340px) - 24px);bottom:auto;left:50%}
