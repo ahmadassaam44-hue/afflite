@@ -1,14 +1,10 @@
 {
- "at": "2026-12-16T01:27:55Z",
+ "at": "2026-12-16T07:04:36Z",
  "targets": {
   "lang": {
-   "at": "2026-12-16T01:27:55Z",
-   "uploaded": 108,
+   "at": "2026-12-16T07:04:36Z",
+   "uploaded": 148,
    "failed": [
-    [
-     "/lang.great-site.net/htdocs/p/شنط-مكياج-شفافة-3-قطع-4749838.html",
-     "stale delete: 550 Could not delete /lang.great-site.net/htdocs/p/شنط-مكياج-شفافة-3-قطع-4749838"
-    ],
     [
      "/lang.great-site.net/htdocs/assets/lang-logo-footer-v2.png",
      "verify/upload: hash still differs after repair attempt 3"
@@ -40,6 +36,118 @@
     [
      "/lang.great-site.net/htdocs/assets/icons/icon-purple-maskable-512.png",
      "verify/upload: hash still differs after repair attempt 3"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-067498f.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-09a9378.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-0bad617.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-10443b6.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-151d063.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-1636dba.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-1abee5a.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-1c0ad08.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-2c46e3b.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-333dbc8.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-3afd641.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-426c67f.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-4595532.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-4715a28.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-4749838.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-5132a8b.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-53d4b31.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-559ab2a.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/product-6d5d126.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/مجموعة-أربطة-المقاومة-الرياضية-cc2a385.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/محفظة-كروت-أوتوماتيكية-معدن-4595532.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/مشط-إخفاء-الشعر-الأبيض-بلمسة-واحدة-a997632.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/مقبض-تقوية-اليد-بعدّاد-d2fb1c3.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/مكبس-الممبار-والسجق-8db3465.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/موبايل-Nokia-2720-Flip-1c0ad08.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/موبايل-celphy-c10-القلاب-بشريحتين-6d5d126.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/ميدالية-الطوارئ-6-في-1-متعددة-الوظائف-53d4b31.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
+    ],
+    [
+     "/lang.great-site.net/htdocs/p/وحدة-تنظيم-البهارات-والتوابل-20-قطعة-5132a8b.html",
+     "verify/upload: 553 Can't open that file: No such file or directory"
     ]
    ],
    "checks": {
@@ -59,58 +167,58 @@
      "same": true
     },
     "account.html": {
-     "sha256_local": "05143a63446996e52d0d83be50b7a66cb896d0fc4fde816edfaaab32bf6836a2",
-     "sha256_remote": "05143a63446996e52d0d83be50b7a66cb896d0fc4fde816edfaaab32bf6836a2",
+     "sha256_local": "bbd56b16cd4af58c12093c9735601da8a9938bf28d79c758b0787ac6fbbc1f8a",
+     "sha256_remote": "bbd56b16cd4af58c12093c9735601da8a9938bf28d79c758b0787ac6fbbc1f8a",
      "same": true
     },
     "admin.html": {
-     "sha256_local": "e469f8a60ab99e0d3bab02913007e1e1b45c7e3cfd3beacc85834e3d5b0bca47",
-     "sha256_remote": "e469f8a60ab99e0d3bab02913007e1e1b45c7e3cfd3beacc85834e3d5b0bca47",
+     "sha256_local": "7c9336121070f0d178805da7e4f9c86a393b10fd240710262a178cec4dee6081",
+     "sha256_remote": "7c9336121070f0d178805da7e4f9c86a393b10fd240710262a178cec4dee6081",
      "same": true
     },
     "affiliate.html": {
-     "sha256_local": "bab20e82524e1bd32ab7d280711212bc266b4cbf1173494e028360ce5f2b2203",
-     "sha256_remote": "bab20e82524e1bd32ab7d280711212bc266b4cbf1173494e028360ce5f2b2203",
+     "sha256_local": "9e03dcaabb4758aa32429932330b37a72599fdfa91d3ab919149dc04b5330241",
+     "sha256_remote": "9e03dcaabb4758aa32429932330b37a72599fdfa91d3ab919149dc04b5330241",
      "same": true
     },
     "cart.html": {
-     "sha256_local": "3ad13aa40c84525f3295457368fdfa9164712b55fdc96a6e6189521a206fb0f1",
-     "sha256_remote": "3ad13aa40c84525f3295457368fdfa9164712b55fdc96a6e6189521a206fb0f1",
+     "sha256_local": "189676d121c2f7a42e473461af4d382a0e10708afaad06e31489fb9b90aeeb87",
+     "sha256_remote": "189676d121c2f7a42e473461af4d382a0e10708afaad06e31489fb9b90aeeb87",
      "same": true
     },
     "cash.html": {
-     "sha256_local": "4e02085011ee9140e182196e5ea2ede825103dde22c27684bd19d815cea2f9cd",
-     "sha256_remote": "4e02085011ee9140e182196e5ea2ede825103dde22c27684bd19d815cea2f9cd",
+     "sha256_local": "2cc38d3ba716708f3c0b84fbee26073dcd2c491dd0f7721a30f0863d3e457a4a",
+     "sha256_remote": "2cc38d3ba716708f3c0b84fbee26073dcd2c491dd0f7721a30f0863d3e457a4a",
      "same": true
     },
     "category.html": {
-     "sha256_local": "832ae9602a4377094d0cd846137dbb098ca9e16467fd4f7fe0263ca14b7e5c76",
-     "sha256_remote": "832ae9602a4377094d0cd846137dbb098ca9e16467fd4f7fe0263ca14b7e5c76",
+     "sha256_local": "d86e20989a4b8e1c5db0393e160ded0a53654c8046dcebc2825d6d69871679c2",
+     "sha256_remote": "d86e20989a4b8e1c5db0393e160ded0a53654c8046dcebc2825d6d69871679c2",
      "same": true
     },
     "forgot.html": {
-     "sha256_local": "eba7a1d7b7c77e9bb87087071833bb4c97b26f0a2159bc62498796ab4d8a4712",
-     "sha256_remote": "eba7a1d7b7c77e9bb87087071833bb4c97b26f0a2159bc62498796ab4d8a4712",
+     "sha256_local": "ef7828cbf8c5512a015f34fe9c8bcb36837af46b9649dd41af70ca2c6e6a302e",
+     "sha256_remote": "ef7828cbf8c5512a015f34fe9c8bcb36837af46b9649dd41af70ca2c6e6a302e",
      "same": true
     },
     "how.html": {
-     "sha256_local": "329a77ae0ce63da622c61bb2b3629b2f7af96a324bec1e8dd7392f5a5af7d2cd",
-     "sha256_remote": "329a77ae0ce63da622c61bb2b3629b2f7af96a324bec1e8dd7392f5a5af7d2cd",
+     "sha256_local": "73828a5d8fec4b02d5cecbdbb02ef7d7713d8bc8d74b121a98a8b09948012d26",
+     "sha256_remote": "73828a5d8fec4b02d5cecbdbb02ef7d7713d8bc8d74b121a98a8b09948012d26",
      "same": true
     },
     "index.html": {
-     "sha256_local": "776a2b971aeaf591be564bd3838e975cb9931774ac81c86f56f3b2b3ebc6b99a",
-     "sha256_remote": "776a2b971aeaf591be564bd3838e975cb9931774ac81c86f56f3b2b3ebc6b99a",
+     "sha256_local": "c35c29eef65af7705778ed8539f820cfd2778e4c811446fa9321440e50277b82",
+     "sha256_remote": "c35c29eef65af7705778ed8539f820cfd2778e4c811446fa9321440e50277b82",
      "same": true
     },
     "l.html": {
-     "sha256_local": "c983d66d244a8487ac9a537db83ad48221be627f4eec7ef64ade3a289c4202b0",
-     "sha256_remote": "c983d66d244a8487ac9a537db83ad48221be627f4eec7ef64ade3a289c4202b0",
+     "sha256_local": "93f74f743d70845379913cc6cdea43fa753989f9d7fd7fcda249bbb419a4de29",
+     "sha256_remote": "93f74f743d70845379913cc6cdea43fa753989f9d7fd7fcda249bbb419a4de29",
      "same": true
     },
     "login.html": {
-     "sha256_local": "3c49e81b7ebc616a7ea39f1d22f40359b8c5c64ed5e2c19eaff684c503c83ec9",
-     "sha256_remote": "3c49e81b7ebc616a7ea39f1d22f40359b8c5c64ed5e2c19eaff684c503c83ec9",
+     "sha256_local": "1b507138d66a21567e2d81cbdda471b0460f24aec5a8eefb3869c3f3cd71cb70",
+     "sha256_remote": "1b507138d66a21567e2d81cbdda471b0460f24aec5a8eefb3869c3f3cd71cb70",
      "same": true
     },
     "manifest.css": {
@@ -124,48 +232,48 @@
      "same": true
     },
     "marketer.html": {
-     "sha256_local": "56e50fcf8ff18d7360cd0b5c65aa4e05fed303853a06972e1a2ba17d153f8840",
-     "sha256_remote": "56e50fcf8ff18d7360cd0b5c65aa4e05fed303853a06972e1a2ba17d153f8840",
+     "sha256_local": "989f4dfa59f68edcbd3bd51a5b75c415c56b0be2ac21c843367bd32b9acb26d7",
+     "sha256_remote": "989f4dfa59f68edcbd3bd51a5b75c415c56b0be2ac21c843367bd32b9acb26d7",
      "same": true
     },
     "order-view.html": {
-     "sha256_local": "6b23b144e8ce89e232cb430b204f5bf3f88d42e1dac44b5280f999a86b2f1b7f",
-     "sha256_remote": "6b23b144e8ce89e232cb430b204f5bf3f88d42e1dac44b5280f999a86b2f1b7f",
+     "sha256_local": "2557d24b8ab14ffbcacb1b4d3a6459e55c1c490b4cc1733cac912279377aa7f1",
+     "sha256_remote": "2557d24b8ab14ffbcacb1b4d3a6459e55c1c490b4cc1733cac912279377aa7f1",
      "same": true
     },
     "order.html": {
-     "sha256_local": "667453e66b8674318743fcd559579b720d1c8c8620277c453aa61a2dab4f0b16",
-     "sha256_remote": "667453e66b8674318743fcd559579b720d1c8c8620277c453aa61a2dab4f0b16",
+     "sha256_local": "44ce9ec30fbb5ccc6a4ab441f19a99ca39d92b78fd1f29720a832330eefc726b",
+     "sha256_remote": "44ce9ec30fbb5ccc6a4ab441f19a99ca39d92b78fd1f29720a832330eefc726b",
      "same": true
     },
     "privacy.html": {
-     "sha256_local": "5999d953e277bd4256d39c70603945e18563a686a64463c45c41fc27df1c64e1",
-     "sha256_remote": "5999d953e277bd4256d39c70603945e18563a686a64463c45c41fc27df1c64e1",
+     "sha256_local": "3dcb7a20ca6ef408a4dafc494c5fa3040b4e161b162e81a9642e59daa62cebcc",
+     "sha256_remote": "3dcb7a20ca6ef408a4dafc494c5fa3040b4e161b162e81a9642e59daa62cebcc",
      "same": true
     },
     "product.html": {
-     "sha256_local": "2bf1be97a1d661fc100cdb92ad06a7cb35d79d794c73b5dca103203a892bfef2",
-     "sha256_remote": "2bf1be97a1d661fc100cdb92ad06a7cb35d79d794c73b5dca103203a892bfef2",
+     "sha256_local": "2954656292376958ebc17e572a740867d0798cfc519e3e9a0b863969392c4d93",
+     "sha256_remote": "2954656292376958ebc17e572a740867d0798cfc519e3e9a0b863969392c4d93",
      "same": true
     },
     "products.html": {
-     "sha256_local": "b12c74b8da5d26fcfffb59baa9ba6695a35695dd9d846e72178f7d8626a66884",
-     "sha256_remote": "b12c74b8da5d26fcfffb59baa9ba6695a35695dd9d846e72178f7d8626a66884",
+     "sha256_local": "ec701ea85c0e809fb8e461198945bfa129151ffd185e9255ff7a4adaf0adaeb0",
+     "sha256_remote": "ec701ea85c0e809fb8e461198945bfa129151ffd185e9255ff7a4adaf0adaeb0",
      "same": true
     },
     "register.html": {
-     "sha256_local": "b80a4431e59b37eb2a9b92b30e1129518305a9c948b9aa19eb6f7eb548d75d30",
-     "sha256_remote": "b80a4431e59b37eb2a9b92b30e1129518305a9c948b9aa19eb6f7eb548d75d30",
+     "sha256_local": "794a0143b23ef66835055c97bf1443c2a02df36a4bbc78221bf90e567e1a792a",
+     "sha256_remote": "794a0143b23ef66835055c97bf1443c2a02df36a4bbc78221bf90e567e1a792a",
      "same": true
     },
     "reset.html": {
-     "sha256_local": "1d1a7e9ab1e79bb7ffabe810a39092f1a900283562ff8085465ad8930fafc07a",
-     "sha256_remote": "1d1a7e9ab1e79bb7ffabe810a39092f1a900283562ff8085465ad8930fafc07a",
+     "sha256_local": "215fdffafbd576da74491b169dd8586eb1d710295f4c9da897b75464a9ecd743",
+     "sha256_remote": "215fdffafbd576da74491b169dd8586eb1d710295f4c9da897b75464a9ecd743",
      "same": true
     },
     "returns.html": {
-     "sha256_local": "7eb7862cfce1ab30c7c9f7c628ac8e6bcfc36dba147b97f28452896ef79b9567",
-     "sha256_remote": "7eb7862cfce1ab30c7c9f7c628ac8e6bcfc36dba147b97f28452896ef79b9567",
+     "sha256_local": "e5812aa3a2f9dec40a1bcb245448f0fcb8ff4f05fef6658bfd57241c162f2b3d",
+     "sha256_remote": "e5812aa3a2f9dec40a1bcb245448f0fcb8ff4f05fef6658bfd57241c162f2b3d",
      "same": true
     },
     "robots.txt": {
@@ -174,38 +282,38 @@
      "same": true
     },
     "s.html": {
-     "sha256_local": "22fadb0bc2c496eb6ba7da0cf33d2d460440c50e0f2af6ba9b5f24a8bc03ba9b",
-     "sha256_remote": "22fadb0bc2c496eb6ba7da0cf33d2d460440c50e0f2af6ba9b5f24a8bc03ba9b",
+     "sha256_local": "76c66c003cd776d812b9787babf08241c1838a205837a9cc4fa37105b247a96c",
+     "sha256_remote": "76c66c003cd776d812b9787babf08241c1838a205837a9cc4fa37105b247a96c",
      "same": true
     },
     "shop.html": {
-     "sha256_local": "4288d6542f8b74a4b08b9f30d2afee291e66465966a3e9e90c29072eb109ba46",
-     "sha256_remote": "4288d6542f8b74a4b08b9f30d2afee291e66465966a3e9e90c29072eb109ba46",
+     "sha256_local": "bcfdd62d6d7c4d651503c6e07f209ea9bfa03f3abf913b170f9910ae80e708b9",
+     "sha256_remote": "bcfdd62d6d7c4d651503c6e07f209ea9bfa03f3abf913b170f9910ae80e708b9",
      "same": true
     },
     "sitemap.xml": {
-     "sha256_local": "f32ce4a0ef14dae13c48c7fb3d65e59adab1c553b2437600ab9d9d40dd397bf2",
-     "sha256_remote": "f32ce4a0ef14dae13c48c7fb3d65e59adab1c553b2437600ab9d9d40dd397bf2",
+     "sha256_local": "bbdc07d302e698c4481773467c1a8b15cd067b1e0cadb8a372658a7a233218fc",
+     "sha256_remote": "bbdc07d302e698c4481773467c1a8b15cd067b1e0cadb8a372658a7a233218fc",
      "same": true
     },
     "support.html": {
-     "sha256_local": "759a26490018f15688d872432254bcafaa007660e5a7d209531c114f69419f93",
-     "sha256_remote": "759a26490018f15688d872432254bcafaa007660e5a7d209531c114f69419f93",
+     "sha256_local": "d38ee8f63fd28eb4f4dbb22ebe156a482dd9a6c66131d68300d156dff3b436f9",
+     "sha256_remote": "d38ee8f63fd28eb4f4dbb22ebe156a482dd9a6c66131d68300d156dff3b436f9",
      "same": true
     },
     "sw.js": {
-     "sha256_local": "01be225d501d6e370b89d4d9131b09c41d403eff1a9061f947e1e708279b7821",
-     "sha256_remote": "01be225d501d6e370b89d4d9131b09c41d403eff1a9061f947e1e708279b7821",
+     "sha256_local": "06082fd69b6363dce65b22b4f94f2e2053dada780c27bd4922e432094b00f0a8",
+     "sha256_remote": "06082fd69b6363dce65b22b4f94f2e2053dada780c27bd4922e432094b00f0a8",
      "same": true
     },
     "terms.html": {
-     "sha256_local": "02fcccd05e816498324f46a42b318275de5d33cd701fefe3ffd34b6f49401951",
-     "sha256_remote": "02fcccd05e816498324f46a42b318275de5d33cd701fefe3ffd34b6f49401951",
+     "sha256_local": "49b7f88be356ea137d42533e130c8e166cac030b1927e384b3dd05a947d50817",
+     "sha256_remote": "49b7f88be356ea137d42533e130c8e166cac030b1927e384b3dd05a947d50817",
      "same": true
     },
     "wishlist.html": {
-     "sha256_local": "49bf00b411ac1fb0452f34abedae15b516074dfa9a86ffd65e9bd4809cd71c30",
-     "sha256_remote": "49bf00b411ac1fb0452f34abedae15b516074dfa9a86ffd65e9bd4809cd71c30",
+     "sha256_local": "38772dec396360ce5f0f6468ef6c7d78a860a9f7c086819441ff77e6e27985e1",
+     "sha256_remote": "38772dec396360ce5f0f6468ef6c7d78a860a9f7c086819441ff77e6e27985e1",
      "same": true
     },
     "assets/admin.js": {
@@ -347,6 +455,206 @@
      "sha256_local": "216ff252293aebc21fde5550b9b33f03954fe72b534e50f6eb27b8c84bb7f761",
      "sha256_remote": "a1546c9e107cb94eacf33de225686cf4340af7bf80f795685fe7f12264e681aa",
      "same": false
+    },
+    "p/product-067498f.html": {
+     "sha256_local": "7a6c2fa90ce2b290769cbd6ff87da0e3cac294d3a99a6707848f36c0a7372205",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-09a9378.html": {
+     "sha256_local": "b82ccf3361388f2cd1a7405ea41df9b3f3b0d981a5c31345f66ae7834d3f7dab",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-0bad617.html": {
+     "sha256_local": "758b33e2d1b343cad052751316d823189f394034acf5cd1de1a137e74014a41a",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-10443b6.html": {
+     "sha256_local": "4ead6100beced68c0361af3c358063373fa1ab41a5a93c95903f071f19825f7b",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-151d063.html": {
+     "sha256_local": "739ab315d5669414b6923faddc7283086767d2222da361bacf962cd228812d6b",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-1636dba.html": {
+     "sha256_local": "e5965c3eb5a6ba13c9be94dc8dc7616b211e05f0f3a8e889f851adbc59b29843",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-1abee5a.html": {
+     "sha256_local": "64d41eb4ad90a0eec348c6b24353e47015a0e1a90a55eb845c108e4e706954c7",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-1c0ad08.html": {
+     "sha256_local": "4dd2df7c4756d2f283d85e2bd9d111a3f58d6573945c63877e57839f0068d09a",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-2c46e3b.html": {
+     "sha256_local": "5bc1558431dbc7f1971005c681ce74a19b45870e7a8812f3fa18638f617af19f",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-333dbc8.html": {
+     "sha256_local": "025ddc09364093546228f8b2b4e3fa0f93024f777abc67712466505b6e4c9b62",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-3afd641.html": {
+     "sha256_local": "19579b96d46034e2c25f969905591e53b2c497da67f5f9a0f865c568253dffcc",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-426c67f.html": {
+     "sha256_local": "bc0eaf3c01ff5fd0a6ff52d015b21aacf13d00bd0fe6a3df206437ffaaf426c6",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-4595532.html": {
+     "sha256_local": "6558ef1f1a1068b364f8fcdec375fbcf9485bcdaccfff409f78651046016f78f",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-4715a28.html": {
+     "sha256_local": "62a297e4fcc784c14370d9e9218749232f92902cc0ccfe4b6b5861e64ef33898",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-4749838.html": {
+     "sha256_local": "ebbecf30b43804bb3ebd2a5300d65adbc23c4bdee8616b2c645df6827313990d",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-5132a8b.html": {
+     "sha256_local": "f2a00c6ad2be14ffd02312a7aa0188c491f657978f1f595bc67bd8b6c5b33aa9",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-53d4b31.html": {
+     "sha256_local": "6c856b7b3c0d29d6a3abca8c83fa3f08c9162595f0be56fbafa23a3d77bbb9e6",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-559ab2a.html": {
+     "sha256_local": "38465d2c89f6451bf6de009546a446f1391ec3377be8d04902cf46c08e2700f9",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-6d5d126.html": {
+     "sha256_local": "6238c20c3dfd6437478b4e5d4c1e93caa9ee0a1c1be260a375ced055a2424df7",
+     "sha256_remote": "MISSING",
+     "same": false
+    },
+    "p/product-78cc2cb.html": {
+     "sha256_local": "4a28c0846c647f6ffc3695b6b524f6b803b40f50e69dad7b2af369d72d3da3e9",
+     "sha256_remote": "4a28c0846c647f6ffc3695b6b524f6b803b40f50e69dad7b2af369d72d3da3e9",
+     "same": true
+    },
+    "p/product-7b1431c.html": {
+     "sha256_local": "54ce39bf5bd30b2fcb412a6c214bbdccf138ccd72e48da94f05d8e559ea2a904",
+     "sha256_remote": "54ce39bf5bd30b2fcb412a6c214bbdccf138ccd72e48da94f05d8e559ea2a904",
+     "same": true
+    },
+    "p/product-7ed71f1.html": {
+     "sha256_local": "3a792f83f95f44651bfc44f2e25209ee1cd7260c005a695a4094324976711791",
+     "sha256_remote": "3a792f83f95f44651bfc44f2e25209ee1cd7260c005a695a4094324976711791",
+     "same": true
+    },
+    "p/product-85447f5.html": {
+     "sha256_local": "5db844457b8a9ef73aa4161a0d058f73f2ef85f2325ec50fce592a8581696ed9",
+     "sha256_remote": "5db844457b8a9ef73aa4161a0d058f73f2ef85f2325ec50fce592a8581696ed9",
+     "same": true
+    },
+    "p/product-855dca2.html": {
+     "sha256_local": "a684e28a5acab2cf619c582425843f910838169d7cf8494c7d52ba54472392a0",
+     "sha256_remote": "a684e28a5acab2cf619c582425843f910838169d7cf8494c7d52ba54472392a0",
+     "same": true
+    },
+    "p/product-8db3465.html": {
+     "sha256_local": "9920b7daca38b4ce1880eae0c149b54d1ab58a041929f5789a7dd1b16b75a9c7",
+     "sha256_remote": "9920b7daca38b4ce1880eae0c149b54d1ab58a041929f5789a7dd1b16b75a9c7",
+     "same": true
+    },
+    "p/product-9db22df.html": {
+     "sha256_local": "65bd48cf97103c9c22ba766802af50f3777c8f630e4c63608261cc803e000dfb",
+     "sha256_remote": "65bd48cf97103c9c22ba766802af50f3777c8f630e4c63608261cc803e000dfb",
+     "same": true
+    },
+    "p/product-a997632.html": {
+     "sha256_local": "9520dc2269f2b029cc82a6a83f11d356b03d47782ec4c3bfcc0a93cd518a61fc",
+     "sha256_remote": "9520dc2269f2b029cc82a6a83f11d356b03d47782ec4c3bfcc0a93cd518a61fc",
+     "same": true
+    },
+    "p/product-b6da8e2.html": {
+     "sha256_local": "a3a7f5af5d42fe9b74ffaaf916f04196c7ed3fc44a176c72343583d8530353c4",
+     "sha256_remote": "a3a7f5af5d42fe9b74ffaaf916f04196c7ed3fc44a176c72343583d8530353c4",
+     "same": true
+    },
+    "p/product-b83a845.html": {
+     "sha256_local": "cfdfa580966b3b243c44261c179b04be269f959daf30e7e6bade073567509cfb",
+     "sha256_remote": "cfdfa580966b3b243c44261c179b04be269f959daf30e7e6bade073567509cfb",
+     "same": true
+    },
+    "p/product-bf4874d.html": {
+     "sha256_local": "39f5f4bc465b28a1a0f73a42dbac21e4627dc16f499dbff786b4df73a510b5dc",
+     "sha256_remote": "39f5f4bc465b28a1a0f73a42dbac21e4627dc16f499dbff786b4df73a510b5dc",
+     "same": true
+    },
+    "p/product-cb93bba.html": {
+     "sha256_local": "f15b34eae85f2136cb80877b1097512e5f6d2634bf595d5a15b29adf8e151b90",
+     "sha256_remote": "f15b34eae85f2136cb80877b1097512e5f6d2634bf595d5a15b29adf8e151b90",
+     "same": true
+    },
+    "p/product-cc2a385.html": {
+     "sha256_local": "a995a3db33980faa2b91966f819c4bcfa230f635e5dd9ebfd1d995cf113155ab",
+     "sha256_remote": "a995a3db33980faa2b91966f819c4bcfa230f635e5dd9ebfd1d995cf113155ab",
+     "same": true
+    },
+    "p/product-d2fb1c3.html": {
+     "sha256_local": "11f06f7dbecad1eb1f7248ca3bbcc063826fdc418090e8c0fc839b567bbcb73e",
+     "sha256_remote": "11f06f7dbecad1eb1f7248ca3bbcc063826fdc418090e8c0fc839b567bbcb73e",
+     "same": true
+    },
+    "p/product-db9c56d.html": {
+     "sha256_local": "c58240ad81514acb8eee80ea26a0b38b020f9cf7591c46124dce3290a02089a0",
+     "sha256_remote": "c58240ad81514acb8eee80ea26a0b38b020f9cf7591c46124dce3290a02089a0",
+     "same": true
+    },
+    "p/product-dec9797.html": {
+     "sha256_local": "36b43bcbe8387d7d5671f787308b5c35131290da041ea38cfa7c758e4062d10e",
+     "sha256_remote": "36b43bcbe8387d7d5671f787308b5c35131290da041ea38cfa7c758e4062d10e",
+     "same": true
+    },
+    "p/product-e7a4411.html": {
+     "sha256_local": "fa3611cf82c72df14c544095cfc61a75d5d0b46f4c30084954e13a8aa8fe1483",
+     "sha256_remote": "fa3611cf82c72df14c544095cfc61a75d5d0b46f4c30084954e13a8aa8fe1483",
+     "same": true
+    },
+    "p/product-e834979.html": {
+     "sha256_local": "d51db8960fcf767a80fe22d6198976af9839589ddff0fa767a346c0980c3c121",
+     "sha256_remote": "d51db8960fcf767a80fe22d6198976af9839589ddff0fa767a346c0980c3c121",
+     "same": true
+    },
+    "p/product-f54d9ca.html": {
+     "sha256_local": "ae9565db7b9f50213fbd12bfa0d5f08101f4847ef7c81a7f4e6e258918379149",
+     "sha256_remote": "ae9565db7b9f50213fbd12bfa0d5f08101f4847ef7c81a7f4e6e258918379149",
+     "same": true
+    },
+    "p/product-f677b26.html": {
+     "sha256_local": "db35d6c9643e12455caeba0b8b081d3ad3f85223500a5812e4df44fc1f4e8ad0",
+     "sha256_remote": "db35d6c9643e12455caeba0b8b081d3ad3f85223500a5812e4df44fc1f4e8ad0",
+     "same": true
+    },
+    "p/product-fa9160b.html": {
+     "sha256_local": "6dce17c8765c8623eb8f176f237e85fca1901579aceee5a0c8ea234ff39cc302",
+     "sha256_remote": "6dce17c8765c8623eb8f176f237e85fca1901579aceee5a0c8ea234ff39cc302",
+     "same": true
     },
     "p/أقراص-تنظيف-الغسالة-7b1431c.html": {
      "sha256_local": "0e33a43eece31b119cfa5c7f1b61aba760c094bbde66d98672928b94eea2d6bf",
@@ -505,48 +813,48 @@
     },
     "p/مجموعة-أربطة-المقاومة-الرياضية-cc2a385.html": {
      "sha256_local": "5a7358c37162ec87322395647f04dd26821bb3a5c792e88e611389cd5ebd68ce",
-     "sha256_remote": "5a7358c37162ec87322395647f04dd26821bb3a5c792e88e611389cd5ebd68ce",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/محفظة-كروت-أوتوماتيكية-معدن-4595532.html": {
      "sha256_local": "0273384c8d3ee4300dd84f41ecb27f15efe88063d19331cf92795eb30b099155",
-     "sha256_remote": "0273384c8d3ee4300dd84f41ecb27f15efe88063d19331cf92795eb30b099155",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/مشط-إخفاء-الشعر-الأبيض-بلمسة-واحدة-a997632.html": {
      "sha256_local": "832dbfb07fce7427a003eb074cee0de98159957dc85d9fe9663e73716dbd3a2d",
-     "sha256_remote": "832dbfb07fce7427a003eb074cee0de98159957dc85d9fe9663e73716dbd3a2d",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/مقبض-تقوية-اليد-بعدّاد-d2fb1c3.html": {
      "sha256_local": "20695ce7ee9630c346d8c92cc0b6c775b0798896d0cb261894fbb6c4804fca53",
-     "sha256_remote": "20695ce7ee9630c346d8c92cc0b6c775b0798896d0cb261894fbb6c4804fca53",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/مكبس-الممبار-والسجق-8db3465.html": {
      "sha256_local": "c093c7cc7917b370574d012522ba878c713992152a7b851c019a1ee1050941f0",
-     "sha256_remote": "c093c7cc7917b370574d012522ba878c713992152a7b851c019a1ee1050941f0",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/موبايل-Nokia-2720-Flip-1c0ad08.html": {
      "sha256_local": "21a81e86f2c825a3397556997e12005b871fae21674b8ba6efb941cd7972a84e",
-     "sha256_remote": "21a81e86f2c825a3397556997e12005b871fae21674b8ba6efb941cd7972a84e",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/موبايل-celphy-c10-القلاب-بشريحتين-6d5d126.html": {
      "sha256_local": "2a01499fba8fe64d79ac6e7b4e885a142ffb08ec7f598b9a6c80f31790921641",
-     "sha256_remote": "2a01499fba8fe64d79ac6e7b4e885a142ffb08ec7f598b9a6c80f31790921641",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/ميدالية-الطوارئ-6-في-1-متعددة-الوظائف-53d4b31.html": {
      "sha256_local": "1435df4e57a745e03412d0089cfe72080cc5487cdcf3046a92c4ae555cae0a4d",
-     "sha256_remote": "1435df4e57a745e03412d0089cfe72080cc5487cdcf3046a92c4ae555cae0a4d",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "p/وحدة-تنظيم-البهارات-والتوابل-20-قطعة-5132a8b.html": {
      "sha256_local": "acea3fc2ba2c1faa4e9adc58995b775e022675422098acb7be5b8594df77fa11",
-     "sha256_remote": "acea3fc2ba2c1faa4e9adc58995b775e022675422098acb7be5b8594df77fa11",
-     "same": true
+     "sha256_remote": "MISSING",
+     "same": false
     },
     "files/hosting-compare-2026-11.pdf": {
      "sha256_local": "199efbb9a0b2868bf6516e8aa533b65139dee69606a10a39a97c9f4780d4b9f2",
@@ -576,8 +884,47 @@
    "root": "/lang.great-site.net/htdocs",
    "transport": "ftps",
    "removed_stale": [
+    "p/product-067498f.html",
+    "p/product-09a9378.html",
+    "p/product-0bad617.html",
+    "p/product-10443b6.html",
+    "p/product-151d063.html",
+    "p/product-1636dba.html",
+    "p/product-1abee5a.html",
+    "p/product-1c0ad08.html",
+    "p/product-2c46e3b.html",
+    "p/product-333dbc8.html",
+    "p/product-3afd641.html",
+    "p/product-426c67f.html",
+    "p/product-4595532.html",
+    "p/product-4715a28.html",
+    "p/product-4749838.html",
+    "p/product-5132a8b.html",
+    "p/product-53d4b31.html",
+    "p/product-559ab2a.html",
+    "p/product-6d5d126.html",
+    "p/product-78cc2cb.html",
+    "p/product-7b1431c.html",
+    "p/product-7ed71f1.html",
+    "p/product-85447f5.html",
+    "p/product-855dca2.html",
+    "p/product-8db3465.html",
+    "p/product-9db22df.html",
+    "p/product-a997632.html",
+    "p/product-b6da8e2.html",
+    "p/product-b83a845.html",
+    "p/product-bf4874d.html",
+    "p/product-cb93bba.html",
+    "p/product-cc2a385.html",
+    "p/product-d2fb1c3.html",
+    "p/product-db9c56d.html",
+    "p/product-dec9797.html",
+    "p/product-e7a4411.html",
+    "p/product-e834979.html",
+    "p/product-f54d9ca.html",
+    "p/product-f677b26.html",
+    "p/product-fa9160b.html",
     "p/أقراص-تنظيف-الغسالة-7b1431c.html",
-    "p/ركنة-حمام-مستورده-2c46e3b.html",
     "p/الغسالة-المحمولة-القابلة-للطي-b6da8e2.html",
     "p/المنشار-اللاسلكي-المحمول-151d063.html",
     "p/المنشر-العامودي-العملاق-9db22df.html",
@@ -595,9 +942,13 @@
     "p/خاتم-التسبيح-الذكي-7ed71f1.html",
     "p/خرطوم-مياه-سحري-30-متر-85447f5.html",
     "p/راديو-جرامافون-كلاسيك-10443b6.html",
+    "p/ركنة-حمام-مستورده-2c46e3b.html",
+    "p/ستاند-فرنساوي-زوجي-db9c56d.html",
+    "p/سماعة-تكبير-الصوت-وتحسين-السمع-0bad617.html",
+    "p/شفاط-حليب-الأم-الديجيتال-dec9797.html",
+    "p/شنط-مكياج-شفافة-3-قطع-4749838.html",
     "p/شنطة-الشنيور-والعدة-المتكاملة-b83a845.html",
     "p/طقم-ترمس-ومج-بـ3-أكواب-1abee5a.html",
-    "p/ستاند-فرنساوي-زوجي-db9c56d.html",
     "p/فرشة-التنظيف-الكهربائية-9x1-f54d9ca.html",
     "p/كاميرا-مراقبه-A9-صغيره-واي-فاي-HD-559ab2a.html",
     "p/كرسي-الصلاة-الشرعي-e834979.html",
@@ -605,19 +956,17 @@
     "p/ماكينة-إزالة-الوبرة-Sokany-e7a4411.html",
     "p/ماكينة-الحلاقه-الفرعونية-kemei-t99-067498f.html",
     "p/مجموعة-أربطة-المقاومة-الرياضية-cc2a385.html",
-    "p/سماعة-تكبير-الصوت-وتحسين-السمع-0bad617.html",
     "p/محفظة-كروت-أوتوماتيكية-معدن-4595532.html",
     "p/مشط-إخفاء-الشعر-الأبيض-بلمسة-واحدة-a997632.html",
     "p/مقبض-تقوية-اليد-بعدّاد-d2fb1c3.html",
     "p/مكبس-الممبار-والسجق-8db3465.html",
     "p/موبايل-Nokia-2720-Flip-1c0ad08.html",
     "p/موبايل-celphy-c10-القلاب-بشريحتين-6d5d126.html",
-    "p/شفاط-حليب-الأم-الديجيتال-dec9797.html",
     "p/ميدالية-الطوارئ-6-في-1-متعددة-الوظائف-53d4b31.html",
     "p/وحدة-تنظيم-البهارات-والتوابل-20-قطعة-5132a8b.html"
    ],
-   "verified_files": 102,
-   "verified_same": 94,
+   "verified_files": 142,
+   "verified_same": 106,
    "verified_diff": [
     "assets/lang-logo-footer-v2.png",
     "assets/lang-logo-purple-footer.png",
@@ -626,7 +975,35 @@
     "assets/icons/icon-purple-180.png",
     "assets/icons/icon-purple-192.png",
     "assets/icons/icon-purple-512.png",
-    "assets/icons/icon-purple-maskable-512.png"
+    "assets/icons/icon-purple-maskable-512.png",
+    "p/product-067498f.html",
+    "p/product-09a9378.html",
+    "p/product-0bad617.html",
+    "p/product-10443b6.html",
+    "p/product-151d063.html",
+    "p/product-1636dba.html",
+    "p/product-1abee5a.html",
+    "p/product-1c0ad08.html",
+    "p/product-2c46e3b.html",
+    "p/product-333dbc8.html",
+    "p/product-3afd641.html",
+    "p/product-426c67f.html",
+    "p/product-4595532.html",
+    "p/product-4715a28.html",
+    "p/product-4749838.html",
+    "p/product-5132a8b.html",
+    "p/product-53d4b31.html",
+    "p/product-559ab2a.html",
+    "p/product-6d5d126.html",
+    "p/مجموعة-أربطة-المقاومة-الرياضية-cc2a385.html",
+    "p/محفظة-كروت-أوتوماتيكية-معدن-4595532.html",
+    "p/مشط-إخفاء-الشعر-الأبيض-بلمسة-واحدة-a997632.html",
+    "p/مقبض-تقوية-اليد-بعدّاد-d2fb1c3.html",
+    "p/مكبس-الممبار-والسجق-8db3465.html",
+    "p/موبايل-Nokia-2720-Flip-1c0ad08.html",
+    "p/موبايل-celphy-c10-القلاب-بشريحتين-6d5d126.html",
+    "p/ميدالية-الطوارئ-6-في-1-متعددة-الوظائف-53d4b31.html",
+    "p/وحدة-تنظيم-البهارات-والتوابل-20-قطعة-5132a8b.html"
    ],
    "unverified_locked_assets": [
     "assets/icons/favicon-32.png",
@@ -638,12 +1015,8 @@
    ]
   }
  },
- "uploaded": 108,
+ "uploaded": 148,
  "failed": [
-  [
-   "/lang.great-site.net/htdocs/p/شنط-مكياج-شفافة-3-قطع-4749838.html",
-   "stale delete: 550 Could not delete /lang.great-site.net/htdocs/p/شنط-مكياج-شفافة-3-قطع-4749838"
-  ],
   [
    "/lang.great-site.net/htdocs/assets/lang-logo-footer-v2.png",
    "verify/upload: hash still differs after repair attempt 3"
@@ -675,6 +1048,118 @@
   [
    "/lang.great-site.net/htdocs/assets/icons/icon-purple-maskable-512.png",
    "verify/upload: hash still differs after repair attempt 3"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-067498f.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-09a9378.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-0bad617.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-10443b6.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-151d063.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-1636dba.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-1abee5a.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-1c0ad08.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-2c46e3b.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-333dbc8.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-3afd641.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-426c67f.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-4595532.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-4715a28.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-4749838.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-5132a8b.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-53d4b31.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-559ab2a.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/product-6d5d126.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/مجموعة-أربطة-المقاومة-الرياضية-cc2a385.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/محفظة-كروت-أوتوماتيكية-معدن-4595532.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/مشط-إخفاء-الشعر-الأبيض-بلمسة-واحدة-a997632.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/مقبض-تقوية-اليد-بعدّاد-d2fb1c3.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/مكبس-الممبار-والسجق-8db3465.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/موبايل-Nokia-2720-Flip-1c0ad08.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/موبايل-celphy-c10-القلاب-بشريحتين-6d5d126.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/ميدالية-الطوارئ-6-في-1-متعددة-الوظائف-53d4b31.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
+  ],
+  [
+   "/lang.great-site.net/htdocs/p/وحدة-تنظيم-البهارات-والتوابل-20-قطعة-5132a8b.html",
+   "verify/upload: 553 Can't open that file: No such file or directory"
   ]
  ],
  "checks": {
@@ -694,58 +1179,58 @@
    "same": true
   },
   "account.html": {
-   "sha256_local": "05143a63446996e52d0d83be50b7a66cb896d0fc4fde816edfaaab32bf6836a2",
-   "sha256_remote": "05143a63446996e52d0d83be50b7a66cb896d0fc4fde816edfaaab32bf6836a2",
+   "sha256_local": "bbd56b16cd4af58c12093c9735601da8a9938bf28d79c758b0787ac6fbbc1f8a",
+   "sha256_remote": "bbd56b16cd4af58c12093c9735601da8a9938bf28d79c758b0787ac6fbbc1f8a",
    "same": true
   },
   "admin.html": {
-   "sha256_local": "e469f8a60ab99e0d3bab02913007e1e1b45c7e3cfd3beacc85834e3d5b0bca47",
-   "sha256_remote": "e469f8a60ab99e0d3bab02913007e1e1b45c7e3cfd3beacc85834e3d5b0bca47",
+   "sha256_local": "7c9336121070f0d178805da7e4f9c86a393b10fd240710262a178cec4dee6081",
+   "sha256_remote": "7c9336121070f0d178805da7e4f9c86a393b10fd240710262a178cec4dee6081",
    "same": true
   },
   "affiliate.html": {
-   "sha256_local": "bab20e82524e1bd32ab7d280711212bc266b4cbf1173494e028360ce5f2b2203",
-   "sha256_remote": "bab20e82524e1bd32ab7d280711212bc266b4cbf1173494e028360ce5f2b2203",
+   "sha256_local": "9e03dcaabb4758aa32429932330b37a72599fdfa91d3ab919149dc04b5330241",
+   "sha256_remote": "9e03dcaabb4758aa32429932330b37a72599fdfa91d3ab919149dc04b5330241",
    "same": true
   },
   "cart.html": {
-   "sha256_local": "3ad13aa40c84525f3295457368fdfa9164712b55fdc96a6e6189521a206fb0f1",
-   "sha256_remote": "3ad13aa40c84525f3295457368fdfa9164712b55fdc96a6e6189521a206fb0f1",
+   "sha256_local": "189676d121c2f7a42e473461af4d382a0e10708afaad06e31489fb9b90aeeb87",
+   "sha256_remote": "189676d121c2f7a42e473461af4d382a0e10708afaad06e31489fb9b90aeeb87",
    "same": true
   },
   "cash.html": {
-   "sha256_local": "4e02085011ee9140e182196e5ea2ede825103dde22c27684bd19d815cea2f9cd",
-   "sha256_remote": "4e02085011ee9140e182196e5ea2ede825103dde22c27684bd19d815cea2f9cd",
+   "sha256_local": "2cc38d3ba716708f3c0b84fbee26073dcd2c491dd0f7721a30f0863d3e457a4a",
+   "sha256_remote": "2cc38d3ba716708f3c0b84fbee26073dcd2c491dd0f7721a30f0863d3e457a4a",
    "same": true
   },
   "category.html": {
-   "sha256_local": "832ae9602a4377094d0cd846137dbb098ca9e16467fd4f7fe0263ca14b7e5c76",
-   "sha256_remote": "832ae9602a4377094d0cd846137dbb098ca9e16467fd4f7fe0263ca14b7e5c76",
+   "sha256_local": "d86e20989a4b8e1c5db0393e160ded0a53654c8046dcebc2825d6d69871679c2",
+   "sha256_remote": "d86e20989a4b8e1c5db0393e160ded0a53654c8046dcebc2825d6d69871679c2",
    "same": true
   },
   "forgot.html": {
-   "sha256_local": "eba7a1d7b7c77e9bb87087071833bb4c97b26f0a2159bc62498796ab4d8a4712",
-   "sha256_remote": "eba7a1d7b7c77e9bb87087071833bb4c97b26f0a2159bc62498796ab4d8a4712",
+   "sha256_local": "ef7828cbf8c5512a015f34fe9c8bcb36837af46b9649dd41af70ca2c6e6a302e",
+   "sha256_remote": "ef7828cbf8c5512a015f34fe9c8bcb36837af46b9649dd41af70ca2c6e6a302e",
    "same": true
   },
   "how.html": {
-   "sha256_local": "329a77ae0ce63da622c61bb2b3629b2f7af96a324bec1e8dd7392f5a5af7d2cd",
-   "sha256_remote": "329a77ae0ce63da622c61bb2b3629b2f7af96a324bec1e8dd7392f5a5af7d2cd",
+   "sha256_local": "73828a5d8fec4b02d5cecbdbb02ef7d7713d8bc8d74b121a98a8b09948012d26",
+   "sha256_remote": "73828a5d8fec4b02d5cecbdbb02ef7d7713d8bc8d74b121a98a8b09948012d26",
    "same": true
   },
   "index.html": {
-   "sha256_local": "776a2b971aeaf591be564bd3838e975cb9931774ac81c86f56f3b2b3ebc6b99a",
-   "sha256_remote": "776a2b971aeaf591be564bd3838e975cb9931774ac81c86f56f3b2b3ebc6b99a",
+   "sha256_local": "c35c29eef65af7705778ed8539f820cfd2778e4c811446fa9321440e50277b82",
+   "sha256_remote": "c35c29eef65af7705778ed8539f820cfd2778e4c811446fa9321440e50277b82",
    "same": true
   },
   "l.html": {
-   "sha256_local": "c983d66d244a8487ac9a537db83ad48221be627f4eec7ef64ade3a289c4202b0",
-   "sha256_remote": "c983d66d244a8487ac9a537db83ad48221be627f4eec7ef64ade3a289c4202b0",
+   "sha256_local": "93f74f743d70845379913cc6cdea43fa753989f9d7fd7fcda249bbb419a4de29",
+   "sha256_remote": "93f74f743d70845379913cc6cdea43fa753989f9d7fd7fcda249bbb419a4de29",
    "same": true
   },
   "login.html": {
-   "sha256_local": "3c49e81b7ebc616a7ea39f1d22f40359b8c5c64ed5e2c19eaff684c503c83ec9",
-   "sha256_remote": "3c49e81b7ebc616a7ea39f1d22f40359b8c5c64ed5e2c19eaff684c503c83ec9",
+   "sha256_local": "1b507138d66a21567e2d81cbdda471b0460f24aec5a8eefb3869c3f3cd71cb70",
+   "sha256_remote": "1b507138d66a21567e2d81cbdda471b0460f24aec5a8eefb3869c3f3cd71cb70",
    "same": true
   },
   "manifest.css": {
@@ -759,48 +1244,48 @@
    "same": true
   },
   "marketer.html": {
-   "sha256_local": "56e50fcf8ff18d7360cd0b5c65aa4e05fed303853a06972e1a2ba17d153f8840",
-   "sha256_remote": "56e50fcf8ff18d7360cd0b5c65aa4e05fed303853a06972e1a2ba17d153f8840",
+   "sha256_local": "989f4dfa59f68edcbd3bd51a5b75c415c56b0be2ac21c843367bd32b9acb26d7",
+   "sha256_remote": "989f4dfa59f68edcbd3bd51a5b75c415c56b0be2ac21c843367bd32b9acb26d7",
    "same": true
   },
   "order-view.html": {
-   "sha256_local": "6b23b144e8ce89e232cb430b204f5bf3f88d42e1dac44b5280f999a86b2f1b7f",
-   "sha256_remote": "6b23b144e8ce89e232cb430b204f5bf3f88d42e1dac44b5280f999a86b2f1b7f",
+   "sha256_local": "2557d24b8ab14ffbcacb1b4d3a6459e55c1c490b4cc1733cac912279377aa7f1",
+   "sha256_remote": "2557d24b8ab14ffbcacb1b4d3a6459e55c1c490b4cc1733cac912279377aa7f1",
    "same": true
   },
   "order.html": {
-   "sha256_local": "667453e66b8674318743fcd559579b720d1c8c8620277c453aa61a2dab4f0b16",
-   "sha256_remote": "667453e66b8674318743fcd559579b720d1c8c8620277c453aa61a2dab4f0b16",
+   "sha256_local": "44ce9ec30fbb5ccc6a4ab441f19a99ca39d92b78fd1f29720a832330eefc726b",
+   "sha256_remote": "44ce9ec30fbb5ccc6a4ab441f19a99ca39d92b78fd1f29720a832330eefc726b",
    "same": true
   },
   "privacy.html": {
-   "sha256_local": "5999d953e277bd4256d39c70603945e18563a686a64463c45c41fc27df1c64e1",
-   "sha256_remote": "5999d953e277bd4256d39c70603945e18563a686a64463c45c41fc27df1c64e1",
+   "sha256_local": "3dcb7a20ca6ef408a4dafc494c5fa3040b4e161b162e81a9642e59daa62cebcc",
+   "sha256_remote": "3dcb7a20ca6ef408a4dafc494c5fa3040b4e161b162e81a9642e59daa62cebcc",
    "same": true
   },
   "product.html": {
-   "sha256_local": "2bf1be97a1d661fc100cdb92ad06a7cb35d79d794c73b5dca103203a892bfef2",
-   "sha256_remote": "2bf1be97a1d661fc100cdb92ad06a7cb35d79d794c73b5dca103203a892bfef2",
+   "sha256_local": "2954656292376958ebc17e572a740867d0798cfc519e3e9a0b863969392c4d93",
+   "sha256_remote": "2954656292376958ebc17e572a740867d0798cfc519e3e9a0b863969392c4d93",
    "same": true
   },
   "products.html": {
-   "sha256_local": "b12c74b8da5d26fcfffb59baa9ba6695a35695dd9d846e72178f7d8626a66884",
-   "sha256_remote": "b12c74b8da5d26fcfffb59baa9ba6695a35695dd9d846e72178f7d8626a66884",
+   "sha256_local": "ec701ea85c0e809fb8e461198945bfa129151ffd185e9255ff7a4adaf0adaeb0",
+   "sha256_remote": "ec701ea85c0e809fb8e461198945bfa129151ffd185e9255ff7a4adaf0adaeb0",
    "same": true
   },
   "register.html": {
-   "sha256_local": "b80a4431e59b37eb2a9b92b30e1129518305a9c948b9aa19eb6f7eb548d75d30",
-   "sha256_remote": "b80a4431e59b37eb2a9b92b30e1129518305a9c948b9aa19eb6f7eb548d75d30",
+   "sha256_local": "794a0143b23ef66835055c97bf1443c2a02df36a4bbc78221bf90e567e1a792a",
+   "sha256_remote": "794a0143b23ef66835055c97bf1443c2a02df36a4bbc78221bf90e567e1a792a",
    "same": true
   },
   "reset.html": {
-   "sha256_local": "1d1a7e9ab1e79bb7ffabe810a39092f1a900283562ff8085465ad8930fafc07a",
-   "sha256_remote": "1d1a7e9ab1e79bb7ffabe810a39092f1a900283562ff8085465ad8930fafc07a",
+   "sha256_local": "215fdffafbd576da74491b169dd8586eb1d710295f4c9da897b75464a9ecd743",
+   "sha256_remote": "215fdffafbd576da74491b169dd8586eb1d710295f4c9da897b75464a9ecd743",
    "same": true
   },
   "returns.html": {
-   "sha256_local": "7eb7862cfce1ab30c7c9f7c628ac8e6bcfc36dba147b97f28452896ef79b9567",
-   "sha256_remote": "7eb7862cfce1ab30c7c9f7c628ac8e6bcfc36dba147b97f28452896ef79b9567",
+   "sha256_local": "e5812aa3a2f9dec40a1bcb245448f0fcb8ff4f05fef6658bfd57241c162f2b3d",
+   "sha256_remote": "e5812aa3a2f9dec40a1bcb245448f0fcb8ff4f05fef6658bfd57241c162f2b3d",
    "same": true
   },
   "robots.txt": {
@@ -809,38 +1294,38 @@
    "same": true
   },
   "s.html": {
-   "sha256_local": "22fadb0bc2c496eb6ba7da0cf33d2d460440c50e0f2af6ba9b5f24a8bc03ba9b",
-   "sha256_remote": "22fadb0bc2c496eb6ba7da0cf33d2d460440c50e0f2af6ba9b5f24a8bc03ba9b",
+   "sha256_local": "76c66c003cd776d812b9787babf08241c1838a205837a9cc4fa37105b247a96c",
+   "sha256_remote": "76c66c003cd776d812b9787babf08241c1838a205837a9cc4fa37105b247a96c",
    "same": true
   },
   "shop.html": {
-   "sha256_local": "4288d6542f8b74a4b08b9f30d2afee291e66465966a3e9e90c29072eb109ba46",
-   "sha256_remote": "4288d6542f8b74a4b08b9f30d2afee291e66465966a3e9e90c29072eb109ba46",
+   "sha256_local": "bcfdd62d6d7c4d651503c6e07f209ea9bfa03f3abf913b170f9910ae80e708b9",
+   "sha256_remote": "bcfdd62d6d7c4d651503c6e07f209ea9bfa03f3abf913b170f9910ae80e708b9",
    "same": true
   },
   "sitemap.xml": {
-   "sha256_local": "f32ce4a0ef14dae13c48c7fb3d65e59adab1c553b2437600ab9d9d40dd397bf2",
-   "sha256_remote": "f32ce4a0ef14dae13c48c7fb3d65e59adab1c553b2437600ab9d9d40dd397bf2",
+   "sha256_local": "bbdc07d302e698c4481773467c1a8b15cd067b1e0cadb8a372658a7a233218fc",
+   "sha256_remote": "bbdc07d302e698c4481773467c1a8b15cd067b1e0cadb8a372658a7a233218fc",
    "same": true
   },
   "support.html": {
-   "sha256_local": "759a26490018f15688d872432254bcafaa007660e5a7d209531c114f69419f93",
-   "sha256_remote": "759a26490018f15688d872432254bcafaa007660e5a7d209531c114f69419f93",
+   "sha256_local": "d38ee8f63fd28eb4f4dbb22ebe156a482dd9a6c66131d68300d156dff3b436f9",
+   "sha256_remote": "d38ee8f63fd28eb4f4dbb22ebe156a482dd9a6c66131d68300d156dff3b436f9",
    "same": true
   },
   "sw.js": {
-   "sha256_local": "01be225d501d6e370b89d4d9131b09c41d403eff1a9061f947e1e708279b7821",
-   "sha256_remote": "01be225d501d6e370b89d4d9131b09c41d403eff1a9061f947e1e708279b7821",
+   "sha256_local": "06082fd69b6363dce65b22b4f94f2e2053dada780c27bd4922e432094b00f0a8",
+   "sha256_remote": "06082fd69b6363dce65b22b4f94f2e2053dada780c27bd4922e432094b00f0a8",
    "same": true
   },
   "terms.html": {
-   "sha256_local": "02fcccd05e816498324f46a42b318275de5d33cd701fefe3ffd34b6f49401951",
-   "sha256_remote": "02fcccd05e816498324f46a42b318275de5d33cd701fefe3ffd34b6f49401951",
+   "sha256_local": "49b7f88be356ea137d42533e130c8e166cac030b1927e384b3dd05a947d50817",
+   "sha256_remote": "49b7f88be356ea137d42533e130c8e166cac030b1927e384b3dd05a947d50817",
    "same": true
   },
   "wishlist.html": {
-   "sha256_local": "49bf00b411ac1fb0452f34abedae15b516074dfa9a86ffd65e9bd4809cd71c30",
-   "sha256_remote": "49bf00b411ac1fb0452f34abedae15b516074dfa9a86ffd65e9bd4809cd71c30",
+   "sha256_local": "38772dec396360ce5f0f6468ef6c7d78a860a9f7c086819441ff77e6e27985e1",
+   "sha256_remote": "38772dec396360ce5f0f6468ef6c7d78a860a9f7c086819441ff77e6e27985e1",
    "same": true
   },
   "assets/admin.js": {
@@ -982,6 +1467,206 @@
    "sha256_local": "216ff252293aebc21fde5550b9b33f03954fe72b534e50f6eb27b8c84bb7f761",
    "sha256_remote": "a1546c9e107cb94eacf33de225686cf4340af7bf80f795685fe7f12264e681aa",
    "same": false
+  },
+  "p/product-067498f.html": {
+   "sha256_local": "7a6c2fa90ce2b290769cbd6ff87da0e3cac294d3a99a6707848f36c0a7372205",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-09a9378.html": {
+   "sha256_local": "b82ccf3361388f2cd1a7405ea41df9b3f3b0d981a5c31345f66ae7834d3f7dab",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-0bad617.html": {
+   "sha256_local": "758b33e2d1b343cad052751316d823189f394034acf5cd1de1a137e74014a41a",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-10443b6.html": {
+   "sha256_local": "4ead6100beced68c0361af3c358063373fa1ab41a5a93c95903f071f19825f7b",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-151d063.html": {
+   "sha256_local": "739ab315d5669414b6923faddc7283086767d2222da361bacf962cd228812d6b",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-1636dba.html": {
+   "sha256_local": "e5965c3eb5a6ba13c9be94dc8dc7616b211e05f0f3a8e889f851adbc59b29843",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-1abee5a.html": {
+   "sha256_local": "64d41eb4ad90a0eec348c6b24353e47015a0e1a90a55eb845c108e4e706954c7",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-1c0ad08.html": {
+   "sha256_local": "4dd2df7c4756d2f283d85e2bd9d111a3f58d6573945c63877e57839f0068d09a",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-2c46e3b.html": {
+   "sha256_local": "5bc1558431dbc7f1971005c681ce74a19b45870e7a8812f3fa18638f617af19f",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-333dbc8.html": {
+   "sha256_local": "025ddc09364093546228f8b2b4e3fa0f93024f777abc67712466505b6e4c9b62",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-3afd641.html": {
+   "sha256_local": "19579b96d46034e2c25f969905591e53b2c497da67f5f9a0f865c568253dffcc",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-426c67f.html": {
+   "sha256_local": "bc0eaf3c01ff5fd0a6ff52d015b21aacf13d00bd0fe6a3df206437ffaaf426c6",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-4595532.html": {
+   "sha256_local": "6558ef1f1a1068b364f8fcdec375fbcf9485bcdaccfff409f78651046016f78f",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-4715a28.html": {
+   "sha256_local": "62a297e4fcc784c14370d9e9218749232f92902cc0ccfe4b6b5861e64ef33898",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-4749838.html": {
+   "sha256_local": "ebbecf30b43804bb3ebd2a5300d65adbc23c4bdee8616b2c645df6827313990d",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-5132a8b.html": {
+   "sha256_local": "f2a00c6ad2be14ffd02312a7aa0188c491f657978f1f595bc67bd8b6c5b33aa9",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-53d4b31.html": {
+   "sha256_local": "6c856b7b3c0d29d6a3abca8c83fa3f08c9162595f0be56fbafa23a3d77bbb9e6",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-559ab2a.html": {
+   "sha256_local": "38465d2c89f6451bf6de009546a446f1391ec3377be8d04902cf46c08e2700f9",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-6d5d126.html": {
+   "sha256_local": "6238c20c3dfd6437478b4e5d4c1e93caa9ee0a1c1be260a375ced055a2424df7",
+   "sha256_remote": "MISSING",
+   "same": false
+  },
+  "p/product-78cc2cb.html": {
+   "sha256_local": "4a28c0846c647f6ffc3695b6b524f6b803b40f50e69dad7b2af369d72d3da3e9",
+   "sha256_remote": "4a28c0846c647f6ffc3695b6b524f6b803b40f50e69dad7b2af369d72d3da3e9",
+   "same": true
+  },
+  "p/product-7b1431c.html": {
+   "sha256_local": "54ce39bf5bd30b2fcb412a6c214bbdccf138ccd72e48da94f05d8e559ea2a904",
+   "sha256_remote": "54ce39bf5bd30b2fcb412a6c214bbdccf138ccd72e48da94f05d8e559ea2a904",
+   "same": true
+  },
+  "p/product-7ed71f1.html": {
+   "sha256_local": "3a792f83f95f44651bfc44f2e25209ee1cd7260c005a695a4094324976711791",
+   "sha256_remote": "3a792f83f95f44651bfc44f2e25209ee1cd7260c005a695a4094324976711791",
+   "same": true
+  },
+  "p/product-85447f5.html": {
+   "sha256_local": "5db844457b8a9ef73aa4161a0d058f73f2ef85f2325ec50fce592a8581696ed9",
+   "sha256_remote": "5db844457b8a9ef73aa4161a0d058f73f2ef85f2325ec50fce592a8581696ed9",
+   "same": true
+  },
+  "p/product-855dca2.html": {
+   "sha256_local": "a684e28a5acab2cf619c582425843f910838169d7cf8494c7d52ba54472392a0",
+   "sha256_remote": "a684e28a5acab2cf619c582425843f910838169d7cf8494c7d52ba54472392a0",
+   "same": true
+  },
+  "p/product-8db3465.html": {
+   "sha256_local": "9920b7daca38b4ce1880eae0c149b54d1ab58a041929f5789a7dd1b16b75a9c7",
+   "sha256_remote": "9920b7daca38b4ce1880eae0c149b54d1ab58a041929f5789a7dd1b16b75a9c7",
+   "same": true
+  },
+  "p/product-9db22df.html": {
+   "sha256_local": "65bd48cf97103c9c22ba766802af50f3777c8f630e4c63608261cc803e000dfb",
+   "sha256_remote": "65bd48cf97103c9c22ba766802af50f3777c8f630e4c63608261cc803e000dfb",
+   "same": true
+  },
+  "p/product-a997632.html": {
+   "sha256_local": "9520dc2269f2b029cc82a6a83f11d356b03d47782ec4c3bfcc0a93cd518a61fc",
+   "sha256_remote": "9520dc2269f2b029cc82a6a83f11d356b03d47782ec4c3bfcc0a93cd518a61fc",
+   "same": true
+  },
+  "p/product-b6da8e2.html": {
+   "sha256_local": "a3a7f5af5d42fe9b74ffaaf916f04196c7ed3fc44a176c72343583d8530353c4",
+   "sha256_remote": "a3a7f5af5d42fe9b74ffaaf916f04196c7ed3fc44a176c72343583d8530353c4",
+   "same": true
+  },
+  "p/product-b83a845.html": {
+   "sha256_local": "cfdfa580966b3b243c44261c179b04be269f959daf30e7e6bade073567509cfb",
+   "sha256_remote": "cfdfa580966b3b243c44261c179b04be269f959daf30e7e6bade073567509cfb",
+   "same": true
+  },
+  "p/product-bf4874d.html": {
+   "sha256_local": "39f5f4bc465b28a1a0f73a42dbac21e4627dc16f499dbff786b4df73a510b5dc",
+   "sha256_remote": "39f5f4bc465b28a1a0f73a42dbac21e4627dc16f499dbff786b4df73a510b5dc",
+   "same": true
+  },
+  "p/product-cb93bba.html": {
+   "sha256_local": "f15b34eae85f2136cb80877b1097512e5f6d2634bf595d5a15b29adf8e151b90",
+   "sha256_remote": "f15b34eae85f2136cb80877b1097512e5f6d2634bf595d5a15b29adf8e151b90",
+   "same": true
+  },
+  "p/product-cc2a385.html": {
+   "sha256_local": "a995a3db33980faa2b91966f819c4bcfa230f635e5dd9ebfd1d995cf113155ab",
+   "sha256_remote": "a995a3db33980faa2b91966f819c4bcfa230f635e5dd9ebfd1d995cf113155ab",
+   "same": true
+  },
+  "p/product-d2fb1c3.html": {
+   "sha256_local": "11f06f7dbecad1eb1f7248ca3bbcc063826fdc418090e8c0fc839b567bbcb73e",
+   "sha256_remote": "11f06f7dbecad1eb1f7248ca3bbcc063826fdc418090e8c0fc839b567bbcb73e",
+   "same": true
+  },
+  "p/product-db9c56d.html": {
+   "sha256_local": "c58240ad81514acb8eee80ea26a0b38b020f9cf7591c46124dce3290a02089a0",
+   "sha256_remote": "c58240ad81514acb8eee80ea26a0b38b020f9cf7591c46124dce3290a02089a0",
+   "same": true
+  },
+  "p/product-dec9797.html": {
+   "sha256_local": "36b43bcbe8387d7d5671f787308b5c35131290da041ea38cfa7c758e4062d10e",
+   "sha256_remote": "36b43bcbe8387d7d5671f787308b5c35131290da041ea38cfa7c758e4062d10e",
+   "same": true
+  },
+  "p/product-e7a4411.html": {
+   "sha256_local": "fa3611cf82c72df14c544095cfc61a75d5d0b46f4c30084954e13a8aa8fe1483",
+   "sha256_remote": "fa3611cf82c72df14c544095cfc61a75d5d0b46f4c30084954e13a8aa8fe1483",
+   "same": true
+  },
+  "p/product-e834979.html": {
+   "sha256_local": "d51db8960fcf767a80fe22d6198976af9839589ddff0fa767a346c0980c3c121",
+   "sha256_remote": "d51db8960fcf767a80fe22d6198976af9839589ddff0fa767a346c0980c3c121",
+   "same": true
+  },
+  "p/product-f54d9ca.html": {
+   "sha256_local": "ae9565db7b9f50213fbd12bfa0d5f08101f4847ef7c81a7f4e6e258918379149",
+   "sha256_remote": "ae9565db7b9f50213fbd12bfa0d5f08101f4847ef7c81a7f4e6e258918379149",
+   "same": true
+  },
+  "p/product-f677b26.html": {
+   "sha256_local": "db35d6c9643e12455caeba0b8b081d3ad3f85223500a5812e4df44fc1f4e8ad0",
+   "sha256_remote": "db35d6c9643e12455caeba0b8b081d3ad3f85223500a5812e4df44fc1f4e8ad0",
+   "same": true
+  },
+  "p/product-fa9160b.html": {
+   "sha256_local": "6dce17c8765c8623eb8f176f237e85fca1901579aceee5a0c8ea234ff39cc302",
+   "sha256_remote": "6dce17c8765c8623eb8f176f237e85fca1901579aceee5a0c8ea234ff39cc302",
+   "same": true
   },
   "p/أقراص-تنظيف-الغسالة-7b1431c.html": {
    "sha256_local": "0e33a43eece31b119cfa5c7f1b61aba760c094bbde66d98672928b94eea2d6bf",
@@ -1140,48 +1825,48 @@
   },
   "p/مجموعة-أربطة-المقاومة-الرياضية-cc2a385.html": {
    "sha256_local": "5a7358c37162ec87322395647f04dd26821bb3a5c792e88e611389cd5ebd68ce",
-   "sha256_remote": "5a7358c37162ec87322395647f04dd26821bb3a5c792e88e611389cd5ebd68ce",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/محفظة-كروت-أوتوماتيكية-معدن-4595532.html": {
    "sha256_local": "0273384c8d3ee4300dd84f41ecb27f15efe88063d19331cf92795eb30b099155",
-   "sha256_remote": "0273384c8d3ee4300dd84f41ecb27f15efe88063d19331cf92795eb30b099155",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/مشط-إخفاء-الشعر-الأبيض-بلمسة-واحدة-a997632.html": {
    "sha256_local": "832dbfb07fce7427a003eb074cee0de98159957dc85d9fe9663e73716dbd3a2d",
-   "sha256_remote": "832dbfb07fce7427a003eb074cee0de98159957dc85d9fe9663e73716dbd3a2d",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/مقبض-تقوية-اليد-بعدّاد-d2fb1c3.html": {
    "sha256_local": "20695ce7ee9630c346d8c92cc0b6c775b0798896d0cb261894fbb6c4804fca53",
-   "sha256_remote": "20695ce7ee9630c346d8c92cc0b6c775b0798896d0cb261894fbb6c4804fca53",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/مكبس-الممبار-والسجق-8db3465.html": {
    "sha256_local": "c093c7cc7917b370574d012522ba878c713992152a7b851c019a1ee1050941f0",
-   "sha256_remote": "c093c7cc7917b370574d012522ba878c713992152a7b851c019a1ee1050941f0",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/موبايل-Nokia-2720-Flip-1c0ad08.html": {
    "sha256_local": "21a81e86f2c825a3397556997e12005b871fae21674b8ba6efb941cd7972a84e",
-   "sha256_remote": "21a81e86f2c825a3397556997e12005b871fae21674b8ba6efb941cd7972a84e",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/موبايل-celphy-c10-القلاب-بشريحتين-6d5d126.html": {
    "sha256_local": "2a01499fba8fe64d79ac6e7b4e885a142ffb08ec7f598b9a6c80f31790921641",
-   "sha256_remote": "2a01499fba8fe64d79ac6e7b4e885a142ffb08ec7f598b9a6c80f31790921641",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/ميدالية-الطوارئ-6-في-1-متعددة-الوظائف-53d4b31.html": {
    "sha256_local": "1435df4e57a745e03412d0089cfe72080cc5487cdcf3046a92c4ae555cae0a4d",
-   "sha256_remote": "1435df4e57a745e03412d0089cfe72080cc5487cdcf3046a92c4ae555cae0a4d",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "p/وحدة-تنظيم-البهارات-والتوابل-20-قطعة-5132a8b.html": {
    "sha256_local": "acea3fc2ba2c1faa4e9adc58995b775e022675422098acb7be5b8594df77fa11",
-   "sha256_remote": "acea3fc2ba2c1faa4e9adc58995b775e022675422098acb7be5b8594df77fa11",
-   "same": true
+   "sha256_remote": "MISSING",
+   "same": false
   },
   "files/hosting-compare-2026-11.pdf": {
    "sha256_local": "199efbb9a0b2868bf6516e8aa533b65139dee69606a10a39a97c9f4780d4b9f2",
