@@ -1764,3 +1764,11 @@ input,select,textarea,button{color-scheme:light only}
 .shop-price{flex-wrap:wrap;row-gap:.3rem}
 .shop-cb{white-space:nowrap}
 .pdp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,20,45,.18);margin-inline-end:.3rem;vertical-align:middle}
+
+/* Lang logo visibility fix 2026-12-17: purple logo always on white, even in dark mode */
+:root{color-scheme:light only}
+header.site .site-logo-img,.foot-logo-img,.dash-logo-img{background:#fff !important;filter:none !important;opacity:1 !important;mix-blend-mode:normal !important}
+header.site .site-logo-img{width:140px !important;height:auto !important;max-height:70px !important}
+.foot-logo-img{width:132px !important;height:auto !important}
+.dash-logo-img{width:122px !important;height:auto !important}
+@media (max-width:700px){header.site .site-logo-img{width:116px !important;height:auto !important;max-height:56px !important}}
