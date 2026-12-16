@@ -1757,3 +1757,9 @@ input,select,textarea,button{color-scheme:light only}
   :root{color-scheme:light only}
   html,body{background:#ffffff !important}
 }
+
+/* شارة الكاش باك تبان كاملة فوق الأزرار: صف السعر بارتفاع تلقائي والشارة تلف لسطرها بدل ما تتغطى */
+.card .price-row{flex:0 0 auto;min-height:0;max-height:none;overflow:visible;flex-wrap:wrap;row-gap:.3rem}
+.card .badge-cash{flex:0 1 auto;max-width:100%;overflow:visible;text-overflow:clip;white-space:nowrap;margin-inline-start:0}
+.shop-price{flex-wrap:wrap;row-gap:.3rem}
+.shop-cb{white-space:nowrap}
