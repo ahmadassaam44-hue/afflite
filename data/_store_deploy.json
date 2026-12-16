@@ -1,8 +1,8 @@
 {
- "at": "2026-12-16T14:40:48Z",
+ "at": "2026-12-16T16:18:56Z",
  "targets": {
   "lang": {
-   "at": "2026-12-16T14:40:48Z",
+   "at": "2026-12-16T16:18:56Z",
    "uploaded": 108,
    "failed": [
     [
@@ -15,7 +15,7 @@
     ],
     [
      "/lang.great-site.net/htdocs/assets/lang-logo-purple.png",
-     "verify/upload: hash still differs after repair attempt 3"
+     "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
     ],
     [
      "/lang.great-site.net/htdocs/assets/icons/favicon-purple-32.png",
@@ -60,8 +60,8 @@
      "same": true
     },
     "admin.html": {
-     "sha256_local": "88494591aa9efa55284dd2af66b1c8ae0340fc5712103daa1cf5634568647498",
-     "sha256_remote": "88494591aa9efa55284dd2af66b1c8ae0340fc5712103daa1cf5634568647498",
+     "sha256_local": "a28f678ccaab5a2346aa565835e1f92307683205a3af5ed74b9d7e28921e40c6",
+     "sha256_remote": "a28f678ccaab5a2346aa565835e1f92307683205a3af5ed74b9d7e28921e40c6",
      "same": true
     },
     "affiliate.html": {
@@ -190,8 +190,8 @@
      "same": true
     },
     "sw.js": {
-     "sha256_local": "bc25782704ec67c1f4dbc03193e6e3b9f60e9d894f26d9ad2709614a55d5d606",
-     "sha256_remote": "bc25782704ec67c1f4dbc03193e6e3b9f60e9d894f26d9ad2709614a55d5d606",
+     "sha256_local": "a5f7c68732208637f09c51f3b25eb3badc47ec8d9c3fd93ef18996b839b7f443",
+     "sha256_remote": "a5f7c68732208637f09c51f3b25eb3badc47ec8d9c3fd93ef18996b839b7f443",
      "same": true
     },
     "terms.html": {
@@ -205,8 +205,8 @@
      "same": true
     },
     "assets/admin.js": {
-     "sha256_local": "46a55b860027de4d15e68022167dee9e47735674020b430f9ba94f89f28cb9bb",
-     "sha256_remote": "46a55b860027de4d15e68022167dee9e47735674020b430f9ba94f89f28cb9bb",
+     "sha256_local": "4c02bd19405924507df6db5c113622fab565d4af32ee001e6defe555edfff404",
+     "sha256_remote": "4c02bd19405924507df6db5c113622fab565d4af32ee001e6defe555edfff404",
      "same": true
     },
     "assets/chrome.css": {
@@ -215,8 +215,8 @@
      "same": true
     },
     "assets/dash.css": {
-     "sha256_local": "45f2236e78cf1f853a9fb44b207f04094d540310b90687e93978165d7fec806c",
-     "sha256_remote": "45f2236e78cf1f853a9fb44b207f04094d540310b90687e93978165d7fec806c",
+     "sha256_local": "c31a27c5c3f75c0191a37620e82086f6da82bd3dc682a6ec2c812a60e53a25a5",
+     "sha256_remote": "c31a27c5c3f75c0191a37620e82086f6da82bd3dc682a6ec2c812a60e53a25a5",
      "same": true
     },
     "assets/dash.js": {
@@ -606,7 +606,7 @@
   ],
   [
    "/lang.great-site.net/htdocs/assets/lang-logo-purple.png",
-   "verify/upload: hash still differs after repair attempt 3"
+   "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
   ],
   [
    "/lang.great-site.net/htdocs/assets/icons/favicon-purple-32.png",
@@ -651,8 +651,8 @@
    "same": true
   },
   "admin.html": {
-   "sha256_local": "88494591aa9efa55284dd2af66b1c8ae0340fc5712103daa1cf5634568647498",
-   "sha256_remote": "88494591aa9efa55284dd2af66b1c8ae0340fc5712103daa1cf5634568647498",
+   "sha256_local": "a28f678ccaab5a2346aa565835e1f92307683205a3af5ed74b9d7e28921e40c6",
+   "sha256_remote": "a28f678ccaab5a2346aa565835e1f92307683205a3af5ed74b9d7e28921e40c6",
    "same": true
   },
   "affiliate.html": {
@@ -781,8 +781,8 @@
    "same": true
   },
   "sw.js": {
-   "sha256_local": "bc25782704ec67c1f4dbc03193e6e3b9f60e9d894f26d9ad2709614a55d5d606",
-   "sha256_remote": "bc25782704ec67c1f4dbc03193e6e3b9f60e9d894f26d9ad2709614a55d5d606",
+   "sha256_local": "a5f7c68732208637f09c51f3b25eb3badc47ec8d9c3fd93ef18996b839b7f443",
+   "sha256_remote": "a5f7c68732208637f09c51f3b25eb3badc47ec8d9c3fd93ef18996b839b7f443",
    "same": true
   },
   "terms.html": {
@@ -796,8 +796,8 @@
    "same": true
   },
   "assets/admin.js": {
-   "sha256_local": "46a55b860027de4d15e68022167dee9e47735674020b430f9ba94f89f28cb9bb",
-   "sha256_remote": "46a55b860027de4d15e68022167dee9e47735674020b430f9ba94f89f28cb9bb",
+   "sha256_local": "4c02bd19405924507df6db5c113622fab565d4af32ee001e6defe555edfff404",
+   "sha256_remote": "4c02bd19405924507df6db5c113622fab565d4af32ee001e6defe555edfff404",
    "same": true
   },
   "assets/chrome.css": {
@@ -806,8 +806,8 @@
    "same": true
   },
   "assets/dash.css": {
-   "sha256_local": "45f2236e78cf1f853a9fb44b207f04094d540310b90687e93978165d7fec806c",
-   "sha256_remote": "45f2236e78cf1f853a9fb44b207f04094d540310b90687e93978165d7fec806c",
+   "sha256_local": "c31a27c5c3f75c0191a37620e82086f6da82bd3dc682a6ec2c812a60e53a25a5",
+   "sha256_remote": "c31a27c5c3f75c0191a37620e82086f6da82bd3dc682a6ec2c812a60e53a25a5",
    "same": true
   },
   "assets/dash.js": {
