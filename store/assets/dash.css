@@ -932,3 +932,16 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
   body.dash-body .dash-content{padding-bottom:calc(5.1rem + env(safe-area-inset-bottom))!important}
   body.dash-body .dash-foot{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
 }
+
+/* ============================================================
+   فرض الوضع الفاتح دايماً (2026-12-16): أبيض صريح، ومفيش قلب
+   ألوان مع وضع الجهاز الليلي. التصميم نفسه زي ما هو.
+   ============================================================ */
+:root{color-scheme:light only}
+html{background:#ffffff !important}
+body{background:#ffffff !important}
+input,select,textarea,button{color-scheme:light only}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:#ffffff !important}
+}

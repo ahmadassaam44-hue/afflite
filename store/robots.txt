@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /p/
+
+# صفحات خاصة/حساب — مش للفهرسة
 Disallow: /admin.html
 Disallow: /marketer.html
 Disallow: /account.html
@@ -7,4 +10,10 @@ Disallow: /cart.html
 Disallow: /order.html
 Disallow: /order-view.html
 Disallow: /cash.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot.html
+Disallow: /reset.html
+Disallow: /wishlist.html
+
 Sitemap: https://lang.great-site.net/sitemap.xml

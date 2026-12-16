@@ -733,3 +733,16 @@ body:not(.is-mkt) .comm-only{display:none !important}
 .ds-tab .ic, .adm-tab .ic{font-size:1.15rem}
 /* مسافات الأيقونة جوه النص */
 .ic + span, .ic + b, .ic + em{margin-inline-start:.35rem}
+
+/* ============================================================
+   فرض الوضع الفاتح دايماً (2026-12-16): أبيض صريح، ومفيش قلب
+   ألوان مع وضع الجهاز الليلي. التصميم نفسه زي ما هو.
+   ============================================================ */
+:root{color-scheme:light only}
+html{background:#ffffff !important}
+body{background:#ffffff !important}
+input,select,textarea,button{color-scheme:light only}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:#ffffff !important}
+}

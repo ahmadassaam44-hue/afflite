@@ -7,6 +7,29 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var SB = window.SB;
+  var ADMIN_OK = false; /* مفيش تحميل بيانات أدمن قبل ما التحقق ينجح */
+  /* حارس عام: قبل نجاح التحقق مفيش ضغط/إرسال/تغيير يوصّل لأي تحميل أو حفظ
+     (المسموح بس: إعادة المحاولة، الخروج، القائمة، والروابط العادية) */
+  ['click', 'submit', 'change', 'input'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (ADMIN_OK) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('#admBootRetry, #admOut, #admBurger, #admClose, #admMask, a[href]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    }, true);
+  });
+  /* رابط آمن للعرض: http/https أو نسبي بس — javascript:/data: وغيرها بتتمنع */
+  function safeUrl(v) {
+    var raw = String(v == null ? '' : v).trim();
+    if (!raw || raw.indexOf('\\') >= 0) return '';
+    try {
+      var u = new URL(raw, location.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -101,6 +124,7 @@
   });
   $$('.adm-tab').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (!ADMIN_OK) return;
       var t = b.getAttribute('data-t');
       showPane(t);
       try { loadTab(t); } catch (x) { console.warn('tab load failed', t, x); }
@@ -108,6 +132,7 @@
   });
   /* ---------------- طابور العملاء (سحب رصيد + طلبات منتجات) ---------------- */
   function loadCustQueue() {
+    if (!ADMIN_OK) return;
     var wd = $('#admCustWd'), rq = $('#admCustRq');
     if (wd) wd.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
     if (!SB.adminCustQueue) return;
@@ -141,8 +166,12 @@
         b.onclick = function () {
           var kind = b.hasAttribute('data-cw') ? 'withdrawal' : 'request';
           var id = b.getAttribute('data-cw') || b.getAttribute('data-cr');
+          var stW = b.getAttribute('data-st');
+          if (!confirm(kind === 'withdrawal'
+            ? (stW === 'paid' ? 'تأكد إنك حوّلت المبلغ فعلاً وتعلّم السحب مدفوع؟' : 'ترفض طلب السحب ده؟')
+            : 'تنفذ الإجراء ده على طلب العميل؟')) return;
           b.disabled = true;
-          SB.adminCustSet(kind, id, b.getAttribute('data-st'), null).then(loadCustQueue)
+          SB.adminCustSet(kind, id, stW, null).then(loadCustQueue)
             .catch(function (x) { alert(x.message || x); b.disabled = false; });
         };
       });
@@ -153,6 +182,7 @@
   $('#admCustReload') && $('#admCustReload').addEventListener('click', loadCustQueue);
 
   function loadTab(t) {
+      if (!ADMIN_OK) return;
       if (t === 'overview') loadOverview();
       if (t === 'marketers') loadMarketers('');
       if (t === 'stores') loadStores();
@@ -174,6 +204,7 @@
   /* ---------------- الطلبات ---------------- */
   var ORDERS = [];
   function loadOrders() {
+    if (!ADMIN_OK) return;
     var tb = $('#admOrdTable tbody');
     if (tb) tb.innerHTML = '<tr><td colspan="7" class="dash-empty">بنحمّل…</td></tr>';
     var get = SB.adminOrdersFull ? SB.adminOrdersFull() : SB.adminOrders();
@@ -228,7 +259,7 @@
             STATUSES.map(function (s) { return '<option' + (s === st ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
           '</select>' +
           '<input class="adm-reason" data-rsn="' + esc(o.id) + '" placeholder="' + (st === 'مرتجع' ? 'سبب المرتجع' : 'سبب الإلغاء') + '" value="' + esc(o.status_reason || '') + '"' + (needReason ? '' : ' hidden') + ' />' +
-          '<button type="button" class="btn btn-soft btn-sm adm-save" data-save="' + esc(o.id) + '">حفظ</button>' +
+          '<button type="button" class="btn btn-soft btn-sm adm-save" data-ord-save="' + esc(o.id) + '">حفظ</button>' +
           '<a class="btn btn-soft btn-sm" href="order-view.html?id=' + encodeURIComponent(o.id) + '" target="_blank" rel="noopener">تفاصيل وشات</a>' +
           '<button type="button" class="btn btn-ghost2 btn-sm" data-ordel="' + esc(o.id) + '">حذف</button>' +
         '</td></tr>';
@@ -253,9 +284,9 @@
   });
 
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-save]');
-    if (!b) return;
-    var id = b.getAttribute('data-save');
+    var b = e.target.closest && e.target.closest('[data-ord-save]');
+    if (!b || !ADMIN_OK) return;
+    var id = b.getAttribute('data-ord-save');
     var sel = document.querySelector('[data-sel="' + id + '"]');
     var rsn = document.querySelector('[data-rsn="' + id + '"]');
     var st = sel ? sel.value : '';
@@ -281,6 +312,7 @@
   /* ---------------- المنتجات والأقسام ---------------- */
   var CATS = [];
   function loadCats() {
+    if (!ADMIN_OK) return Promise.resolve([]);
     return SB.categoriesAll().then(function (rows) {
       CATS = rows || [];
       var sel = $('#prCat');
@@ -519,6 +551,7 @@
   /* ---------------- طلبات المنتجات ---------------- */
   var REQ_OPTS = ['قيد المراجعة', 'تمت المراجعة', 'مقبول', 'مرفوض'];
   function loadRequests() {
+    if (!ADMIN_OK) return;
     var box = $('#admReqList');
     if (!box) return;
     box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
@@ -532,7 +565,9 @@
             '<span class="tag ' + (cls(r.status === 'مقبول' ? 'تم التسليم' : (r.status === 'مرفوض' ? 'ملغي' : (r.status === 'تمت المراجعة' ? 'مؤكد' : 'قيد التأكيد')))) + '">' + esc(r.status || 'قيد المراجعة') + '</span></div>' +
           '<small class="req-date">' + esc(r.marketer_name || r.marketer_email || '') + ' · ' + fmtDate(r.created_at) + '</small>' +
           (r.note ? '<p class="req-note">' + esc(r.note) + '</p>' : '') +
-          (r.link ? '<a class="req-link" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(String(r.link).slice(0, 70)) + '</a>' : '') +
+          (r.link ? (safeUrl(r.link)
+            ? '<a class="req-link" href="' + esc(safeUrl(r.link)) + '" target="_blank" rel="noopener noreferrer">' + esc(String(r.link).slice(0, 70)) + '</a>'
+            : '<span class="req-link" dir="ltr">' + esc(String(r.link).slice(0, 70)) + ' (رابط غير آمن — مش قابل للضغط)</span>') : '') +
           (r.admin_reply ? '<div class="req-reply"><b>ردّك:</b> ' + esc(r.admin_reply) + '</div>' : '') +
           '<div class="req-act">' +
             '<select data-rsel="' + esc(r.id) + '">' + REQ_DEFAULTS(r.status) + '</select>' +
@@ -566,6 +601,7 @@
 
   /* ---------------- أسعار الشحن ---------------- */
   function loadShipping() {
+    if (!ADMIN_OK) return;
     var tb = $('#admShipTable tbody');
     if (!tb) return;
     tb.innerHTML = '<tr><td colspan="3" class="dash-empty">بنحمّل…</td></tr>';
@@ -608,6 +644,7 @@
 
   /* ---------------- المساعد ---------------- */
   function loadAiStatus() {
+    if (!ADMIN_OK) return;
     var box = $('#aiStGrid');
     if (!box) return;
     box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
@@ -631,6 +668,7 @@
   }
 
   function initAI() {
+    if (!ADMIN_OK) return;
     SB.aiStatus().then(function (st) {
       if (st && st.base !== undefined) {
         $('#aiSetup') && ($('#aiSetup').hidden = true);
@@ -639,12 +677,8 @@
         if ($('#aiVision')) $('#aiVision').value = st.vision || '';
         state(st.has_key ? ('متصل — المفتاح ينتهي بـ ' + (st.key_tail || '')) : 'مفيش مفتاح محفوظ لحد الآن', !st.has_key);
         if ($('#aiWarn')) $('#aiWarn').hidden = !!st.has_key;
-      } else {
-        $('#admSetup') && ($('#admSetup').hidden = false);
       }
-    }).catch(function () {
-      $('#admSetup') && ($('#admSetup').hidden = false);
-    });
+    }).catch(function () {});
 
 
     $('#aiForm') && ($('#aiForm').onsubmit = function (e) {
@@ -848,6 +882,11 @@
     if (Array.isArray(v)) return v.filter(Boolean);
     return String(v == null ? '' : v).split(/[,;\n،|\/]+/).map(function (x) { return String(x).trim(); }).filter(Boolean);
   }
+  /* روابط الصور: الفصل بسطر/فاصلة/; /| — ممنوع الفصل على / عشان https:// ما تتكسرش */
+  function splitUrls(v) {
+    if (Array.isArray(v)) return v.map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+    return String(v == null ? '' : v).split(/[,;\n،|]+/).map(function (x) { return String(x).trim(); }).filter(Boolean);
+  }
   function boolXl(v, dflt) {
     var t = String(v == null ? '' : v).trim().toLowerCase();
     if (!t) return dflt;
@@ -894,7 +933,8 @@
       var body = rows.map(function (p) {
         return XL_COLS.map(function (c) {
           var k = c[0], v = p[k];
-          if (k === 'images' || k === 'sizes' || k === 'colors') return splitXl(v).join(', ');
+          if (k === 'images') return splitUrls(v).join(', ');
+          if (k === 'sizes' || k === 'colors') return splitXl(v).join(', ');
           if (k === 'active') return p.active === false ? 0 : 1;
           if (k === 'hot') return p.hot ? 1 : 0;
           if (k === 'uid') return p.uid || '';
@@ -956,7 +996,7 @@
           stock: Number(String(cell('stock')).replace(/[^\d.]/g, '')) || 0,
           category: String(cell('category')).trim(),
           image_url: String(cell('image_url')).trim(),
-          images: splitXl(cell('images')),
+          images: splitUrls(cell('images')),
           description: String(cell('description')).trim(),
           details: String(cell('details')).trim(),
           notes: String(cell('notes')).trim(),
@@ -1042,6 +1082,7 @@
     }).join('') : '<tr><td colspan="6" class="dash-empty">مفيش حسابات مطابقة — اكتب الإيميل والموبايل فوق واضغط «إضافة/تحديث».</td></tr>';
   }
   function loadAccounts() {
+    if (!ADMIN_OK) return;
     var tb = $('#admUsRows');
     if (tb) tb.innerHTML = '<tr><td colspan="6" class="dash-empty">بنحمّل…</td></tr>';
     SB.adminUsersList((($('#acSearch') || {}).value || '').trim()).then(function (rows) {
@@ -1138,7 +1179,10 @@
   function enterAdmin() {
     if (entered) return;
     entered = true;
-    try { bootAdmin(); } catch (x) {
+    ADMIN_OK = true;
+    window.__langAdminOk = true;
+    try { document.dispatchEvent(new CustomEvent('lang-admin-ok')); } catch (e) {}
+    try { bootAdmin(); preloadAdmin(); } catch (x) {
       admErr('فشل فتح اللوحة: ' + (x && x.message));
       var bp = document.getElementById('admBoot');
       if (bp) { bp.hidden = false; var m = document.getElementById('admBootMsg'); if (m) m.textContent = 'حصل خطأ أثناء فتح اللوحة: ' + (x && x.message); }
@@ -1175,8 +1219,9 @@
       admNotifPaint();
     }).catch(function () {});
   }
-  if ($('#admNotifBtn')) {
+    if ($('#admNotifBtn')) {
     $('#admNotifBtn').addEventListener('click', function (e) {
+      if (!ADMIN_OK) return;
       e.stopPropagation();
       var pop = $('#admNotifPop');
       if (!pop) return;
@@ -1187,7 +1232,19 @@
       var pop = $('#admNotifPop');
       if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== $('#admNotifBtn')) pop.hidden = true;
     });
-    setInterval(admNotifLoad, 60000);
+  }
+  var admNotifTimer = null;
+  function startAdmNotifs() {
+    if (admNotifTimer) return;
+    admNotifLoad();
+    admNotifTimer = setInterval(admNotifLoad, 60000);
+    if (SB.adminUnreadMsgs) {
+      SB.adminUnreadMsgs().then(function (n) {
+        n = Number(n) || 0;
+        var b = $('#admMsgBadge');
+        if (b) { b.textContent = n || ''; b.hidden = !n; }
+      }).catch(function () {});
+    }
   }
 
   function bootAdmin() {
@@ -1200,14 +1257,25 @@
     try { loadTab(first); } catch (x) { console.warn('tab load failed', first, x); }
   }
   function denyAdmin() {
+    /* حساب مش أدمن: منسجلش خروجه ومنحوّلوش غصب — جلسته تفضل شغالة في لوحته */
+    ADMIN_OK = false;
     if ($('#admBoot')) $('#admBoot').hidden = true;
-    try { SB.signOut(); } catch (e) {}
     if ($('#admTabs')) $('#admTabs').hidden = true;
     $$('.adm-pane').forEach(function (p) { p.hidden = true; });
-    $$('#adminAdmin, .adm-wrap, #admContent .panel').forEach(function (p) { p.hidden = true; });
     if ($('#admNoAdmin')) { $('#admNoAdmin').hidden = false; }
     if ($('#admGuard')) { $('#admGuard').hidden = true; }
-    setTimeout(function () { location.replace('login.html?e=notadmin'); }, 2200);
+  }
+  function failAdminCheck(msg) {
+    /* خطأ تحقق (شبكة/سيرفر/جلسة): اللوحة متفتحش والبيانات متتحملش */
+    ADMIN_OK = false;
+    if ($('#admTabs')) $('#admTabs').hidden = true;
+    $$('.adm-pane').forEach(function (p) { p.hidden = true; });
+    var bp = $('#admBoot');
+    if (bp) bp.hidden = false;
+    var m = $('#admBootMsg');
+    if (m) m.textContent = 'مقدرناش نتأكد من صلاحية حسابك (' + String(msg || 'خطأ غير معروف').slice(0, 160) + ') — اللوحة مقفولة لحد ما التحقق ينجح. اتأكد من النت وحاول تاني، ولو جلستك انتهت سجّل دخول من جديد.';
+    var rb = $('#admBootRetry');
+    if (rb) rb.hidden = false;
   }
 
   if (SB.adminCheck) {
@@ -1225,17 +1293,15 @@
       done = true; clearTimeout(slow);
       var msg = String((e && e.message) || '');
       console.warn('admin check failed:', msg);
-      /* خطأ شبكة/سيرفر مؤقت ≠ حساب مش أدمن: منقفلش اللوحة، بنطلب محاولة تانية */
-      var notAdmin = /not admin|أدمن بس|admin only|jwt|401|unauth|login|انتهت/i.test(msg);
-      if (notAdmin) { admErr(msg); denyAdmin(); return; }
-      /* أي خطأ تاني (شبكة/سيرفر) مش معناه إنه مش أدمن — بندخل ونبين التنبيه */
-      admErr('تحذير: تعذر التحقق من الصلاحية (' + msg + ') — بنحاول نحمّل البيانات.');
-      enterAdmin();
+      if (/^not admin$/i.test(msg.trim())) { denyAdmin(); return; }
+      failAdminCheck(msg);
     });
     var rtry = document.getElementById('admBootRetry');
     if (rtry) rtry.onclick = function () { location.reload(); };
   } else {
-    enterAdmin();
+    failAdminCheck('أداة التحقق من الصلاحية مش متاحة');
+    var rtry2 = document.getElementById('admBootRetry');
+    if (rtry2) rtry2.onclick = function () { location.reload(); };
   }
 
   /* تغيير الـhash من غير ما تدوس على التاب */
@@ -1269,7 +1335,7 @@
         '<td><button type="button" class="btn btn-soft btn-sm" data-toggle="' + esc(p.uid) + '" data-active="' + (p.active ? '1' : '0') + '">' +
           (p.active ? 'ظاهر' : 'مخفي') + '</button></td>' +
         '<td style="white-space:nowrap">' +
-          '<button type="button" class="btn btn-brand btn-sm" data-save="' + esc(p.uid) + '">حفظ</button> ' +
+          '<button type="button" class="btn btn-brand btn-sm" data-prod-save="' + esc(p.uid) + '">حفظ</button> ' +
           '<button type="button" class="btn btn-soft btn-sm" data-qoff="' + esc(p.uid) + '">عروض الكمية' +
             ((Array.isArray(p.qty_offers) && p.qty_offers.length) ? ' (' + p.qty_offers.length + ')' : '') + '</button> ' +
           '<button type="button" class="btn btn-soft btn-sm" data-pedit="' + esc(p.uid) + '">تعديل كامل</button> ' +
@@ -1312,6 +1378,7 @@
     });
   }
   function loadManage() {
+    if (!ADMIN_OK) return;
     var tb = $('#mgTable tbody');
     if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل منتجات الموقع…</td></tr>';
     var q = (($('#mgSearch') || {}).value || '').trim();
@@ -1340,7 +1407,8 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-cbpaid]');
-    if (!b) return;
+    if (!b || !ADMIN_OK) return;
+    if (!confirm('تأكد إنك حوّلت الكاش باك للعميل فعلاً وتعلّمه مدفوع؟')) return;
     b.disabled = true; b.textContent = 'بنحفظ…';
     SB.adminMarkCbPaid(b.getAttribute('data-cbpaid'), true).then(function () {
       toast('اتعلّم مدفوع ✅');
@@ -1390,10 +1458,11 @@
     pill.textContent = (op > np && np > 0) ? '-' + Math.round(100 * (1 - np / op)) + '%' : '';
   });
   document.addEventListener('click', function (e) {
-    var sv = e.target.closest && e.target.closest('[data-save]');
+    var sv = e.target.closest && e.target.closest('[data-prod-save]');
     if (sv) {
+      if (!ADMIN_OK) return;
       var tr = sv.closest('tr');
-      var uid = sv.getAttribute('data-save');
+      var uid = sv.getAttribute('data-prod-save');
       var get = function (f) { var el = tr.querySelector('[data-f="' + f + '"]'); return el ? el.value : null; };
       sv.disabled = true; sv.textContent = '…';
       var newPrice = get('price');
@@ -1508,6 +1577,7 @@
     });
   }
   function loadSite() {
+    if (!ADMIN_OK) return;
     var st = $('#stState');
     if (st) st.textContent = 'بنحمّل بيانات الموقع…';
     if (!window.SB.siteInfo) { paintSite({}); if (st) st.textContent = 'بتكتب البيانات يدويًا'; return; }
@@ -1550,6 +1620,7 @@
 
   /* ---------------- الأقسام: إعادة تسمية/حذف ---------------- */
   function loadCatTable() {
+    if (!ADMIN_OK) return;
     var tb = $('#ctTable tbody');
     if (!tb) return;
     SB.categoriesAll().then(function (rows) {
@@ -1591,12 +1662,15 @@
   });
 
   /* ---------------- سحب العمولات (موافقة/رفض) ---------------- */
+  var PAYOUTS = [];
   function loadPayouts() {
+    if (!ADMIN_OK) return;
     var box = $('#admPayList');
     if (!box) return;
     box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
     SB.adminPayouts().then(function (all) {
-      var rows = all || [];
+      PAYOUTS = all || [];
+      var rows = PAYOUTS.slice();
       var f = (($('#payFilter') || {}).value || '');
       var q = (($('#paySearch') || {}).value || '').trim().toLowerCase();
       var sum = function (st) { return rows.filter(function (r) { return (r.status || '') === st; })
@@ -1623,9 +1697,15 @@
             (r.account_name ? (' · ' + esc(r.account_name)) : '') + (r.ref ? (' · كود ' + esc(r.ref)) : '') + '</p>' +
           (r.note ? '<small class="req-date">ملاحظة سابقة: ' + esc(r.note) + '</small>' : '') +
           '<div class="req-act">' +
-            '<input class="adm-reason" data-paynote="' + esc(r.id) + '" placeholder="ملاحظة (سبب الرفض مثلًا)" />' +
-            '<button type="button" class="btn btn-brand btn-sm" data-pay="' + esc(r.id) + '" data-st="مقبول">موافقة</button>' +
-            '<button type="button" class="btn btn-ghost2 btn-sm" data-pay="' + esc(r.id) + '" data-st="مرفوض">رفض</button>' +
+            (r.status === 'قيد المراجعة'
+              ? '<input class="adm-reason" data-paynote="' + esc(r.id) + '" placeholder="ملاحظة (سبب الرفض مثلًا)" />' +
+                '<button type="button" class="btn btn-brand btn-sm" data-pay="' + esc(r.id) + '" data-st="مقبول">موافقة</button>' +
+                '<button type="button" class="btn btn-ghost2 btn-sm" data-pay="' + esc(r.id) + '" data-st="مرفوض">رفض</button>'
+              : (r.status === 'مقبول'
+                ? '<input class="adm-reason" data-paynote="' + esc(r.id) + '" placeholder="ملاحظة التحويل (اختياري)" />' +
+                  '<button type="button" class="btn btn-brand btn-sm" data-pay="' + esc(r.id) + '" data-st="مدفوع">علّمه مدفوع ✅</button>' +
+                  '<button type="button" class="btn btn-ghost2 btn-sm" data-pay="' + esc(r.id) + '" data-st="مرفوض">رفض</button>'
+                : '')) +
             '<small class="req-date">' + fmtDate(r.created_at) + '</small>' +
           '</div></div>';
       }).join('') : '<div class="dash-empty">مفيش طلبات سحب لسه.</div>';
@@ -1635,14 +1715,20 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-pay]');
-    if (!b) return;
+    if (!b || !ADMIN_OK) return;
     var id = b.getAttribute('data-pay');
     var st = b.getAttribute('data-st');
+    var row = PAYOUTS.filter(function (x) { return String(x.id) === String(id); })[0] || {};
+    var who = row.marketer || row.email || 'المسوّق';
+    var ask = st === 'مدفوع' ? ('تأكد إنك حوّلت ' + money(row.amount) + ' لـ' + who + ' فعلاً وتعلّم السحب مدفوع؟')
+      : (st === 'مقبول' ? ('توافق على سحب ' + money(row.amount) + ' لـ' + who + '؟ لسه خطوة «مدفوع» بعد التحويل.')
+        : ('ترفض سحب ' + money(row.amount) + ' لـ' + who + '؟'));
+    if (!confirm(ask)) return;
     var noteEl = document.querySelector('[data-paynote="' + id + '"]');
     b.disabled = true;
     SB.adminSetPayout(id, st, noteEl ? noteEl.value : '').then(function () {
       b.disabled = false;
-      toast(st === 'مقبول' ? 'اتقبل ✅' : 'اترفض');
+      toast(st === 'مدفوع' ? 'اتعلّم مدفوع ✅' : (st === 'مقبول' ? 'اتقبل — حوّل وبعدين علّمه مدفوع' : 'اترفض'));
       loadPayouts();
     }).catch(function (x) {
       b.disabled = false;
@@ -1652,6 +1738,7 @@
 
   /* ---------------- العملاء (مرجع استرشادي للأدمن) ---------------- */
   function loadCustomers(q) {
+    if (!ADMIN_OK) return;
     var tb = $('#admCustRows');
     if (!tb) return;
     tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr>';
@@ -1689,6 +1776,7 @@
     return '<div class="adm-stat' + (tone ? ' ' + tone : '') + '"><span>' + esc(label) + '</span><b>' + esc(String(value)) + '</b></div>';
   }
   function loadOverview() {
+    if (!ADMIN_OK) return;
     var g = $('#ovGrid'), src = $('#ovSrc');
     if (g) g.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
     if (src) src.innerHTML = '';
@@ -1720,6 +1808,7 @@
 
   /* ---------------- المتاجر ---------------- */
   function loadStores() {
+    if (!ADMIN_OK) return;
     var tb = $('#admStRows');
     if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr>';
     SB.adminStores().then(function (rows) {
@@ -1727,7 +1816,7 @@
       if ($('#admStCount')) $('#admStCount').textContent = rows.length ? ('إجمالي ' + rows.length + ' متجر') : '';
       if (!tb) return;
       tb.innerHTML = rows.length ? rows.map(function (s) {
-        var url = 'shop.html?r=' + encodeURIComponent(s.ref_code);
+        var url = s.ref_code ? safeUrl('shop.html?r=' + encodeURIComponent(s.ref_code)) : '';
         return '<tr>' +
           '<td><b>' + esc(s.name || 'متجر') + '</b>' + (s.active === false ? ' <small>(موقوف)</small>' : '') + '</td>' +
           '<td>' + esc(s.marketer || '—') + '<br><small style="color:#8b92ab" dir="ltr">' + esc(s.ref_code || '') + '</small></td>' +
@@ -1748,6 +1837,7 @@
 
   /* ---------------- صفحات الهبوط ---------------- */
   function loadLandings() {
+    if (!ADMIN_OK) return;
     var tb = $('#admLpRows');
     if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr>';
     SB.adminLandings().then(function (rows) {
@@ -1755,7 +1845,7 @@
       if ($('#admLpCount')) $('#admLpCount').textContent = rows.length ? ('إجمالي ' + rows.length + ' صفحة') : '';
       if (!tb) return;
       tb.innerHTML = rows.length ? rows.map(function (l) {
-        var url = 'l.html?c=' + encodeURIComponent(l.code);
+        var url = l.code ? safeUrl('l.html?c=' + encodeURIComponent(l.code)) : '';
         return '<tr>' +
           '<td>' + esc(l.title || 'صفحة عرض') + '</td>' +
           '<td dir="ltr" style="text-align:right">' + esc(l.code || '—') + '</td>' +
@@ -1776,7 +1866,7 @@
 
   /* ---------------- المسوّقين ---------------- */
   var MKTS = [];
-  function paintMarketers(rows) {
+  function paintMarketers(rows, q) {
     var tb = $('#admMkRows');
     if (!tb) return;
     rows = rows || [];
@@ -1801,11 +1891,12 @@
   }
   function split(email) { return String(email || '').split('@')[0]; }
   function loadMarketers(q) {
+    if (!ADMIN_OK) return;
     var tb = $('#admMkRows');
     if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">بنحمّل…</td></tr>';
     SB.adminMarketers(q || '').then(function (rows) {
       MKTS = rows || [];
-      paintMarketers(MKTS);
+      paintMarketers(MKTS, q);
     }).catch(function (e) {
       if (tb) tb.innerHTML = '<tr><td colspan="9" class="dash-empty">' + esc(e.message || 'مقدرناش نحمّل المسوّقين') + '</td></tr>';
     });
@@ -1889,6 +1980,7 @@
 
   /* ---------------- كاش باك العملاء ---------------- */
   function loadCustCashback() {
+    if (!ADMIN_OK) return;
     var box = $('#admCbList');
     if (!box) return;
     box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
@@ -1932,9 +2024,11 @@
             (r.marketer_ref ? ' · كود ' + esc(r.marketer_ref) : '') + '</p>' +
           '<small class="req-date">' + (r.due_at ? ('بيتاح: ' + fmtDate(r.due_at)) : fmtDate(r.created_at)) +
             (r.claim_at ? (' · طلب الاستلام: ' + fmtDate(r.claim_at)) : '') + '</small>' +
-          (r.status === 'paid' ? '' :
-            '<div class="req-act"><button type="button" class="btn btn-brand btn-sm" data-cbpaid="' + esc(r.id) + '">علّمه مدفوع ✅</button>' +
-            '<span class="hint" style="margin:0">حوّل المبلغ على البيانات اللي فوق وبعدها دوس</span></div>') +
+          (r.status === 'available'
+            ? '<div class="req-act"><button type="button" class="btn btn-brand btn-sm" data-cbpaid="' + esc(r.id) + '">علّمه مدفوع ✅</button>' +
+              '<span class="hint" style="margin:0">استحق خلاص — حوّل المبلغ على البيانات اللي فوق وبعدها دوس</span></div>'
+            : (r.status === 'paid' || r.status === 'applied' ? ''
+              : '<div class="req-act"><span class="hint" style="margin:0">لسه ما استحقش — زرار الدفع هيظهر لما يبقى متاح</span></div>')) +
           '</div>';
       }).join('') : '<div class="dash-empty">مفيش كاش باك عملاء لحد الآن — الكاش باك بيظهر هنا بعد تسليم الطلب بـ 14 يوم.</div>';
     }
@@ -1963,6 +2057,7 @@
       '<button type="button" class="btn btn-brand btn-sm" id="faqSeedEmpty" style="margin-top:.5rem">➕ ضيف 10 أسئلة جاهزة وعدّلها</button></div>';
   }
   function loadFaq() {
+    if (!ADMIN_OK) return;
     var box = $('#faqList');
     if (box) box.innerHTML = '<div class="dash-empty">بنحمّل…</div>';
     SB.adminFaqList().then(function (rows) { FAQ = rows || []; paintFaq(); })
@@ -2052,31 +2147,28 @@
     }
   });
 
-  if (SB.adminUnreadMsgs) {
-    SB.adminUnreadMsgs().then(function (n) {
-      n = Number(n) || 0;
-      var b = $('#admMsgBadge');
-      if (b) { b.textContent = n || ''; b.hidden = !n; }
-    }).catch(function () {});
+  /* التحميل المسبق كله بعد نجاح التحقق بس — قبل كده مفيش أي بيانات أدمن بتتطلب */
+  function preloadAdmin() {
+    startAdmNotifs();
+    loadOverview();
+    loadAccounts();
+    loadStores();
+    loadLandings();
+    loadCats();
+    loadOrders();
+    loadMarketers('');
+    loadCustomers('');
+    loadFaq();
+    loadSite();
+    loadManage();
+    loadPayouts();
+    loadCustCashback();
+    loadCatTable();
+    loadRequests();
+    loadShipping();
+    initAI();
+    if (window.__ownerAdminLoad) window.__ownerAdminLoad();
   }
-
-  loadOverview();
-  loadAccounts();
-  loadStores();
-  loadLandings();
-  loadCats();
-  loadOrders();
-  loadMarketers('');
-  loadCustomers('');
-  loadFaq();
-  loadSite();
-  loadManage();
-  loadPayouts();
-  loadCustCashback();
-  loadCatTable();
-  loadRequests();
-  loadShipping();
-  initAI();
 })();
 
 /* ==================== صلاحيات الأدمن (الحساب الأساسي) ==================== */
@@ -2140,10 +2232,9 @@
       alert('مقدرناش: ' + (x.message || x));
     });
   };
-  document.addEventListener('DOMContentLoaded', function () {
-    if (window.SB && window.SB.isOwner) setTimeout(load, 600);
-  });
   window.__ownerAdminLoad = load;
+  if (window.__langAdminOk) load();
+  else document.addEventListener('lang-admin-ok', load);
 })();
 
 /* ===== المساعد الذكي يظهر للحساب الأساسي بس ===== */
@@ -2159,5 +2250,6 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-t="ai"]'), function (el) { el.style.display = 'none'; });
     }).catch(function () {});
   }
-  document.addEventListener('DOMContentLoaded', function () { setTimeout(gate, 900); });
+  if (window.__langAdminOk) gate();
+  else document.addEventListener('lang-admin-ok', gate);
 })();

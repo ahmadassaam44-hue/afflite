@@ -3,23 +3,33 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#5b4bff" />
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="description" content="لوحة المسوّق — طلباتك، عمولاتك، ورابط الإحالة في مكان واحد." />
+<link rel="canonical" href="https://lang.great-site.net/marketer.html" />
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="لانج افلييت" />
+<meta property="og:title" content="لوحة المسوّق | لانج-lang" />
+<meta property="og:description" content="لوحة المسوّق — طلباتك، عمولاتك، ورابط الإحالة في مكان واحد." />
+<meta property="og:url" content="https://lang.great-site.net/marketer.html" />
+<meta property="og:image" content="https://lang.great-site.net/assets/lang-logo-purple.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <title>لوحة المسوّق | لانج-lang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261215a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261215a" />
-<link rel="stylesheet" href="assets/store.css?v=20261215a" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20261216c" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216c" />
+<link rel="stylesheet" href="assets/store.css?v=20261216c" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261215f" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261215f" />
-<link rel="stylesheet" href="assets/dash.css?v=20261215a" />
-<link rel="stylesheet" href="assets/chrome.css?v=20261215g" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216c" />
+<link rel="stylesheet" href="assets/dash.css?v=20261216c" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216c" />
 </head>
 <body class="dash-body" data-page="marketer">
 
@@ -29,7 +39,7 @@
   <aside class="dash-side" id="dashSide" aria-label="قائمة لوحة المسوّق">
     <div class="ds-brand">
       <a class="ds-logo" href="index.html" aria-label="المتجر">
-        <img src="assets/lang-logo-purple.png?v=20261215f" alt="Lang Affiliate" class="dash-logo-img" width="76" height="56" />
+        <img src="assets/lang-logo-purple.png?v=20261216c" alt="Lang Affiliate" class="dash-logo-img" width="76" height="56" />
         <span><b>لانج افلييت</b><small>لوحة المسوّق</small></span>
       </a>
       <button type="button" class="ds-close" id="dsClose" aria-label="إغلاق القائمة">✕</button>
@@ -70,7 +80,7 @@
     <header class="dash-top">
       <button type="button" class="dash-burger" id="dashBurger" aria-label="القائمة">☰</button>
       <div class="dash-top-title"><b id="topTitle">نظرة عامة</b><small id="topSub">بيانات حسابك لحظة بلحظة</small></div>
-      <span class="role-chip" title="أنت داخل بحساب مسوّق — لوحة العميل منفصلة">🤝 حساب مسوّق</span>
+      <span class="role-chip" id="roleChip" hidden title="أنت داخل بحساب مسوّق — لوحة العميل منفصلة">🤝 حساب مسوّق</span>
       <div class="dash-top-actions">
         <a class="ic-btn" href="cart.html" aria-label="سلة التسوق" title="سلة التسوق">🛒<em class="ic-badge" id="cartBadge"></em></a>
         <a class="ic-btn" href="wishlist.html" aria-label="المفضلة" title="المفضلة">❤️<em class="ic-badge" id="wishBadge"></em></a>
@@ -790,10 +800,10 @@
 
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/eg-cities.js?v=20261215a"></script>
-<script src="assets/i18n.js?v=20261215a"></script>
-<script src="assets/sb.js?v=20261215d"></script>
-<script src="assets/dash.js?v=20261215d"></script>
+<script src="assets/eg-cities.js?v=20261216c"></script>
+<script src="assets/i18n.js?v=20261216c"></script>
+<script src="assets/sb.js?v=20261216c"></script>
+<script src="assets/dash.js?v=20261216c"></script>
 <script>
 /* حرس الصفحة البيضا — لو الصفحة مظهرتش بعد 7 ثواني بنعرض كارت واضح بدل شاشة فاضية */
 (function(){
@@ -819,6 +829,6 @@
   window.addEventListener('unhandledrejection', function(){ setTimeout(fire, 1500); });
 })();
 </script>
-<script src="assets/lang-plus.js?v=20261215c"></script>
+<script src="assets/lang-plus.js?v=20261216c"></script>
 </body>
 </html>

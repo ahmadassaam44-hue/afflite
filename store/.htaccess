@@ -15,6 +15,16 @@ DirectoryIndex index.html index.htm
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # canonical: www -> الدومين الأساسي
+  RewriteCond %{HTTP_HOST} ^www\.lang\.great-site\.net$ [NC]
+  RewriteRule ^ https://lang.great-site.net%{REQUEST_URI} [R=301,L]
+  # canonical: /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+  # صفحات منتجات قديمة اتحذفت (p/*.html مش موجودة) -> صفحة المنتجات بدل 404
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^p/.*\.html$ /products.html [R=301,L]
 </IfModule>
 
 
@@ -53,6 +63,9 @@ AddType application/javascript .js
   </FilesMatch>
   <FilesMatch "\.(css|png|jpg|jpeg|webp|svg|woff2?|ico)$">
     Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "\.(json|webmanifest)$">
     Header set Cache-Control "public, max-age=3600"

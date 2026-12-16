@@ -32,29 +32,9 @@
   --radius:10px; --radius-sm:8px; --radius-lg:14px; --radius-xl:18px;
   --font:"Tajawal","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-head:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
+  color-scheme:light only;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0d1310; --surface:#16211c; --surface2:#1d2b25; --surface-2:#1d2b25;
-    --ink:#e8f1ec; --muted:#a7b8ae; --faint:#7c9084;
-    --line:#2b3d34; --line-soft:#223129;
-    --brand:#4db6c6; --brand-2:#3a9aad; --brand-dark:#131921; --brand-ink:#d7f2e6;
-    --brand-soft:#12333d; --brand-glow:rgba(77,182,198,.18);
-    --header:#131921; --header2:#232f3e;
-    --cta:#ffd814; --cta-border:#f7ca00; --cta-hover:#f7ca00; --cta-ink:#0f1111;
-    --amber:#ffb224; --amber-soft:#3a2c10;
-    --gold:#e3b341; --gold-2:#f0c75e; --gold-soft:#2e2710;
-    --accent:#ff9a3d; --accent-2:#ff8a3d; --accent-soft:#3a2410; --deal:#ff6b6b;
-    --danger:#ff8a7a; --danger-soft:#3a1717;
-    --ok:#35c08f; --ok-soft:#143a2c;
-    --link:#5ed3a5; --star:#ffb224;
-    --shadow-sm:0 1px 3px rgba(0,0,0,.4);
-    --shadow:0 2px 8px rgba(0,0,0,.4);
-    --shadow-md:0 8px 24px rgba(0,0,0,.5);
-    --shadow-lg:0 16px 40px rgba(0,0,0,.55);
-  }
-}
+
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
@@ -734,3 +714,16 @@ html,body{overflow-x:clip}
 .pd-comm{background:#f3f0ff; border:1px solid #e2dbff; color:#4b3bff; border-radius:12px;
   padding:.5rem .7rem; font-weight:800; margin:.5rem 0 0; font-size:.92rem}
 .pd-comm b{font-weight:900}
+
+/* ============================================================
+   فرض الوضع الفاتح دايماً (2026-12-16): أبيض صريح، ومفيش قلب
+   ألوان مع وضع الجهاز الليلي. التصميم نفسه زي ما هو.
+   ============================================================ */
+:root{color-scheme:light only}
+html{background:#ffffff !important}
+body{background:#ffffff !important}
+input,select,textarea,button{color-scheme:light only}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:#ffffff !important}
+}

@@ -1,9 +1,9 @@
 /* Service Worker — لانج: كاش للصفحات العامة والأصول فقط، ممنوع صفحات الحساب والأدمن والمسوق. */
-var V = 'lang-v20261215g';
+var V = 'lang-v20261216a';
 var SHELL = [
   './index.html', './products.html', './product.html', './category.html', './shop.html',
   './affiliate.html', './how.html', './privacy.html', './terms.html', './returns.html',
-  './assets/style.css', './assets/store.css', './assets/chrome.css?v=20261215g',
+  './assets/style.css', './assets/theme.css', './assets/store.css', './404.html', './assets/chrome.css?v=20261215g',
   './assets/sb.js', './assets/store.js?v=20261215g', './assets/lang-logo-purple.png?v=20261215f', './assets/lang-logo-purple-footer.png?v=20261215g', './manifest.webmanifest'
 ];
 var PRIVATE = /(admin|marketer|account|cart|order|order-view|login|register|forgot|reset|cash|l|s)\.html$/;

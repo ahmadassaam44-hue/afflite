@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>استلام الكاش باك | لانج-lang</title>
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="description" content="استلم كاش باك طلبك من لانج-lang — اكتب رقم الموبايل اللي طلبت بيه واختار طريقة الاستلام." />
+<link rel="canonical" href="https://lang.great-site.net/cash.html" />
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="لانج افلييت" />
+<meta property="og:title" content="استلام الكاش باك | لانج-lang" />
+<meta property="og:description" content="استلم كاش باك طلبك من لانج-lang — اكتب رقم الموبايل اللي طلبت بيه واختار طريقة الاستلام." />
+<meta property="og:url" content="https://lang.great-site.net/cash.html" />
+<meta property="og:image" content="https://lang.great-site.net/assets/lang-logo-purple.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>استلام الكاش باك | لانج-lang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261215a" />
-<link rel="stylesheet" href="assets/store.css?v=20261215a" />
-<link rel="stylesheet" href="assets/theme.css?v=20261215a" />
+<link rel="stylesheet" href="assets/style.css?v=20261216c" />
+<link rel="stylesheet" href="assets/store.css?v=20261216c" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216c" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-<link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261215f" />
+<link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216c" />
 <style>
   .cash-wrap{max-width:760px; margin:1rem auto 2rem; padding:0 1rem}
   .cash-card{background:#fff; border:1px solid #eef0fa; border-radius:20px; padding:1.1rem 1.2rem; box-shadow:0 14px 34px rgba(15,20,45,.07); margin-bottom:1rem}
@@ -41,7 +52,7 @@
   .cash-steps{margin:.2rem 0 0; padding-inline-start:1.1rem; color:#4b5563; font-size:.85rem; line-height:2}
   @media (max-width:560px){ .cash-grid{grid-template-columns:1fr} }
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20261215g" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216c" />
 </head>
 <body data-page="cash">
 
@@ -49,7 +60,7 @@
 
 <header class="site">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/lang-logo-purple.png?v=20261215f" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
+    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/lang-logo-purple.png?v=20261216c" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
     <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
       <input name="q" type="search" placeholder="دوّر على منتج… فوط، منشر، بروجكتور" aria-label="بحث في المنتجات" />
       <button class="btn" type="submit">بحث</button>
@@ -62,11 +73,14 @@
 <main class="cash-wrap">
   <section class="cash-card">
     <h1>💰 استلام كاش باك الأوردر</h1>
-    <p class="hint">اكتب رقم الموبايل اللي طلبت بيه وشوف الكاش باك المتاح.</p>
+    <p class="hint">اكتب رقم الموبايل اللي طلبت بيه ورقم الأوردر اللي جالك منه الكاش باك عشان نتحقق ونعرض رصيدك. لو مسجّل دخول بحسابك ورقمك مطابق، مش هتحتاج رقم الأوردر.</p>
     <form id="cbForm">
       <div class="cash-grid">
-        <label class="cash-full">رقم الموبايل اللي طلبت بيه
+        <label>رقم الموبايل اللي طلبت بيه
           <input id="cbPhone" type="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx" required / maxlength="11" />
+        </label>
+        <label>رقم الأوردر (للتحقق)
+          <input id="cbOrderNo" type="text" inputmode="numeric" dir="ltr" placeholder="رقم طلبك" />
         </label>
       </div>
       <button class="cash-btn" id="cbCheck" type="submit">اعرض كاش باكي</button>
@@ -111,8 +125,8 @@
 <footer class="site-foot" id="siteFoot"></footer>
 <div id="toast2" class="toast2"></div>
 
-<script src="assets/i18n.js?v=20261215a"></script>
-<script src="assets/sb.js?v=20261215d"></script>
+<script src="assets/i18n.js?v=20261216c"></script>
+<script src="assets/sb.js?v=20261216c"></script>
 <script>
 (function () {
   'use strict';
@@ -153,14 +167,23 @@
     $('#cbClaim').hidden = !(Number(d.available) > 0);
   }
 
+  function orderNo() { return (($('#cbOrderNo') || {}).value || '').replace(/\D/g, ''); }
+
   $('#cbForm').onsubmit = function (e) {
     e.preventDefault();
     var ph = ($('#cbPhone').value || '').replace(/\D/g, '');
     if (!/^01[0-9]{9}$/.test(ph)) { msg('#cbMsg', 'اكتب رقم موبايل صحيح 11 رقم يبدأ بـ 01', 'err'); return; }
     var b = $('#cbCheck'); b.disabled = true; b.textContent = 'بندوّر…';
-    SB.custCbLookup(ph).then(function (d) {
+    SB.custCbLookup(ph, orderNo()).then(function (d) {
       b.disabled = false; b.textContent = 'اعرض كاش باكي';
       if (d && d.error) { msg('#cbMsg', d.error, 'err'); return; }
+      if (!d || d.verified !== true) {
+        /* من غير تحقق مفيش رصيد ولا تفاصيل طلبات */
+        $('#cbResult').hidden = true;
+        msg('#cbMsg', (d && d.message) || 'اكتب رقم الأوردر اللي جالك منه الكاش باك عشان نتحقق، أو سجّل دخول بحسابك.', 'err');
+        if ($('#cbOrderNo')) $('#cbOrderNo').focus();
+        return;
+      }
       msg('#cbMsg', '', '');
       paint(d || {});
     }).catch(function (x) {
@@ -176,12 +199,14 @@
     var info = ($('#cbInfo').value || '').trim();
     if (info.length < 5) { msg('#cbClaimMsg', 'اكتب رقم المحفظة أو بيانات الحساب', 'err'); return; }
     var b = $('#cbSubmit'); b.disabled = true; b.textContent = 'بنبعت…';
-    SB.custCbClaim(ph, method, info).then(function (d) {
+    SB.custCbClaim(ph, method, info, orderNo()).then(function (d) {
       b.disabled = false; b.textContent = 'اطلب استلام الكاش باك';
       if (!d || d.error) { msg('#cbClaimMsg', (d && d.error) || 'حصلت مشكلة', 'err'); return; }
       if (d.empty) { msg('#cbClaimMsg', d.message || 'مفيش كاش باك متاح', 'err'); return; }
       msg('#cbClaimMsg', d.message || 'تم ✅', 'ok');
-      SB.custCbLookup(ph).then(paint).catch(function () {});
+      SB.custCbLookup(ph, orderNo()).then(function (d2) {
+        if (d2 && d2.verified === true) paint(d2);
+      }).catch(function () {});
     }).catch(function (x) {
       b.disabled = false; b.textContent = 'اطلب استلام الكاش باك';
       msg('#cbClaimMsg', 'مقدرناش نسجل الطلب: ' + (x.message || x), 'err');
@@ -190,7 +215,7 @@
 
   /* فوتر بسيط */
   var f = $('#siteFoot');
-  if (f) f.innerHTML = '<div class="foot-top wrap"><div class="foot-brand"><a class="foot-logo" href="index.html"><img src="assets/lang-logo-footer-v2.png?v=20261215g" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" /></a>' +
+  if (f) f.innerHTML = '<div class="foot-top wrap"><div class="foot-brand"><a class="foot-logo" href="index.html"><img src="assets/lang-logo-footer-v2.png?v=20261216c" alt="Lang Affiliate" class="foot-logo-img" width="76" height="56" /></a>' +
     '<p>شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة.</p></div>' +
     '<div class="foot-col"><h4>المتجر</h4><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a></div>' +
     '<div class="foot-col"><h4>المساعدة</h4><a href="cash.html">استلام الكاش باك</a><a href="support.html">الدعم</a><a href="returns.html">الاستبدال</a></div></div>' +
@@ -199,6 +224,6 @@
   if (phone) { $('#cbForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }
 })();
 </script>
-<script src="assets/marquee.js?v=20261215a"></script>
+<script src="assets/marquee.js?v=20261216c"></script>
 </body>
 </html>

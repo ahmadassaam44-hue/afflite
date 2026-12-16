@@ -16,6 +16,47 @@
   function waNum(p) { var n = String(p || '').replace(/\D/g, ''); if (n.indexOf('0') === 0) n = '2' + n; return n; }
   var LOW = 5;
 
+  /* ---------- إحالة 30 يوم زي المعلن (مش 400) ----------
+     store.js بيكتب ds_ref بكوكي 400 يوم قبلنا؛ هنا بنثبّت تاريخ أول زيارة
+     وبنقصّر الكوكي لـ30 يوم، وبعد 30 يوم بنمسح الإحالة خالص.
+     إحالة قديمة من غير تاريخ: بتاخد 30 يوم من أول زيارة بعد الإصلاح (عمرها الأصلي مش معروف). */
+  (function referral30() {
+    var DAY = 86400000, MAX = 30 * DAY;
+    function setCookie(code, ageSec) {
+      try { document.cookie = 'ds_ref=' + encodeURIComponent(code) + ';path=/;max-age=' + ageSec + ';SameSite=Lax'; } catch (e) {}
+    }
+    function clearRef() {
+      try { localStorage.removeItem('ds_ref'); localStorage.removeItem('ds_ref_at'); } catch (e) {}
+      setCookie('', 0);
+    }
+    try {
+      var qs = new URLSearchParams(location.search);
+      var fresh = String(qs.get('ref') || qs.get('r') || '').toUpperCase();
+      if (fresh && /^[A-Z0-9-]{4,20}$/.test(fresh)) {
+        localStorage.setItem('ds_ref', fresh);
+        localStorage.setItem('ds_ref_at', String(Date.now()));
+        setCookie(fresh, 30 * 86400);
+        return;
+      }
+      var code = String(localStorage.getItem('ds_ref') || '').toUpperCase();
+      if (!code) {
+        var m = /(?:^|;\s*)ds_ref=([^;]+)/.exec(document.cookie || '');
+        if (m && m[1]) code = decodeURIComponent(m[1]).toUpperCase();
+      }
+      if (!code) return;
+      var at = Number(localStorage.getItem('ds_ref_at')) || 0;
+      if (!at || at > Date.now()) {
+        localStorage.setItem('ds_ref', code);
+        localStorage.setItem('ds_ref_at', String(Date.now()));
+        setCookie(code, 30 * 86400);
+        return;
+      }
+      if (Date.now() - at > MAX) { clearRef(); return; }
+      /* الكوكي تنتهي مع نهاية الـ30 يوم من أول زيارة، مش من النهاردة */
+      setCookie(code, Math.max(0, Math.floor((at + MAX - Date.now()) / 1000)));
+    } catch (e) {}
+  })();
+
   /* ---------- 1) اقتراحات البحث ---------- */
   function searchSuggest() {
     var inputs = $$('form.search input[type="search"], #qInput, #homeSearch input');
@@ -108,16 +149,30 @@
         var all = (res[0] || []).filter(function (p) { return Number(p.stock) > 0; });
         var ref = (res[1] && res[1].ref_code) || '';
         var sel = $('#langAdProd');
-        sel.innerHTML = all.map(function (p, i) { return '<option value="' + i + '">' + esc(p.name) + ' — ' + money(p.price) + '</option>'; }).join('');
+        function sellOf(p) {
+          /* نفس سعر لينك الكتالوج: سعر المسوّق المحفوظ، وإلا الأساسي + عمولته */
+          var baseP = Math.round(Number(p.price) || 0);
+          var comm = Math.round(Number(p.commission != null ? p.commission : p.commission_num) || 0);
+          var saved = 0;
+          try {
+            var map = JSON.parse(localStorage.getItem('ds_mk_prices') || '{}') || {};
+            saved = Math.round(Number(map[(ref || 'me').toUpperCase() + '|' + (p.uid || p.key || '')]) || 0);
+          } catch (e) {}
+          if (saved > 0 && saved >= baseP && saved <= baseP * 3) return saved;
+          return baseP + comm;
+        }
+        sel.innerHTML = all.map(function (p, i) { return '<option value="' + i + '">' + esc(p.name) + ' — ' + money(sellOf(p)) + '</option>'; }).join('');
         function render() {
           var p = all[Number(sel.value) || 0]; if (!p) return;
           var base = location.origin + location.pathname.replace(/[^/]*$/, '');
-          var link = base + 's.html?' + (p.short_code ? 'c=' + encodeURIComponent(p.short_code) : 'p=' + encId(p.key)) + (ref ? '&r=' + encodeURIComponent(ref) : '');
+          var sell = sellOf(p);
+          var link = base + 's.html?' + (p.short_code ? 'c=' + encodeURIComponent(p.short_code) : 'p=' + encId(p.uid || p.key)) +
+            (ref ? '&r=' + encodeURIComponent(ref) : '') + (sell > 0 ? '&pr=' + sell : '');
           var cb = Number(p.cashback) || 0;
           var texts = [
-            p.name + ' بـ' + money(p.price) + ' بس 🔥\nدفع عند الاستلام وشحن لكل المحافظات.\nاطلب من هنا: ' + link,
-            'لو بتدور على ' + p.name + '، ده وقته ✅\nالسعر ' + money(p.price) + ' والدفع عند الاستلام، يعني تدفع لما يوصلك.\nاطلب دلوقتي: ' + link,
-            p.name + ' بـ' + money(p.price) + (cb ? ' وكمان كاش باك +' + money(cb) + ' يرجعلك 💚' : '') + '\nدفع عند الاستلام وشحن لكل المحافظات.\nاطلب من هنا: ' + link
+            p.name + ' بـ' + money(sell) + ' بس 🔥\nدفع عند الاستلام وشحن لكل المحافظات.\nاطلب من هنا: ' + link,
+            'لو بتدور على ' + p.name + '، ده وقته ✅\nالسعر ' + money(sell) + ' والدفع عند الاستلام، يعني تدفع لما يوصلك.\nاطلب دلوقتي: ' + link,
+            p.name + ' بـ' + money(sell) + (cb ? ' وكمان كاش باك +' + money(cb) + ' يرجعلك 💚' : '') + '\nدفع عند الاستلام وشحن لكل المحافظات.\nاطلب من هنا: ' + link
           ];
           var t = texts[Number($('#langAdStyle').value) || 0];
           $('#langAdText').value = t;
@@ -135,11 +190,11 @@
 
   /* ---------- 6) إشعارات أسرع + صوت اختياري + شارة عنوان ---------- */
   function notifBoost() {
-    if (!$('#pane-overview') || !SB.myNotifs) return;
+    if (!$('#pane-overview') || !SB.myNotifs || $('#langNotifSound')) return;
     var baseTitle = document.title, last = -1;
     var soundOn = localStorage.getItem('ds_notif_sound') === '1';
     var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'btn btn-soft btn-sm';
+    btn.type = 'button'; btn.className = 'btn btn-soft btn-sm'; btn.id = 'langNotifSound';
     btn.textContent = soundOn ? '🔊 صوت الإشعارات شغال' : '🔇 فعّل صوت الإشعارات';
     btn.style.margin = '.5rem 0';
     btn.onclick = function () {
@@ -148,8 +203,8 @@
       btn.textContent = soundOn ? '🔊 صوت الإشعارات شغال' : '🔇 فعّل صوت الإشعارات';
       if (soundOn) beep();
     };
-    var anchor = $('#notifList');
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
+    var pane = $('#pane-overview');
+    if (pane) pane.insertBefore(btn, pane.firstChild);
     function beep() {
       try {
         var ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -197,11 +252,13 @@
     var saved = jget('ds_calc_extra', {});
     ['cAd', 'cShip', 'cRet'].forEach(function (id) { if (saved[id]) $('#' + id).value = saved[id]; });
     function calc() {
-      var n = Number(($('#cOrders') || {}).value) || 0;
-      var cm = Number(($('#cComm') || {}).value) || 0;
+      var n = Math.max(0, Number(($('#cOrders') || {}).value) || 0);
+      var cm = Math.max(0, Number(($('#cComm') || {}).value) || 0);
       var dv = Math.min(100, Math.max(0, Number(($('#cDeliv') || {}).value) || 0));
-      var ad = Number($('#cAd').value) || 0, ship = Number($('#cShip').value) || 0;
+      var ad = Math.max(0, Number($('#cAd').value) || 0), ship = Math.max(0, Number($('#cShip').value) || 0);
       var ret = Math.min(100, Math.max(0, Number($('#cRet').value) || 0));
+      /* المرتجع/عدم الاستلام جزء من اللي ما اتسلّمش — ميتعدش مرتين فوق نسبة التسليم */
+      ret = Math.min(ret, 100 - dv);
       var delivered = n * dv / 100;
       var returned = n * ret / 100;
       var costs = ad + returned * ship;
@@ -212,6 +269,12 @@
     }
     ['cOrders', 'cPrice', 'cComm', 'cDeliv', 'cAd', 'cShip', 'cRet'].forEach(function (id) {
       var el = $('#' + id); if (el) el.addEventListener('input', calc);
+    });
+    var rst = $('#calcReset');
+    if (rst) rst.addEventListener('click', function () {
+      ['cAd', 'cShip', 'cRet'].forEach(function (id) { if ($('#' + id)) $('#' + id).value = ''; });
+      try { localStorage.removeItem('ds_calc_extra'); } catch (e) {}
+      setTimeout(calc, 0);
     });
     calc();
   }
@@ -241,18 +304,36 @@
       var cell = row.children[5]; if (!cell || !phone) return;
       var st = map[id] || {};
       var html = '<br><button type="button" class="btn btn-soft btn-sm" data-lang-wa="' + esc(id) + '">💬 تأكيد واتساب</button>' +
-        (st.confirmed ? ' <small style="color:#0f766e;font-weight:900">✔ اتأكد واتساب</small>'
-          : (st.sent_at ? ' <small style="color:#b45309;font-weight:900">⏳ مستني رد العميل</small>' : ''));
+        ' <button type="button" class="btn btn-ghost2 btn-sm" data-lang-wa-ok="' + esc(id) + '">' + (st.confirmed ? '✔ اتأكد' : 'علّم مؤكد') + '</button>' +
+        ' <span data-lang-wa-state>' + (st.confirmed ? '<small style="color:#0f766e;font-weight:900">✔ اتأكد واتساب</small>'
+          : (st.sent_at ? '<small style="color:#b45309;font-weight:900">⏳ مستني رد العميل</small>' : '')) + '</span>';
       cell.insertAdjacentHTML('beforeend', html);
       var b = cell.querySelector('[data-lang-wa]');
+      var okB = cell.querySelector('[data-lang-wa-ok]');
+      var stateEl = cell.querySelector('[data-lang-wa-state]');
+      function paintState(cur) {
+        if (okB) okB.textContent = cur.confirmed ? '✔ اتأكد' : 'علّم مؤكد';
+        if (stateEl) stateEl.innerHTML = cur.confirmed
+          ? '<small style="color:#0f766e;font-weight:900">✔ اتأكد واتساب</small>'
+          : (cur.sent_at ? '<small style="color:#b45309;font-weight:900">⏳ مستني رد العميل</small>' : '');
+      }
       b.onclick = function (e) {
         e.stopPropagation();
         var m = waConfirmState();
         m[id] = { sent_at: Date.now(), confirmed: !!(m[id] && m[id].confirmed) };
         waConfirmSave(m);
+        paintState(m[id]);
         window.open('https://wa.me/' + waNum(phone) + '?text=' +
           encodeURIComponent(confirmMsg({ customer_name: name, pname: pname, total: total, code: row.children[0].textContent.trim() })), '_blank');
-        toast('اتفتح واتساب — بعد رد العميل علّم التأكيد من الأدمن أو هنا');
+        toast('اتفتح واتساب — بعد رد العميل دوس «علّم مؤكد»');
+      };
+      if (okB) okB.onclick = function (e) {
+        e.stopPropagation();
+        var m = waConfirmState();
+        m[id] = { sent_at: (m[id] && m[id].sent_at) || Date.now(), confirmed: !(m[id] && m[id].confirmed), result: 'اتأكد' };
+        waConfirmSave(m);
+        paintState(m[id]);
+        toast(m[id].confirmed ? 'اتعلّم تأكيد واتساب ✅' : 'اتشالت علامة التأكيد');
       };
     });
   }
@@ -263,6 +344,12 @@
     var head = pane.querySelector('.db-head');
     if (head && !$('#langShipExport')) {
       head.insertAdjacentHTML('beforeend',
+        '<select id="langShipFilter" aria-label="حالة الطلبات المصدرة">' +
+        '<option value="ready">جاهز للشحن (مؤكد/تحضير)</option>' +
+        '<option value="all">كل الحالات</option>' +
+        ['قيد التأكيد', 'مؤكد', 'جاري التحضير', 'تم التحضير', 'تم الشحن', 'تم التسليم', 'ملغي', 'مرتجع', 'لا يرد']
+          .map(function (x) { return '<option value="' + x + '">' + x + '</option>'; }).join('') +
+        '</select>' +
         '<button type="button" class="btn btn-soft btn-sm" id="langShipExport">🚚 تصدير شركة الشحن Excel</button>');
     }
     /* صناديق تحت جدول الطلبات */
@@ -277,14 +364,14 @@
         '<div class="panel" id="langActivity"><div class="db-head"><h3>🧾 سجل نشاط الأدمن</h3></div>' +
         '<div id="langActList"><div class="dash-empty">لسه مفيش نشاط مسجل من الواجهة.</div></div></div>');
     }
-    var orders = [];
+    var orders = [], loadErr = '';
     function load() {
       var get = SB.adminOrdersFull ? SB.adminOrdersFull() : SB.adminOrders();
       return Promise.resolve(get).then(function (rows) {
-        orders = rows || [];
+        orders = rows || []; loadErr = '';
         paintWa(); paintCalls();
         return orders;
-      }).catch(function () { return []; });
+      }).catch(function (e) { loadErr = (e && e.message) || 'خطأ شبكة'; return []; });
     }
     function paintWa() {
       var tb = $('#admOrdTable tbody'); if (!tb) return;
@@ -333,7 +420,7 @@
           esc(o.order_no ? 'DS-' + o.order_no : '') + ' · ' + esc(o.customer_phone || '') +
           (st.result ? ' · آخر نتيجة: ' + esc(st.result) : '') + '</small></div>' +
           '<div style="display:flex;gap:.35rem;flex-wrap:wrap">' +
-          '<a class="btn btn-brand btn-sm" href="tel:' + esc(o.customer_phone || '') + '">📞 اتصال</a>' +
+          '<a class="btn btn-brand btn-sm" href="tel:' + esc(String(o.customer_phone || '').replace(/[^0-9+]/g, '')) + '">📞 اتصال</a>' +
           ['اتأكد', 'مردش', 'طلب تأجيل', 'إلغاء'].map(function (r) {
             return '<button type="button" class="btn btn-soft btn-sm" data-call-res="' + esc(o.id) + '|' + r + '">' + r + '</button>';
           }).join('') + '</div></div>';
@@ -353,9 +440,9 @@
     }
     /* تحذير قبل الشحن من غير تأكيد */
     document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-save]');
+      var b = e.target.closest && e.target.closest('[data-ord-save]');
       if (!b) return;
-      var id = b.getAttribute('data-save');
+      var id = b.getAttribute('data-ord-save');
       var sel = document.querySelector('[data-sel="' + id + '"]');
       if (sel && sel.value === 'تم الشحن') {
         var st = waConfirmState()[id] || {};
@@ -368,8 +455,15 @@
     /* تصدير شركة الشحن */
     var exp = $('#langShipExport');
     if (exp) exp.onclick = function () {
-      load().then(function (rows) {
-        if (!rows.length) return toast('مفيش طلبات للتصدير');
+      load().then(function (allRows) {
+        if (loadErr) return toast('مقدرناش نحمّل الطلبات للتصدير: ' + loadErr);
+        var f = ($('#langShipFilter') || {}).value || 'ready';
+        var rows = allRows.filter(function (o) {
+          if (f === 'all') return true;
+          if (f === 'ready') return ['مؤكد', 'جاري التحضير', 'تم التحضير'].indexOf(o.status || '') >= 0;
+          return (o.status || '') === f;
+        });
+        if (!rows.length) return toast('مفيش طلبات بالحالة دي للتصدير');
         var head2 = ['رقم الأوردر', 'اسم العميل', 'الموبايل', 'المحافظة', 'المدينة', 'العنوان', 'المنتج', 'الكمية', 'الإجمالي', 'الشحن', 'ملاحظات'];
         var body = rows.map(function (o) {
           var items = (o.items && o.items.length) ? o.items.map(function (x) { return x.name + ' ×' + (x.qty || 1); }).join(' + ') : (o.pname || '');
@@ -442,9 +536,9 @@
   function activityHooks() {
     if (!$('#ap-orders')) return;
     document.addEventListener('click', function (e) {
-      var save = e.target.closest && e.target.closest('[data-save]');
+      var save = e.target.closest && e.target.closest('[data-ord-save]');
       if (save) {
-        var id = save.getAttribute('data-save');
+        var id = save.getAttribute('data-ord-save');
         var sel = document.querySelector('[data-sel="' + id + '"]');
         setTimeout(function () { logActivity('غيّر حالة أوردر ' + id + ' إلى ' + (sel ? sel.value : '')); }, 800);
       }
@@ -487,10 +581,15 @@
     }).catch(function () {});
   }
 
+  function initAdminPlus() { adminPlus(); activityHooks(); payoutAdminField(); }
   function init() {
     searchSuggest(); soldCounts(); cartReminder();
     adLibrary(); notifBoost(); payoutSchedule(); calcExtra(); marketerLowStock();
-    adminPlus(); activityHooks(); payoutAdminField();
+    if ($('#ap-orders')) {
+      /* صفحة أدمن: مفيش تحميل طلبات/بيانات قبل نجاح التحقق في admin.js */
+      if (window.__langAdminOk) initAdminPlus();
+      else document.addEventListener('lang-admin-ok', initAdminPlus);
+    }
     if ($('#ordTable')) {
       marketerWaButtons();
       new MutationObserver(marketerWaButtons).observe($('#ordTable'), { childList: true, subtree: true });

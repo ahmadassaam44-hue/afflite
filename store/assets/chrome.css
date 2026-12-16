@@ -90,9 +90,7 @@ header.site{
   font-family:inherit; cursor:pointer; white-space:nowrap; box-shadow:0 4px 12px rgba(15,23,42,.05);
 }
 .head-lang:hover{background:#f8fafc; color:var(--chrome-brand)}
-@media (prefers-color-scheme:dark){
-  .head-lang{background:rgba(255,255,255,.08); border-color:#26352e; color:#e8f1ec}
-}
+
 
 /* أيقونات الهيدر */
 .nav-actions{display:flex; align-items:center; gap:.4rem; flex-wrap:nowrap}
@@ -195,23 +193,8 @@ footer.site-foot .foot-top, .shop-foot .foot-top{
   .foot-bottom{flex-direction:column; gap:.3rem; text-align:center}
 }
 
-/* ---------- دارك مود: نسيب الهيدر فاتح عشان التباين ---------- */
-@media (prefers-color-scheme:dark){
-  header.site{background:rgba(20,27,24,.92); border-bottom-color:#20302a}
-  .logo-name{color:#f1f5f9}
-  .logo-sub{color:#94a3b8}
-  .logo:hover{background:rgba(255,255,255,.06)}
-  .search{background:rgba(255,255,255,.08); border-color:#26352e}
-  .search input{color:#e8f1ec}
-  .nav-actions .ic-btn{background:rgba(255,255,255,.08); border-color:#26352e; color:#e8f1ec}
-  .mainnav{border-top-color:#20302a}
-  .navlink{color:#a7b8ae !important}
-  .shop-top{background:rgba(20,27,24,.92); border-bottom-color:#20302a}
-  .shop-brand{color:#f1f5f9}
-  .shop-search{background:rgba(255,255,255,.08); border-color:#26352e}
-  .shop-search input{color:#e8f1ec}
-  .shop-ic{background:rgba(255,255,255,.08); border-color:#26352e}
-}
+/* الوضع الفاتح مفروض دايماً — مفيش دارك مود (انظر آخر الملف) */
+
 
 /* ============================================================================
    تغليب صريح للتصميم الجديد على أي ستايل قديم (!important)
@@ -237,14 +220,7 @@ footer.site-foot, .shop-foot{
     linear-gradient(180deg,#0b1720 0%,#0a1118 100%) !important;
   border:0 !important;
 }
-@media (prefers-color-scheme:dark){
-  header.site{
-    background:rgba(20,27,24,.94) !important; border-bottom-color:#20302a !important;
-  }
-  header.site .search input{color:#e8f1ec !important; -webkit-text-fill-color:#e8f1ec}
-  header.site .logo-name{color:#f1f5f9 !important}
-  header.site .logo-sub{color:#94a3b8 !important}
-}
+
 
 /* ============================================================================
    تصليح: نص أبيض على خلفية بيضا في أزرار ghost
@@ -878,17 +854,7 @@ img, video, iframe{max-width:100%}
   .filt-card{display:none; position:static}
   .filt-card.open{display:block; margin-bottom:.6rem}
 }
-@media (prefers-color-scheme:dark){
-  .filt-card{background:#151a2e; border-color:#242c47}
-  .filt-head b{color:#e8ecff}
-  .filt-clear{background:#1d2440; border-color:#2b3355; color:#c7cdea}
-  .filt-sec{border-top-color:#242c47}
-  .fc-row{color:#c7cdea}
-  .fc-row:hover{background:#1b2140}
-  .fc-row.on{background:#242a4d; color:#fff}
-  .filt-price input, .sort-box select{background:#151a2e; border-color:#2b3355; color:#e8ecff}
-  .filt-toggle{background:#151a2e; border-color:#2b3355; color:#e8ecff}
-}
+
 
 /* ============================================================================
    هيدر متجر المسوّق: من غير خلفية بنفسجي — الصور واخدة المساحة كلها
@@ -1778,3 +1744,16 @@ header.site .site-logo-img{width:128px !important;height:auto !important;max-hei
 
 /* لوجو الفوتر البنفسجي على بطاقة بيضاء 2026-12-15 */
 .foot-logo-img{background:#fff !important;border-radius:14px !important;padding:6px 10px !important;box-sizing:border-box !important}
+
+/* ============================================================
+   فرض الوضع الفاتح دايماً (2026-12-16): أبيض صريح، ومفيش قلب
+   ألوان مع وضع الجهاز الليلي. التصميم نفسه زي ما هو.
+   ============================================================ */
+:root{color-scheme:light only}
+html{background:#ffffff !important}
+body{background:#ffffff !important}
+input,select,textarea,button{color-scheme:light only}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:#ffffff !important}
+}

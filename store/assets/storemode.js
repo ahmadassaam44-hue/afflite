@@ -203,7 +203,7 @@
   function boot() {
     /* نحفظ كود المسوّق عشان الأوردر يتسجل على متجره */
     try { localStorage.setItem('ds_ref', REF); } catch (e) {}
-    try { document.cookie = 'ds_ref=' + encodeURIComponent(REF) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+    try { document.cookie = 'ds_ref=' + encodeURIComponent(REF) + ';path=/;max-age=' + (30 * 86400); } catch (e) {}
     paintChrome();
     paintStore();
     /* تحديث العدادات لما السلة تتغير */

@@ -62,7 +62,7 @@
   var ST = {
     me: null, profile: null, orders: [], stats: null,
     comms: [], notifs: [], products: [],
-    ordFilter: 'all', ordQuery: '',
+    ordFilter: 'all', ordQuery: '', loadErrs: [], ordersPartial: false, productsErr: '',
     catKey: 'all', catLimit: 36, ordPre: null, ordItems: [],
     faq: [], faqAt: 0, aiHist: [], aiBusy: false
   };
@@ -73,6 +73,16 @@
     });
   }
   function money(v) { try { return SB.money(Number(v) || 0); } catch (e) { return (Number(v) || 0) + ' ج'; } }
+  /* رابط آمن للعرض: http/https أو نسبي بس — javascript:/data: بتتمنع */
+  function safeUrl(v) {
+    var raw = String(v == null ? '' : v).trim();
+    if (!raw || raw.indexOf('\\') >= 0) return '';
+    try {
+      var u = new URL(raw, location.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
   function fmtDate(v) {
     if (!v) return '—';
     var d = new Date(v);
@@ -212,7 +222,6 @@
         Array.prototype.forEach.call(document.querySelectorAll('a[href="wishlist.html"], a[href^="wishlist.html?"]'), function (a) {
           a.setAttribute('href', 'wishlist.html?r=' + encodeURIComponent(p.ref_code));
         });
-        if (window.localStorage) localStorage.setItem('ds_ref', String(p.ref_code).toUpperCase());
       } catch (e) {}
     }
     var txt = 'جرّب المنتجات دي من لانج-lang: ' + (link || '');
@@ -235,11 +244,95 @@
   }
   ['#copyRef', '#copyRef2'].forEach(function (s) { $(s) && $(s).addEventListener('click', copyLink); });
 
+  /* ---------------- كل الطلبات (مش آخر 200) ----------------
+     SB.myOrders بيجيب آخر 200 بس؛ الأرقام لازم من الكل، فبنقرا على دفعات
+     بنفس جلسة المستخدم وصلاحياته (RLS هي اللي تحكم)، ولو فشل بنرجع لآخر 200
+     مع تنبيه ظاهر إن الأرقام جزئية. */
+  function mapOrderRow(o) {
+    o = o || {};
+    return {
+      code: o.id ? ('DS-' + o.id) : (o.order_no ? 'DS-' + o.order_no : ''),
+      customer_name: o.customer_name, total: o.total, status: o.status,
+      created_at: o.created_at,
+      items: (Array.isArray(o.items) && o.items.length) ? o.items : [{ name: o.pname, qty: o.qty, price: o.unit_price }],
+      mk_confirmed: !!o.mk_confirmed, mk_confirmed_at: o.mk_confirmed_at || null,
+      mk_ship_liability: Number(o.mk_ship_liability || 0),
+      ship_eta_days: o.ship_eta_days == null ? null : Number(o.ship_eta_days),
+      ship_fee: Number(o.ship_fee || 0),
+      cashback_mode: o.cashback_mode || 'self', cashback_amount: o.cashback_amount || 0,
+      cb_pay_info: o.cb_pay_info || '',
+      comm_unit: o.comm_unit == null ? null : (Number(o.comm_unit) || 0),
+      pname: o.pname || '', qty: o.qty || 1, unit_price: o.unit_price || 0,
+      city: o.city || '', phone: o.customer_phone || '', ref: o.marketer_ref || '',
+      commission: o.commission || 0, markup: o.markup || 0, id: o.id || '',
+      order_no: o.order_no || null, status_reason: o.status_reason || '',
+      address: o.address || '', note: o.note || '', gov: o.gov || o.city || ''
+    };
+  }
+  function fetchAllOrders(ref) {
+    var cfg = SB.config || {};
+    var sess = (SB.session && SB.session()) || null;
+    if (!cfg.url || !cfg.anon || !sess || !sess.access_token || !ref) {
+      return Promise.reject(new Error('مفيش جلسة/كود تتبع لقراءة كل الطلبات'));
+    }
+    var PAGE = 1000, all = [];
+    function page(off) {
+      var url = cfg.url + '/rest/v1/orders?select=*&marketer_ref=eq.' + encodeURIComponent(ref) +
+        '&order=created_at.desc&limit=' + PAGE + '&offset=' + off;
+      return fetch(url, { headers: { apikey: cfg.anon, Authorization: 'Bearer ' + sess.access_token } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('طلبات: HTTP ' + r.status);
+          return r.json();
+        }).then(function (rows) {
+          rows = Array.isArray(rows) ? rows : [];
+          all = all.concat(rows.map(mapOrderRow));
+          if (rows.length === PAGE && off < 50000) return page(off + PAGE);
+          return all;
+        });
+    }
+    return page(0);
+  }
+  function loadOrdersAll(profile) {
+    var ref = profile && profile.ref_code;
+    if (!ref) return SB.myOrders().then(function (rows) { ST.ordersPartial = false; return rows || []; });
+    return fetchAllOrders(ref).then(function (rows) {
+      ST.ordersPartial = false;
+      return rows;
+    }).catch(function (e) {
+      return SB.myOrders().then(function (rows) {
+        ST.ordersPartial = true;
+        ST.loadErrs.push('مقدرناش نحمّل كل الطلبات (' + ((e && e.message) || e) + ') — الأرقام دي من آخر 200 طلب بس.');
+        return rows || [];
+      });
+    });
+  }
+  function showLoadErrs() {
+    var pane = $('#pane-overview');
+    if (!pane) return;
+    var box = $('#dashLoadErr');
+    if (!ST.loadErrs.length) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'dashLoadErr'; box.className = 'dash-box';
+      pane.insertBefore(box, pane.firstChild);
+    }
+    box.hidden = false;
+    box.innerHTML = '<div class="dash-empty">⚠️ ' + ST.loadErrs.map(esc).join('<br>') +
+      '<br><button type="button" class="btn btn-soft btn-sm" id="dashLoadRetry" style="margin-top:.5rem">حاول تاني</button></div>';
+    var rb = $('#dashLoadRetry');
+    if (rb) rb.onclick = function () { location.reload(); };
+  }
+
   /* ---------------- KPIs ---------------- */
   function paintKpis() {
     var p = ST.profile || {}, s = ST.stats || {};
-    var count = Number(p.orders_count != null ? p.orders_count : (s.orders_count || ST.orders.length)) || 0;
-    var sales = ST.orders.reduce(function (a, o) { return a + (Number(o.total) || 0); }, 0);
+    var count = ST.ordersPartial
+      ? (Number(p.orders_count != null ? p.orders_count : (s.orders_count || ST.orders.length)) || 0)
+      : ST.orders.length;
+    /* المبيعات من غير الملغي والمرتجع */
+    var sales = ST.orders.reduce(function (a, o) {
+      return a + (isCancelled(o.status) ? 0 : (Number(o.total) || 0));
+    }, 0);
     /* العمولة بتتحسب من الطلبات: المعلّقة = مش متسلّمة، المؤكدة = متسلّمة */
     var pendCalc = 0, earnCalc = 0;
     ST.orders.forEach(function (o) {
@@ -249,8 +342,10 @@
       if (isDelivered(o.status)) earnCalc += c; else pendCalc += c;
     });
     var pending = pendCalc || Number(p.pending_commission || s.pending || 0) || 0;
-    var earned = earnCalc || Number(p.confirmed_commission || s.earned || 0) || 0;
     var paid = Number(p.paid_commission || 0) || 0;
+    /* الجاهزة للتحويل = عمولة المتسلّم ناقص اللي اتدفع خلاص (مش شاملة المدفوع) */
+    var earned = earnCalc ? Math.max(0, earnCalc - paid)
+      : (Number(p.confirmed_commission) || 0);
     if ($('#kOrders')) $('#kOrders').textContent = count.toLocaleString('en-US');
     if ($('#kSales')) $('#kSales').textContent = money(sales);
     if ($('#kPending')) $('#kPending').textContent = money(pending);
@@ -269,6 +364,10 @@
     var box = $('#latestOrders');
     if (!box) return;
     var rows = ST.orders.slice(0, 6);
+    if (!rows.length && ST.loadErrs.length) {
+      box.innerHTML = '<div class="dash-empty">⚠️ مقدرناش نحمّل طلباتك — ' + esc(ST.loadErrs[0]) + '</div>';
+      return;
+    }
     box.innerHTML = rows.length ? rows.map(function (o) {
       return '<div class="mini-item"><div><b>' + esc(o.pname || (o.items && o.items[0] && o.items[0].name) || 'طلب') + '</b><br>' +
         '<small>' + esc(o.code || '') + ' · ' + fmtDate(o.created_at) + '</small></div>' +
@@ -299,9 +398,10 @@
       if (!q) return true;
       return (String(o.pname || '') + ' ' + String(o.code || '') + ' ' + String(o.customer_name || '')).toLowerCase().indexOf(q) >= 0;
     });
+    var shown = rows.slice(0, 300); /* الأرقام من الكل، والعرض على دفعات عشان الصفحة ما تتقلش */
     var tb = $('#ordTable tbody');
     if (tb) {
-      tb.innerHTML = rows.length ? rows.map(function (o) {
+      tb.innerHTML = shown.length ? shown.map(function (o) {
         return '<tr class="ord-row" data-ord="' + esc(o.id || o.code || '') + '" title="اضغط للتفاصيل">' +
           '<td dir="ltr" style="text-align:right">' + esc(o.code || '—') + '</td>' +
           '<td>' + esc(o.pname || (o.items && o.items[0] && o.items[0].name) || '—') +
@@ -320,9 +420,12 @@
               : (canConfirm(o) ? '<br><button type="button" class="btn btn-brand btn-sm mk-conf" data-mkconfirm="' + esc(o.id) + '">✅ تم التأكيد</button>' : '')) +
           '</td>' +
           '<td>' + fmtDate(o.created_at) + '</td></tr>';
-      }).join('') : '<tr><td colspan="7" class="dash-empty">مفيش طلبات مطابقة.</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="dash-empty">' +
+        (ST.loadErrs.length && !ST.orders.length ? '⚠️ مقدرناش نحمّل الطلبات — ' + esc(ST.loadErrs[0]) : 'مفيش طلبات مطابقة.') + '</td></tr>';
     }
-    if ($('#ordCount')) $('#ordCount').textContent = 'بنعرض ' + rows.length.toLocaleString('en-US') + ' من ' + ST.orders.length.toLocaleString('en-US') + ' طلب';
+    if ($('#ordCount')) $('#ordCount').textContent = 'بنعرض ' + shown.length.toLocaleString('en-US') +
+      ' من ' + rows.length.toLocaleString('en-US') + ' طلب مطابق (إجمالي طلباتك ' +
+      ST.orders.length.toLocaleString('en-US') + ')' + (rows.length > shown.length ? ' — ابحث أو فلتر عشان توصل لباقي الطلبات' : '');
   }
   $('#ordSearch') && $('#ordSearch').addEventListener('input', function () { ST.ordQuery = this.value.trim(); paintOrders(); });
   $('#ordExport') && $('#ordExport').addEventListener('click', function () {
@@ -619,7 +722,9 @@
     paintCatKpis();
     paintCatChips();
     if (!(ST.products || []).length) {
-      box.innerHTML = '<div class="dash-empty">مفيش منتجات متاحة دلوقتي — جرّب تحديث الصفحة بعد شوية.</div>';
+      box.innerHTML = '<div class="dash-empty">' + (ST.productsErr
+        ? '⚠️ مقدرناش نحمّل المنتجات — ' + esc(ST.productsErr)
+        : 'مفيش منتجات متاحة دلوقتي — جرّب تحديث الصفحة بعد شوية.') + '</div>';
       if ($('#catCount')) $('#catCount').textContent = '';
       if ($('#catMore')) $('#catMore').hidden = true;
       return;
@@ -791,9 +896,9 @@
   }
   var calcTimer = null;
   function paintCalc(save) {
-    var n = Number(($('#cOrders') || {}).value) || 0;
-    var pr = Number(($('#cPrice') || {}).value) || 0;
-    var cm = Number(($('#cComm') || {}).value) || 0;
+    var n = Math.max(0, Number(($('#cOrders') || {}).value) || 0);
+    var pr = Math.max(0, Number(($('#cPrice') || {}).value) || 0);
+    var cm = Math.max(0, Number(($('#cComm') || {}).value) || 0);
     var dv = Number(($('#cDeliv') || {}).value) || 0;
     if (dv < 0) dv = 0; if (dv > 100) dv = 100;
     var delivered = n * dv / 100;
@@ -824,10 +929,10 @@
     var saved = calcRead();
     var apply = function (o) {
       if (!o) return;
-      if (o.orders) $('#cOrders') && ($('#cOrders').value = o.orders);
-      if (o.price) $('#cPrice') && ($('#cPrice').value = o.price);
-      if (o.comm) $('#cComm') && ($('#cComm').value = o.comm);
-      if (o.deliv) $('#cDeliv') && ($('#cDeliv').value = o.deliv);
+      if (o.orders) $('#cOrders') && ($('#cOrders').value = Math.max(0, Number(o.orders) || 0));
+      if (o.price) $('#cPrice') && ($('#cPrice').value = Math.max(0, Number(o.price) || 0));
+      if (o.comm) $('#cComm') && ($('#cComm').value = Math.max(0, Number(o.comm) || 0));
+      if (o.deliv) $('#cDeliv') && ($('#cDeliv').value = Math.min(100, Math.max(0, Number(o.deliv) || 0)));
       paintCalc(false);
     };
     apply(saved);
@@ -853,7 +958,7 @@
       if (diff <= 1) day++;
       if (diff <= 7) week++;
       if (diff <= 30) month++;
-      sales += Number(o.total) || 0;
+      if (!isCancelled(o.status)) sales += Number(o.total) || 0;
       if (isDelivered(o.status)) deliv++;
       if (isConfirmed(o.status)) conf++;
     });
@@ -864,7 +969,7 @@
     set('#rToday', day.toLocaleString('en-US'));
     set('#rWeek', week.toLocaleString('en-US'));
     set('#rMonth', month.toLocaleString('en-US'));
-    set('#rAll', os.length.toLocaleString('en-US'));
+    set('#rAll', (ST.ordersPartial && Number(p.orders_count) ? Number(p.orders_count) : os.length).toLocaleString('en-US'));
     set('#rPaid', money(paid));
     set('#rSales', money(sales));
     set('#rProfit', money(confirmed + paid));
@@ -923,7 +1028,7 @@
   /* لينك الإشعار: من القاعدة لو موجود، وإلا من نوع الإشعار */
   function notifHref(n) {
     if (!n) return '';
-    var l = String(n.link || '').trim();
+    var l = safeUrl(n.link);
     if (l) return l;
     var t = String((n.title || '') + ' ' + (n.body || ''));
     if (/سحب|محفظة|تحويل|بونص/.test(t)) return 'marketer.html#wallet';
@@ -1313,10 +1418,15 @@
   });
 
   function refreshOrders() {
-    SB.myOrders().then(function (rows) {
+    loadOrdersAll(ST.profile).then(function (rows) {
       ST.orders = rows || [];
+      showLoadErrs();
       paintKpis(); paintLatest(); paintOrders(); paintReports(); paintWallet();
-    }).catch(function () {});
+    }).catch(function (e) {
+      ST.loadErrs = ['مقدرناش نحدّث الطلبات: ' + ((e && e.message) || e)];
+      showLoadErrs(); paintLatest(); paintOrders();
+      toast('مقدرناش نحدّث الطلبات — شوف التنبيه فوق');
+    });
   }
 
   /* ---------------- تفاصيل الأوردر (بسبب الإلغاء/المرتجع) ---------------- */
@@ -1425,7 +1535,9 @@
           '<div class="req-top"><b>' + esc(r.name || 'منتج') + '</b>' +
             '<span class="tag ' + (REQ_STATUS_CLASS[r.status] || 'pending') + '">' + esc(r.status || 'قيد المراجعة') + '</span></div>' +
           (r.note ? '<p class="req-note">' + esc(r.note) + '</p>' : '') +
-          (r.link ? '<a class="req-link" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(String(r.link).slice(0, 60)) + '</a>' : '') +
+          (r.link ? (safeUrl(r.link)
+            ? '<a class="req-link" href="' + esc(safeUrl(r.link)) + '" target="_blank" rel="noopener noreferrer">' + esc(String(r.link).slice(0, 60)) + '</a>'
+            : '<span class="req-link" dir="ltr">' + esc(String(r.link).slice(0, 60)) + '</span>') : '') +
           (r.admin_reply ? '<div class="req-reply"><b>رد الأدمن:</b> ' + esc(r.admin_reply) + '</div>' : '<div class="req-wait">مستني رد الأدمن…</div>') +
           '<small class="req-date">' + fmtDate(r.created_at) + '</small></div>';
       }).join('') : '<div class="dash-empty">مفيش طلبات منتجات لحد الآن.</div>';
@@ -1538,7 +1650,13 @@
   function paintWallet() {
     if (!window.SB || !SB.myWallet) return;
     SB.myWallet().then(function (w) {
-      if (!w) return;
+      if (!w) {
+        ['#wPending', '#wConfirmed', '#wPaid', '#wAvailable'].forEach(function (id) {
+          if ($(id)) $(id).textContent = '—';
+        });
+        if ($('#payState')) $('#payState').textContent = '⚠️ مقدرناش نحمّل أرقام المحفظة — حدّث الصفحة';
+        return;
+      }
       var set = function (id, v) { var el = $(id); if (el) el.textContent = money(v); };
       set('#wPending', w.pending); set('#wConfirmed', w.confirmed);
       set('#wPaid', w.paid); set('#wAvailable', w.available);
@@ -1547,7 +1665,9 @@
       if ($('#bonusHold') && w.hold_days != null) {
         $('#bonusHold').textContent = 'عمولتك بتتأكد فور التسليم — والكاش باك بيتاح بعد ' + w.hold_days + ' يوم من التسليم';
       }
-    }).catch(function () {});
+    }).catch(function (e) {
+      if ($('#payState')) $('#payState').textContent = '⚠️ مقدرناش نحمّل المحفظة: ' + ((e && e.message) || e);
+    });
     paintPayouts();
     paintBonus();
     paintMoneySummary();
@@ -1569,7 +1689,12 @@
   function paintBonus() {
     if (!SB.myBonus) return;
     SB.myBonus().then(function (b) {
-      if (!b) return;
+      if (!b) {
+        if ($('#bnDaily')) $('#bnDaily').textContent = '—';
+        if ($('#bnMonthly')) $('#bnMonthly').textContent = '—';
+        if ($('#bonusHold')) $('#bonusHold').textContent = '⚠️ مقدرناش نحمّل البونص — حدّث الصفحة';
+        return;
+      }
       var d = b.daily || {}, m = b.monthly || {};
       if ($('#bnDaily')) $('#bnDaily').textContent = money(d.amount || 0);
       if ($('#bnMonthly')) $('#bnMonthly').textContent = money(m.amount || 0);
@@ -1611,7 +1736,12 @@
   function paintMoneySummary() {
     if (!window.SB || !SB.myMoneySummary) return;
     SB.myMoneySummary().then(function (d) {
-      if (!d || !d.ok) return;
+      if (!d || !d.ok) {
+        var tb0 = $('#moneyRows');
+        if (tb0) tb0.innerHTML = '<tr><td colspan="6" class="dash-empty">⚠️ مقدرناش نحسب ملخص الفلوس — حدّث الصفحة بعد شوية.</td></tr>';
+        if ($('#moneyAt')) $('#moneyAt').textContent = 'التحميل فشل';
+        return;
+      }
       var tb = $('#moneyRows');
       if (tb) {
         tb.innerHTML = moneyRow('النهاردة', d.today, 'today') +
@@ -1627,7 +1757,10 @@
         var t = new Date();
         $('#moneyAt').textContent = 'آخر تحديث ' + t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
       }
-    }).catch(function () {});
+    }).catch(function (e) {
+      var tb1 = $('#moneyRows');
+      if (tb1) tb1.innerHTML = '<tr><td colspan="6" class="dash-empty">⚠️ مقدرناش نحسب ملخص الفلوس: ' + esc((e && e.message) || e) + '</td></tr>';
+    });
   }
 
   function paintPayouts() {
@@ -2050,6 +2183,7 @@
   /* ---------------- تشغيل ---------------- */
   /* شاشة دخول جوّه اللوحة بدل التحويل — مفيش شاشة بيضا في أي حالة */
   function showGate() {
+    var chip = $('#roleChip'); if (chip) chip.hidden = true;
     var quickNav = $('#mktBottomNav');
     if (quickNav) quickNav.hidden = true;
     var side = $('#dashSide');
@@ -2073,6 +2207,7 @@
   }
 
   function showAdminOnly() {
+    var chip = $('#roleChip'); if (chip) chip.hidden = true;
     var quickNav = $('#mktBottomNav');
     if (quickNav) quickNav.hidden = true;
     var side = $('#dashSide');
@@ -2142,11 +2277,23 @@
     var initial = (location.hash || '').replace('#', '') || 'overview';
     go(initial, true);
 
-    try {
-      var r = await Promise.all([SB.myProfile(), SB.myOrders(), SB.myCommissions(), SB.myNotifs()]);
-      ST.profile = r[0]; ST.orders = r[1] || []; ST.comms = r[2] || []; ST.notifs = r[3] || [];
-    } catch (e) {}
+    ST.loadErrs = [];
+    try { ST.profile = await SB.myProfile(); }
+    catch (e) { ST.loadErrs.push('مقدرناش نحمّل بيانات حسابك: ' + ((e && e.message) || e)); }
+    if (!ST.profile && _realRole === 'marketer') {
+      ST.loadErrs.push('بيانات حساب المسوّق ما اتحملتش — الأرقام ممكن تبقى ناقصة، حدّث الصفحة.');
+    }
+    try { ST.orders = await loadOrdersAll(ST.profile); }
+    catch (e) { ST.orders = []; ST.loadErrs.push('مقدرناش نحمّل طلباتك: ' + ((e && e.message) || e)); }
+    try { ST.comms = (await SB.myCommissions()) || []; }
+    catch (e) { ST.comms = []; ST.loadErrs.push('مقدرناش نحمّل العمولات: ' + ((e && e.message) || e)); }
+    try { ST.notifs = (await SB.myNotifs()) || []; }
+    catch (e) { ST.notifs = []; ST.loadErrs.push('مقدرناش نحمّل الإشعارات: ' + ((e && e.message) || e)); }
+    /* شارة «حساب مسوّق» تظهر بس بعد التأكد إنه مسوّق فعلاً */
+    var chip = $('#roleChip');
+    if (chip) chip.hidden = !(_realRole === 'marketer' || (ST.profile && ST.profile.ref_code));
 
+    showLoadErrs();
     paintIdentity(); paintKpis(); paintLatest(); paintOrders(); paintComms(); paintNotifs(); paintProfile(); paintTrack();
     setInterval(refreshNotifs, 60000);
     setInterval(paintMoneySummary, 60000);   /* الفلوس بتتحدّث لوحدها كل دقيقة */
@@ -2186,12 +2333,20 @@
       var stats = await SB.myStats();
       ST.stats = stats || null;
       paintKpis();
-    } catch (e) {}
+    } catch (e) {
+      ST.loadErrs.push('مقدرناش نحمّل إحصائياتك: ' + ((e && e.message) || e));
+      showLoadErrs();
+    }
     try {
       var all = await SB.allProducts();
       ST.products = (all || []).filter(function (p) { return String(p.name || '').trim(); });
+      ST.productsErr = '';
       paintCatalog(); paintReports(); paintAiPicks(); paintOrderPicks(); paintTrack();
-    } catch (e) { paintCatalog(); }
+    } catch (e) {
+      ST.productsErr = (e && e.message) || String(e);
+      ST.loadErrs.push('مقدرناش نحمّل منتجات الكتالوج: ' + ST.productsErr);
+      showLoadErrs(); paintCatalog();
+    }
 
     window.addEventListener('hashchange', function () { go((location.hash || '').replace('#', '') || 'overview', true); });
    } catch (err) {

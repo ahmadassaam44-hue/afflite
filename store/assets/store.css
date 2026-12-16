@@ -550,3 +550,16 @@ footer .site-foot p, .site-foot li{line-height:1.95}
 .shop-card .card-chip{font-size:.66rem; padding:.08rem .4rem}
 
 /* redeploy */
+
+/* ============================================================
+   فرض الوضع الفاتح دايماً (2026-12-16): أبيض صريح، ومفيش قلب
+   ألوان مع وضع الجهاز الليلي. التصميم نفسه زي ما هو.
+   ============================================================ */
+:root{color-scheme:light only}
+html{background:#ffffff !important}
+body{background:#ffffff !important}
+input,select,textarea,button{color-scheme:light only}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:#ffffff !important}
+}
