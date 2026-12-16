@@ -1,6 +1,6 @@
 /* Service Worker — لانج: شبكة أولًا للصفحات والأصول حتى لا تظهر أسعار/مخزون قديمة.
    الكاش للصور والأصول المرقّمة بالإصدار فقط؛ صفحات الحساب والسلة والطلب والمسوق والهبوط شبكة فقط. */
-var V = 'lang-v20261216l';
+var V = 'lang-v20261216m';
 var SHELL = [
   './index.html', './products.html', './category.html', './affiliate.html', './how.html',
   './privacy.html', './terms.html', './returns.html', './support.html', './404.html',

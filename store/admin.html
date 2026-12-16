@@ -10,26 +10,26 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="لانج افلييت" />
-<meta property="og:title" content="إعدادات الموقع (أدمن) | لانج-lang" />
+<meta property="og:title" content="لوحة الأدمن | لانج-lang" />
 <meta property="og:description" content="لوحة إدارة لانج-lang." />
 <meta property="og:url" content="https://lang.great-site.net/admin.html" />
 <meta property="og:image" content="https://lang.great-site.net/assets/lang-logo-purple.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>إعدادات الموقع (أدمن) | لانج-lang</title>
+<title>لوحة الأدمن | لانج-lang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261216l" />
-<link rel="stylesheet" href="assets/theme.css?v=20261216l" />
-<link rel="stylesheet" href="assets/store.css?v=20261216l" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20261216m" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216m" />
+<link rel="stylesheet" href="assets/store.css?v=20261216m" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216l" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216l" />
-<link rel="stylesheet" href="assets/dash.css?v=20261216l" />
-<link rel="stylesheet" href="assets/chrome.css?v=20261216l" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216m" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216m" />
+<link rel="stylesheet" href="assets/dash.css?v=20261216m" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216m" />
 </head>
 <body class="adm-body" data-page="admin">
 <div class="adm-mask" id="admMask"></div>
@@ -38,7 +38,7 @@
   <aside class="adm-side" id="admSide" aria-label="قائمة الإدارة">
     <div class="adm-brand">
       <a class="ds-logo" href="index.html" aria-label="المتجر">
-        <img src="assets/lang-logo-purple.png?v=20261216l" alt="Lang Affiliate" class="dash-logo-img" width="76" height="56" />
+        <img src="assets/lang-logo-purple.png?v=20261216m" alt="Lang Affiliate" class="dash-logo-img" width="76" height="56" />
         <span><b>لانج افلييت</b><small>لوحة الأدمن</small></span>
       </a>
       <button type="button" class="ds-close" id="admClose" aria-label="إغلاق القائمة">✕</button>
@@ -50,7 +50,7 @@
       <button type="button" class="adm-tab" data-t="orders"><span class="ic">🧾</span><span>الطلبات</span><em class="pill-n" id="admMsgBadge" hidden></em></button>
       <button type="button" class="adm-tab" data-t="customers"><span class="ic">👥</span><span>العملاء</span></button>
       <button type="button" class="adm-tab" data-t="accounts"><span class="ic">🔑</span><span>الحسابات والأرقام</span></button>
-      <button type="button" class="adm-tab" data-t="marketers"><span class="ic">🧑‍💼</span><span>المسوّقين</span></button>
+      <button type="button" class="adm-tab" data-t="marketers"><span class="ic" aria-hidden="true">👔</span><span>المسوّقين</span></button>
       <button type="button" class="adm-tab" data-t="stores"><span class="ic">🏪</span><span>المتاجر</span></button>
       <button type="button" class="adm-tab" data-t="landings"><span class="ic">🔗</span><span>صفحات الهبوط</span></button>
       <button type="button" class="adm-tab" data-t="products"><span class="ic">➕</span><span>إضافة منتج</span></button>
@@ -58,13 +58,13 @@
       <button type="button" class="adm-tab" data-t="shipping"><span class="ic">🚚</span><span>أسعار الشحن</span></button>
 
       <p class="ds-sec">المسوّقون</p>
-      <button type="button" class="adm-tab" data-t="payouts"><span class="ic">💸</span><span>سحب العمولات</span><em class="pill-n" id="payCount">0</em></button>
+      <button type="button" class="adm-tab" data-t="payouts"><span class="ic">💸</span><span>سحب العمولات</span><em class="pill-n" id="payCount" hidden></em></button>
       <button type="button" class="adm-tab" data-t="cashback"><span class="ic">💚</span><span>كاش باك العملاء</span></button>
-      <button type="button" class="adm-tab" data-t="requests"><span class="ic">📦</span><span>طلبات المنتجات</span><em class="pill-n" id="reqCount">0</em></button>
+      <button type="button" class="adm-tab" data-t="requests"><span class="ic">📦</span><span>طلبات المنتجات</span><em class="pill-n" id="reqCount" hidden></em></button>
 
       <p class="ds-sec">الإعدادات</p>
       <button type="button" class="adm-tab" data-t="site"><span class="ic">⚙️</span><span>بيانات الموقع</span></button>
-      <button type="button" class="adm-tab" data-t="faq"><span class="ic">💬</span><span>أسئلة وأجوبة الدعم</span><em class="pill-n" id="faqCount">0</em></button>
+      <button type="button" class="adm-tab" data-t="faq"><span class="ic">💬</span><span>أسئلة وأجوبة الدعم</span><em class="pill-n" id="faqCount" hidden></em></button>
       <button type="button" class="adm-tab" data-t="ai" style="display:none"><span class="ic">🤖</span><span>إعدادات المساعد</span></button>
 
       <a class="adm-tab adm-link" href="index.html"><span class="ic">🏠</span><span>المتجر</span></a>
@@ -80,7 +80,7 @@
         <div class="adm-notif">
           <button type="button" class="btn btn-soft btn-sm" id="admNotifBtn" aria-label="الإشعارات" title="الإشعارات">🔔<span class="adm-badge" id="admNotifBadge"></span></button>
           <div class="adm-npop" id="admNotifPop" hidden>
-            <div class="adm-npop-h">الإشعارات</div>
+            <div class="adm-npop-h"><span>الإشعارات</span><small id="admNotifSummary"></small></div>
             <div class="adm-npop-b" id="admNotifList"><div class="hint" style="padding:.6rem">بنحمّل…</div></div>
           </div>
         </div>
@@ -137,7 +137,7 @@
           <label>الإيميل<input id="acEmail" type="email" dir="ltr" placeholder="name@mail.com" required /></label>
           <label>الموبايل<input id="acPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" / maxlength="11" /></label>
           <label>الاسم<input id="acName" type="text" placeholder="اسم صاحب الحساب" /></label>
-          <label>الباسورد (لو حساب جديد أو عايز تغيّره)<input id="acPass" type="password" dir="ltr" placeholder="8 حروف على الأقل" autocomplete="new-password" /></label>
+          <label>الباسورد (جديد/تغيير)<input id="acPass" type="password" dir="ltr" placeholder="8 حروف على الأقل" autocomplete="new-password" minlength="8" /></label>
           <label>الصلاحية
             <select id="acRole"><option value="user">حساب عادي</option><option value="admin">أدمن</option></select>
           </label>
@@ -338,13 +338,13 @@
         <h2 style="grid-column:1/-1; margin:0 0 .3rem; font-family:var(--font-head); font-size:1.1rem">إعدادات المساعد</h2>
         <div class="full" id="aiWarn" hidden style="background:#fff4f2; border:1px solid #ffd9d2; color:#b42318; border-radius:12px; padding:.6rem .8rem; font-weight:800; font-size:.85rem; line-height:1.9">
           ⚠️ مفتاح المساعد مش محفوظ في قاعدة البيانات — الصق المفتاح في خانة API Key تحت واضغط «حفظ الإعدادات»، وبعدها اضغط «اختبار الاتصال».
-          <br />الرابط والموديل متسجّلين بالفعل: <b dir="ltr">https://openrouter.ai/api/v1</b> · <b dir="ltr">meta/muse-ember-1.1:free</b>
+          <br />اتأكد إن الرابط والموديل والمفتاح من نفس المزوّد قبل الحفظ.
         </div>
         <label class="full">Base URL
           <input id="aiBase" type="url" dir="ltr" style="text-align:left" placeholder="https://openrouter.ai/api/v1" />
         </label>
         <label class="full">API Key
-          <input id="aiKey" type="password" dir="ltr" style="text-align:left" placeholder="sk-or-v1-… (سيبه فاضي لو المفتاح محفوظ)" autocomplete="off" />
+          <input id="aiKey" type="password" dir="ltr" style="text-align:left" placeholder="سيبه فاضي لو المفتاح محفوظ" autocomplete="off" />
         </label>
         <label>الموديل
           <input id="aiModel" type="text" dir="ltr" style="text-align:left" placeholder="meta/muse-ember-1.1:free" />
@@ -399,7 +399,7 @@
             <small>مثال صورة: https://x.com/a.jpg|products.html — أو منتج: product:معرّف-المنتج. العنوان النصي غير مستخدم.</small>
             <textarea id="stHeroItems" rows="3" dir="ltr" placeholder="https://x.com/a.jpg|products.html&#10;product:معرّف-المنتج"></textarea>
           </label>
-          <label class="full">نص الشحن<input id="stShipN" type="text" placeholder="الشحن لكل المحافظات من 1 لـ 3 أيام" /></label>
+          <label class="full">نص الشحن<input id="stShipN" type="text" placeholder="الشحن لكل المحافظات من 2 لـ 5 أيام" /></label>
           <label class="full">نص الدفع<input id="stPayN" type="text" placeholder="الدفع عند الاستلام" /></label>
           <label class="full">سطر الفوتر<input id="stFootN" type="text" placeholder="شحن لكل المحافظات — دفع عند الاستلام — أسعار واضحة وطلب في دقيقة" /></label>
           <label class="full">حد الشحن المجاني (جنيه) — 0 = مقفول
@@ -589,11 +589,11 @@
   </div>
 </div>
 
-<script src="assets/eg-cities.js?v=20261216l"></script>
-<script src="assets/i18n.js?v=20261216l"></script>
-<script src="assets/sb.js?v=20261216l"></script>
-<script src="assets/store.js?v=20261216l"></script>
-<script src="assets/admin.js?v=20261216l"></script>
+<script src="assets/eg-cities.js?v=20261216m"></script>
+<script src="assets/i18n.js?v=20261216m"></script>
+<script src="assets/sb.js?v=20261216m"></script>
+<script src="assets/store.js?v=20261216m"></script>
+<script src="assets/admin.js?v=20261216m"></script>
 <script>
 /* حرس الصفحة البيضا — لو الصفحة مظهرتش بعد 7 ثواني بنعرض كارت واضح بدل شاشة فاضية */
 (function(){
@@ -619,6 +619,6 @@
   window.addEventListener('unhandledrejection', function(){ setTimeout(fire, 1500); });
 })();
 </script>
-<script src="assets/lang-plus.js?v=20261216l"></script>
+<script src="assets/lang-plus.js?v=20261216m"></script>
 </body>
 </html>

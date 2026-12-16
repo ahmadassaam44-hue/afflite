@@ -808,7 +808,7 @@ details > p{line-height:1.95; margin:.5rem 0 .25rem}
 /* ===== إشعارات الأدمن في التوب بار ===== */
 .adm-notif{position:relative; display:inline-flex}
 .adm-notif [id="admNotifBtn"]{position:relative; display:inline-flex; align-items:center; gap:.25rem}
-.adm-badge{position:absolute; top:-4px; inset-inline-end:-4px; min-width:17px; height:17px; padding:0 4px;
+.adm-badge{position:absolute; top:-2px; inset-inline-end:-2px; z-index:2; min-width:17px; height:17px; padding:0 4px;
   border-radius:999px; background:#ef4444; color:#fff; font-size:.65rem; font-weight:900;
   display:none; place-items:center; line-height:17px; text-align:center}
 .adm-badge.on{display:grid}
@@ -945,3 +945,19 @@ input,select,textarea,button{color-scheme:light only}
   :root{color-scheme:light only}
   html,body{background:#ffffff !important}
 }
+
+/* ستراكشر لوحة الأدمن: شارات وبيانات موقع من غير تغيير تصميم */
+.pill-n[hidden]{display:none !important}
+.adm-side .adm-tab .ic{line-height:1; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.adm-npop-h{display:flex; align-items:center; justify-content:space-between; gap:.6rem}
+.adm-npop-h small{color:#7b8199; font-size:.72rem; font-weight:800}
+#ap-site .ask-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem}
+#ap-site .ask-grid label{display:flex; flex-direction:column; gap:.35rem; min-width:0; font-size:.88rem; font-weight:800; color:var(--muted)}
+#ap-site .ask-grid label.full{grid-column:1/-1}
+#ap-site .ask-grid input,#ap-site .ask-grid textarea{width:100%; min-width:0; box-sizing:border-box; border:1px solid var(--line); border-radius:9px; padding:.62rem .7rem; font-family:var(--font); font-size:.95rem; background:var(--surface); color:var(--ink); font-weight:600}
+#ap-site .ask-grid textarea{min-height:86px; resize:vertical; line-height:1.7}
+#ap-site .ask-grid small{font-weight:700; line-height:1.7}
+#acForm label{min-width:0}
+#acForm input,#acForm select{width:100%; min-width:0; box-sizing:border-box}
+@media (max-width:700px){#ap-site .ask-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.adm-main .dash-top-actions{padding-top:.35rem}}
