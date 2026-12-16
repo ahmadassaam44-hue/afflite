@@ -1,8 +1,8 @@
 {
- "at": "2026-12-16T22:50:14Z",
+ "at": "2026-12-16T22:55:34Z",
  "targets": {
   "lang": {
-   "at": "2026-12-16T22:50:14Z",
+   "at": "2026-12-16T22:55:34Z",
    "uploaded": 0,
    "failed": [],
    "checks": {},
@@ -11,16 +11,9 @@
     "user": true,
     "pass": true
    },
-   "rootdirs": [
-    ".",
-    "..",
-    "egytvpro.ct.ws",
-    "dailystore.great-site.net",
-    "lang.great-site.net",
-    "htdocs"
-   ],
+   "rootdirs": [],
    "lang_domain_dirs": [],
-   "error": "Lang document root unavailable: "
+   "error": "Lang document root unavailable: EOF occurred in violation of protocol (_ssl.c:2554)"
   }
  },
  "uploaded": 0,
