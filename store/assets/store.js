@@ -1219,11 +1219,16 @@
     'ذهبي': '#d4af37', 'gold': '#d4af37',
     'فضي': '#c0c4cc', 'silver': '#c0c4cc',
     'كحلي': '#1e293b', 'nabi': '#1e293b', 'navy': '#1e293b',
-    'برتقالي': '#f97316', 'orange': '#f97316'
+    'برتقالي': '#f97316', 'orange': '#f97316',
+    'سماوي': '#38bdf8', 'sky blue': '#38bdf8', 'لبني': '#7dd3fc', 'بينك': '#ec4899',
+    'موف': '#c084fc', 'نبيتي': '#881337', 'زيتي': '#4d7c0f', 'كريمي': '#fef3c7',
+    'navy blue': '#1e293b', 'silvery': '#c0c4cc'
   };
   function colorHex(v) {
     var k = String(v == null ? '' : v).replace(/[ًٌٍَُِّْـ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    return COLOR_HEX[k] || '';
+    if (COLOR_HEX[k]) return COLOR_HEX[k];
+    for (var name in COLOR_HEX) { if (k.indexOf(name) >= 0) return COLOR_HEX[name]; }
+    return '';
   }
   function chipsOf(list, max, withDot) {
     var arr = (Array.isArray(list) ? list : []).map(function (x) { return String(x == null ? '' : x).trim(); }).filter(Boolean);
@@ -1453,7 +1458,8 @@
             return '<button type="button" class="pdp-chip" data-var-size="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '';
       var colorsHtml = (p.colors && p.colors.length)
         ? '<div class="pdp-opts"><b>' + T('pd.colors','الألوان') + '</b>' + p.colors.map(function (x) {
-            return '<button type="button" class="pdp-chip" data-var-color="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '';
+            var hx = colorHex(x);
+            return '<button type="button" class="pdp-chip" data-var-color="' + esc(x) + '">' + (hx ? '<span class="pdp-dot" style="background:' + hx + '"></span>' : '') + esc(x) + '</button>'; }).join('') + '</div>' : '';
       var faq = [
         ['إزاي أطلب المنتج؟', 'اختار الكمية اللي تحبها واضغط «اطلب الآن»، اكتب اسمك ورقمك ومحافظتك، وإحنا بنكلمك لتأكيد الطلب.'],
         ['الدفع إزاي؟', 'الدفع عند الاستلام — مفيش دفع أونلاين ولا فيزا. بتدفع للمندوب لما المنتج يوصلك.'],

@@ -19,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261216h" />
-<link rel="stylesheet" href="assets/store.css?v=20261216h" />
+<link rel="stylesheet" href="assets/style.css?v=20261216i" />
+<link rel="stylesheet" href="assets/store.css?v=20261216i" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216h" />
-<link rel="stylesheet" href="assets/theme.css?v=20261216h" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216i" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216i" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -126,7 +126,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20261216h" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216i" />
 </head>
 <body data-page="shop">
 
@@ -227,11 +227,11 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 
 <footer class="shop-cfoot" id="shopFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20261216h"></script>
-<script src="assets/i18n.js?v=20261216h"></script>
-<script src="assets/pixels.js?v=20261216h"></script>
-<script src="assets/storefoot.js?v=20261216h"></script>
-<script src="assets/sb.js?v=20261216h"></script>
+<script src="assets/eg-cities.js?v=20261216i"></script>
+<script src="assets/i18n.js?v=20261216i"></script>
+<script src="assets/pixels.js?v=20261216i"></script>
+<script src="assets/storefoot.js?v=20261216i"></script>
+<script src="assets/sb.js?v=20261216i"></script>
 <script>
 (function () {
   'use strict';
@@ -268,7 +268,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
       : '<option value="">اختار المحافظة الأول</option>';
   }
 
-  var COLORS = {'اسود':'#111827','أسود':'#111827','ابيض':'#f8fafc','أبيض':'#f8fafc','احمر':'#e11d48','أحمر':'#e11d48','ازرق':'#2563eb','أزرق':'#2563eb','اخضر':'#16a34a','أخضر':'#16a34a','اصفر':'#eab308','أصفر':'#eab308','رمادي':'#6b7280','بني':'#92400e','بيج':'#e7d3b3','وردي':'#ec4899','بنفسجي':'#8b5cf6','تركواز':'#14b8a6','ذهبي':'#d4af37','فضي':'#c0c4cc','كحلي':'#1e293b','برتقالي':'#f97316'};
+  var COLORS = {'اسود':'#111827','أسود':'#111827','ابيض':'#f8fafc','أبيض':'#f8fafc','احمر':'#e11d48','أحمر':'#e11d48','ازرق':'#2563eb','أزرق':'#2563eb','اخضر':'#16a34a','أخضر':'#16a34a','اصفر':'#eab308','أصفر':'#eab308','رمادي':'#6b7280','بني':'#92400e','بيج':'#e7d3b3','وردي':'#ec4899','بنفسجي':'#8b5cf6','تركواز':'#14b8a6','ذهبي':'#d4af37','فضي':'#c0c4cc','كحلي':'#1e293b','برتقالي':'#f97316','سماوي':'#38bdf8','لبني':'#7dd3fc','بينك':'#ec4899','موف':'#c084fc','نبيتي':'#881337','زيتي':'#4d7c0f','كريمي':'#fef3c7'};
   function chipList(list, max, dot) {
     var a = (Array.isArray(list) ? list : []).map(function (x) { return String(x == null ? '' : x).trim(); }).filter(Boolean);
     if (!a.length) return '';
@@ -276,7 +276,9 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
     a.forEach(function (x) { var k = x.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(x); } });
     var head = out.slice(0, max || 3), rest = out.length - head.length;
     return head.map(function (x) {
-      var hex = dot ? (COLORS[x] || COLORS[x.replace(/[ًٌٍَُِّْـ]/g, '')] || '') : '';
+      var hex = '';
+      if (dot) { var kk = x.replace(/[ًٌٍَُِّْـ]/g, ''); hex = COLORS[x] || COLORS[kk] || '';
+        if (!hex) for (var cn in COLORS) { if (kk.indexOf(cn) >= 0) { hex = COLORS[cn]; break; } } }
       var label = (dot && window.I18N && I18N.color) ? I18N.color(x) : x;
       return '<span class="card-chip' + (dot ? ' dot' : '') + '"' + (hex ? ' style="--c:' + hex + '"' : '') + '>' + esc(label) + '</span>';
     }).join('') + (rest > 0 ? '<span class="card-chip more">+' + rest + '</span>' : '');
@@ -715,6 +717,6 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
   loadShop();
 })();
 </script>
-<script src="assets/lang-plus.js?v=20261216h"></script>
+<script src="assets/lang-plus.js?v=20261216i"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Service Worker — لانج: كاش للصفحات العامة والأصول فقط، ممنوع صفحات الحساب والأدمن والمسوق. */
-var V = 'lang-v20261216e';
+var V = 'lang-v20261216f';
 var SHELL = [
   './index.html', './products.html', './product.html', './category.html', './shop.html',
   './affiliate.html', './how.html', './privacy.html', './terms.html', './returns.html',
