@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: store-deploy-lang
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -151,21 +155,26 @@ jobs:
                           if ok: sent.append(base.replace(root or '','')+'/'+rel)
                           else: failed.append([target,last])
                           time.sleep(0.02)
-              # Remove only stale product SEO pages under /htdocs/p (products deleted 2026-12-15).
+              # Remove only stale product SEO pages under /htdocs/p: remote pages
+              # whose file no longer exists in store/p. Current product pages stay.
               removal=[]
               try:
                   pdir=posixpath.join(root or '/','p')
+                  local_pages=set()
+                  if os.path.isdir('store/p'):
+                      local_pages={f for f in os.listdir('store/p') if f.endswith('.html')}
                   try: names=ftp.nlst(pdir)
                   except Exception: names=[]
                   for nm in names:
                       base=posixpath.basename(nm.rstrip('/'))
-                      if base.endswith('.html'):
+                      if base.endswith('.html') and base not in local_pages:
                           try:
                               ftp.delete(posixpath.join(pdir,base)); removal.append('p/'+base)
                           except Exception as e:
                               failed.append([posixpath.join(pdir,base),'stale delete: '+str(e)[:80]])
-                  try: ftp.rmd(pdir)
-                  except Exception: pass
+                  if not local_pages:
+                      try: ftp.rmd(pdir)
+                      except Exception: pass
               except Exception as e:
                   failed.append(['p/','stale cleanup: '+str(e)[:80]])
               checks={}
@@ -217,6 +226,8 @@ jobs:
                               try:
                                   target=posixpath.join(root or '/',rel)
                                   folder=posixpath.dirname(target)
+                                  try: ftp.mkd(folder)
+                                  except Exception: pass
                                   # Restore ordinary owner-writable permissions if old assets were locked.
                                   for cmd in ['SITE CHMOD 755 '+folder,'SITE CHMOD 644 '+target]:
                                       try: ftp.sendcmd(cmd)
