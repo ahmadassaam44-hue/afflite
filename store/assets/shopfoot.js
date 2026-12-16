@@ -33,6 +33,7 @@
           '<a href="returns.html">' + esc(T('foot.returns', 'الاستبدال والاسترجاع')) + '</a>' +
           '<a href="cash.html">' + esc(T('foot.cash', 'استلام الكاش باك')) + '</a>' +
           '<a href="privacy.html">' + esc(T('foot.privacy', 'الخصوصية')) + '</a>' +
+          '<a href="terms.html">الشروط والأحكام</a>' +
         '</div>' +
       '</div>' +
       '<div class="foot-bottom wrap"><span>' + esc(T('foot.rights', '© 2026 لانج-lang — كل الحقوق محفوظة')) + '</span></div>';

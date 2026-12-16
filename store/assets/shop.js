@@ -64,7 +64,7 @@
     box.innerHTML = items.map(function (it) {
       var l = lineOf(it);
       return '<div class="cart-item" data-uid="' + esc(it.uid) + '">' +
-        (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" />' : '<img alt="" />') +
+        (it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(it.name || '') + '" loading="lazy" onerror="this.style.display=\'none\'" />' : '<span class="shop-noimg" role="img" aria-label="مفيش صورة مسجلة">L</span>') +
         '<div class="ci-body"><b>' + esc(it.name) + '</b>' +
           '<small>' + money(it.price) + ' للقطعة' + (Number(it.qty) > 1 ? ' · خصم 7% على التانية' : '') + '</small>' +
           '<div class="qty-stepper" style="margin-top:.35rem">' +
@@ -81,7 +81,7 @@
       function find() { return cart().filter(function (x) { return x.uid === uid; })[0]; }
       function setQty(q) {
         var a = cart();
-        a.forEach(function (x) { if (x.uid === uid) x.qty = Math.max(1, Number(q) || 1); });
+        a.forEach(function (x) { if (x.uid === uid) x.qty = Math.max(1, Math.floor(Number(q) || 1)); });
         write(CART_KEY, a); renderCart(); updateBadges();
       }
       var b = row.querySelector('[data-act="minus"]'), p = row.querySelector('[data-act="plus"]'), r = row.querySelector('[data-act="remove"]');
@@ -113,16 +113,25 @@
   function renderWish() {
     var box = $('#wishGrid');
     if (!box) return;
-    var uids = read(WISH_KEY, []) || [];
+    var rawWish = read(WISH_KEY, []) || [];
+    var seenW = {}, uids = [];
+    (Array.isArray(rawWish) ? rawWish : []).forEach(function (x) {
+      var id = (x && typeof x === 'object') ? String(x.uid || x.key || '') : String(x || '');
+      if (id && !seenW[id]) { seenW[id] = 1; uids.push(id); }
+    });
+    write(WISH_KEY, uids);
     if (!uids.length) {
       box.innerHTML = '<div class="empty" style="grid-column:1/-1; padding:2rem 1rem">المفضلة فاضية — اضغط 🤍 على أي منتج تحبه.</div>';
       return;
     }
-    Promise.all(uids.map(function (u) { return SB.getProduct(u).catch(function () { return null; }); }))
+    var failed = 0;
+    Promise.all(uids.map(function (u) { return SB.getProduct(u).catch(function () { failed++; return null; }); }))
       .then(function (rows) {
         var list = (rows || []).filter(Boolean);
         if (!list.length) {
-          box.innerHTML = '<div class="empty" style="grid-column:1/-1">المنتجات اللي في المفضلة مش متاحة حاليًا.</div>';
+          box.innerHTML = '<div class="empty" style="grid-column:1/-1">' + (failed
+            ? 'تعذّر تحميل المفضلة — اتأكد من النت و<a href="wishlist.html">جرّب تاني</a>.'
+            : 'المنتجات اللي في المفضلة مش متاحة حاليًا.') + '</div>';
           return;
         }
         /* لينك المسوّق: بيفتح المنتج جوه متجره هو (وبيتحسب له) */
@@ -152,8 +161,16 @@
             var uid = b.getAttribute('data-add');
             var p = list.filter(function (x) { return x.key === uid; })[0];
             if (!p) return;
-            var a = cart(); var found = a.filter(function (x) { return x.uid === uid; })[0];
-            if (found) found.qty = (Number(found.qty) || 1) + 1;
+            if (p.active === false || (p.stock != null && !(Number(p.stock) > 0))) { toast('المنتج ده نفدت كميته'); return; }
+            if (((p.colors || []).filter(Boolean).length) || ((p.sizes || []).filter(Boolean).length)) {
+              toast('اختار اللون/المقاس الأول من صفحة المنتج'); location.href = link; return;
+            }
+            var a = cart();
+            var inCart = a.filter(function (x) { return x.uid === uid; })
+              .reduce(function (t, x) { return t + Math.max(1, Math.floor(Number(x.qty) || 1)); }, 0);
+            if (p.stock != null && inCart + 1 > Math.floor(Number(p.stock))) { toast('وصلت لأقصى كمية متاحة'); return; }
+            var found = a.filter(function (x) { return x.uid === uid && !(x.color || x.size); })[0];
+            if (found) found.qty = Math.max(1, Math.floor(Number(found.qty) || 1)) + 1;
             else a.push({ uid: uid, name: p.name, price: Number(p.price) || 0, image: (p.images && p.images[0]) || p.image_url || '', qty: 1 });
             write(CART_KEY, a); updateBadges(); toast('اتضاف للسلة 🛒');
           });
@@ -161,7 +178,10 @@
         $$('[data-del]', box).forEach(function (b) {
           b.addEventListener('click', function () {
             var uid = b.getAttribute('data-del');
-            write(WISH_KEY, (read(WISH_KEY, []) || []).filter(function (x) { return x !== uid; }));
+            write(WISH_KEY, (read(WISH_KEY, []) || []).filter(function (x) {
+              var id = (x && typeof x === 'object') ? String(x.uid || x.key || '') : String(x || '');
+              return id !== uid;
+            }));
             renderWish(); updateBadges();
           });
         });
@@ -268,11 +288,18 @@
         commission: 0, cashback_amount: cbTotal, cashback_mode: cbTotal > 0 ? 'discount' : 'self'
       });
 
-      oneOrder.then(function (o) {
+      oneOrder.then(async function (o) {
         var ok = o ? [o] : [];
         var ord = (o && o.row) ? o.row : (o || {});
         if (useBal > 0 && SB.custUseBalance && (ord.id || ord.order_no)) {
-          SB.custUseBalance(ord.id || ord.order_no, useBal).catch(function () {});
+          var balOk = await SB.custUseBalance(ord.id || ord.order_no, useBal)
+            .then(function (r) { return !!(r && !r.error); }).catch(function () { return false; });
+          if (!balOk) {
+            balOk = await new Promise(function (res) { setTimeout(res, 800); })
+              .then(function () { return SB.custUseBalance(ord.id || ord.order_no, useBal); })
+              .then(function (r) { return !!(r && !r.error); }).catch(function () { return false; });
+          }
+          if (!balOk && $('#cErr')) $('#cErr').textContent = 'تنبيه: خصم الرصيد متأكدش — المستحق عند الاستلام زاد بقيمة الخصم. كلّم الدعم برقم الطلب.';
         }
         write(CART_KEY, []);
         updateBadges(); renderCart();
@@ -290,7 +317,7 @@
             'هنتواصل معاك على <b>' + esc(phone) + '</b> خلال 24 ساعة لتأكيد الطلب والشحن.<br><br>' +
             '<a class="btn btn-soft btn-sm" href="products.html">أكمل التسوق</a> ' +
             '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a><br/><br/>' +
-            '<a class="btn btn-cta btn-sm" href="cash.html?p=' + encodeURIComponent(phone) + '">💰 استلم كاش باك أوردرك</a>';
+            '<a class="btn btn-cta btn-sm" href="cash.html">💰 استلم كاش باك أوردرك</a>';
         }
         if (f) f.hidden = true;
         window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -19,24 +19,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261216i" />
-<link rel="stylesheet" href="assets/store.css?v=20261216i" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20261216k" />
+<link rel="stylesheet" href="assets/store.css?v=20261216k" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216i" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216i" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216k" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216k" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261216i" />
-<link rel="stylesheet" href="assets/chrome.css?v=20261216i" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216k" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216k" />
 </head>
 <body data-page="register">
 <div class="topbar"><span class="tb-promo" id="tbPromo"><a href="cash.html"><b>💰 كاش باك لحد ٤٪ على كل أوردر</b><span> بيترجع لمحفظتك</span></a><i class="ps-dot"></i><a href="affiliate.html"><b>🤝 اكسب عمولة من كل طلب</b><span> سجّل كمسوّق مجانًا</span></a></span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html?as=marketer">سجّل كمسوق</a></span></div>
 
 <header class="site">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/lang-logo-purple.png?v=20261216i" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
+    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/lang-logo-purple.png?v=20261216k" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
     <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
       <input name="q" type="search" placeholder="دوّر على منتج…" data-i18n-ph="search.ph" aria-label="بحث في المنتجات" />
       <button class="btn btn-cta" type="submit">بحث</button>
@@ -79,9 +79,9 @@
             <input id="regWa" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx — لو مختلف" / maxlength="11" /></label>
           <label>المحافظة<select id="regGov" required><option value="">اختار المحافظة</option></select></label>
           <label>المدينة / المنطقة<select id="regCity" required><option value="">اختار المحافظة الأول</option></select></label>
-          <label>كلمة السر<input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="10 حروف على الأقل (حروف وأرقام)" required /></label>
-          <label>تأكيد كلمة السر<input id="regPass2" name="password2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
-          <p class="pw-hint" id="pwHint"></p>
+          <label>كلمة السر<span class="pwd-wrap"><input id="regPass" name="password" type="password" autocomplete="new-password" placeholder="10 حروف على الأقل (حروف وأرقام)" required /><button type="button" class="pwd-toggle" id="regPassToggle">👁 إظهار</button></span></label>
+          <label>تأكيد كلمة السر<span class="pwd-wrap"><input id="regPass2" name="password2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /><button type="button" class="pwd-toggle" id="regPass2Toggle">👁 إظهار</button></span></label>
+          <p class="pw-hint" id="pwHint">قاعدة كلمة السر: 10 حروف على الأقل، فيها حروف وأرقام، ومن غير تكرار نفس الحرف 3 مرات ورا بعض، ومتكونش إيميلك أو رقم موبايلك.</p>
           <div class="team-box">
             <b class="team-h">🤝 التيم <small>(اختياري)</small></b>
             <label>كود إحالة المسوّق
@@ -90,6 +90,7 @@
             <p class="team-hint">لو حد دعاك للموقع اكتب كوده هنا وهتكون تحت التيم بتاعه.</p>
           </div>
           <div class="err-line" id="regErr"></div>
+          <p class="hint" style="margin:.4rem 0;text-align:center">بفتح الحساب إنت موافق على <a href="terms.html" target="_blank" rel="noopener">الشروط والأحكام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>
           <button class="btn btn-cta" id="regBtn" type="submit">افتح الحساب</button>
         </form>
 
@@ -136,22 +137,10 @@
 .oauth-note{margin:.55rem 0 0; font-size:.78rem; font-weight:800; color:#b42318; line-height:1.7}
 .oauth-hint{margin:.5rem 0 0; font-size:.74rem; font-weight:700; color:#8b92ab}
 </style>
-<script src="assets/eg-cities.js?v=20261216i"></script>
-<script src="assets/i18n.js?v=20261216i"></script>
-<script src="assets/sb.js?v=20261216i"></script>
-<script>
-/* روابط «حساب مسوّق جديد» بتيجي من غير as=marketer أحيانًا:
-   الافتراضي هنا تبويب المسوّق، ورابط العميل الصريح as=customer بيتحترم زي ما هو. */
-(function () {
-  try {
-    var q = new URLSearchParams(location.search);
-    if (!q.get('as')) {
-      q.set('as', 'marketer');
-      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
-    }
-  } catch (e) {}
-})();
-</script>
-<script src="assets/store.js?v=20261216i"></script>
+<script src="assets/eg-cities.js?v=20261216k"></script>
+<script src="assets/i18n.js?v=20261216k"></script>
+<script src="assets/sb.js?v=20261216k"></script>
+<script src="assets/store.js?v=20261216k"></script>
+<script src="assets/lang-plus.js?v=20261216k"></script>
 </body>
 </html>

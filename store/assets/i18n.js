@@ -284,7 +284,7 @@
     'السعر النهائي بنأكده معاك على التليفون قبل الشحن.': 'We confirm the final price with you by phone before shipping.',
     'الدفع عند الاستلام — بتدفع للمندوب لما المنتج يوصلك في إيدك، بعد ما تتأكد منه.': 'Cash on delivery — you pay the courier once the product is in your hands and you\'ve checked it.',
     'الشحن بياخد قد إيه؟': 'How long does shipping take?',
-    'من يوم لـ 3 أيام عمل حسب المحافظة، وبنكلمك على رقمك لتأكيد الطلب قبل الشحن.': '1–3 working days depending on your governorate; we call you to confirm before shipping.',
+    'من 2 لـ 5 أيام عمل حسب المحافظة، وبنكلمك على رقمك لتأكيد الطلب قبل الشحن.': '2–5 working days depending on your governorate; we call you to confirm before shipping.',
     'لو المنتج مش عاجبني؟': 'What if I don\'t like the product?',
     'تقدر ترجّعه أو تستبدله خلال 14 يوم من الاستلام، طالما بحالته ومعاه كل حاجته.': 'You can return or exchange it within 14 days of delivery, as long as it\'s in its original condition with everything included.',
     'البيانات بتاعتك بتستخدم في إيه؟': 'What do you use my data for?',

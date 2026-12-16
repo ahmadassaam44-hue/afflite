@@ -8,6 +8,8 @@
 (function () {
   'use strict';
   var fired = '';
+  var pageViewed = {};   /* PageView مرة واحدة لكل بيكسل+صفحة */
+  var purchased = {};    /* Purchase مرة واحدة لكل رقم طلب */
   function clean(v, max) {
     var s = String(v == null ? '' : v).trim();
     return s.slice(0, max || 80);
@@ -30,8 +32,11 @@
     if (!isGoogle(id)) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', id);
+    if (!pageViewed['g:' + id + ':' + location.pathname]) {
+      pageViewed['g:' + id + ':' + location.pathname] = 1;
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+    }
     addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id), 'pxGtag', true);
   }
 
@@ -45,8 +50,9 @@
       n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
       addScript('https://connect.facebook.net/en_US/fbevents.js', 'pxFb', true);
     }
-    window.fbq('init', id);
-    window.fbq('track', 'PageView');
+    if (!pageViewed['m:' + id]) { window.fbq('init', id); pageViewed['m:' + id] = 1; }
+    var pvKey = 'm:' + id + ':' + location.pathname;
+    if (!pageViewed[pvKey]) { pageViewed[pvKey] = 1; window.fbq('track', 'PageView'); }
   }
 
   function tiktok(id) {
@@ -67,14 +73,20 @@
           window.ttq._t = window.ttq._t || {}; window.ttq._t[pid] = Date.now();
           window.ttq.instance = pid;
           window.ttq.load = pid;
-          window.ttq.page();
+          /* PageView مرة واحدة بس — لا هنا ولا بعد التحميل مرتين */
+          var k = 't:' + pid + ':' + location.pathname;
+          if (!pageViewed[k]) { pageViewed[k] = 1; window.ttq.page(); }
         };
       };
       t.load = t.load.bind(t);
       if (!window.ttq._i) window.ttq._i = {};
     }
     window.ttq.load(id);
-    window.ttq.page();
+    /* لو المكتبة محمّلة أصلًا، page() هنا مرة واحدة؛ ولو لسه بتحمّل، onload هي اللي تبعت */
+    if (window.ttq._i && window.ttq._i[id]) {
+      var k2 = 't:' + id + ':' + location.pathname;
+      if (!pageViewed[k2]) { pageViewed[k2] = 1; window.ttq.page(); }
+    }
   }
 
   function fire(px) {
@@ -91,11 +103,21 @@
   /* حدث شراء — بيتنادى بعد نجاح الأوردر */
   function purchase(o) {
     o = o || {};
-    var value = Number(o.value || o.total || 0) || 0;
+    /* القيمة = الإجمالي المدفوع فعلًا بعد خصم الكاش باك/الرصيد (المستدعي بيبعت grand) */
+    var value = Math.round((Number(o.value != null ? o.value : o.total) || 0) * 100) / 100;
     if (!fired) return;
+    var txId = clean(o.id, 40);
+    var dedupeKey = txId ? ('tx:' + txId) : ('once:' + location.pathname);
+    try {
+      if (sessionStorage.getItem('ds_px_purchase:' + dedupeKey)) return;
+      sessionStorage.setItem('ds_px_purchase:' + dedupeKey, '1');
+    } catch (e) {
+      if (purchased[dedupeKey]) return;
+      purchased[dedupeKey] = 1;
+    }
     try { if (window.gtag) window.gtag('event', 'purchase', { transaction_id: clean(o.id, 40), value: value, currency: 'EGP' }); } catch (e) {}
-    try { if (window.fbq) window.fbq('track', 'Purchase', { value: value, currency: 'EGP' }); } catch (e) {}
-    try { if (window.ttq && window.ttq.track) window.ttq.track('CompletePayment', { value: value, currency: 'EGP' }); } catch (e) {}
+    try { if (window.fbq) window.fbq('track', 'Purchase', { value: value, currency: 'EGP' }, txId ? { eventID: txId } : undefined); } catch (e) {}
+    try { if (window.ttq && window.ttq.track) window.ttq.track('CompletePayment', { value: value, currency: 'EGP', content_id: txId }); } catch (e) {}
   }
   /* مشاهدة منتج */
   function view(o) {

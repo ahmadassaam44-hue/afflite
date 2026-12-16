@@ -8,7 +8,7 @@
   var qs = new URLSearchParams(location.search);
   /* main=1 → لينك مسوّق على الموقع الأساسي: بنحسب له الأوردر بس مش بنغيّر شكل الصفحة */
   if (qs.get('main') === '1') {
-    try { var _r = String(qs.get('r') || qs.get('ref') || '').toUpperCase(); if (_r) localStorage.setItem('ds_ref', _r); } catch (e) {}
+    try { var _r = String(qs.get('r') || qs.get('ref') || '').toUpperCase(); if (_r) { if (localStorage.getItem('ds_ref') !== _r) localStorage.setItem('ds_ref_at', String(Date.now())); localStorage.setItem('ds_ref', _r); } } catch (e) {}
     /* لينك مسوّق بسعر: الصفحة بشكل الموقع الأساسي — هيدر وفوتر عاديين */
     try { document.documentElement.classList.remove('sm'); } catch (e) {}
     return;
@@ -80,12 +80,14 @@
     setTimeout(rewriteLinks, 700);
     setTimeout(rewriteLinks, 1800);
   }
-  var pageRe = /^(\.\/)?(index|products|category|marketer|affiliate|how|support|returns|privacy|terms)\.html(\?|$)/i;
+  /* الدعم والشروط والخصوصية والاستبدال متاحين لعميل المسوّق زي ما هم */
+  var pageRe = /^(\.\/)?(index|products|category|marketer|affiliate|how)\.html(\?|$)/i;
   function rewriteLinks() {
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
       var h = a.getAttribute('href');
       if (!h || h.charAt(0) === '#' || a.getAttribute('data-sm-done')) return;
-      if (/^(https?:|mailto:|tel:|javascript:)/i.test(h)) return;
+      if (/^\s*(javascript|data|vbscript):/i.test(h)) { a.removeAttribute('href'); return; }
+      if (/^(https?:|mailto:|tel:)/i.test(h)) return;
       a.setAttribute('data-sm-done', '1');
       if (pageRe.test(h)) {
         a.setAttribute('href', 'shop.html?r=' + encodeURIComponent(REF));
@@ -126,8 +128,9 @@
           (pic ? '<img src="' + esc(pic) + '" alt="' + esc(pd.name || '') + '" loading="lazy" />' : '<span class="hz-noimg">L</span>') +
           '<span class="hz-cap"><b>' + esc(pd.name || '') + '</b><small>' + money(pd.price) + '</small></span></a>';
       }
+      if (!/^https?:\/\//i.test(String(it.url || ''))) return '';
       return '<a class="hz" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
-        '<span class="hz-badge">تريند 🔥</span><img src="' + esc(it.url) + '" alt="" loading="lazy" /></a>';
+        '<span class="hz-badge">تريند 🔥</span><img src="' + esc(it.url) + '" alt="عرض من المتجر" loading="lazy" onerror="this.style.display=\'none\'" /></a>';
     }).join('');
   }
 
@@ -202,7 +205,7 @@
 
   function boot() {
     /* نحفظ كود المسوّق عشان الأوردر يتسجل على متجره */
-    try { localStorage.setItem('ds_ref', REF); } catch (e) {}
+    try { if (localStorage.getItem('ds_ref') !== REF) localStorage.setItem('ds_ref_at', String(Date.now())); localStorage.setItem('ds_ref', REF); } catch (e) {}
     try { document.cookie = 'ds_ref=' + encodeURIComponent(REF) + ';path=/;max-age=' + (30 * 86400); } catch (e) {}
     paintChrome();
     paintStore();

@@ -19,24 +19,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261216i" />
-<link rel="stylesheet" href="assets/store.css?v=20261216i" />  <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css?v=20261216k" />
+<link rel="stylesheet" href="assets/store.css?v=20261216k" />  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="لانج افلييت" />
-  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216i" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216i" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-purple-180.png?v=20261216k" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-32.png?v=20261216k" />
 
-<link rel="stylesheet" href="assets/theme.css?v=20261216i" />
-<link rel="stylesheet" href="assets/chrome.css?v=20261216i" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216k" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216k" />
 </head>
 <body data-page="reset">
 <div class="topbar"><span class="tb-promo" id="tbPromo"><a href="cash.html"><b>💰 كاش باك لحد ٤٪ على كل أوردر</b><span> بيترجع لمحفظتك</span></a><i class="ps-dot"></i><a href="affiliate.html"><b>🤝 اكسب عمولة من كل طلب</b><span> سجّل كمسوّق مجانًا</span></a></span><span class="tb-links"><a href="login.html">تسجيل الدخول</a><a class="tb-join" href="register.html?as=marketer">سجّل كمسوق</a></span></div>
 
 <header class="site">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/lang-logo-purple.png?v=20261216i" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
+    <a class="logo" href="index.html" aria-label="Lang Affiliate — الرئيسية"><img src="assets/lang-logo-purple.png?v=20261216k" alt="Lang Affiliate" class="site-logo-img" width="76" height="56" /></a>
     <form class="search" role="search" onsubmit="location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
       <input name="q" type="search" placeholder="دوّر على منتج…" data-i18n-ph="search.ph" aria-label="بحث في المنتجات" />
       <button class="btn btn-cta" type="submit">بحث</button>
@@ -60,8 +60,9 @@
     <div class="auth-card">
             <form id="formReset">
         <label>الكود (6 أرقام)<input id="rsCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" dir="ltr" style="text-align:center; letter-spacing:6px; font-weight:900" required /></label>
-        <label>كلمة السر الجديدة<input id="rsPass" type="password" autocomplete="new-password" placeholder="10 حروف على الأقل (حروف وأرقام)" required /></label>
-        <label>تأكيد كلمة السر<input id="rsPass2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /></label>
+        <label>كلمة السر الجديدة<span class="pwd-wrap"><input id="rsPass" type="password" autocomplete="new-password" placeholder="10 حروف على الأقل (حروف وأرقام)" required /><button type="button" class="pwd-toggle" id="rsPassToggle">👁 إظهار</button></span></label>
+        <label>تأكيد كلمة السر<span class="pwd-wrap"><input id="rsPass2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required /><button type="button" class="pwd-toggle" id="rsPass2Toggle">👁 إظهار</button></span></label>
+        <p class="pw-hint">قاعدة كلمة السر: 10 حروف على الأقل، فيها حروف وأرقام، ومن غير تكرار نفس الحرف 3 مرات ورا بعض، ومتكونش إيميلك أو رقم موبايلك.</p>
         <div class="err-line" id="rsErr"></div>
         <button class="btn btn-cta" id="rsBtn" type="submit">احفظ كلمة السر</button>
       </form>
@@ -76,8 +77,9 @@
 
 <footer class="site-foot" id="siteFoot"></footer>
 
-<script src="assets/i18n.js?v=20261216i"></script>
-<script src="assets/sb.js?v=20261216i"></script>
-<script src="assets/store.js?v=20261216i"></script>
+<script src="assets/i18n.js?v=20261216k"></script>
+<script src="assets/sb.js?v=20261216k"></script>
+<script src="assets/store.js?v=20261216k"></script>
+<script src="assets/lang-plus.js?v=20261216k"></script>
 </body>
 </html>

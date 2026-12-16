@@ -127,8 +127,17 @@
   }
   function saveSite(key, value) {
     siteCache = siteCache || {}; siteCache[key] = value;
-    if (SB.adminSaveSite) return SB.adminSaveSite(key, value).catch(function () {});
-    return Promise.resolve();
+    if (SB.adminSaveSite) return SB.adminSaveSite(key, value);
+    return Promise.reject(new Error('أداة الحفظ مش متاحة'));
+  }
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r|%]/.test(s.replace(/^\s+/, ''))) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function xlCell(v) {
+    var s = String(v == null ? '' : v);
+    return /^[=+\-@\t\r|%]/.test(s.replace(/^\s+/, '')) ? "'" + s : s;
   }
 
   /* ---------- 5) مكتبة مواد إعلان المسوق ---------- */
@@ -283,7 +292,13 @@
   function waConfirmState() { return jget('ds_wa_confirm', {}); }
   function waConfirmSave(map) {
     jset('ds_wa_confirm', map);
-    saveSite('wa_confirmations', JSON.stringify(map));
+    /* الحفظ على السيرفر بيدمج مع أحدث نسخة (sb.js) فلا يمسح عمل متزامن */
+    return saveSite('wa_confirmations', JSON.stringify(map));
+  }
+  function waMark(id, patch) {
+    var m = waConfirmState();
+    m[id] = Object.assign({}, m[id] || {}, patch, { updated_at: Date.now() });
+    return waConfirmSave(m).then(function () { return m[id]; });
   }
   function confirmMsg(o) {
     return 'أهلاً ' + (o.customer_name || '') + ' 👋\nمعاك لانج بخصوص طلبك ' + (o.code || (o.order_no ? 'DS-' + o.order_no : '')) +
@@ -319,21 +334,23 @@
       }
       b.onclick = function (e) {
         e.stopPropagation();
-        var m = waConfirmState();
-        m[id] = { sent_at: Date.now(), confirmed: !!(m[id] && m[id].confirmed) };
-        waConfirmSave(m);
-        paintState(m[id]);
         window.open('https://wa.me/' + waNum(phone) + '?text=' +
           encodeURIComponent(confirmMsg({ customer_name: name, pname: pname, total: total, code: row.children[0].textContent.trim() })), '_blank');
-        toast('اتفتح واتساب — بعد رد العميل دوس «علّم مؤكد»');
+        waMark(id, { sent_at: Date.now() }).then(function (cur) {
+          paintState(cur);
+          toast('اتفتح واتساب واتسجل الإرسال ✅ — بعد رد العميل دوس «علّم مؤكد»');
+        }).catch(function (x) {
+          toast('اتفتح واتساب بس تسجيل الإرسال فشل: ' + ((x && x.message) || x));
+        });
       };
       if (okB) okB.onclick = function (e) {
         e.stopPropagation();
-        var m = waConfirmState();
-        m[id] = { sent_at: (m[id] && m[id].sent_at) || Date.now(), confirmed: !(m[id] && m[id].confirmed), result: 'اتأكد' };
-        waConfirmSave(m);
-        paintState(m[id]);
-        toast(m[id].confirmed ? 'اتعلّم تأكيد واتساب ✅' : 'اتشالت علامة التأكيد');
+        var cur0 = waConfirmState()[id] || {};
+        waMark(id, { sent_at: cur0.sent_at || Date.now(), confirmed: !cur0.confirmed, result: 'اتأكد' })
+          .then(function (cur) {
+            paintState(cur);
+            toast(cur.confirmed ? 'اتعلّم تأكيد واتساب ✅' : 'اتشالت علامة التأكيد');
+          }).catch(function (x) { toast('مقدرناش نحفظ التأكيد: ' + ((x && x.message) || x)); });
       };
     });
   }
@@ -388,20 +405,20 @@
           '<button type="button" class="btn btn-ghost2 btn-sm" data-lang-wa-ok="' + esc(id) + '">' + (st.confirmed ? '✔ اتأكد' : 'علّم مؤكد') + '</button>' +
           (st.sent_at && !st.confirmed ? '<br><small style="color:#b45309;font-weight:900">⏳ واتساب اتبعت ومستني الرد</small>' : ''));
         cell.querySelector('[data-lang-wa]').onclick = function () {
-          var m = waConfirmState();
-          m[id] = { sent_at: Date.now(), confirmed: !!(m[id] && m[id].confirmed) };
-          waConfirmSave(m);
           window.open('https://wa.me/' + waNum(o.customer_phone) + '?text=' + encodeURIComponent(confirmMsg(o)), '_blank');
-          logActivity('بعت تأكيد واتساب لأوردر ' + (o.order_no ? 'DS-' + o.order_no : id));
-          paintCalls();
+          waMark(id, { sent_at: Date.now() }).then(function () {
+            logActivity('بعت تأكيد واتساب لأوردر ' + (o.order_no ? 'DS-' + o.order_no : id));
+            paintCalls();
+          }).catch(function (x) { toast('اتفتح واتساب بس تسجيل الإرسال فشل: ' + ((x && x.message) || x)); });
         };
         cell.querySelector('[data-lang-wa-ok]').onclick = function () {
-          var m = waConfirmState();
-          m[id] = { sent_at: (m[id] && m[id].sent_at) || Date.now(), confirmed: !(m[id] && m[id].confirmed), result: 'اتأكد' };
-          waConfirmSave(m);
-          logActivity((m[id].confirmed ? 'علّم تأكيد واتساب' : 'شال علامة تأكيد واتساب') + ' لأوردر ' + (o.order_no ? 'DS-' + o.order_no : id));
-          this.textContent = m[id].confirmed ? '✔ اتأكد' : 'علّم مؤكد';
-          paintCalls();
+          var btn = this, cur0 = waConfirmState()[id] || {};
+          waMark(id, { sent_at: cur0.sent_at || Date.now(), confirmed: !cur0.confirmed, result: 'اتأكد' })
+            .then(function (cur) {
+              logActivity((cur.confirmed ? 'علّم تأكيد واتساب' : 'شال علامة تأكيد واتساب') + ' لأوردر ' + (o.order_no ? 'DS-' + o.order_no : id));
+              btn.textContent = cur.confirmed ? '✔ اتأكد' : 'علّم مؤكد';
+              paintCalls();
+            }).catch(function (x) { toast('مقدرناش نحفظ التأكيد: ' + ((x && x.message) || x)); });
         };
       });
     }
@@ -428,13 +445,13 @@
       $$('[data-call-res]', box).forEach(function (b) {
         b.onclick = function () {
           var parts = b.getAttribute('data-call-res').split('|');
-          var m = waConfirmState();
-          m[parts[0]] = m[parts[0]] || { sent_at: Date.now() };
-          m[parts[0]].result = parts[1];
-          if (parts[1] === 'اتأكد') m[parts[0]].confirmed = true;
-          waConfirmSave(m);
-          logActivity('نتيجة مكالمة تأكيد أوردر ' + parts[0] + ': ' + parts[1]);
-          paintCalls();
+          var patch = { result: parts[1] };
+          if (parts[1] === 'اتأكد') patch.confirmed = true;
+          if (!(waConfirmState()[parts[0]] || {}).sent_at) patch.sent_at = Date.now();
+          waMark(parts[0], patch).then(function () {
+            logActivity('نتيجة مكالمة تأكيد أوردر ' + parts[0] + ': ' + parts[1]);
+            paintCalls();
+          }).catch(function (x) { toast('مقدرناش نحفظ نتيجة المكالمة: ' + ((x && x.message) || x)); });
         };
       });
     }
@@ -458,12 +475,21 @@
       load().then(function (allRows) {
         if (loadErr) return toast('مقدرناش نحمّل الطلبات للتصدير: ' + loadErr);
         var f = ($('#langShipFilter') || {}).value || 'ready';
+        var q = (($('#admOrdSearch') || {}).value || '').trim().toLowerCase();
         var rows = allRows.filter(function (o) {
+          if (q && (String(o.order_no || '') + ' ' + String(o.pname || '') + ' ' +
+              String(o.customer_name || '') + ' ' + String(o.customer_phone || ''))
+              .toLowerCase().indexOf(q) < 0) return false;
           if (f === 'all') return true;
           if (f === 'ready') return ['مؤكد', 'جاري التحضير', 'تم التحضير'].indexOf(o.status || '') >= 0;
           return (o.status || '') === f;
         });
-        if (!rows.length) return toast('مفيش طلبات بالحالة دي للتصدير');
+        if (!rows.length) return toast('مفيش طلبات مطابقة للتصدير');
+        var scope = 'النطاق: ' + rows.length + ' طلب' +
+          (f === 'ready' ? ' جاهز للشحن (مؤكد/تحضير)' : (f === 'all' ? ' (كل الحالات)' : ' بحالة «' + f + '»')) +
+          (q ? ' ومطابق لبحث الطلبات الحالي' : '') +
+          ' — الملف فيه أسماء وأرقام وعناوين العملاء.';
+        if (!confirm('تصدير طلبات شركة الشحن؟\n' + scope)) return;
         var head2 = ['رقم الأوردر', 'اسم العميل', 'الموبايل', 'المحافظة', 'المدينة', 'العنوان', 'المنتج', 'الكمية', 'الإجمالي', 'الشحن', 'ملاحظات'];
         var body = rows.map(function (o) {
           var items = (o.items && o.items.length) ? o.items.map(function (x) { return x.name + ' ×' + (x.qty || 1); }).join(' + ') : (o.pname || '');
@@ -474,7 +500,7 @@
         });
         function saveCsv() {
           var lines = [head2].concat(body).map(function (r) {
-            return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+            return r.map(csvCell).join(',');
           });
           var a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
@@ -488,7 +514,10 @@
         document.head.appendChild(sc);
         function writeXl() {
           try {
-            var ws = XLSX.utils.aoa_to_sheet([head2].concat(body));
+            var safeBody = body.map(function (r) {
+              return r.map(function (v) { return typeof v === 'string' ? xlCell(v) : v; });
+            });
+            var ws = XLSX.utils.aoa_to_sheet([head2].concat(safeBody));
             var wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'طلبات الشحن');
             XLSX.writeFile(wb, 'shipping-orders-' + new Date().toISOString().slice(0, 10) + '.xlsx');
@@ -509,7 +538,10 @@
           esc(p.name) + '</span><b style="color:#dc2626">باقي ' + Number(p.stock).toLocaleString('en-US') + '</b></div>';
       }).join('') : '<div class="dash-empty">مفيش منتجات قربت تخلص ✅</div>') +
         (out ? '<p class="hint">وفيه ' + out.toLocaleString('en-US') + ' منتج نفدت كميته.</p>' : '');
-    }).catch(function () {});
+    }).catch(function (e) {
+      var box2 = $('#langLowList');
+      if (box2) box2.innerHTML = '<div class="dash-empty">⚠️ مقدرناش نحمّل تنبيهات المخزون: ' + esc((e && e.message) || e) + '</div>';
+    });
     paintActivity();
     load();
     setInterval(function () { load(); }, 60000);
@@ -521,9 +553,16 @@
     rows.unshift({ at: new Date().toISOString(), who: (SB.user && SB.user() && SB.user().email) || 'أدمن', text: text });
     rows = rows.slice(0, 200);
     jset('ds_admin_activity', rows);
-    saveSite('admin_activity_log', JSON.stringify(rows));
     paintActivity();
+    /* sb.js بيدمج مع أحدث نسخة سيرفر قبل الحفظ */
+    return saveSite('admin_activity_log', JSON.stringify(rows)).then(function (merged) {
+      if (Array.isArray(merged)) { jset('ds_admin_activity', merged); paintActivity(); }
+      return merged;
+    }).catch(function (e) {
+      toast('العملية تمت بس سجل النشاط ما اتحفظش على السيرفر: ' + ((e && e.message) || e));
+    });
   }
+  window.__langLogActivity = logActivity;
   function paintActivity() {
     var box = $('#langActList'); if (!box) return;
     var rows = activityLog();
@@ -532,24 +571,9 @@
         esc(r.who) + ' · ' + esc(new Date(r.at).toLocaleString('ar-EG')) + '</small></div>';
     }).join('') : '<div class="dash-empty">لسه مفيش نشاط مسجل من الواجهة.</div>';
   }
-  /* تسجيل إجراءات أدمن مهمة من الواجهة */
-  function activityHooks() {
-    if (!$('#ap-orders')) return;
-    document.addEventListener('click', function (e) {
-      var save = e.target.closest && e.target.closest('[data-ord-save]');
-      if (save) {
-        var id = save.getAttribute('data-ord-save');
-        var sel = document.querySelector('[data-sel="' + id + '"]');
-        setTimeout(function () { logActivity('غيّر حالة أوردر ' + id + ' إلى ' + (sel ? sel.value : '')); }, 800);
-      }
-      var del = e.target.closest && e.target.closest('[data-ordel]');
-      if (del) logActivity('طلب حذف أوردر ' + del.getAttribute('data-ordel'));
-    });
-    var stSave = $('#stSave');
-    if (stSave) stSave.addEventListener('click', function () {
-      setTimeout(function () { logActivity('حدّث بيانات الموقع'); }, 800);
-    });
-  }
+  /* التسجيل بيتم من admin.js بعد نجاح كل عملية فعلًا (حالة/حذف/سحب/كاش باك/موقع) —
+     لا تسجيل بتوقيت أعمى بعد الضغط، فلا أحداث وهمية ولا أحداث مالية ضائعة */
+  function activityHooks() { paintActivity(); }
   /* مواعيد الصرف قابلة للتعديل من بيانات الموقع */
   function payoutAdminField() {
     var pane = $('#ap-site'); if (!pane || $('#stPayout')) return;
@@ -561,7 +585,12 @@
     var save = $('#stSave');
     if (save) save.addEventListener('click', function () {
       var v = ($('#stPayout').value || '').trim();
-      if (v) saveSite('payout_schedule', v);
+      /* مواعيد الصرف تتحفظ حتى لو فاضية (مسح مقصود)، وفشلها يظهر */
+      saveSite('payout_schedule', v).then(function () {
+        if (v) logActivity('حدّث مواعيد صرف العمولات');
+      }).catch(function (e) {
+        toast('مواعيد الصرف ما اتحفظتش: ' + ((e && e.message) || e));
+      });
     });
   }
   /* مخزون منخفض للمسوق */

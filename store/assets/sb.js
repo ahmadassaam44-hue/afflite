@@ -155,7 +155,25 @@
   function readSession(store) {
     try { var v = store.getItem(SESSION_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
   }
-  function getSession() { return readSession(localStorage) || readSession(sessionStorage); }
+  function getSession() {
+    var s = readSession(localStorage) || readSession(sessionStorage);
+    if (s && (s.demo || !s.access_token)) { clearSession(); return null; }
+    return s;
+  }
+  /* إعادة توجيه داخلية فقط: صفحة .html نسبية بلا دومين ولا // ولا مخطط */
+  function safeNext(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s || s.indexOf('\\') >= 0 || s.indexOf('//') === 0) return '';
+    return /^[A-Za-z0-9_-]+\.html(\?[^#\s]*)?(#[^\s]*)?$/.test(s) ? s : '';
+  }
+  function safeUrl(v) {
+    var raw = String(v == null ? '' : v).trim();
+    if (!raw || raw.indexOf('\\') >= 0) return '';
+    try {
+      var u = new URL(raw, location.href);
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
+    } catch (e) { return ''; }
+  }
   function setSession(s, remember) {
     try {
       if (remember === false) { localStorage.removeItem(SESSION_KEY); sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); return; }
@@ -179,6 +197,22 @@
       }).catch(function () {});
     }
     clearSession();
+    /* جهاز مشترك: امسح نوع الحساب والإحالة والسلة والمفضلة وتأكيدات واتساب
+       وسجل النشاط وأسعار المسوّق والحاسبة ومحادثة المساعد من الجهاز */
+    try {
+      ['ds_acct', 'ds_ref', 'ds_cart', 'ds_wish', 'ds_wa_confirm', 'ds_admin_activity',
+       'ds_mk_prices', 'ds_demo_orders', 'ds_oauth_next', 'ds_oauth_err'].forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+        try { sessionStorage.removeItem(k); } catch (e) {}
+      });
+      var drop = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k2 = localStorage.key(i) || '';
+        if (/^(ds_calc_v1:|ds_aihist_v1:)/.test(k2)) drop.push(k2);
+      }
+      drop.forEach(function (k3) { try { localStorage.removeItem(k3); } catch (e) {} });
+      document.cookie = 'ds_ref=; Max-Age=0; path=/';
+    } catch (e) {}
     profileCache = null;
     commissionCache = null;
     if (allCache) allCache.forEach(function (p) { if (p) p.commission = 0; });
@@ -337,13 +371,15 @@
       qty_offers: (Array.isArray(p.qty_offers) ? p.qty_offers : []),
       discount_pct: (Number(p.old_price) > Number(p.price_num) && Number(p.price_num) > 0
         ? Math.round(100 * (1 - Number(p.price_num) / Number(p.old_price))) : null),
-      stock: p.stock_num,
+      stock: (p.stock_num != null ? p.stock_num : (p.in_stock === false || p.stock_state === 'out' ? 0 : (p.stock_state === 'low' ? 5 : 999))),
+      in_stock: p.in_stock !== false && p.stock_state !== 'out',
+      stock_state: p.stock_state || '',
       image_url: imgs[0] || '',
       description: p.description || '',
       /* العمولة مش في استعلامات الزائر أصلاً؛ بتتدمج بعدين للمسوّق/الأدمن بس */
       commission: Number(p.commission) || 0,
       /* الكاش باك حاجة زيادة ومنفصلة تمامًا عن العمولة */
-      cashback: (p.cashback_extra_num == null ? 0 : (Number(p.cashback_extra_num) || 0)),
+      cashback: Number(p.cashback != null ? p.cashback : p.cashback_extra_num) || 0,
       category: p.category || '',
       rank: p.rank_num,
       updated_at: p.updated_at || '',
@@ -440,27 +476,19 @@
     var run = function () {
       return ping().then(function (mode) {
         if (mode === 'demo') return { rows: [], total: 0, demo: true };
-        var qs = ['select=uid,ext_id,name,price_num,price_text,cashback_extra_num,stock_num,images,description,category,rank_num,hot,is_active',
-          'order=rank_num.asc.nullslast,updated_at.desc'];
-        if (o.q) qs.push('name=ilike.' + encodeURIComponent('*' + o.q + '*'));
-        return fetchProductsResponse(CONFIG.url + '/rest/v1/products?' + qs.join('&'), {
-          headers: headersAnon({ Range: offset + '-' + (offset + limit - 1), Prefer: 'count=exact' })
-        }, 18000).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          var total = totalFrom(r);
-          return r.json().then(function (rows) {
-            rows = (rows || []).filter(function (x) { return x.is_active !== false; });
-            return { rows: rows.map(function (raw) {
-              var p = mapProduct(raw);
-              p.active = true;
-              return p;
-            }), total: total, demo: false };
-          });
+        return rpc('public_products', { p_limit: 600, p_offset: 0, p_q: o.q || null }).then(function (all) {
+          all = (Array.isArray(all) ? all : []).filter(function (x) { return x.is_active !== false; });
+          var rows = all.slice(offset, offset + limit);
+          return { rows: rows.map(function (raw) {
+            var p = mapProduct(raw);
+            p.active = true;
+            return p;
+          }), total: all.length, demo: false };
         });
       });
     };
     return retry(run, 3, 700).then(function (res) {
-      cacheSet(ck, res); /* الكاش قبل دمج العمولة: العمولة مبتتحفظش محليًا */
+      if (res && !res.demo) cacheSet(ck, res); /* الكاش قبل دمج العمولة: العمولة مبتتحفظش محليًا */
       return attachCommissions(res.rows || []).then(function () { return res; });
     }).catch(function (e) {
       if (hit) return attachCommissions(hit.v.rows || []).then(function () { return hit.v; });
@@ -469,23 +497,26 @@
   }
 
   /* ---------------- منتج واحد + منتجات مشابهة ---------------- */
-  var allCache = null;
+  var allCache = null, allCacheAt = 0;
   var ALL_KEY = 'ds_all_products_v4'; /* v4: من غير عمولة في الكاش المحلي */
+  /* كاش المنتجات قصير العمر: بعد 5 دقايق الأسعار والمخزون لازم يتجابوا من جديد،
+     عشان مفيش سعر/مخزون قديم يفضل ظاهر بعد أول زيارة. */
+  var ALL_TTL = 5 * 60 * 1000;
   function allProductsCached() {
-    if (allCache) return allCache;
+    if (allCache && (Date.now() - allCacheAt) < ALL_TTL) return allCache;
     var hit = cacheGet(ALL_KEY);
-    if (hit && hit.v && hit.v.length) { allCache = hit.v; return allCache; }
+    if (hit && hit.v && hit.v.length && (Date.now() - hit.at) < ALL_TTL) {
+      allCache = hit.v; allCacheAt = hit.at; return allCache;
+    }
     return null;
   }
   function allProducts(force) {
-    if (!force && allCache) return attachCommissions(allCache);
+    if (!force && allCache && (Date.now() - allCacheAt) < ALL_TTL) return attachCommissions(allCache);
     var run = function () {
       return ping().then(function (mode) {
-        if (mode === 'demo') return [];
-        var qs = 'select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,cashback_extra_num,stock_num,images,description,category,rank_num,hot,updated_at,short_code,is_active,colors,sizes,material,warranty' +
-          '&limit=600&order=rank_num.asc.nullslast';
-        return fetchProductsResponse(CONFIG.url + '/rest/v1/products?' + qs, { headers: headersAnon() }, 20000)
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+        if (mode === 'demo') throw new Error('الاتصال مقطوع دلوقتي — المنتجات ما اتحمّلتش، اتأكد من النت وجرّب تاني.');
+        return rpc('public_products', { p_limit: 600, p_offset: 0, p_q: null })
+          .then(function (rows) { return Array.isArray(rows) ? rows : []; });
       });
     };
     return retry(run, 3, 800).then(function (rows) {
@@ -501,12 +532,17 @@
         p.active = raw.is_active !== false;
         return p;
       });
+      allCacheAt = Date.now();
       cacheSet(ALL_KEY, allCache); /* قبل دمج العمولة */
       return attachCommissions(allCache);
     }).catch(function (e) {
-      /* فشل النت؟ بنعرض آخر نسخة محفوظة بدل شاشة فاضية */
+      /* فشل النت: نعرض النسخة المحفوظة بس لو لسه جوه مدة الصلاحية،
+         وإلا نرجّع الخطأ عشان الواجهة تعرضه مع زرار إعادة محاولة
+         بدل أسعار/مخزون قديمة أو فراغ صامت. */
       var hit = cacheGet(ALL_KEY);
-      if (hit && hit.v && hit.v.length) { allCache = hit.v; return attachCommissions(allCache); }
+      if (hit && hit.v && hit.v.length && (Date.now() - hit.at) < ALL_TTL) {
+        allCache = hit.v; allCacheAt = hit.at; return attachCommissions(allCache);
+      }
       throw e;
     });
   }
@@ -518,7 +554,7 @@
         if (!r) return null;
         return {
           key: 'mkp:' + r.id, uid: 'mkp:' + r.id, id: r.id, name: r.name,
-          price: Number(r.price) || 0, old_price: r.old_price, stock: r.stock,
+          price: Number(r.price) || 0, old_price: r.old_price, stock: (r.stock != null ? r.stock : (r.in_stock === false || r.stock_state === 'out' ? 0 : (r.stock_state === 'low' ? 5 : 999))),
           images: (Array.isArray(r.images) ? r.images : []).filter(Boolean),
           image_url: r.image_url || '', description: r.description || '',
           colors: (Array.isArray(r.colors) ? r.colors : []).filter(Boolean),
@@ -531,11 +567,10 @@
     }
     return ping().then(function (mode) {
       if (mode === 'demo') return null;
-      return fetchTO(CONFIG.url + '/rest/v1/products?select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty,video_url,drive_url,specs,details,notes,bundle_uids&uid=eq.' + encodeURIComponent(uid) + '&limit=1',
-        { headers: headersAnon() }, 18000).then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (rows) {
-          if (!rows.length) return null;
-          var raw = rows[0], p = mapProduct(raw);
+      return rpc('public_product', { p_uid: String(uid) })
+        .then(function (raw) {
+          if (!raw) return null;
+          var p = mapProduct(raw);
           p.images = (Array.isArray(raw.images) ? raw.images : []).filter(Boolean);
           p.description = raw.description || '';
           p.category = raw.category || '';
@@ -554,7 +589,7 @@
           p.warranty = raw.warranty || '';
           p.bundle_uids = raw.bundle_uids || [];
           /* الكاش باك الحقيقي = كاش باك القطعة الإضافي (منفصل عن العمولة) */
-          p.cashback = (raw.cashback_extra_num == null ? 0 : Number(raw.cashback_extra_num) || 0);
+          p.cashback = Number(raw.cashback) || 0;
           p.active = raw.is_active !== false;
           /* عمولة صفحة المنتج للمسوّق/الأدمن من RPC العمولات.
              زائر رابط مسوّق: السيرفر بيرجع سعر البيع النهائي بس (من غير حقل عمولة)،
@@ -582,7 +617,7 @@
     if (!uid) return Promise.resolve([]);
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at' +
+      return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at,verified' +
         '&product_uid=eq.' + encodeURIComponent(uid) + '&order=created_at.desc&limit=60', { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
     });
@@ -592,7 +627,7 @@
   function latestReviews(n) {
     return ping().then(function (mode) {
       if (mode === 'demo') return [];
-      return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at' +
+      return fetch(CONFIG.url + '/rest/v1/reviews?select=id,user_name,rating,comment,created_at,verified' +
         '&order=created_at.desc&limit=' + (Number(n) || 9), { headers: headers() })
         .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
     });
@@ -716,10 +751,7 @@
     if (!u || !u.email) return Promise.resolve(null);
     if (profileCache) return Promise.resolve(profileCache);
     return ping().then(function (mode) {
-      if (mode === 'demo') {
-        profileCache = { ref_code: 'demo-' + String(u.email).split('@')[0], email: u.email, name: (u.user_metadata || {}).full_name || '', status: 'approved', orders_count: 0, clicks_count: 0, pending_commission: 0, confirmed_commission: 0, paid_commission: 0 };
-        return profileCache;
-      }
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل بيانات حسابك');
       return rest('marketers?select=*&email=eq.' + encodeURIComponent(u.email)).then(function (rows) {
         profileCache = (rows && rows[0]) || null;
         return profileCache;
@@ -762,12 +794,9 @@
       if (adm) return 'admin';
       return myProfile().then(function (pr) {
         if (pr && pr.ref_code) return 'marketer';
-        if (accountType() === 'marketer') {
-          return ensureMarketer().then(function (r) { return (r && r.ref_code) ? 'marketer' : 'customer'; })
-            .catch(function () { return 'customer'; });
-        }
-        return accountType() === 'customer' ? 'customer' : 'customer';
-      }).catch(function () { return accountType() === 'marketer' ? 'marketer' : 'customer'; });
+        /* ds_acct بقايا جهاز مشترك لا تنشئ حساب مسوّق — التحويل بتأكيد صريح فقط */
+        return 'customer';
+      }).catch(function () { return 'customer'; });
     }).catch(function () { return 'customer'; });
   }
   function homeFor(r) {
@@ -806,11 +835,46 @@
         return siteCache;
       }).catch(function () { return { site_name: 'لانج-lang' }; });
   }
+  function mergeWaMaps(a, b) {
+    var out = {};
+    [a || {}, b || {}].forEach(function (m) {
+      Object.keys(m).forEach(function (k) {
+        var cur = out[k], nxt = m[k] || {};
+        var curAt = cur ? Number(cur.updated_at || cur.sent_at || 0) : -1;
+        var nxtAt = Number(nxt.updated_at || nxt.sent_at || 0);
+        if (!cur || nxtAt >= curAt) out[k] = nxt;
+      });
+    });
+    return out;
+  }
+  function mergeActivityRows(a, b) {
+    var seen = {}, rows = [];
+    (a || []).concat(b || []).forEach(function (e) {
+      if (!e) return;
+      var k = (e.at || '') + '|' + (e.text || '') + '|' + (e.who || '');
+      if (!seen[k]) { seen[k] = 1; rows.push(e); }
+    });
+    rows.sort(function (x, y) { return String(y.at || '').localeCompare(String(x.at || '')); });
+    return rows.slice(0, 200);
+  }
   function adminSaveSite(key, value) {
     /* تأكيد الواتساب وسجل النشاط مش إعدادات عامة: بيتحفظوا على السيرفر بصلاحياتهم
-       (واتساب: أدمن/مسوّق، سجل نشاط: أدمن بس) بدل الرفض الصامت القديم. */
+       (واتساب: أدمن/مسوّق، سجل نشاط: أدمن بس) بدل الرفض الصامت القديم.
+       قبل الحفظ نقرأ أحدث نسخة من السيرفر وندمج، فتعديل متزامن ما يتمسحش. */
     if (key === 'wa_confirmations' || key === 'admin_activity_log') {
-      return rpc('save_ops_state', { p_key: key, p_value: value == null ? '' : String(value) });
+      var mine = null;
+      try { mine = JSON.parse(value || 'null'); } catch (e) { mine = null; }
+      return rpc('ops_state', {}).then(function (st) {
+        st = st || {};
+        var merged = key === 'wa_confirmations'
+          ? mergeWaMaps(st.wa_confirmations || {}, mine || {})
+          : mergeActivityRows(st.admin_activity_log || [], Array.isArray(mine) ? mine : []);
+        try {
+          jset(key === 'wa_confirmations' ? 'ds_wa_confirm' : 'ds_admin_activity', merged);
+        } catch (e) {}
+        return rpc('save_ops_state', { p_key: key, p_value: JSON.stringify(merged) })
+          .then(function () { return merged; });
+      });
     }
     return rpc('admin_save_site', { p_key: key, p_value: value == null ? '' : String(value) })
       .then(function (v) { siteCache = null; return v; });
@@ -826,21 +890,13 @@
       return rpc('ops_state', {}).then(function (st) {
         st = st || {};
         var localWa = jget('ds_wa_confirm', {});
-        var mergedWa = {};
-        Object.keys(st.wa_confirmations || {}).forEach(function (k) { mergedWa[k] = st.wa_confirmations[k]; });
-        Object.keys(localWa || {}).forEach(function (k) { mergedWa[k] = localWa[k]; });
+        var mergedWa = mergeWaMaps(st.wa_confirmations || {}, localWa || {});
         jset('ds_wa_confirm', mergedWa);
         if (JSON.stringify(mergedWa) !== JSON.stringify(st.wa_confirmations || {})) {
           rpc('save_ops_state', { p_key: 'wa_confirmations', p_value: JSON.stringify(mergedWa) }).catch(function () {});
         }
         if (r[0] && Array.isArray(st.admin_activity_log)) {
-          var seen = {}, rows = [];
-          (jget('ds_admin_activity', []) || []).concat(st.admin_activity_log).forEach(function (e) {
-            var k = (e && e.at) + '|' + (e && e.text) + '|' + (e && e.who);
-            if (!seen[k]) { seen[k] = 1; rows.push(e); }
-          });
-          rows.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
-          rows = rows.slice(0, 200);
+          var rows = mergeActivityRows(st.admin_activity_log, jget('ds_admin_activity', []) || []);
           jset('ds_admin_activity', rows);
           if (JSON.stringify(rows) !== JSON.stringify(st.admin_activity_log)) {
             rpc('save_ops_state', { p_key: 'admin_activity_log', p_value: JSON.stringify(rows) }).catch(function () {});
@@ -854,6 +910,15 @@
   function refCode() {
     var ls = '';
     try { ls = localStorage.getItem('ds_ref') || ''; } catch (e) {}
+    /* إحالة 30 يوم من أول زيارة: بعدها الكود بيتمسح ومبيتحسبش في أي طلب */
+    try {
+      var at = Number(localStorage.getItem('ds_ref_at')) || 0;
+      if (ls && at && (Date.now() - at) > 30 * 86400000) {
+        localStorage.removeItem('ds_ref'); localStorage.removeItem('ds_ref_at');
+        document.cookie = 'ds_ref=;path=/;max-age=0;SameSite=Lax';
+        ls = '';
+      }
+    } catch (e) {}
     if (ls) return String(ls).toUpperCase();
     try {
       var m = /(?:^|;\s*)ds_ref=([^;]+)/.exec(document.cookie || '');
@@ -875,8 +940,8 @@
     /* منتج متجر مسوّق / صفحة هبوط: تحقق سعر ومخزون من السيرفر قبل القبول */
     if (/^mkp:\d+$/.test(singleId) || /^lp:/.test(singleId)) {
       var chk = /^mkp:/.test(singleId)
-        ? rpc('order_check_store', { p_ids: [Number(singleId.slice(4))] }).then(function (rows) { return (rows || [])[0] || null; })
-        : rpc('order_check_landing', { p_code: singleId.slice(3) });
+        ? rpc('order_check_store', { p_ids: [Number(singleId.slice(4))] }).then(function (rows) { return normStock((rows || [])[0] || null); })
+        : rpc('order_check_landing', { p_code: singleId.slice(3) }).then(normStock);
       return chk.then(function (r) {
         if (!r || r.active === false) throw new Error('المنتج ده مش متاح للطلب حاليًا');
         var qty = Math.max(1, Number(row.qty) || 1);
@@ -899,6 +964,7 @@
       return rpc('order_check_store', {
         p_ids: mkpItems.map(function (it) { return Number(String(it.uid).slice(4)); })
       }).then(function (rows) {
+        rows = normStock(rows || []);
         var byId = {};
         (rows || []).forEach(function (r) { byId[String(r.id)] = r; });
         var cbCap = 0;
@@ -935,9 +1001,8 @@
     var isCatalogSingle = single && !/^(cart:|lp:|mkp:)/.test(single) && row.market_price == null && items.length <= 1;
     if (isCatalogSingle && uids.indexOf(single) < 0) uids.push(single);
     if (!uids.length) return Promise.resolve(row);
-    var q = uids.map(function (u) { return '"' + u.replace(/"/g, '') + '"'; }).join(',');
-    return rest('products?select=uid,price_num,cashback_extra_num,qty_offers,is_active&uid=in.(' +
-      encodeURIComponent(q) + ')&limit=50').then(function (rows) {
+    return rpc('public_products', { p_limit: 600, p_offset: 0, p_q: null }).then(function (rows) {
+      rows = (Array.isArray(rows) ? rows : []).filter(function (r) { return uids.indexOf(String(r.uid)) >= 0; });
       var byUid = {};
       (rows || []).forEach(function (r) { byUid[String(r.uid)] = r; });
       function floorOf(r, qty) {
@@ -956,7 +1021,7 @@
         if (Number(row.unit_price) < floor0 - 0.01) {
           throw new Error('سعر المنتج اتغيّر — حدّث الصفحة وجرّب تاني');
         }
-        var cbCap = Math.max(0, Number(r0.cashback_extra_num) || 0) * qty0;
+        var cbCap = Math.max(0, Number(r0.cashback) || 0) * qty0;
         if (Number(row.cashback_amount) > cbCap) row.cashback_amount = cbCap;
         return row;
       }
@@ -971,7 +1036,7 @@
           delta += (iFloor - Number(it.price)) * iq;
           it.price = Math.round(iFloor * 100) / 100;
         }
-        cbCapTotal += Math.max(0, Number(r.cashback_extra_num) || 0) * iq;
+        cbCapTotal += Math.max(0, Number(r.cashback) || 0) * iq;
       });
       if (delta > 0) row.total = Math.round((Number(row.total) + delta) * 100) / 100;
       if (sawCatalog && Number(row.cashback_amount) > cbCapTotal) row.cashback_amount = cbCapTotal;
@@ -1012,6 +1077,7 @@
       items: Array.isArray(o.items) ? o.items : [],
       marketer_ref: o.ref || refCode() || null,
       visitor_id: visitorId(),
+      idempotency_key: o.idempotency_key || ('ord-' + visitorId() + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10)),
       status: 'جديد'
     };
     return ping().then(function (mode) {
@@ -1091,14 +1157,14 @@
     var u = user();
     if (!u) return Promise.resolve([]);
     return ping().then(function (mode) {
-      if (mode === 'demo') return (jget('ds_demo_orders', [])).map(mapOrder);
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل الطلبات');
       return myProfile().then(function (p) {
         if (!p || !p.ref_code) return [];
         return rest('orders?select=*&marketer_ref=eq.' + encodeURIComponent(p.ref_code) +
           '&order=created_at.desc&limit=200').then(function (rows) {
           return (rows || []).map(mapOrder);
         });
-      }).catch(function () { return []; });
+      });
     });
   }
 
@@ -1107,14 +1173,7 @@
     if (!u) return Promise.resolve(null);
     var empty = { orders_count: 0, orders_total: 0, delivered_count: 0, earned: 0, pending: 0, clicks: 0 };
     return ping().then(function (mode) {
-      if (mode === 'demo') {
-        var os = jget('ds_demo_orders', []);
-        return {
-          orders_count: os.length,
-          orders_total: os.reduce(function (a, o) { return a + (Number(o.total) || 0); }, 0),
-          delivered_count: 0, earned: 0, pending: 0, clicks: 0
-        };
-      }
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل إحصائياتك');
       return Promise.all([myProfile(), myOrders()]).then(function (r) {
         var p = r[0] || {}, os = r[1] || [];
         return {
@@ -1125,7 +1184,7 @@
           pending: Number(p.pending_commission) || 0,
           clicks: Number(p.clicks_count) || 0
         };
-      }).catch(function () { return empty; });
+      });
     });
   }
 
@@ -1137,7 +1196,7 @@
     var u = user();
     if (!u) return Promise.resolve([]);
     return ping().then(function (mode) {
-      if (mode === 'demo') return [];
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل العمولات');
       return myProfile().then(function (p) {
         if (!p || !p.ref_code) return [];
         return rest('commissions?select=id,order_id,amount,status,type,created_at&marketer_ref=eq.' +
@@ -1148,14 +1207,14 @@
                        status_ar: COMM_STATUS[c.status] || c.status, type: c.type };
             });
           });
-      }).catch(function () { return []; });
+      });
     });
   }
 
   /* تعليم الإشعارات كمقروءة (كلها أو واحد) */
   function notifsRead(id) {
     var body = (id == null) ? {} : { p_id: Number(id) };
-    return rpc('my_notifs_read', body).catch(function () { return 0; });
+    return rpc('my_notifs_read', body);
   }
   /* الأدمن: إشعار لكل المسوّقين أو لواحد بعينه */
   function adminNotify(title, body, email) {
@@ -1170,15 +1229,14 @@
     var u = user();
     if (!u || !u.email) return Promise.resolve([]);
     return ping().then(function (mode) {
-      if (mode === 'demo') return [];
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل الإشعارات');
       /* الإشعارات بقت من دالة آمنة: بترجّع إشعارات الحساب الحالي بس (كل مسوّق لوحده) */
       return rpc('my_notifs', { p_limit: 50 }).then(function (rows) {
         if (rows && rows.length !== undefined) return rows;
         return [];
-      }).catch(function () {
+      }).catch(function (e) {
         return rest('notifications?select=id,title,body,read,created_at,link&user_email=eq.' +
-          encodeURIComponent(u.email) + '&order=created_at.desc&limit=50')
-          .catch(function () { return []; });
+          encodeURIComponent(u.email) + '&order=created_at.desc&limit=50');
       });
     });
   }
@@ -1207,10 +1265,7 @@
   function signIn(email, pass, remember) {
     var keep = remember !== false;
     return ping().then(function (mode) {
-      if (mode === 'demo') {
-        setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: email.split('@')[0] } } }, keep);
-        return getSession();
-      }
+      if (mode === 'demo') { clearSession(); throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نسجّل دخولك، اتأكد من النت وجرّب تاني'); }
       return authCall('token?grant_type=password', { email: email, password: pass }).then(function (d) {
         var s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600)), user: d.user };
         setSession(s, keep);
@@ -1222,10 +1277,7 @@
   function signUp(email, pass, name, phone, extra) {
     extra = extra || {};
     return ping().then(function (mode) {
-      if (mode === 'demo') {
-        setSession({ demo: true, user: { id: 'demo-user', email: email, user_metadata: { full_name: name } } });
-        return { demo: true };
-      }
+      if (mode === 'demo') { clearSession(); throw new Error('الاتصال بالسيرفر مقطوع — الحساب ما اتعملش، اتأكد من النت وجرّب تاني'); }
       return authCall('signup', { email: email, password: pass, data: {
         full_name: name, phone: phone || '', whatsapp: extra.whatsapp || '',
         gov: extra.gov || '', city: extra.city || '',
@@ -1262,8 +1314,22 @@
     return location.origin + location.pathname.replace(/[^/]*$/, '');
   }
   function oauthNextKey() { return 'ds_oauth_next'; }
+  /* إعادة توجيه next: صفحات داخلية معروفة بس — أي رابط خارجي أو
+     javascript: أو //host بيترفض ويرجع فاضي (الواجهة تروح للرئيسية/الحساب). */
+  var NEXT_OK = ['index.html','products.html','category.html','product.html','cart.html',
+    'wishlist.html','account.html','marketer.html','admin.html','order.html','order-view.html',
+    'cash.html','support.html','affiliate.html','how.html','shop.html','l.html','terms.html',
+    'privacy.html','returns.html'];
+  function safeNext(v) {
+    var s = String(v || '').trim();
+    if (!s || s.indexOf('\\') >= 0) return '';
+    var m = /^(?:\.\/)?([a-z0-9-]+\.html)(\?[^#]*)?(#[a-z0-9_-]*)?$/i.exec(s);
+    if (!m || NEXT_OK.indexOf(m[1].toLowerCase()) < 0) return '';
+    return m[1].toLowerCase() + (m[2] || '') + (m[3] || '');
+  }
   /* اللينك اللي جوجل هيرجعنا عليه: login.html (نفس المجلد) */
   function googleUrl(next) {
+    next = safeNext(next);
     /* ثبّت الرجوع على الدومين الحالي الرسمي بدل أي دومين استضافة قديم أو موقوف. */
     var back = CANON + '/login.html?google=1';
     if (next) back += '&next=' + encodeURIComponent(next);
@@ -1327,6 +1393,7 @@
   }
   /* زرار «كمّل بجوجل» — بيرجع رسالة عربية لو المزوّد مش مفعّل */
   function signInWithGoogle(next) {
+    next = safeNext(next);
     try { localStorage.setItem(oauthNextKey(), String(next || '')); } catch (e) {}
     return googleReady().then(function (ok) {
       if (!ok) throw new Error('الدخول بجوجل مش مفعّل على السيرفر دلوقتي — استخدم الإيميل وكلمة السر، وصاحب الموقع يفعّله من إعدادات Supabase.');
@@ -1343,7 +1410,7 @@
   function oauthNext() {
     var v = '';
     try { v = localStorage.getItem(oauthNextKey()) || ''; localStorage.removeItem(oauthNextKey()); } catch (e) {}
-    return v;
+    return safeNext(v);
   }
 
   /* ---------------- بانر الحالة ---------------- */
@@ -1368,8 +1435,8 @@
   /* ---------------- أسعار الشحن ---------------- */
   function shippingRates() {
     return ping().then(function (mode) {
-      if (mode === 'demo') return [];
-      return rest('shipping_rates?select=gov,price,days&order=price.asc').catch(function () { return []; });
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل أسعار الشحن');
+      return rest('shipping_rates?select=gov,price,days&order=price.asc');
     });
   }
 
@@ -1384,10 +1451,13 @@
 
   function teamStats() {
     return ping().then(function (mode) {
-      if (mode === 'demo') return [];
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — مقدرناش نحمّل بيانات الفريق');
       return fetch(CONFIG.url + '/rest/v1/rpc/team_stats', {
         method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: '{}'
-      }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+      }).then(function (r) {
+        if (!r.ok) throw new Error('مقدرناش نحمّل بيانات الفريق (HTTP ' + r.status + ')');
+        return r.json();
+      });
     });
   }
 
@@ -1451,7 +1521,7 @@
   }
   function orderDetail(id) { return rpc('order_detail', { p_id: Number(id) }); }
   function orderMsgSend(id, body) { return rpc('order_message_send', { p_id: Number(id), p_body: String(body || '') }); }
-  function adminUnreadMsgs() { return rpc('admin_unread_msgs', {}).catch(function () { return 0; }); }
+  function adminUnreadMsgs() { return rpc('admin_unread_msgs', {}); }
 
   /* ---------------- متجر المسوّق + صفحات الهبوط ---------------- */
   function myStore() { return rpc('my_store', {}); }
@@ -1466,8 +1536,8 @@
   /* فوتر المتجر + بيكسل الإعلانات (متجر المسوّق) */
   function storeExtras(footer, pixels) {
     return rpc('my_store_extras', {
-      p_footer: footer === undefined ? null : footer,
-      p_pixels: pixels === undefined ? null : pixels
+      p_footer: footer === undefined ? null : (footer === null ? {} : footer),
+      p_pixels: pixels === undefined ? null : (pixels === null ? {} : pixels)
     });
   }
   /* بيكسل صفحة هبوط معيّنة */
@@ -1497,7 +1567,7 @@
     return rpc('my_product_place', { p_id: Number(id), p_place: String(place || 'latest') });
   }
   /* إحصائيات المتجر وصفحات الهبوط: مشاهدات/طلبات/مبيعات */
-  function myStoreStats() { return rpc('my_store_stats', {}).then(function (v) { return v || {}; }).catch(function () { return {}; }); }
+  function myStoreStats() { return rpc('my_store_stats', {}).then(function (v) { return v || {}; }); }
   /* تسجيل مشاهدة — مش بيوقف الصفحة لو فشل */
   function storeView(ref, kind, id) {
     var r = String(ref || '').trim();
@@ -1507,13 +1577,13 @@
   }
   function storeMedia(images, banner) {
     return rpc('my_store_media', {
-      p_images: images == null ? null : images,
-      p_banner: banner == null ? null : banner
+      p_images: images === undefined ? null : (images || []),
+      p_banner: banner === undefined ? null : (banner || [])
     });
   }
   function adminCustomers(q) {
     return rpc('admin_customers', { p_query: q == null || q === '' ? null : String(q) })
-      .then(function (v) { return v || []; }).catch(function () { return []; });
+      .then(function (v) { return v || []; });
   }
   /* ---------------- الأدمن: تحكّم كامل ---------------- */
   function amIAdmin() {
@@ -1559,7 +1629,7 @@
   function adminUserDelete(email) { return rpc('admin_user_delete', { p_email: email }); }
 
   function adminMarketers(q) {
-    return rpc('admin_marketers', { p_query: q == null || q === '' ? null : String(q) }).catch(function () { return []; });
+    return rpc('admin_marketers', { p_query: q == null || q === '' ? null : String(q) }).then(function (v) { return v || []; });
   }
   function adminMarketerDelete(email) { return rpc('admin_marketer_delete', { p_email: email }); }
   function adminOrderDelete(id) { return rpc('admin_order_delete', { p_id: Number(id) }); }
@@ -1587,33 +1657,34 @@
     });
   }
   function landingDelete(id) { return rpc('my_landing_delete', { p_id: Number(id) }); }
-  function shopPublic(code) { return rpc('shop_public', { p_code: String(code || '') }); }
-  function landingPublic(code) { return rpc('landing_public', { p_code: String(code || '') }); }
+  function normStock(x) { if (Array.isArray(x)) { x.forEach(normStock); return x; } if (x && typeof x === 'object') { if (x.stock == null && ('in_stock' in x || 'stock_state' in x)) x.stock = (x.in_stock === false || x.stock_state === 'out' ? 0 : (x.stock_state === 'low' ? 5 : 999)); Object.keys(x).forEach(function (k) { normStock(x[k]); }); } return x; }
+  function shopPublic(code) { return rpc('shop_public', { p_code: String(code || '') }).then(normStock); }
+  function landingPublic(code) { return rpc('landing_public', { p_code: String(code || '') }).then(normStock); }
 
-  function myWallet() { return rpc('my_wallet', {}).catch(function () { return null; }); }
+  function myWallet() { return rpc('my_wallet', {}); }
   /* جولة 59: ملخص الفلوس الأوتوماتيكي (يومي/شهري/سنوي + كاش باك) */
-  function myMoneySummary() { return rpc('my_money_summary', {}).catch(function () { return null; }); }
-  function custMoneySummary() { return rpc('cust_money_summary', {}).catch(function () { return null; }); }
-  function myBonus() { return rpc('my_bonus', {}).catch(function () { return null; }); }
-  function bonusTiers() { return rpc('bonus_tiers_list', {}).catch(function () { return []; }); }
+  function myMoneySummary() { return rpc('my_money_summary', {}); }
+  function custMoneySummary() { return rpc('cust_money_summary', {}); }
+  function myBonus() { return rpc('my_bonus', {}); }
+  function bonusTiers() { return rpc('bonus_tiers_list', {}).then(function (v) { return v || []; }); }
   function requestPayout(amount, method, account, accountName) {
     return rpc('request_payout', { p_amount: Number(amount) || 0, p_method: method || '',
                                    p_account: account || '', p_account_name: accountName || null });
   }
-  function myPayouts() { return rpc('my_payouts', {}).catch(function () { return []; }); }
+  function myPayouts() { return rpc('my_payouts', {}).then(function (v) { return v || []; }); }
   function savePayment(o) {
     o = o || {};
     return rpc('my_save_payment', { p_wallet: o.wallet || '', p_instapay: o.instapay || '',
                                     p_bank: o.bank || '', p_bank_name: o.bankName || '', p_holder: o.holder || '' });
   }
-  function adminPayouts() { return rpc('admin_payouts', {}).catch(function () { return []; }); }
+  function adminPayouts() { return rpc('admin_payouts', {}).then(function (v) { return v || []; }); }
   function adminSetPayout(id, status, note) {
     return rpc('admin_set_payout', { p_id: id, p_status: status, p_note: note || null });
   }
 
   /* ---------------- إدارة المنتجات والأقسام (أدمن) ---------------- */
   function adminCheck() { return rpc('am_i_admin', {}).then(function (ok) { if (!ok) throw new Error('not admin'); return true; }); }
-  function adminProducts(q) { return rpc('admin_products', { p_query: q || null }).catch(function () { return []; }); }
+  function adminProducts(q) { return rpc('admin_products', { p_query: q || null }).then(function (v) { return v || []; }); }
   function adminUpdateProduct(o) {
     o = o || {};
     return rpc('admin_update_product', {
@@ -1726,6 +1797,7 @@
       if (el.type === 'tel') return true;
       var id = String(el.id || '');
       var ph = String(el.getAttribute('placeholder') || '');
+      if (/iban|payaccount|account/i.test(id) || /IBAN|آيبان/i.test(ph)) return false;
       if (/phone|mobile|whats/i.test(id)) return true;
       if (/(^|\b)(wa|wb)$/i.test(id)) return true;
       return /01x|موبايل|واتساب|تليفون/.test(ph);
@@ -1781,7 +1853,7 @@
 
   function rpc(name, body) {
     return ping().then(function (mode) {
-      if (mode === 'demo') return null;
+      if (mode === 'demo') throw new Error('الاتصال بالسيرفر مقطوع — العملية ما اتنفذتش، اتأكد من النت وجرّب تاني');
       return apiFetch(CONFIG.url + '/rest/v1/rpc/' + name, function () {
         return {
           method: 'POST',
@@ -1829,9 +1901,17 @@
   }
   function productsByUids(uids) {
     if (!uids || !uids.length) return Promise.resolve([]);
-    var q = uids.map(function (u) { return '"' + String(u).replace(/"/g, '') + '"'; }).join(',');
-    return rest('products?select=uid,name,price:price_num,stock:stock_num,images,category,is_active&uid=in.(' + encodeURIComponent(q) + ')&limit=20')
-      .then(function (rows) { return rows || []; }).catch(function () { return []; });
+    return rpc('public_products', { p_limit: 600, p_offset: 0, p_q: null })
+      .then(function (rows) {
+        return (Array.isArray(rows) ? rows : []).filter(function (r) {
+          return uids.map(String).indexOf(String(r.uid)) >= 0;
+        }).map(function (r) {
+          return { uid: r.uid, name: r.name, price: r.price_num,
+            stock: (r.in_stock === false || r.stock_state === 'out' ? 0 : (r.stock_state === 'low' ? 5 : 999)),
+            images: r.images || [], category: r.category || '', is_active: r.is_active !== false,
+            cashback: Number(r.cashback) || 0, colors: r.colors || [], sizes: r.sizes || [] };
+        });
+      }).catch(function () { return []; });
   }
 
   /* ---------------- طلبات المنتجات (مسوّق → أدمن) ---------------- */
@@ -1895,8 +1975,7 @@
   }
   /* خصومات الشحن اللي اتحمّلها المسوّق */
   function myShipCharges() {
-    return rpc('my_ship_charges', {}).then(function (v) { return v || { count: 0, amount: 0, orders: [] }; })
-      .catch(function () { return { count: 0, amount: 0, orders: [] }; });
+    return rpc('my_ship_charges', {}).then(function (v) { return v || { count: 0, amount: 0, orders: [] }; });
   }
   /* نسبة الكاش باك على منتجات المسوّق: 4% لحد 500 · 3% من 600 لـ1000 */
   function cashbackOf(price) {
@@ -1909,7 +1988,7 @@
   }
 
   /* ---------------- الأقسام والمنتجات ---------------- */
-  function categoriesAll() { return rpc('categories_all', {}).then(function (v) { return v || []; }).catch(function () { return []; }); }
+  function categoriesAll() { return rpc('categories_all', {}).then(function (v) { return v || []; }); }
   function addCategory(label) { return rpc('admin_add_category', { p_label: label }); }
   function addProduct(o) {
     return rpc('admin_add_product', {
@@ -1926,7 +2005,7 @@
     return rpc('save_calc', { p_orders: Math.round(Number(o.orders) || 0), p_price: Number(o.price) || 0,
                               p_comm: Number(o.comm) || 0, p_deliv: Number(o.deliv) || 0 });
   }
-  function myCalc() { return rpc('my_calc', {}).then(function (v) { return v || {}; }).catch(function () { return {}; }); }
+  function myCalc() { return rpc('my_calc', {}).then(function (v) { return v || {}; }); }
 
   w.SB = {
     config: CONFIG,
@@ -1947,6 +2026,7 @@
     updateUserMeta: updateUserMeta,
     oauthError: oauthError,
     oauthNext: oauthNext,
+    safeNext: safeNext,
     listProducts: listProducts,
     getProduct: getProduct,
     allProducts: allProducts,
@@ -2021,8 +2101,8 @@
     adminUserSave: adminUserSave, adminUserDelete: adminUserDelete,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,
-    orderCheckStore: function (ids) { return rpc('order_check_store', { p_ids: ids || [] }); },
-    orderCheckLanding: function (code) { return rpc('order_check_landing', { p_code: String(code || '') }); },
+    orderCheckStore: function (ids) { return rpc('order_check_store', { p_ids: ids || [] }).then(normStock); },
+    orderCheckLanding: function (code) { return rpc('order_check_landing', { p_code: String(code || '') }).then(normStock); },
     myBonus: myBonus,
     bonusTiers: bonusTiers,
     requestPayout: requestPayout,
@@ -2054,6 +2134,8 @@
     productsByUids: productsByUids,
     rpc: rpc,
     humanErr: humanErr,
+    safeNext: safeNext,
+    safeUrl: safeUrl,
     requestProduct: requestProduct,
     myProductRequests: myProductRequests,
     adminProductRequests: adminProductRequests,
@@ -2085,12 +2167,14 @@
       }
       var ref = '';
       try { ref = refCode() || ''; } catch (e) {}
-      var want = accountType();          /* اختار «مسوّق» وقت التسجيل؟ */
-      var meta = { account_type: want || 'customer' };
+      /* نوع الحساب من ميتاداتا الحساب نفسه بس — ds_acct على الجهاز لا يحوّل حد لمسوّق */
+      var uMeta = (sess.user && sess.user.user_metadata) || {};
+      var want = (uMeta.account_type === 'marketer' || uMeta.account_type === 'customer') ? uMeta.account_type : '';
+      var meta = {};
+      if (want) meta.account_type = want;
       if (ref) meta.parent_ref = String(ref).toUpperCase();
-      return updateUserMeta(meta).catch(function () { return null; }).then(function () {
-        if (want !== 'marketer') return null;
-        return ensureMarketer().catch(function () { return null; });
+      return (Object.keys(meta).length ? updateUserMeta(meta).catch(function () { return null; }) : Promise.resolve(null)).then(function () {
+        return null; /* إنشاء حساب مسوّق بتأكيد صريح من صفحة الحساب/التسجيل فقط */
       }).then(function () {
         var next = oauthNext();
         if (next) { location.href = next; return; }
