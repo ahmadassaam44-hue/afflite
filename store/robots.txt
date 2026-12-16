@@ -16,4 +16,12 @@ Disallow: /forgot.html
 Disallow: /reset.html
 Disallow: /wishlist.html
 
+Disallow: /shop.html
+
+Disallow: /l.html
+
+Disallow: /s.html
+
+Disallow: /product.html
+
 Sitemap: https://lang.great-site.net/sitemap.xml
