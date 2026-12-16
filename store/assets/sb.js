@@ -512,6 +512,23 @@
   }
 
   function getProduct(uid) {
+    if (/^mkp:\d+$/.test(String(uid || ''))) {
+      return rpc('order_check_store', { p_ids: [Number(String(uid).slice(4))] }).then(function (rows) {
+        var r = (rows || [])[0];
+        if (!r) return null;
+        return {
+          key: 'mkp:' + r.id, uid: 'mkp:' + r.id, id: r.id, name: r.name,
+          price: Number(r.price) || 0, old_price: r.old_price, stock: r.stock,
+          images: (Array.isArray(r.images) ? r.images : []).filter(Boolean),
+          image_url: r.image_url || '', description: r.description || '',
+          colors: (Array.isArray(r.colors) ? r.colors : []).filter(Boolean),
+          sizes: (Array.isArray(r.sizes) ? r.sizes : []).filter(Boolean),
+          qty_offers: Array.isArray(r.qty_offers) ? r.qty_offers : [],
+          cashback: Number(r.cashback) || 0, commission: 0,
+          active: r.active !== false, category: r.category || ''
+        };
+      });
+    }
     return ping().then(function (mode) {
       if (mode === 'demo') return null;
       return fetchTO(CONFIG.url + '/rest/v1/products?select=uid,ext_id,name,price_num,price_text,old_price,qty_offers,cashback_extra_num,stock_num,images,description,category,rank_num,updated_at,short_code,is_active,colors,sizes,material,warranty,video_url,drive_url,specs,details,notes,bundle_uids&uid=eq.' + encodeURIComponent(uid) + '&limit=1',
@@ -854,6 +871,64 @@
      ده خط دفاع أول؛ السيرفر بيتحقق تاني بتريجر قبل الحفظ. */
   function revalidateOrder(o, row) {
     var items = Array.isArray(row.items) ? row.items : [];
+    var singleId = String(row.product_id || '');
+    /* منتج متجر مسوّق / صفحة هبوط: تحقق سعر ومخزون من السيرفر قبل القبول */
+    if (/^mkp:\d+$/.test(singleId) || /^lp:/.test(singleId)) {
+      var chk = /^mkp:/.test(singleId)
+        ? rpc('order_check_store', { p_ids: [Number(singleId.slice(4))] }).then(function (rows) { return (rows || [])[0] || null; })
+        : rpc('order_check_landing', { p_code: singleId.slice(3) });
+      return chk.then(function (r) {
+        if (!r || r.active === false) throw new Error('المنتج ده مش متاح للطلب حاليًا');
+        var qty = Math.max(1, Number(row.qty) || 1);
+        if (r.stock != null && !(Number(r.stock) > 0)) throw new Error('المنتج نفدت كميته ومش متاح للطلب حاليًا');
+        if (r.stock != null && qty > Number(r.stock)) throw new Error('الكمية دي أكبر من المتاح — قلّل الكمية وجرّب تاني');
+        var floor = Number(r.price) || 0;
+        (Array.isArray(r.qty_offers) ? r.qty_offers : []).forEach(function (t) {
+          if (Number(t.qty) === qty && Number(t.price) > 0) floor = Math.min(floor, Number(t.price));
+        });
+        /* أوردر فيه إضافات (أبسل): unit_price سعر المنتج الأساسي بس */
+        if (Number(row.unit_price) < floor - 0.01) throw new Error('سعر المنتج اتغيّر — حدّث الصفحة وجرّب تاني');
+        var cbCap = (Number(r.cashback) || 0) * qty;
+        if (Number(row.cashback_amount) > cbCap) row.cashback_amount = cbCap;
+        return row;
+      });
+    }
+    /* بنود سلة من متجر مسوّق (uid = mkp:<id>) */
+    var mkpItems = items.filter(function (it) { return it && /^mkp:\d+$/.test(String(it.uid || '')); });
+    if (mkpItems.length) {
+      return rpc('order_check_store', {
+        p_ids: mkpItems.map(function (it) { return Number(String(it.uid).slice(4)); })
+      }).then(function (rows) {
+        var byId = {};
+        (rows || []).forEach(function (r) { byId[String(r.id)] = r; });
+        var cbCap = 0;
+        mkpItems.forEach(function (it) {
+          var r = byId[String(it.uid).slice(4)];
+          var iq = Math.max(1, Number(it.qty) || 1);
+          if (!r || r.active === false || (r.stock != null && !(Number(r.stock) > 0))) {
+            throw new Error('فيه منتج في السلة نفدت كميته: ' + (it.name || '') + ' — شيله وجرّب تاني');
+          }
+          if (r.stock != null && iq > Number(r.stock)) {
+            throw new Error('الكمية أكبر من المتاح في: ' + (it.name || '') + ' — قلّلها وجرّب تاني');
+          }
+          var fl = (Number(r.price) || 0) * (1 + (iq - 1) * 0.93) / iq;
+          if (Number(it.price) < fl - 0.01) throw new Error('سعر منتج في السلة اتغيّر — حدّث الصفحة وجرّب تاني');
+          cbCap += (Number(r.cashback) || 0) * iq;
+        });
+        /* سقف الكاش باك لبنود المتجر بس؛ بنود الكتالوج بتتغطى تحت */
+        var catalogItems = items.filter(function (it) { return it && it.uid && !/^mkp:/.test(String(it.uid)); });
+        if (!catalogItems.length && Number(row.cashback_amount) > cbCap) row.cashback_amount = cbCap;
+        return row;
+      }).then(function (r2) {
+        /* كمّل تحقق بنود الكتالوج لو السلة مخلوطة */
+        var rest = items.filter(function (it) { return it && it.uid && !/^mkp:/.test(String(it.uid)); });
+        if (!rest.length) return r2;
+        return revalidateCatalogItems(rest, row);
+      });
+    }
+    return revalidateCatalogItems(items, row);
+  }
+  function revalidateCatalogItems(items, row) {
     var uids = [];
     items.forEach(function (it) { if (it && it.uid) uids.push(String(it.uid)); });
     var single = String(row.product_id || '');
@@ -941,13 +1016,8 @@
     };
     return ping().then(function (mode) {
       if (mode === 'demo') {
-        var db = jget('ds_demo_orders', []);
-        row.id = 'demo-' + Date.now();
-        row.order_no = db.length + 1001;
-        row.created_at = new Date().toISOString();
-        db.unshift(row);
-        jset('ds_demo_orders', db);
-        return { row: row, demo: true };
+        /* مفيش نجاح وهمي: الاتصال واقع = الطلب ما اتسجلش */
+        throw new Error('الاتصال مقطوع دلوقتي والطلب ما اتسجلش — اتأكد من النت وجرّب تاني، طلبك لسه ما اتبعتش.');
       }
       /* لو السكيما ناقصة عمود، منخليش الأوردر يضيع: نشيل العمود ونجرّب تاني */
       var attempt = function (r, left) {
@@ -1951,6 +2021,8 @@
     adminUserSave: adminUserSave, adminUserDelete: adminUserDelete,
     landingSave: landingSave, landingDelete: landingDelete,
     shopPublic: shopPublic, landingPublic: landingPublic,
+    orderCheckStore: function (ids) { return rpc('order_check_store', { p_ids: ids || [] }); },
+    orderCheckLanding: function (code) { return rpc('order_check_landing', { p_code: String(code || '') }); },
     myBonus: myBonus,
     bonusTiers: bonusTiers,
     requestPayout: requestPayout,

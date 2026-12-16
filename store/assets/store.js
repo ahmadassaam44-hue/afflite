@@ -1339,7 +1339,7 @@
           /* لو المنتج مش من منتجات متجر المسوّق: نجيبه من كتالوج لانج ونضيف عمولته */
           if (!hit) return window.SB.getProduct(uid);
           return {
-            key: String(hit.id), uid: String(hit.id), ext_id: '',
+            key: 'mkp:' + hit.id, uid: 'mkp:' + hit.id, ext_id: '',
             name: hit.name, price: hit.price, old_price: hit.old_price,
             images: (hit.images || []), image_url: hit.image_url,
             description: hit.description, details: hit.details, bullets: hit.bullets,
@@ -1348,6 +1348,7 @@
             colors: Array.isArray(hit.colors) ? hit.colors : (hit.color ? [hit.color] : []),
             sizes: Array.isArray(hit.sizes) ? hit.sizes : [],
             material: hit.material || '', warranty: hit.warranty || '',
+            qty_offers: Array.isArray(hit.qty_offers) ? hit.qty_offers : [],
             _storeName: (st && st.name) || ''
           };
         })

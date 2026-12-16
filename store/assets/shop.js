@@ -235,12 +235,17 @@
         return {
           uid: it.uid, name: it.name, qty: it.qty,
           price: Math.round((l.total / (Number(it.qty) || 1)) * 100) / 100,
+          color: it.color || null, size: it.size || null,
+          cashback: Number(it.cashback) || 0,
           image_url: it.image || ''
         };
       });
       var freeMin = Number(window.__freeShipMin) || 0;
       var ship = (freeMin > 0 && goods >= freeMin) ? 0 : shipOf(gov);
       var useBal = balUse(goods + ship);
+      var cbTotal = items.reduce(function (a, it) {
+        return a + (Number(it.cashback) || 0) * (Number(it.qty) || 1);
+      }, 0);
       var unitsLabel = units.toLocaleString('en-US');
       var headName = items.length === 1
         ? items[0].name
@@ -251,7 +256,7 @@
         name: headName,
         qty: units,
         price: Math.round((goods / (units || 1)) * 100) / 100,
-        total: Math.max(0, goods + ship - useBal),
+        total: Math.max(0, goods + ship - useBal - cbTotal),
         shipping: ship,
         items: payItems,
         note: note,
@@ -260,7 +265,7 @@
         city: city ? (city + ' — ' + gov) : gov,
         address: addr,
         ref: ref || null,
-        commission: ref ? 50 * items.length : 0
+        commission: 0, cashback_amount: cbTotal, cashback_mode: cbTotal > 0 ? 'discount' : 'self'
       });
 
       oneOrder.then(function (o) {
@@ -281,7 +286,7 @@
             'الشحن: <b>' + (ship ? money(ship) : 'مجاني') + '</b>' +
             (items.length > 1 ? ' <small>(مرة واحدة للطلب كله)</small>' : '') + '<br>' +
             (useBal > 0 ? 'خصم من رصيدك: <b>-' + money(useBal) + '</b><br>' : '') +
-            'الإجمالي: <b>' + money(goods + ship - useBal) + '</b><br>' +
+            'الإجمالي: <b>' + money(Math.max(0, goods + ship - useBal - cbTotal)) + '</b><br>' +
             'هنتواصل معاك على <b>' + esc(phone) + '</b> خلال 24 ساعة لتأكيد الطلب والشحن.<br><br>' +
             '<a class="btn btn-soft btn-sm" href="products.html">أكمل التسوق</a> ' +
             '<a class="btn btn-brand btn-sm" href="index.html">الرئيسية</a><br/><br/>' +

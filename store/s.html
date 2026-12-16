@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://lang.great-site.net/assets/lang-logo-purple.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>جاري التحويل… | لانج-lang</title>
-<link rel="stylesheet" href="assets/style.css?v=20261216c" />
-<link rel="stylesheet" href="assets/theme.css?v=20261216c" />
+<link rel="stylesheet" href="assets/style.css?v=20261216d" />
+<link rel="stylesheet" href="assets/theme.css?v=20261216d" />
 <style>
   body{display:grid;place-items:center;min-height:100vh;background:#f5f4fb;margin:0;font-family:'Tajawal','Cairo',system-ui,sans-serif}
   .sl-box{background:#fff;border:1px solid #e8e6f5;border-radius:20px;padding:1.6rem 1.4rem;text-align:center;max-width:340px;box-shadow:0 18px 40px rgba(20,20,60,.08)}
@@ -27,7 +27,7 @@
   .sl-box a{display:inline-block;margin-top:.9rem;background:#5b4bff;color:#fff;text-decoration:none;border-radius:12px;padding:.6rem 1.1rem;font-weight:800;font-size:.88rem}
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="stylesheet" href="assets/chrome.css?v=20261216c" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261216d" />
 </head>
 <body>
 <div class="sl-box" id="slBox">
@@ -95,6 +95,7 @@
   var st = (qs('st') || qs('store') || '').toUpperCase();
   if (st) {
     try { localStorage.setItem('ds_ref', st); } catch (e) {}
+    try { document.cookie = 'ds_ref=' + encodeURIComponent(st) + ';path=/;max-age=' + (30 * 86400); } catch (e) {}
     go('shop.html?r=' + encodeURIComponent(st), st);
     return;
   }
@@ -102,7 +103,7 @@
   /* كود التتبع بيتخزن عشان كل طلب بعد كده يتحسب للمسوّق */
   if (ref) {
     try { localStorage.setItem('ds_ref', ref); } catch (e) {}
-    try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (400 * 86400); } catch (e) {}
+    try { document.cookie = 'ds_ref=' + encodeURIComponent(ref) + ';path=/;max-age=' + (30 * 86400); } catch (e) {}
   }
 
   /* لينك التتبع العام يفتح المتجر الرئيسي، مع تمرير الإحالة للرابط وحفظها محليًا. */
