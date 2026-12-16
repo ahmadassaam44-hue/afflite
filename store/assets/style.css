@@ -727,3 +727,37 @@ input,select,textarea,button{color-scheme:light only}
   :root{color-scheme:light only}
   html,body{background:#ffffff !important}
 }
+
+/* Lang dark-mode guard 2026-12-17: keep the existing light design on dark-mode devices.
+   Same colors/design; only prevents the browser/device from turning the page black. */
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:light only;
+    --bg:#f5f4fb; --surface:#ffffff; --surface2:#f7f6fd; --surface-2:#f7f6fd;
+    --ink:#14142b; --muted:#6b6f85; --faint:#9a9db2;
+    --line:#e7e6f2; --line-soft:#f0effa;
+    --chrome-ink:#0f172a; --chrome-muted:#64748b; --chrome-line:#e6ebf1;
+  }
+  html,body{background:#ffffff !important;color:#14142b !important}
+  body.dash-body{background:#ffffff !important;color:#15192b !important}
+  header.site,header.header,header.site .mainnav{background:#ffffff !important;color:#0f172a !important}
+  .card,.shop-card,.panel,.auth-card,.acc-card,.dash-box,.kpi,.dbox,.p-card,
+  .drawer,.modal-card,.sheet-card,.np-card,.pwa-card,.dsg-card{
+    background:#ffffff !important;color:#14142b !important;
+  }
+  .card-img,.shop-card .shop-img{background:#f7f8fa !important}
+  .dash-main,.adm-main,.dash-content,.adm-main .dash-content{background:#ffffff !important;color:#15192b !important}
+  .dash-top,.adm-main .dash-top{background:#ffffff !important;color:#15192b !important}
+  .dash-table td{background:#ffffff;color:#242a45}
+  .dash-table th{background:#f7f8fd;color:#5d6480}
+  input,select,textarea{
+    color-scheme:light only;background:#ffffff !important;color:#12142b !important;
+    -webkit-text-fill-color:#12142b;caret-color:#12142b;
+  }
+  header.site .search input{background:transparent !important}
+  input::placeholder,textarea::placeholder{color:#9aa1b8 !important;-webkit-text-fill-color:#9aa1b8 !important}
+  button{color-scheme:light only}
+  .site-logo-img,.foot-logo-img,.dash-logo-img,header.header .logo img{
+    background:#ffffff !important;filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;
+  }
+}
