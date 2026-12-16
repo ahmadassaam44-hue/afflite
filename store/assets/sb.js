@@ -1061,6 +1061,7 @@
       customer_name: o.customer_name || o.name_customer || '',
       customer_phone: o.phone || '',
       city: o.city || o.gov || '',
+      gov: o.gov || '',
       address: o.address || '',
       note: o.note || '',
       color: o.color ? String(o.color).slice(0, 40) : null,
@@ -1087,7 +1088,7 @@
       }
       /* لو السكيما ناقصة عمود، منخليش الأوردر يضيع: نشيل العمود ونجرّب تاني */
       var attempt = function (r, left) {
-        return rest('orders?select=*', { method: 'POST', body: r, headers: { Prefer: 'return=representation' } })
+        return rpc('create_order_rpc', { p_row: r }).then(function (res) { return [res]; })
           .catch(function (e) {
             var msg = String((e && e.message) || e || '');
             var m = msg.match(/['"]([a-zA-Z_][a-zA-Z0-9_]*)['"]\s+column/i) ||
