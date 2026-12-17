@@ -1,8 +1,8 @@
 {
- "at": "2026-12-16T23:48:41Z",
+ "at": "2026-12-17T00:18:00Z",
  "targets": {
   "lang": {
-   "at": "2026-12-16T23:48:41Z",
+   "at": "2026-12-17T00:18:00Z",
    "uploaded": 115,
    "failed": [
     [
@@ -11,7 +11,7 @@
     ],
     [
      "/lang.great-site.net/htdocs/assets/lang-logo-footer-v3.png",
-     "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
+     "verify/upload: hash still differs after repair attempt 3"
     ],
     [
      "/lang.great-site.net/htdocs/assets/lang-logo-purple-footer.png",
@@ -35,7 +35,7 @@
     ],
     [
      "/lang.great-site.net/htdocs/assets/icons/icon-purple-180.png",
-     "verify/upload: hash still differs after repair attempt 3"
+     "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
     ],
     [
      "/lang.great-site.net/htdocs/assets/icons/icon-purple-192.png",
@@ -47,11 +47,11 @@
     ],
     [
      "/lang.great-site.net/htdocs/assets/icons/icon-purple-maskable-512.png",
-     "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
+     "verify/upload: hash still differs after repair attempt 3"
     ],
     [
      "/lang.great-site.net/htdocs/assets/icons/icon-purple-v3-180.png",
-     "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
+     "verify/upload: hash still differs after repair attempt 3"
     ],
     [
      "/lang.great-site.net/htdocs/assets/icons/icon-purple-v3-192.png",
@@ -73,8 +73,8 @@
      "same": true
     },
     "404.html": {
-     "sha256_local": "f25cab89be15345666c22ffd9ed8efe73527d482a03f4a408bc2b795a5d541a3",
-     "sha256_remote": "f25cab89be15345666c22ffd9ed8efe73527d482a03f4a408bc2b795a5d541a3",
+     "sha256_local": "ab0ee47c865b5a0ec07bed169cb55ca884b0254f27251fe8cd29c15d70a765c5",
+     "sha256_remote": "ab0ee47c865b5a0ec07bed169cb55ca884b0254f27251fe8cd29c15d70a765c5",
      "same": true
     },
     "README.md": {
@@ -83,113 +83,113 @@
      "same": true
     },
     "account.html": {
-     "sha256_local": "f1333580369e90695e9164d74f16cc4750d903760e87cbb59fe328b3d2ca8176",
-     "sha256_remote": "f1333580369e90695e9164d74f16cc4750d903760e87cbb59fe328b3d2ca8176",
+     "sha256_local": "864887b22a2970dca135addae50670b74da8ade3dfbfc38b283f4fa19835fdc8",
+     "sha256_remote": "864887b22a2970dca135addae50670b74da8ade3dfbfc38b283f4fa19835fdc8",
      "same": true
     },
     "admin.html": {
-     "sha256_local": "846aafce8a3605b9f05f4690a0fe2ef4cc1862c9ec7419d75354c6c49df01a1e",
-     "sha256_remote": "846aafce8a3605b9f05f4690a0fe2ef4cc1862c9ec7419d75354c6c49df01a1e",
+     "sha256_local": "e53cf2fa98129a228be486af2021ee6d1c304f0e54a359df9ad851aee23bfd61",
+     "sha256_remote": "e53cf2fa98129a228be486af2021ee6d1c304f0e54a359df9ad851aee23bfd61",
      "same": true
     },
     "affiliate.html": {
-     "sha256_local": "e93c5b4e4a109a9952ee68582c515ef439ceefa3b0460d5979b97d3918da2c6e",
-     "sha256_remote": "e93c5b4e4a109a9952ee68582c515ef439ceefa3b0460d5979b97d3918da2c6e",
+     "sha256_local": "21c703ff86c8c708d773b27c84c637a0fc3a12a198bd86dc8b600d2b7b3c3a08",
+     "sha256_remote": "21c703ff86c8c708d773b27c84c637a0fc3a12a198bd86dc8b600d2b7b3c3a08",
      "same": true
     },
     "cart.html": {
-     "sha256_local": "96c8f5c39de58a0eb1d7bd33e6d790e2888d7989e3375c395c4d4c25757655b8",
-     "sha256_remote": "96c8f5c39de58a0eb1d7bd33e6d790e2888d7989e3375c395c4d4c25757655b8",
+     "sha256_local": "be94c294f0d9d2afb9db2c16a13aa0f01580823c354fa8369b8e89a6b757171e",
+     "sha256_remote": "be94c294f0d9d2afb9db2c16a13aa0f01580823c354fa8369b8e89a6b757171e",
      "same": true
     },
     "cash.html": {
-     "sha256_local": "688a508212aebf62b231992533bbe0e883a7f7378f29c0af16437951b5bb2246",
-     "sha256_remote": "688a508212aebf62b231992533bbe0e883a7f7378f29c0af16437951b5bb2246",
+     "sha256_local": "0dae9b871719261b86211195647ab1520043c3e0a7dced55f2fe30d4f62569b5",
+     "sha256_remote": "0dae9b871719261b86211195647ab1520043c3e0a7dced55f2fe30d4f62569b5",
      "same": true
     },
     "category.html": {
-     "sha256_local": "e30177600d5985ca2a641cb552b019027fb0dd2cf3a4e389c05487e0556e175e",
-     "sha256_remote": "e30177600d5985ca2a641cb552b019027fb0dd2cf3a4e389c05487e0556e175e",
+     "sha256_local": "f18a189072f3597eb859d7005c26dab8dfcfabcaed6695b4e81380598cbdb83e",
+     "sha256_remote": "f18a189072f3597eb859d7005c26dab8dfcfabcaed6695b4e81380598cbdb83e",
      "same": true
     },
     "forgot.html": {
-     "sha256_local": "468aa538f0764e1c15dbfa103147f04dda2f7342df936e5b52c0a3f662e0f7b4",
-     "sha256_remote": "468aa538f0764e1c15dbfa103147f04dda2f7342df936e5b52c0a3f662e0f7b4",
+     "sha256_local": "3ab4a135d4b7c535126a43f8c16dd5758f0050668fbcb4204444561136c35037",
+     "sha256_remote": "3ab4a135d4b7c535126a43f8c16dd5758f0050668fbcb4204444561136c35037",
      "same": true
     },
     "how.html": {
-     "sha256_local": "9162f95bec888662b0c74e2da25142f5d63567b8bef6c604497d5e5a496bac18",
-     "sha256_remote": "9162f95bec888662b0c74e2da25142f5d63567b8bef6c604497d5e5a496bac18",
+     "sha256_local": "b4593ab1282d7ce599a8fc527666b0236aed924522ef2cb01f95b081780047c1",
+     "sha256_remote": "b4593ab1282d7ce599a8fc527666b0236aed924522ef2cb01f95b081780047c1",
      "same": true
     },
     "index.html": {
-     "sha256_local": "d101e47a3eb53b6fa52c084b8f6e5ec8c1ea8b3a1392f451899157e003d9b7ff",
-     "sha256_remote": "d101e47a3eb53b6fa52c084b8f6e5ec8c1ea8b3a1392f451899157e003d9b7ff",
+     "sha256_local": "7c4d2e327cdadad5c4255861a65ec54e1d3bd2b1e1ffafb03865606897c53a05",
+     "sha256_remote": "7c4d2e327cdadad5c4255861a65ec54e1d3bd2b1e1ffafb03865606897c53a05",
      "same": true
     },
     "l.html": {
-     "sha256_local": "82bfc68e0cf16b6b1941fc0908e0165cd2ef0f69b5193ac62c63c7cb7d822419",
-     "sha256_remote": "82bfc68e0cf16b6b1941fc0908e0165cd2ef0f69b5193ac62c63c7cb7d822419",
+     "sha256_local": "4647ecd5a2fc44e714fc83bab113166b2b2cfee508972a2a073e71667aa5e352",
+     "sha256_remote": "4647ecd5a2fc44e714fc83bab113166b2b2cfee508972a2a073e71667aa5e352",
      "same": true
     },
     "login.html": {
-     "sha256_local": "a9585ca7f7926e120d193f608fe6eb30cfb96129a8cc27806e574a37123e3885",
-     "sha256_remote": "a9585ca7f7926e120d193f608fe6eb30cfb96129a8cc27806e574a37123e3885",
+     "sha256_local": "69f2035b889f3192e95c80e7a1d12ab732e650a8e6211d2f465364e8ab9a371d",
+     "sha256_remote": "69f2035b889f3192e95c80e7a1d12ab732e650a8e6211d2f465364e8ab9a371d",
      "same": true
     },
     "manifest.css": {
-     "sha256_local": "7cd7de76868e46463008b16385aaba326196009f51a8875c0c50501d047d0872",
-     "sha256_remote": "7cd7de76868e46463008b16385aaba326196009f51a8875c0c50501d047d0872",
+     "sha256_local": "38fd6779d9fd4857d982ff5d210035b0cd9d7686d8e9f70d018832c36c0150ca",
+     "sha256_remote": "38fd6779d9fd4857d982ff5d210035b0cd9d7686d8e9f70d018832c36c0150ca",
      "same": true
     },
     "manifest.webmanifest": {
-     "sha256_local": "6d5a6d3f044672931ab31330e2ba28437d000babac5fb94e24ca9f43be33556b",
-     "sha256_remote": "6d5a6d3f044672931ab31330e2ba28437d000babac5fb94e24ca9f43be33556b",
+     "sha256_local": "772a5e54dfb9c78d6cc44167aba19633295339a33784239ff762af9425bb017e",
+     "sha256_remote": "772a5e54dfb9c78d6cc44167aba19633295339a33784239ff762af9425bb017e",
      "same": true
     },
     "marketer.html": {
-     "sha256_local": "3c73d1a4a31244deb8a6cd52a0e14dfd72ca20cd341417544f29f890842eec09",
-     "sha256_remote": "3c73d1a4a31244deb8a6cd52a0e14dfd72ca20cd341417544f29f890842eec09",
+     "sha256_local": "f49b5d058a547cbd1083859bc41edec4c82bab5f695481aad331771c3fff38b8",
+     "sha256_remote": "f49b5d058a547cbd1083859bc41edec4c82bab5f695481aad331771c3fff38b8",
      "same": true
     },
     "order-view.html": {
-     "sha256_local": "e363ebd461280e5e4689eab7e3e2af745f9902ee090e316106ac75db59833ecb",
-     "sha256_remote": "e363ebd461280e5e4689eab7e3e2af745f9902ee090e316106ac75db59833ecb",
+     "sha256_local": "c925e2e13ba18c462b77e55bf8d20943f6d75c942b8fcb66ddd5d228a65428b3",
+     "sha256_remote": "c925e2e13ba18c462b77e55bf8d20943f6d75c942b8fcb66ddd5d228a65428b3",
      "same": true
     },
     "order.html": {
-     "sha256_local": "29cd3e8d1d7538f3f0408ca7e761894c40909e684af19678cbfcf25bdad95589",
-     "sha256_remote": "29cd3e8d1d7538f3f0408ca7e761894c40909e684af19678cbfcf25bdad95589",
+     "sha256_local": "b0e23e2031ec312b590f96ab22fe16f90d19da8bb8dda28e2a490a2b778977e8",
+     "sha256_remote": "b0e23e2031ec312b590f96ab22fe16f90d19da8bb8dda28e2a490a2b778977e8",
      "same": true
     },
     "privacy.html": {
-     "sha256_local": "0b47e5236bdefd831fdab932673b3e4310f6ada8e199679a7a35cb441e583107",
-     "sha256_remote": "0b47e5236bdefd831fdab932673b3e4310f6ada8e199679a7a35cb441e583107",
+     "sha256_local": "5fe6bfde37a9e7cc1f5ceb7875247de309cf10e063ee38ce52cdc28f8adeb2ff",
+     "sha256_remote": "5fe6bfde37a9e7cc1f5ceb7875247de309cf10e063ee38ce52cdc28f8adeb2ff",
      "same": true
     },
     "product.html": {
-     "sha256_local": "95d1714473ab4a591a59e55bf19286999c77d09b281fe760cf8f1406ed83629e",
-     "sha256_remote": "95d1714473ab4a591a59e55bf19286999c77d09b281fe760cf8f1406ed83629e",
+     "sha256_local": "c010cd9354e9020e77028432b1aaba76f6b2f13c14765b3d07fef753dd3434ab",
+     "sha256_remote": "c010cd9354e9020e77028432b1aaba76f6b2f13c14765b3d07fef753dd3434ab",
      "same": true
     },
     "products.html": {
-     "sha256_local": "2d972ec52645fec0d62f9f0db0e489a7bc33142730c7cee55eeb0d762d6d01b4",
-     "sha256_remote": "2d972ec52645fec0d62f9f0db0e489a7bc33142730c7cee55eeb0d762d6d01b4",
+     "sha256_local": "1635ae31fb50d2b54efe17de798b4b747b8b57138d565f9b77cba4c59d11c349",
+     "sha256_remote": "1635ae31fb50d2b54efe17de798b4b747b8b57138d565f9b77cba4c59d11c349",
      "same": true
     },
     "register.html": {
-     "sha256_local": "ed9840eced4afe31b9b855a3b0a54f282f728b22c67b9a4cc3264da455172661",
-     "sha256_remote": "ed9840eced4afe31b9b855a3b0a54f282f728b22c67b9a4cc3264da455172661",
+     "sha256_local": "f72f287e44a307a0904b6687c720ed07954872a586db90df93ca97c4dd6442c6",
+     "sha256_remote": "f72f287e44a307a0904b6687c720ed07954872a586db90df93ca97c4dd6442c6",
      "same": true
     },
     "reset.html": {
-     "sha256_local": "0758ad8f1f17b5b96db865e3f25e1d9624a3e49caa5ade0e5f28aefd76d3bd86",
-     "sha256_remote": "0758ad8f1f17b5b96db865e3f25e1d9624a3e49caa5ade0e5f28aefd76d3bd86",
+     "sha256_local": "1428e82c48f73e37530cfb0aae7f0029c31a1efa30e634f39f89c8480d674b5b",
+     "sha256_remote": "1428e82c48f73e37530cfb0aae7f0029c31a1efa30e634f39f89c8480d674b5b",
      "same": true
     },
     "returns.html": {
-     "sha256_local": "db94851fdd737c6e2b4fa1b8c1e7d96904a9e2cfad1d6ff8433bb0cbc125ee62",
-     "sha256_remote": "db94851fdd737c6e2b4fa1b8c1e7d96904a9e2cfad1d6ff8433bb0cbc125ee62",
+     "sha256_local": "01205a45f4b3ddfa659a20de54f6795256c472c6644f435638752dad11a24dbc",
+     "sha256_remote": "01205a45f4b3ddfa659a20de54f6795256c472c6644f435638752dad11a24dbc",
      "same": true
     },
     "robots.txt": {
@@ -198,13 +198,13 @@
      "same": true
     },
     "s.html": {
-     "sha256_local": "7495018dd2f4bd3fbeb3ffdfda8293105dd8de8ae1a967e0ec58b06ec5a0fa65",
-     "sha256_remote": "7495018dd2f4bd3fbeb3ffdfda8293105dd8de8ae1a967e0ec58b06ec5a0fa65",
+     "sha256_local": "01a0d8eab404a00fd361713b2e76e91055b51dc95717bdc0670673cb75953b2d",
+     "sha256_remote": "01a0d8eab404a00fd361713b2e76e91055b51dc95717bdc0670673cb75953b2d",
      "same": true
     },
     "shop.html": {
-     "sha256_local": "14f40cdff9820c4c8e1d9aa34c6c909cd77fe7753ae75a674da8af3b735de468",
-     "sha256_remote": "14f40cdff9820c4c8e1d9aa34c6c909cd77fe7753ae75a674da8af3b735de468",
+     "sha256_local": "9bb5c012242f8b469c4ba1188a6c101385c8a3ed51a8b82dc847d7dd431958c0",
+     "sha256_remote": "9bb5c012242f8b469c4ba1188a6c101385c8a3ed51a8b82dc847d7dd431958c0",
      "same": true
     },
     "sitemap.xml": {
@@ -213,23 +213,23 @@
      "same": true
     },
     "support.html": {
-     "sha256_local": "8798a91b429ac2960d742b70f601aac6febae11c8cb0db813d5ccf8acab0c1ee",
-     "sha256_remote": "8798a91b429ac2960d742b70f601aac6febae11c8cb0db813d5ccf8acab0c1ee",
+     "sha256_local": "ae7f540d615180136da33e1d45ad7196450fe1076fe47f7a59b9759cfcc53fa7",
+     "sha256_remote": "ae7f540d615180136da33e1d45ad7196450fe1076fe47f7a59b9759cfcc53fa7",
      "same": true
     },
     "sw.js": {
-     "sha256_local": "5da6c2c5fb61bc479fdd7d37b8ab5d4925b3cd2a5ccd1993ed9329f974880719",
-     "sha256_remote": "5da6c2c5fb61bc479fdd7d37b8ab5d4925b3cd2a5ccd1993ed9329f974880719",
+     "sha256_local": "5d16c26f0ea39838e5b1048d9bf144b90c157a00a610d6587cc80861986d8d65",
+     "sha256_remote": "5d16c26f0ea39838e5b1048d9bf144b90c157a00a610d6587cc80861986d8d65",
      "same": true
     },
     "terms.html": {
-     "sha256_local": "23fb9e51e9774febb7c85e02485a160f2de5e1e6696bc774ebc1a99b289070a9",
-     "sha256_remote": "23fb9e51e9774febb7c85e02485a160f2de5e1e6696bc774ebc1a99b289070a9",
+     "sha256_local": "81df1d33ae9369b6fe20fb7c25303642e936e4ca53115872983f3753bd173f5f",
+     "sha256_remote": "81df1d33ae9369b6fe20fb7c25303642e936e4ca53115872983f3753bd173f5f",
      "same": true
     },
     "wishlist.html": {
-     "sha256_local": "d1bdaf1750fa2bbbdb5ba530dda4ff5d3def336120dcc176488e87c8d04bb00a",
-     "sha256_remote": "d1bdaf1750fa2bbbdb5ba530dda4ff5d3def336120dcc176488e87c8d04bb00a",
+     "sha256_local": "32a742984b32f38d7963f059694d53550df6ebd9ccd9f0d7029190dc50c637dd",
+     "sha256_remote": "32a742984b32f38d7963f059694d53550df6ebd9ccd9f0d7029190dc50c637dd",
      "same": true
     },
     "assets/admin.js": {
@@ -323,8 +323,8 @@
      "same": true
     },
     "assets/store.js": {
-     "sha256_local": "1ec9e0367df95808de7cd26a8d9900626a6795e4e9792d9b6ec02dd606939025",
-     "sha256_remote": "1ec9e0367df95808de7cd26a8d9900626a6795e4e9792d9b6ec02dd606939025",
+     "sha256_local": "94abb70745d4e2105bd6df0e8df79b3f2a17fe7ca716e4df6785fb83e091663d",
+     "sha256_remote": "94abb70745d4e2105bd6df0e8df79b3f2a17fe7ca716e4df6785fb83e091663d",
      "same": true
     },
     "assets/storefoot.js": {
@@ -408,203 +408,203 @@
      "same": false
     },
     "p/product-067498f.html": {
-     "sha256_local": "90ebdec186a7f4760944fb1cc2150524e91259bfc97755db58241742c677d1c2",
-     "sha256_remote": "90ebdec186a7f4760944fb1cc2150524e91259bfc97755db58241742c677d1c2",
+     "sha256_local": "27978ca8e3fdc3513c70b2cfaad2fa2e4386c4faa729adfa3ec841cb140091ba",
+     "sha256_remote": "27978ca8e3fdc3513c70b2cfaad2fa2e4386c4faa729adfa3ec841cb140091ba",
      "same": true
     },
     "p/product-09a9378.html": {
-     "sha256_local": "7ae32392be36050e6dac765540b735f6772fce45f62c56d2bb2b0871c49496bb",
-     "sha256_remote": "7ae32392be36050e6dac765540b735f6772fce45f62c56d2bb2b0871c49496bb",
+     "sha256_local": "4549682dfe1166b556f5dc4cce420b9961b442d0254698961b43f102e497f4f8",
+     "sha256_remote": "4549682dfe1166b556f5dc4cce420b9961b442d0254698961b43f102e497f4f8",
      "same": true
     },
     "p/product-0bad617.html": {
-     "sha256_local": "9d8a5c3dd651d5c88b83ab906e6bcec71055509bba1889f5d3a61519e8f1f2de",
-     "sha256_remote": "9d8a5c3dd651d5c88b83ab906e6bcec71055509bba1889f5d3a61519e8f1f2de",
+     "sha256_local": "6a6837241b7c376d3f370961a05e56e10229407814c5a7c0d43e69b80765f605",
+     "sha256_remote": "6a6837241b7c376d3f370961a05e56e10229407814c5a7c0d43e69b80765f605",
      "same": true
     },
     "p/product-10443b6.html": {
-     "sha256_local": "b4f5b17ee4b24d8c3a19cabe87953e7f1ed6e63aa6f2b26b66eb2238aa88660b",
-     "sha256_remote": "b4f5b17ee4b24d8c3a19cabe87953e7f1ed6e63aa6f2b26b66eb2238aa88660b",
+     "sha256_local": "1942aa00a7b2e099cc8b0e575557d5c3e6d004dee712296535cded0f5bd747c0",
+     "sha256_remote": "1942aa00a7b2e099cc8b0e575557d5c3e6d004dee712296535cded0f5bd747c0",
      "same": true
     },
     "p/product-151d063.html": {
-     "sha256_local": "0873b7a6ef7fac44d19a437d1ac5f5b9be032710394f3b896e08de5b17479b83",
-     "sha256_remote": "0873b7a6ef7fac44d19a437d1ac5f5b9be032710394f3b896e08de5b17479b83",
+     "sha256_local": "047fc5d06d7b63478ac86f2623ba5ecd62105db0ff062a0334bf3a585cc2b246",
+     "sha256_remote": "047fc5d06d7b63478ac86f2623ba5ecd62105db0ff062a0334bf3a585cc2b246",
      "same": true
     },
     "p/product-1636dba.html": {
-     "sha256_local": "ab7f0eab3e57b6e62eccf579dd15fdd8b970febaf5b7d53ddbbdbcd2d4fe26c1",
-     "sha256_remote": "ab7f0eab3e57b6e62eccf579dd15fdd8b970febaf5b7d53ddbbdbcd2d4fe26c1",
+     "sha256_local": "dd5f3ca2162025b97ca29545496f6673dc1c8bff5b4f74e40ef30bb19768af09",
+     "sha256_remote": "dd5f3ca2162025b97ca29545496f6673dc1c8bff5b4f74e40ef30bb19768af09",
      "same": true
     },
     "p/product-1abee5a.html": {
-     "sha256_local": "720f09907e779c3d2efc3c080d863061c06c880428c9d534c2eadd140d5ceb1b",
-     "sha256_remote": "720f09907e779c3d2efc3c080d863061c06c880428c9d534c2eadd140d5ceb1b",
+     "sha256_local": "f72fc99d31ce99769d4664ef5bd0ec23a6760cca3851af9091bbc45ad97cb122",
+     "sha256_remote": "f72fc99d31ce99769d4664ef5bd0ec23a6760cca3851af9091bbc45ad97cb122",
      "same": true
     },
     "p/product-1c0ad08.html": {
-     "sha256_local": "94e8a6b20baab80c36f9d0c72943383da0d457dcb7c50bc21d891cd8b6b77ee3",
-     "sha256_remote": "94e8a6b20baab80c36f9d0c72943383da0d457dcb7c50bc21d891cd8b6b77ee3",
+     "sha256_local": "fddb89bd07f604640bfba5be070f97182cd205c88a20adf9e9e9386a436faaea",
+     "sha256_remote": "fddb89bd07f604640bfba5be070f97182cd205c88a20adf9e9e9386a436faaea",
      "same": true
     },
     "p/product-2c46e3b.html": {
-     "sha256_local": "227901c9fb4613857795b1f081857fce2bd63ab9b4fe6c4334b59b113886d5cd",
-     "sha256_remote": "227901c9fb4613857795b1f081857fce2bd63ab9b4fe6c4334b59b113886d5cd",
+     "sha256_local": "f98512ca30e68eb34631a8065d3c77ab9865f0817290143b7c42022c4df196cd",
+     "sha256_remote": "f98512ca30e68eb34631a8065d3c77ab9865f0817290143b7c42022c4df196cd",
      "same": true
     },
     "p/product-333dbc8.html": {
-     "sha256_local": "97fee5334077f967ca2aacc38a2ae7e7908e803ed39c618b2ca75ca3e15b75f1",
-     "sha256_remote": "97fee5334077f967ca2aacc38a2ae7e7908e803ed39c618b2ca75ca3e15b75f1",
+     "sha256_local": "74d0a66c7a765b18a361c82b08bcab21f5b704c32c795e5f1b6d2bde5c33e8cc",
+     "sha256_remote": "74d0a66c7a765b18a361c82b08bcab21f5b704c32c795e5f1b6d2bde5c33e8cc",
      "same": true
     },
     "p/product-3afd641.html": {
-     "sha256_local": "05119c2332f72100de0ca5f7b92b34e612b49de4a5f19a6636b5a7a23e86a42c",
-     "sha256_remote": "05119c2332f72100de0ca5f7b92b34e612b49de4a5f19a6636b5a7a23e86a42c",
+     "sha256_local": "789a1041307bc9ab221f639f2228f2d48ddb25c29cbbc97240ee1a32e75a7a35",
+     "sha256_remote": "789a1041307bc9ab221f639f2228f2d48ddb25c29cbbc97240ee1a32e75a7a35",
      "same": true
     },
     "p/product-426c67f.html": {
-     "sha256_local": "ff9e721e3d9637edb2c8c19982be3dc386e9c9a54d3d04176c9bdfdb072550b5",
-     "sha256_remote": "ff9e721e3d9637edb2c8c19982be3dc386e9c9a54d3d04176c9bdfdb072550b5",
+     "sha256_local": "eebaeed8b155dcc4fe1d196492b77788a3f3de226431189a00dd4a61438aa44e",
+     "sha256_remote": "eebaeed8b155dcc4fe1d196492b77788a3f3de226431189a00dd4a61438aa44e",
      "same": true
     },
     "p/product-4595532.html": {
-     "sha256_local": "80e9663800adfa032a575d9b3090ca141c96fcaccde12edaed73812fbd009474",
-     "sha256_remote": "80e9663800adfa032a575d9b3090ca141c96fcaccde12edaed73812fbd009474",
+     "sha256_local": "530db049f939ecd467963ba804db291ad43e9ff1c97dadc9aa6f4d6620ddcc9f",
+     "sha256_remote": "530db049f939ecd467963ba804db291ad43e9ff1c97dadc9aa6f4d6620ddcc9f",
      "same": true
     },
     "p/product-4715a28.html": {
-     "sha256_local": "97b7d16237e3e7e2ddf83c7d0dba2aecb7da74a7315670cbff90becccfba3f73",
-     "sha256_remote": "97b7d16237e3e7e2ddf83c7d0dba2aecb7da74a7315670cbff90becccfba3f73",
+     "sha256_local": "46a2143033c0b74589110735459af4af4ff30121e1084090431c780610c4ea4d",
+     "sha256_remote": "46a2143033c0b74589110735459af4af4ff30121e1084090431c780610c4ea4d",
      "same": true
     },
     "p/product-4749838.html": {
-     "sha256_local": "442cf4fafd5e1452302b4c8a8a49482f7c55ae0e8bddf3208ea9f2ecd1209a86",
-     "sha256_remote": "442cf4fafd5e1452302b4c8a8a49482f7c55ae0e8bddf3208ea9f2ecd1209a86",
+     "sha256_local": "f00cb3750f944616bd44c2c96755b8c1647f9881fdd12ff88f62af0de8be44f1",
+     "sha256_remote": "f00cb3750f944616bd44c2c96755b8c1647f9881fdd12ff88f62af0de8be44f1",
      "same": true
     },
     "p/product-5132a8b.html": {
-     "sha256_local": "bde2c51a8227ebd9546d85e3496c19d2d8abc7ba350714266b437b9f67359a44",
-     "sha256_remote": "bde2c51a8227ebd9546d85e3496c19d2d8abc7ba350714266b437b9f67359a44",
+     "sha256_local": "9fcbc9d1c7dea492416f868643e8e272b07dd7f373115e4fa4c258bb72c1a78a",
+     "sha256_remote": "9fcbc9d1c7dea492416f868643e8e272b07dd7f373115e4fa4c258bb72c1a78a",
      "same": true
     },
     "p/product-53d4b31.html": {
-     "sha256_local": "e87b76905a574750f1f6c44da5a7da320dcc885d165f4ab881a7f96855c3c06a",
-     "sha256_remote": "e87b76905a574750f1f6c44da5a7da320dcc885d165f4ab881a7f96855c3c06a",
+     "sha256_local": "bf456dd631abf4483c5752366d57961c175d715effafbfb565e7dd2237d630df",
+     "sha256_remote": "bf456dd631abf4483c5752366d57961c175d715effafbfb565e7dd2237d630df",
      "same": true
     },
     "p/product-559ab2a.html": {
-     "sha256_local": "2d248f30548d7660db83a656ab2ad5fc34bd6424dd916975bfcb283f00aa4bdb",
-     "sha256_remote": "2d248f30548d7660db83a656ab2ad5fc34bd6424dd916975bfcb283f00aa4bdb",
+     "sha256_local": "a50b27bbbc4b6cd1a07339e12eb144152563b2875486ce22d69d4c0ceac1528e",
+     "sha256_remote": "a50b27bbbc4b6cd1a07339e12eb144152563b2875486ce22d69d4c0ceac1528e",
      "same": true
     },
     "p/product-6d5d126.html": {
-     "sha256_local": "534aae0637262f2ce167c229db2c4f3264282796cdecddf3121649d1b5c58d6a",
-     "sha256_remote": "534aae0637262f2ce167c229db2c4f3264282796cdecddf3121649d1b5c58d6a",
+     "sha256_local": "77785056eab6631008672d9d4df3c00e6ebde3d075a778f60ee3ce7ed537cfde",
+     "sha256_remote": "77785056eab6631008672d9d4df3c00e6ebde3d075a778f60ee3ce7ed537cfde",
      "same": true
     },
     "p/product-78cc2cb.html": {
-     "sha256_local": "e902636637c488ee0e3cd0fa08ead00c024f62c9f8d97863b9483abba84c4103",
-     "sha256_remote": "e902636637c488ee0e3cd0fa08ead00c024f62c9f8d97863b9483abba84c4103",
+     "sha256_local": "cd896a2ba1b73ab650f3fbb0bff94d541e3f913c4909faea5d6f138618f1269c",
+     "sha256_remote": "cd896a2ba1b73ab650f3fbb0bff94d541e3f913c4909faea5d6f138618f1269c",
      "same": true
     },
     "p/product-7b1431c.html": {
-     "sha256_local": "cb028b3afcb68750735721e2ec8221cb63288064f993cae40d8fa661396a7fa6",
-     "sha256_remote": "cb028b3afcb68750735721e2ec8221cb63288064f993cae40d8fa661396a7fa6",
+     "sha256_local": "bc2dd598946c5002655f4cf02fba63b186e0f0e0a1bdade685ad900cc74bd3a0",
+     "sha256_remote": "bc2dd598946c5002655f4cf02fba63b186e0f0e0a1bdade685ad900cc74bd3a0",
      "same": true
     },
     "p/product-7ed71f1.html": {
-     "sha256_local": "5271e5dff77f785ed7208e4d40665f6b44d27dbb6ddabb4caf925f52d6cb10bd",
-     "sha256_remote": "5271e5dff77f785ed7208e4d40665f6b44d27dbb6ddabb4caf925f52d6cb10bd",
+     "sha256_local": "2ab2525a1f40c601fc71bfbbd49a5c4b8c2fa7532ff6d625f0c04c1ea39b6297",
+     "sha256_remote": "2ab2525a1f40c601fc71bfbbd49a5c4b8c2fa7532ff6d625f0c04c1ea39b6297",
      "same": true
     },
     "p/product-85447f5.html": {
-     "sha256_local": "37d711d548e7bea8cd7ea888528a924a13de4e712cff5670398bc96125d989eb",
-     "sha256_remote": "37d711d548e7bea8cd7ea888528a924a13de4e712cff5670398bc96125d989eb",
+     "sha256_local": "90ae2d01a98a19b3fc0dc26e70c66d43b3c185d529a7031315f5890776c1e72a",
+     "sha256_remote": "90ae2d01a98a19b3fc0dc26e70c66d43b3c185d529a7031315f5890776c1e72a",
      "same": true
     },
     "p/product-855dca2.html": {
-     "sha256_local": "5fe40eaa9fbbba07d1489cb02fd1285b235d75a4e5365c3582edad8285b73f97",
-     "sha256_remote": "5fe40eaa9fbbba07d1489cb02fd1285b235d75a4e5365c3582edad8285b73f97",
+     "sha256_local": "43e087cc36830cfa8e2cf223c5be3e79306962c1b9b7fe4919f62c3b05401857",
+     "sha256_remote": "43e087cc36830cfa8e2cf223c5be3e79306962c1b9b7fe4919f62c3b05401857",
      "same": true
     },
     "p/product-8db3465.html": {
-     "sha256_local": "b9b5bfbc956a8f8b5ee55ed2d1755f1a2d2b6da25ce4c55fd84af8bf9b39defd",
-     "sha256_remote": "b9b5bfbc956a8f8b5ee55ed2d1755f1a2d2b6da25ce4c55fd84af8bf9b39defd",
+     "sha256_local": "9fea3a1dca367b070e1159ac7e3b40e7213ba4a0d456789c562f23e394257dae",
+     "sha256_remote": "9fea3a1dca367b070e1159ac7e3b40e7213ba4a0d456789c562f23e394257dae",
      "same": true
     },
     "p/product-9db22df.html": {
-     "sha256_local": "3d09cc083beeb299022fae7fed8b93b16ae9c29419a48c2c6a4119efe9fdf410",
-     "sha256_remote": "3d09cc083beeb299022fae7fed8b93b16ae9c29419a48c2c6a4119efe9fdf410",
+     "sha256_local": "300b0efa4839a24f1165d98d6bf3e0300031e5f77615db2aae3a942b86d195bf",
+     "sha256_remote": "300b0efa4839a24f1165d98d6bf3e0300031e5f77615db2aae3a942b86d195bf",
      "same": true
     },
     "p/product-a997632.html": {
-     "sha256_local": "7f32d3bc55fff182717d1f83787ca4abdf452652561fc6d1909abf5c4ddc7668",
-     "sha256_remote": "7f32d3bc55fff182717d1f83787ca4abdf452652561fc6d1909abf5c4ddc7668",
+     "sha256_local": "b01f0e5ff25073574b44173ffcaaf7e8d8d1d4cc5e8c29d31fcb47c8c2074d3c",
+     "sha256_remote": "b01f0e5ff25073574b44173ffcaaf7e8d8d1d4cc5e8c29d31fcb47c8c2074d3c",
      "same": true
     },
     "p/product-b6da8e2.html": {
-     "sha256_local": "013c1e1ff5cc0701ff17548a25b5e8d53e21665937fd472472af496b051440e9",
-     "sha256_remote": "013c1e1ff5cc0701ff17548a25b5e8d53e21665937fd472472af496b051440e9",
+     "sha256_local": "e891f901d67803c1be21556e062e14886f8b29ab59eb1146e4e8854f583f5218",
+     "sha256_remote": "e891f901d67803c1be21556e062e14886f8b29ab59eb1146e4e8854f583f5218",
      "same": true
     },
     "p/product-b83a845.html": {
-     "sha256_local": "3092ca747ba502135ea6c876ca5981ac71ff5d1c9ee36c3759c0e39521e5d295",
-     "sha256_remote": "3092ca747ba502135ea6c876ca5981ac71ff5d1c9ee36c3759c0e39521e5d295",
+     "sha256_local": "4934d01ef3e0ae67ffb83437100d25f117ff538b488b1cf6474a4157277e3a4b",
+     "sha256_remote": "4934d01ef3e0ae67ffb83437100d25f117ff538b488b1cf6474a4157277e3a4b",
      "same": true
     },
     "p/product-bf4874d.html": {
-     "sha256_local": "c6fcca14ad113e45b5a2cdac1cf4733fc6be592ec8558c38174e8bf8689490f8",
-     "sha256_remote": "c6fcca14ad113e45b5a2cdac1cf4733fc6be592ec8558c38174e8bf8689490f8",
+     "sha256_local": "c8402f7bca703aef24aa808676860a3a2c759a76a3cd760f67e1c25afc85c163",
+     "sha256_remote": "c8402f7bca703aef24aa808676860a3a2c759a76a3cd760f67e1c25afc85c163",
      "same": true
     },
     "p/product-cb93bba.html": {
-     "sha256_local": "52508dd359941907f5596e9009994dd3c8ad5ecf757dd17a644d73bd77c230cc",
-     "sha256_remote": "52508dd359941907f5596e9009994dd3c8ad5ecf757dd17a644d73bd77c230cc",
+     "sha256_local": "5d76a73c4543fac78a20ec9b1fea00fa9dc2ba73db8bbc577a387caa0ee9f83a",
+     "sha256_remote": "5d76a73c4543fac78a20ec9b1fea00fa9dc2ba73db8bbc577a387caa0ee9f83a",
      "same": true
     },
     "p/product-cc2a385.html": {
-     "sha256_local": "89a25bfa885516da958d0d5d377d6defa6640580c2ef814c070a9d3a73b38120",
-     "sha256_remote": "89a25bfa885516da958d0d5d377d6defa6640580c2ef814c070a9d3a73b38120",
+     "sha256_local": "7ce69e2640b6d4c7dc0efb64f3fcae9e08e2deb02a8db795a3d480fae289da22",
+     "sha256_remote": "7ce69e2640b6d4c7dc0efb64f3fcae9e08e2deb02a8db795a3d480fae289da22",
      "same": true
     },
     "p/product-d2fb1c3.html": {
-     "sha256_local": "027a295dbb0e5e46aa0657e745687ab43562b64151a11639dfc394c9f9a24fc8",
-     "sha256_remote": "027a295dbb0e5e46aa0657e745687ab43562b64151a11639dfc394c9f9a24fc8",
+     "sha256_local": "0e4e99f9f35c3c9c5b3232eff6c103af7eb7320b908d5fd1b3d04a8f52d1da47",
+     "sha256_remote": "0e4e99f9f35c3c9c5b3232eff6c103af7eb7320b908d5fd1b3d04a8f52d1da47",
      "same": true
     },
     "p/product-db9c56d.html": {
-     "sha256_local": "739a78181a8315825c3932ee40f5651d9798de6ab74d66f39e7e882fa5e9bca5",
-     "sha256_remote": "739a78181a8315825c3932ee40f5651d9798de6ab74d66f39e7e882fa5e9bca5",
+     "sha256_local": "d5c04a8fb3af403600faa6a0e1f8da2eaef22eb01a5b326f59991c3ded56d379",
+     "sha256_remote": "d5c04a8fb3af403600faa6a0e1f8da2eaef22eb01a5b326f59991c3ded56d379",
      "same": true
     },
     "p/product-dec9797.html": {
-     "sha256_local": "25646594a226d0e9e1d6a22f247fa07646e678c76f2eefb1850078b6671753b7",
-     "sha256_remote": "25646594a226d0e9e1d6a22f247fa07646e678c76f2eefb1850078b6671753b7",
+     "sha256_local": "f5d557f879eb58ac24d79039513d5355b47a49d3cc426aa90c7c3af6a003bc10",
+     "sha256_remote": "f5d557f879eb58ac24d79039513d5355b47a49d3cc426aa90c7c3af6a003bc10",
      "same": true
     },
     "p/product-e7a4411.html": {
-     "sha256_local": "805a7900d0b0597814f1abb2dd14004c93706539f100b3b9a09d9ac4279c9afb",
-     "sha256_remote": "805a7900d0b0597814f1abb2dd14004c93706539f100b3b9a09d9ac4279c9afb",
+     "sha256_local": "88b82a3ff4f72864d240cbfc3c501b3b004fcd9ddb742b7fbc4ab830becbec9c",
+     "sha256_remote": "88b82a3ff4f72864d240cbfc3c501b3b004fcd9ddb742b7fbc4ab830becbec9c",
      "same": true
     },
     "p/product-e834979.html": {
-     "sha256_local": "dcecdfa7894dd54f5e157469fa9ece168c085c270c3551cf31420fc03f11119e",
-     "sha256_remote": "dcecdfa7894dd54f5e157469fa9ece168c085c270c3551cf31420fc03f11119e",
+     "sha256_local": "b3401607941538ddaca03ac431f8b285aa1d4818c9a314132317e74be1b58bef",
+     "sha256_remote": "b3401607941538ddaca03ac431f8b285aa1d4818c9a314132317e74be1b58bef",
      "same": true
     },
     "p/product-f54d9ca.html": {
-     "sha256_local": "129b7b5f3dedaca524d82c37d83cb076bb9d529ad249ada3738aec3003bf26c0",
-     "sha256_remote": "129b7b5f3dedaca524d82c37d83cb076bb9d529ad249ada3738aec3003bf26c0",
+     "sha256_local": "583bdfff59c86d28d0cf355d2438d83d46443592b9da2f449af05e3115ed7aa9",
+     "sha256_remote": "583bdfff59c86d28d0cf355d2438d83d46443592b9da2f449af05e3115ed7aa9",
      "same": true
     },
     "p/product-f677b26.html": {
-     "sha256_local": "6305759d9972c2fbcf91daac558a7db4e7b34450792452a0e97c9ef28f9da016",
-     "sha256_remote": "6305759d9972c2fbcf91daac558a7db4e7b34450792452a0e97c9ef28f9da016",
+     "sha256_local": "ce1a11aad720004fd9e5cacc7f2cdeb53c74a12e44c69b72c2fc4ef7de7a772d",
+     "sha256_remote": "ce1a11aad720004fd9e5cacc7f2cdeb53c74a12e44c69b72c2fc4ef7de7a772d",
      "same": true
     },
     "p/product-fa9160b.html": {
-     "sha256_local": "1aa8180de4a588331df2b1fdeed1e1942510c3ca9ebd27718b8cd2771119b216",
-     "sha256_remote": "1aa8180de4a588331df2b1fdeed1e1942510c3ca9ebd27718b8cd2771119b216",
+     "sha256_local": "8c10813e21507c93125cc2a83fd586e139432d336b782955b2f64b90702ac0b1",
+     "sha256_remote": "8c10813e21507c93125cc2a83fd586e139432d336b782955b2f64b90702ac0b1",
      "same": true
     },
     "files/hosting-compare-2026-11.pdf": {
@@ -672,7 +672,7 @@
   ],
   [
    "/lang.great-site.net/htdocs/assets/lang-logo-footer-v3.png",
-   "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
+   "verify/upload: hash still differs after repair attempt 3"
   ],
   [
    "/lang.great-site.net/htdocs/assets/lang-logo-purple-footer.png",
@@ -696,7 +696,7 @@
   ],
   [
    "/lang.great-site.net/htdocs/assets/icons/icon-purple-180.png",
-   "verify/upload: hash still differs after repair attempt 3"
+   "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
   ],
   [
    "/lang.great-site.net/htdocs/assets/icons/icon-purple-192.png",
@@ -708,11 +708,11 @@
   ],
   [
    "/lang.great-site.net/htdocs/assets/icons/icon-purple-maskable-512.png",
-   "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
+   "verify/upload: hash still differs after repair attempt 3"
   ],
   [
    "/lang.great-site.net/htdocs/assets/icons/icon-purple-v3-180.png",
-   "verify/upload: EOF occurred in violation of protocol (_ssl.c:2554)"
+   "verify/upload: hash still differs after repair attempt 3"
   ],
   [
    "/lang.great-site.net/htdocs/assets/icons/icon-purple-v3-192.png",
@@ -734,8 +734,8 @@
    "same": true
   },
   "404.html": {
-   "sha256_local": "f25cab89be15345666c22ffd9ed8efe73527d482a03f4a408bc2b795a5d541a3",
-   "sha256_remote": "f25cab89be15345666c22ffd9ed8efe73527d482a03f4a408bc2b795a5d541a3",
+   "sha256_local": "ab0ee47c865b5a0ec07bed169cb55ca884b0254f27251fe8cd29c15d70a765c5",
+   "sha256_remote": "ab0ee47c865b5a0ec07bed169cb55ca884b0254f27251fe8cd29c15d70a765c5",
    "same": true
   },
   "README.md": {
@@ -744,113 +744,113 @@
    "same": true
   },
   "account.html": {
-   "sha256_local": "f1333580369e90695e9164d74f16cc4750d903760e87cbb59fe328b3d2ca8176",
-   "sha256_remote": "f1333580369e90695e9164d74f16cc4750d903760e87cbb59fe328b3d2ca8176",
+   "sha256_local": "864887b22a2970dca135addae50670b74da8ade3dfbfc38b283f4fa19835fdc8",
+   "sha256_remote": "864887b22a2970dca135addae50670b74da8ade3dfbfc38b283f4fa19835fdc8",
    "same": true
   },
   "admin.html": {
-   "sha256_local": "846aafce8a3605b9f05f4690a0fe2ef4cc1862c9ec7419d75354c6c49df01a1e",
-   "sha256_remote": "846aafce8a3605b9f05f4690a0fe2ef4cc1862c9ec7419d75354c6c49df01a1e",
+   "sha256_local": "e53cf2fa98129a228be486af2021ee6d1c304f0e54a359df9ad851aee23bfd61",
+   "sha256_remote": "e53cf2fa98129a228be486af2021ee6d1c304f0e54a359df9ad851aee23bfd61",
    "same": true
   },
   "affiliate.html": {
-   "sha256_local": "e93c5b4e4a109a9952ee68582c515ef439ceefa3b0460d5979b97d3918da2c6e",
-   "sha256_remote": "e93c5b4e4a109a9952ee68582c515ef439ceefa3b0460d5979b97d3918da2c6e",
+   "sha256_local": "21c703ff86c8c708d773b27c84c637a0fc3a12a198bd86dc8b600d2b7b3c3a08",
+   "sha256_remote": "21c703ff86c8c708d773b27c84c637a0fc3a12a198bd86dc8b600d2b7b3c3a08",
    "same": true
   },
   "cart.html": {
-   "sha256_local": "96c8f5c39de58a0eb1d7bd33e6d790e2888d7989e3375c395c4d4c25757655b8",
-   "sha256_remote": "96c8f5c39de58a0eb1d7bd33e6d790e2888d7989e3375c395c4d4c25757655b8",
+   "sha256_local": "be94c294f0d9d2afb9db2c16a13aa0f01580823c354fa8369b8e89a6b757171e",
+   "sha256_remote": "be94c294f0d9d2afb9db2c16a13aa0f01580823c354fa8369b8e89a6b757171e",
    "same": true
   },
   "cash.html": {
-   "sha256_local": "688a508212aebf62b231992533bbe0e883a7f7378f29c0af16437951b5bb2246",
-   "sha256_remote": "688a508212aebf62b231992533bbe0e883a7f7378f29c0af16437951b5bb2246",
+   "sha256_local": "0dae9b871719261b86211195647ab1520043c3e0a7dced55f2fe30d4f62569b5",
+   "sha256_remote": "0dae9b871719261b86211195647ab1520043c3e0a7dced55f2fe30d4f62569b5",
    "same": true
   },
   "category.html": {
-   "sha256_local": "e30177600d5985ca2a641cb552b019027fb0dd2cf3a4e389c05487e0556e175e",
-   "sha256_remote": "e30177600d5985ca2a641cb552b019027fb0dd2cf3a4e389c05487e0556e175e",
+   "sha256_local": "f18a189072f3597eb859d7005c26dab8dfcfabcaed6695b4e81380598cbdb83e",
+   "sha256_remote": "f18a189072f3597eb859d7005c26dab8dfcfabcaed6695b4e81380598cbdb83e",
    "same": true
   },
   "forgot.html": {
-   "sha256_local": "468aa538f0764e1c15dbfa103147f04dda2f7342df936e5b52c0a3f662e0f7b4",
-   "sha256_remote": "468aa538f0764e1c15dbfa103147f04dda2f7342df936e5b52c0a3f662e0f7b4",
+   "sha256_local": "3ab4a135d4b7c535126a43f8c16dd5758f0050668fbcb4204444561136c35037",
+   "sha256_remote": "3ab4a135d4b7c535126a43f8c16dd5758f0050668fbcb4204444561136c35037",
    "same": true
   },
   "how.html": {
-   "sha256_local": "9162f95bec888662b0c74e2da25142f5d63567b8bef6c604497d5e5a496bac18",
-   "sha256_remote": "9162f95bec888662b0c74e2da25142f5d63567b8bef6c604497d5e5a496bac18",
+   "sha256_local": "b4593ab1282d7ce599a8fc527666b0236aed924522ef2cb01f95b081780047c1",
+   "sha256_remote": "b4593ab1282d7ce599a8fc527666b0236aed924522ef2cb01f95b081780047c1",
    "same": true
   },
   "index.html": {
-   "sha256_local": "d101e47a3eb53b6fa52c084b8f6e5ec8c1ea8b3a1392f451899157e003d9b7ff",
-   "sha256_remote": "d101e47a3eb53b6fa52c084b8f6e5ec8c1ea8b3a1392f451899157e003d9b7ff",
+   "sha256_local": "7c4d2e327cdadad5c4255861a65ec54e1d3bd2b1e1ffafb03865606897c53a05",
+   "sha256_remote": "7c4d2e327cdadad5c4255861a65ec54e1d3bd2b1e1ffafb03865606897c53a05",
    "same": true
   },
   "l.html": {
-   "sha256_local": "82bfc68e0cf16b6b1941fc0908e0165cd2ef0f69b5193ac62c63c7cb7d822419",
-   "sha256_remote": "82bfc68e0cf16b6b1941fc0908e0165cd2ef0f69b5193ac62c63c7cb7d822419",
+   "sha256_local": "4647ecd5a2fc44e714fc83bab113166b2b2cfee508972a2a073e71667aa5e352",
+   "sha256_remote": "4647ecd5a2fc44e714fc83bab113166b2b2cfee508972a2a073e71667aa5e352",
    "same": true
   },
   "login.html": {
-   "sha256_local": "a9585ca7f7926e120d193f608fe6eb30cfb96129a8cc27806e574a37123e3885",
-   "sha256_remote": "a9585ca7f7926e120d193f608fe6eb30cfb96129a8cc27806e574a37123e3885",
+   "sha256_local": "69f2035b889f3192e95c80e7a1d12ab732e650a8e6211d2f465364e8ab9a371d",
+   "sha256_remote": "69f2035b889f3192e95c80e7a1d12ab732e650a8e6211d2f465364e8ab9a371d",
    "same": true
   },
   "manifest.css": {
-   "sha256_local": "7cd7de76868e46463008b16385aaba326196009f51a8875c0c50501d047d0872",
-   "sha256_remote": "7cd7de76868e46463008b16385aaba326196009f51a8875c0c50501d047d0872",
+   "sha256_local": "38fd6779d9fd4857d982ff5d210035b0cd9d7686d8e9f70d018832c36c0150ca",
+   "sha256_remote": "38fd6779d9fd4857d982ff5d210035b0cd9d7686d8e9f70d018832c36c0150ca",
    "same": true
   },
   "manifest.webmanifest": {
-   "sha256_local": "6d5a6d3f044672931ab31330e2ba28437d000babac5fb94e24ca9f43be33556b",
-   "sha256_remote": "6d5a6d3f044672931ab31330e2ba28437d000babac5fb94e24ca9f43be33556b",
+   "sha256_local": "772a5e54dfb9c78d6cc44167aba19633295339a33784239ff762af9425bb017e",
+   "sha256_remote": "772a5e54dfb9c78d6cc44167aba19633295339a33784239ff762af9425bb017e",
    "same": true
   },
   "marketer.html": {
-   "sha256_local": "3c73d1a4a31244deb8a6cd52a0e14dfd72ca20cd341417544f29f890842eec09",
-   "sha256_remote": "3c73d1a4a31244deb8a6cd52a0e14dfd72ca20cd341417544f29f890842eec09",
+   "sha256_local": "f49b5d058a547cbd1083859bc41edec4c82bab5f695481aad331771c3fff38b8",
+   "sha256_remote": "f49b5d058a547cbd1083859bc41edec4c82bab5f695481aad331771c3fff38b8",
    "same": true
   },
   "order-view.html": {
-   "sha256_local": "e363ebd461280e5e4689eab7e3e2af745f9902ee090e316106ac75db59833ecb",
-   "sha256_remote": "e363ebd461280e5e4689eab7e3e2af745f9902ee090e316106ac75db59833ecb",
+   "sha256_local": "c925e2e13ba18c462b77e55bf8d20943f6d75c942b8fcb66ddd5d228a65428b3",
+   "sha256_remote": "c925e2e13ba18c462b77e55bf8d20943f6d75c942b8fcb66ddd5d228a65428b3",
    "same": true
   },
   "order.html": {
-   "sha256_local": "29cd3e8d1d7538f3f0408ca7e761894c40909e684af19678cbfcf25bdad95589",
-   "sha256_remote": "29cd3e8d1d7538f3f0408ca7e761894c40909e684af19678cbfcf25bdad95589",
+   "sha256_local": "b0e23e2031ec312b590f96ab22fe16f90d19da8bb8dda28e2a490a2b778977e8",
+   "sha256_remote": "b0e23e2031ec312b590f96ab22fe16f90d19da8bb8dda28e2a490a2b778977e8",
    "same": true
   },
   "privacy.html": {
-   "sha256_local": "0b47e5236bdefd831fdab932673b3e4310f6ada8e199679a7a35cb441e583107",
-   "sha256_remote": "0b47e5236bdefd831fdab932673b3e4310f6ada8e199679a7a35cb441e583107",
+   "sha256_local": "5fe6bfde37a9e7cc1f5ceb7875247de309cf10e063ee38ce52cdc28f8adeb2ff",
+   "sha256_remote": "5fe6bfde37a9e7cc1f5ceb7875247de309cf10e063ee38ce52cdc28f8adeb2ff",
    "same": true
   },
   "product.html": {
-   "sha256_local": "95d1714473ab4a591a59e55bf19286999c77d09b281fe760cf8f1406ed83629e",
-   "sha256_remote": "95d1714473ab4a591a59e55bf19286999c77d09b281fe760cf8f1406ed83629e",
+   "sha256_local": "c010cd9354e9020e77028432b1aaba76f6b2f13c14765b3d07fef753dd3434ab",
+   "sha256_remote": "c010cd9354e9020e77028432b1aaba76f6b2f13c14765b3d07fef753dd3434ab",
    "same": true
   },
   "products.html": {
-   "sha256_local": "2d972ec52645fec0d62f9f0db0e489a7bc33142730c7cee55eeb0d762d6d01b4",
-   "sha256_remote": "2d972ec52645fec0d62f9f0db0e489a7bc33142730c7cee55eeb0d762d6d01b4",
+   "sha256_local": "1635ae31fb50d2b54efe17de798b4b747b8b57138d565f9b77cba4c59d11c349",
+   "sha256_remote": "1635ae31fb50d2b54efe17de798b4b747b8b57138d565f9b77cba4c59d11c349",
    "same": true
   },
   "register.html": {
-   "sha256_local": "ed9840eced4afe31b9b855a3b0a54f282f728b22c67b9a4cc3264da455172661",
-   "sha256_remote": "ed9840eced4afe31b9b855a3b0a54f282f728b22c67b9a4cc3264da455172661",
+   "sha256_local": "f72f287e44a307a0904b6687c720ed07954872a586db90df93ca97c4dd6442c6",
+   "sha256_remote": "f72f287e44a307a0904b6687c720ed07954872a586db90df93ca97c4dd6442c6",
    "same": true
   },
   "reset.html": {
-   "sha256_local": "0758ad8f1f17b5b96db865e3f25e1d9624a3e49caa5ade0e5f28aefd76d3bd86",
-   "sha256_remote": "0758ad8f1f17b5b96db865e3f25e1d9624a3e49caa5ade0e5f28aefd76d3bd86",
+   "sha256_local": "1428e82c48f73e37530cfb0aae7f0029c31a1efa30e634f39f89c8480d674b5b",
+   "sha256_remote": "1428e82c48f73e37530cfb0aae7f0029c31a1efa30e634f39f89c8480d674b5b",
    "same": true
   },
   "returns.html": {
-   "sha256_local": "db94851fdd737c6e2b4fa1b8c1e7d96904a9e2cfad1d6ff8433bb0cbc125ee62",
-   "sha256_remote": "db94851fdd737c6e2b4fa1b8c1e7d96904a9e2cfad1d6ff8433bb0cbc125ee62",
+   "sha256_local": "01205a45f4b3ddfa659a20de54f6795256c472c6644f435638752dad11a24dbc",
+   "sha256_remote": "01205a45f4b3ddfa659a20de54f6795256c472c6644f435638752dad11a24dbc",
    "same": true
   },
   "robots.txt": {
@@ -859,13 +859,13 @@
    "same": true
   },
   "s.html": {
-   "sha256_local": "7495018dd2f4bd3fbeb3ffdfda8293105dd8de8ae1a967e0ec58b06ec5a0fa65",
-   "sha256_remote": "7495018dd2f4bd3fbeb3ffdfda8293105dd8de8ae1a967e0ec58b06ec5a0fa65",
+   "sha256_local": "01a0d8eab404a00fd361713b2e76e91055b51dc95717bdc0670673cb75953b2d",
+   "sha256_remote": "01a0d8eab404a00fd361713b2e76e91055b51dc95717bdc0670673cb75953b2d",
    "same": true
   },
   "shop.html": {
-   "sha256_local": "14f40cdff9820c4c8e1d9aa34c6c909cd77fe7753ae75a674da8af3b735de468",
-   "sha256_remote": "14f40cdff9820c4c8e1d9aa34c6c909cd77fe7753ae75a674da8af3b735de468",
+   "sha256_local": "9bb5c012242f8b469c4ba1188a6c101385c8a3ed51a8b82dc847d7dd431958c0",
+   "sha256_remote": "9bb5c012242f8b469c4ba1188a6c101385c8a3ed51a8b82dc847d7dd431958c0",
    "same": true
   },
   "sitemap.xml": {
@@ -874,23 +874,23 @@
    "same": true
   },
   "support.html": {
-   "sha256_local": "8798a91b429ac2960d742b70f601aac6febae11c8cb0db813d5ccf8acab0c1ee",
-   "sha256_remote": "8798a91b429ac2960d742b70f601aac6febae11c8cb0db813d5ccf8acab0c1ee",
+   "sha256_local": "ae7f540d615180136da33e1d45ad7196450fe1076fe47f7a59b9759cfcc53fa7",
+   "sha256_remote": "ae7f540d615180136da33e1d45ad7196450fe1076fe47f7a59b9759cfcc53fa7",
    "same": true
   },
   "sw.js": {
-   "sha256_local": "5da6c2c5fb61bc479fdd7d37b8ab5d4925b3cd2a5ccd1993ed9329f974880719",
-   "sha256_remote": "5da6c2c5fb61bc479fdd7d37b8ab5d4925b3cd2a5ccd1993ed9329f974880719",
+   "sha256_local": "5d16c26f0ea39838e5b1048d9bf144b90c157a00a610d6587cc80861986d8d65",
+   "sha256_remote": "5d16c26f0ea39838e5b1048d9bf144b90c157a00a610d6587cc80861986d8d65",
    "same": true
   },
   "terms.html": {
-   "sha256_local": "23fb9e51e9774febb7c85e02485a160f2de5e1e6696bc774ebc1a99b289070a9",
-   "sha256_remote": "23fb9e51e9774febb7c85e02485a160f2de5e1e6696bc774ebc1a99b289070a9",
+   "sha256_local": "81df1d33ae9369b6fe20fb7c25303642e936e4ca53115872983f3753bd173f5f",
+   "sha256_remote": "81df1d33ae9369b6fe20fb7c25303642e936e4ca53115872983f3753bd173f5f",
    "same": true
   },
   "wishlist.html": {
-   "sha256_local": "d1bdaf1750fa2bbbdb5ba530dda4ff5d3def336120dcc176488e87c8d04bb00a",
-   "sha256_remote": "d1bdaf1750fa2bbbdb5ba530dda4ff5d3def336120dcc176488e87c8d04bb00a",
+   "sha256_local": "32a742984b32f38d7963f059694d53550df6ebd9ccd9f0d7029190dc50c637dd",
+   "sha256_remote": "32a742984b32f38d7963f059694d53550df6ebd9ccd9f0d7029190dc50c637dd",
    "same": true
   },
   "assets/admin.js": {
@@ -984,8 +984,8 @@
    "same": true
   },
   "assets/store.js": {
-   "sha256_local": "1ec9e0367df95808de7cd26a8d9900626a6795e4e9792d9b6ec02dd606939025",
-   "sha256_remote": "1ec9e0367df95808de7cd26a8d9900626a6795e4e9792d9b6ec02dd606939025",
+   "sha256_local": "94abb70745d4e2105bd6df0e8df79b3f2a17fe7ca716e4df6785fb83e091663d",
+   "sha256_remote": "94abb70745d4e2105bd6df0e8df79b3f2a17fe7ca716e4df6785fb83e091663d",
    "same": true
   },
   "assets/storefoot.js": {
@@ -1069,203 +1069,203 @@
    "same": false
   },
   "p/product-067498f.html": {
-   "sha256_local": "90ebdec186a7f4760944fb1cc2150524e91259bfc97755db58241742c677d1c2",
-   "sha256_remote": "90ebdec186a7f4760944fb1cc2150524e91259bfc97755db58241742c677d1c2",
+   "sha256_local": "27978ca8e3fdc3513c70b2cfaad2fa2e4386c4faa729adfa3ec841cb140091ba",
+   "sha256_remote": "27978ca8e3fdc3513c70b2cfaad2fa2e4386c4faa729adfa3ec841cb140091ba",
    "same": true
   },
   "p/product-09a9378.html": {
-   "sha256_local": "7ae32392be36050e6dac765540b735f6772fce45f62c56d2bb2b0871c49496bb",
-   "sha256_remote": "7ae32392be36050e6dac765540b735f6772fce45f62c56d2bb2b0871c49496bb",
+   "sha256_local": "4549682dfe1166b556f5dc4cce420b9961b442d0254698961b43f102e497f4f8",
+   "sha256_remote": "4549682dfe1166b556f5dc4cce420b9961b442d0254698961b43f102e497f4f8",
    "same": true
   },
   "p/product-0bad617.html": {
-   "sha256_local": "9d8a5c3dd651d5c88b83ab906e6bcec71055509bba1889f5d3a61519e8f1f2de",
-   "sha256_remote": "9d8a5c3dd651d5c88b83ab906e6bcec71055509bba1889f5d3a61519e8f1f2de",
+   "sha256_local": "6a6837241b7c376d3f370961a05e56e10229407814c5a7c0d43e69b80765f605",
+   "sha256_remote": "6a6837241b7c376d3f370961a05e56e10229407814c5a7c0d43e69b80765f605",
    "same": true
   },
   "p/product-10443b6.html": {
-   "sha256_local": "b4f5b17ee4b24d8c3a19cabe87953e7f1ed6e63aa6f2b26b66eb2238aa88660b",
-   "sha256_remote": "b4f5b17ee4b24d8c3a19cabe87953e7f1ed6e63aa6f2b26b66eb2238aa88660b",
+   "sha256_local": "1942aa00a7b2e099cc8b0e575557d5c3e6d004dee712296535cded0f5bd747c0",
+   "sha256_remote": "1942aa00a7b2e099cc8b0e575557d5c3e6d004dee712296535cded0f5bd747c0",
    "same": true
   },
   "p/product-151d063.html": {
-   "sha256_local": "0873b7a6ef7fac44d19a437d1ac5f5b9be032710394f3b896e08de5b17479b83",
-   "sha256_remote": "0873b7a6ef7fac44d19a437d1ac5f5b9be032710394f3b896e08de5b17479b83",
+   "sha256_local": "047fc5d06d7b63478ac86f2623ba5ecd62105db0ff062a0334bf3a585cc2b246",
+   "sha256_remote": "047fc5d06d7b63478ac86f2623ba5ecd62105db0ff062a0334bf3a585cc2b246",
    "same": true
   },
   "p/product-1636dba.html": {
-   "sha256_local": "ab7f0eab3e57b6e62eccf579dd15fdd8b970febaf5b7d53ddbbdbcd2d4fe26c1",
-   "sha256_remote": "ab7f0eab3e57b6e62eccf579dd15fdd8b970febaf5b7d53ddbbdbcd2d4fe26c1",
+   "sha256_local": "dd5f3ca2162025b97ca29545496f6673dc1c8bff5b4f74e40ef30bb19768af09",
+   "sha256_remote": "dd5f3ca2162025b97ca29545496f6673dc1c8bff5b4f74e40ef30bb19768af09",
    "same": true
   },
   "p/product-1abee5a.html": {
-   "sha256_local": "720f09907e779c3d2efc3c080d863061c06c880428c9d534c2eadd140d5ceb1b",
-   "sha256_remote": "720f09907e779c3d2efc3c080d863061c06c880428c9d534c2eadd140d5ceb1b",
+   "sha256_local": "f72fc99d31ce99769d4664ef5bd0ec23a6760cca3851af9091bbc45ad97cb122",
+   "sha256_remote": "f72fc99d31ce99769d4664ef5bd0ec23a6760cca3851af9091bbc45ad97cb122",
    "same": true
   },
   "p/product-1c0ad08.html": {
-   "sha256_local": "94e8a6b20baab80c36f9d0c72943383da0d457dcb7c50bc21d891cd8b6b77ee3",
-   "sha256_remote": "94e8a6b20baab80c36f9d0c72943383da0d457dcb7c50bc21d891cd8b6b77ee3",
+   "sha256_local": "fddb89bd07f604640bfba5be070f97182cd205c88a20adf9e9e9386a436faaea",
+   "sha256_remote": "fddb89bd07f604640bfba5be070f97182cd205c88a20adf9e9e9386a436faaea",
    "same": true
   },
   "p/product-2c46e3b.html": {
-   "sha256_local": "227901c9fb4613857795b1f081857fce2bd63ab9b4fe6c4334b59b113886d5cd",
-   "sha256_remote": "227901c9fb4613857795b1f081857fce2bd63ab9b4fe6c4334b59b113886d5cd",
+   "sha256_local": "f98512ca30e68eb34631a8065d3c77ab9865f0817290143b7c42022c4df196cd",
+   "sha256_remote": "f98512ca30e68eb34631a8065d3c77ab9865f0817290143b7c42022c4df196cd",
    "same": true
   },
   "p/product-333dbc8.html": {
-   "sha256_local": "97fee5334077f967ca2aacc38a2ae7e7908e803ed39c618b2ca75ca3e15b75f1",
-   "sha256_remote": "97fee5334077f967ca2aacc38a2ae7e7908e803ed39c618b2ca75ca3e15b75f1",
+   "sha256_local": "74d0a66c7a765b18a361c82b08bcab21f5b704c32c795e5f1b6d2bde5c33e8cc",
+   "sha256_remote": "74d0a66c7a765b18a361c82b08bcab21f5b704c32c795e5f1b6d2bde5c33e8cc",
    "same": true
   },
   "p/product-3afd641.html": {
-   "sha256_local": "05119c2332f72100de0ca5f7b92b34e612b49de4a5f19a6636b5a7a23e86a42c",
-   "sha256_remote": "05119c2332f72100de0ca5f7b92b34e612b49de4a5f19a6636b5a7a23e86a42c",
+   "sha256_local": "789a1041307bc9ab221f639f2228f2d48ddb25c29cbbc97240ee1a32e75a7a35",
+   "sha256_remote": "789a1041307bc9ab221f639f2228f2d48ddb25c29cbbc97240ee1a32e75a7a35",
    "same": true
   },
   "p/product-426c67f.html": {
-   "sha256_local": "ff9e721e3d9637edb2c8c19982be3dc386e9c9a54d3d04176c9bdfdb072550b5",
-   "sha256_remote": "ff9e721e3d9637edb2c8c19982be3dc386e9c9a54d3d04176c9bdfdb072550b5",
+   "sha256_local": "eebaeed8b155dcc4fe1d196492b77788a3f3de226431189a00dd4a61438aa44e",
+   "sha256_remote": "eebaeed8b155dcc4fe1d196492b77788a3f3de226431189a00dd4a61438aa44e",
    "same": true
   },
   "p/product-4595532.html": {
-   "sha256_local": "80e9663800adfa032a575d9b3090ca141c96fcaccde12edaed73812fbd009474",
-   "sha256_remote": "80e9663800adfa032a575d9b3090ca141c96fcaccde12edaed73812fbd009474",
+   "sha256_local": "530db049f939ecd467963ba804db291ad43e9ff1c97dadc9aa6f4d6620ddcc9f",
+   "sha256_remote": "530db049f939ecd467963ba804db291ad43e9ff1c97dadc9aa6f4d6620ddcc9f",
    "same": true
   },
   "p/product-4715a28.html": {
-   "sha256_local": "97b7d16237e3e7e2ddf83c7d0dba2aecb7da74a7315670cbff90becccfba3f73",
-   "sha256_remote": "97b7d16237e3e7e2ddf83c7d0dba2aecb7da74a7315670cbff90becccfba3f73",
+   "sha256_local": "46a2143033c0b74589110735459af4af4ff30121e1084090431c780610c4ea4d",
+   "sha256_remote": "46a2143033c0b74589110735459af4af4ff30121e1084090431c780610c4ea4d",
    "same": true
   },
   "p/product-4749838.html": {
-   "sha256_local": "442cf4fafd5e1452302b4c8a8a49482f7c55ae0e8bddf3208ea9f2ecd1209a86",
-   "sha256_remote": "442cf4fafd5e1452302b4c8a8a49482f7c55ae0e8bddf3208ea9f2ecd1209a86",
+   "sha256_local": "f00cb3750f944616bd44c2c96755b8c1647f9881fdd12ff88f62af0de8be44f1",
+   "sha256_remote": "f00cb3750f944616bd44c2c96755b8c1647f9881fdd12ff88f62af0de8be44f1",
    "same": true
   },
   "p/product-5132a8b.html": {
-   "sha256_local": "bde2c51a8227ebd9546d85e3496c19d2d8abc7ba350714266b437b9f67359a44",
-   "sha256_remote": "bde2c51a8227ebd9546d85e3496c19d2d8abc7ba350714266b437b9f67359a44",
+   "sha256_local": "9fcbc9d1c7dea492416f868643e8e272b07dd7f373115e4fa4c258bb72c1a78a",
+   "sha256_remote": "9fcbc9d1c7dea492416f868643e8e272b07dd7f373115e4fa4c258bb72c1a78a",
    "same": true
   },
   "p/product-53d4b31.html": {
-   "sha256_local": "e87b76905a574750f1f6c44da5a7da320dcc885d165f4ab881a7f96855c3c06a",
-   "sha256_remote": "e87b76905a574750f1f6c44da5a7da320dcc885d165f4ab881a7f96855c3c06a",
+   "sha256_local": "bf456dd631abf4483c5752366d57961c175d715effafbfb565e7dd2237d630df",
+   "sha256_remote": "bf456dd631abf4483c5752366d57961c175d715effafbfb565e7dd2237d630df",
    "same": true
   },
   "p/product-559ab2a.html": {
-   "sha256_local": "2d248f30548d7660db83a656ab2ad5fc34bd6424dd916975bfcb283f00aa4bdb",
-   "sha256_remote": "2d248f30548d7660db83a656ab2ad5fc34bd6424dd916975bfcb283f00aa4bdb",
+   "sha256_local": "a50b27bbbc4b6cd1a07339e12eb144152563b2875486ce22d69d4c0ceac1528e",
+   "sha256_remote": "a50b27bbbc4b6cd1a07339e12eb144152563b2875486ce22d69d4c0ceac1528e",
    "same": true
   },
   "p/product-6d5d126.html": {
-   "sha256_local": "534aae0637262f2ce167c229db2c4f3264282796cdecddf3121649d1b5c58d6a",
-   "sha256_remote": "534aae0637262f2ce167c229db2c4f3264282796cdecddf3121649d1b5c58d6a",
+   "sha256_local": "77785056eab6631008672d9d4df3c00e6ebde3d075a778f60ee3ce7ed537cfde",
+   "sha256_remote": "77785056eab6631008672d9d4df3c00e6ebde3d075a778f60ee3ce7ed537cfde",
    "same": true
   },
   "p/product-78cc2cb.html": {
-   "sha256_local": "e902636637c488ee0e3cd0fa08ead00c024f62c9f8d97863b9483abba84c4103",
-   "sha256_remote": "e902636637c488ee0e3cd0fa08ead00c024f62c9f8d97863b9483abba84c4103",
+   "sha256_local": "cd896a2ba1b73ab650f3fbb0bff94d541e3f913c4909faea5d6f138618f1269c",
+   "sha256_remote": "cd896a2ba1b73ab650f3fbb0bff94d541e3f913c4909faea5d6f138618f1269c",
    "same": true
   },
   "p/product-7b1431c.html": {
-   "sha256_local": "cb028b3afcb68750735721e2ec8221cb63288064f993cae40d8fa661396a7fa6",
-   "sha256_remote": "cb028b3afcb68750735721e2ec8221cb63288064f993cae40d8fa661396a7fa6",
+   "sha256_local": "bc2dd598946c5002655f4cf02fba63b186e0f0e0a1bdade685ad900cc74bd3a0",
+   "sha256_remote": "bc2dd598946c5002655f4cf02fba63b186e0f0e0a1bdade685ad900cc74bd3a0",
    "same": true
   },
   "p/product-7ed71f1.html": {
-   "sha256_local": "5271e5dff77f785ed7208e4d40665f6b44d27dbb6ddabb4caf925f52d6cb10bd",
-   "sha256_remote": "5271e5dff77f785ed7208e4d40665f6b44d27dbb6ddabb4caf925f52d6cb10bd",
+   "sha256_local": "2ab2525a1f40c601fc71bfbbd49a5c4b8c2fa7532ff6d625f0c04c1ea39b6297",
+   "sha256_remote": "2ab2525a1f40c601fc71bfbbd49a5c4b8c2fa7532ff6d625f0c04c1ea39b6297",
    "same": true
   },
   "p/product-85447f5.html": {
-   "sha256_local": "37d711d548e7bea8cd7ea888528a924a13de4e712cff5670398bc96125d989eb",
-   "sha256_remote": "37d711d548e7bea8cd7ea888528a924a13de4e712cff5670398bc96125d989eb",
+   "sha256_local": "90ae2d01a98a19b3fc0dc26e70c66d43b3c185d529a7031315f5890776c1e72a",
+   "sha256_remote": "90ae2d01a98a19b3fc0dc26e70c66d43b3c185d529a7031315f5890776c1e72a",
    "same": true
   },
   "p/product-855dca2.html": {
-   "sha256_local": "5fe40eaa9fbbba07d1489cb02fd1285b235d75a4e5365c3582edad8285b73f97",
-   "sha256_remote": "5fe40eaa9fbbba07d1489cb02fd1285b235d75a4e5365c3582edad8285b73f97",
+   "sha256_local": "43e087cc36830cfa8e2cf223c5be3e79306962c1b9b7fe4919f62c3b05401857",
+   "sha256_remote": "43e087cc36830cfa8e2cf223c5be3e79306962c1b9b7fe4919f62c3b05401857",
    "same": true
   },
   "p/product-8db3465.html": {
-   "sha256_local": "b9b5bfbc956a8f8b5ee55ed2d1755f1a2d2b6da25ce4c55fd84af8bf9b39defd",
-   "sha256_remote": "b9b5bfbc956a8f8b5ee55ed2d1755f1a2d2b6da25ce4c55fd84af8bf9b39defd",
+   "sha256_local": "9fea3a1dca367b070e1159ac7e3b40e7213ba4a0d456789c562f23e394257dae",
+   "sha256_remote": "9fea3a1dca367b070e1159ac7e3b40e7213ba4a0d456789c562f23e394257dae",
    "same": true
   },
   "p/product-9db22df.html": {
-   "sha256_local": "3d09cc083beeb299022fae7fed8b93b16ae9c29419a48c2c6a4119efe9fdf410",
-   "sha256_remote": "3d09cc083beeb299022fae7fed8b93b16ae9c29419a48c2c6a4119efe9fdf410",
+   "sha256_local": "300b0efa4839a24f1165d98d6bf3e0300031e5f77615db2aae3a942b86d195bf",
+   "sha256_remote": "300b0efa4839a24f1165d98d6bf3e0300031e5f77615db2aae3a942b86d195bf",
    "same": true
   },
   "p/product-a997632.html": {
-   "sha256_local": "7f32d3bc55fff182717d1f83787ca4abdf452652561fc6d1909abf5c4ddc7668",
-   "sha256_remote": "7f32d3bc55fff182717d1f83787ca4abdf452652561fc6d1909abf5c4ddc7668",
+   "sha256_local": "b01f0e5ff25073574b44173ffcaaf7e8d8d1d4cc5e8c29d31fcb47c8c2074d3c",
+   "sha256_remote": "b01f0e5ff25073574b44173ffcaaf7e8d8d1d4cc5e8c29d31fcb47c8c2074d3c",
    "same": true
   },
   "p/product-b6da8e2.html": {
-   "sha256_local": "013c1e1ff5cc0701ff17548a25b5e8d53e21665937fd472472af496b051440e9",
-   "sha256_remote": "013c1e1ff5cc0701ff17548a25b5e8d53e21665937fd472472af496b051440e9",
+   "sha256_local": "e891f901d67803c1be21556e062e14886f8b29ab59eb1146e4e8854f583f5218",
+   "sha256_remote": "e891f901d67803c1be21556e062e14886f8b29ab59eb1146e4e8854f583f5218",
    "same": true
   },
   "p/product-b83a845.html": {
-   "sha256_local": "3092ca747ba502135ea6c876ca5981ac71ff5d1c9ee36c3759c0e39521e5d295",
-   "sha256_remote": "3092ca747ba502135ea6c876ca5981ac71ff5d1c9ee36c3759c0e39521e5d295",
+   "sha256_local": "4934d01ef3e0ae67ffb83437100d25f117ff538b488b1cf6474a4157277e3a4b",
+   "sha256_remote": "4934d01ef3e0ae67ffb83437100d25f117ff538b488b1cf6474a4157277e3a4b",
    "same": true
   },
   "p/product-bf4874d.html": {
-   "sha256_local": "c6fcca14ad113e45b5a2cdac1cf4733fc6be592ec8558c38174e8bf8689490f8",
-   "sha256_remote": "c6fcca14ad113e45b5a2cdac1cf4733fc6be592ec8558c38174e8bf8689490f8",
+   "sha256_local": "c8402f7bca703aef24aa808676860a3a2c759a76a3cd760f67e1c25afc85c163",
+   "sha256_remote": "c8402f7bca703aef24aa808676860a3a2c759a76a3cd760f67e1c25afc85c163",
    "same": true
   },
   "p/product-cb93bba.html": {
-   "sha256_local": "52508dd359941907f5596e9009994dd3c8ad5ecf757dd17a644d73bd77c230cc",
-   "sha256_remote": "52508dd359941907f5596e9009994dd3c8ad5ecf757dd17a644d73bd77c230cc",
+   "sha256_local": "5d76a73c4543fac78a20ec9b1fea00fa9dc2ba73db8bbc577a387caa0ee9f83a",
+   "sha256_remote": "5d76a73c4543fac78a20ec9b1fea00fa9dc2ba73db8bbc577a387caa0ee9f83a",
    "same": true
   },
   "p/product-cc2a385.html": {
-   "sha256_local": "89a25bfa885516da958d0d5d377d6defa6640580c2ef814c070a9d3a73b38120",
-   "sha256_remote": "89a25bfa885516da958d0d5d377d6defa6640580c2ef814c070a9d3a73b38120",
+   "sha256_local": "7ce69e2640b6d4c7dc0efb64f3fcae9e08e2deb02a8db795a3d480fae289da22",
+   "sha256_remote": "7ce69e2640b6d4c7dc0efb64f3fcae9e08e2deb02a8db795a3d480fae289da22",
    "same": true
   },
   "p/product-d2fb1c3.html": {
-   "sha256_local": "027a295dbb0e5e46aa0657e745687ab43562b64151a11639dfc394c9f9a24fc8",
-   "sha256_remote": "027a295dbb0e5e46aa0657e745687ab43562b64151a11639dfc394c9f9a24fc8",
+   "sha256_local": "0e4e99f9f35c3c9c5b3232eff6c103af7eb7320b908d5fd1b3d04a8f52d1da47",
+   "sha256_remote": "0e4e99f9f35c3c9c5b3232eff6c103af7eb7320b908d5fd1b3d04a8f52d1da47",
    "same": true
   },
   "p/product-db9c56d.html": {
-   "sha256_local": "739a78181a8315825c3932ee40f5651d9798de6ab74d66f39e7e882fa5e9bca5",
-   "sha256_remote": "739a78181a8315825c3932ee40f5651d9798de6ab74d66f39e7e882fa5e9bca5",
+   "sha256_local": "d5c04a8fb3af403600faa6a0e1f8da2eaef22eb01a5b326f59991c3ded56d379",
+   "sha256_remote": "d5c04a8fb3af403600faa6a0e1f8da2eaef22eb01a5b326f59991c3ded56d379",
    "same": true
   },
   "p/product-dec9797.html": {
-   "sha256_local": "25646594a226d0e9e1d6a22f247fa07646e678c76f2eefb1850078b6671753b7",
-   "sha256_remote": "25646594a226d0e9e1d6a22f247fa07646e678c76f2eefb1850078b6671753b7",
+   "sha256_local": "f5d557f879eb58ac24d79039513d5355b47a49d3cc426aa90c7c3af6a003bc10",
+   "sha256_remote": "f5d557f879eb58ac24d79039513d5355b47a49d3cc426aa90c7c3af6a003bc10",
    "same": true
   },
   "p/product-e7a4411.html": {
-   "sha256_local": "805a7900d0b0597814f1abb2dd14004c93706539f100b3b9a09d9ac4279c9afb",
-   "sha256_remote": "805a7900d0b0597814f1abb2dd14004c93706539f100b3b9a09d9ac4279c9afb",
+   "sha256_local": "88b82a3ff4f72864d240cbfc3c501b3b004fcd9ddb742b7fbc4ab830becbec9c",
+   "sha256_remote": "88b82a3ff4f72864d240cbfc3c501b3b004fcd9ddb742b7fbc4ab830becbec9c",
    "same": true
   },
   "p/product-e834979.html": {
-   "sha256_local": "dcecdfa7894dd54f5e157469fa9ece168c085c270c3551cf31420fc03f11119e",
-   "sha256_remote": "dcecdfa7894dd54f5e157469fa9ece168c085c270c3551cf31420fc03f11119e",
+   "sha256_local": "b3401607941538ddaca03ac431f8b285aa1d4818c9a314132317e74be1b58bef",
+   "sha256_remote": "b3401607941538ddaca03ac431f8b285aa1d4818c9a314132317e74be1b58bef",
    "same": true
   },
   "p/product-f54d9ca.html": {
-   "sha256_local": "129b7b5f3dedaca524d82c37d83cb076bb9d529ad249ada3738aec3003bf26c0",
-   "sha256_remote": "129b7b5f3dedaca524d82c37d83cb076bb9d529ad249ada3738aec3003bf26c0",
+   "sha256_local": "583bdfff59c86d28d0cf355d2438d83d46443592b9da2f449af05e3115ed7aa9",
+   "sha256_remote": "583bdfff59c86d28d0cf355d2438d83d46443592b9da2f449af05e3115ed7aa9",
    "same": true
   },
   "p/product-f677b26.html": {
-   "sha256_local": "6305759d9972c2fbcf91daac558a7db4e7b34450792452a0e97c9ef28f9da016",
-   "sha256_remote": "6305759d9972c2fbcf91daac558a7db4e7b34450792452a0e97c9ef28f9da016",
+   "sha256_local": "ce1a11aad720004fd9e5cacc7f2cdeb53c74a12e44c69b72c2fc4ef7de7a772d",
+   "sha256_remote": "ce1a11aad720004fd9e5cacc7f2cdeb53c74a12e44c69b72c2fc4ef7de7a772d",
    "same": true
   },
   "p/product-fa9160b.html": {
-   "sha256_local": "1aa8180de4a588331df2b1fdeed1e1942510c3ca9ebd27718b8cd2771119b216",
-   "sha256_remote": "1aa8180de4a588331df2b1fdeed1e1942510c3ca9ebd27718b8cd2771119b216",
+   "sha256_local": "8c10813e21507c93125cc2a83fd586e139432d336b782955b2f64b90702ac0b1",
+   "sha256_remote": "8c10813e21507c93125cc2a83fd586e139432d336b782955b2f64b90702ac0b1",
    "same": true
   },
   "files/hosting-compare-2026-11.pdf": {
