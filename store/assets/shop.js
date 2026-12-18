@@ -151,7 +151,8 @@
             '<div class="card-body"><h3 class="card-title"><a href="' + link + '">' + esc(p.name) + '</a></h3>' +
               '<div class="price">' + money(p.price) + '</div>' +
               '<div style="display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem">' +
-                '<button type="button" class="btn btn-brand btn-sm" data-add="' + esc(p.key) + '">أضف للسلة</button>' +
+                '<a class="btn btn-brand btn-sm" href="' + esc(link) + '&order=1">اطلب الآن</a>' +
+                '<button type="button" class="btn btn-soft btn-sm btn-card-cart" data-add="' + esc(p.key) + '" title="أضف للسلة" aria-label="أضف للسلة" style="width:42px;min-width:42px;display:grid;place-items:center">🛒</button>' +
                 '<button type="button" class="btn btn-ghost2 btn-sm" data-del="' + esc(p.key) + '">إزالة</button>' +
                 (MREF ? '<a class="btn btn-soft btn-sm" href="' + esc(link) + '">🛍️ افتح في متجري</a>' : '') +
               '</div></div></div>';
@@ -172,7 +173,7 @@
             var found = a.filter(function (x) { return x.uid === uid && !(x.color || x.size); })[0];
             if (found) found.qty = Math.max(1, Math.floor(Number(found.qty) || 1)) + 1;
             else a.push({ uid: uid, name: p.name, price: Number(p.price) || 0, image: (p.images && p.images[0]) || p.image_url || '', qty: 1 });
-            write(CART_KEY, a); updateBadges(); toast('اتضاف للسلة 🛒');
+            write(CART_KEY, a); updateBadges(); location.href = 'cart.html';
           });
         });
         $$('[data-del]', box).forEach(function (b) {

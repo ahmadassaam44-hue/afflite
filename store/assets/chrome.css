@@ -1809,13 +1809,13 @@ header.site .site-logo-img{width:140px !important;height:auto !important;max-hei
 
 /* الشريط العلوي يلف على طول: مفيش وقفة هوفر/لمس ولا إيقاف حركة */
 .topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
-  direction:ltr; animation:dsMq 68s linear infinite !important;
+  direction:ltr; animation:dsMq 18s linear infinite !important;
   animation-play-state:running !important;
 }
 .topbar.mq-bar:hover .mq-track, .promo-strip.mq-bar:hover .mq-track{animation-play-state:running !important}
 @media (prefers-reduced-motion:reduce){
   .topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
-    animation:dsMq 68s linear infinite !important; animation-play-state:running !important;
+    animation:dsMq 18s linear infinite !important; animation-play-state:running !important;
   }
 }
 /* زر السلة في كارت المنتج ظاهر دايماً في نفس صف الأزرار */
@@ -1830,3 +1830,23 @@ header.site .site-logo-img{width:140px !important;height:auto !important;max-hei
   background:#fff; color:var(--ds-ink,#12142b); font-size:1.1rem; cursor:pointer;
 }
 .card .card-actions .btn-card-cart:disabled{opacity:.45; cursor:not-allowed}
+
+/* الشريط العلوي: دورة سريعة من غير فراغ أو انتظار */
+.topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{animation-duration:18s !important}
+/* كارت المنتج: اطلب الآن وجنبه السلة في صف واحد على الموبايل والكبير */
+.card .card-actions{flex-direction:row !important; flex-wrap:nowrap !important; align-items:stretch !important; gap:.35rem !important; overflow:visible !important}
+.card .card-actions .btn-add{flex:1 1 auto !important; min-width:0 !important; padding-inline:.35rem !important; white-space:nowrap !important}
+.card .card-actions .btn-view{flex:0 1 auto !important; min-width:0 !important; padding-inline:.45rem !important; white-space:nowrap !important}
+.card .card-actions .btn-card-cart{display:grid !important; flex:0 0 42px !important; width:42px !important; min-width:42px !important; visibility:visible !important}
+@media (max-width:700px){
+  .card .card-actions{gap:.3rem !important}
+  .card .card-actions a{font-size:.76rem !important; padding:.35rem .3rem !important}
+  .card .card-actions .btn-card-cart{flex-basis:38px !important; width:38px !important; min-width:38px !important; height:42px !important; font-size:1.05rem !important}
+  .shop-acts{flex-wrap:nowrap !important; gap:.3rem !important}
+  .shop-acts .shop-order{flex:1 1 auto !important; min-width:0 !important}
+  .shop-acts .shop-details{flex:0 1 auto !important; min-width:0 !important}
+  .shop-acts .shop-cart{flex:0 0 38px !important; width:38px !important; min-width:38px !important; margin-top:0 !important; padding:.35rem 0 !important; font-size:1.05rem !important}
+}
+.shop-acts{flex-wrap:nowrap !important}
+.shop-acts .shop-cart{flex:0 0 42px !important; width:42px !important; min-width:42px !important; margin-top:0 !important; display:grid !important; place-items:center; visibility:visible !important}
+.mp-acts .btn-card-cart{display:inline-grid !important; place-items:center; width:38px; min-width:38px; visibility:visible !important}

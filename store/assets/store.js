@@ -489,7 +489,7 @@
         location.href = 'product.html?p=' + encId(cartProduct.key || cartProduct.uid);
         return;
       }
-      cartAdd(cartProduct, 1);
+      if (cartAdd(cartProduct, 1)) location.href = 'cart.html';
       return;
     }
     var w = t.closest('[data-wish]');
@@ -694,7 +694,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218b" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218c" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +

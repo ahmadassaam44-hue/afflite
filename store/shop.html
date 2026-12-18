@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261218b" />
-<link rel="stylesheet" href="assets/store.css?v=20261218b" />
+<link rel="stylesheet" href="assets/style.css?v=20261218c" />
+<link rel="stylesheet" href="assets/store.css?v=20261218c" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-v3-32.png?v=20261218b" />
-<link rel="stylesheet" href="assets/theme.css?v=20261218b" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-purple-v3-32.png?v=20261218c" />
+<link rel="stylesheet" href="assets/theme.css?v=20261218c" />
 <style>
 :root{ --shop:#5b4bff; --shop2:#8b5cf6; }
 body.theme-teal{ --shop:#0d9488; --shop2:#14b8a6; }
@@ -127,7 +127,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 .sum-row{display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; line-height:1.75; font-size:.85rem; padding:.3rem 0; color:#6b7280}
 .sum-row b{color:#20263f}
 </style>
-<link rel="stylesheet" href="assets/chrome.css?v=20261218b" />
+<link rel="stylesheet" href="assets/chrome.css?v=20261218c" />
 </head>
 <body data-page="shop">
 
@@ -229,11 +229,11 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
 
 <footer class="shop-cfoot" id="shopFoot"></footer>
 <div id="toast2" class="toast2"></div>
-<script src="assets/eg-cities.js?v=20261218b"></script>
-<script src="assets/i18n.js?v=20261218b"></script>
-<script src="assets/pixels.js?v=20261218b"></script>
-<script src="assets/storefoot.js?v=20261218b"></script>
-<script src="assets/sb.js?v=20261218b"></script>
+<script src="assets/eg-cities.js?v=20261218c"></script>
+<script src="assets/i18n.js?v=20261218c"></script>
+<script src="assets/pixels.js?v=20261218c"></script>
+<script src="assets/storefoot.js?v=20261218c"></script>
+<script src="assets/sb.js?v=20261218c"></script>
 <script>
 (function () {
   'use strict';
@@ -337,10 +337,10 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
         (desc ? '<small>' + esc(desc) + '</small>' : '') +
         '<div class="shop-acts">' +
           '<button type="button" class="btn btn-brand btn-sm shop-order" data-order="' + esc(p.id) + '"' + (inStock(p) ? '' : ' disabled style="opacity:.55"') + '>' + (inStock(p) ? 'اطلب الآن' : 'نفدت الكمية') + '</button>' +
+          '<button type="button" class="btn btn-soft btn-sm shop-cart" data-add="' + esc(p.id) + '" title="أضف للسلة" aria-label="أضف للسلة"' + (inStock(p) ? '' : ' disabled style="opacity:.55"') + '>🛒</button>' +
           '<a class="btn btn-soft btn-sm shop-details" href="' + esc(detailsHref) + '">التفاصيل</a>' +
           (landing ? '<a class="btn btn-soft btn-sm" href="' + esc(landing) + '">صفحة العرض</a>' : '') +
         '</div>' +
-        '<button type="button" class="btn btn-soft btn-sm shop-cart" data-add="' + esc(p.id) + '" title="أضف للسلة" aria-label="أضف للسلة"' + (inStock(p) ? '' : ' disabled style="opacity:.55"') + '>🛒 أضف للسلة</button>' +
       '</div></article>';
   }
 
@@ -566,7 +566,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
     var hit = a.filter(function (x) { return x.uid === uid && !(x.color || x.size); })[0];
     if (hit) hit.qty = Math.max(1, Math.floor(Number(hit.qty) || 1)) + 1;
     else a.push({ uid: uid, key: 'mkp:' + p.id, name: p.name, price: Number(p.price) || 0, qty: 1, image: p.image_url || '', store: ref, cashback: cbOf(p), color: '', size: '' });
-    wr('ds_cart', a); paintBadges();
+    wr('ds_cart', a); paintBadges(); return true;
     if ($('#toast2')) { $('#toast2').textContent = 'اتضاف للسلة ✅'; $('#toast2').classList.add('show');
       clearTimeout(window.__mkTo); window.__mkTo = setTimeout(function () { $('#toast2').classList.remove('show'); }, 1800); }
   }
@@ -660,7 +660,7 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
     var add = e.target.closest && e.target.closest('[data-add]');
     if (add) {
       var pa = (STORE.products || []).filter(function (x) { return String(x.id) === String(add.getAttribute('data-add')); })[0];
-      addToCart(pa); return;
+      if (addToCart(pa)) location.href = 'cart.html'; return;
     }
     var wsh = e.target.closest && e.target.closest('[data-wishmk]');
     if (wsh) {
@@ -771,6 +771,6 @@ body[data-page="shop"] main.shop-wrap{flex:1 0 auto; width:100%}
   loadShop();
 })();
 </script>
-<script src="assets/lang-plus.js?v=20261218b"></script>
+<script src="assets/lang-plus.js?v=20261218c"></script>
 </body>
 </html>

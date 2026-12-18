@@ -2742,6 +2742,7 @@
           '<span class="mp-place">' + (p.place === 'best' ? '🔥 الأكثر مبيعًا' : (p.place === 'viewed' ? '👁 الأكثر مشاهدة' : '🆕 أحدث المنتجات')) + '</span>' +
           (p.description ? '<p>' + esc(String(p.description).slice(0, 90)) + '</p>' : '') + '</div>' +
         '<div class="mp-acts">' +
+          '<button type="button" class="btn btn-soft btn-sm btn-card-cart" data-mpcart="' + esc(p.id) + '" title="أضف للسلة" aria-label="أضف للسلة">🛒</button>' +
           '<button type="button" class="btn btn-soft btn-sm" data-mpedit="' + esc(p.id) + '">تعديل</button>' +
           '<button type="button" class="btn btn-ghost2 btn-sm" data-mpdel="' + esc(p.id) + '">حذف</button>' +
         '</div></div>';
@@ -3233,9 +3234,24 @@
   });
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-mpedit],[data-mpdel],[data-lpedit],[data-lpdel]');
+    var t = e.target.closest && e.target.closest('[data-mpcart],[data-mpedit],[data-mpdel],[data-lpedit],[data-lpdel]');
     if (!t) return;
     var p;
+    if ((p = t.getAttribute('data-mpcart'))) {
+      var cp = (STORE.products || []).filter(function (x) { return String(x.id) === String(p); })[0];
+      if (!cp) return;
+      if (cp.stock != null && !(Number(cp.stock) > 0)) { toast('المنتج ده نفدت كميته'); return; }
+      if (((cp.colors || []).filter(Boolean).length) || ((cp.sizes || []).filter(Boolean).length)) { toast('اختار اللون/المقاس الأول من صفحة المنتج'); return; }
+      var cartA = []; try { cartA = JSON.parse(localStorage.getItem('ds_cart') || '[]') || []; } catch (e2) { cartA = []; }
+      if (!Array.isArray(cartA)) cartA = [];
+      var cuid = 'mkp:' + cp.id;
+      var hit = cartA.filter(function (x) { return x.uid === cuid && !(x.color || x.size); })[0];
+      if (hit) hit.qty = Math.max(1, Math.floor(Number(hit.qty) || 1)) + 1;
+      else cartA.push({ uid: cuid, key: cuid, name: cp.name, price: Number(cp.price) || 0, qty: 1, image: cp.image_url || '', store: (STORE.store && STORE.store.ref_code) || '', cashback: Math.max(0, Number(cp.cashback) || 0), color: '', size: '' });
+      try { localStorage.setItem('ds_cart', JSON.stringify(cartA)); } catch (e3) {}
+      location.href = 'cart.html';
+      return;
+    }
     if ((p = t.getAttribute('data-mpedit'))) {
       var pr = (STORE.products || []).filter(function (x) { return String(x.id) === String(p); })[0];
       if (!pr) return;
