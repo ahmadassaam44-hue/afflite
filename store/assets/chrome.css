@@ -1882,3 +1882,22 @@ header.site .site-logo-img{width:140px !important;height:auto !important;max-hei
   min-width:50vw !important; box-sizing:border-box !important;
   justify-content:space-around !important;
 }
+
+/* التوب بار زي الرائد: بيتحرك يمين ببطء وثبات، المحتوى متكرر مرتين بس،
+   وكل نسخة عرضها على الأقل عرض الشاشة كله والحبوب متوزعة عليها،
+   فالشريط مليان على طول من غير فراغ فاضي ومن غير قفزة باينة */
+@keyframes dsMqR{from{transform:translateX(-50%)} to{transform:translateX(0)}}
+.topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
+  animation:dsMqR 40s linear infinite !important;
+  animation-play-state:running !important;
+}
+.topbar.mq-bar:hover .mq-track, .promo-strip.mq-bar:hover .mq-track{animation-play-state:running !important}
+@media (prefers-reduced-motion:reduce){
+  .topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
+    animation:dsMqR 40s linear infinite !important; animation-play-state:running !important;
+  }
+}
+.topbar.mq-bar .mq-copy, .promo-strip.mq-bar .mq-copy{
+  min-width:100vw !important; box-sizing:border-box !important;
+  justify-content:space-around !important;
+}

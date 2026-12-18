@@ -555,11 +555,14 @@
     var html = promo.innerHTML;
     /* كل نسخة في غلاف واحد بعرض ثابت، وعدد زوجي: نص الشريط نسخة طبق الأصل من النص التاني */
     var copy = '<span class="mq-copy">' + html + '</span>';
-    /* عدد نسخ ثابت وكبير من غير قياس: كل نسخة عرضها على الأقل نص الشاشة
-       (CSS)، فنص التراك بيغطي الشاشة كذا مرة ومبيفضاش أبداً */
-    promo.innerHTML = copy.repeat(16);
+    /* المحتوى بيتكرر مرتين بس زي الرائد، وكل نسخة عرضها على الأقل عرض
+       الشاشة كله (CSS) فالشريط مليان على طول من غير فراغ أو قفزة */
+    promo.innerHTML = copy + copy;
     promo.classList.add('mq-track');
     bar.classList.add('mq-bar');
+    /* سرعة هادية ثابتة حوالي 35 بكسل/ثانية زي الرائد */
+    var w = promo.children[0] ? promo.children[0].getBoundingClientRect().width : 0;
+    if (w > 0) promo.style.setProperty('animation-duration', (w / 35) + 's', 'important');
   }
 
   /* ---------- لينك المسوّق في القائمة: «سجّل كمسوق» قبل التسجيل ---------- */
@@ -693,7 +696,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218i" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261219a" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
