@@ -1870,3 +1870,15 @@ header.site .site-logo-img{width:140px !important;height:auto !important;max-hei
 .topbar.mq-bar .mq-copy > a span, .promo-strip.mq-bar .mq-copy > a span{
   display:inline !important; color:#aab0c8 !important; font-size:.72rem; font-weight:600;
 }
+
+/* الشريط العلوي: مفيش فراغ أبداً — كل نسخة على الأقل نص عرض الشاشة
+   والحبوب متوزعة عليها، و16 نسخة فالنص الأول لوحده بيغطي الشاشة
+   أضعاف، والدورة سريعة وبتعيد على طول */
+.topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
+  animation:dsMq 26s linear infinite !important;
+  animation-play-state:running !important;
+}
+.topbar.mq-bar .mq-copy, .promo-strip.mq-bar .mq-copy{
+  min-width:50vw !important; box-sizing:border-box !important;
+  justify-content:space-around !important;
+}
