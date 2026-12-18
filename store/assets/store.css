@@ -555,12 +555,12 @@ footer .site-foot p, .site-foot li{line-height:1.95}
    فرض الوضع الفاتح دايماً (2026-12-16): أبيض صريح، ومفيش قلب
    ألوان مع وضع الجهاز الليلي. التصميم نفسه زي ما هو.
    ============================================================ */
-:root{color-scheme:light only}
+:root{color-scheme:only light}
 html{background:#ffffff !important}
 body{background:#ffffff !important}
-input,select,textarea,button{color-scheme:light only}
+input,select,textarea,button{color-scheme:only light}
 @media (prefers-color-scheme:dark){
-  :root{color-scheme:light only}
+  :root{color-scheme:only light}
   html,body{background:#ffffff !important}
 }
 
@@ -568,7 +568,7 @@ input,select,textarea,button{color-scheme:light only}
    Same colors/design; only prevents the browser/device from turning the page black. */
 @media (prefers-color-scheme:dark){
   :root{
-    color-scheme:light only;
+    color-scheme:only light;
     --bg:#f5f4fb; --surface:#ffffff; --surface2:#f7f6fd; --surface-2:#f7f6fd;
     --ink:#14142b; --muted:#6b6f85; --faint:#9a9db2;
     --line:#e7e6f2; --line-soft:#f0effa;
@@ -587,12 +587,12 @@ input,select,textarea,button{color-scheme:light only}
   .dash-table td{background:#ffffff;color:#242a45}
   .dash-table th{background:#f7f8fd;color:#5d6480}
   input,select,textarea{
-    color-scheme:light only;background:#ffffff !important;color:#12142b !important;
+    color-scheme:only light;background:#ffffff !important;color:#12142b !important;
     -webkit-text-fill-color:#12142b;caret-color:#12142b;
   }
   header.site .search input{background:transparent !important}
   input::placeholder,textarea::placeholder{color:#9aa1b8 !important;-webkit-text-fill-color:#9aa1b8 !important}
-  button{color-scheme:light only}
+  button{color-scheme:only light}
   .site-logo-img,.foot-logo-img,.dash-logo-img,header.header .logo img{
     background:#ffffff !important;filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;
   }
