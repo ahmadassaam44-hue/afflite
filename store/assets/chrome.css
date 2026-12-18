@@ -1850,3 +1850,23 @@ header.site .site-logo-img{width:140px !important;height:auto !important;max-hei
 .shop-acts{flex-wrap:nowrap !important}
 .shop-acts .shop-cart{flex:0 0 42px !important; width:42px !important; min-width:42px !important; margin-top:0 !important; display:grid !important; place-items:center; visibility:visible !important}
 .mp-acts .btn-card-cart{display:inline-grid !important; place-items:center; width:38px; min-width:38px; visibility:visible !important}
+
+/* الشريط العلوي مليان وبيلف على طول في كل العروض: الشريط نفسه LTR عشان
+   التراك يبدأ من الشمال ويتحرك شمال من غير ما اليمين يفضى في صفحة RTL */
+.topbar.mq-bar, .promo-strip.mq-bar{direction:ltr !important; text-align:left !important}
+.topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
+  direction:ltr !important; margin:0 !important; padding:0 !important;
+  gap:0 !important; justify-content:flex-start !important;
+}
+.topbar.mq-bar .mq-copy, .promo-strip.mq-bar .mq-copy{
+  display:inline-flex !important; align-items:center; gap:2.4rem;
+  padding-inline-end:2.4rem; flex:none; white-space:nowrap;
+}
+.topbar.mq-bar .mq-copy > a, .promo-strip.mq-bar .mq-copy > a{
+  display:inline-flex !important; align-items:center; gap:.35rem;
+  color:#ffffff !important; font-size:.76rem !important; font-weight:800;
+  text-decoration:none; white-space:nowrap;
+}
+.topbar.mq-bar .mq-copy > a span, .promo-strip.mq-bar .mq-copy > a span{
+  display:inline !important; color:#aab0c8 !important; font-size:.72rem; font-weight:600;
+}

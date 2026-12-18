@@ -1,14 +1,14 @@
 /* Service Worker — لانج: شبكة أولًا للصفحات والأصول حتى لا تظهر أسعار/مخزون قديمة.
    الكاش للصور والأصول المرقّمة بالإصدار فقط؛ صفحات الحساب والسلة والطلب والمسوق والهبوط شبكة فقط. */
-var V = 'lang-v20261218c';
+var V = 'lang-v20261218d';
 var SHELL = [
   './index.html', './products.html', './category.html', './affiliate.html', './how.html',
   './privacy.html', './terms.html', './returns.html', './support.html', './404.html',
-  './assets/style.css?v=20261218c', './assets/theme.css?v=20261218c',
-  './assets/store.css?v=20261218c', './assets/chrome.css?v=20261218c',
-  './assets/sb.js?v=20261218c', './assets/store.js?v=20261218c',
-  './assets/lang-plus.js?v=20261218c', './assets/i18n.js?v=20261218c',
-  './assets/lang-logo-purple-v3.png?v=20261218c', './manifest.webmanifest'
+  './assets/style.css?v=20261218d', './assets/theme.css?v=20261218d',
+  './assets/store.css?v=20261218d', './assets/chrome.css?v=20261218d',
+  './assets/sb.js?v=20261218d', './assets/store.js?v=20261218d',
+  './assets/lang-plus.js?v=20261218d', './assets/i18n.js?v=20261218d',
+  './assets/lang-logo-purple-v3.png?v=20261218d', './manifest.webmanifest'
 ];
 var PRIVATE = /(admin|marketer|account|cart|order|order-view|login|register|forgot|reset|cash|wishlist|shop|l|s)\.html$/;
 self.addEventListener('install', function (e) {
