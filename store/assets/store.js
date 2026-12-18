@@ -553,7 +553,12 @@
     if (!promo) return;
     _mqDone = true;
     var html = promo.innerHTML;
-    promo.innerHTML = html + html;
+    /* نسخ كفاية عشان الشريط يلف على طول من غير فراغ أو وقفة، بعدد زوجي للفة سلسة */
+    promo.innerHTML = html + html + html + html;
+    var copies = 4;
+    while (promo.scrollWidth < (bar.clientWidth || 0) * 2 && copies < 16) {
+      promo.innerHTML += html + html; copies += 2;
+    }
     promo.classList.add('mq-track');
     bar.classList.add('mq-bar');
   }
@@ -689,7 +694,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218a" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218b" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
@@ -1450,7 +1455,7 @@
         '<div class="price-row" style="flex-wrap:wrap;overflow:visible;height:auto;min-height:0;max-height:none"><span class="price">' + window.SB.money(p.price) + '</span>' +
           (offPct ? '<s class="price-old">' + window.SB.money(p.old_price) + '</s>' : '') +
           (cbOfProduct(p) > 0 ? '<span class="badge-cash" style="max-width:none;white-space:normal;overflow:visible;text-overflow:clip">كاش باك +' + window.SB.money(cbOfProduct(p)) + '</span>' : '') + '</div>' +
-        '<div class="card-actions" style="height:auto;min-height:2.55em;flex-wrap:wrap">' +
+        '<div class="card-actions" style="height:auto;min-height:42px;flex-wrap:nowrap">' +
           (stock > 0
             ? '<a class="btn-add" href="' + href + '&order=1" style="white-space:normal;text-align:center">اطلب الآن</a>'
             : '<span class="btn-add" aria-disabled="true" style="white-space:normal;text-align:center;opacity:.55;cursor:not-allowed;pointer-events:none">نفدت الكمية</span>') +

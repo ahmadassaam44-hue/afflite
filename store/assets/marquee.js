@@ -7,7 +7,12 @@
   if (!promo) return;
   var links = bar.querySelector('.tb-links');
   if (links && links.parentNode) links.parentNode.removeChild(links);
-  promo.innerHTML = promo.innerHTML + promo.innerHTML;
+  var html = promo.innerHTML;
+  promo.innerHTML = html + html + html + html;
+  var copies = 4;
+  while (promo.scrollWidth < (bar.clientWidth || 0) * 2 && copies < 16) {
+    promo.innerHTML += html + html; copies += 2;
+  }
   promo.classList.add('mq-track');
   bar.classList.add('mq-bar');
 })();

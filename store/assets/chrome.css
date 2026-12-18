@@ -1806,3 +1806,27 @@ header.site .site-logo-img{width:140px !important;height:auto !important;max-hei
     background:#ffffff !important;filter:none !important;opacity:1 !important;mix-blend-mode:normal !important;
   }
 }
+
+/* الشريط العلوي يلف على طول: مفيش وقفة هوفر/لمس ولا إيقاف حركة */
+.topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
+  direction:ltr; animation:dsMq 68s linear infinite !important;
+  animation-play-state:running !important;
+}
+.topbar.mq-bar:hover .mq-track, .promo-strip.mq-bar:hover .mq-track{animation-play-state:running !important}
+@media (prefers-reduced-motion:reduce){
+  .topbar.mq-bar .tb-promo.mq-track, .promo-strip.mq-bar .tb-promo.mq-track{
+    animation:dsMq 68s linear infinite !important; animation-play-state:running !important;
+  }
+}
+/* زر السلة في كارت المنتج ظاهر دايماً في نفس صف الأزرار */
+.card .card-actions{flex-wrap:nowrap !important; height:auto !important; min-height:42px; overflow:visible}
+.card .card-actions .btn-add{flex:1 1 auto; min-width:0}
+.card .card-actions .btn-view{flex:0 1 auto; min-width:0}
+.card .card-actions .btn-card-cart{
+  display:grid !important; place-items:center; flex:0 0 42px !important;
+  width:42px !important; height:42px !important; min-width:42px;
+  visibility:visible !important; opacity:1;
+  border:1px solid var(--ds-line,#e8eaf3); border-radius:12px;
+  background:#fff; color:var(--ds-ink,#12142b); font-size:1.1rem; cursor:pointer;
+}
+.card .card-actions .btn-card-cart:disabled{opacity:.45; cursor:not-allowed}
