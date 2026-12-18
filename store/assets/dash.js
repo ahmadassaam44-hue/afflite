@@ -754,7 +754,6 @@
           (prodUnavailable(p)
             ? '<button type="button" class="btn btn-brand btn-sm" disabled title="المنتج مش متاح للطلب">' + (p.active === false ? 'معطّل' : 'نفد') + '</button>'
             : '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>') +
-          '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
           '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-slprice="' + esc(p.uid) + '" title="حدّد السعر وخُد اللينك" aria-label="حدّد السعر وخُد اللينك">🔗</button>' +
           '<a class="btn btn-soft btn-sm mcat-ic" target="_blank" rel="noopener" href="' + esc(custHref(p)) + '" title="افتح صفحة المنتج زي العميل" aria-label="معاينة كعميل">👁️</a>' +
         '</div>' +
@@ -2057,8 +2056,7 @@
             (prodUnavailable(p)
               ? '<button type="button" class="btn btn-brand btn-sm" disabled>نفد</button>'
               : '<button type="button" class="btn btn-brand btn-sm" data-corder="' + esc(p.uid) + '">اطلب</button>') +
-            '<button type="button" class="btn btn-soft btn-sm" data-cview="' + esc(p.uid) + '">التفاصيل</button>' +
-            '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" aria-label="لينك المنتج">🔗</button>' +
+              '<button type="button" class="btn btn-soft btn-sm mcat-ic" data-scopy="' + esc(shortForProduct(p)) + '" aria-label="لينك المنتج">🔗</button>' +
           '</div>' +
         '</div>' +
       '</article>';

@@ -693,7 +693,7 @@
       foot.innerHTML =
         '<div class="foot-top wrap">' +
           '<div class="foot-brand">' +
-            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218e" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
+            '<a class="foot-logo" href="index.html"><img src="assets/lang-logo-purple-v3.png?v=20261218f" alt="لانج Lang — الرئيسية" class="foot-logo-img" width="76" height="56" />' +
               '</a>' +
             '<p id="footNote">منتجات بيتية وإلكترونيات ومستلزمات بأسعار واضحة. طلب في دقيقة وتوصيل لباب البيت.</p>' +
           '</div>' +
@@ -1458,7 +1458,6 @@
           (stock > 0
             ? '<a class="btn-add" href="' + href + '&order=1" style="white-space:normal;text-align:center">اطلب الآن</a>'
             : '<span class="btn-add" aria-disabled="true" style="white-space:normal;text-align:center;opacity:.55;cursor:not-allowed;pointer-events:none">نفدت الكمية</span>') +
-          '<a class="btn-view" href="' + href + '">التفاصيل</a>' +
           '<button type="button" class="btn-card-cart" data-cart-add="' + esc(p.key) + '" title="أضف للسلة" aria-label="أضف للسلة"' + (stock > 0 ? '' : ' disabled') + '>🛒</button>' +
         '</div>' +
       '</div></article>';
