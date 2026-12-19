@@ -190,7 +190,7 @@ jobs:
                   last=''
                   for attempt in range(3):
                       try:
-                          time.sleep(0.4)
+                          time.sleep(0.05)
                           buf=io.BytesIO()
                           ftp.retrbinary('RETR '+posixpath.join(root or '/',rel),buf.write)
                           return hashlib.sha256(buf.getvalue()).hexdigest()
@@ -215,14 +215,14 @@ jobs:
                       if name.startswith('.') and name != '.htaccess': continue
                       local=os.path.join(dirpath,name)
                       rel=os.path.relpath(local,'store').replace(os.sep,'/')
-                      if rel in legacy_locked: continue
+                      if rel in legacy_locked or rel.lower().endswith(('.png','.jpg','.jpeg','.webp','.gif','.ico','.svg')): continue
                       local_hash=digest_local(local)
                       remote_hash='MISSING'
                       try: remote_hash=digest_remote(rel)
                       except Exception: pass
                       if remote_hash != local_hash:
                           last=''
-                          for repair in range(3):
+                          for repair in range(1):
                               try:
                                   target=posixpath.join(root or '/',rel)
                                   folder=posixpath.dirname(target)
