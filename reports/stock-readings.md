@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-21T18:08:50+00:00** · منتجات: **2,185** · اتصرف في القراءة دي: **4,712** قطعة
+> آخر قراءة: **2026-12-22T07:00:43+00:00** · منتجات: **2,155** · اتصرف في القراءة دي: **6,084** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-22T07:00:43+00:00 | 2,155 | 6,084 | 5,624 | 1,356,520 |
 | 2026-12-21T18:08:50+00:00 | 2,185 | 4,712 | 3,861 | 1,367,318 |
 | 2026-12-21T06:06:11+00:00 | 2,184 | 34,705 | 40,217 | 1,368,223 |
 | 2026-12-11T01:12:20+00:00 | 2,165 | 12,446 | 13,352 | 1,367,113 |
@@ -19,23 +20,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 255 |
-| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 177 |
-| Safqa | 66d2071a96739cf4e4be600f | 158 |
-| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 123 |
-| Safqa | 68a8e1ea189d18298d0e571f | 107 |
-| Safqa | 6b220eb578f632cc6bf6e264 | 104 |
-| Shopmart | 9a113433-6e61-4a59-a96d-016766ab63c4 | 101 |
-| Shopmart | f5ddbfa4-bddc-4907-9636-9f5188d4403d | 99 |
-| Shopmart | 11d7591f-5446-411e-904c-0477d82c7fe5 | 94 |
-| Shopmart | f5bfbfbd-5129-4883-8bd7-66ee58db36b9 | 84 |
-| Shopmart | bc12153c-e366-4989-ba31-4be8f06a501d | 72 |
-| Shopmart | dcc1ba7d-e1f5-4bfe-b24d-c20870bda175 | 72 |
-| Safqa | 689e827bcea36353d6f06031 | 62 |
-| Vendoor | 4928 | 62 |
-| Vendoor | 6139 | 60 |
-| Shopmart | c59f52de-7138-46ab-8201-cd3ebef18d76 | 57 |
-| Safqa | 68025b6331443c76196ee953 | 56 |
-| Time Hand | oversized-half-zip-sweatshirt-uni-sex-tyh4Ss | 56 |
-| Safqa | 69c1db9dcc2eaa4914727bbd | 55 |
-| Safqa | 66ec4ecccd332bac60b9c8ba | 55 |
+| Safqa | 6b0d9ebb394feba99b9a5486 | 856 |
+| Time Hand | soytshyrt-ns-sosth-VhLK2d | 213 |
+| Time Hand | gakt-gld-bdgat-o33k8l | 202 |
+| Safqa | 68e551a9d7c301f2050b30bb | 187 |
+| Vendoor | 5941 | 172 |
+| Vendoor | 6196 | 124 |
+| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 117 |
+| Time Hand | gakt-gld-astndr-MU0eL9 | 109 |
+| Time Hand | trng-bolo-zrayr-83zKlB | 94 |
+| Vendoor | 5115 | 93 |
+| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 90 |
+| Shopmart | 8a6bd182-f3d3-482e-a920-83a22ef30366 | 88 |
+| Shopmart | 476182e1-eca7-4bfb-9f36-26b6fc34472b | 85 |
+| Vendoor | 6139 | 82 |
+| Shopmart | 76a53f5b-6c73-46bd-9584-b95741d213d0 | 81 |
+| Time Hand | gakt-gld-ksat-o5fipt | 79 |
+| Time Hand | soyt-shyrt-m10-Ydmcf7 | 75 |
+| Safqa | 696a4ee26681b56512f5bac9 | 70 |
+| Angazny | 2976 | 70 |
+| Shopmart | f5bfbfbd-5129-4883-8bd7-66ee58db36b9 | 66 |
