@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-22T07:00:43+00:00** · منتجات: **2,155** · اتصرف في القراءة دي: **6,084** قطعة
+> آخر قراءة: **2026-12-22T16:06:46+00:00** · منتجات: **2,163** · اتصرف في القراءة دي: **6,751** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-22T16:06:46+00:00 | 2,163 | 6,751 | 7,359 | 1,359,382 |
 | 2026-12-22T07:00:43+00:00 | 2,155 | 6,084 | 5,624 | 1,356,520 |
 | 2026-12-21T18:08:50+00:00 | 2,185 | 4,712 | 3,861 | 1,367,318 |
 | 2026-12-21T06:06:11+00:00 | 2,184 | 34,705 | 40,217 | 1,368,223 |
@@ -20,23 +21,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Safqa | 6b0d9ebb394feba99b9a5486 | 856 |
-| Time Hand | soytshyrt-ns-sosth-VhLK2d | 213 |
-| Time Hand | gakt-gld-bdgat-o33k8l | 202 |
-| Safqa | 68e551a9d7c301f2050b30bb | 187 |
-| Vendoor | 5941 | 172 |
-| Vendoor | 6196 | 124 |
-| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 117 |
-| Time Hand | gakt-gld-astndr-MU0eL9 | 109 |
-| Time Hand | trng-bolo-zrayr-83zKlB | 94 |
-| Vendoor | 5115 | 93 |
-| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 90 |
-| Shopmart | 8a6bd182-f3d3-482e-a920-83a22ef30366 | 88 |
-| Shopmart | 476182e1-eca7-4bfb-9f36-26b6fc34472b | 85 |
-| Vendoor | 6139 | 82 |
-| Shopmart | 76a53f5b-6c73-46bd-9584-b95741d213d0 | 81 |
-| Time Hand | gakt-gld-ksat-o5fipt | 79 |
-| Time Hand | soyt-shyrt-m10-Ydmcf7 | 75 |
-| Safqa | 696a4ee26681b56512f5bac9 | 70 |
-| Angazny | 2976 | 70 |
-| Shopmart | f5bfbfbd-5129-4883-8bd7-66ee58db36b9 | 66 |
+| Vendoor | 6418 | 1939 |
+| Vendoor | 6318 | 553 |
+| Vendoor | 4769 | 215 |
+| Vendoor | 4717 | 211 |
+| Vendoor | 6320 | 186 |
+| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 174 |
+| Safqa | 66d2071a96739cf4e4be600f | 112 |
+| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 108 |
+| Shopmart | bc12153c-e366-4989-ba31-4be8f06a501d | 80 |
+| Safqa | 67d74acef55a506a869b49aa | 64 |
+| Shopmart | 219ab099-3397-4cf3-ab7d-61b3a72862a1 | 63 |
+| Vendoor | 6139 | 61 |
+| Safqa | 68a8e1ea189d18298d0e571f | 60 |
+| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 60 |
+| Shopmart | 93f4f0d7-4814-461f-ac1b-04b99b524b5f | 60 |
+| Shopmart | 2040eda4-fccd-45e4-a1f7-27e25e73cfb4 | 54 |
+| Shopmart | c0426b4e-a464-4784-b709-c33a5dc38062 | 50 |
+| Shopmart | ca62e84b-f072-4054-b2ec-a4bc36f676e4 | 47 |
+| Shopmart | c6b92e1d-ee78-42e8-ba94-64da922a710f | 45 |
+| Shopmart | 8e0500cd-e311-4dee-b0ff-0c08016707eb | 44 |
