@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-26T15:09:32+00:00** · منتجات: **2,185** · اتصرف في القراءة دي: **4,343** قطعة
+> آخر قراءة: **2026-12-26T20:22:23+00:00** · منتجات: **2,185** · اتصرف في القراءة دي: **2,375** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-26T20:22:23+00:00 | 2,185 | 2,375 | 3,378 | 1,368,693 |
 | 2026-12-26T15:09:32+00:00 | 2,185 | 4,343 | 10,054 | 1,367,690 |
 | 2026-12-26T06:27:41+00:00 | 2,192 | 4,011 | 2,328 | 1,363,197 |
 | 2026-12-25T21:31:41+00:00 | 2,189 | 3,502 | 1,143 | 1,363,351 |
@@ -33,23 +34,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Safqa | 673741c81548cec72d727f2d | 322 |
-| Safqa | 689288cc8402b3f8826891fd | 241 |
-| Angazny | 3131 | 165 |
-| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 129 |
-| Time Hand | gakt-gld-bdgat-o33k8l | 121 |
-| Shopmart | fae133ac-8af2-4b0e-9b63-ef08e8e1d527 | 102 |
-| Safqa | 66d2071a96739cf4e4be600f | 92 |
-| Vendoor | 4928 | 73 |
-| Time Hand | trng-bolo-zrayr-83zKlB | 71 |
-| Safqa | 68a8e1ea189d18298d0e571f | 60 |
-| Time Hand | gakt-gld-QRhHL8 | 60 |
-| Shopmart | cff9f60a-b440-4f25-a350-b69c1b7dfeb9 | 56 |
-| Shopmart | 46368d96-aa5f-4720-a307-3c7c32fe8d98 | 55 |
-| Safqa | 66ec4ecccd332bac60b9c8ba | 53 |
-| Shopmart | 93f4f0d7-4814-461f-ac1b-04b99b524b5f | 52 |
-| Shopmart | c19b8cd5-b002-47e6-b70d-bb730f4873b3 | 52 |
-| Shopmart | 3707f1e7-3d4e-4fc1-af46-991107d603e4 | 47 |
-| Shopmart | 9a113433-6e61-4a59-a96d-016766ab63c4 | 44 |
-| Shopmart | 6f004532-d899-444d-8569-486294816b24 | 41 |
-| Shopmart | 67259348-a048-40c7-be30-a61c78845b29 | 40 |
+| Shopmart | 0d30b303-c8a7-4a98-b228-aea183eae55c | 72 |
+| Time Hand | gakt-gld-bdgat-o33k8l | 67 |
+| Time Hand | trng-bolo-zrayr-83zKlB | 67 |
+| Time Hand | gakt-gld-astndr-MU0eL9 | 62 |
+| Safqa | 673a81b81548cec72da55125 | 57 |
+| Shopmart | b565334b-2abf-4403-9f02-3cf43bc3bd37 | 53 |
+| Time Hand | gakt-gld-QRhHL8 | 52 |
+| Shopmart | 6f004532-d899-444d-8569-486294816b24 | 50 |
+| Shopmart | c0426b4e-a464-4784-b709-c33a5dc38062 | 49 |
+| Time Hand | trng-boks-fyt-oayd-lyg-tjHo4W | 44 |
+| Angazny | 3018 | 43 |
+| Vendoor | 6117 | 40 |
+| Shopmart | f61f007d-34c5-4d8e-aa72-9a8f2b3ae975 | 38 |
+| Shopmart | 11d7591f-5446-411e-904c-0477d82c7fe5 | 37 |
+| Shopmart | 325cf1c5-f00e-4e17-88a4-1865a6a56907 | 37 |
+| Vendoor | 4918 | 36 |
+| Shopmart | 7011ad37-52a0-4a75-a928-83988ec42342 | 35 |
+| Shopmart | c6b92e1d-ee78-42e8-ba94-64da922a710f | 34 |
+| Shopmart | 2040eda4-fccd-45e4-a1f7-27e25e73cfb4 | 34 |
+| Shopmart | 04805427-db8f-43f8-bdc6-e44157c7c848 | 32 |
