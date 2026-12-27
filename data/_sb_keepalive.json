@@ -1,4 +1,5 @@
 {
- "at": "2026-12-25T13:20:04Z",
- "status": 200
+ "at": "2026-12-27T12:52:09Z",
+ "status": 401,
+ "error": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.products TO anon;\",\"message\":\"permission denied for table products\"}"
 }
