@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-27T20:56:14+00:00** · منتجات: **2,190** · اتصرف في القراءة دي: **2,032** قطعة
+> آخر قراءة: **2026-12-28T07:10:51+00:00** · منتجات: **2,193** · اتصرف في القراءة دي: **5,303** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-28T07:10:51+00:00 | 2,193 | 5,303 | 2,900 | 1,373,999 |
 | 2026-12-27T20:56:14+00:00 | 2,190 | 2,032 | 3,576 | 1,375,280 |
 | 2026-12-27T15:37:33+00:00 | 2,185 | 3,543 | 6,141 | 1,370,896 |
 | 2026-12-27T06:16:05+00:00 | 2,183 | 4,143 | 3,406 | 1,367,943 |
@@ -37,23 +38,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 110 |
-| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 93 |
-| Shopmart | efd7936b-ac21-4f8d-9990-9b845416e452 | 53 |
-| Shopmart | f57336eb-5299-4e18-a20b-40e02eb6858a | 45 |
-| Vendoor | 6117 | 41 |
-| Vendoor | 6116 | 41 |
-| Shopmart | be4eb2be-464a-4d7c-b6c6-e07535684a52 | 41 |
-| Vendoor | 4928 | 40 |
-| Safqa | 6710650afa54540680a50684 | 37 |
-| Safqa | 6a6f5e4c4d956cf6084e1cb0 | 35 |
-| Safqa | 6a0b8487f8838175016d6983 | 34 |
-| Shopmart | 6f004532-d899-444d-8569-486294816b24 | 32 |
-| Angazny | 3018 | 31 |
-| Shopmart | 51f1e968-83d5-415f-953c-42c2ceab37d2 | 30 |
-| Shopmart | 8b7c4173-806e-450f-9685-faf0163df252 | 30 |
-| Shopmart | 7bff9a4f-5ff8-472e-a8d0-40b3b5cf0599 | 29 |
-| Shopmart | 21935a5f-3e0f-49df-b19c-fa0d39b789a0 | 28 |
-| Shopmart | f5ddbfa4-bddc-4907-9636-9f5188d4403d | 27 |
-| Shopmart | 46368d96-aa5f-4720-a307-3c7c32fe8d98 | 25 |
-| Shopmart | 8df6819d-a7df-4723-a7fa-13e3b130bb3d | 25 |
+| Time Hand | gakt-gld-bdgat-o33k8l | 303 |
+| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 202 |
+| Safqa | 689288cc8402b3f8826891fd | 128 |
+| Time Hand | soytshyrt-ns-sosth-VhLK2d | 128 |
+| Vendoor | 6449 | 121 |
+| Vendoor | 6450 | 113 |
+| Shopmart | f5ddbfa4-bddc-4907-9636-9f5188d4403d | 109 |
+| Shopmart | 46368d96-aa5f-4720-a307-3c7c32fe8d98 | 99 |
+| Time Hand | trng-bolo-zrayr-83zKlB | 96 |
+| Safqa | 688e725bb4f2089d481185f8 | 71 |
+| Safqa | 69c1db9dcc2eaa4914727bbd | 65 |
+| Shopmart | 476182e1-eca7-4bfb-9f36-26b6fc34472b | 63 |
+| Safqa | 6a6f5e4c4d956cf6084e1cb0 | 62 |
+| Safqa | 6710650afa54540680a50684 | 61 |
+| Shopmart | db11b050-578e-432a-802c-a17464a37374 | 61 |
+| Angazny | 2998 | 57 |
+| Shopmart | 26046c44-ce9e-463d-952d-cbe66d75a7d4 | 57 |
+| Vendoor | 6139 | 50 |
+| Time Hand | gakt-gld-gyob-wy4bt8 | 50 |
+| Shopmart | 4a776ff5-f2b3-4962-b8fe-cb36b2b338e4 | 49 |
