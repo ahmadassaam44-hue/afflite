@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-29T16:48:26+00:00** · منتجات: **2,208** · اتصرف في القراءة دي: **4,429** قطعة
+> آخر قراءة: **2026-12-30T07:02:04+00:00** · منتجات: **2,223** · اتصرف في القراءة دي: **7,994** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-30T07:02:04+00:00 | 2,223 | 7,994 | 3,222 | 1,380,547 |
 | 2026-12-29T16:48:26+00:00 | 2,208 | 4,429 | 3,778 | 1,379,417 |
 | 2026-12-29T07:36:08+00:00 | 2,206 | 5,589 | 3,875 | 1,379,296 |
 | 2026-12-28T19:23:38+00:00 | 2,202 | 3,805 | 8,043 | 1,379,360 |
@@ -41,23 +42,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Safqa | 6a3bbfe1b2dfdec2ec571e8e | 600 |
-| Safqa | 6acdf2718e0e888bb5be46d9 | 302 |
-| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 263 |
-| Shopmart | fec72c0e-d21e-4147-b453-46ba7fff8a57 | 251 |
-| Shopmart | 8b7c4173-806e-450f-9685-faf0163df252 | 122 |
-| Safqa | 6b2e96a173582c3a39abae76 | 68 |
-| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 65 |
-| Shopmart | dcc1ba7d-e1f5-4bfe-b24d-c20870bda175 | 59 |
-| Shopmart | c6b92e1d-ee78-42e8-ba94-64da922a710f | 57 |
-| Shopmart | 065f740c-7c45-470e-8c3d-c65de3e6cc21 | 49 |
-| Safqa | 66d2071a96739cf4e4be600f | 48 |
-| Shopmart | 0d30b303-c8a7-4a98-b228-aea183eae55c | 47 |
-| Vendoor | 6117 | 46 |
-| Safqa | 68d1ed9b5174abbc699549eb | 44 |
-| Safqa | 6879abe68d9f44a8a1fd8776 | 44 |
-| Shopmart | be4eb2be-464a-4d7c-b6c6-e07535684a52 | 44 |
-| Shopmart | 04805427-db8f-43f8-bdc6-e44157c7c848 | 43 |
-| Angazny | 2904 | 40 |
-| Shopmart | ca62e84b-f072-4054-b2ec-a4bc36f676e4 | 40 |
-| Shopmart | 05f02ced-1b21-4656-aa95-7b65553aadc1 | 40 |
+| Safqa | 67c9f72af55a506a866b5c92 | 300 |
+| Shopmart | dcc1ba7d-e1f5-4bfe-b24d-c20870bda175 | 285 |
+| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 223 |
+| Time Hand | soytshyrt-ns-sosth-VhLK2d | 208 |
+| Safqa | 6b0d9334394feba99b90d474 | 183 |
+| Vendoor | 5145 | 167 |
+| Vendoor | 5142 | 160 |
+| Vendoor | 5141 | 141 |
+| Time Hand | trng-boks-fyt-oayd-lyg-tjHo4W | 121 |
+| Time Hand | gakt-gld-astndr-MU0eL9 | 115 |
+| Shopmart | c67864e4-f33f-4457-b9cf-20f633175935 | 112 |
+| Safqa | 6b2e96a173582c3a39abae76 | 111 |
+| Time Hand | gakt-gld-bdgat-o33k8l | 110 |
+| Vendoor | 5143 | 108 |
+| Vendoor | 5140 | 104 |
+| Safqa | 6710650afa54540680a50684 | 102 |
+| Safqa | 6a668928a4ea385651a9508d | 88 |
+| Safqa | 689288cc8402b3f8826891fd | 84 |
+| Safqa | 673744561548cec72d72ac51 | 81 |
+| Shopmart | 11d7591f-5446-411e-904c-0477d82c7fe5 | 79 |
