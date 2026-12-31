@@ -1,9 +1,10 @@
 # قراءات الستوك كل 8 ساعات
 
-> آخر قراءة: **2026-12-30T22:23:35+00:00** · منتجات: **2,227** · اتصرف في القراءة دي: **4,189** قطعة
+> آخر قراءة: **2026-12-31T07:06:08+00:00** · منتجات: **2,228** · اتصرف في القراءة دي: **3,888** قطعة
 
 | القراءة | منتجات | اتصرف | إعادة تخزين | إجمالي القطع |
 |---|---|---|---|---|
+| 2026-12-31T07:06:08+00:00 | 2,228 | 3,888 | 3,074 | 1,344,415 |
 | 2026-12-30T22:23:35+00:00 | 2,227 | 4,189 | 2,029 | 1,345,189 |
 | 2026-12-30T17:21:11+00:00 | 2,228 | 46,150 | 10,392 | 1,347,350 |
 | 2026-12-30T07:02:04+00:00 | 2,223 | 7,994 | 3,222 | 1,380,547 |
@@ -44,23 +45,23 @@
 
 | المنصة | الكود | اتصرف |
 |---|---|---|
-| Safqa | 6b30e2ba73582c3a3934552f | 137 |
-| Time Hand | soytshyrt-ns-sosth-VhLK2d | 132 |
-| Shopmart | d7daa749-cf1b-4ef3-ac8e-622e311c8e30 | 108 |
-| Time Hand | gakt-gld-bdgat-o33k8l | 100 |
-| Shopmart | 9b75efed-1171-4466-917b-6907d47169ad | 91 |
-| Time Hand | gakt-gld-ksat-o5fipt | 66 |
-| Time Hand | gakt-gld-astndr-MU0eL9 | 61 |
-| Shopmart | 476182e1-eca7-4bfb-9f36-26b6fc34472b | 55 |
-| Safqa | 6a6f5e4c4d956cf6084e1cb0 | 50 |
-| Time Hand | soyt-shyrt-aokland-DcpHNY | 49 |
+| Shopmart | dcc1ba7d-e1f5-4bfe-b24d-c20870bda175 | 208 |
+| Safqa | 6b30e2ba73582c3a3934552f | 90 |
+| Vendoor | 6519 | 90 |
+| Time Hand | trng-bolo-zrayr-83zKlB | 86 |
+| Shopmart | 88772c6c-4272-4848-a03e-9fe735cfa2ee | 83 |
+| Time Hand | gakt-gld-astndr-MU0eL9 | 77 |
+| Time Hand | gakt-gld-ksat-o5fipt | 68 |
+| Shopmart | f5bfbfbd-5129-4883-8bd7-66ee58db36b9 | 65 |
+| Time Hand | soyt-shyrt-m10-Ydmcf7 | 62 |
+| Shopmart | fae133ac-8af2-4b0e-9b63-ef08e8e1d527 | 61 |
+| Safqa | 68e551a9d7c301f2050b30bb | 56 |
+| Shopmart | 11d7591f-5446-411e-904c-0477d82c7fe5 | 56 |
+| Shopmart | 226ab4ec-4063-43b2-b341-e2f84c8fc632 | 56 |
+| Vendoor | 5941 | 54 |
+| Shopmart | f61f007d-34c5-4d8e-aa72-9a8f2b3ae975 | 52 |
+| Shopmart | 2c9c1f7a-9313-4670-9dab-9a70fbc3d599 | 49 |
 | Safqa | 689288cc8402b3f8826891fd | 48 |
-| Time Hand | trng-boks-fyt-oayd-lyg-tjHo4W | 48 |
-| Time Hand | gakt-gld-QRhHL8 | 48 |
-| Safqa | 6710650afa54540680a50684 | 47 |
-| Vendoor | 4918 | 47 |
-| Shopmart | 83e01cc4-a4d1-4a32-bec3-607f1fc02493 | 46 |
-| Safqa | 66d2071a96739cf4e4be600f | 43 |
-| Shopmart | 2040eda4-fccd-45e4-a1f7-27e25e73cfb4 | 38 |
-| Shopmart | b9efadd6-e1a4-43d3-85d8-e743204973bc | 35 |
-| Shopmart | 226ab4ec-4063-43b2-b341-e2f84c8fc632 | 35 |
+| Shopmart | 9a113433-6e61-4a59-a96d-016766ab63c4 | 48 |
+| Shopmart | 8df6819d-a7df-4723-a7fa-13e3b130bb3d | 47 |
+| Safqa | 68ad0cd3c3315c9e3d9c1fad | 46 |
